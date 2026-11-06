@@ -2,93 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE602606A32D
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 20:46:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37074606A335
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 20:46:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gYaspfP2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AXmvtNOq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CMKe3khT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Date:
-	Message-Id:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Subject:Cc:To:From:Mime-Version:Date:
+	References:In-Reply-To:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gaKpExSCIKRBgMos1dSv+Dnn++FmLEeQaiNQ6xhgXPg=; b=gYaspfP2Cnf4bmJI/kuLVxxzMG
-	YC5fty68T7PIMZcfkeoPumEjhfIRF6vCs+T/jnEAynAkb8brXJ8MINYsMNrhXd02jRSkf2oaCMvXp
-	Okg77OVqL8eW/ZlFJmAOc4Jk6W3UQvXGGqpf04P7/OSCKNyANrud9IyqKb/dQnrACHWXlOJnqm0aw
-	RZ0cV+4heMnm+re2g/sGN8RiwFIWjP5h+0EaoyFRtAztRDtyXvcLEkrImU6GJRtmYY/Iw/o6eY9Ks
-	iqAR/koZjDTROg3RSo4OdY5wytGNz2dhV+FdgRrFWTz4A0GqgD/FyBJX7qlxqWL9lS0hGIwxT3b8b
-	ZCHin42A==;
+	bh=VQCOhBrnQHsIdycVPQG/YmfFYWSvszbO1L4zlB7tYFk=; b=CMKe3khT1BhZ744sKwvSmawvVK
+	0hn7vXw5OVSQX4lLITcaw7Oni2o5hVnFEB1oX18fWso/lFsIJXpDn8ZKu+c/RvTsHJ16Nqj+zpvZ0
+	XR4t4MTHjC2liv+09AP40SbBBj+6OwuRCs7BSTSfCiPTvcgv7rt02k98I7EAx6XzzaamD02gnh4NH
+	1K11E5L1/HW+6SKxTSxgTCeu00R8tLq5L2+JDwsh5oviJKS3fXmJrHv1IXAEHxCxdoO7Yqa8axaTy
+	sO8pfoAO2smwelCioIGPpFKQx3rTg3Ku/Fmy7Z+GA1MCP47rGvqAtZk3DV8cbjT2lk2UomdoeGh2M
+	2F3BO2Gw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUjm-00000009Oh8-3bcU;
-	Tue, 01 Dec 2026 20:46:06 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYUjq-00000009OmR-1PS7;
+	Tue, 01 Dec 2026 20:46:10 +0000
+Received: from mxhk.zte.com.cn ([160.30.148.34])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xNdqI-0000000Ez5e-0lus;
-	Sun, 01 Nov 2026 22:15:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BE2954401A;
-	Sun,  1 Nov 2026 22:15:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BEAA1F01578;
-	Sun,  1 Nov 2026 22:15:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1793571357;
-	bh=22yhHEiHUWVm81OxkB+6UNZ5/HC7Jn4HF5eln+k49OY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=AXmvtNOqtLjopWWCQdkY1kf58r2tsshOv49SBa++XWevEZbozepPlSlFvrN1dcXpb
-	 9cANlomEUPj0ZBiZL28+j2QgAXsMv3s2laIiduoGI+ce38Y8h1u9SB0tbHS5wH5wGm
-	 +MC9Oi6Swj6nPVmYgaYL1CAKQ9ojJ66d0jdnEvjYS8ncAFvCnZtFlP7tikcjqtWDG5
-	 Nh59YfDcc4DI14trFqfgqkMwwd0YKiYIlqlolp6obAZrN5CV473iUawTOR6ZCcdra9
-	 V8ouXGtGQ2ZtYTopFX4ZriYxCryYodGD8Ier/J+MdgFsg9Z8lfVl/h7OVFyYY5TBQC
-	 LvCqYqw3qq3fA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7D5B538003B8;
-	Sun,  1 Nov 2026 22:15:57 +0000 (UTC)
+	id 1xPMAh-0000000CtQk-3c1N;
+	Fri, 06 Nov 2026 15:48:09 +0000
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jLk9163Hpz5B12l;
+	Fri, 06 Nov 2026 23:48:05 +0800 (CST)
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl2.zte.com.cn with SMTP id 6A6FluYY058574;
+	Fri, 6 Nov 2026 23:47:56 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Fri, 6 Nov 2026 23:48:00 +0800 (CST)
+X-Zmail-TransId: 2af96aedf6b032d-952c5
+X-Mailer: Zmail v1.0
+Message-ID: <20261106234800201ufIhoX2CutYpfR9qcl-9D@zte.com.cn>
+In-Reply-To: <20261106234751020Egf42VCVVlsSC_Msov4HO@zte.com.cn>
+References: 20261106234751020Egf42VCVVlsSC_Msov4HO@zte.com.cn
+Date: Fri, 6 Nov 2026 23:48:00 +0800 (CST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Subject: Re: [PATCH v5 00/12] mm: make userland page table freeing RCU-safe
-From: patchwork-bot+linux-riscv@kernel.org
-Message-Id: <179357135604.2624073.12750471724213497880.git-patchwork-notify@kernel.org>
-Date: Sun, 01 Nov 2026 22:15:56 +0000
-References: <20260925-rcu-pagetable-freeing-v5-0-31e91065fea4@kernel.org>
-In-Reply-To: <20260925-rcu-pagetable-freeing-v5-0-31e91065fea4@kernel.org>
-To: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Cc: linux-riscv@lists.infradead.org, akpm@linux-foundation.org,
- david@kernel.org, ziy@nvidia.com, baolin.wang@linux.alibaba.com,
- liam@infradead.org, nico.pache@linux.dev, ryan.roberts@arm.com,
- dev.jain@arm.com, baohua@kernel.org, lance.yang@linux.dev,
- usama.arif@linux.dev, kas@kernel.org, guoren@kernel.org, bcain@kernel.org,
- geert@linux-m68k.org, dinguyen@kernel.org, schuster.simon@siemens-energy.com,
- jonas@southpole.se, stefan.kristiansson@saunalahti.fi, shorne@gmail.com,
- dalias@libc.org, glaubitz@physik.fu-berlin.de, pjw@kernel.org,
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
- linux@armlinux.org.uk, vgupta@kernel.org, monstr@monstr.eu, chris@zankel.net,
- jcmvbkbc@gmail.com, will@kernel.org, aneesh.kumar@kernel.org,
- npiggin@gmail.com, peterz@infradead.org, davem@davemloft.net,
- andreas@gaisler.com, richard.henderson@linaro.org, mattst88@gmail.com,
- linmag7@gmail.com, catalin.marinas@arm.com, mark.rutland@arm.com,
- chenhuacai@kernel.org, kernel@xen0n.name, tsbogend@alpha.franken.de,
- James.Bottomley@HansenPartnership.com, deller@gmx.de, maddy@linux.ibm.com,
- mpe@ellerman.id.au, chleroy@kernel.org, hca@linux.ibm.com, gor@linux.ibm.com,
- agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com,
- richard@nod.at, anton.ivanov@cambridgegreys.com, johannes@sipsolutions.net,
- tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com,
- x86@kernel.org, hpa@zytor.com, arnd@arndb.de, vbabka@kernel.org,
- rppt@kernel.org, surenb@google.com, mhocko@suse.com, jgg@ziepe.ca,
- jhubbard@nvidia.com, peterx@redhat.com, ysato@users.sourceforge.jp,
- shakeel.butt@linux.dev, corbet@lwn.net, rdunlap@infradead.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-csky@vger.kernel.org,
- linux-hexagon@vger.kernel.org, linux-m68k@lists.linux-m68k.org,
- linux-openrisc@vger.kernel.org, linux-sh@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-snps-arc@lists.infradead.org,
- linux-arch@vger.kernel.org, sparclinux@vger.kernel.org,
- linux-alpha@vger.kernel.org, loongarch@lists.linux.dev,
- linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, linux-s390@vger.kernel.org,
- linux-um@lists.infradead.org, hughd@google.com, qi.zheng@linux.dev,
- linux-doc@vger.kernel.org, gerg@linux-m68k.org
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <broonie@kernel.org>, <linux-spi@vger.kernel.org>
+Cc: <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+        <pjw@kernel.org>, <samuel.holland@sifive.com>,
+        <william.zhang@broadcom.com>, <kursad.oney@broadcom.com>,
+        <jonas.gorski@gmail.com>, <bcm-kernel-feedback-list@broadcom.com>,
+        <anand.gore@broadcom.com>, <florian.fainelli@broadcom.com>,
+        <rafal@milecki.pl>, <linux-arm-kernel@lists.infradead.org>,
+        <sven@kernel.org>, <j@jannau.net>, <neal@gompa.dev>,
+        <asahi@lists.linux.dev>, <ryan.wanner@microchip.com>,
+        <nicolas.ferre@microchip.com>, <alexandre.belloni@bootlin.com>,
+        <claudiu.beznea@tuxon.dev>
+Subject: =?UTF-8?B?W1BBVENIIDMvNV0gc3BpOiBiY21iY2EtaHNzcGk6IGZpeCBkaXZpc2lvbiBieSB6ZXJvIGZvciBkZXZpY2VzIHdpdGhvdXQgYSBtYXggc3BlZWQ=?=
+X-MAIL: mse-fl2.zte.com.cn 6A6FluYY058574
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Fri, 06 Nov 2026 23:48:05 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6AEDF6B5.003/4jLk9163Hpz5B12l
+X-Bad-Reply: References and In-Reply-To but no 'Re:' in Subject.
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261106_074808_091982_80C59944 
+X-CRM114-Status: UNSURE (   5.92  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-Mailman-Approved-At: Tue, 01 Dec 2026 12:46:00 -0800
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,61 +87,48 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-This series was applied to riscv/linux.git (fixes)
-by Andrew Morton <akpm@linux-foundation.org>:
+A SPI device whose max_speed_hz is zero (no spi-max-frequency property,
+or created through the spidev sysfs new_device interface without a
+speed) leaves the transfer speed at zero.  spi_setup() would only clamp
+it if host->max_speed_hz was set, which this driver does not do, so
+bcmbca_hsspi_set_clk() divides by zero in DIV_ROUND_UP().
 
-On Fri, 25 Sep 2026 21:09:35 +0100 you wrote:
-> The majority of architectures in the kernel defer page table freeing until
-> an RCU grace period has elapsed, this series converts all remaining
-> architectures to do so too and eliminates CONFIG_MMU_GATHER_RCU_TABLE_FREE
-> altogether.
-> 
-> This is important because it enables safe lockless page table walking under
-> RCU alone.
-> 
-> [...]
+On arm64 the division returns zero instead of trapping: the inner
+DIV_ROUND_UP() yields zero, which is then used as the divisor of the
+outer one, so the clock control register is programmed with a
+meaningless value.
 
-Here is the summary with links:
-  - [v5,01/12] mm/khugepaged: deposit a newly allocated page table on collapse
-    https://git.kernel.org/riscv/c/eb823057e092
-  - [v5,02/12] mm: enable MMU_GATHER_RCU_TABLE_FREE for most 2-level architectures
-    https://git.kernel.org/riscv/c/d22254fd57f0
-  - [v5,03/12] mm: enable MMU_GATHER_RCU_TABLE_FREE for MMU riscv
-    https://git.kernel.org/riscv/c/5ae75414416f
-  - [v5,04/12] mm: enable MMU_GATHER_RCU_TABLE_FREE for MMU arm
-    https://git.kernel.org/riscv/c/8e645d98fb78
-  - [v5,05/12] mm: enable MMU_GATHER_RCU_TABLE_FREE for arc, microblaze, xtensa
-    https://git.kernel.org/riscv/c/799bd3c4be5f
-  - [v5,06/12] mm: enable MMU_GATHER_RCU_TABLE_FREE for sparc64
-    https://git.kernel.org/riscv/c/461a24a81215
-  - [v5,07/12] mm: enable MMU_GATHER_RCU_TABLE_FREE for m68k-coldfire
-    https://git.kernel.org/riscv/c/ccdaaf591664
-  - [v5,08/12] mm: enable MMU_GATHER_RCU_TABLE_FREE for sh-X2
-    https://git.kernel.org/riscv/c/a72df945113a
-  - [v5,09/12] mm: enable MMU_GATHER_RCU_TABLE_FREE for m68k-motorola
-    https://git.kernel.org/riscv/c/0f5cbeebe00e
-  - [v5,10/12] mm: enable MMU_GATHER_RCU_TABLE_FREE for sparc32
-    https://git.kernel.org/riscv/c/35dd856770f3
-  - [v5,11/12] mm: userland pgtable freeing is RCU-safe now, remove leftover bits
-    https://git.kernel.org/riscv/c/35e340a47888
-  - [v5,12/12] mm: change the contract for free_pgtables(), update docs
-    https://git.kernel.org/riscv/c/a5c0a39d0e57
+Clamp the requested rate to 1 Hz before computing the divider.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Fixes: a38a2233f23b ("spi: bcmbca-hsspi: Add driver for newer HSSPI controller")
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 
+---
 
+diff --git a/drivers/spi/spi-bcmbca-hsspi.c b/drivers/spi/spi-bcmbca-hsspi.c
+index 8c01475886e8..84015110557a 100644
+--- a/drivers/spi/spi-bcmbca-hsspi.c
++++ b/drivers/spi/spi-bcmbca-hsspi.c
+@@ -196,6 +196,9 @@ static void bcmbca_hsspi_set_clk(struct bcmbca_hsspi *bs,
+ 	unsigned int profile = spi_get_chipselect(spi, 0);
+ 	u32 reg;
+ 
++	/* A device with max_speed_hz == 0 must not divide by zero */
++	hz = max_t(int, hz, 1);
++
+ 	reg = DIV_ROUND_UP(2048, DIV_ROUND_UP(bs->speed_hz, hz));
+ 	__raw_writel(CLK_CTRL_ACCUM_RST_ON_LOOP | reg,
+ 		     bs->regs + HSSPI_PROFILE_CLK_CTRL_REG(profile));
 
 _______________________________________________
 linux-riscv mailing list
