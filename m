@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89C6606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A27606A32E
 	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 20:46:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g9oL0JAh;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=AH+yVWWd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ckbz8MK7;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=pIpKOh1u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,76 +14,76 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:In-Reply-To:Message-Id:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=C/2pGHnwg8SjheXlGym+zYk5MDv41Ba1AvRKtOVkxe4=; b=g9oL0JAhhGLy/6LTuVMPmFO7Jn
-	1noXSHi9YOYVRwwW/5/AfRRSS6o5yCWdJw0MXezMzeGl+lYINOOzJCoeXD/dW4VrZlSCzWfDs/jTT
-	ZNjzHCMEZZUbLo3e5Z6Tl4RYWJOg6UG6at3U/JUri5Xz8l6pH2wcLsYIJHoL4wqGdkjkuHGYhMh+D
-	TXtvosHe+C2BjnyWMJcKV6MAx4OrRcmEDy2XCdy2hYTZExYotrFlw+mKjO1gH0OkN7ANJAqfo3suQ
-	nRV6MTlYx5QlIIk65bydm6g5qQYmzLikY58V880CuTM5slm8KhroeyEGzqSp5TeqcH9HDnl9E8VYK
-	kXcyso/A==;
+	bh=C/2pGHnwg8SjheXlGym+zYk5MDv41Ba1AvRKtOVkxe4=; b=Ckbz8MK7couP2C4cB0RmtDRheT
+	+eS/JWPrFV+2dlEUzEk+4hozKO47k0tFN7xl+ehNYxf3kMIdvoK4g8VX6VAj7QVF1FacLbL1YvvlN
+	valg8C4M3Pfd1/k2pog3Nz8LMvW35mNFDVUofamWLFHONRg/vkbuhS+jb9Xr9uL6F1gO65VeEz142
+	KeGNa4zxgx0P2JgDvclF8cE128CsYaJiShTBPU/bOE9kcqNMshUaNu5umyTAozDXoM4zmsM5h28Nz
+	rNlhf+MjLlBO2ZD4lpfFmC9DiehSSc27DJ9N1WyEjR0mx+GeEQ3VgBBk8v68kWoYNlYQ1EmiAnoV7
+	estDk3NA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUkB-00000009PLt-3k26;
-	Tue, 01 Dec 2026 20:46:31 +0000
-Received: from mxhk.zte.com.cn ([160.30.148.34])
+	id 1xYUkA-00000009PIK-2cWT;
+	Tue, 01 Dec 2026 20:46:30 +0000
+Received: from mxhk.zte.com.cn ([160.30.148.35])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xS8Pl-0000000FZVn-2rY3
+	id 1xRoFP-0000000CJNm-3rAa
 	for linux-riscv@lists.infradead.org;
-	Sat, 14 Nov 2026 07:43:14 +0000
+	Fri, 13 Nov 2026 10:11:10 +0000
 Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jRR1j64d4z5B101;
-	Sat, 14 Nov 2026 15:43:05 +0800 (CST)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jQtLr2kdfz8Xrrn;
+	Fri, 13 Nov 2026 18:11:00 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1794642185;
+	s=z202610; t=1794564660;
 	bh=eK5E2C1gB1pbXLRVgMuMbHXe4380hqcm/+aZjqAUdl0=;
 	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=AH+yVWWdJ6w/SbePkeywVfYvchCHBcQcrIiG8PZZjhfWh4955upKMBMQb1CMpPlzS
-	 TEwvb9vcO2QxQBVMPH5jPox2yB1rLsgodo6o8/WC8mwqwnJ++clixbCm26XxyvKQKN
-	 ka0Mbn4M/OZS0GicVVmCmuRQKTO64XJzNcs+4/fxub1zCypoViIzNM9BxLs4a2+fHa
-	 iYJ89mFWjQFrYcI3z+ocNUQiZJcHhAzEUVrGA5X1yzCl1XciHvjvfYgz8dwrCtoTCW
-	 0EgTaO6NNyN4050LGio3DH8qkDbMICNAyF3yayvHMbks5HtRJBiUoJccxNS2s1jWEe
-	 xRlotjvs5cF4Q==
+	b=pIpKOh1u5g0+gpiHRcOhpWuKVi333IXQ4xHcqka0rxaeCtuO7fTi/DmSQBIYQ/+o0
+	 PoGAGjP8gFNWXnM+OORZOI4ObPnyP69I7HRku76k93H1okaNqjY0IRzN2dP8DJq+qM
+	 5NU7PK2QWxPqKzktvh5GLTTV7wAKTK/1lzBHhX/n8x8yxm4R58DeK32JTIiKfAfDrE
+	 Xx+9aDUBMDcDP41U3FJ0EAJLj3lp64Q/YxaDHRXjXr8cBhqzrQTlou8rNG8wtJ6Q0E
+	 FEzAaHOkndzP5dK58Ti90WEyrA949IGNuSRkhdZj48oFBhtUh40FOVr9iJkT/rCgUo
+	 V9+Jv71AhqeZQ==
 Received: (from root@localhost)
-	by mse-fl2.zte.com.cn id 6AE7h334003342;
-	Sat, 14 Nov 2026 15:43:03 +0800 (+08)
+	by mse-fl2.zte.com.cn id 6ADAAvtF073344;
+	Fri, 13 Nov 2026 18:10:57 +0800 (+08)
 	(envelope-from lv.yating@zte.com.cn)
-Message-Id: <202611140743.6AE7h334003342@mse-fl2.zte.com.cn>
-Received: from szxl2zmapp06.zte.com.cn ([10.1.32.108])
-	by mse-fl1.zte.com.cn with SMTP id 6AE7Dmie086109;
-	Sat, 14 Nov 2026 15:13:48 +0800 (+08)
+Message-Id: <202611131010.6ADAAvtF073344@mse-fl2.zte.com.cn>
+Received: from szxlzmapp04.zte.com.cn ([10.5.231.166])
+	by mse-fl2.zte.com.cn with SMTP id 6AD9YFRU030801;
+	Fri, 13 Nov 2026 17:34:15 +0800 (+08)
 	(envelope-from lv.yating@zte.com.cn)
 Received: from mapi (szxl2zmapp07[null])
 	by mapi (Zmail) with MAPI id mid16;
-	Sat, 14 Nov 2026 15:13:50 +0800 (CST)
-X-Zmail-TransId: 2b096af80a2ebc8-65afa
+	Fri, 13 Nov 2026 17:34:17 +0800 (CST)
+X-Zmail-TransId: 2b096af6d999f74-b564f
 X-Mailer: Zmail v1.0
 In-Reply-To: <20261113171814934o6LPuMlJany05GJxxk6Er@zte.com.cn>
 References: 20261113171814934o6LPuMlJany05GJxxk6Er@zte.com.cn
-Date: Sat, 14 Nov 2026 15:13:50 +0800 (CST)
+Date: Fri, 13 Nov 2026 17:34:17 +0800 (CST)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 From: <lv.yating@zte.com.cn>
-To: <pjw@kernel.org>, <palmer@dabbelt.com>, <aou@eecs.berkeley.edu>,
-        <alex@ghiti.fr>
-Cc: <linux-riscv@lists.infradead.org>, <liu.qingtao2@zte.com.cn>,
-        <he.yilin@zte.com.cn>, <zhang.cheng35@zte.com.cn>,
-        <ye.zhihao1@zte.com.cn>, <liu.xuemei1@zte.com.cn>,
-        <hu.shengming@zte.com.cn>
+To: <lv.yating@zte.com.cn>
+Cc: <pjw@kernel.org>, <palmer@dabbelt.com>, <aou@eecs.berkeley.edu>,
+        <alex@ghiti.fr>, <linux-riscv@lists.infradead.org>,
+        <liu.qingtao2@zte.com.cn>, <he.yilin@zte.com.cn>,
+        <zhang.cheng35@zte.com.cn>, <ye.zhihao1@zte.com.cn>,
+        <liu.xuemei1@zte.com.cn>, <hu.shengming@zte.com.cn>
 Subject: =?UTF-8?B?W1BBVENIIDIvMl0gcmlzY3Y6IGh3cHJvYmU6IEFkZCBMZWFwUmlzZSB2ZW5kb3IgZXh0ZW5zaW9uIGZyYW1ld29yawogc3VwcG9ydA==?=
-X-MAIL: mse-fl2.zte.com.cn 6AE7h334003342
+X-MAIL: mse-fl2.zte.com.cn 6ADAAvtF073344
 X-MSS: AUDITRELEASE@mse-fl2.zte.com.cn
 X-TLS: YES
 X-ENVELOPE-SENDER: lv.yating@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Sat, 14 Nov 2026 15:43:05 +0800
+X-SOURCE-IP: 10.5.228.133 unknown Fri, 13 Nov 2026 18:11:00 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6AF81109.002/4jRR1j64d4z5B101
+X-Fangmail-MID-QID: 6AF6E234.000/4jQtLr2kdfz8Xrrn
 X-Bad-Reply: References and In-Reply-To but no 'Re:' in Subject.
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261113_234310_243246_7C8F7CF1 
-X-CRM114-Status: GOOD (  17.28  )
+X-CRM114-CacheID: sfid-20261113_021108_601718_4888B127 
+X-CRM114-Status: GOOD (  17.65  )
 X-Spam-Score: -2.1 (--)
 X-Mailman-Approved-At: Tue, 01 Dec 2026 12:45:58 -0800
 X-BeenThere: linux-riscv@lists.infradead.org
