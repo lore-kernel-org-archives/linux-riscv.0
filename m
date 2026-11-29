@@ -2,77 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CF8606A329
-	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 14:22:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48EF4606A327
+	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 14:23:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NUEsGmMu;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MWMqvEZM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wVAtAk1R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:Subject:Date:From:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=n+q5H5lj6Sr0EkstDaTQ4GMd2BQgNshloXqH4vZ8Atc=; b=NUEsGmMuPMJBLd4ueDGeXzUXrz
-	5Y3PlPFG/R+bf0skmbivakuoRZuv1h6M2GbUenU0dfG0UpdBYeLWZbFB4ZEDNMSyEcON4yY6tfsGn
-	pmGWiH10o2I0LYgmFaBC5OH5WeCXcAx+qWVly+2mFeDixxfmiGlzxw8r38J7KIrvv0J6nB76xqQPo
-	dPpsbyzgBaBQRNiW1t+pysrKS9VVg+5QOSgPIGzSiOZ2vGeofNubiDhFtIzm1rVFacegrUQPgRAsG
-	sTfmPoi2uUMnOvM+2+8/BG9CICNbIm8xLL8QQ2I9w/o9eqpEpVTK6VNqxfpq1rYXiuGFVX+5GvAUF
-	cW3CBmnQ==;
+	bh=f3cdpvMXjzDjNRLGC1/ONOgGylPwrFpUrkr05mehfdM=; b=wVAtAk1RV3tyBI6uYco65AJ5Tk
+	wfATA671GNfq30m92KAyJmCJUg2uOI8KYylHJ+N/zAVsCQ1CGpc7nC7ZcKLHte0cCKUyIgj0u3G7J
+	0RLi5KKkydOxQSvF2uO/bpho3iB4Lyd7nVtK/CoojZR4YMSlxOjGD4cvTt1kAclx0bKHq+wZgg1Sf
+	7oAD5GK22dWlxylUq5Ibcxzz1pSdN7GUi3w/HD8hzMzjugZeY6Y3mmHqqFke3pclOXY9MfuTB/rWR
+	x/acVeB2KxVdDS9vXb/k4801+WbjTwuhOgGNgdHJhgdrTHZeuiwcre5tVcaTVWfOEr/9fPzjUX+iu
+	5oyP9XrQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXfmx-000000026q2-0Pw3;
-	Sun, 29 Nov 2026 14:21:59 +0000
-Received: from out162-62-57-87.mail.qq.com ([162.62.57.87])
+	id 1xXfoV-0000000273e-1xsN;
+	Sun, 29 Nov 2026 14:23:35 +0000
+Received: from smtp21.cstnet.cn ([159.226.251.21] helo=cstnet.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXfmt-000000026pX-2t7L
-	for linux-riscv@lists.infradead.org;
-	Sun, 29 Nov 2026 14:21:57 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795962111; bh=6I82Ah9mK5PR+dKWI5ovpRsrJW5+Hu803iVOeCTFscI=;
-	h=From:Date:Subject:To:Cc;
-	b=MWMqvEZMa8qS5/cIPilXW++TmviCdgyrp9hRBj+LGUKV+gy/YJd1R//mkuUMa9Hmf
-	 hKk1k7YzSFQOOa04ybLcX71GpLMadlmxFNBgnkpd8f2rGBVhbiWrP6Npo2M39DQdSS
-	 9Ab6XrSTk83GlDrlbRYWP1Ehl/tC0tA4YKgIwWjM=
-Received: from [127.0.1.1] ([5.195.0.150])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
-X-QQ-mid: xmsmtpt1795962048to5xf579o
-Message-ID: <tencent_202F54A564BD43D13D24892EA0133020D806@qq.com>
-X-QQ-XMAILINFO: MqG4KXyEKpQyEFOhqMQwYHKOvMHMCQi4LgLwq1nB6XGFxn9B0QkrogNUSVAtyH
-	 gG84bHpV0bUdKkO+b1J2zk+ATMf9S+bc2e1dXua8Z0MyCiB55WnBl3cUbpfMMMzKpj0g61yqkklB
-	 hDhultIcjt2Id4LVoPXmgk07n04hiIv4w3WKzAmqzAdbJdNR4M6goOIsQO4NPsIeg/PKR0Y6Xejp
-	 S0jt8nGN917/G58sI58bMsdNuJfKnRN0PH2fF0ShZ9sPIc+OFqWua9+DusVzRYyBigm0rTtmla5F
-	 6yfTNRg88MPidHNJ48THugxTJJAG1sWn7F4U11bia4GuKlCSrspcQ5f6yHy6BB+YOVULjRDDIXdK
-	 5rZbYi9bj4nUQ2Bb/Vuf1iqiVIDseSeu7Kld/7mDpxdtL1U9Hw77riX8p2J6UAyJI6x1N9+1diKu
-	 B+hu3eqi2W/lQa6VABs+5AbY4y0GRaNH/zYvWdbhOlycaZgPkHuUOZTCNHK1lIE8wEzliQhRz5gD
-	 7SGpfZ9PT99/qfKTr8s8bhlD+75y0fkE3KW5bE8fvrR0PSY2Xqn8ijcky8BvQWpM2zsjscYpvCMv
-	 CJTBUjK/Q8eUMQO2KkaBoBk9PIsEdgIVrNzkjmdNQeMAcQg9yxZdfEV+Z8s4bAKxX3R8AHJUaHyR
-	 YjHOyCvH/AngGJu0tKcOg5w+nr9oI4X8ahTcHm6+WH3/3xgdj13v9pfWHvQw6wpe53f9sAWTMwdo
-	 Gf8kG6qxHkClkBxqy1r3J7gtTH8c9MCUseYfHaNQfpentRp05l0wO/EzC0Gyyzvrs4CC1uCK+WKx
-	 n91mVZPH3Wc1wrx1ErwDN9uWJ5WrjcBg9vpm3crTS27GeoZ6PURPO7sDEMPDb2+uKSvuOiAcVTJZ
-	 49GI5llhSdbdI1mo7tOfL4QyF9nUcYf03W3BhWDfgs5uvxHj2nf6EtDVEmKzQmqY2o5YQUtCaChq
-	 vQaHbbs4gehwYlVwukpXe5Edmj/bjlDnG5c1+oDjM+PJCDP6wmzxm6FzeIn2V/mwSNREFu62yr+v
-	 tSOcCuYYgRtQRs8S2BbBzEqVhdjz5lQXNaiN+pTNM54a4yHWKlq0k+zHD+R0lfkKM74sng3922w0
-	 JZtpA2
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Jiawen Liu <1298662399@qq.com>
-Date: Sun, 29 Nov 2026 16:49:59 +0400
-Subject: [PATCH] i2c: microchip-corei2c: remove clients before disabling clock
-To: Conor Dooley <conor.dooley@microchip.com>,
- Daire McNamara <daire.mcnamara@microchip.com>,
- Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-riscv@lists.infradead.org, linux-i2c@vger.kernel.org,
- linux-kernel@vger.kernel.org
+	id 1xXfoQ-0000000270T-2ZcE;
+	Sun, 29 Nov 2026 14:23:34 +0000
+Received: from k3-03 (unknown [159.226.43.8])
+	by APP-01 (Coremail) with SMTP id qwCowACnzvhNNQxromD3AQ--.42652S2;
+	Sun, 29 Nov 2026 22:23:10 +0800 (CST)
+From: Tan Chi <tanchi25@mails.ucas.ac.cn>
+To: anup@brainfault.org
+Cc: atish.patra@linux.dev,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	Tan Chi <tanchi25@mails.ucas.ac.cn>
+Subject: [RFC PATCH 0/3] KVM: riscv: Reclaim unused G-stage page tables
+Date: Sun, 29 Nov 2026 22:22:49 +0800
+Message-ID: <20261129142252.171879-1-tanchi25@mails.ucas.ac.cn>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OQ-MSGID: <5920de06b81a7d3a05dc.1.20261129142048335570@1298662399.qq.com>
+X-CM-TRANSID: qwCowACnzvhNNQxromD3AQ--.42652S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxWFy8AFW3Zw45CryUCr17Wrg_yoW5KrWrpF
+	WfGryaqws8tryfCrsrJw4qvr1rC3yrGrW5Jr13G3WkZ3ZxCw1jvryUKryxXFy5JrykJF1j
+	qr4qqas8uw4kCwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPj14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
+	JVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
+	CE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
+	648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67
+	AK6ry5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAF
+	wI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc4
+	0Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AK
+	xVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr
+	1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjfUYXdjDUUU
+	U
+X-CM-SenderInfo: pwdquxrlsvqzpdlo2hpxfd2hldfou0/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_062156_271166_260DFF5A 
-X-CRM114-Status: UNSURE (   9.05  )
+X-CRM114-CacheID: sfid-20261129_062331_108301_F700F831 
+X-CRM114-Status: UNSURE (   9.93  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.8 (-)
+X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,44 +83,113 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mchp_corei2c_remove() disables the controller clock before removing the
-adapter. Adapter deletion synchronously invokes bound client remove
-callbacks, and those callbacks can issue transfers through their existing
-client handle.
+The current G-stage unmap implementation retains unused page tables
+until the VM is destroyed.
 
-Keep the controller clock enabled while clients are removed, and disable
-it after client teardown has completed.
+This series introduces a recursive page table walker, similar to the
+arm64 stage-2 page table walker, as a basis for reclaiming unused
+G-stage page tables.
 
-Fixes: 64a6f1c4987e ("i2c: add support for microchip fpga i2c controllers")
-Signed-off-by: Jiawen Liu <1298662399@qq.com>
----
- drivers/i2c/busses/i2c-microchip-corei2c.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Different reclamation policies are used depending on the unmap context:
 
-diff --git a/drivers/i2c/busses/i2c-microchip-corei2c.c b/drivers/i2c/busses/i2c-microchip-corei2c.c
-index e5fa28f20228c..7e772893f4a4b 100644
---- a/drivers/i2c/busses/i2c-microchip-corei2c.c
-+++ b/drivers/i2c/busses/i2c-microchip-corei2c.c
-@@ -620,8 +620,8 @@ static void mchp_corei2c_remove(struct platform_device *pdev)
- {
- 	struct mchp_corei2c_dev *idev = platform_get_drvdata(pdev);
- 
--	clk_disable_unprepare(idev->i2c_clk);
- 	i2c_del_adapter(&idev->adapter);
-+	clk_disable_unprepare(idev->i2c_clk);
- }
- 
- static const struct of_device_id mchp_corei2c_of_match[] = {
+- Memslot removal: reclaim fully covered page tables that are empty
+  after unmapping.
+- MMU notifier invalidation: reclaim fully covered page tables that
+  were already empty before unmapping.
+- I/O unmapping: keep the existing behavior, as the current use case
+  only unmaps individual IMSIC pages.
+
+A similar selective reclamation approach has been proposed for the
+x86 TDP MMU [1].
+
+Testing
+=======
+
+Tests were performed on a RISC-V KVM host running under QEMU TCG
+with 2 vCPUs and 2 GiB of memory.
+
+Performance
+-----------
+
+Each memslot_perf_test subtest was run in three interleaved
+baseline/patched pairs with the slot limit set to 32.
+
+The following table shows the mean time per iteration and the
+range of individual paired percentage changes.
+
+    Test                  Before       After    Change      Range
+    ----------------------------------------------------------------------
+    Map                 15.710 s    16.338 s    +4.00%   -2.32% to  +8.47%
+    Single-page unmap   11.664 s    12.006 s    +2.93%   -4.16% to  +8.04%
+    Chunked unmap       45.990 ms   45.299 ms   -1.50%   -2.37% to  -1.01%
+    Move active         15.414 ms   15.186 ms   -1.48%   -6.86% to  +1.50%
+    Move inactive       13.599 ms   12.688 ms   -6.70%  -12.57% to  -2.70%
+    RW                 169.537 s   172.291 s    +1.62%   -3.76% to  +5.73%
+
+Positive values indicate increased execution time. The RW subtest
+completed one iteration per run.
+
+Page table reclamation and the additional TLB synchronization
+required before freeing detached page tables introduce overhead
+that may affect performance in some workloads.
+
+Memory reclamation
+------------------
+
+With one 4 KiB mapping per 2 MiB of GPA space, memslot removal reduced
+G-stage page table memory usage from 2084 KiB to 32 KiB for a 1 GiB
+memslot, and from 16448 KiB to 32 KiB for an 8 GiB memslot.
+
+For a 1 GiB sparse mapping repeatedly invalidated and accessed again,
+the remaining page table memory usage was:
+
+    Hot region      Before       After    Reduction
+    ------------------------------------------------
+    10%            2084 KiB     240 KiB       88.5%
+    50%            2084 KiB    1060 KiB       49.1%
+    90%            2084 KiB    1876 KiB       10.0%
+
+Memory usage was measured with additional G-stage page table accounting.
+
+RFC notes
+------------------
+
+The mean single-page unmap time increased, although the results
+varied across runs. Obtaining consistent performance results under
+QEMU TCG has been difficult. I will try to address this issue in
+the next revision.
+
+To mitigate the single-page unmap overhead, the current implementation
+retains a separate leaf lookup path in kvm_riscv_gstage_unmap_range().
+Suggestions on reducing this overhead while sharing the recursive
+walker would be appreciated.
+
+Feedback on the reclamation policies and other aspects of the design
+is also very welcome.
+
+[1] https://lore.kernel.org/kvm/apVOV56MX4p4anIM@192.168.1.215/
+
+Tan Chi (3):
+  KVM: riscv: Introduce a recursive G-stage unmap walker
+  KVM: riscv: Reclaim G-stage page tables on memslot removal
+  KVM: riscv: Selectively reclaim G-stage page tables on invalidation
+
+ arch/riscv/include/asm/kvm_gstage.h |  14 ++-
+ arch/riscv/kvm/gstage.c             | 180 ++++++++++++++++++++++++----
+ arch/riscv/kvm/mmu.c                |   8 +-
+ 3 files changed, 174 insertions(+), 28 deletions(-)
+
+
+base-commit: bc069e58fa1c1da46f7601840f2079a381370893
 -- 
-2.34.1
+2.53.0
 
 
 _______________________________________________
