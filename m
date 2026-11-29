@@ -2,87 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814FE606A32C
-	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 15:42:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B4D606A31C
+	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 19:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wDwXDXko;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IwlK2/gz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jTzvUuGE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=alliedtelesis.co.nz header.i=@alliedtelesis.co.nz header.a=rsa-sha256 header.s=mail181024 header.b=o8dEP0kp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-ID:In-Reply-To:
+	References:Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6cGefC9x7K0cfY4CVCxd60q1kcx7I66O4xTGcsLtoZc=; b=wDwXDXkog2UbDnefu0ueOitmFA
-	USmOzXJgjSHBB/vKOO0LjUEEZhRg508ONUhvxkUF4wYev1MDEvO9WmlZOJes2no7JLMy6oo56SqQP
-	XXrMZgAxbMCxgdJ0khkeSDIscwak35GZkLbtaYTrRJF0v+daaF2Hod3ZDcIXo1yKG1ue/HvXyuws1
-	mPlxYfzX5RX6GVx794h3wLzgrdrnkZjNsjHdr8SQHJDHeDwv332T5Hs6KL71qGDudPjrGqctM80rn
-	4gPVD2YjCNOsxgsnn7jNWe3kycuGnP308sHgdPT7doNjjVVZraz03qH6jm3LH7F4Q3PF0Bfao8bC8
-	WGillcWw==;
+	bh=7kV6X7hfD5jXbargcEcgvSxgkVpYQpd7/zW/2gopAxw=; b=jTzvUuGEXQBxCx6shUwPPjqD5H
+	aVKXQ108uoj8LlWQg8WW9lwau0ITNZmlROt/qqfEj5H/xFIzNW3e+IBl/pC9py0uc+aZ1E80IW2Cr
+	8B/o3Jf8ZJGk8dn/dUAAZWV/+J5UeEikuVzOyfrIXIgyB2Rko3dyvlv6bu01oEjSPeVNWhneCM+GI
+	gjanqQGam3g8Xd747BLlxccwXb4NIJoxXIbAKbu8wLh6oLdmALzWN/+m6THLL7AfoZEJJ+YzDfF1U
+	NDkW0m1bszXxmqoJYHrTs5O/LhHJHY7SarBmzH6yHYoO4iGPYKLgEJuHI/NM0m6o9tXZZYN81B9Q9
+	KZlz1Ifw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXh2N-00000002CHQ-26az;
-	Sun, 29 Nov 2026 15:41:59 +0000
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+	id 1xXkzL-00000002QWi-2Qrx;
+	Sun, 29 Nov 2026 19:55:07 +0000
+Received: from gate2.alliedtelesis.co.nz ([2001:df5:b000:5::4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXh2J-00000002CGo-3sJZ
+	id 1xXkzI-00000002QV8-3lOh
 	for linux-riscv@lists.infradead.org;
-	Sun, 29 Nov 2026 15:41:58 +0000
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 415BE2007BB;
-	Sun, 29 Nov 2026 16:41:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795966913;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MKBbEhGcVL8LkAXEpCR3zTnanF2sn642D8jhkcIuN78=;
-	b=IwlK2/gz+w3qCKNU75v4NdpVEprkXUB3tzXJr0x/bQtHYoVGkFxSmOR/YpuOGzFsDjsWnr
-	A5/zd8DWd+ldMO7GbbEmehWqu/ASbHnZ6dgXhnOR9dECK3CBdblyoJWmg1AFi758hq5zfk
-	IbuARR6irHaXZqOxE1dhs5z5wBLnAX4xO0khePOTOdykA0GO6ihrYkkGBpAVaWmmstY2Kh
-	PwXFRFsWYrnr+xYpTZXVF1HMxkInTEhMpjqXCYBO5epkDWJmQs7yeaRv3a98UPQogRzW5Z
-	FMXdb3T4M4ghnnowi1ecd5BiZj8CYUQw1y3MP0q79KvPXnX/0A0ADlqvjUmA4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795966913;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MKBbEhGcVL8LkAXEpCR3zTnanF2sn642D8jhkcIuN78=;
-	b=YkG/68hL+1zu4K6htmzw2YuF8Yq6DsJEgLxmUxl4Qq6aqsMSdDpKJW7dmyELwvoXJsaEnJ
-	TZZ0FLmLmdUGBwUmSvh4v8wmD0BGibAUtaGe7/EXHvX9PWMh5FVLmEGXkylSTR2xVRuv/H
-	KAZvrlrtSbjnw+QHz18ppeKzdmGlosEF+W2xhkQSy3DgZv9hqPMQkXcnFs7Fd6zXk23cmr
-	ofJnA3GByD087CYUjAZmL0rLo3SoOja0ZfYGLZ3JfC6snnPT1sAFmtY6Keom84bk6EAb8u
-	4fi//a62WGxOwoW7OpoH0ovDkCKC46qAWw+1D0FIlME6DXbd0Vv90K8RCRccZQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795966913; a=rsa-sha256;
-	cv=none;
-	b=L1MMUH5LIlJ13DpQVvQ5CY/c52K4cPVM+wnkl+46TflrXbJj+bTuZC0LaJEEj1UQQ5aarj
-	E7DI/nWgFMUAV1J/tqIGie+n+zABODCoKl1clt4YCOTA341ehhZMwtbDX9zDNpYrk7QqOk
-	tOWtaehleUQyKwbBsIHofSNq7tHc6+nihHyTbkLDocqU8maU25qivS3wyzKn9Kegp2uYzb
-	SBXyBRpmS1edBW80fjBawoVluBsoJcyGMVwRR/NvX+2hWrrOlElN3dcroq43nYajBRUNRn
-	pQnDn/iPCFAuDWJcutWntuMJ5oFjzyZTsIqxpgzU9Fkx4FcAt4KQS76RNBYN5w==
-Date: Sun, 29 Nov 2026 16:41:53 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Liu Changjie <liucj1228@outlook.com>
-Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, Yixun Lan <dlan@kernel.org>
-Subject: Re: [PATCH can-next v1 3/3] can: flexcan: add support for SpacemiT
- K1 CAN0
-Message-ID: <20261129-righteous-faithful-dodo-3b33c8-mkl@pengutronix.de>
-References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
- <CH5PR19MB997156A567322673077A739563AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+	Sun, 29 Nov 2026 19:55:06 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alliedtelesis.co.nz;
+	s=mail181024; t=1795982091;
+	bh=XyxU8rnsRTziLXeqmndNaFLkvFp9fECpX3JgjxUrIWM=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To:From;
+	b=o8dEP0kpD/DQ1FxNSJA+mvnVZWWHYm8sVGQXVPhsBJBgO1c9+jwFllIymrg03pxX2
+	 8M/qrKM91pNHScKWdfVdDdSOWU3aQPyRWsO/1ez3q2us/0D7CVdAFnI2GgTG36Rsdb
+	 qlBjHxma4h0ljQfzLruGFOiZCA+aVthNnDYXk5zoQ5jeZZuYbMHiOUARLsWP3lEaoI
+	 pTir583xCTPP+sXp4bH9ijG4KAOFn4CurP+srf2rYqRPzGe2k5228XgaPC1RnwRjY4
+	 H9FFkh6AiyVEG0IHt8psShjgGCtrziGroTUNicEtl/u8Q1fRaxoegFFCc97vu79f0Y
+	 RidKdtMQbnKmw==
+Received: from svr-chch-seg1.atlnz.lc (mmarshal3.atlnz.lc [10.32.18.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by gate2.alliedtelesis.co.nz (Postfix) with ESMTPS id 3A87F2C056D;
+	Mon, 30 Nov 2026 08:54:51 +1300 (NZDT)
+Received: from svr-chch-ex2.atlnz.lc (Not Verified[2001:df5:b000:bc8::76]) by svr-chch-seg1.atlnz.lc with Trustwave SEG (v8,2,6,11305)
+	id <B6b0c830a0000>; Mon, 30 Nov 2026 08:54:50 +1300
+Received: from svr-chch-ex2.atlnz.lc (2001:df5:b000:bc8::76) by
+ svr-chch-ex2.atlnz.lc (2001:df5:b000:bc8::76) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 08:54:50 +1300
+Received: from svr-chch-ex2.atlnz.lc ([fe80::a9eb:c9b7:8b52:9567]) by
+ svr-chch-ex2.atlnz.lc ([fe80::a9eb:c9b7:8b52:9567%15]) with mapi id
+ 15.02.2562.057; Mon, 30 Nov 2026 08:54:50 +1300
+From: Chris Packham <Chris.Packham@alliedtelesis.co.nz>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, Mark Brown
+	<broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>, Feng Chen
+	<feng.chen@amlogic.com>, Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu
+	<han.xu@nxp.com>, Conor Dooley <conor.dooley@microchip.com>, "Valentina
+ Fernandez" <valentina.fernandezalanis@microchip.com>, Daire McNamara
+	<daire.mcnamara@microchip.com>, Haibo Chen <haibo.chen@nxp.com>, Jyan Chou
+	<jyanchou@realtek.com>, Yu-Chun Lin <eleanor.lin@realtek.com>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Pratyush Yadav <pratyush@kernel.org>,
+	"Michael Walle" <mwalle@kernel.org>, Takahiro Kuwano
+	<takahiro.kuwano@infineon.com>, Richard Weinberger <richard@nod.at>, Vignesh
+ Raghavendra <vigneshr@ti.com>, Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+	"Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, Nicolas Ferre
+	<nicolas.ferre@microchip.com>, Alexandre Belloni
+	<alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Yogesh Gaur
+	<yogeshgaur.83@gmail.com>, =?utf-8?B?Sm9uYXRoYW4gTmV1c2Now6RmZXI=?=
+	<j.neuschaefer@gmx.net>, Michal Simek <michal.simek@amd.com>
+CC: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Alvin Zhou
+	<alvinzhou@mxic.com.tw>, Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	"linux-spi@vger.kernel.org" <linux-spi@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>,
+	"linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>,
+	"linux-stm32@st-md-mailman.stormreply.com"
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mtd@lists.infradead.org"
+	<linux-mtd@lists.infradead.org>, "linux-trace-kernel@vger.kernel.org"
+	<linux-trace-kernel@vger.kernel.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "openbmc@lists.ozlabs.org"
+	<openbmc@lists.ozlabs.org>
+Subject: Re: [PATCH RFC v2 23/35] spi: realtek-rtl-snand: Drop redundant check
+Thread-Topic: [PATCH RFC v2 23/35] spi: realtek-rtl-snand: Drop redundant
+ check
+Thread-Index: AQHdfntO5zWrX1uk50u48O4I3Qyo+bdEoBcA
+Date: Sun, 29 Nov 2026 19:54:50 +0000
+Message-ID: <63409a27-5ee9-4fe4-8ce1-8c46cc62e23b@alliedtelesis.co.nz>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <20261127-macronix-upstreaming-spi-mem-cycles-v2-23-5c93f5e5d630@bootlin.com>
+In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-23-5c93f5e5d630@bootlin.com>
+Accept-Language: en-NZ, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+Content-ID: <ED466D67A0E5DF43B5D0EB3793C5CA8E@alliedtelesis.co.nz>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <CH5PR19MB997156A567322673077A739563AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+X-SEG-SpamProfiler-Analysis: v=2.4 cv=Hs/VGFTS c=1 sm=1 tr=0 ts=6b0c830a a=Xf/6aR1Nyvzi7BryhOrcLQ==:117 a=xqWC_Br6kY4A:10 a=drD7vYo3kbIA:10 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=P-IC7800AAAA:8 a=TN3tQTKVxuuONqAUpoAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=d3PnA9EDa4IxuAV0gXij:22
+X-SEG-SpamProfiler-Score: 0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_074156_139567_A5875CF9 
-X-CRM114-Status: GOOD (  22.80  )
+X-CRM114-CacheID: sfid-20261129_115505_116652_4EA63E2E 
+X-CRM114-Status: GOOD (  15.30  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,7 +121,8 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============6718308558058283032=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -102,134 +131,33 @@ X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Miquel,
 
---===============6718308558058283032==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vk427mnqeb3ocdkf"
-Content-Disposition: inline
-
-
---vk427mnqeb3ocdkf
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH can-next v1 3/3] can: flexcan: add support for SpacemiT
- K1 CAN0
-MIME-Version: 1.0
-
-On 29.11.2026 21:20:28, Liu Changjie wrote:
-> On K1, the RST bit in APBC_CAN_CLK_RST holds both the register interface
-> and the CAN protocol engine in reset at power-on. Enabling the two clocks
-> leaves both domains in reset when register_flexcandev() first accesses the
-> controller.
+On 28/11/2026 03:22, Miquel Raynal wrote:
+> The core already sanitizes the spi-mem operations, this check is
+> redundant so let's drop it.
 >
-> Deassert the K1 reset in flexcan_probe() and keep both domains out of res=
-et
-> for as long as the driver owns the controller.
->
-> Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Reviewed-by: Chris Packham <chris.packham@alliedtelesis.co.nz>
 > ---
->  drivers/net/can/flexcan/flexcan-core.c | 18 ++++++++++++++++++
->  1 file changed, 18 insertions(+)
+>   drivers/spi/spi-realtek-rtl-snand.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
-xcan/flexcan-core.c
-> index a05928d5e..8753d5590 100644
-> --- a/drivers/net/can/flexcan/flexcan-core.c
-> +++ b/drivers/net/can/flexcan/flexcan-core.c
-> @@ -31,6 +31,7 @@
->  #include <linux/property.h>
->  #include <linux/regmap.h>
->  #include <linux/regulator/consumer.h>
-> +#include <linux/reset.h>
+> diff --git a/drivers/spi/spi-realtek-rtl-snand.c b/drivers/spi/spi-realtek-rtl-snand.c
+> index 61fe54d8167a..e2394842800b 100644
+> --- a/drivers/spi/spi-realtek-rtl-snand.c
+> +++ b/drivers/spi/spi-realtek-rtl-snand.c
+> @@ -54,7 +54,7 @@ static bool rtl_snand_supports_op(struct spi_mem *mem,
+>   {
+>   	if (!spi_mem_default_supports_op(mem, op))
+>   		return false;
+> -	if (op->cmd.nbytes != 1 || op->cmd.buswidth != 1)
+> +	if (op->cmd.buswidth != 1)
+>   		return false;
+>   	return true;
+>   }
 >
->  #include "flexcan.h"
->
-> @@ -399,6 +400,14 @@ static const struct flexcan_devtype_data nxp_s32g2_d=
-evtype_data =3D {
->  		FLEXCAN_QUIRK_SECONDARY_MB_IRQ,
->  };
->
-> +static const struct flexcan_devtype_data spacemit_k1_devtype_data =3D {
-> +	.quirks =3D FLEXCAN_QUIRK_DISABLE_RXFG | FLEXCAN_QUIRK_ENABLE_EACEN_RRS=
- |
-> +		FLEXCAN_QUIRK_DISABLE_MECR | FLEXCAN_QUIRK_BROKEN_PERR_STATE |
-> +		FLEXCAN_QUIRK_USE_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_FD |
-> +		FLEXCAN_QUIRK_SUPPORT_ECC | FLEXCAN_QUIRK_ECC_WRITE32 |
-> +		FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX_RT=
-R,
-> +};
-> +
->  static const struct can_bittiming_const flexcan_bittiming_const =3D {
->  	.name =3D DRV_NAME,
->  	.tseg1_min =3D 4,
-> @@ -2084,6 +2093,7 @@ static const struct of_device_id flexcan_of_match[]=
- =3D {
->  	{ .compatible =3D "fsl,ls1021ar2-flexcan", .data =3D &fsl_ls1021a_r2_de=
-vtype_data, },
->  	{ .compatible =3D "fsl,lx2160ar1-flexcan", .data =3D &fsl_lx2160a_r1_de=
-vtype_data, },
->  	{ .compatible =3D "nxp,s32g2-flexcan", .data =3D &nxp_s32g2_devtype_dat=
-a, },
-> +	{ .compatible =3D "spacemit,k1-flexcan", .data =3D &spacemit_k1_devtype=
-_data, },
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, flexcan_of_match);
-> @@ -2162,6 +2172,14 @@ static int flexcan_probe(struct platform_device *p=
-dev)
->  		return PTR_ERR(regs);
->
->  	devtype_data =3D device_get_match_data(&pdev->dev);
-> +	if (devtype_data =3D=3D &spacemit_k1_devtype_data) {
-> +		struct reset_control *rst;
-> +
-> +		rst =3D devm_reset_control_get_exclusive_deasserted(&pdev->dev, NULL);
-
-If you use the _optional variant, you can get rid of the devtype_data
-check.
-
-> +		if (IS_ERR(rst))
-> +			return dev_err_probe(&pdev->dev, PTR_ERR(rst),
-> +					     "failed to deassert reset\n");
-> +	}
->
->  	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
->  	    !((devtype_data->quirks &
->
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---vk427mnqeb3ocdkf
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCawxHvgAKCRDMOmT6rpmt
-0oX9AP9H+Yk4cwHDWeTy3h94SuTnqXIvFqvmAF5XiBepch0vDAD/cJcu9lm2K2cx
-b2TbsonZ+40w1dP7n5c599lTd90+dwk=
-=ikhw
------END PGP SIGNATURE-----
-
---vk427mnqeb3ocdkf--
-
-
---===============6718308558058283032==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
-
---===============6718308558058283032==--
-
