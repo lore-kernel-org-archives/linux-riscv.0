@@ -2,119 +2,154 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF5A7606A339
-	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 12:33:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7425606A31C
+	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 12:40:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4ij45O7p;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RB6jkIs3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=21KEYJ++;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NYDR9qh6;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DYJZL52n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=U0hscgL6AcWko2Vgo41AoKYevGFyLxrhn6YJuguRgho=; b=4ij45O7phgnEhLeFuZL1/M+ncO
-	Pbd2gmaeu+ZZT6jekIvdBr/L4Z7r2G+a5pDlNinSxFLyFdvKdr2mITTnn+/YLT7Y0LQmz9j0S8q+R
-	JbSPLn0HpUrRyGdEFAUo9QE5TxYL25DNXJn7RGRu+2ChERY3WiGsnGrk19RMZRxDBa475ZyMcUrtQ
-	wYV8CytnwhSml+TGFDX798/d15MNNzuP9il8S54cmF03S0OakTCGT8avPjyBM/y2c8LjsBSxesjiy
-	ZhtF+c68PJ1S10AiNrMH+udVgBQNzO5pnmNpeMaDUAwlHU289rPVstrMNKIjbEA791++QkAbc81Mu
-	pWy7zzzQ==;
+	bh=9Fn1XZ9YRNYsURMMZ9kpnlJbvGkF9rQgE+B9oKLB8D0=; b=21KEYJ++s4i0r4HNr+p6AgrzQq
+	QDdA2WOHANLXMkKjnuEpeQ1GnT0jQQORnB1CiZ1DBRRRiahak8+QvgqfWCgb++HctMekRbMGVeGnh
+	SPvp6tnwVJrkPcrpM9VCm523ECMnxXALdVNPyxHY5DdtaBvJBoZhTcN01fDZ1BII+QZ/KhBLGkQ8z
+	CPm8YNQFCZPCT15OnTWkUUFCFFc0jXSa/taPTyb/0nt+QQVYXglCrRmlVANMV2xHnxLIsLHKaV2GJ
+	TRO/59aOLgn4+pUit1v7tJgzKSKlNnafYKRqAkqyyHq3duk265KutCPt+4vns6sqNI/hxuEGc0O+l
+	bL6GU84g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXe6I-00000001ybb-15yE;
-	Sun, 29 Nov 2026 12:33:50 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXeD0-00000001zgJ-0k9Q;
+	Sun, 29 Nov 2026 12:40:46 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXe5V-00000001xjG-3N9U;
-	Sun, 29 Nov 2026 12:33:01 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3E48E612B7;
-	Sun, 29 Nov 2026 12:33:01 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795955580;
-	b=eqF2Ys2a4DFh0Y2EVF911yJMHc1rnKiycyIFA3d4sjAQ6lo++IBEwoY7LslpWp18H3or
-	 +cCMXD4WxKdHrajnXR4d8oZ3JFzNPVL5ght0LuF3gkCYAmhyj3ixY2LjlTXEL4yFPJ3CK
-	 H6dioIY2idSmS6yOZV6Nxc+cn10bvA9K+0WU13Jcjz+Yq33ybLONfeMOugRsLK4uUNjzC
-	 sZPpriz4UpZa5zIfyNzD8B+v8d8/ArVt9XeLTz13IfBEE4PwKJcbn/byv54vlys9rWXK/
-	 QzEJNaYwM+yXmFFJgrJv6X9BA9yNtHykXJGKbVaEjbra6UpN1hmxSxiyXXDIF/I1E9w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795955580;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=xO+cBHxUG5JartQW0qXagPrUjqUvTuuWD3KmZfl4teM=;
-	b=lUCDfdi2/Uv7fUpfW7MKWw1ivx5JyYtQiVkTWIdYqGGOW1waWZWDw3QoTxHhayn5EnD5
-	 ywnzyM1S/B2nB71sa2ymbNSSaRXyzWPCP2MgeT7pQPjkzRDdtFwbTugLgjpffXYNsf72M
-	 6hzVx0m1UzdQHLcQRjQAo0ycaoTfgbARl07AK7vBMtsqBQl7R2+b+nnGxlL1fYd6hQcWX
-	 /w4DoLfjclKUGBvl89Qyk05zm7akEbNJjTHXeyr/XzCSwlfebue6i0YhtCoXT+4h5u85z
-	 kaWcswJi2defzWZzp7pi+Rob+yGFuymkoD4OJBc8JR3ri3cA7VtN64Yy7j9Um166jvA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 80ADE1F02814;
-	Sun, 29 Nov 2026 12:32:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795955580;
-	bh=xO+cBHxUG5JartQW0qXagPrUjqUvTuuWD3KmZfl4teM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RB6jkIs3AQf4GGj42AoM/dwlFgCZERw/YIQoqfUGwzMQqmH8bI3xQ7cN3TRUclAsV
-	 8XOKBSn+65wvrqCDLaxJTUt40Df1sEEQuyH//FVqvPIHCFMipyE90CxdsCkAaoGdek
-	 zq9GqBhTdfjKuHqwxcfdaS1e2yXDQLPWne/5K0LL5R3oLs0v95dDu7AmL4DdocRxhn
-	 87ywjtqZXtwPEpU3Agn6UyhXHBjDNprGt7c3fmJfCJM7LkHZHR2ml+ftjJTpOxIdtM
-	 0JRKai07ldq/3O6XKrej3JEowoL2slushvA4r0zSHIhCrcZG4PFCKilz1rpXLjoU3x
-	 Mv+XmusUuHu+Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9FE324E4C1;
-	Sun, 29 Nov 2026 12:32:31 +0000 (UTC)
-From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 20:32:28 +0800
-Subject: [PATCH v4 16/16] riscv: defconfig: spacemit: k3: enable display
- driver
+	id 1xXeCx-00000001zfq-0Hav
+	for linux-riscv@lists.infradead.org;
+	Sun, 29 Nov 2026 12:40:45 +0000
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATAMR2i3909290
+	for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 12:40:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=VS1qLdDlF87GCZCcrKTDg/
+	Pt/iz+SnzF5pTCmmY/fPA=; b=NYDR9qh6Dui1yf0r9qV7/fHhIQtC8SWVvGmATq
+	UwEZbAUuysqZ60yKAYV5lOGi2ofIE98K8SkK/xC91d92JCps1agI7apeL3LHhHhA
+	TUKC8pWtEV7G1K/5MPbrYtJ/3oVRFiiWilevHcq9zqlNwQ2tIKRxqp3k2qw1WpfO
+	z6r/zTHb+DkPn45d1bLzzhsQX4h+kIewe8Gv8t3cnoqMP8thNKx+eCy+QAxHiXEH
+	DC2YAShVUdhktqE6vuFvE0uoE89wiITEbGHUviU/TU3ClwyTB7tD1Q7tTmyh/scQ
+	Cmj8y6Coyois7YIZfuJYb21RhCROHV23SJiPR1//uo3RG77g==
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7nwsu58y-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 12:40:42 +0000 (GMT)
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-869553205a7so121849807b3.1
+        for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 04:40:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1795956041; x=1796560841; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=VS1qLdDlF87GCZCcrKTDg/Pt/iz+SnzF5pTCmmY/fPA=;
+        b=DYJZL52nejPUsLrGonXgXLIFZ1VmB6qKxk8BbVUlFRbrjFD8eFxh9v7bR9lGv70log
+         JemWNpo8quucxlQDU23vH4lkUVUYTK5fjGcuXw2e94UU7wCYmsvBmZgFBT9Zt+X4rZHb
+         dJAB6TyLgv7Z/w1dURNs87EnQrGQZ+X8hRWuaqImaU7mfu7DWTvfneUJZDPWWGvRaznt
+         dkMtDaY/eSn44eIbYWGlcxOm7rSKsLae5qVlsn7eEeweC+fpTW01zh4ld5n5c9A5+K7d
+         XzQlfFyJsqxUelQqYi8EU9U9IPEpWhmpOhiE2MgLsVMGx6PaifbXwxlHkkf7x88/0dUd
+         oC3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795956041; x=1796560841;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=VS1qLdDlF87GCZCcrKTDg/Pt/iz+SnzF5pTCmmY/fPA=;
+        b=S6zx/oz9ALFIP9SIs13yFcoT801ZTz+HrA6pnwnPNUGvkl+5kJigT+Mc5NbUCY/3XB
+         PDxj8jGWgprVS5OJgORsWkBFZUYHKnFRCxuPKTRpnaGAnDXG1mJ6S4mh1Tal/OU1wIDN
+         OgZB54ZV7UetKERNRdRU0TBSKnb0b+wda8jGtbuwy/tiEnrfUCwsdo5CPRQTk5o0Ge/n
+         iInaE/K8NmpFbygO3KzLQw1eVUghmujZAstIznteblLDoXmIDsut+e1SFNKAeX4pv4eL
+         l6H7fbe6XDTPmu7GJ6bdJCgZ13Ith26Vg4iJmvQdMZ/CoBmyPJxQprcuznRp2JnI78eG
+         yQpA==
+X-Forwarded-Encrypted: i=1; AL+hErFFUttMiPZAq8tA7xrLgarVdCr5Ho8+cKOIzvZ4zJgt0rYQOCSfQ5WEEfwTf1NN6PZO5cdwmVpucHqR4A==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+q707WJ6jakSWkTRfpEQOogtjUpWCDmGw3joBgHTXBcnC9+13C
+	+SBLvlNoweTH5M8Qw8NqTrcgLBzbk4WYg9rSM2z3ZRL/l9x+W9yjwogIP83Hc7rPRbT8f6orHNN
+	+QEumdjXaWspNqYoQaD2C6M1gM/HnqjrRsETA0Ipi7GdD2L3qVNtIotzUJ9Sc/sL+UwRPedo=
+X-Gm-Gg: AZFdTZdRFgre2RGOJJeRkYfYN1b/lf/7kDeP/Jhen74yoc9FhKxbP1JRhVGPboV6zsf
+	A8Lhr/et4JXraAvRapda2CEf3mVfnAoTQqhaExOxsZHxapHcufKbm/63rnDjTslcrjBYitbruvA
+	tz05P2ICi2gxd8+/CDbtOdjYM2Nf500UVOxufTw7PeGc3Q3H4RPW6YU4hNglcOim3chvcN80hdS
+	kHWRW1WGeURBfneDgP8IuvAkH8KU6sKM5cZglzF6hlNlRdCj+FUWt0XJoKr1YI+umitXWPRccp8
+	MBuzBHOwxcNvDOyaFM3nuzbbFICsww5l4rb2xX065C4jIRWJl9toa16S0czXKsNMuxa9U7zEv64
+	ykKHTG1RZyjoE6n/Y+4RxPlooD6AhvXRCZp95DgxPHRAwRs7I/q6TJeRrZZxxtASu992gWBNY7d
+	gWsSmvc/LHZA==
+X-Received: by 2002:a05:690c:370a:b0:8b3:5969:f27a with SMTP id 00721157ae682-8b52031c650mr109146697b3.6.1795956041216;
+        Sun, 29 Nov 2026 04:40:41 -0800 (PST)
+X-Received: by 2002:a05:690c:370a:b0:8b3:5969:f27a with SMTP id 00721157ae682-8b52031c650mr109146607b3.6.1795956040489;
+        Sun, 29 Nov 2026 04:40:40 -0800 (PST)
+Received: from localhost ([120.244.9.31])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b520309d3esm116867747b3.30.2026.11.29.04.40.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 04:40:39 -0800 (PST)
+From: Guodong Xu <guodong.xu@oss.qualcomm.com>
+Subject: [PATCH 0/8] riscv: defconfig: refresh with savedefconfig
+Date: Sun, 29 Nov 2026 07:40:17 -0500
+Message-Id: <20261129-riscv-defconfig-cleanup-v1-0-a1499084d8bc@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261129-k3-display-v4-16-ce6cf7988202@gmail.com>
-References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
-In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
-To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Yao Zi <me@ziyao.cc>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- Guodong Xu <docular.xu@gmail.com>, Icenowy Zheng <uwu@icenowy.me>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Sarah Emery <sarah.emery@canonical.com>, 
- Ze Huang <ze.huang@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>
-Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>, 
- dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org, 
- devicetree@vger.kernel.org, spacemit@lists.linux.dev, 
- linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
- linux-clk@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=1139;
- i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
- bh=QKkF4d/VwnIyB/SU3j90dAWMUkLbKv3OeAphCoYRcyk=;
- b=FKExomKGxpiFVSWPhZ8EzHlRbgQsvse0psoFoit8pRjEI9GoJXmcG/qy/5crqOZlNBcuaJNdJ
- ZOez7t6XvqnA+qWF5pvx/F7m/VmGBkeQFErDiAu2Za6lYDrV/NjggXg
-X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
- pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
-X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
- auth_id=895
-X-Original-From: Cody Kang <codykang.hk@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADEdDGsC/yXMQQrCMBBG4auUWTtgQqvoVcRFOvlTRyQtGVuE0
+ rs36vJbvLeSoSiMrs1KBYuajrnCHRqSR8gDWGM1+aM/OecvXNRk4YgkY046sLwQ8jxx6yT1wDl
+ 0saNaTwVJP7/z7f63zf0T8v7uaNt2UpiV83sAAAA=
+X-Change-ID: 20261129-riscv-defconfig-cleanup-41cfbee7a5d5
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+        Yixun Lan <dlan@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+        Frank Li <Frank.Li@kernel.org>
+Cc: "Vincent Mailhol (Arm)" <mailhol@kernel.org>,
+        Krzysztof Kozlowski <krzk@kernel.org>, Guo Ren <guoren@kernel.org>,
+        linux-riscv@lists.infradead.org, dmaengine@vger.kernel.org,
+        Guodong Xu <guodong.xu@linux.dev>
+X-Mailer: b4 0.15.1
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3389;
+ i=guodong.xu@oss.qualcomm.com; s=default; h=from:subject:message-id;
+ bh=IxNdxORagCd9Y/c/XIcSWFJPuuEtGtCHE53/A9mdjR4=;
+ b=owGbwMvMwCXWtEl1Z3CGpCDjabUkhmweWctSy3fyTsq8vk/D5xtevlaWvKBX7cLK0PTCprAbe
+ /WT+290lLIwiHExyIopshw+2pK99ZVPtO9zzh8wc1iZQIYwcHEKwETufmFkaNr88qaD5ebDy35v
+ W7R4n7p7uf/8q7yO28KsP/rul5d8OIPhf9Cu1oOVsyz2qAS+vv6XtWBy4aXtB69l+ChVTXUXi1o
+ 3lxUA
+X-Developer-Key: i=guodong.xu@oss.qualcomm.com; a=openpgp;
+ fpr=90B1DC3DF0BD10FD1227BD6344F254AF42F143EE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfX90VaKZNOH3WK
+ jm9+GxIvWbJZjPb5cJEGWhvn8nmh9zJA4waJaw1eRCHtaLRaQjhqn0bBGbUSXq002FdHZFHHwTB
+ znN91sDstUzJzSEEB0de0g925Vt4rqNki4ri2HOnc6m29/GGEBOv+l9HF04w4Xqq08SOL25iHE3
+ BbcL1ROWq+XWbf1aU0tCHVj7WR0eQ+coQIY3bAmo10emFSLLp/WsdGlGLqRS2qUwDgLgGYXLAHC
+ kdhy3EwRXvCMJw3mEc2KKLnpD2lBeQeSf0Fn0jk2nt/Abx4SyH/+aeQ2x+3sgHOPvD5UlRZ3x5s
+ 6MaM7DFZCiscchR42WdG/8tNH23m/7HcVp5ee/nsjDeTLrsvo1sOCngz0stinsOML5I3S3zYsmJ
+ 1V1kcPyfDbkifvutQD58pZqDqUFvVyTZTnPTeNAnyuOQz8L2KLFzxBtSDYTtFKTiWyGibZTSpAA
+ eXJIpeqon54ZXd/nlDw==
+X-Proofpoint-GUID: cUMLXWaYMH9imD3Rck2MLNT_y17J6f71
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfX6kWWzueh4Dnr
+ 9mGHOHx0E/S0Jjj0jIv3N7r1pRY6Z3ckOcRLUGPBITzjyQLnbo4XM3TNriZXo1xNGWbFuxVegry
+ FdZfV8c/6/oNN1XWcQ3XBRtM8odDECQ=
+X-Proofpoint-ORIG-GUID: cUMLXWaYMH9imD3Rck2MLNT_y17J6f71
+X-Authority-Analysis: v=2.4 cv=To1zFzXh c=1 sm=1 tr=0 ts=6b0c1d4a cx=c_pps
+ a=72HoHk1woDtn7btP4rdmlg==:117 a=r1R2P697X4eI0gH+iewh9A==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=N4DSjfo2bsS7PdwG104A:9
+ a=QEXdDO2ut3YA:10 a=kA6IBgd4cpdPkAWqgNAz:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 malwarescore=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290050
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_044043_118924_21817F1A 
+X-CRM114-Status: GOOD (  19.27  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,7 +159,6 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Reply-To: codykang.hk@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
@@ -135,49 +169,76 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Cody Kang <codykang@vsit.ai>
+While bringing the RISC-V defconfig back in line with what
+'make savedefconfig' writes, I found several entries that need more
+than a move. This series is for that work. It is grouped by them:
 
-Enable the Saturn DPU as a module, matching the other DRM drivers in
-this defconfig, and the DP/eDP controller, which is built into that
-module; the DP PHY follows through the controller's select. Enable the
-display connector driver as well: the CoM260-IFX ends its DisplayPort
-output in a dp-connector node.
+1) Patches 1 and 2: entries without effect, the legacy netfilter
+   options and NFS_V4_1. Vincent Mailhol posted both removals in March
+   as part of a treewide cleanup [1], and Paul Walmsley acked them for
+   arch/riscv. Krzysztof Kozlowski asked for the series to be split per
+   architecture [2]; it was not posted again, and Vincent has since
+   said that anyone may pick up or rework its patches [3]. arm64 has
+   dropped both since: the netfilter entries through Krzysztof's
+   series [4], NFS_V4_1 through a patch in the soc tree, branch
+   soc/defconfig [5]. These two patches are the RISC-V part, each the
+   arch/riscv hunk Paul acked, with his Acked-by carried over. They
+   also carry Vincent's Co-developed-by and Signed-off-by from the
+   originals, under a new commit message. Vincent, please say so if
+   you would rather not have your tags on them.
 
-Signed-off-by: Cody Kang <codykang@vsit.ai>
+2) Patches 3 and 4: MMP_PDMA. It is enabled only through an imply in
+   the Kconfig entry of the SpacemiT SPI driver, although I2S uses the
+   DMA controller too. Patch 3 (drivers/dma) gives it a default of its
+   own, and patch 4 drops the defconfig entry.
 
+3) Patches 5 to 8: the rest of what a savedefconfig run changes, one
+   kind of change per patch.
+
+Patch 3 is for the dmaengine tree. The defconfig patches do not depend
+on it for the result.
+
+No patch changes the resulting .config. After patch 8 the file is what
+savedefconfig writes, except for the THEAD_C900_ACLINT_SSWI entry, which
+is not touched here.
+
+Replacing that entry with the current name, ACLINT_SSWI, switches the
+irqchip driver on, and on a SpacemiT K3 board I saw errors from that
+driver at boot. Guo Ren posted a series for the same driver on
+2026-11-29 [6]. I will touch the entry in a separate series after more
+analysis.
+
+Based on riscv/for-next.
+
+[1] https://lore.kernel.org/r/20260317-arm_defconf_cleanup-v1-0-8eecb7fdd24d@kernel.org
+[2] https://lore.kernel.org/r/febd0f7e-59f3-4ba4-8706-53c7353e3fe5@kernel.org
+[3] https://lore.kernel.org/r/9d0bb966-91ab-49c2-ac45-204b1bf0e666@kernel.org
+[4] https://lore.kernel.org/r/20260429-defconfig-v2-0-e4ed4186028b@oss.qualcomm.com
+[5] https://lore.kernel.org/r/20261111220718.2586239-1-takano32@gmail.com
+[6] https://lore.kernel.org/r/20261129-sswi-v1-0-003d9b8b9588@kernel.org
+
+Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
 ---
-v4:
-- SPACEMIT_INNO_DP is a bool now (Guodong Xu)
-- enable DRM_DISPLAY_CONNECTOR, which the CoM260-IFX DisplayPort output
-  needs
-v3:
-- no change
-v2:
-- no change
+Guodong Xu (8):
+      riscv: defconfig: drop unused legacy netfilter options
+      riscv: defconfig: drop the removed NFS_V4_1 option
+      dmaengine: mmp_pdma: enable by default for ARCH_SPACEMIT
+      riscv: defconfig: drop the MMP_PDMA entry
+      riscv: defconfig: drop IP_NF_TARGET_REDIRECT
+      riscv: defconfig: drop default or selected options
+      riscv: defconfig: list two crypto options as modules
+      riscv: defconfig: move entries to match savedefconfig
+
+ arch/riscv/configs/defconfig | 21 ++++-----------------
+ drivers/dma/Kconfig          |  1 +
+ 2 files changed, 5 insertions(+), 17 deletions(-)
 ---
- arch/riscv/configs/defconfig | 3 +++
- 1 file changed, 3 insertions(+)
+base-commit: 2359fc3f3501b9de725c1f5699344c3ad11ac607
+change-id: 20261129-riscv-defconfig-cleanup-41cfbee7a5d5
 
-diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
-index 04ae305d5511b..7fe3d44155569 100644
---- a/arch/riscv/configs/defconfig
-+++ b/arch/riscv/configs/defconfig
-@@ -192,8 +192,11 @@ CONFIG_MEDIA_SUPPORT=m
- CONFIG_MEDIA_PLATFORM_SUPPORT=y
- CONFIG_VIDEO_CADENCE_CSI2RX=m
- CONFIG_DRM=m
-+CONFIG_DRM_DISPLAY_CONNECTOR=m
- CONFIG_DRM_RADEON=m
- CONFIG_DRM_NOUVEAU=m
-+CONFIG_DRM_SPACEMIT=m
-+CONFIG_SPACEMIT_INNO_DP=y
- CONFIG_DRM_SUN4I=m
- CONFIG_DRM_VIRTIO_GPU=m
- CONFIG_FB=y
-
--- 
-2.43.0
-
+Best regards,
+--  
+Guodong Xu <guodong.xu@oss.qualcomm.com>
 
 
 _______________________________________________
