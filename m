@@ -2,144 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50782606A31C
-	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 13:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CF8606A329
+	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 14:22:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4NpH62Ot;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=nn2yKz6H
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NUEsGmMu;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MWMqvEZM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:Subject:Message-ID:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:Subject:Date:From:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AMucdNycFO6oEjZfLPDrzDeC7FRXKj/O7BQWC+4MRnU=; b=4NpH62OtK32VLDW2YQb2hY6lm2
-	JMIIib/2gMHhYuLvafgjNvXzmF4vzvx2xd1HPQQInqriIjXK5op1+/X4bEvgBiUD14DW2JsRaCHQI
-	g/iYMIuSZ6zIyYJxY8wzREvdXfcWmKtVl69fNM4UaVlanApIiMfqnexBc3gOOldirvCFEteJfyQFE
-	Qnyn4lKSf0q9mTjaqp7cuVnabfA96nk36n8sPJMtvfDwf2mHjf+J5JyUPHZ8Z5NRnADcUzpQC71Jp
-	F2O2CAWYRxRTNocs3SttmWFH9w5U/SD23VhBor2gVX4KWPHkE4/+wq4xoMrV3GSkqXguLk7xf5oJK
-	pFZaArEg==;
+	bh=n+q5H5lj6Sr0EkstDaTQ4GMd2BQgNshloXqH4vZ8Atc=; b=NUEsGmMuPMJBLd4ueDGeXzUXrz
+	5Y3PlPFG/R+bf0skmbivakuoRZuv1h6M2GbUenU0dfG0UpdBYeLWZbFB4ZEDNMSyEcON4yY6tfsGn
+	pmGWiH10o2I0LYgmFaBC5OH5WeCXcAx+qWVly+2mFeDixxfmiGlzxw8r38J7KIrvv0J6nB76xqQPo
+	dPpsbyzgBaBQRNiW1t+pysrKS9VVg+5QOSgPIGzSiOZ2vGeofNubiDhFtIzm1rVFacegrUQPgRAsG
+	sTfmPoi2uUMnOvM+2+8/BG9CICNbIm8xLL8QQ2I9w/o9eqpEpVTK6VNqxfpq1rYXiuGFVX+5GvAUF
+	cW3CBmnQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXfQv-000000025oU-1FTk;
-	Sun, 29 Nov 2026 13:59:15 +0000
-Received: from mail-westus3azolkn190100002.outbound.protection.outlook.com ([2a01:111:f403:d116::2] helo=PH7PR06CU001.outbound.protection.outlook.com)
+	id 1xXfmx-000000026q2-0Pw3;
+	Sun, 29 Nov 2026 14:21:59 +0000
+Received: from out162-62-57-87.mail.qq.com ([162.62.57.87])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXfQs-000000025oB-217o
+	id 1xXfmt-000000026pX-2t7L
 	for linux-riscv@lists.infradead.org;
-	Sun, 29 Nov 2026 13:59:11 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IVumhRgf2K7Cs1Ykr8TFk/xs9+5Rd1AK+sc7arZrv9fq8UUEJFnpbptYC47SNJyHWJj6Swf9H18borS0uoCEWJbl9kx4gk9aLXdEAXu+imb7PLKYDb8oZLVP53N3qcfVky5pb5gsEw3xaF0S1HePz+jM8Gjtsytv+nLKCP1Li3HlAvFlyDmjiYJVNjszwfz/W87yNnsvFTJnyqxjeUKPzsiaNJ7NhX4S2QCx86dq+rdVwEjthyKmY/wKSNak+rX5BMJqBecBohR3jkrT9fktO+a7ty9zY8dWCrAFCYpTohd7pC4fARMdZyOHmmjpA7WIuMPJZ5PP34ePPu2l707vKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ax1gELOdTIuNGGx/JZUn6ea7MOiFQL8oaaBeP6MYiwE=;
- b=a8jfafgA1RFWXAjZqH8JK9SHSEiqrbfH6ZaTIO01y7QGr5AvZ6OBn6gDgptoRn6tEnZmX+jhXjijY59om/tTlG+9oLTdeEueZqx0tLHyz6XsYh1t9+lOYUBycVneo3bCL4jQXvCom5h0E6w5LyrpO5Ns7OBV9D2JpZ6EfOuKe5ZTru9NmI7tSNDrdVRgj+74wIFTuNGhLA6G1NXY1oHJTcWYY0QsvccUrkiooxkCF/nMV1rSf5yZONLj4y3GqolYr+wq4xQ138p7FLyiACQTYDeNDHSv1ACXACIByV7BB5JLTXEVePaig1y2ViT2LgKwgXGHrvCwVHGrvAv0GEwKbA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ax1gELOdTIuNGGx/JZUn6ea7MOiFQL8oaaBeP6MYiwE=;
- b=nn2yKz6H8Zn0dUTFrKCeHt31UtnhN8WzPMMfNSydaPZc3S52G2HU4eBMq/rDHF6WEeK39pSE/BHYsJbTRjPjglL/P84rm9EJYJ7sZtu3OC51h14BKUVV9ZblrK5fT6UhwcEm25e/PTWg7vVbCX27FTtyQJvNfBuMd9MV43Z86Z1Btai6oJlw/pRIXhYDMrpn4uOpxsM9IZh9YXzhX76qoZN8nJqfZnbxR/zGxqljZoTyWQajs3SqMtnDGB4NKWi3i8mZJZPxbr4pZm83/A8HPeNnIcmmQqVLHIQANZwk+F5XUpqPDGgyFVdl5WfvubKNLzn87uOIVjOfSfktZ10orw==
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23) by DM4PR19MB7954.namprd19.prod.outlook.com
- (2603:10b6:8:18b::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 13:59:09 +0000
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17]) by CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 13:59:08 +0000
-From: Liu Changjie <liucj1228@outlook.com>
-Date: Sun, 29 Nov 2026 21:31:00 +0800
-Message-ID: <CH5PR19MB9971565990F421482921CF595DAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
-Subject: [PATCH v1] riscv: dts: spacemit: k1: describe the CAN0 controller
-To: Yixun Lan <dlan@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-    Krzysztof Kozlowski <krzk+dt@kernel.org>,
-    Conor Dooley <conor+dt@kernel.org>,
-    Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-    Paul Walmsley <pjw@kernel.org>,
-    Palmer Dabbelt <palmer@dabbelt.com>,
-    Albert Ou <aou@eecs.berkeley.edu>,
-    Alexandre Ghiti <alex@ghiti.fr>,
-    devicetree@vger.kernel.org,
-    linux-riscv@lists.infradead.org,
-    spacemit@lists.linux.dev,
-    linux-kernel@vger.kernel.org,
-    linux-can@vger.kernel.org
-X-ClientProxiedBy: SEWP216CA0117.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:2b9::15) To CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23)
-X-Microsoft-Original-Message-ID: <20261129-k1-can0-v1-dts-liucj1228@outlook.com>
+	Sun, 29 Nov 2026 14:21:57 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795962111; bh=6I82Ah9mK5PR+dKWI5ovpRsrJW5+Hu803iVOeCTFscI=;
+	h=From:Date:Subject:To:Cc;
+	b=MWMqvEZMa8qS5/cIPilXW++TmviCdgyrp9hRBj+LGUKV+gy/YJd1R//mkuUMa9Hmf
+	 hKk1k7YzSFQOOa04ybLcX71GpLMadlmxFNBgnkpd8f2rGBVhbiWrP6Npo2M39DQdSS
+	 9Ab6XrSTk83GlDrlbRYWP1Ehl/tC0tA4YKgIwWjM=
+Received: from [127.0.1.1] ([5.195.0.150])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
+X-QQ-mid: xmsmtpt1795962048to5xf579o
+Message-ID: <tencent_202F54A564BD43D13D24892EA0133020D806@qq.com>
+X-QQ-XMAILINFO: MqG4KXyEKpQyEFOhqMQwYHKOvMHMCQi4LgLwq1nB6XGFxn9B0QkrogNUSVAtyH
+	 gG84bHpV0bUdKkO+b1J2zk+ATMf9S+bc2e1dXua8Z0MyCiB55WnBl3cUbpfMMMzKpj0g61yqkklB
+	 hDhultIcjt2Id4LVoPXmgk07n04hiIv4w3WKzAmqzAdbJdNR4M6goOIsQO4NPsIeg/PKR0Y6Xejp
+	 S0jt8nGN917/G58sI58bMsdNuJfKnRN0PH2fF0ShZ9sPIc+OFqWua9+DusVzRYyBigm0rTtmla5F
+	 6yfTNRg88MPidHNJ48THugxTJJAG1sWn7F4U11bia4GuKlCSrspcQ5f6yHy6BB+YOVULjRDDIXdK
+	 5rZbYi9bj4nUQ2Bb/Vuf1iqiVIDseSeu7Kld/7mDpxdtL1U9Hw77riX8p2J6UAyJI6x1N9+1diKu
+	 B+hu3eqi2W/lQa6VABs+5AbY4y0GRaNH/zYvWdbhOlycaZgPkHuUOZTCNHK1lIE8wEzliQhRz5gD
+	 7SGpfZ9PT99/qfKTr8s8bhlD+75y0fkE3KW5bE8fvrR0PSY2Xqn8ijcky8BvQWpM2zsjscYpvCMv
+	 CJTBUjK/Q8eUMQO2KkaBoBk9PIsEdgIVrNzkjmdNQeMAcQg9yxZdfEV+Z8s4bAKxX3R8AHJUaHyR
+	 YjHOyCvH/AngGJu0tKcOg5w+nr9oI4X8ahTcHm6+WH3/3xgdj13v9pfWHvQw6wpe53f9sAWTMwdo
+	 Gf8kG6qxHkClkBxqy1r3J7gtTH8c9MCUseYfHaNQfpentRp05l0wO/EzC0Gyyzvrs4CC1uCK+WKx
+	 n91mVZPH3Wc1wrx1ErwDN9uWJ5WrjcBg9vpm3crTS27GeoZ6PURPO7sDEMPDb2+uKSvuOiAcVTJZ
+	 49GI5llhSdbdI1mo7tOfL4QyF9nUcYf03W3BhWDfgs5uvxHj2nf6EtDVEmKzQmqY2o5YQUtCaChq
+	 vQaHbbs4gehwYlVwukpXe5Edmj/bjlDnG5c1+oDjM+PJCDP6wmzxm6FzeIn2V/mwSNREFu62yr+v
+	 tSOcCuYYgRtQRs8S2BbBzEqVhdjz5lQXNaiN+pTNM54a4yHWKlq0k+zHD+R0lfkKM74sng3922w0
+	 JZtpA2
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Jiawen Liu <1298662399@qq.com>
+Date: Sun, 29 Nov 2026 16:49:59 +0400
+Subject: [PATCH] i2c: microchip-corei2c: remove clients before disabling clock
+To: Conor Dooley <conor.dooley@microchip.com>,
+ Daire McNamara <daire.mcnamara@microchip.com>,
+ Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-riscv@lists.infradead.org, linux-i2c@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH5PR19MB997156:EE_|DM4PR19MB7954:EE_
-X-MS-Office365-Filtering-Correlation-Id: 15e5c2e6-8c25-4764-7798-08df4e20f043
-X-Microsoft-Antispam: BCL:0;ARA:14566002|5072599009|23021999003|6090799003|37011999003|15080799012|5062599005|41001999006|19110799012|8060799015|4140399003|24021099003|25010399006|26104999009|440099028|3412199025|4302099013|56899033|1602099012|10035399007|40105399003|52005399003;
-X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?u3mxSq5PvjxytudfCe9TnlHFnU4Regak1tBQy5JtTFfgqmgLmTGcIMbhr9wk?=
- =?us-ascii?Q?ew5mbo285pXhPDrXH8tCgnStZZ97MTk/3ssRLTtFPk9Mj33qkv64XtPJveoF?=
- =?us-ascii?Q?BvVf7dNf/oGK0dJZARDD9N3aYXeaD/PcEqs3o7uIIN8E24j6mV9GSUjG6nH8?=
- =?us-ascii?Q?c7dyKaXbhx73vFS0LfUbKa/ad7FOaHo/8ZPJ6U3T7cT+IOO16tILA0+5AWeX?=
- =?us-ascii?Q?ec9Pgbf4eV/AYouD5XlMaBHdWF37IivCDYMlMsuMmMh23x0CXXELupvAHd5d?=
- =?us-ascii?Q?wclQYeB7QyDvWwWElYNRLC5cpMIU2zvlb9hrdBkQ5CoFae4xo51bqeM9PRv5?=
- =?us-ascii?Q?yTLzvdVJTreAputNertI2Sxf11BtTxLqYbj2u5CsKA52ggU5e+Fur9BowsbO?=
- =?us-ascii?Q?cqP+9BBX6Rk4bjh3AvLT/VNgJM8qljYuf0KjFMmRUpmdNnknMVxzZdywfTZ5?=
- =?us-ascii?Q?qEo7RSZVje0mtnAmqEV2BWCSyof66njZZMjedluR4tQK3cu0aSTni1G3pm7H?=
- =?us-ascii?Q?0EL3BTwxDRIgDXVKGBsd/F9wlwpgQCWXxJJQJsmClp3ikVuaT0RIOxAuib62?=
- =?us-ascii?Q?DYEXqOSqeFjn0Jy3tv0oZ3Z8YIeh2QtDcMbWSscxfWo4EIP38urtM9WW5bYB?=
- =?us-ascii?Q?qjdPq7YlSCl7ALTUjCbKszXMGZNOEJS+RYqzewsX0RsFwlA3HR2kl51MnzSs?=
- =?us-ascii?Q?9VDUyimpEDj7FYxwCZZ7DcD8Li3dv1AbH6P1l4Qne0K2GPFJ0zghY3idlGxD?=
- =?us-ascii?Q?3ANP1wvs5tA/qx9mjke7+4xsAIr60X/oDbnLgTNlkNKaXI44P89bzmapED8N?=
- =?us-ascii?Q?tskDsQSyM/3rlfh53W+TEzUCyrYEeGAk+E78OWOQnucUdMssfbeh2dxwmh0A?=
- =?us-ascii?Q?Hhg4p0QA0uTWPaK5EO6bOveaQTSCDc0UvwEgouwlqVD7D9/Q289TWRSfP4cs?=
- =?us-ascii?Q?XORxkFXFBj4rIUR3H2kfUVWlAAdIuuGIVj5TLBJYQ1nnH8jh8SmCJG2wJFR1?=
- =?us-ascii?Q?2vrHHiO1YOxpzrbyp6Unr7pwspzlRuttt79i+I0NomLNxT+HTaz686+X/2RG?=
- =?us-ascii?Q?G0Nau0dMHCjkGeI8UOK1WrIU1mcwIgJ0DiOkEfYXrQ6I8lY8/q0=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?4CF+oy0i+OPP2UdkhvBRfqXOOSXnE5oafp2bhtpwrsCFCQyziqPqGL7oGMNU?=
- =?us-ascii?Q?QyHmWUCAVz3hHgIQI2c1i1YegLX9MSEPLLZxgEEmmVzVc3T6hv6aASyKkQHQ?=
- =?us-ascii?Q?JGaMyLqpQeR2lr9fcI9BAYpkTyHcDP+w1SwyJfmnfcqMruG/H/vOKfOVESxK?=
- =?us-ascii?Q?QuO/445nVYgL/50w9s9W7gHKMLV+/TgOOw5q1cRsTOdwozq02vLmdx+RGJOY?=
- =?us-ascii?Q?Gd+/O/TX1kEX5rAPK2WOiR0KF6n5ImOHpGFIzsKMI3sx+Kn9uHVpQVuv5sXg?=
- =?us-ascii?Q?TwBE+439tW4eUtqRedcO84bhl2XDD+rD8FS1d55aqKO2aCizmJmOw1+XtE8i?=
- =?us-ascii?Q?E8qOnCjgDekv4GPzmSVL3Ww3u4rCZEnIRdIWfGbSXm8HQPwUz8ygMx6v5EW2?=
- =?us-ascii?Q?7LHaYEB0bW6aY/tjG8CSBn4xSwEg8mdFwHCnxtB1CnQh/VAPMyjjXSRzH5xE?=
- =?us-ascii?Q?/XZ7LL2r8vHGMnWgTQUzwHjm0cPqkLEXnOl70qKsUo6SgWe/WGpJPn0BQ2iQ?=
- =?us-ascii?Q?1VQP+ggKqfunN1LQUEUSSfrH2BMaLS7hsYC95LYahN5wvWFqND9LxkJeuTkd?=
- =?us-ascii?Q?l4ViHOtUAmZE44MYqJS1kfbo4HABmTH5efVFMg3eY/J5KBQwvn+kOgGutfXt?=
- =?us-ascii?Q?xzsaAFqizS0FYgsZIg59IZZVldYkc85GnPAzfZfsep+U7l0p/QeMLlc5qwG+?=
- =?us-ascii?Q?VzkcVcPaHV4nAQsxLRR33XD2VvT+lRSJVaIiLwK8+hz+0pP+gnK/b2yW3PS4?=
- =?us-ascii?Q?geRrxb4B2VeU8FIUIhr+xbpk+TOBwek5gNMK7bP1te7M2fHguZ9XBeQ0V1m6?=
- =?us-ascii?Q?qLcjZglEgCUoblrTfrayKoYJyEArs7IyrcLCTHmBnp43bnaUBxW9KEjx+yjn?=
- =?us-ascii?Q?01KZ13SLKEEtw/pJZtck2HCNgQ5dBHG4RVWLiujhefMP0MWqRN7QKXWToarY?=
- =?us-ascii?Q?jB4M2dKHDPJOxq/pVTcl5H20aR3aBWhg56caKIak4vRiP2btecpSRGg17FHR?=
- =?us-ascii?Q?ShELxsjVcgjV9LJfA8MJ4jmDSM0EDW64Tw9bk8xs0FrawVMrLu2+o9Fkbos9?=
- =?us-ascii?Q?3H9piRF/52TgYotjMcrVJJQIztYFTpk6PD6Qp6mA6SN8TYuitIxnDC3XE687?=
- =?us-ascii?Q?RPjNIDqfB/4qvUvSxX4LS44hHWRDi2Mm3i9cymEn2IRPy3P2IwiSOrWH3iun?=
- =?us-ascii?Q?lIEZ4s8J8epOcOgix4QjnVJ1imH4a1wU7QIytBBKYFC2MnFHkbvpOp8q3/e7?=
- =?us-ascii?Q?+AhkMxXXcLlgeVIHV9sC0XZnmwEhOXW/eOsUkKk+LcUbjmZDZE1mmoRCHqAn?=
- =?us-ascii?Q?Ol5DSzlt6nWS9SZ0v0tct9y17bAR0fCmR7ogciwHtuKf/qCT2P77HFwJcQO1?=
- =?us-ascii?Q?OwFimpSm8RnEB0B2/KMRE3KKhmcg9MJqs2SgGqJQSbxNI3M6oQ=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 15e5c2e6-8c25-4764-7798-08df4e20f043
-X-MS-Exchange-CrossTenant-AuthSource: CH5PR19MB997156.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 13:59:08.8666
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR19MB7954
+X-OQ-MSGID: <5920de06b81a7d3a05dc.1.20261129142048335570@1298662399.qq.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_055910_547845_A3C277F0 
-X-CRM114-Status: UNSURE (   7.60  )
+X-CRM114-CacheID: sfid-20261129_062156_271166_260DFF5A 
+X-CRM114-Status: UNSURE (   9.05  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -160,74 +93,37 @@ X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The K1 APB clock controller offers three protocol clock rates for CAN0: 20,
-40 and 80 MHz. The FlexCAN driver defaults to protocol clock source 1 when
-the device tree omits fsl,clk-source.
+mchp_corei2c_remove() disables the controller clock before removing the
+adapter. Adapter deletion synchronously invokes bound client remove
+callbacks, and those callbacks can issue transfers through their existing
+client handle.
 
-Select protocol clock source 0 and an 80 MHz clock rate for CAN FD. Leave
-CAN0 disabled so boards can opt in when GPIO75 and GPIO76 connect to a CAN
-transceiver.
+Keep the controller clock enabled while clients are removed, and disable
+it after client teardown has completed.
 
-Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+Fixes: 64a6f1c4987e ("i2c: add support for microchip fpga i2c controllers")
+Signed-off-by: Jiawen Liu <1298662399@qq.com>
 ---
-Based on v7.4-rc4. The binding is patch 1/3 of the CAN driver series:
-https://lore.kernel.org/r/CH5PR19MB99715661A6B795896AA15DFBD8AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com
+ drivers/i2c/busses/i2c-microchip-corei2c.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Codex assisted with preparing and validating this patch.
-
- arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi | 11 +++++++++++
- arch/riscv/boot/dts/spacemit/k1.dtsi         | 14 ++++++++++++++
- 2 files changed, 25 insertions(+)
-
-diff --git a/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-index 8c57ca05d..084e4765c 100644
---- a/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-@@ -11,6 +11,17 @@
- #define K1_GPIO(x)	(x / 32) (x % 32)
+diff --git a/drivers/i2c/busses/i2c-microchip-corei2c.c b/drivers/i2c/busses/i2c-microchip-corei2c.c
+index e5fa28f20228c..7e772893f4a4b 100644
+--- a/drivers/i2c/busses/i2c-microchip-corei2c.c
++++ b/drivers/i2c/busses/i2c-microchip-corei2c.c
+@@ -620,8 +620,8 @@ static void mchp_corei2c_remove(struct platform_device *pdev)
+ {
+ 	struct mchp_corei2c_dev *idev = platform_get_drvdata(pdev);
  
- &pinctrl {
-+	/omit-if-no-ref/
-+	can0_cfg: can0-cfg {
-+		can0-pins {
-+			pinmux = <K1_PADCONF(75, 3)>,	/* can_tx0 */
-+				 <K1_PADCONF(76, 3)>;	/* can_rx0 */
-+			power-source = <3300>;
-+			bias-pull-up = <0>;
-+			drive-strength = <19>;
-+		};
-+	};
-+
- 	gmac0_cfg: gmac0-cfg {
- 		gmac0-pins {
- 			pinmux = <K1_PADCONF(0, 1)>,	/* gmac0_rxdv */
-diff --git a/arch/riscv/boot/dts/spacemit/k1.dtsi b/arch/riscv/boot/dts/spacemit/k1.dtsi
-index 5d5f7f8a3..64f554aa9 100644
---- a/arch/riscv/boot/dts/spacemit/k1.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k1.dtsi
-@@ -1078,6 +1078,20 @@ uart9: serial@d4017800 {
- 				status = "disabled";
- 			};
+-	clk_disable_unprepare(idev->i2c_clk);
+ 	i2c_del_adapter(&idev->adapter);
++	clk_disable_unprepare(idev->i2c_clk);
+ }
  
-+			can0: can@d4028000 {
-+				compatible = "spacemit,k1-flexcan";
-+				reg = <0x0 0xd4028000 0x0 0x4000>;
-+				interrupts = <16>;
-+				clocks = <&syscon_apbc CLK_CAN0_BUS>,
-+					 <&syscon_apbc CLK_CAN0>;
-+				clock-names = "ipg", "per";
-+				assigned-clocks = <&syscon_apbc CLK_CAN0>;
-+				assigned-clock-rates = <80000000>;
-+				resets = <&syscon_apbc RESET_CAN0>;
-+				fsl,clk-source = /bits/ 8 <0>;
-+				status = "disabled";
-+			};
-+
- 			qspi: spi@d420c000 {
- 				compatible = "spacemit,k1-qspi";
- 				#address-cells = <1>;
+ static const struct of_device_id mchp_corei2c_of_match[] = {
+-- 
+2.34.1
 
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 
 _______________________________________________
 linux-riscv mailing list
