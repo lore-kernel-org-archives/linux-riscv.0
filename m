@@ -2,132 +2,154 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0AB8606A32F
-	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 12:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29981606A323
+	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 13:26:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ea+GlMY6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPjYrS4S
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4l/c4+SA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SgIuIJ48;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Zx69dhJy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gpU2rmHhSEL9ga3+V9annyXe5hw/6kILix377YV6ies=; b=Ea+GlMY64Ylr3zNQ8hm/rHRu2J
-	PLu7Y1ZwtW7cUKVepx8+w/c+39X3tsPTnEBVAQJJIG53Cs/5im4JZInAXAh3+YctZpO+5kTnxoudo
-	KilNZOdbj3LWNP16yPG62LiFOTGk7QRz/oPHSJPB3RLRqyGpFgEJZqgjPjIZOvkGcKL9JuibxE9Bv
-	0YrFupKbxjXqXbOhMz7EQw9cDvvoiVGjGAUkGgyHuHn1CN4q89JHnVDmBKix1wUpIPW0AXkDcyQP0
-	OyqP+Y6umXuk26p2bLpm4yaoNKKx5NDxIddRd/dEXBbaMJ6hZ8cIklpRGICMk/QcaibI2Y9TtcoLB
-	j5Cg0kdQ==;
+	bh=tV0rfVKkd44tYOQW/lqg4Q4907R+fvaPrQKMVjAhBU4=; b=4l/c4+SAmHa6Aizbj4TdPkGuUs
+	aPt+RXf2GkeH9cMwB+9C9TPdN2SzdjAaWuGO+j+MwqGD+hz/UZjjOmXM7DonNqGXtH8AmSORKb3aq
+	duWL/3bTq5T/FetxJ7QvUUFTNXQ64SZ7JdsfV8QsJ+WhuTKcES/n1FrTDBQCrchCOxMzPQ328cShs
+	uvAj2HLmKsF9BLBzc6dxKmSzL9MKQytThDYpDx/WGIMbJgvdm2NVfoCjvHSWx3AodNLKz8G1KL2nD
+	kjxMqZreHWsVi/y0h0A5Fa3dUi9uEVNpIjj3P5L/rpm+qIFqwwl5hRJEao4TYYMTKExDVmEfnKUHv
+	DYD9GR5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXeSJ-000000021ZZ-32q4;
-	Sun, 29 Nov 2026 12:56:35 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xXeuw-000000022iG-0MUt;
+	Sun, 29 Nov 2026 13:26:10 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXeSG-000000021Ys-1yKt;
-	Sun, 29 Nov 2026 12:56:32 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E1DAB446E5;
-	Sun, 29 Nov 2026 12:56:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BB01F00898;
-	Sun, 29 Nov 2026 12:56:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956991;
-	bh=UrikbiNksnOCLpTBhsEX2rsI7qoXNM5zL5R6TgDaQxg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=SPjYrS4SApXYEemR3tZKBStHNggnLy5CGqkpDHeOgwzhm4n+DEeAXoAMrS1JSI/S1
-	 9O2innSPx1gh5pifBD3zaWBgVL7qltIvQdUYdcWaQY/Xd+ihlYzIXzf9tNXnnInE1g
-	 pnGJ0iBKgOqZ21GkL6RT7zFpFzTen2/OLY79gk7Ml1E4+jBXcH8+ha9F4Rja54a9Q5
-	 6geG8Wm8ypzXMNL5/lsBbY7h0V7HRIczNbo5fYemQ/iiWjcl95gflHoxmmCgSPhajp
-	 m0gvxxVwXhKH26z85Dwv5lrhwdmNEboFeutDPxE4SeqBnpVsGbWKpO+v21G0QL1OdK
-	 nDQGqBws8TVSQ==
-Message-ID: <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
-Date: Sun, 29 Nov 2026 13:56:16 +0100
+	id 1xXeut-000000022hw-16pN
+	for linux-riscv@lists.infradead.org;
+	Sun, 29 Nov 2026 13:26:08 +0000
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALRqB3176744
+	for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 12:41:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	be0i9rVaU3CzFrQyjoQibIQgV5x/LRFvP3D3ijVc9LQ=; b=SgIuIJ48XBDayHPs
+	RHJ27DUV7ULu5IT6Kv+wqVYitLqJRxC2TWDBqtNDDkG3xL6jgROKKMVW5NPR/uY9
+	iXUDYGBcKf7viRPzJ4xubK/3XJqNG0k6NPoCM5aFMJ4JLO01VcAilh+NUjZ9RrEk
+	kaT+XMY1wxfnkqgMtyc4Oioy5mtrDvOkrp2Q55mynG/LerUdsT94x69g+HjpROWn
+	gB1kfgNT9XmCJMX1J83Al+Y0EZN9bprNJGYngGp6JHjHEgNgS0pAFOoyAAlVUi42
+	5fGV1K9Y/e7BcwDJOOREAS6CH1oTdU3Ki8HCRGpNZzzIALf4F8Nzi+lmUme74yP8
+	EQTRnw==
+Received: from mail-yx1-f72.google.com (mail-yx1-f72.google.com [74.125.224.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7qb7aw9f-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 12:41:31 +0000 (GMT)
+Received: by mail-yx1-f72.google.com with SMTP id 956f58d0204a3-67e05bd44faso10098979d50.2
+        for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 04:41:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1795956091; x=1796560891; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=be0i9rVaU3CzFrQyjoQibIQgV5x/LRFvP3D3ijVc9LQ=;
+        b=Zx69dhJyfDK+icH3ACl9pFqJr32TweopJecxwWrz7XQ4yTWipJU8Rzbbwj6Vs1yDqA
+         vnmq23XV5j+LsAYCuEAR9Ce3Jm22nN+/P8Z+QLufJaeyytay/mx+yeLx784b9rBwj2nb
+         4I4LoXIxu6GUmhhBhgcW9/t8DXH/D+ay9zyjjO3fnC+qCm9OMA6HXsZJ6WhV81WZwBR1
+         4N/mRhqjturuWd06eSE0R0nUCQ33ohqxYeDsYkRT4uDd/+Tuq+9A2XOhRlqPg4K+ciCJ
+         iyDt+7bNphnPkTDt7gnYwtcvFV9rwAplKS7Wt1xS/QKp3nQDidD9xk+IxPNgsIA/nLYs
+         fatg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795956091; x=1796560891;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=be0i9rVaU3CzFrQyjoQibIQgV5x/LRFvP3D3ijVc9LQ=;
+        b=IE9AQNdIV9TS5BnBgpkYmuFsxarv7iRh+Ce8l9N4MofV3to0+arVikBxozDKl+24oE
+         mw3Vabk/n7j4UrxoCj16IJSoRV7ezI2ntHStnY6BOyNGg6gHmGuzp6F3GHqYmqGLYf0i
+         7C5Zjflo/XjCRq4NiUpU2mo8aPXo0+mlgUSlmTXHYgxzza3aLLUEtR+Kk3cJPJBmaMRZ
+         kdiS6V+eXPU39nzyTL4AdKwnyf0PSYQALGvcGM2ybE/dfN+DIMQ3MTdfkGf8nkqpuQos
+         NMjNM4IAomkbUtobNFQKQi9Qh2VH78ghw/AmlN1oEK7DTLIv81CDCz/DVSgtFf1djScs
+         7OuA==
+X-Forwarded-Encrypted: i=1; AL+hErEl4RAjx7W1XDLxVP61LiUovEVoMcWGG4AoSAdz6cH3KlF2au1lCAGskGmEl7MMh92rzo0kGJ7cXoC9Pw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8JOmosFHTavkyeH3LEFBtpuJQeLeELqRcaGfpwUJf0CQWOA98G
+	2NpQqHIRDlQvp38NXw4nn6ZOq3VVFaqr7jAfDD3KRqh1Gc5DE/VThjd3Pr9PQWnTjJCW38lZOKe
+	nvC8DJHi47wNqHPrqUZcn+OX/GyE4dv+DMW7oNyiw4V/80LgvEZ4DWNkQ5c7JalysL0aJNXY=
+X-Gm-Gg: AZFdTZd2DWUso7HW0fRiE6NYR5avjWwFTLDXFCKKPchzDQ89nrisYU8WcxmrzrI+k5B
+	7IQf5hWMmU5rZzaMpva2R4wnIGfDUydLY89yhE+wwzdaKMARf5cRwG5OVMhVl4PhWHH+nhwiXaz
+	x7xj3mGtWFkqrkm9lb/nrHXXCNs2C+mOcIZhNp0OtEqIUChv1rcRwIUoWDU88eO9UouFmW6I/6y
+	DkcvfGfBO4gnP/dPITZygsInM2h/AHpw5NcEP/STdO3rfFQUqJeYB/jcBekyuRWSR8e32V61gna
+	YtA1rKQwm5a1GxSIWLKXonjdL5PGzsMp1E7pYtwZOMyKHRp2+i+ZD7BVHs1G7IbvMmJBmf45W/J
+	dgZbEFqf61bCyvUbhv0LUtCmxWAbZwF99XL3F2/WQ61pgt6OIOhIh30MlbMc39YdtQuMDycqmq+
+	cZ0XrW4IIuIw==
+X-Received: by 2002:a05:690e:1206:b0:67c:37f:a848 with SMTP id 956f58d0204a3-67df43cd8abmr13784614d50.20.1795956090868;
+        Sun, 29 Nov 2026 04:41:30 -0800 (PST)
+X-Received: by 2002:a05:690e:1206:b0:67c:37f:a848 with SMTP id 956f58d0204a3-67df43cd8abmr13784593d50.20.1795956090109;
+        Sun, 29 Nov 2026 04:41:30 -0800 (PST)
+Received: from localhost ([120.244.9.31])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df330fe0esm13869509d50.8.2026.11.29.04.41.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 04:41:29 -0800 (PST)
+From: Guodong Xu <guodong.xu@oss.qualcomm.com>
+Date: Sun, 29 Nov 2026 07:40:25 -0500
+Subject: [PATCH 8/8] riscv: defconfig: move entries to match savedefconfig
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org
-References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
- <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+Message-Id: <20261129-riscv-defconfig-cleanup-v1-8-a1499084d8bc@oss.qualcomm.com>
+References: <20261129-riscv-defconfig-cleanup-v1-0-a1499084d8bc@oss.qualcomm.com>
+In-Reply-To: <20261129-riscv-defconfig-cleanup-v1-0-a1499084d8bc@oss.qualcomm.com>
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+        Yixun Lan <dlan@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+        Frank Li <Frank.Li@kernel.org>
+Cc: "Vincent Mailhol (Arm)" <mailhol@kernel.org>,
+        Krzysztof Kozlowski <krzk@kernel.org>, Guo Ren <guoren@kernel.org>,
+        linux-riscv@lists.infradead.org, dmaengine@vger.kernel.org,
+        Guodong Xu <guodong.xu@linux.dev>
+X-Mailer: b4 0.15.1
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1197;
+ i=guodong.xu@oss.qualcomm.com; s=default; h=from:subject:message-id;
+ bh=8kzWW5RhArquG34ZDin/ncGjvekRQmFbUR2/DapYlT4=;
+ b=owGbwMvMwCXWtEl1Z3CGpCDjabUkhmweWXvHIx1Mn+q8yn6o3txh+/GdjKeP3w9RD6F3OaulZ
+ rkv673TUcrCIMbFICumyHL4aEv21lc+0b7POX/AzGFlAhnCwMUpABOZs5GRYfvPlNfKDBt5j/VN
+ VvL8Nc31OpOdyf4dBu7ixw+ci8niXcDIcL/9oueVmTMsq65a3v5g3r66QX7Nu0zPDPX1NdV8Fze
+ qsgIA
+X-Developer-Key: i=guodong.xu@oss.qualcomm.com; a=openpgp;
+ fpr=90B1DC3DF0BD10FD1227BD6344F254AF42F143EE
+X-Proofpoint-ORIG-GUID: IEnIVG0LKgIlEzH9n-_z3TeYFFt0DDzn
+X-Proofpoint-GUID: IEnIVG0LKgIlEzH9n-_z3TeYFFt0DDzn
+X-Authority-Analysis: v=2.4 cv=VaBir1p9 c=1 sm=1 tr=0 ts=6b0c1d7b cx=c_pps
+ a=VEzVgl358Dq0xwHDEbsOzA==:117 a=r1R2P697X4eI0gH+iewh9A==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=nKchJXF44LsRwTFMFgQA:9 a=QEXdDO2ut3YA:10
+ a=uujmmnXaIg8lM0-o0HFK:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfX+aWfvUBvgtu7
+ WE3YSK4RlxVGp3yjL7zJSkb3UP6mAMv21xzkGG1qKTUUusiqWz5kGsJVi5TwH2FBlGzyai5OBuK
+ drAnEw0rv+SDJafkawoVaWq4M1YuTds=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfX14ytNKUoqZ3e
+ dkXtZsMsNWg65JOx2iS92FJoFNXUAf6HBRkTOLCLsrY25sXxpBZAbaZyJgSXMuiYNtPCYnwT5oc
+ sUiFDSymakIJ7K7C3W0BuVtPRkBSBuiBh5QWlt9OaUS86P25mq255DTspQVJ7pXCkz+JU2894fG
+ JqAqW7ZFeHX/myJ+wugHvmjpLRAXq9fdTc6b+zgA6lQaLSgy9cB/IhzRqJts4iMOr1Z08gsaRJG
+ nEHpzQq2qBOlADkf4J5WdP4Vobgd4Nfg5HR/e7FAZNra/SVXBrEuKwgL4S7e1EAb1iDrJ8VhqW3
+ WKsDPUNG8pqrf27IdIDYXK5rwVH9d1jo2sjNFlLjtrAdNwkuup3gdg7Q6OkNZvY0u6SVPk+9VP7
+ 4LA7hbyzBwZEl2BCv4F+rJLb+4tEMwo5Kr5QASRwleJ4/0wx3vEFhnwO7QWv6EvJJc9rM7oPDbS
+ 6QSZAVambpxX9L9/VBg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 priorityscore=1501 suspectscore=0
+ bulkscore=0 phishscore=0 malwarescore=0 adultscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290050
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_052607_431974_9A7633FB 
+X-CRM114-Status: GOOD (  13.15  )
+X-Spam-Score: -1.5 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -140,172 +162,53 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/2/26 12:21, Yeoreum Yun wrote:
-> From: "David Hildenbrand (Arm)" <david@kernel.org>
-> 
-> The default helpers fallback to pud_offset(), passing a pointer to the
-> stack value.
-> 
-> Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> pointer to the stack value like the default handlers would.
-> 
-> With this patch, Drop the arm64 custom variant that did that. As it documents:
-> 
-> 	Note: reusing the original pointer means that it may be
-> 	dereferenced the same (live) page-table entry multiple times.
-> 	This is safe because it is still only loaded once in the
-> 	context of each level and the CPU guarantees same-address
-> 	read-after-read ordering.
-> 
-> Do not document this, as the double read will be removed in the next patch.
-> 
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  arch/arm64/include/asm/pgtable.h    | 23 -----------------------
->  include/asm-generic/pgtable-nop4d.h |  7 +++++++
->  include/asm-generic/pgtable-nopmd.h |  7 +++++++
->  include/asm-generic/pgtable-nopud.h |  7 +++++++
->  4 files changed, 21 insertions(+), 23 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-> index 763c5a411d64e..b391f325670f8 100644
-> --- a/arch/arm64/include/asm/pgtable.h
-> +++ b/arch/arm64/include/asm/pgtable.h
-> @@ -1141,29 +1141,6 @@ static inline bool pgtable_l5_enabled(void) { return false; }
->  #define p4d_clear_fixmap()
->  
->  #define p4d_offset_kimg(dir,addr)	((p4d_t *)dir)
-> -
-> -static inline
-> -p4d_t *p4d_offset_lockless_folded(pgd_t *pgdp, pgd_t pgd, unsigned long addr)
-> -{
-> -	/*
-> -	 * With runtime folding of the pud, pud_offset_lockless() passes
-> -	 * the 'pgd_t *' we return here to p4d_to_folded_pud(), which
-> -	 * will offset the pointer assuming that it points into
-> -	 * a page-table page. However, the fast GUP path passes us a
-> -	 * pgd_t allocated on the stack and so we must use the original
-> -	 * pointer in 'pgdp' to construct the p4d pointer instead of
-> -	 * using the generic p4d_offset_lockless() implementation.
-> -	 *
-> -	 * Note: reusing the original pointer means that we may
-> -	 * dereference the same (live) page-table entry multiple times.
-> -	 * This is safe because it is still only loaded once in the
-> -	 * context of each level and the CPU guarantees same-address
-> -	 * read-after-read ordering.
-> -	 */
-> -	return p4d_offset(pgdp, addr);
-> -}
-> -#define p4d_offset_lockless p4d_offset_lockless_folded
-> -
->  #endif  /* CONFIG_PGTABLE_LEVELS > 4 */
->  
->  #define pgd_set_fixmap(addr)	((pgd_t *)set_fixmap_offset(FIX_PGD, addr))
-> diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-> index c6a5a43899b50..019c3f074b771 100644
-> --- a/include/asm-generic/pgtable-nop4d.h
-> +++ b/include/asm-generic/pgtable-nop4d.h
-> @@ -39,6 +39,13 @@ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
->  	return (p4d_t *)pgd;
->  }
->  
-> +static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
-> +		unsigned long address)
-> +{
-> +	return (p4d_t *)pgdp;
-> +}
-> +#define p4d_offset_lockless p4d_offset_lockless
-> +
->  #define p4d_val(x)				(pgd_val((x).pgd))
->  #define __p4d(x)				((p4d_t) { __pgd(x) })
->  
-> diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
-> index 4e5aaf253b6a5..1dd5b165234be 100644
-> --- a/include/asm-generic/pgtable-nopmd.h
-> +++ b/include/asm-generic/pgtable-nopmd.h
-> @@ -49,6 +49,13 @@ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
->  }
->  #define pmd_offset pmd_offset
->  
-> +static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
-> +		unsigned long address)
-> +{
-> +	return (pmd_t *)pudp;
-> +}
-> +#define pmd_offset_lockless pmd_offset_lockless
-> +
->  #define pmd_val(x)				(pud_val((x).pud))
->  #define __pmd(x)				((pmd_t) { __pud(x) } )
->  
-> diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
-> index 6c9bca78047c4..5a2b0a81ae197 100644
-> --- a/include/asm-generic/pgtable-nopud.h
-> +++ b/include/asm-generic/pgtable-nopud.h
-> @@ -47,6 +47,13 @@ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
->  }
->  #define pud_offset pud_offset
->  
-> +static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
-> +		unsigned long address)
-> +{
-> +	return (pud_t *)p4dp;
-> +}
-> +#define pud_offset_lockless pud_offset_lockless
-> +
->  #define pud_val(x)				(p4d_val((x).p4d))
->  #define __pud(x)				((pud_t) { __p4d(x) })
->  
-> 
+DRM_RADEON and USB_CDNS3_GADGET are not where 'make savedefconfig'
+puts them. A patch that adds an option at the place savedefconfig
+gives it then sits next to entries that are out of order, and whoever
+regenerates the file gets unrelated hunks.
 
-This commit seems to fix a real issue as reported by sashiko.
+Move the two entries. The resulting .config does not change.
 
-@Levi, can you identify the correct Fixes: tag?
+Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
+---
+ arch/riscv/configs/defconfig | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-
-"On arm64 with CONFIG_PGTABLE_LEVELS=3 (CONFIG_ARM64_4K_PAGES=y and
-CONFIG_ARM64_VA_BITS_39=y), gup_fast_pud_range() passes a stack pointer as
-pudp to gup_fast_pud_leaf(), turning the post-pinning PUD revalidation
-check into a no-op.
-arch/arm64/include/asm/pgtable.h defines pud_offset_lockless() only when
-CONFIG_PGTABLE_LEVELS > 3 and lacks a folded override matching
-p4d_offset_lockless_folded().  When CONFIG_PGTABLE_LEVELS is 3,
-pud_offset_lockless(p4dp, p4d, addr) falls back to the generic
-pud_offset(&(p4d), addr), which under <asm-generic/pgtable-nopud.h>
-evaluates to (pud_t *)&p4d: the address of the local p4d variable on the
-stack of gup_fast_pud_range() rather than the live page table entry.
-CPU0                                  CPU1
-gup_fast_pud_range()
-  pudp = pud_offset_lockless(p4dp, p4d, addr)
-    /* pudp = (pud_t *)&p4d */
-  pud = pudp_get(pudp)
-  gup_fast_pud_leaf(pud, pudp, ...)
-                                      munmap() / mprotect()
-                                        /* zaps or write-protects
-                                           live PUD entry */
-    folio = try_grab_folio_fast(...)
-    pud_val(orig) != pud_val(pudp_get(pudp))
-      /* reads stack p4d; always false */
-When lockless fast GUP on a 1GB PUD leaf mapping (such as a 1GB HugeTLB or
-DAX PUD page) races with munmap(), mprotect(), COW fork() or
-__split_huge_pud(), gup_fast_pud_leaf() re-reads the unchanged stack copy
-instead of the live entry and fails to detect that the PUD changed before
-try_grab_folio_fast() acquired the pin.  Callers can then retain pins on
-or write to an unmapped or write-protected 1GB folio, causing memory or
-data corruption."
+diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
+index 7c5c53a039705..25b1b8f885ebf 100644
+--- a/arch/riscv/configs/defconfig
++++ b/arch/riscv/configs/defconfig
+@@ -183,8 +183,8 @@ CONFIG_MEDIA_SUPPORT=m
+ CONFIG_MEDIA_PLATFORM_SUPPORT=y
+ CONFIG_VIDEO_CADENCE_CSI2RX=m
+ CONFIG_DRM=m
+-CONFIG_DRM_RADEON=m
+ CONFIG_DRM_NOUVEAU=m
++CONFIG_DRM_RADEON=m
+ CONFIG_DRM_SUN4I=m
+ CONFIG_DRM_VIRTIO_GPU=m
+ CONFIG_FB=y
+@@ -208,8 +208,8 @@ CONFIG_USB_STORAGE=y
+ CONFIG_USB_UAS=y
+ CONFIG_USB_CDNS_SUPPORT=m
+ CONFIG_USB_CDNS3=m
+-CONFIG_USB_CDNS3_GADGET=y
+ CONFIG_USB_CDNS3_HOST=y
++CONFIG_USB_CDNS3_GADGET=y
+ CONFIG_USB_MUSB_HDRC=m
+ CONFIG_USB_MUSB_SUNXI=m
+ CONFIG_USB_ONBOARD_DEV=m
 
 -- 
-Cheers,
+2.43.0
 
-David
 
 _______________________________________________
 linux-riscv mailing list
