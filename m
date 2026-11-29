@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B045606A33C
-	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 12:41:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA1B606A325
+	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 12:41:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FwoffTl6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SbH6AvY5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xzt7uNtu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Al9xRwxV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gjV5Zb3p;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OHsqWJCS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,90 +15,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cvTchFypAp06TsFZ7ErU9N4NyoP+U3bVHEiPVcnk9sA=; b=FwoffTl6FEhDwd+2RyAFf5q0sI
-	3DrFZzshtlRyutRRGAN2ZSefKOYhL3k0ViThF8SsaWkNTPUlPNPgl9+ovRgMKyCdCGHLaBjDDmTw8
-	+YyQZxHCteYh/fQJ6XnKKqNQGramVr39MgBn0KMJplQHgnzL6WHtubaaJc6Z5AqzTpAYp+U6Zx5PI
-	BAE75NCbVxAkB8aNOhBffYKE7ZHwjAjm1viHjDOLYTMqnsl0pnyMVKaUoz/dkxN8l0+qXWZtkeGLR
-	R+pwbH4WPLKFP5O3kUcjO4DPBfSwM/lIlUFOh23JF6xnu9cmJweYShPsC9HUIouwQC67R+NUS6Cd2
-	KWr9UCzw==;
+	bh=ec/LOeh+fq6PowYgQp1vqnjkecOB+UlpmgkYsz00jSc=; b=Al9xRwxVlhq3aVGV6eiPORoyws
+	9gZHm4aLLqObylTNR3gbTgvKckRJsHQzSAIS6q/Ddl4fvmLc4f/0nxCU2BGP5vf8dUgZQHXW8L/Z1
+	crEf5jevzcgueMFp2wn6QWh5zAGUyMg4174Tbaydx7SDK4LblGGa7H/WqSmOFgr2qltEFHfcmQAPW
+	TGBSKOZKLe9wSYvreudjtexYfD/l7i9/Mn0TAl10akLHRAJpXFoLxytsZC9hxmsG+1J8lYtKi2bJ7
+	XkG9/1Bd7aqCPUYvU6nGjSW2NqOfGtoC2WeD00yr0V6bxhWF1pzUBpR0HbzmvqLz0/4zV9AzOFQYY
+	zJD7jblQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXeD6-00000001zhy-182L;
-	Sun, 29 Nov 2026 12:40:52 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xXeDH-00000001znA-3ihm;
+	Sun, 29 Nov 2026 12:41:03 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXeD2-00000001zgj-3sq2
+	id 1xXeDF-00000001zlI-1lXs
 	for linux-riscv@lists.infradead.org;
-	Sun, 29 Nov 2026 12:40:50 +0000
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALQhx1885176
-	for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 12:40:48 GMT
+	Sun, 29 Nov 2026 12:41:03 +0000
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALMHq3176580
+	for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 12:41:00 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	IeNc+r8aui6H5krsyliKMEELCEdT17nJUzrWQOHrcM8=; b=SbH6AvY54EozG32E
-	q8+kD+hU6RC6URuKkbvDCPrm6MFF9eLLofb15rbopUuP0tXYI8cpi1Bef3EYRhNM
-	MAcMXo/f1yqLBSIKZuAqrD2Z+VRZ9VPrVqQzdzecu1kbo+psT2/a39UQkdfahJEY
-	fBu3xK6szp+Bwyp260Ew36oh/cTjd9Qi7D83LfpBqqGorHEe75LqBmG3Nsges2nV
-	pV2osqu0ZOmRhvC45i68vcvVKCAj92ap+JOIlqHbGQg1J7R7AMjBLUL4iQCBk2OF
-	WNYZbOUDSZ9AwscsjkelQrSnG0p+o+FkrAurhVxZGwp4/1+8qEAJFkRuXaO60wx3
-	FrFRHg==
+	UWPofx8fSEHW3Op8TOwUMDyBJ+gP1uStf5OzAPcoa3M=; b=gjV5Zb3p1VKrbX9Y
+	5rrretJii1vFddVpSZfEHqq6l20NtjxhybNF2pbrDAAZItKDa0ekbGmRf9Dhez2Y
+	T5WRvjjFxN4ibOQZPcGaSMYj1/RXdWedH0JoRtRnm9/rCWQdbv1DsJn0hYs5sbLp
+	0Db/8NQOBKGmAVaxZX1urfGxmRrJWwJ+0w+ylGYOdN9Gk5Hkx/quVZ/wlsTaqieZ
+	10aDxDWQIbuGAYGyuByB34lO5knAUmCpvYy3BXRYmaVlpyTlouRyabejU8QaGiij
+	KZm6ImWX123+A//VaO6XvHDWikRlsVLmoyRc9FMck7W1s7Z+df7/C+Zbq7g34gq2
+	z/M0jg==
 Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r4jarqx-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7qb7aw80-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 12:40:48 +0000 (GMT)
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4fc2d32caso129935917b3.2
-        for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 04:40:48 -0800 (PST)
+	for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 12:41:00 +0000 (GMT)
+Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4bb8bf464so138895577b3.2
+        for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 04:41:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1795956047; x=1796560847; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1795956060; x=1796560860; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IeNc+r8aui6H5krsyliKMEELCEdT17nJUzrWQOHrcM8=;
-        b=Xzt7uNtuChaDS2eUJJ7iArV9UKdwuM4k4sPCo4FK7oRYpyfziAU6ZW9JmQXh4YF/ae
-         PAWGv6WbUMAp/HODD6FNk9HOIlI+is7mFEowoQ2oaVU/ycKbEMFZn+NjLNBhjYZZZeAN
-         30v5GNgt6xceuAdVsx4UoDbjuKvCx+Jy/7hLAA8d3BNNuva7kdn5ZKl7dV1LiyHfag1U
-         KioADQ7E+GkHTaR57Dk/tExlUDRdzz00dOJZXNgZgvQpUDOJBTZPG5NRSLS2Ntm8o9QD
-         s0lgcb7yx9lKNTlw5IpCZ5IGxXvrQHtgT4c1ITa8l6jc+VOJxA59HLk4ITNrn+wobyhO
-         1now==
+        bh=UWPofx8fSEHW3Op8TOwUMDyBJ+gP1uStf5OzAPcoa3M=;
+        b=OHsqWJCSW4NQXyVUldDCXlc53zkWw1FMsqNQyLXrIaU4iSjmXRdKor/Ucergiiw9bJ
+         ydSp8/zYsRpLJhqjQL+1wcckwYScgRhhHBRPpJ2HObhtvzhtSXYJbSY/K6ljRC2kZ/13
+         Ab38hO+pzHHmM5f7GE+Zu6ztKYcxN5P7FbWpst97zrypaxHmVxsnxSuc6l7P9XTKIWU2
+         /JXrH50SWwSzGo7hVRer1ZB16B/4a6e7Y+axbMMVntSQGYDy0Dn40RcTKA9Qp0+K8eih
+         SYLvbe1EMf4OYoo5DT/ivX0azEwnez6kTRazjVkaWllrxXrAR5triMpnWqHcg2OtabBK
+         cWjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795956047; x=1796560847;
+        d=1e100.net; s=20260707; t=1795956060; x=1796560860;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IeNc+r8aui6H5krsyliKMEELCEdT17nJUzrWQOHrcM8=;
-        b=IuKstAotgJ2Bwe3SLuTQ4pjrFCcQ7eBRsXcp+Qe0jRModGw57L/p5lWL7d8eY82jvk
-         v2jI0SQona8N0k+0K+tFDZLQMaIjFon69rli58SOq7svLSe/hfE1xzbaXu2gBbYcOkri
-         bFEuSMi68GEbln3MBcYVCTMqUWR02LZ9RleJjNCz+rOcqnTEtSEfN3qjN/7nTmrz/NID
-         52ox+66BE4Dp+rsS7aMQfQXcIn9z5aj4zHjcwUBDTGpoJUy5AxEVi1plMs35WEZxzG7e
-         aPA7LUZNg0EaiqzqketAaqtSWDKvCmNObldGwWzXv8pk/8/DhLIBX8fSNo8H5GR1ngsu
-         chmA==
-X-Forwarded-Encrypted: i=1; AL+hErF2/vFF2W5F9Q04EDRvuFVcapJzixODNSeTE54JTdr7RvTHFG8SLSoqBMn1rHg8Xw3xUgQYOBPb/knCgg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8uzQBPnB02oytkC4vQlH/vCL7pN5TD20F8mQGlwxjh5a3ciNGz
-	mN5CFQTTwqS5kRmBujXIgk+dJff7F5rKvaZ6J0rV8bF2/k/sGkJJO+qMfX4MjzU1vG0sTdBUoy7
-	vNkXb+KQa0LqAUlHLv1Gv+B2Gp6F+nxJjoCmNnDGo21Nm3KTzFz/rboY0eDR51H4G1BcueIo=
-X-Gm-Gg: AZFdTZdP/b+sIBqPYo1O4fBmbIIw5vXzURl9ukG4+hWA8BW4vtuqt9G0aysNockj1Ru
-	oaKv+SXyNu8RvnlfeSVrG+fgobMpyr+JFWdNUswee8Rcs4b/7BggRu6T5roPNgO1/j/h2mM4s1E
-	ID1pgZDWs6nvsMExLgbK3N/uwOGHnKSKAN17/onX1zKUnV3gWtMySEc3XTB/vsvi/vGyx9eiYv3
-	Af8VvolxJeL18rRHiOOxpmP9+Amh8Yj1dwRpYDwJPsW0pFgFqdNxfI1rwYYToE+h8At0Z+vSPQU
-	vTvcc5hTGymDs00T5mXrIwaczMKWEe6tpXRyyOz6FSGBCTx5jogWNlmr0T3pmnraHdtAa8M3S3a
-	iy2u7CrFHJL9Z+pjE+X4ISxsTvJHOeYeqtZ2qc8qEa51PsXSuqUPO1JlrvizhnosSyCUU/buLfL
-	RMGk4DDNUSVA==
-X-Received: by 2002:a05:690c:9a8f:b0:8b5:942b:135d with SMTP id 00721157ae682-8b5942b15cemr30410337b3.58.1795956047327;
-        Sun, 29 Nov 2026 04:40:47 -0800 (PST)
-X-Received: by 2002:a05:690c:9a8f:b0:8b5:942b:135d with SMTP id 00721157ae682-8b5942b15cemr30410207b3.58.1795956046680;
-        Sun, 29 Nov 2026 04:40:46 -0800 (PST)
+        bh=UWPofx8fSEHW3Op8TOwUMDyBJ+gP1uStf5OzAPcoa3M=;
+        b=pdGurX+5KxHxwkdmKHLd65te0CAL0CbjLaawxMqvwBEF1OFq/YCoVau3b9vhRFanxg
+         viZ3FLlWtpJomuWh+PVrX7jNgS7A+sZK7D/9C/ug+kCBoDc4g7qglRLVe/Qy/ovz8+WN
+         OOo/fecY7BsqSdybNlk7c4q2Xhj2l4ZNKnCwV46zF0ldTHz8M8gRONcO/H4JhPFqXdCM
+         vLWfLT+VxM7aTJSScCkGYyim3AjV1ym/8pyLKElME27AJpyM25elBqWpQCJaHX4u8gNK
+         DzQRUzHewhgyAALBJqSDHXYn6K+o4l5Ga5WbFfglg1574KSw1uLLZ7I2NYF7joI4iWZm
+         R/qA==
+X-Forwarded-Encrypted: i=1; AL+hErHYtHeDsHL5P/X0sndAyesqTPkXF9D7PllzrCgaBX+ZSfptRvZ6OyqWx0VtwgSONVzJGqJEXQrQhfL5YQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/4sTPEQE3RCLnIXK0sQjDMCZUTEgz6WIxFKnW6YVRCU6P1SAgY
+	EoX3g2DFsfb/L1zh6DAzKNaVljphbF7q2bQ+mT6CHeLtmy+4dXBtC/cPDL57PFskkmvliapnr/I
+	nLetrl3/Q8KboUKeghaOUTzhaKnJ93eku8iqWmyqr1R474/UbGgZXw30hOhQ2Zh0yoWKnYqQ=
+X-Gm-Gg: AZFdTZdu43TGQkeZN123lduJwJ2qkp9Gl3N+860UK9vx+vccGCIGEoAirN9119e0eLs
+	3RZJEo1jeqiTQCt3jNCmbsfYEDpVc6yJvdztJ5+eCi/PE4NeDeO58SZFo1E0NtyIntggqvPCS45
+	Kl5TTg5v3qWSAg1S8RVfVvRkW9ajyv8R6iRupI3BY4YPzG8zMq/VdFTpE37of52n539oi9hfh69
+	GeruTSvZ1VD1KMnUElVyYzzsF0Z5Hiq4fCiSjoccBoJpWS5rGyjIod80Ya1iQZ0TXm+udELrESa
+	QJBoundhykCXHh8Z8EHGK5X7IB/VYpM2ooVbzpzg/X6pTqfMhPcAeJYUvy0R59r/nm0ioLu1Iif
+	K3S6Ck+CKcF8p+8f9t7Ny6aJkKIa3snH610ptg2tfXPbnI6+mP0SfCiFadVxavYI+BVq59IyZsQ
+	JOYAHLLsRNhA==
+X-Received: by 2002:a05:690c:9690:b0:8b3:3fcb:2c15 with SMTP id 00721157ae682-8b5204d7b38mr98435197b3.49.1795956059682;
+        Sun, 29 Nov 2026 04:40:59 -0800 (PST)
+X-Received: by 2002:a05:690c:9690:b0:8b3:3fcb:2c15 with SMTP id 00721157ae682-8b5204d7b38mr98435087b3.49.1795956059141;
+        Sun, 29 Nov 2026 04:40:59 -0800 (PST)
 Received: from localhost ([120.244.9.31])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202fb0a2sm114127717b3.27.2026.11.29.04.40.45
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5201b8cdbsm114670737b3.1.2026.11.29.04.40.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 04:40:46 -0800 (PST)
+        Sun, 29 Nov 2026 04:40:58 -0800 (PST)
 From: Guodong Xu <guodong.xu@oss.qualcomm.com>
-Date: Sun, 29 Nov 2026 07:40:18 -0500
-Subject: [PATCH 1/8] riscv: defconfig: drop unused legacy netfilter options
+Date: Sun, 29 Nov 2026 07:40:20 -0500
+Subject: [PATCH 3/8] dmaengine: mmp_pdma: enable by default for
+ ARCH_SPACEMIT
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261129-riscv-defconfig-cleanup-v1-1-a1499084d8bc@oss.qualcomm.com>
+Message-Id: <20261129-riscv-defconfig-cleanup-v1-3-a1499084d8bc@oss.qualcomm.com>
 References: <20261129-riscv-defconfig-cleanup-v1-0-a1499084d8bc@oss.qualcomm.com>
 In-Reply-To: <20261129-riscv-defconfig-cleanup-v1-0-a1499084d8bc@oss.qualcomm.com>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
@@ -110,45 +111,45 @@ Cc: "Vincent Mailhol (Arm)" <mailhol@kernel.org>,
         linux-riscv@lists.infradead.org, dmaengine@vger.kernel.org,
         Guodong Xu <guodong.xu@linux.dev>
 X-Mailer: b4 0.15.1
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2378;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1060;
  i=guodong.xu@oss.qualcomm.com; s=default; h=from:subject:message-id;
- bh=8zwsl1ZCRZHRrYuVqW2cLvKnIhUxpsAlNuUnl0esc4w=;
- b=owGbwMvMwCXWtEl1Z3CGpCDjabUkhmweWVtj9vfVRQGpV6xEdt5N8GTVyM1bON86/PuSB3dTV
- m3jvH2xo5SFQYyLQVZMkeXw0Zbsra98on2fc/6AmcPKBDKEgYtTACaS+Y6R4ULf3TP1y701GO/u
- kr9T9GvD97QPMhfuJwmGZU9TnrnZNo7hf1rEUenLv75EXujQ3XApo+XF5Z776rds/jktEvv3MrT
- NhA0A
+ bh=i0juEA3y9b8EybPVYXWKQA+IfZw6XlLIYIXXDyzHiu4=;
+ b=owGbwMvMwCXWtEl1Z3CGpCDjabUkhmweWTuhNVoTXVztD26qUdII8mBkS1hy98w65zTj1a0/n
+ AIYlvV3lLIwiHExyIopshw+2pK99ZVPtO9zzh8wc1iZQIYwcHEKwERibzIy7PJxm3riwXaPxfN+
+ cRUqO3e9vfd05Qrt3KTr+8580/OsPsXwP7thHdu/08VST5Z+t3s3Sc5+95zfJ12jDka7Kyhqa/8
+ W4QEA
 X-Developer-Key: i=guodong.xu@oss.qualcomm.com; a=openpgp;
  fpr=90B1DC3DF0BD10FD1227BD6344F254AF42F143EE
-X-Proofpoint-ORIG-GUID: J1cmpa9_Xw1lnqY14aOSDw6QmxuGptEo
-X-Proofpoint-GUID: J1cmpa9_Xw1lnqY14aOSDw6QmxuGptEo
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfX+MiV78kMYr97
- C5yaSrwBluXXhP6lnjdo2kOfpGi4AQgSPKkQOWa2nWu+8LlLEOkEyDB64Lr3ZoraSvvoB8Vlf3p
- Nwd1VPoXtaEceptccIuXGRSdZyugNycCuh3+VA3IWtgWzSosrVcySRXXpSCLeFCmWCtntgRdhXg
- amT94rYNMoR4HWdEEKxqonizHdm5CJnO3+dQamVO5pEl/VDDPFPtTDGpKOn14aqkXdKL010JVDD
- tvm0NFpnVGOmt89AbiLVKzOZrRenMe9/WC9CX9UTXeL8sdPEiM+3+AMgBdXdL2YoF8ahHEvTRtT
- K13BFyEyVv3ZnkgvH7wXmwrFu25jJXUHYXkJPz7horU/8lvCXSIuMkNwbcbo96WKR+RFcyPgSwo
- iJQVrwGJqnF9UXc//bs34ogNezh2zNuWGoanLYw89KtbXVahZwBq2EZTUsopx5JYOD9YI8Sw39r
- dapZrPby+6zCQ/RzTPw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfX8IAEHb2iXDC4
- ppMTvQzIV/drTn/zuWVY9S4azh2KK004l0YAXJQimanAXBZtH+aELebaFKMybaUhGl9VUXIlUBH
- P9GfOETElwHe2BuKdjOw2KMOfVYKaJI=
-X-Authority-Analysis: v=2.4 cv=Mdr5KJ/f c=1 sm=1 tr=0 ts=6b0c1d50 cx=c_pps
+X-Proofpoint-ORIG-GUID: fgvzTdjEB81t_ifXigdETaoH1X9vNbA5
+X-Proofpoint-GUID: fgvzTdjEB81t_ifXigdETaoH1X9vNbA5
+X-Authority-Analysis: v=2.4 cv=VaBir1p9 c=1 sm=1 tr=0 ts=6b0c1d5c cx=c_pps
  a=0mLRTIufkjop4KoA/9S1MA==:117 a=r1R2P697X4eI0gH+iewh9A==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=hlIhYTXZGPzYgrTIzlcA:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=l5blOpl95DbuUkWQbCYA:9 a=QEXdDO2ut3YA:10
  a=WgItmB6HBUc_1uVUp3mg:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfX4j1XwFfM4ByV
+ EGAdTHcgoSm008uBQTzoEogey/9l8SwWupKCN6nXsLHVECaG/ikaZxyoHvlf8xD43FTz7TJV1HZ
+ gmP4TsUS8LPOZ2WTgAtdNbPHsbM0GLk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfXzzKMojTuV64X
+ iiJ8US9R6HlhZCKZc23htqH9DvyVh4U1scjFVHc0VXuy1dPOabhIZpkY6yiUpSqN89VDIIyroqc
+ aGsuKD+Ob7fkFXFSS9espW2MTFwPEOtuB5XZ/ifUOh42h5nMQj/Xq4+l8fzQyeJkWOaS8af5ZUI
+ YUx+WSBilW/fwd2d5qpPM/5OVhppsaX41i7kva9z0SP8vQq/7UF5IaDOePu1KajCMTK2DO6RXXA
+ gQYuAM5U/IIWqsI2cwM8+bwybM3gfnZszn2MhYopgQ3/mAYZcmINu8DKO20djqgS1tmuOY7eY/J
+ uycwS/YH9Xj34/lHpYjG344rUdwIzaEUK7lZd1n+TPi5xB4zNYs78odkYa9Abz/13rOmfLzIwAf
+ H9srHVwOulYI3ypa+NLWGLRFotBr4DfUB0L5J7JZG4BnJiwZPi55ML8KrDoE0AuIGjcxaGn1W9h
+ D8Ombuc9W+bt2uJ6tow==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 malwarescore=0 clxscore=1015
- priorityscore=1501 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ impostorscore=0 spamscore=0 clxscore=1015 priorityscore=1501 suspectscore=0
+ bulkscore=0 phishscore=0 malwarescore=0 adultscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290050
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_044049_691878_DD7D6E0B 
-X-CRM114-Status: GOOD (  11.08  )
+X-CRM114-CacheID: sfid-20261129_044102_150004_369A20A7 
+X-CRM114-Status: GOOD (  11.31  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -169,63 +170,34 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit 9fce66583f06 ("netfilter: Exclude LEGACY TABLES on
-PREEMPT_RT.") these options depend on IP_NF_IPTABLES_LEGACY or
-IP6_NF_IPTABLES_LEGACY. The defconfig enables neither, so the entries
-have no effect. arm64 dropped the same entries in commit a54929fb60ed
-("arm64: defconfig: Drop unused legacy netfilter options").
+On SpacemiT K3 the PDMA controller serves the SPI and the I2S
+controllers, on K1 the SPI controller. For these platforms MMP_PDMA is
+only enabled through an "imply" in the Kconfig entry of the SPI driver,
+SPI_SPACEMIT_K1. A configuration without that SPI driver loses the DMA
+driver as well, although I2S needs it too.
 
-Vincent Mailhol posted this removal for all architectures in March
-2026 [1].
+Give MMP_PDMA a default of its own for ARCH_SPACEMIT, as
+SPI_SPACEMIT_K1 and other SpacemiT drivers have.
 
-The resulting .config does not change.
-
-Link: https://lore.kernel.org/r/20260317-arm_defconf_cleanup-v1-2-8eecb7fdd24d@kernel.org [1]
-Co-developed-by: Vincent Mailhol (Arm) <mailhol@kernel.org>
-Signed-off-by: Vincent Mailhol (Arm) <mailhol@kernel.org>
-Acked-by: Paul Walmsley <pjw@kernel.org> # arch/riscv
 Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
 ---
-Paul Walmsley acked the arch/riscv part of [1] in [2]. Krzysztof
-Kozlowski asked for the series to be split per architecture [3]; it was
-not posted again, and Vincent has since said that anyone may pick up or
-rework its patches [4]. arm64 dropped its entries through Krzysztof's
-arm64 defconfig series [5] (the commit named above).
-
-This is the RISC-V part: the arch/riscv hunk of [1], with Vincent's
-Signed-off-by and Paul's Acked-by carried over.
-
-[2] https://lore.kernel.org/r/576cec38-a5e4-5391-2a57-b164e84a813f@kernel.org
-[3] https://lore.kernel.org/r/febd0f7e-59f3-4ba4-8706-53c7353e3fe5@kernel.org
-[4] https://lore.kernel.org/r/9d0bb966-91ab-49c2-ac45-204b1bf0e666@kernel.org
-[5] https://lore.kernel.org/r/20260429-defconfig-v2-0-e4ed4186028b@oss.qualcomm.com
+The imply in SPI_SPACEMIT_K1 is left as it is.
 ---
- arch/riscv/configs/defconfig | 8 --------
- 1 file changed, 8 deletions(-)
+ drivers/dma/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
-index 383fdd07a99f8..c233c1e865b87 100644
---- a/arch/riscv/configs/defconfig
-+++ b/arch/riscv/configs/defconfig
-@@ -81,18 +81,10 @@ CONFIG_IP_VS_NFCT=y
- CONFIG_NF_LOG_ARP=m
- CONFIG_NF_LOG_IPV4=m
- CONFIG_IP_NF_IPTABLES=m
--CONFIG_IP_NF_FILTER=m
--CONFIG_IP_NF_TARGET_REJECT=m
--CONFIG_IP_NF_NAT=m
--CONFIG_IP_NF_TARGET_MASQUERADE=m
- CONFIG_IP_NF_TARGET_REDIRECT=m
--CONFIG_IP_NF_MANGLE=m
- CONFIG_NF_LOG_IPV6=m
- CONFIG_IP6_NF_IPTABLES=m
- CONFIG_IP6_NF_MATCH_IPV6HEADER=m
--CONFIG_IP6_NF_FILTER=m
--CONFIG_IP6_NF_TARGET_REJECT=m
--CONFIG_IP6_NF_MANGLE=m
- CONFIG_BRIDGE=m
- CONFIG_BRIDGE_VLAN_FILTERING=y
- CONFIG_VLAN_8021Q=m
+diff --git a/drivers/dma/Kconfig b/drivers/dma/Kconfig
+index 01f96a8257e50..eef2147c10e5f 100644
+--- a/drivers/dma/Kconfig
++++ b/drivers/dma/Kconfig
+@@ -438,6 +438,7 @@ config MILBEAUT_XDMAC
+ config MMP_PDMA
+ 	tristate "MMP PDMA support"
+ 	depends on ARCH_MMP || ARCH_PXA || ARCH_SPACEMIT || COMPILE_TEST
++	default m if ARCH_SPACEMIT
+ 	select DMA_ENGINE
+ 	help
+ 	  Support the MMP PDMA engine for PXA and MMP platform.
 
 -- 
 2.43.0
