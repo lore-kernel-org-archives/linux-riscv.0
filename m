@@ -2,60 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B7D606A326
-	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 03:26:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 976E2606A31C
+	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 03:26:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AIoyTiC8;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLhyqXFK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k5pRiO7m;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b128zeb8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mu03q7oRtBTj/zX4SZQNV4x8oCD9eD7Ebi6s9vhq5Tg=; b=AIoyTiC8lDVGGMmsxuVPxn40FT
-	WiQaWUUy0wsGTqOhjnFsFIgW0esguFMQcE0nRviR8Kwtr6Yy/oudD5C9Elo40AsUW4mLcoUHHAmDA
-	3kAw2FJ5z1yd6HOmF3CVLrLirTudBFG14XftbPmnVva1zGKRTu+Vi7LeUwtQdnOrtM7S2fwG6hCMR
-	iBgFqJK2+vw7XxmZn7git6nJWFbYPwZ2mJ8FElzmDWbScQ9MsIQZStfwWNHi8GeGaEL4kUjqP1D/4
-	e+ZkyvPwOZc3qXG6pvR4/oz/hYckIQOOmpgVMHWqAT0uETPdc1lgDrg4cJ7oNApRP8l+KcxxryV5g
-	dXYacYDg==;
+	bh=WfQ+g6wbzGIWy7aTC0corqiuyRluYPteUo1aGtLQx0U=; b=k5pRiO7miZmjq2l7OPF+BLWMhI
+	CU0val7YuXEhYUK/9iiMy5rrt+zakI4bux14Y9CYqLPTo5SHoVpa1LYWf7F7Rj7VHC+aPoE9YrHE9
+	rzbigf9GQ1Gw6z+EvVWlENUPTsIQbg657kYki0Kevyc4xZJqrlA+tpF4URkHB/83fHIWCWyacuhdX
+	o66WqhFihs59AaFb33a63wLRBs5eldPTmqsl0NASQb30Wt7t+UZ/74tRLg+BwvxcI4rZ1QhZkFwOH
+	NXfYR93ZBXHeiJP0TsFy/9La/QzXOguDClYMkDh9C0GJvhKdtz/rfUnRzpokKPHNMbBMLtJ54WaGc
+	g2a0MxWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXVYe-00000001WzV-2ZLO;
-	Sun, 29 Nov 2026 03:26:32 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXVYk-00000001X05-2zWx;
+	Sun, 29 Nov 2026 03:26:38 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXVYd-00000001WzP-2Pnq
+	id 1xXVYj-00000001Wzq-38VD
 	for linux-riscv@lists.infradead.org;
-	Sun, 29 Nov 2026 03:26:31 +0000
+	Sun, 29 Nov 2026 03:26:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B348E60CBB;
+	by sea.source.kernel.org (Postfix) with ESMTP id 1DC59413F2;
+	Sun, 29 Nov 2026 03:26:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC16D1F00897;
 	Sun, 29 Nov 2026 03:26:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9CED1F000C1;
-	Sun, 29 Nov 2026 03:26:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795922790;
-	bh=HvrOLubIg24+B4U8zjmC3NgmgiJT7Ze0LL2FU5X38Bs=;
-	h=From:Subject:Date:To:Cc;
-	b=KLhyqXFKrOhwWfxUz1kVn53ZIM/d8yg9c2NKWt0WGhIK9VRrXMob5oWUfF++IGdoS
-	 ClZ9p8p6uuZDzse83Zyawjqp2h1anPWEvuiTQKadKS+vLJdLBR0JGsWTafQkfCZUUI
-	 9e9de1USDERLOstwdhjhbqppn/FkiSd9CsygGprptwZNCLunLwylMJ02elbsQn+75E
-	 UC7KAAmuLHMow/sHLBNXU/P3n8mpA7kPOG8NJcDYAvRC03u3MLD6G3+zDwMLZJKzqV
-	 vmQITFJ1CEZJ7Gu+wTgj1kB75JCNORCIujEbop+3hkrVGFUzVhUCec1fFioTlxwq5r
-	 ijKLR2O+5uhdw==
+	s=k20260515; t=1795922797;
+	bh=Fmx5gM7sQvIsaTAc9PomOsY4tzv/Gae+hQXZ6KQU/u0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=b128zeb8lOYvP8oQwulrR7t9LvaCpsHdDUd3tQ3Ovmx42t2tuTsYAFAYupXnvXByP
+	 RajU/i86ODhnQlCusD6kgJcZVFRPzakBhI4ipysXVMsyHBR1+80THDCB53Qcz9orFg
+	 L7N+nXaJyAxc3fU1uizzLgVNQwS6sJy3G/Atd6EUa0m32Q0c9K/lXe0/0pBna84qLA
+	 GRzbRgu3ZkzXzmrMH7wSfnomQPryf9hUb1rfuj31NiIeQ2KSRwTOv2psqbd90PUpL4
+	 tkBNzdQhJzeKUd1jaIdCltHLBoAL/zy+NYjjQWtgyomWppI4FYgTWoMudHU1bcxqFt
+	 bNF2zJ9ZnRmkw==
 From: "GUO Ren (XuanTie)" <guoren@kernel.org>
-Subject: [PATCH 0/3] irqchip/aclint-sswi: XuanTie C9XX generic probe and
- csky compatible
-Date: Sun, 29 Nov 2026 03:25:19 +0000
-Message-Id: <20261129-sswi-v1-0-003d9b8b9588@kernel.org>
+Date: Sun, 29 Nov 2026 03:25:20 +0000
+Subject: [PATCH 1/3] irqchip/aclint-sswi: Use generic probe for the XuanTie
+ C9XX variant
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAB+bC2sC/y2MQQ7CIBAAv9LsWZKCQMGvmB6AXRSTtgqtmjT9u
- 2g9TjIzKxTKiQqcmhUyPVNJ01iBHxoIVzdeiCWsDKIVmnNhWSmvxLQ8RsNRkms5VPWeKab3b3P
- udy6Lv1GYv+3fyPRY6n/eNfCuEAvTMKT51BjsIlljVNAiBuus8lEptOiFlGh1J5xxDgP02/YBI
- AFGmLQAAAA=
-X-Change-ID: 20261129-sswi-643f81d4ea01
+Message-Id: <20261129-sswi-v1-1-003d9b8b9588@kernel.org>
+References: <20261129-sswi-v1-0-003d9b8b9588@kernel.org>
+In-Reply-To: <20261129-sswi-v1-0-003d9b8b9588@kernel.org>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
  Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
  Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
@@ -88,34 +85,70 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series cleans up the XuanTie C9XX support in the aclint-sswi
-driver and adds the csky,c900-aclint-sswi compatible.
+The XuanTie C9XX specific probe refuses to register the SSWI device
+unless the sxstatus.CLINTEE bit is set. The check was added because
+the XuanTie C9XX CLINT S-mode extension requires the M-mode firmware
+to set mxstatus.CLINTEE, otherwise writes to the SSWI registers do
+not generate supervisor software interrupts [1].
 
-Patch 1 drops the XuanTie C9XX specific probe: its sxstatus.CLINTEE
-check is redundant because the firmware (OpenSBI/zsbl) always sets
-CLINTEE before exposing the SSWI device in the device tree, so the
-generic probe can be used like the other vendors.
+In practice, the firmware (OpenSBI/zsbl) always sets CLINTEE before
+exposing the SSWI device in the device tree, so the presence of a
+"thead,c900-aclint-sswi" node already implies that SSWI is usable and
+the kernel-side check is redundant. The MIPS P8700, Nuclei UX900 and
+SpacemiT K3 variants have no such vendor checks and use the generic
+probe directly.
 
-Patches 2 and 3 add the csky,c900-aclint-sswi compatible to the
-binding and the driver; thead,c900-aclint-sswi is deprecated.
+Drop the XuanTie C9XX specific probe and point "thead,c900-aclint-sswi"
+at generic_aclint_sswi_early_probe() to align with the other vendors.
 
+Link: https://lore.kernel.org/all/35d288d3-56dd-4018-8b98-78311c29a25d@sifive.com/ [1]
 Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
 ---
-GUO Ren (XuanTie) (3):
-      irqchip/aclint-sswi: Use generic probe for the XuanTie C9XX variant
-      dt-bindings: interrupt-controller: Add csky,c900-aclint-sswi compatible
-      irqchip/aclint-sswi: Add csky,c900-aclint-sswi support
+ drivers/irqchip/irq-aclint-sswi.c | 31 +------------------------------
+ 1 file changed, 1 insertion(+), 30 deletions(-)
 
- .../thead,c900-aclint-sswi.yaml                    |  4 ++-
- drivers/irqchip/irq-aclint-sswi.c                  | 32 ++--------------------
- 2 files changed, 5 insertions(+), 31 deletions(-)
----
-base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-change-id: 20261129-sswi-643f81d4ea01
+diff --git a/drivers/irqchip/irq-aclint-sswi.c b/drivers/irqchip/irq-aclint-sswi.c
+index 34572db94f3d..f48f042dccdf 100644
+--- a/drivers/irqchip/irq-aclint-sswi.c
++++ b/drivers/irqchip/irq-aclint-sswi.c
+@@ -180,33 +180,4 @@ static int __init generic_aclint_sswi_early_probe(struct device_node *node,
+ IRQCHIP_DECLARE(mips_p8700_sswi, "mips,p8700-aclint-sswi", generic_aclint_sswi_early_probe);
+ IRQCHIP_DECLARE(nuclei_ux900_sswi, "nuclei,ux900-aclint-sswi", generic_aclint_sswi_early_probe);
+ IRQCHIP_DECLARE(spacemit_k3_sswi, "spacemit,k3-aclint-sswi", generic_aclint_sswi_early_probe);
+-
+-/* THEAD variant */
+-#define THEAD_C9XX_CSR_SXSTATUS			0x5c0
+-#define THEAD_C9XX_SXSTATUS_CLINTEE		BIT(17)
+-
+-static int __init thead_aclint_sswi_probe(struct fwnode_handle *fwnode)
+-{
+-	int rc;
+-
+-	/* If it is T-HEAD CPU, check whether SSWI is enabled */
+-	if (riscv_cached_mvendorid(0) == THEAD_VENDOR_ID &&
+-	    !(csr_read(THEAD_C9XX_CSR_SXSTATUS) & THEAD_C9XX_SXSTATUS_CLINTEE))
+-		return -ENOTSUPP;
+-
+-	rc = aclint_sswi_probe(fwnode);
+-	if (rc)
+-		return rc;
+-
+-	/* Announce that SSWI is providing IPIs */
+-	pr_info("providing IPIs using THEAD ACLINT SSWI\n");
+-
+-	return 0;
+-}
+-
+-static int __init thead_aclint_sswi_early_probe(struct device_node *node,
+-						struct device_node *parent)
+-{
+-	return thead_aclint_sswi_probe(&node->fwnode);
+-}
+-IRQCHIP_DECLARE(thead_aclint_sswi, "thead,c900-aclint-sswi", thead_aclint_sswi_early_probe);
++IRQCHIP_DECLARE(thead_aclint_sswi, "thead,c900-aclint-sswi", generic_aclint_sswi_early_probe);
 
-Best regards,
---  
-GUO Ren (XuanTie) <guoren@kernel.org>
+-- 
+2.43.0
 
 
 _______________________________________________
