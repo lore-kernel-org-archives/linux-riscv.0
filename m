@@ -2,69 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D4B606A32A
-	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 11:09:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A27D606A329
+	for <linux-riscv@archiver.kernel.org>; Sun, 29 Nov 2026 11:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GLfgouHH;
-	dkim=temperror header.d=mobileye.com header.i=@mobileye.com header.a=rsa-sha256 header.s=MoEyIP header.b=AYpLo+tx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rBJOZ9mh;
+	dkim=temperror header.d=mobileye.com header.i=@mobileye.com header.a=rsa-sha256 header.s=MoEyIP header.b=OXcKyO3l
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=v4+FeT4S5Ls42K2VUh8YcZfmh/RWnlvABgB0uTkSR1A=; b=GLfgouHHjytksd7Pyy4/N7m+Wx
-	SORXaVl/NWAj1FTDe2UGlHulHIweVYcEjHxpOtuM9Y4Ym45AXJW2dnzPE8eACTpLfh/nnTfPO4Nxk
-	qwvARN2Je0fvEax7zY6EmismgQIUPUDcFKNkYsQFHGyj0bhTnqdcS14WpdY90gbNU0jZeJBEc8meh
-	5xGV+9OFyUvPTI7S3c1AY40bW0lCa9Ut0IyCLfDQkF11V9MVWtZWFPNc3qYAZXx+uuJifFP4H8teQ
-	wkYFF3IsKw+X48/uNN3XfPv+GoZ12W6L9ofd5Z+Xn1sWmndHaewtvwlFGEuuvyn/wEMe56EUanKX/
-	sPdqgJxQ==;
+	bh=jzny4BM+GQGeN1+NTndjSVOufY5FutwX/WDlouGWMfs=; b=rBJOZ9mhrZZjStESPYV3c3VJBA
+	UU+DzoJbPqUDKr55rXVEuqFdRIhTc9Q2kFFnXLGjhhBjbFts7cpTC3wdhFqCzPIuU/xllM4C9nKbl
+	S4uWJpsLufZdes/FBYpN6NUxRXKbwFo7W4muDXiI8Xq8LsjrUWzx3I3kFmCp0h359ypatXePK5nK4
+	Ve7qBcHeTkptLDr1XoUlWvopgVuD5/jZWrfpcXjtJMNQl5X8WJywstVNd6i+Ir1CGi+fm/P5CGJBq
+	d3q72hw6sFROjNOsHrr3Osq4MaaDdCdcCp/S6vkHX+WoWWqUHDDJ2pbkN17lnzGKvW/CshjoGZuRr
+	nnPT5BuA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXcmi-00000001s6W-2k76;
-	Sun, 29 Nov 2026 11:09:34 +0000
-Received: from esa2.hc555-34.eu.iphmx.com ([23.90.104.147])
+	id 1xXcmo-00000001s74-1uC8;
+	Sun, 29 Nov 2026 11:09:38 +0000
+Received: from esa4.hc555-34.eu.iphmx.com ([207.54.77.171])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXcmc-00000001s5H-3wqA
+	id 1xXcmd-00000001s5J-3ytS
 	for linux-riscv@lists.infradead.org;
-	Sun, 29 Nov 2026 11:09:30 +0000
+	Sun, 29 Nov 2026 11:09:32 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=mobileye.com; i=@mobileye.com; q=dns/txt; s=MoEyIP;
-  t=1795950567; x=1827486567;
-  h=from:subject:date:message-id:mime-version:
-   content-transfer-encoding:to:cc;
-  bh=AMHpZgJXU9tsJQKxRzcY36RdLYjKUaoyhFbMXI6w/9c=;
-  b=AYpLo+txgOgF2zCF2ZuogZ3eSY4PKwL+cyXA+0SSkMj/nKKQE8bTCx52
-   Vn+EbGVueSqqGvb6wnEumxxou7m9wI4kupQfcJIWd8xp3aOkh8/CmRYRi
-   Pgch08p3K5yWagst13YopiYfdCaDD1XJ/OLz+BmiQBtMfrzzxXR0BEmju
-   oRWlX8V8FIXRxeBqnOY6ejzC9zDAEv2YNeZK4cjBwO1LVtvYKZSwv36+s
-   zQS1WMH6ZMrHf/y5Re0OHycen34dcRaqS6LDtOCJBYGjJxxIMLeFKcNZQ
-   I+r+EKHtLIS2eV/A/0x6C+OunWPnIHDLVxLz3tPP2I01LIcZKWlSm1MaC
-   w==;
-X-CSE-ConnectionGUID: VW17271OSjuk7LWoAfX4wQ==
-X-CSE-MsgGUID: otC+H/1dSmmEaO6VvR++cQ==
+  t=1795950568; x=1827486568;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:references:in-reply-to:to:cc;
+  bh=S/h2yY1NM06EHwrC0govMQyUOaLUd67xZK9IuVM4/2I=;
+  b=OXcKyO3lb8/Prp7bHnKPYXKNl1a2VNOPOPZLQdOH2L5NwFQIjpWFeySW
+   WLYmjQb0KkNNJJYsrNrsfZvwDHpVoJKqYvT7Tz9oaPxRMl2bsfsHm1OAO
+   c/yajQji0W0hzKEvfxsJBSCe1Rdr/k1/1A3SRAVgLzz78PFsJ8Xa8D4Pu
+   CuAWSAECet4IZJ6sXstxQHbY6LkfE66mRv8ns8wE3QvY4und77KAhh9Di
+   hZDfIsCNa6W6ZF9ZipHCFT+bMdrLprVPusdFnHbjfw9NnA358YKMZn7Wh
+   v2qOlh35vP17QBE6YDa8RUeymEAtjLLv9hMMtOI/vFPFy7hqnG5TqRu85
+   g==;
+X-CSE-ConnectionGUID: vGIVhFmHTWaf2czIMgmnpA==
+X-CSE-MsgGUID: sfV3IM8EToKoYr0nyyicEQ==
 X-Amp-Result: SKIPPED(no attachment in message)
 X-Amp-File-Uploaded: False
-Received: from unknown (HELO ces01_data.me-corp.lan) ([146.255.191.134])
-  by esa2.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 13:09:22 +0200
-X-CSE-ConnectionGUID: 63x3JaLbTIu5E+HlaTT/MQ==
-X-CSE-MsgGUID: Pi1ZPbt1SD6DTSfuDxYbZQ==
-Received: from unknown (HELO epgd071.me-corp.lan) ([10.154.54.2])
-  by ces01_data.me-corp.lan with SMTP; 29 Nov 2026 13:17:54 +0200
-Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Sun, 29 Nov 2026 13:09:20 +0200
+Received: from unknown (HELO ces03_data.me-corp.lan) ([146.255.191.134])
+  by esa4.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 13:09:24 +0200
+X-CSE-ConnectionGUID: 2hIOtHluSHinJDhVVoRxuw==
+X-CSE-MsgGUID: ZVkuNORORr6vF2zeBcOypg==
+Received: from unknown (HELO epgd071.me-corp.lan) ([10.154.54.3])
+  by ces03_data.me-corp.lan with SMTP; 29 Nov 2026 13:17:43 +0200
+Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Sun, 29 Nov 2026 13:09:23 +0200
 From: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Subject: [PATCH v6 0/3] riscv: probes: check for LR/SC sequence
-Date: Sun, 29 Nov 2026 13:09:14 +0200
-Message-Id: <20261129-probes-in-lrsc-v6-0-f97e90cf07cf@mobileye.com>
+Date: Sun, 29 Nov 2026 13:09:17 +0200
+Subject: [PATCH v6 3/3] riscv: kprobes: add KUnit test for LR/SC sequence
+ rejection
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIANoHDGsC/33Ny27CMBAF0F9BXtcoHj+wWfEfqAs/xsUVxMimU
- RHKv9eBTdSknd2V7j3zIBVLwkr2mwcpOKSact+CetsQf7L9B9IUWibQgWLt6LVkh5Wmnp5L9VR
- 4H1B5FwVXpI2uBWP6foLH91euX+4T/W1SpsYp1Vsu9+fHgU29P/GBUUZFNCYEtDIqfbhkl854x
- 63PFzL5A/wvAO2oAwnS7ZChxhWBzwVYCLwJ1shOGy3Bst2KIOaCXAiiCUI74zquXGBhRZAzAZa
- CbALXlgNKHr2HX8I4jj/SEyTtyQEAAA==
-X-Change-ID: 20261111-probes-in-lrsc-4ccde6cbf436
+Message-Id: <20261129-probes-in-lrsc-v6-3-f97e90cf07cf@mobileye.com>
+References: <20261129-probes-in-lrsc-v6-0-f97e90cf07cf@mobileye.com>
+In-Reply-To: <20261129-probes-in-lrsc-v6-0-f97e90cf07cf@mobileye.com>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
  Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
  Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
@@ -75,13 +72,12 @@ Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
  linux-trace-kernel@vger.kernel.org, 
  Palmer Dabbelt <palmerdabbelt@google.com>, 
  Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- Sashiko <sashiko-bot@kernel.org>, 
  Xiaofeng Yuan <yuanxiaofeng@eswincomputing.com>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_030927_293699_E38B2D0A 
-X-CRM114-Status: GOOD (  18.14  )
-X-Spam-Score: -4.0 (----)
+X-CRM114-CacheID: sfid-20261129_030928_272855_1A3D866C 
+X-CRM114-Status: GOOD (  17.70  )
+X-Spam-Score: -2.4 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,8 +87,8 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -101,96 +97,283 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-UGF0Y2ggMSBmaXhlcyBwYWdlIGZhdWx0IHJlcG9ydGVkIGJ5IHNhc2hpa28tYm90QGtlcm5lbC5v
-cmcgdGhhdApleGlzdGVkIGJlZm9yZSB0aGlzIHBhdGNoIHNlcmllcwoKUGF0Y2ggMiByZWplY3Rz
-IHByb2JlcyBpbnNpZGUgdGhlIExSL1NDIHNlcXVlbmNlLiBUaGlzIGNvbW1pdCB3YXMKaW5pdGlh
-bGx5IHN1Ym1pdHRlZCBhcyBwYXRjaCAxIG9mIHRoZSBzZXJpZXMgWzFdLgpEZXRhY2hpbmcgaXQg
-ZnJvbSB0aGF0IHNlcmllcyBiZWNhdXNlIGl0IGlzIG5vdCBkZXBlbmRpbmcgb24gb3RoZXIgc3R1
-ZmYuCkRvIGEgQ2FsbCBGbG93IEdyYXBoIGFuYWx5c2lzIHRvIGNvcnJlY3RseSBkZXRlY3QgcmVh
-Y2hhYmxlIFNDCmluc3RydWN0aW9ucwoKUGF0Y2ggMyBhZGRzIEtVbml0IHRlc3QsIHN1Z2dlc3Rl
-ZCBieQpYaWFvZmVuZyBZdWFuIDx5dWFueGlhb2ZlbmdAZXN3aW5jb21wdXRpbmcuY29tPiBpbiBb
-Ml0KClsxXSBodHRwczovL3BhdGNoLm1zZ2lkLmxpbmsvMjAyNjExMTAtbHJzYy1vbmx5LXY2LTAt
-YmFmYzNjYzBmY2FlQG1vYmlsZXllLmNvbQpbMl0gaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvbGlu
-dXgtcmlzY3YvMjAyNjEwMTkxMzQxMjEuMTc2My0zLXl1YW54aWFvZmVuZ0Blc3dpbmNvbXB1dGlu
-Zy5jb20vCgotLS0KQ2hhbmdlcyBpbiB2NjoKLSBmaXggbG9naWMgZGV0ZWN0aW5nIHNjYW4gYnVm
-ZmVyIHNpemUuIGlmIGV4ZWN1dGlvbiBjb250aW51ZXMgYmV5b25kCiAgdGhlIGN1cnJlbnQgc3lt
-Ym9sLCBsb29rIGlmIHRoZXJlJ3MgYWRqYWNlbnQgc3ltYm9sIGFuZCBrZWVwIGxvb2tpbmcKICB3
-aXRoaW4gdGhhdCBzeW1ib2wuIHRoaXMgZml4ZXMgcG90ZW50aWFsIGFjY2VzcyBvdXQgb2YgY29k
-ZSBzZWdtZW50CiAgZm9sbG93aW5nIHVucmVhY2hhYmxlIGV4ZWN1dGlvbiBwYXRoLiBDb25zaWRl
-cgoKCWxpIGEwLCAwCglibmV6IGEwLCAxZgoJcmV0CjE6CltlbmQgb2YgbWFwcGVkIHNlZ21lbnRd
-CgogIExvY2F0aW9uIDE6IGlzIG5vdCByZWFjaGFibGUgZHVlIHRvIG9idmlvdXMgZGF0YSBjb25z
-dHJhaW4gYnV0IENGRwogIHRyYWNpbmcgdjUgd2FzIG5vdCBkZXRlY3RpbmcgaXQuIFVzaW5nIHN5
-bWJvbCBzaXplIGZpeGVzIHRoaXMKCi0gZml4IGRldGVjdGlvbiBvZiB0aGUgTFIvU0MgbG9vcCB3
-aXRoIGFyYml0cmFyeSBpbnN0cnVjdGlvbnMgaW4gcGF0aAogIHRoYXQgbm90IHRha2VuIChwYXRj
-aCAyKSBhbmQgYWRkIHRlc3QgZm9yIGl0IChwYXRjaCAzKS4gQ29uc2lkZXIKCjA6Cglsci53IGEw
-LChhMSkJCS8qIFtYXSBrcHJvYmUgc2hvdWxkIGJlIHJlamVjdGVkICovCgliZXEgYTAsIGEyLCAx
-ZgkJLyogW1hdIGtwcm9iZSBzaG91bGQgYmUgcmVqZWN0ZWQgKi8KCWx3IGEwLCAoYTEpCQkvKiBr
-cHJvYmUgYWxsb3dlZCAqLwoJcmV0CQkJLyoga3Byb2JlIGFsbG93ZWQgKi8KMToKCW5vcAkJCS8q
-IGtwcm9iZSBzaG91bGQgYmUgcmVqZWN0ZWQgKi8KCXNjLncgYTMsIGE0LCAoYTEpCS8qIGtwcm9i
-ZSBzaG91bGQgYmUgcmVqZWN0ZWQgKi8KCWJuZXogYTMsIDBiCQkvKiBrcHJvYmUgYWxsb3dlZCAq
-LwoKa3Byb2JlIGF0IGxvY2F0aW9ucyBtYXJrZWQgW1hdIHdhcyBtaXN0YWtlbmx5IGFsbG93ZWQK
-Ci0gTGluayB0byB2NTogaHR0cHM6Ly9wYXRjaC5tc2dpZC5saW5rLzIwMjYxMTI1LXByb2Jlcy1p
-bi1scnNjLXY1LTAtMzhhMzJlNTNmY2MyQG1vYmlsZXllLmNvbQoKQ2hhbmdlcyBpbiB2NToKLSBh
-ZGQgS1VuaXQgdGVzdHMgZm9yIHRleHQgbGl0ZXJhbHMgaW5zaWRlIGNvZGUgYW5kIGV4aXQgYnJh
-bmNoZXMgaW4gdGhlCiAgTFIvU0MgbG9vcCwgYm90aCBmb3J3YXJkIGFuZCBiYWNrd2FyZCAocGF0
-Y2ggMykKLSBEbyBhIENvbnRyb2wgRmxvdyBHcmFwaCBhbmFseXNpcyB0byBjb3JyZWN0bHkgZGV0
-ZWN0IHJlYWNoYWJsZSBTQwogIChwYXRjaCAyKQotIGFsbG93IGJhY2t3YXJkIGJyYW5jaCBpbnNp
-ZGUgTFIvU0Mgc2VxdWVuY2UsIGl0IGNhbiBiZSBvbiBleGl0CiAgcGF0aCBvZiB0aGUgdmFsaWQg
-TFIvU0Mgc2VxdWVuY2UKLSBmaXggTFIvU0MgbG9vcCBtYXhpbXVtIHNpemUgKHBhdGNoZXMgMiBh
-bmQgMyksIHJlcG9ydGVkIGJ5CiAgWGlhb2ZlbmcgWXVhbiA8eXVhbnhpYW9mZW5nQGVzd2luY29t
-cHV0aW5nLmNvbT4KLSBMaW5rIHRvIHY0OiBodHRwczovL3BhdGNoLm1zZ2lkLmxpbmsvMjAyNjEx
-MTUtcHJvYmVzLWluLWxyc2MtdjQtMC00OGI5YjAzNmJkMWRAbW9iaWxleWUuY29tCgpDaGFuZ2Vz
-IGluIHY0OgotIEFkZCBLVW5pdCB0ZXN0IGFzIHN1Z2dlc3RlZCBieSBHdW8gUmVuIDxndW9yZW5A
-a2VybmVsLm9yZz4sIGJhc2VkIG9uCiAgd29yayBieSBYaWFvZmVuZyBZdWFuIDx5dWFueGlhb2Zl
-bmdAZXN3aW5jb21wdXRpbmcuY29tPgotIFNjYW4gZm9yIFNDIHVwIHRvIG1heGltdW0gcG9zc2li
-bGUgc2VxdWVuY2UgbGVuZ3RoLiBDUFUgZG9lcyBub3Qga25vdwogIGFib3V0IHN5bWJvbHMsIGl0
-IGlzIG5vdCBjb3JyZWN0IHRvIHN0b3Agc2Nhbm5pbmcgYXQgdGhlIGVuZCBvZgogIHN5bWJvbC4g
-R2xvYmFsbHkgdmlzaWJsZSBzeW1ib2wgcGxhY2VkIHdpdGhpbiBMUi9TQyBzZXF1ZW5jZSBzaG91
-bGQKICBub3QgdHVybiBwcm9iZSB3aXRoaW4gdGhlIHNlcXVlbmNlIGludG8gYWNjZXB0YWJsZS4K
-LSBMaW5rIHRvIHYzOiBodHRwczovL3BhdGNoLm1zZ2lkLmxpbmsvMjAyNjExMTItcHJvYmVzLWlu
-LWxyc2MtdjMtMC1hOTUwODk4NTJhMTdAbW9iaWxleWUuY29tCgpDaGFuZ2VzIGluIHYzOgotIEZp
-eCBsci9zYyBsb29wIGRldGVjdGlvbiBsb2dpYyBmb3IgbHIgYXQgcHJvYmUgcG9zaXRpb24KLSBB
-ZGQgIkZpeGVzIiB0cmFpbGVycyBhcyBzdWdnZXN0ZWQgYnkgc2FzaGlrby1ib3RAa2VybmVsLm9y
-ZwotIExpbmsgdG8gdjI6IGh0dHBzOi8vcGF0Y2gubXNnaWQubGluay8yMDI2MTExMS1wcm9iZXMt
-aW4tbHJzYy12Mi0wLWIyNTI1YjdlMWU4ZUBtb2JpbGV5ZS5jb20KCkNoYW5nZXMgaW4gdjI6Ci0g
-QWxsb3cga3Byb2JlIG9uIHRoZSBMUiBpdHNlbGYgdW5sZXNzIGl0IGlzIHBhcnQgb2YgdGhlIExS
-L1NDIGxvb3AuCi0gRml4IGVycm9yIChyZXBvcnRlZCBieSBzYXNoaWtvLWJvdEBrZXJuZWwub3Jn
-KSB3aGVyZQogIGFyY2hfcHJlcGFyZV9rcHJvYmUoKSByZXR1cm5zIC1FSUxTRVEgZm9yIExSL1ND
-IHByb2Jlcy4KICBNYWtlIGNvZGVzIHJldHVybmVkIGJ5IGFyY2hfY2hlY2tfa3Byb2JlIHRvIGlu
-ZGljYXRlIC1FSU5WQUwKICBpZiBwcm9iZSBmYWxscyB3aXRoaW4gdGhlIExSL1NDIGxvb3AsIGNv
-bnNpc3RlbnQgd2l0aCB0aGUgY2FzZSB3aGVuCiAgSU5TTl9SRUpFQ1RFRCByZXR1cm5lZCBieSBy
-aXNjdl9wcm9iZV9kZWNvZGVfaW5zbgotIGFkZCBwYXRjaCBmaXhpbmcgb3V0LW9mLWJvdW5kcyBy
-ZWFkIGluIHJpc2N2X3Byb2JlX2RlY29kZV9pbnNuKCkKICByZXBvcnRlZCBieSBzYXNoaWtvLWJv
-dEBrZXJuZWwub3JnIChhcyBwYXRjaCAxKQotIExpbmsgdG8gdjE6IGh0dHBzOi8vcGF0Y2gubXNn
-aWQubGluay8yMDI2MTExMS1wcm9iZXMtaW4tbHJzYy12MS0xLTRmOTlkZGVhNWY2OEBtb2JpbGV5
-ZS5jb20KClRvOiBQYXVsIFdhbG1zbGV5IDxwandAa2VybmVsLm9yZz4KVG86IFBhbG1lciBEYWJi
-ZWx0IDxwYWxtZXJAZGFiYmVsdC5jb20+ClRvOiBBbGJlcnQgT3UgPGFvdUBlZWNzLmJlcmtlbGV5
-LmVkdT4KVG86IEFsZXhhbmRyZSBHaGl0aSA8YWxleEBnaGl0aS5mcj4KVG86IE1hc2FtaSBIaXJh
-bWF0c3UgPG1oaXJhbWF0QGtlcm5lbC5vcmc+ClRvOiBPbGVnIE5lc3Rlcm92IDxvbGVnQHJlZGhh
-dC5jb20+ClRvOiBQZXRlciBaaWpsc3RyYSA8cGV0ZXJ6QGluZnJhZGVhZC5vcmc+ClRvOiBHdW8g
-UmVuIDxndW9yZW5Aa2VybmVsLm9yZz4KVG86IFBla2thIEVuYmVyZyA8cGVuYmVyZ0BrZXJuZWwu
-b3JnPgpUbzogUGF0cmljayBTdMOkaGxpbiA8bWVAcGFja2kuY2g+CkNjOiBsaW51eC1yaXNjdkBs
-aXN0cy5pbmZyYWRlYWQub3JnCkNjOiBsaW51eC1rZXJuZWxAdmdlci5rZXJuZWwub3JnCkNjOiBs
-aW51eC10cmFjZS1rZXJuZWxAdmdlci5rZXJuZWwub3JnCkNjOiBQYWxtZXIgRGFiYmVsdCA8cGFs
-bWVyZGFiYmVsdEBnb29nbGUuY29tPgpTaWduZWQtb2ZmLWJ5OiBWbGFkaW1pciBLb25kcmF0aWV2
-IDx2bGFkaW1pci5rb25kcmF0aWV2QG1vYmlsZXllLmNvbT4KCi0tLQpWbGFkaW1pciBLb25kcmF0
-aWV2ICgzKToKICAgICAgcmlzY3Y6IGtwcm9iZXM6IGZpeCBvdXQtb2YtYm91bmRzIHJlYWQgaW4g
-cmlzY3ZfcHJvYmVfZGVjb2RlX2luc24KICAgICAgcmlzY3Y6IHByb2JlczogcmVqZWN0IHByb2Jl
-cyBpbnNpZGUgYW4gTFIvU0Mgc2VxdWVuY2UKICAgICAgcmlzY3Y6IGtwcm9iZXM6IGFkZCBLVW5p
-dCB0ZXN0IGZvciBMUi9TQyBzZXF1ZW5jZSByZWplY3Rpb24KCiBhcmNoL3Jpc2N2L2luY2x1ZGUv
-YXNtL2luc24uaCAgICAgICAgICAgICAgICAgICAgICB8ICAyOSArKysrCiBhcmNoL3Jpc2N2L2tl
-cm5lbC9wcm9iZXMvZGVjb2RlLWluc24uYyAgICAgICAgICAgICB8IDE3MSArKysrKysrKysrKysr
-KysrKysrKysKIGFyY2gvcmlzY3Yva2VybmVsL3Byb2Jlcy9kZWNvZGUtaW5zbi5oICAgICAgICAg
-ICAgIHwgICA3ICsKIGFyY2gvcmlzY3Yva2VybmVsL3Byb2Jlcy9rcHJvYmVzLmMgICAgICAgICAg
-ICAgICAgIHwgIDU1ICsrKysrLS0KIGFyY2gvcmlzY3Yva2VybmVsL3Byb2Jlcy91cHJvYmVzLmMg
-ICAgICAgICAgICAgICAgIHwgIDMxICsrKysKIGFyY2gvcmlzY3Yva2VybmVsL3Rlc3RzL2twcm9i
-ZXMvdGVzdC1rcHJvYmVzLWFzbS5TIHwgMTcxICsrKysrKysrKysrKysrKysrKysrKwogYXJjaC9y
-aXNjdi9rZXJuZWwvdGVzdHMva3Byb2Jlcy90ZXN0LWtwcm9iZXMuYyAgICAgfCAgMzIgKysrKwog
-YXJjaC9yaXNjdi9rZXJuZWwvdGVzdHMva3Byb2Jlcy90ZXN0LWtwcm9iZXMuaCAgICAgfCAgIDYg
-KwogOCBmaWxlcyBjaGFuZ2VkLCA0OTAgaW5zZXJ0aW9ucygrKSwgMTIgZGVsZXRpb25zKC0pCi0t
-LQpiYXNlLWNvbW1pdDogYzAzYzFhMTQ1MDdkZmFmOGI4NTZjMjYwOGY5YWMyMTYwMjFmYzIyMgpj
-aGFuZ2UtaWQ6IDIwMjYxMTExLXByb2Jlcy1pbi1scnNjLTRjY2RlNmNiZjQzNgoKQmVzdCByZWdh
-cmRzLAotLSAgClZsYWRpbWlyIEtvbmRyYXRpZXYgPHZsYWRpbWlyLmtvbmRyYXRpZXZAbW9iaWxl
-eWUuY29tPgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-CmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdApsaW51eC1yaXNjdkBsaXN0cy5pbmZyYWRlYWQub3Jn
-Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcmlzY3YK
+Extend the kprobes KUnit test with a function containing an LR/SC
+sequence and assert that register_kprobe() accepts a probe placed
+right before or right after the sequence, and rejects a probe
+placed on the LR, on an instruction inside the sequence, or on
+the SC.
+
+Add never-executed functions that imitates:
+- valid short LR/SC loop
+- valid maximum size LR/SC loop
+- CAS like valid LR/SC with fail and success exit paths
+  before, after or within the LR/SC loop
+- LR without SC mimicking __cmpwait where LR is followed by
+  the conditional branch
+- literals inside code, with value interpreted as SC
+
+Suggested-by: Xiaofeng Yuan <yuanxiaofeng@eswincomputing.com>
+Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+---
+ arch/riscv/kernel/tests/kprobes/test-kprobes-asm.S | 171 +++++++++++++++++++++
+ arch/riscv/kernel/tests/kprobes/test-kprobes.c     |  32 ++++
+ arch/riscv/kernel/tests/kprobes/test-kprobes.h     |   6 +
+ 3 files changed, 209 insertions(+)
+
+diff --git a/arch/riscv/kernel/tests/kprobes/test-kprobes-asm.S b/arch/riscv/kernel/tests/kprobes/test-kprobes-asm.S
+index 15e50934bbd7..51821a777c3f 100644
+--- a/arch/riscv/kernel/tests/kprobes/test-kprobes-asm.S
++++ b/arch/riscv/kernel/tests/kprobes/test-kprobes-asm.S
+@@ -198,6 +198,135 @@ SYM_FUNC_END(test_kprobes_c_jal)
+ 
+ #endif /* CONFIG_RISCV_ISA_C */
+ 
++SYM_FUNC_START(test_kprobes_lrsc)
++test_kprobes_lrsc_addr0:
++	nop
++	/* valid short LR/SC loop */
++1:
++test_kprobes_lrsc_addr1: /* expect: rejected */
++	lr.w t0, 0(a0)
++test_kprobes_lrsc_addr2: /* expect: rejected */
++	addi t0, t0, 1
++test_kprobes_lrsc_addr3: /* expect: rejected */
++	sc.w t0, t0, 0(a0)
++test_kprobes_lrsc_addr4:
++	bnez t0, 1b
++
++	/* part of __cmpwait - not a valid LR/SC sequence - no SC */
++test_kprobes_lrsc_addr5:
++	lr.w	t0, 0(a0)
++test_kprobes_lrsc_addr6:
++	and	t0, t0, a1
++	xor	t0, t0, a2
++	bnez	t0, 1f
++test_kprobes_lrsc_addr7:
++	nop /* shoult be wrs.nto on platforms with zawrs */
++1:
++	nop
++	ret
++
++	/* valid LR/SC loop with maximum number of instructions */
++1:
++test_kprobes_lrsc_addr8: /* expect: rejected */
++	lr.w t0, 0(a0)
++test_kprobes_lrsc_addr9: /* expect: rejected */
++	.rept 13
++	nop
++	.endr
++	sc.w t0, t0, 0(a0)
++	bnez t0, 1b
++	ret
++SYM_FUNC_END(test_kprobes_lrsc)
++
++/*
++ * CAS with both success and fail exit paths using
++ * instructions not acceptable inside LR/SC loop. Probe
++ * rejected for "cas*" labels inside LR/SC and accepted for
++ * "after_cas*" locations
++ */
++SYM_FUNC_START(test_kprobes_cas)
++1:
++cas0: /* expect: rejected */
++	lr.w   t0, (a0)
++cas1: /* expect: rejected */
++	bne    t0, a1, 2f
++cas2: /* expect: rejected */
++	sc.w   t0, a2, (a0)
++after_cas0:
++	bnez   t0, 1b
++	li     a0, 0
++	ret
++2:
++after_cas1:
++	lw     a0, (a0)
++	ret
++SYM_FUNC_END(test_kprobes_cas)
++
++/*
++ * valid constrained LR/SC sequence can contain a backward branch on a failure path.
++ *
++ * Consider this CAS example, where the failure path placed before the LR/SC sequence
++ */
++
++SYM_FUNC_START(test_kprobes_inv_cas)
++before_invcas0:
++	j 1f
++2:
++	li a0, -1
++before_invcas1:
++	ret
++1:
++invcas0: /* expect: rejected */
++	lr.w   t0, (a0)
++invcas1: /* expect: rejected */
++	bne    t0, a1, 2b
++invcas2: /* expect: rejected */
++	sc.w   t0, a2, (a0)
++after_invcas0:
++	bnez   t0, 1b
++	li     a0, 0
++after_invcas1:
++	ret
++SYM_FUNC_END(test_kprobes_inv_cas)
++
++SYM_FUNC_START(test_kprobes_lrsc_cas_branch)
++0:
++cas_branch0: /* expect: rejected */
++	lr.w a0,(a1)
++cas_branch1: /* expect: rejected */
++	beq a0, a2, 1f
++cas_branch_exit0:
++	lw a0, (a1)
++cas_branch_exit1:
++	ret
++1:
++cas_branch2: /* expect: rejected */
++	nop
++cas_branch3: /* expect: rejected */
++	sc.w a3, a4, (a1)
++	bnez a3, 0b
++SYM_FUNC_END(test_kprobes_lrsc_cas_branch)
++
++/*
++ * Literals inside code, with value interpreted as CS
++ * shall not confuse the parser
++ * All locations acceptable
++ */
++SYM_FUNC_START(test_kprobes_literal)
++lit0:
++	nop
++lit1:
++	j 1f
++	.word 0x18c7b62f /* sc.d    a2,a2,(a5) */
++1:
++lit2:
++	jal x0, 1f /* force 32-bit jump instruction */
++	.word 0x18c7b62f /* sc.d    a2,a2,(a5) */
++1:
++lit3:
++	ret;
++SYM_FUNC_END(test_kprobes_literal)
++
+ .section .rodata
+ SYM_DATA_START(test_kprobes_addresses)
+ 	RISCV_PTR test_kprobes_add_addr1
+@@ -253,3 +382,45 @@ SYM_DATA_START(test_kprobes_functions)
+ #endif /* CONFIG_RISCV_ISA_C */
+ 	RISCV_PTR 0
+ SYM_DATA_END(test_kprobes_functions)
++
++.section .rodata
++SYM_DATA_START(test_kprobes_lrsc_allowed_addresses)
++	RISCV_PTR test_kprobes_lrsc_addr0
++	RISCV_PTR test_kprobes_lrsc_addr4
++	RISCV_PTR test_kprobes_lrsc_addr5
++	RISCV_PTR test_kprobes_lrsc_addr6
++	RISCV_PTR test_kprobes_lrsc_addr7
++	RISCV_PTR after_cas0
++	RISCV_PTR after_cas1
++	RISCV_PTR lit0
++	RISCV_PTR lit1
++	RISCV_PTR lit2
++	RISCV_PTR lit3
++	RISCV_PTR before_invcas0
++	RISCV_PTR before_invcas1
++	RISCV_PTR after_invcas0
++	RISCV_PTR after_invcas1
++	RISCV_PTR cas_branch_exit0
++	RISCV_PTR cas_branch_exit1
++	RISCV_PTR 0
++SYM_DATA_END(test_kprobes_lrsc_allowed_addresses)
++
++.section .rodata
++SYM_DATA_START(test_kprobes_lrsc_rejected_addresses)
++	RISCV_PTR test_kprobes_lrsc_addr1
++	RISCV_PTR test_kprobes_lrsc_addr2
++	RISCV_PTR test_kprobes_lrsc_addr3
++	RISCV_PTR test_kprobes_lrsc_addr8
++	RISCV_PTR test_kprobes_lrsc_addr9
++	RISCV_PTR cas0
++	RISCV_PTR cas1
++	RISCV_PTR cas2
++	RISCV_PTR invcas0
++	RISCV_PTR invcas1
++	RISCV_PTR invcas2
++	RISCV_PTR cas_branch0
++	RISCV_PTR cas_branch1
++	RISCV_PTR cas_branch2
++	RISCV_PTR cas_branch3
++	RISCV_PTR 0
++SYM_DATA_END(test_kprobes_lrsc_rejected_addresses)
+diff --git a/arch/riscv/kernel/tests/kprobes/test-kprobes.c b/arch/riscv/kernel/tests/kprobes/test-kprobes.c
+index 027424a3ff7b..ff9d5bb2b998 100644
+--- a/arch/riscv/kernel/tests/kprobes/test-kprobes.c
++++ b/arch/riscv/kernel/tests/kprobes/test-kprobes.c
+@@ -43,8 +43,40 @@ static void test_kprobe_riscv(struct kunit *test)
+ 	kfree(kp);
+ }
+ 
++static void test_kprobe_riscv_lrsc(struct kunit *test)
++{
++	/* probes outside the LR/SC sequence must be accepted */
++	for (int i = 0; test_kprobes_lrsc_allowed_addresses[i]; i++) {
++		struct kprobe kp = {};
++		int ret;
++
++		kp.pre_handler = kprobe_dummy_handler;
++		kp.addr = test_kprobes_lrsc_allowed_addresses[i];
++
++		ret = register_kprobe(&kp);
++		KUNIT_EXPECT_EQ_MSG(test, ret, 0, "location %pS rejected", kp.addr);
++		if (!ret)
++			unregister_kprobe(&kp);
++	}
++
++	/* probes on or inside the LR/SC sequence must be rejected */
++	for (int i = 0; test_kprobes_lrsc_rejected_addresses[i]; i++) {
++		struct kprobe kp = {};
++		int ret;
++
++		kp.pre_handler = kprobe_dummy_handler;
++		kp.addr = test_kprobes_lrsc_rejected_addresses[i];
++
++		ret = register_kprobe(&kp);
++		KUNIT_EXPECT_LT_MSG(test, ret, 0, "location %pS accepted", kp.addr);
++		if (!ret)
++			unregister_kprobe(&kp);
++	}
++}
++
+ static struct kunit_case kprobes_testcases[] = {
+ 	KUNIT_CASE(test_kprobe_riscv),
++	KUNIT_CASE(test_kprobe_riscv_lrsc),
+ 	{}
+ };
+ 
+diff --git a/arch/riscv/kernel/tests/kprobes/test-kprobes.h b/arch/riscv/kernel/tests/kprobes/test-kprobes.h
+index 537f44aa9d3f..93393e77a2cf 100644
+--- a/arch/riscv/kernel/tests/kprobes/test-kprobes.h
++++ b/arch/riscv/kernel/tests/kprobes/test-kprobes.h
+@@ -19,6 +19,12 @@ extern void *test_kprobes_addresses[];
+ /* array of functions that return KPROBE_TEST_MAGIC */
+ extern long (*test_kprobes_functions[])(void);
+ 
++/* probe points that must be accepted, terminated by NULL */
++extern void *test_kprobes_lrsc_allowed_addresses[];
++
++/* probe points that must be rejected, terminated by NULL */
++extern void *test_kprobes_lrsc_rejected_addresses[];
++
+ #endif /* __ASSEMBLER__ */
+ 
+ #endif /* TEST_KPROBES_H */
+
+-- 
+2.43.0
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
