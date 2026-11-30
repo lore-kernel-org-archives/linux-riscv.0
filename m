@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CEE606A32A
-	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 02:32:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04CFE606A31D
+	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 02:32:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oFF7jmGK;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=M3m8zo7o
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b5rbu5jx;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=q0iU8ICg;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=DrT3Wy67
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,65 +15,80 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5UyR/ASNVlzzOmgO4SjtwiAsO+J1n7KhGOOC7tdSLgM=; b=oFF7jmGK7m+o4ZjNHOcGRAgtJF
-	c1ZWrzREY0/rHVe+EpI/HfixiuhlIDUG78Bh9oSD+Oxytv2OJTupPf5yNMOEAbhSUgpE2GuDXclxU
-	1yHj7uYw6aUBL7eUzCLNG2DlOPk7+jJpZziXmPgvj3FVl51voVaAefUhvCtXphD3xKZlzh+YTAmVR
-	inqRi4ss7XBNIxx6tbyiIc4tcLVOF/E6th8BkoUYHnmrtpdliGZeRi+R4wVnhHNzMWPyAH5SKCSli
-	dv8oa+y7IPqnhaTDs4AcqMeiWiRqSwKhMBfiqlrbK3O4Zlzr3Ujbr9FowXraAAZKvlzJ9DYOTbUYq
-	KanM+grg==;
+	bh=xT26OPqpmKzCSOjz5QDG1DedmCipp6GHQQJNDV0XQjc=; b=b5rbu5jx7PbXxiD4v6zHiRuZbk
+	hBCPBYVK4lz5fzXdYapsG7ZVcHedGxBOS2bmqiWcbXXbdzfxwyS1kfpYuYzlTHJNXPnS4Yu1tgqC+
+	qkjw84Yn0XwCzJ58Vai6t7ptyM0u1GXhc3A0Tpqp8H/C4iuUkgHcNqaAZ8xE3T7Ckx50h4aDaVXgf
+	6aHj72XdScI55tpY8XiWeIsZdbkJ4ot+r+JV358p0r4aOtTFpHoVLqIY36LixoHO8kTggI3j8U+ez
+	AMDEfydd2GXq98bdn+6BBJ0yv56f+0OQqXPpBAAV0OpvUATksSsB5EHY1O2rOa9FBNxhTBYieehOL
+	dBDQ7+0w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrC1-00000002zTx-05EW;
-	Mon, 30 Nov 2026 02:32:37 +0000
-Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
+	id 1xXrC0-00000002zTp-3eY7;
+	Mon, 30 Nov 2026 02:32:36 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrBR-00000002ytR-0UqQ
+	id 1xXrBO-00000002yq5-3CX6
+	for linux-riscv@bombadil.infradead.org;
+	Mon, 30 Nov 2026 02:31:59 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=CNEORCbdiZYzOgv5E13vjY99sbesTaEieI2ReHRtP6s=; b=q0iU8ICg68aW/I49y4/d9P0QFw
+	U7ejfrYNrIp5x82f2GSe80zryfyRdRavzGuH6gkZNfnM6bOLsive4p01j/wWBr1X4DQbeVlgkhXZ/
+	8qoCJZOPvl6xqvBvOICYKVdYktxrlwwknvVrc9X+SuCY+blDTW7yhcL8dEurv43Lx/fA99HHOL7It
+	oSTYah6isXGS70WGcXMdN0qSvNd23Tu3V+4dlaqMUrhUUXYuNpah5tKv0c9tWlZvXHMGWuM5u30tg
+	6WceRWsp+UMyvSX48whXArDQzcaEct1RdcUE5ceBuk8aUcmDFWPEL8PohB4xyf1B8cqjqCQ3wj1VI
+	06Ahns7g==;
+Received: from mail-pg1-x531.google.com ([2607:f8b0:4864:20::531])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXrBK-00000009Pi5-3XAW
 	for linux-riscv@lists.infradead.org;
-	Mon, 30 Nov 2026 02:32:02 +0000
-Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso4753347a91.3
-        for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 18:32:00 -0800 (PST)
+	Mon, 30 Nov 2026 02:31:56 +0000
+Received: by mail-pg1-x531.google.com with SMTP id 41be03b00d2f7-cdeaf4ea5e0so2210808a12.1
+        for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 18:31:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005920; x=1796610720; darn=lists.infradead.org;
+        d=bytedance.com; s=google; t=1796005912; x=1796610712; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dQAlFM3lxUIhGhp2fWYLmP7HN7Xc2F3DC33/eAcdLnE=;
-        b=M3m8zo7oUmE19UMhjKRRKb5BEGW0EdJKDxTiSntnpWHRKsANAYnkvc5mULEFFyQLMX
-         RK0PLSarseXCNBFNmmyrttNm52ernNOB4d+th1VJuKg64TH/krCX/ejcjwbHCgi6wLgs
-         qx5TTXNQLzoBfu07o3MfCEh7KfuZNxVmv7MASg75eSZxgKfuAahD5ljQHBNH3YcC3Uls
-         dLZhbjifnOoV/iZBf+9eBTLE1ka1VGgVRlWbw2eBpZe+CUL9nEVosEzTtGf8Qb7eH4Y2
-         GW/7KbKk8ZBVxiB7PNQ0n4yZ17yzDXQVJbd6XAGRAIg7PBqS/HGBYENFXTUxan3XGYxx
-         F5Zg==
+        bh=CNEORCbdiZYzOgv5E13vjY99sbesTaEieI2ReHRtP6s=;
+        b=DrT3Wy67+HcPSIkC7eDAzAh+ncaXY9L0njtSshGuWAhWE4hByBlMLvaL/ZeINAvE8Q
+         yGctXwDSSxjXQRuOlMW0lZFw8RAgOvX34lmkoZzqmocSApNsLcgaLwdJIocVJvWOhE/c
+         NZVr0YccDlpYAW7Pj+qSyZ0d/9zNkQ/BKnhmiaT4XNySr4n63D7fNjKmcWqSwZ02EUGg
+         uwMw6qLhKlP/Dk2BIm9BOts+t1nqJryJpO7ghad4xzKDxFL0/nH2RsiQUC3VQja5GLkY
+         D1jbuxihcOUbaQM4DAdLVvRg1kDyZxsHubkSuokZovPDX850xVOtrov/DVNIvkuuQpX9
+         aiWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005920; x=1796610720;
+        d=1e100.net; s=20260707; t=1796005912; x=1796610712;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dQAlFM3lxUIhGhp2fWYLmP7HN7Xc2F3DC33/eAcdLnE=;
-        b=DvHhqBqFKzmvtAvn+3t1QiNVgv8+tIo+PC8fe7X/niIHNpdLuraQbG2tO8QVNG7mgn
-         OgiVSkRaHIWFbpRUCjAtkJYNLW7bGTn0NiZWyEwY6j28RhgVp6REGe0jEcOj0q2fnZ2o
-         /nxeWhDEgp6plI04YeAL/bq0891q8wvQkKOmr2BWcnd1AN8NyT+rZQGMGn8FN8bv4v9C
-         5qcZb6Uc8Qx9K2M3y7S1MUF1BuciFU8QfJM5p9PhknAavkojoSCC4QB0D09sxzqA/ElS
-         3sbCAXwrfu+WsoPogZt3LAwG6Rn4OuqKf21QoiF8RAYCTlHz5UisUJ4OscC6UYBX/Q6j
-         p+Yw==
-X-Forwarded-Encrypted: i=1; AL+hErG5m80y3R8cVAzeKgKNHVGyj+s7coOqezUXBr0T+oh1xW0OI3J0Q7To1IBKaEG7As2gN9w87fMkBCvWpg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/TllqsZ5dL07jT17IH1J1aXoIiODraOWcLkEaYETknxM8ULvSb
-	xvyBTRW2I0f/Xg0KpXYxcKrWTODlTAq+DfpksJwm0cNxMP7kCB8fMc/X+7iZ6EXvvB4=
-X-Gm-Gg: AZFdTZe5IwgkmDbtKqGEGQP7fW+CoBEluyOKnNP3UBlpK681N7nZ5joyDRuetgnmD6c
-	MRn9kiACxVfQVnsnSNcgNAiFteAS/VkHrIO0Pob4E/+B0XHnR2JDJec+t0NFcqPqMXAkkLKXvQ1
-	B3S1APCHWbJvBxs/EX+TTQ3H8DCOhPbsQQOn1reM6+XeoJxwSiZULergykaK5lJBAUj4kvL/8hO
-	lirzuMDg6pvmRxi/phyGTgbAXAXPj1YrYiAiuEZfYaZItfY9HVqNS27BFehF1yPUkdgMPL4+b/7
-	CAV+wUqnwarusnufachz1ug8zJJLcwN8GKKndWl79hLfJv0S+vZFQnMh5KxfpHzKWGMHLSECONA
-	vv4Nyg9JtRxw0Z4fPiRMmNq3Es9oQIXuLMyyXmvVuCaQqp3CV0clY3pU0EwYvSHu3bOa8jC21g9
-	aV7pT7375lX4ZTGadaTokiOmqK6cnIYJz6Ju6jocdZrBtc7U9FJ+XIi5O5QRroQNoCk+6m35bpO
-	Y6bQjvSrH4hUEYxw3mOvMIr53hxaohDLlXu08U4oJKi+8Jp0mx6k1ra4880rmNmzmx+VViXdMuR
-	ayn91XSclEa1svB1cgo1yW7/16Fu8QdHEDd4mOxKNSi4k9RCh3hhsUgkKsnqm3XjRMf1HQ==
-X-Received: by 2002:a17:90b:5289:b0:3b3:8094:321d with SMTP id 98e67ed59e1d1-3b41c9080bamr31687756a91.32.1796005920236;
-        Sun, 29 Nov 2026 18:32:00 -0800 (PST)
+        bh=CNEORCbdiZYzOgv5E13vjY99sbesTaEieI2ReHRtP6s=;
+        b=s/aDjepO2fly4jjss8IIQZi+yqgI/QGLnSP+8uDPBUnRHwrS/fGHe0INhpKqRAuu9Z
+         Hp/4ErADwJdav4jw1IRzNMz/IG2Vpl/F70jMLU8Is1vtWWXlwIHWTfFRF9vHP9XYXRxG
+         8nAUIcJ3Yui97SOVtcGiGVwVh8Q0O4ZIqY0vrCDJtWsPPI4FjOj2gBTJMj+bWNApdrW6
+         hvd95uYGYCSp4JNBCownDSypTtXLbvX4U9eN+ePph9jyy3RdruBOpwLVxRq3AnXFkh1q
+         1I20SXZVcFq7mkH/Y5nfR5S793afBxqjf3jj3EIL9LysjCGiuViN8NsRSR4H6+Qec0fh
+         Ztjw==
+X-Forwarded-Encrypted: i=1; AL+hErEvG3daGDCWdVZmL3aeTs95NBdd6g+9UtxxBYEwvcy4MSKCUXVY28wNEgKt8586I8x36AKlZycU5BWSNw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+o3Q+morh5a5dfiHRIgHROC/Qi057qNgXocVtYYOtVn/EpAE3V
+	Bir6Z+tuCEn1tzO9QdbMq3zFR+nDY81dAuB7B48bURNqpaVhlHeh0xBMprKq9tPEp4A=
+X-Gm-Gg: AZFdTZdiJH0m7uiOWZwCx7FZ6RbuaO6TPVxd9DDb1LXRwspdQ5HhPKmcOVdWld3XyUh
+	UYpGuOHDaBduy6FpQpgh7q8s8WnlremNx7ysyhySnixsXuESLriyqdigpygRQUxOht8Q0a9froi
+	Z8TqkktKFwvymVruR4Gu4PX64GRL+oFGJ8dIr5it9K0RWCkIqpf69ACFwIGcxhaQzbxYI52epWL
+	5fRn9CyEWnrL0IhMN5g0Yom+bPAEmrvAX9Arm2ttSiRU+XQMFg9fyEM8nGtcH0w+DEVdYkvmlpB
+	TCIuQxGzLJz5ScGgc0CWY/J1Tkj50Pe0708wuRpk3tCvcb5XGCzmS/OjdhJrGCdxCavNAystGp/
+	MD5uD4l28490RofI9irsO1U9UyeT/CqMaso9NQaagI7l+9zpUsmifSWDHerpLBZaoOfsx6w5aNg
+	Ijo6ngSKLK+0iXpHS0UzopAlCrhcKyqrVevYnapQaXW5ZnFsnOgGm62rBi6lDzmdAGjmrAb/Jyt
+	f9GaSE6pn5vBq2emNTMmUZLGtfkJTVc+M5deCS5SiGIsCqzZcImbFCiGAivo87R/P6wwihMeztQ
+	WKM5VPdWXZc/2jPWgHy3ERxuiCTPxmWulsf05XnCmRIt1kO66Of4xZdZO2kkLSdxN5lb
+X-Received: by 2002:a17:90a:e70c:b0:3a0:d7f2:5a58 with SMTP id 98e67ed59e1d1-3b41c7bc5a5mr23110615a91.3.1796005911990;
+        Sun, 29 Nov 2026 18:31:51 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.31.52
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.31.43
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:31:59 -0800 (PST)
+        Sun, 29 Nov 2026 18:31:51 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -99,18 +115,18 @@ To: tony.luck@intel.com,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
 Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 13/13] docs/resctrl: Document logical control IDs and hardware entries
-Date: Mon, 30 Nov 2026 10:29:29 +0800
-Message-Id: <20261130022929.71748-14-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 12/13] selftests/resctrl: Add a test for control ID allocation and reuse
+Date: Mon, 30 Nov 2026 10:29:28 +0800
+Message-Id: <20261130022929.71748-13-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_183201_462276_50EFFF37 
-X-CRM114-Status: GOOD (  12.36  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_023155_307723_412E7FC3 
+X-CRM114-Status: GOOD (  24.28  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -130,112 +146,430 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document how logical control IDs map to controller-local hardware entries.
+A control group that reads the root policy may either share the root
+entry or own a private entry with the same value. Add a CTRL_ID test that
+distinguishes controller-local and identity modes with a root policy
+update, checks that same-value writes allocate private entries, releases
+and reuses an entry after exhaustion, and verifies that a reused direct
+ID does not retain the previous policy.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- Documentation/filesystems/resctrl.rst | 88 +++++++++++++++++++++++++++
- 1 file changed, 88 insertions(+)
+ .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++++++++++++
+ tools/testing/selftests/resctrl/resctrl.h     |   1 +
+ .../testing/selftests/resctrl/resctrl_tests.c |   1 +
+ 3 files changed, 382 insertions(+)
+ create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
 
-diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-index 2750f2eabf70e..64c207d17e214 100644
---- a/Documentation/filesystems/resctrl.rst
-+++ b/Documentation/filesystems/resctrl.rst
-@@ -541,6 +541,94 @@ conveyed in the error returns from file operations. E.g.
- 	# cat info/last_cmd_status
- 	mask f7 has non-consecutive 1-bits
+diff --git a/tools/testing/selftests/resctrl/ctrl_id_test.c b/tools/testing/selftests/resctrl/ctrl_id_test.c
+new file mode 100644
+index 0000000000000..e9b26ff2d6b5e
+--- /dev/null
++++ b/tools/testing/selftests/resctrl/ctrl_id_test.c
+@@ -0,0 +1,380 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Test the relationship between resctrl control groups and hardware entries.
++ */
++#include "resctrl.h"
++
++#include <fcntl.h>
++
++#define CTRL_ID_MAX_GROUPS	64
++#define CTRL_ID_NAME_LEN	64
++#define CTRL_ID_VALUE_LEN	64
++
++struct ctrl_id_group {
++	char name[CTRL_ID_NAME_LEN];
++	bool created;
++};
++
++struct ctrl_id_ctx {
++	struct ctrl_id_group groups[CTRL_ID_MAX_GROUPS];
++	char root_value[CTRL_ID_VALUE_LEN];
++	const char *resource;
++	int domain_id;
++	bool root_changed;
++};
++
++static struct ctrl_id_ctx ctrl_id_ctx;
++
++static int ctrl_id_schemata_path(char *path, size_t size, const char *group)
++{
++	int len;
++
++	if (group)
++		len = snprintf(path, size, "%s/%s/schemata", RESCTRL_PATH,
++			       group);
++	else
++		len = snprintf(path, size, "%s/schemata", RESCTRL_PATH);
++
++	if (len < 0 || (size_t)len >= size)
++		return -ENAMETOOLONG;
++
++	return 0;
++}
++
++static int ctrl_id_read_policy(const char *group, char *value, size_t size)
++{
++	char path[PATH_MAX];
++	char *line = NULL;
++	size_t line_size = 0;
++	FILE *fp;
++	int ret;
++
++	ret = ctrl_id_schemata_path(path, sizeof(path), group);
++	if (ret)
++		return ret;
++
++	fp = fopen(path, "r");
++	if (!fp)
++		return -errno;
++
++	ret = -ENOENT;
++	while (getline(&line, &line_size, fp) >= 0) {
++		char *entry;
++		char *resource_line = line;
++		char *saveptr;
++		size_t resource_len;
++
++		while (isspace(*resource_line))
++			resource_line++;
++		resource_len = strlen(ctrl_id_ctx.resource);
++		if (strncmp(resource_line, ctrl_id_ctx.resource, resource_len) ||
++		    resource_line[resource_len] != ':')
++			continue;
++
++		entry = strtok_r(resource_line + resource_len + 1, ";\n",
++				 &saveptr);
++		while (entry) {
++			char current[CTRL_ID_VALUE_LEN];
++			unsigned int domain;
++			int len;
++
++			if (sscanf(entry, "%u=%63s", &domain, current) == 2 &&
++			    domain == ctrl_id_ctx.domain_id) {
++				len = snprintf(value, size, "%s", current);
++				if (len < 0 || (size_t)len >= size)
++					ret = -ENOSPC;
++				else
++					ret = 0;
++				goto out;
++			}
++			entry = strtok_r(NULL, ";\n", &saveptr);
++		}
++	}
++
++out:
++	free(line);
++	fclose(fp);
++	return ret;
++}
++
++static int ctrl_id_write_policy(const char *group, const char *value)
++{
++	char path[PATH_MAX];
++	char schemata[256];
++	ssize_t written;
++	int fd;
++	int len;
++	int ret;
++
++	ret = ctrl_id_schemata_path(path, sizeof(path), group);
++	if (ret)
++		return ret;
++
++	len = snprintf(schemata, sizeof(schemata), "%s:%d=%s\n",
++		       ctrl_id_ctx.resource, ctrl_id_ctx.domain_id, value);
++	if (len < 0 || len >= sizeof(schemata))
++		return -ENAMETOOLONG;
++
++	fd = open(path, O_WRONLY);
++	if (fd < 0)
++		return -errno;
++
++	written = write(fd, schemata, len);
++	ret = written < 0 ? -errno : 0;
++	close(fd);
++	if (!ret && written != len)
++		ret = -EIO;
++
++	return ret;
++}
++
++static int ctrl_id_create_group(unsigned int index)
++{
++	struct ctrl_id_group *group = &ctrl_id_ctx.groups[index];
++	char path[PATH_MAX];
++	int len;
++
++	len = snprintf(group->name, sizeof(group->name), "ctrl-id-%d-%u",
++		       getpid(), index);
++	if (len < 0 || len >= sizeof(group->name))
++		return -ENAMETOOLONG;
++
++	len = snprintf(path, sizeof(path), "%s/%s", RESCTRL_PATH,
++		       group->name);
++	if (len < 0 || len >= sizeof(path))
++		return -ENAMETOOLONG;
++
++	if (mkdir(path, 0755))
++		return -errno;
++
++	group->created = true;
++	return 0;
++}
++
++static int ctrl_id_remove_group(unsigned int index)
++{
++	struct ctrl_id_group *group = &ctrl_id_ctx.groups[index];
++	char path[PATH_MAX];
++	int len;
++
++	if (!group->created)
++		return 0;
++
++	len = snprintf(path, sizeof(path), "%s/%s", RESCTRL_PATH,
++		       group->name);
++	if (len < 0 || len >= sizeof(path))
++		return -ENAMETOOLONG;
++
++	if (rmdir(path))
++		return -errno;
++
++	group->created = false;
++	return 0;
++}
++
++static void ctrl_id_cleanup(void)
++{
++	int i;
++
++	if (ctrl_id_ctx.root_changed) {
++		ctrl_id_write_policy(NULL, ctrl_id_ctx.root_value);
++		ctrl_id_ctx.root_changed = false;
++	}
++
++	for (i = CTRL_ID_MAX_GROUPS - 1; i >= 0; i--)
++		ctrl_id_remove_group(i);
++
++	memset(&ctrl_id_ctx, 0, sizeof(ctrl_id_ctx));
++}
++
++static int ctrl_id_changed_policy(const char *original, char *changed,
++				  size_t size)
++{
++	unsigned int min_bits;
++	unsigned long candidate;
++	unsigned long mask;
++	unsigned int first;
++	char *end;
++	int len;
++
++	if (resource_info_unsigned_get(ctrl_id_ctx.resource, "min_cbm_bits",
++				       &min_bits))
++		return -ENOENT;
++
++	errno = 0;
++	mask = strtoul(original, &end, 16);
++	if (errno || *end || !mask)
++		return -EINVAL;
++
++	first = __builtin_ctzl(mask);
++	if (min_bits >= sizeof(mask) * 8 - first)
++		return -ERANGE;
++
++	candidate = ((1UL << min_bits) - 1) << first;
++	if (candidate == mask || (candidate & mask) != candidate)
++		return -ERANGE;
++
++	len = snprintf(changed, size, "%lx", candidate);
++	if (len < 0 || (size_t)len >= size)
++		return -ENAMETOOLONG;
++
++	return 0;
++}
++
++static bool ctrl_id_feature_check(const struct resctrl_test *test)
++{
++	unsigned int num_closids;
++
++	if (!resctrl_resource_exists(test->resource))
++		return false;
++
++	if (resource_info_unsigned_get(test->resource, "num_closids",
++				       &num_closids))
++		return false;
++
++	return num_closids >= 3;
++}
++
++static int ctrl_id_run_test(const struct resctrl_test *test,
++			    const struct user_params *uparams)
++{
++	char changed[CTRL_ID_VALUE_LEN];
++	char current[CTRL_ID_VALUE_LEN];
++	unsigned int num_closids;
++	unsigned int group_count;
++	unsigned int pending = 0;
++	bool local_mapping;
++	int ret;
++	unsigned int i;
++
++	memset(&ctrl_id_ctx, 0, sizeof(ctrl_id_ctx));
++	ctrl_id_ctx.resource = test->resource;
++
++	ret = get_domain_id(test->resource, uparams->cpu,
++			    &ctrl_id_ctx.domain_id);
++	if (ret)
++		return ret;
++
++	ret = resource_info_unsigned_get(test->resource, "num_closids",
++					 &num_closids);
++	if (ret)
++		return ret;
++
++	ret = ctrl_id_read_policy(NULL, ctrl_id_ctx.root_value,
++				  sizeof(ctrl_id_ctx.root_value));
++	if (ret)
++		return ret;
++
++	group_count = num_closids - 1;
++	if (group_count > CTRL_ID_MAX_GROUPS)
++		group_count = CTRL_ID_MAX_GROUPS;
++
++	for (i = 0; i < group_count; i++) {
++		ret = ctrl_id_create_group(i);
++		if (ret == -ENOSPC && i >= 2) {
++			group_count = i;
++			break;
++		}
++		if (ret)
++			return ret;
++		ret = ctrl_id_read_policy(ctrl_id_ctx.groups[i].name, current,
++					  sizeof(current));
++		if (ret || strcmp(current, ctrl_id_ctx.root_value))
++			return ret ?: -EINVAL;
++	}
++
++	ret = ctrl_id_write_policy(ctrl_id_ctx.groups[0].name,
++				   ctrl_id_ctx.root_value);
++	if (ret)
++		return ret;
++
++	ret = ctrl_id_changed_policy(ctrl_id_ctx.root_value, changed,
++				     sizeof(changed));
++	if (ret)
++		return ret;
++
++	ctrl_id_ctx.root_changed = true;
++	ret = ctrl_id_write_policy(NULL, changed);
++	if (ret)
++		return ret;
++
++	ret = ctrl_id_read_policy(ctrl_id_ctx.groups[0].name, current,
++				  sizeof(current));
++	if (ret || strcmp(current, ctrl_id_ctx.root_value))
++		return ret ?: -EINVAL;
++
++	ret = ctrl_id_read_policy(ctrl_id_ctx.groups[1].name, current,
++				  sizeof(current));
++	if (ret)
++		return ret;
++	if (!strcmp(current, changed))
++		local_mapping = true;
++	else if (!strcmp(current, ctrl_id_ctx.root_value))
++		local_mapping = false;
++	else
++		return -EINVAL;
++	ksft_print_msg("Detected %s control ID mode\n",
++		       local_mapping ? "controller-local" : "identity");
++
++	ret = ctrl_id_write_policy(NULL, ctrl_id_ctx.root_value);
++	if (ret)
++		return ret;
++	ctrl_id_ctx.root_changed = false;
++
++	if (!local_mapping) {
++		ret = ctrl_id_write_policy(ctrl_id_ctx.groups[0].name,
++					   changed);
++		if (ret)
++			return ret;
++		ret = ctrl_id_remove_group(0);
++		if (ret)
++			return ret;
++		ret = ctrl_id_create_group(0);
++		if (ret)
++			return ret;
++		ret = ctrl_id_read_policy(ctrl_id_ctx.groups[0].name,
++					  current, sizeof(current));
++		if (ret)
++			return ret;
++		return strcmp(current, ctrl_id_ctx.root_value) ? -EINVAL : 0;
++	}
++
++	for (i = 1; i < group_count; i++) {
++		ret = ctrl_id_write_policy(ctrl_id_ctx.groups[i].name,
++					   ctrl_id_ctx.root_value);
++		if (ret == -ENOSPC) {
++			pending = i;
++			break;
++		}
++		if (ret)
++			return ret;
++	}
++
++	if (!pending) {
++		ksft_print_msg("Physical control entry exhaustion was not reached\n");
++		return 0;
++	}
++	ksft_print_msg("Physical entry exhaustion reached at test group %u\n",
++		       pending);
++
++	ret = ctrl_id_remove_group(0);
++	if (ret)
++		return ret;
++
++	ret = ctrl_id_write_policy(ctrl_id_ctx.groups[pending].name,
++				   ctrl_id_ctx.root_value);
++	if (ret)
++		return ret;
++	ksft_print_msg("Released entry reused by test group %u\n", pending);
++
++	return 0;
++}
++
++struct resctrl_test ctrl_id_test = {
++	.name = "CTRL_ID",
++	.group = "CTRL_ID",
++	.resource = "L3",
++	.feature_check = ctrl_id_feature_check,
++	.run_test = ctrl_id_run_test,
++	.cleanup = ctrl_id_cleanup,
++};
+diff --git a/tools/testing/selftests/resctrl/resctrl.h b/tools/testing/selftests/resctrl/resctrl.h
+index a7556cdae0de3..6b727b080e0b8 100644
+--- a/tools/testing/selftests/resctrl/resctrl.h
++++ b/tools/testing/selftests/resctrl/resctrl.h
+@@ -244,5 +244,6 @@ extern struct resctrl_test cmt_test;
+ extern struct resctrl_test l3_cat_test;
+ extern struct resctrl_test l3_noncont_cat_test;
+ extern struct resctrl_test l2_noncont_cat_test;
++extern struct resctrl_test ctrl_id_test;
  
-+Logical control IDs and hardware entries
-+========================================
-+
-+With direct indexing, a control group's CLOSID also selects its hardware
-+allocation entry. The smallest controller table therefore limits the number
-+of groups, even when most groups only need a private policy on another
-+resource.
-+
-+Controllers with request-ID mapping can accept more identifiers than they
-+have hardware entries. Separating the logical control ID from these entries
-+allows one group to have a private policy in one mapping table while sharing
-+the root policy in another. Each independent mapping table allocates its
-+entries separately::
-+
-+                         generic resctrl
-+                        logical control ID
-+                                |
-+             +------------------+------------------+
-+             |                  |                  |
-+            x86             arm64 MPAM       RISC-V CBQRI
-+        direct index        MSC mapping     mapping (proposed)
-+             |                  |                  |
-+       hardware entry     internal PARTID    controller entry
-+
-+Direct-index controllers retain their existing behavior. For MPAM, all RIS
-+in an MSC share one PARTID mapping table. A component uses narrowing only if
-+every MSC serving it supports PARTID narrowing. Components that
-+share an MSC cannot mix narrowing and direct indexing; if one requires direct
-+indexing, all components connected to that MSC retain direct indexing and its
-+safe limits. The proposed CBQRI mapping extension can use the same model, but
-+its RISC-V backend is outside this patchset.
-+
-+The logical ID range remains bounded by the identifiers that all requesters
-+and controllers can accept. ``num_closids`` does not guarantee enough
-+hardware entries for every group to have a private policy in every mapping
-+table.
-+
-+Group policy lifetime
-+---------------------
-+
-+Creating a group assigns a logical control ID but does not allocate private
-+entries in mapped controllers. Until a policy using a mapping table is
-+written, the group's requests use that table's root entry and follow the root
-+policy.
-+
-+The first policy written for a mapped controller allocates a private entry in
-+its mapping table, even if the policy equals the root policy. resctrl
-+initializes the entry for every controller sharing that table, then maps the
-+logical control ID to it. The configured controller receives the group's
-+policy; the others are initialized from their corresponding root policies.
-+Controllers backed by other mapping tables continue using their root entries.
-+
-+For example, if controllers A and B use independent mapping tables, ``g1`` may
-+configure only A while ``g2`` configures only B. A maps ``g1`` to a private
-+entry and ``g2`` to its root entry; B maps ``g2`` to a private entry and
-+``g1`` to its root entry. A therefore needs entries only for the root group
-+and ``g1``, while B needs entries only for the root group and ``g2``.
-+
-+This arrangement requires hardware support for controller-local request-ID
-+mapping. Without it, a request ID directly selects the same-numbered entry in
-+A and B, so ``g1`` cannot select its private entry in A and B's root entry,
-+nor can ``g2`` make the opposite selection. Both groups then require private
-+entries in both controllers.
-+
-+Direct-index controllers retain their existing group initialization; later
-+root updates do not change those groups' policies. A mapped controller that
-+shares a newly allocated entry with a configured controller also stops
-+following later root updates because both use the same mapping table.
-+
-+If an entry is unavailable, the write returns ``ENOSPC``. The group keeps its
-+logical ID, and the write can be retried after another group releases an
-+entry. Exhausting logical IDs instead causes group creation to fail.
-+
-+Mappings are published only after their entries have been configured. Tasks
-+and CPUs return to the default group before entries are retired and logical
-+IDs become reusable. A failed removal retains the group and ID for retry;
-+entries whose state cannot be recovered must remain unavailable.
-+
-+CDP uses separate request PARTIDs and default entries for data and code. An
-+explicitly configured data or code policy consumes its own entry on a mapped
-+controller. Monitoring ID limits are unchanged; RMID exhaustion can also
-+prevent group creation.
-+
-+Updates across controllers are not globally atomic. In-place updates to
-+existing entries do not guarantee rollback of all controls on a hardware
-+failure.
-+
-+
- Resource alloc and monitor groups
- =================================
+ #endif /* RESCTRL_H */
+diff --git a/tools/testing/selftests/resctrl/resctrl_tests.c b/tools/testing/selftests/resctrl/resctrl_tests.c
+index dbcd5eea9fbc9..c706912b5ae3d 100644
+--- a/tools/testing/selftests/resctrl/resctrl_tests.c
++++ b/tools/testing/selftests/resctrl/resctrl_tests.c
+@@ -21,6 +21,7 @@ static struct resctrl_test *resctrl_tests[] = {
+ 	&l3_cat_test,
+ 	&l3_noncont_cat_test,
+ 	&l2_noncont_cat_test,
++	&ctrl_id_test,
+ };
  
+ static unsigned int detect_vendor(void)
 -- 
 2.39.2 (Apple Git-143)
 
