@@ -2,72 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8346D606A31C
-	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 15:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FCF606A31C
+	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 15:26:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oqsGScyA;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XgBMCH85
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1gDcMi4E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
+	In-Reply-To:Date:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=DicU+88yvAGAxQoyi+uQQoxwX4DEl2oiKmJQovwNtzk=; b=oqsGScyAxoq2TGTKLfZIyf+Yk+
-	v0KaahpyK2yVMw2U0WSZasALfc/nFPt7NPNGc0a5Zbqq7mZnjjecnbJ/s/w90Kf79DHYwrxSOSDLq
-	gZRNGoxTcAKP64X0So8yoEJVaViFQG7eCpqagwlaUk1vXTBZTLbSC3ixq+vw/pxiNP7YzmuJAAD09
-	LGAywGCc3xo9JUkPbJZ3ifsPL0mziZVUNBbRdsgbmK+ZYACzH5aGkEl0RHb0+VvYQ8FZqEbMH1tow
-	v26wKhF/ljpYfeum78fhgzT3vdtVYOUNUpCc8zyXVztii6bjYxo8V2X0PeEV7GpZexShrBneIqsx9
-	mTHtg0dw==;
+	References:List-Unsubscribe-Post:List-Owner;
+	bh=4VRUj/fCKXDZxlUrrokFWnK1ouB4JpUdyzWzjuDfToE=; b=1gDcMi4EMrmCDmBXmTKu1QIGEX
+	8p2xwkJf0CKl94FR0gDXGxSuxORE3+9AMMdPRc5ALAKVkn3GnN7ErCnI5hTdCUKihE9S3TmShOn/j
+	fYLI/CanYubB/hKi7nG1uPQnPre7/QewExPMKcHUHSOfk+6m6Os2eXR8T1vRqhOng2vVYwYS7JGHn
+	D/5j2BJnWiY830bHgIrGgZj/WuCBd4eZrE+ZmSRjrKjxcfzpngREenZCihfuYTKXeUF0rRzQIatUQ
+	vh+P6tmybgKewv8dtdZ+jPGlDPzI+bWgMbusW4qct6IOV6bNs1Mk5vYA62WxTIZpbgKc/sdS1Ik7b
+	c9SJOwMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3De-000000051QN-2MP5;
-	Mon, 30 Nov 2026 15:23:06 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3Db-000000051Ow-2URj;
-	Mon, 30 Nov 2026 15:23:05 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 88490152B;
-	Mon, 30 Nov 2026 07:22:59 -0800 (PST)
-Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C9E373F86F;
-	Mon, 30 Nov 2026 07:22:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796052182; bh=2vMN9WDz+xcu866M5AgLm0Rwi/AlMUArdUQTotoafuM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=XgBMCH85sjJg+fMRncCgMzteWWrm9RLFHar53oNO5JNjYfIKoKhildUo1MVfmD9Ex
-	 VcPEDPsBT2n0WJxcQ45IbwEsMvmF+vdI6IQjmcWBY026A+uFpOglJF+PBHrYmqmcZ3
-	 cnR5LP9K80fP7jmKzqnfw76BRlFQjITxUOCW3d2k=
-Message-ID: <86781f35-9427-4584-ac39-8d05881e4b9c@arm.com>
-Date: Mon, 30 Nov 2026 15:22:56 +0000
+	id 1xY3GV-0000000522u-0sX8;
+	Mon, 30 Nov 2026 15:26:03 +0000
+Received: from mail-oi1-f197.google.com ([209.85.167.197])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY3GR-00000005227-0rxX
+	for linux-riscv@lists.infradead.org;
+	Mon, 30 Nov 2026 15:26:01 +0000
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-574ae6cc614so9103034b6e.1
+        for <linux-riscv@lists.infradead.org>; Mon, 30 Nov 2026 07:25:58 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796052358; x=1796657158;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=d6w8CiJ0mk3BsaNeuCmoWgTzyYSmplJ/b6KODG6TB+U=;
+        b=KXw7LsMPK6qAEzCBLjb13hkLzPO24/K1HA5gCjPDj+XJQPWYuyLSCDL1j6pR+mIlyI
+         s6p76VCXLoTz9k+TMk4OsFKrWP1ewL93zz6jeN5snSuPr9jRaMlHgnaS3lGsvTarp34u
+         aceWgGdgzGEWTAfdureBVkhR6SolFf8zYX/sHReDZeIaiZ/ueDbqIQ28qBPLGT1EODyn
+         5k6JWUZXbsPdkoeiXPPIDEcCG3pOu0/z+2J6jWpqO0saKY7v40AsfI5eRbffgdW3jDvC
+         DGXsBoB0l40tCjaD7lUgN4FSiTUkSYua2eJuDJFeASw6EI9t7uF4tyWrH6eVLIYnNARq
+         dhvQ==
+X-Forwarded-Encrypted: i=1; AL+hErGLgC1DPg4VBcTd1w4fiJjiYcWGjeBaHkL9d26iWh6CUO93oE72Lrg53C2T0p2VCck88R/u4m0uFFlySA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8sAmbsdcJYhxwdLeX61vC8dM7vgrXTzMGJ4G+oeon9IA+u9kQ7
+	MO8IR3teijQFUu7Ha5RTVYVj6+3nhzbXGM5adz/eB/KCpOLc3+O6+bXpzTBcIkQLmuEuKYx/Fb0
+	BmVnb5tMBsaPI7onIepF/WllEe/ZF6nDB7sxPvMCx6x3hTsPXclfIMCKHuCg=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [External] Re: [RFC PATCH 00/13] resctrl: Introduce a framework
- for logical control IDs
-To: yunhui cui <cuiyunhui@bytedance.com>
-Cc: Jinjie Ruan <ruanjinjie@huawei.com>, tony.luck@intel.com,
- reinette.chatre@intel.com, Dave.Martin@arm.com, james.morse@arm.com,
- babu.moger@amd.com, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com,
- fenghuay@nvidia.com, shuah@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, x86@kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linux-kselftest@vger.kernel.org,
- kunit-dev@googlegroups.com, linux-doc@vger.kernel.org
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
- <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
- <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
- <CAEEQ3w=LN-Wo98Gqn6mTTbCRCtiwiTDfRZe7VN46BDCqgRFPxA@mail.gmail.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <CAEEQ3w=LN-Wo98Gqn6mTTbCRCtiwiTDfRZe7VN46BDCqgRFPxA@mail.gmail.com>
+X-Received: by 2002:a05:6808:179b:b0:495:ca1b:7865 with SMTP id
+ 5614622812f47-5797bb9e23cmr27556406b6e.11.1796052357952; Mon, 30 Nov 2026
+ 07:25:57 -0800 (PST)
+Date: Mon, 30 Nov 2026 07:25:57 -0800
+In-Reply-To: <20261125061523.1540234-1-irogers@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0d9585.3ba11d86.1c9c77.0011.GAE@google.com>
+Subject: [syzbot ci] Re: unwind: Minimal DWARF CFI unwinding for user and
+ kernel space
+From: syzbot ci <syzbot+ci03d055af6dd4e81e@syzkaller.appspotmail.com>
+To: acme@kernel.org, alex@ghiti.fr, andrii@kernel.org, aou@eecs.berkeley.edu, 
+	ardb@kernel.org, ast@kernel.org, bp@alien8.de, bpf@vger.kernel.org, 
+	catalin.marinas@arm.com, daniel@iogearbox.net, dave.hansen@linux.intel.com, 
+	dylanbhatch@google.com, indu.bhagat@oracle.com, irogers@google.com, 
+	jpoimboe@kernel.org, jremus@linux.ibm.com, kvmarm@lists.linux.dev, 
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-efi@vger.kernel.org, linux-kbuild@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	linux-trace-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	mark.rutland@arm.com, maz@kernel.org, mhiramat@kernel.org, mingo@redhat.com, 
+	namhyung@kernel.org, nathan@kernel.org, nsc@kernel.org, ojeda@kernel.org, 
+	oupton@kernel.org, palmer@dabbelt.com, peterz@infradead.org, pjw@kernel.org, 
+	rostedt@goodmis.org, rust-for-linux@vger.kernel.org, shuah@kernel.org, 
+	tglx@kernel.org, will@kernel.org, wnliu@google.com, x86@kernel.org
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_072303_720588_438BC9DF 
-X-CRM114-Status: GOOD (  60.14  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261130_072559_321119_0FCF3AAC 
+X-CRM114-Status: UNSURE (   6.70  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -0.7 (/)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,254 +89,417 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgWXVuaHVpLAoKT24gMzAvMTEvMjAyNiAxNDowOSwgeXVuaHVpIGN1aSB3cm90ZToKPiBIaSBC
-ZW4sCj4gCj4gT24gTW9uLCBOb3YgMzAsIDIwMjYgYXQgNzoyMuKAr1BNIEJlbiBIb3JnYW4gPGJl
-bi5ob3JnYW5AYXJtLmNvbT4gd3JvdGU6Cj4+Cj4+IEhpIEppbmppZSwgWXVuaHVpLAo+Pgo+PiBP
-biAzMC8xMS8yMDI2IDA2OjE1LCBKaW5qaWUgUnVhbiB3cm90ZToKPj4+Cj4+Pgo+Pj4g5ZyoIDIw
-MjYvMTEvMzAgMTA6MjksIFl1bmh1aSBDdWkg5YaZ6YGTOgo+Pj4+IFNvbWUgcmVzb3VyY2UgY29u
-dHJvbGxlcnMgY2FuIGFjY2VwdCBhIHdpZGVyIHJlcXVlc3QtSUQgbmFtZXNwYWNlIHRoYW4KPj4+
-PiB0aGUgbnVtYmVyIG9mIGNvbmZpZ3VyYXRpb24gZW50cmllcyB0aGV5IHByb3ZpZGUuIEFybSBN
-UEFNIFBBUlRJRAo+Pj4+IG5hcnJvd2luZyBpcyBvbmUgZXhhbXBsZTogcmVxdWVzdHMgY2Fycnkg
-YSBQQVJUSUQsIHdoaWxlIGFuIE1TQyBtYXBzIGl0Cj4+Pj4gdG8gYSBzbWFsbGVyIGludGVybmFs
-IFBBUlRJRCB0YWJsZS4gQSBmdXR1cmUgUklTQy1WIENCUVJJIGJhY2tlbmQgaXMKPj4+Cj4+PiBX
-ZSBoYXZlIGJlZW4gd29ya2luZyBvbiBuYXJyb3cgcGFydGlkICBmb3IgYSBsb25nIHRpbWUuIENv
-dWxkIHlvdSBwbGVhc2UKPj4+IGRyb3AgdGhlIHBhdGNoZXMgcmVsYXRlZCB0byBNUEFNIG5hcnJv
-dyBwYXJ0aWQ/Cj4+Pj4gTGluazoKPj4+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2FsbC8yMDI2
-MTAyMDEzNDIzOS4zOTIxMzc3LTEtcnVhbmppbmppZUBodWF3ZWkuY29tLwo+Pgo+PiBBcyBJIHNl
-ZSBpdCwgdGhlcmUgYXJlIDMgZGlmZmVyZW50IG9wdGlvbnMgZm9yIHRoZSB1c2Ugb2YgUEFSVElE
-IG5hcnJvd2luZzoKPj4KPj4gU3RhdGljIG1hcHBpbmcuCj4+Cj4+IEEgc3RhdGljIE1QQU0gUEFS
-VElEIG5hcnJvd2luZyBtYXBwaW5nLiBKaW5qaWUncyBleGlzdGluZyBQQVJUSUQgbmFycm93aW5n
-IHNlcmllcyBbMV0sIGlzIHRoZSBsYXRlc3QKPj4gcG9zdGluZyBvbiB0aGlzLiBUaGlzIGlzIGFu
-IGludGVybmFsIG1lY2hhbmlzbSB0byB0aGUgTVBBTSBkcml2ZXIgdG8gcHJvdmlkZSBtb3JlIFJN
-SURzIHRvIHJlc2N0cmwuCj4+IFRoZSBNUEFNIGRyaXZlciB1c2VzIChyZXFQQVJUSUQsIFBNRykg
-Zm9yIFJNSUQgYW5kIGludFBBUlRJRCBmb3IgQ0xPU0lELiBUaGlzIHdvcmtzLCB3aXRob3V0Cj4+
-IGFsdGVyaW5nIHRoZSB1c2VyIGludGVyZmFjZSwgcmVzY3RybCBpdHNlbGYgb3IgdGhlIGludGVy
-ZmFjZSBiZXR3ZWVuIHJlc2N0cmwgYW5kIHRoZSBNUEFNIGRyaXZlci4KPj4gSmFtZXMgYWxzbyBo
-YXMgYSBwcm90b3R5cGUgYnJhbmNoIFsyXSB3aGljaCBoYXMgc29tZSBrbm93biBwcm9ibGVtcyBi
-dXQgZGVtb25zdHJhdGVzIHRoYXQgb25seSB0aGUKPj4gTVBBTSBkcml2ZXIgbmVlZHMgdG8gY2hh
-bmdlLgo+Pgo+PiBBdCBjb21wb25lbnRzIHdpdGhvdXQgUEFSVElEIG5hcnJvd2luZyBub24tYWxp
-YXNpbmcgY29udHJvbHMgaGF2ZSB0byBiZSBoaWRkZW4sIGUuZy4gYW55IE1JTiBvciBNQVgKPj4g
-Y29udHJvbHMuIFRoZSBudW1iZXIgb2YgY29udHJvbHMgbmVlZHMgdG8gYmUgc2FuaXRpemVkIHRv
-IHRoZSBzbWFsbGVzdCBudW1iZXIgb2YgaW50UEFSVElEIGluIGFueSBNU0MuCj4+Cj4+IFRoZSBz
-dGF0aWMgbWFwcGluZyBpcyB1c2VmdWwgZm9yIGV4aXN0aW5nIHN5c3RlbXMgd2l0aG91dCBtYW55
-IFBNRyBpbiBoYXJkd2FyZSBhbmQgdGhhdCBkb24ndCBoYXZlCj4+IGltcG9ydGFudCBub24tYWxp
-YXNpbmcgY29udHJvbHMgb24gdGhlIE1TQyB3aXRob3V0IFBBUlRJRCBuYXJyb3dpbmcuIElmIG1v
-bml0b3JzIGp1c3QgbWF0Y2ggb24gUE1HCj4+IHJhdGhlciB0aGFuIChQQVJUSUQsIFBNRykgYXMg
-d2lsbCBtb3N0bHkgYmUgdGhlIGNhc2UgaW4gTVBBTXYyIHRoZW4gdGhlIHN0YXRpYyBtYXBwaW5n
-IGRvZXNuJ3QgZ2l2ZQo+PiB1cyBhbnl0aGluZyBvdmVyIHRoZSBkZWZhdWx0IE1QQU0gZHJpdmVy
-IHBvbGljeSBvZiBhIDEtMSBzdGF0aWMgbWFwcGluZy4KPj4KPj4gRHluYW1pYyBtYXBwaW5nLgo+
-Pgo+PiBBIGR5bmFtaWMgTVBBTSBQQVJUSUQgbmFycm93aW5nIG1hcHBpbmcuIEFnYWluIHRoZSBN
-UEFNIGRyaXZlciB1c2VzIChyZXFQQVJUSUQsIFBNRykgZm9yIFJNSUQgYW5kCj4+IGludFBBUlRJ
-RCBmb3IgQ0xPU0lEIGJ1dCBpdCBjaGFuZ2VzIHRoZSBtYXBwaW5nIGF0IG1vbml0b3IgZ3JvdXAg
-Y3JlYXRpb24gdG8gYWxsb3cgbW9yZSBmbGV4aWJsZQo+PiBwbGFjZW1lbnQgb2YgbW9uaXRvciBn
-cm91cHMuCj4+Cj4+IFRoaXMgd2FzIHByb3RvdHlwZWQgaGVyZSBbM10uIFNpbWlsYXIgdG8gdGhl
-IHN0YXRpYyBtYXBwaW5nIGluIHRoYXQgaXQgcHJvdmlkZXMgUE1HIGNvbnN0cmFpbmVkCj4+IE1Q
-QU12MSBzeXN0ZW1zIGEgd2F5IG9mIGhhdmluZyBtb3JlIG1vbml0b3IgZ3JvdXBzLiByZXNjdHJs
-IHdvdWxkIG5lZWQgdG8gaGF2ZSBhbiBhcmNoIGhvb2sgdG8gY2FsbAo+PiBpbnRvIHRoZSBhcmNo
-aXRlY3R1cmUgb24gbW9uaXRvciBncm91cCBjcmVhdGluZyBzbyB0aGF0IHRoZSBNUEFNIGRyaXZl
-ciBjYW4gY3JlYXRlIHRoZSBtYXBwaW5nLgo+PiBTaW1pbGFyIHRvIHRoZSBzdGF0aWMgbWFwcGlu
-ZywgdGhlIG5vbi1hbGlhc2luZyBjb250cm9scyBhdCBNU0Mgd2l0aG91dCBuYXJyb3dpbmcgbXVz
-dCBiZSBoaWRkZW4sCj4+IHRoZSBzYW1lIGludFBBUlRJRCBzYW5pdGl6YXRpb24gaXMgbmVlZGVk
-IGFuZCBpcyBvbmx5IHJlbGV2YW50IGZvciBNUEFNdjEuCj4+Cj4+IFVzZXItY29udHJvbGxlZCBt
-YXBwaW5nLgo+Pgo+PiBUaGUgTVBBTSBkcml2ZXIgdXNlcyByZXFQQVJUSUQgZm9yIENMT1NJRCBh
-bmQgbGV0cyByZXNjdHJsIGNvbnRyb2wgdGhlIG1hcHBpbmcuCj4+Cj4+IFRvIG1ha2UgZnVsbCB1
-c2Ugb2YgTVBBTSBQQVJUSUQgbmFycm93aW5nIHRoZSBtYXBwaW5nIG9mIHRoZSByZXF1ZXN0IGNv
-bnRyb2wgSUQgKHJlcVBBUlRJRCkgdG8gdGhlCj4+IGludGVybmFsIGNvbnRyb2wgY29uZmlndXJh
-dGlvbiAoaW50UEFSVElEKSB3b3VsZCBuZWVkIHRvIGJlIG1hZGUgdmlzaWJsZSB0byB0aGUgdXNl
-ci4gRm9yIGVhY2gKPj4gcmVzY3RybCByZXNvdXJjZSAoTDIsIEwzLCBNQiwgTUJfTk9ERSkqIHRo
-ZXJlIGNvdWxkIGJlIGEgc2V0IG9mIGludGVybmFsIGNvbmZpZ3VyYXRpb24sIGUuZy4gZm9yIEwy
-Ogo+PiByZWQsIGdyZWVuLCB5ZWxsb3cgYW5kIGZvciBMMzogb3dsLCByb2JpbiwgbmlnaHRpbmdh
-bGUgYW5kIGZvciBNQl9OT0RFOiB3b2xmLCBkb2csIGZveC4uLiBUaGUKPj4gaW50ZXJuYWwgY29u
-ZmlndXJhdGlvbiB3b3VsZCBkZXRlcm1pbmUgdGhlIGFjdHVhbCBoYXJkd2FyZSB2YWx1ZXMsIGUu
-Zy4gcmVkIGNvdWxkIGJlIHRoZSBjYWNoZQo+PiBiaXRtYXAgTDI9MHhmZjAwLiBBbmQgaW4gdGhl
-IHNjaGVtYXRhIGZpbGUgeW91IHdvdWxkIHNwZWNpZnkgdGhlIGludGVybmFsIGNvbmZpZ3VyYXRp
-b25zLCBlLmcuCj4+IEwyOjA9cmVkOzE9Ymx1ZQo+PiBMMzowPW93bDsxPW5pZ2h0aW5nYWxlCj4+
-IE1CX05PREU6MzI9d29sZjs2ND1mb3gKPj4KPj4gKkwzIGFuZCBNQiB3aWxsIG5lZWQgdGhlIHNh
-bWUgbWFwcGluZyBpZiB0aGV5IGFyZSBiYWNrZWQgYnkgdGhlIHNhbWUgTVBBTSBjbGFzcy4KPj4K
-Pj4gV2l0aCBhIHVzZXItY29udHJvbGxlZCBtYXBwaW5nIHRoZXJlIGlzIG5vIG5lZWQgdG8gc2Fu
-aXRpemUgdG8gdGhlIHNtYWxsZXN0IG51bWJlciBvZiBpbnRQQVJUSUQgYXMKPj4gZWFjaCByZXNv
-dXJjZS9tcGFtIGNvbXBvbmVudCBjYW4gaGF2ZSBhIHNlcGFyYXRlIG1hcHBpbmcuIFRoaXMgYWxs
-b3dzIGhhdmluZyBhIGhldGVyZWdlbmVvdXMgbnVtYmVyCj4+IG9mIGNvbnRyb2xzIGF0IGRpZmZl
-cmVudCBwb2ludHMgaW50IHRoZSBzeXN0ZW0uIE5vbi1hbGlhc2luZyBjb250cm9scywgb24gTVND
-IHdpdGhvdXQgUEFSVElECj4+IG5hcnJvd2luZywgZG9uJ3QgbmVlZCB0byBiZSBoaWRkZW4uCj4+
-Cj4+IFRoZSB1c2VyLWNvbnRyb2xsZWQgbWFwcGluZyBzdGlsbCBtYWtlcyBzZW5zZSB3aGVuIFJN
-SUQgaXMgbm90IHNjb3BlZCB0byBDTE9TSUQgYW5kIHNvIHRoZSBvbmx5IG9uZQo+PiBvZiB0aGVz
-ZSBwcm9wb3NhbHMgdGhhbiBpcyBwb3RlbnRpYWxseSB1c2VmdWwgYWNyb3NzIGFyY2hpdGVjdHVy
-ZXMuIEl0IGlzIGhvd2V2ZXIgYSBiaWcgY2hhbmdlIHRvCj4+IHRoZSByZXNjdHJsIGludGVyZmFj
-ZSBhbmQgd291bGQgbmVlZCBzb21lIGdvb2QganVzdGlmaWNhdGlvbi4KPj4KPj4gRnJvbSBhbiBN
-UEFNIGRyaXZlciBwb2ludCBvZiB2aWV3IHRoZSBzdGF0aWMgbWFwcGluZyBtYWtlcyBzZW5zZSB0
-byBjb25jZW50cmF0ZSBvbiBmaXJzdC4gQW55Cj4+IGNoYW5nZXMgaGVyZSBjYW4gYmUgZnVsbHkg
-d2l0aGluIHRoZSBNUEFNIGRyaXZlci4gQWZ0ZXIgdGhpcyB3ZSBjYW4gY29uc2lkZXIgd2hldGhl
-ciBhIGR5bmFtaWMKPj4gbWFwcGluZyB3b3VsZCBiZSB1c2VmdWwgb3IgaWYgYSB1c2VyLWNvbnRy
-b2xsZWQgb3B0aW9uIHN1cGVyc2VkZXMgdGhpcy4gVGhlIE1QQU0gcG9saWN5IGZvciB3aGVuIHdl
-Cj4+IG1ha2UgdXNlIG9mIHRoZSBzdGF0aWMgbWFwcGluZyBhbmQgaWYgd2UgbmVlZCBhbnkgZmxh
-Z3Mgd2lsbCBuZWVkIHRvIGJlIGNhcmVmdWxseSBjb25zaWRlcmVkIHNvIHRoYXQKPj4gd2UgZG9u
-J3QgbWFrZSBmdXR1cmUgb3B0aW9ucyBoYXJkZXIuCj4+Cj4+IFl1bmh1aSwgZG9lcyB5b3VyIHNl
-cmllcyBmYWxsIGludG8gb25lIG9mIHRoZXNlIGNhdGVnb3JpZXM/IEkgaGF2ZW4ndCBsb29rZWQg
-aW4gYW55IGRldGFpbCBidXQgaXQKPj4gbG9va3MgdG8gbWUgdG8gYmUgYSBjb25zdHJhaW5lZCB2
-ZXJzaW9uIG9mIHRoZSB1c2VyIGNvbnRyb2xsZWQgbWFwcGluZy4gV2hhdCdzIGFyZSB0aGUgbW90
-aXZhdGluZwo+PiB1c2VjYXNlcyBmb3IgdGhpcyBzZXJpZXM/Cj4gCj4gVGhhbmsgeW91IGZvciBs
-YXlpbmcgb3V0IHRoZSB0aHJlZSBvcHRpb25zIGluIGRldGFpbC4KPiAKPiBBcyBJIHVuZGVyc3Rh
-bmQgaXQsIHRoZSBleGlzdGluZyBOYXJyb3ctUEFSVElEIHdvcmsgcHJpbWFyaWx5IHVzZXMKPiBh
-ZGRpdGlvbmFsIHJlcXVlc3QgUEFSVElEcyB0byBleHBhbmQgdGhlIG1vbml0b3JpbmctZ3JvdXAg
-bmFtZXNwYWNlLgo+IFBsZWFzZSBjb3JyZWN0IG1lIGlmIEkgaGF2ZSBtaXN1bmRlcnN0b29kIG9y
-IG1pc3NlZCBhbnl0aGluZy4KPiAKPiBUaGUgdXNlIGNhc2UgSSBhbSB0cnlpbmcgdG8gYWRkcmVz
-cyBpcyB0aGUgY29udHJvbC1ncm91cCBsaW1pdCBpbXBvc2VkCj4gYnkgdGhlIHNtYWxsZXN0IGlu
-dGVybmFsIFBBUlRJRCB0YWJsZS4gQ29uc2lkZXIgYSBzaW1wbGUgZXhhbXBsZSB3aGVyZQo+IHRo
-ZSByZXF1ZXN0IFBBUlRJRCByYW5nZSBpcyAwLi4zMSwgYW5kIGJvdGggQSBhbmQgQiBzdXBwb3J0
-Cj4gY29udHJvbGxlci1sb2NhbCBtYXBwaW5nIGJ1dCBoYXZlIGRpZmZlcmVudCBpbnRlcm5hbCB0
-YWJsZSBzaXplczoKPiAKPiBDb250cm9sbGVyIEE6IDMyIGludGVybmFsIGVudHJpZXMKPiBDb250
-cm9sbGVyIEI6ICA4IGludGVybmFsIGVudHJpZXMKPiAKPiBUaGUgY29udHJvbC1ncm91cCBJRCBp
-cyBjdXJyZW50bHkgdGllZCB0byB0aGUgaGFyZHdhcmUgZW50cnkgbnVtYmVyLAo+IHNvIHRoZSB3
-aG9sZSBzeXN0ZW0gaXMgbGltaXRlZCBieSB0aGUgc21hbGxlciB0YWJsZToKPiAKPiBudW1fY2xv
-c2lkcyA9IG1pbigzMiwgOCkgPSA4Cj4gCj4gVGhpcyBhbGxvd3Mgb25seSB0aGUgcm9vdCBncm91
-cCBhbmQgZzEuLmc3IHRvIGJlIGNyZWF0ZWQuCj4gCj4gVW5kZXIgdGhlIGN1cnJlbnQgbW9kZWws
-IGc4LCB3aGljaCB1c2VzIElEIDgsIHdvdWxkIG5lZWQgdG8gc2VsZWN0Cj4gZW50cnkgOCBpbiBi
-b3RoIEEgYW5kIEIuIEEgaGFzIHRoYXQgZW50cnksIGJ1dCBCIGRvZXMgbm90LCBzbyBzaW1wbHkK
-PiBpbmNyZWFzaW5nIG51bV9jbG9zaWRzIHRvCj4gMzIgd291bGQgbm90IGJlIHN1ZmZpY2llbnQu
-Cj4gCj4gU2ltaWxhcmx5LCBpZiBvbmx5IEIgaXMgY29uZmlndXJlZCBmb3IgZzEsIHRoZSBkZXNp
-cmVkIHJlc3VsdCB3b3VsZCBiZToKPiAKPiBBOiBnMSAtPiByb290IGVudHJ5IDAKPiBCOiBnMSAt
-PiBwcml2YXRlIGVudHJ5IDEKPiAKPiBUaGUgY3VycmVudCBJRCAxIGluc3RlYWQgc2VsZWN0cyBl
-bnRyeSAxIGluIGJvdGggQSBhbmQgQi4gQWx0aG91Z2ggQSdzCj4gZW50cnkgMSBjYW4gYmUgaW5p
-dGlhbGl6ZWQgd2l0aCB0aGUgc2FtZSB2YWx1ZSBhcyB0aGUgcm9vdCBlbnRyeSwgaXQKPiByZW1h
-aW5zIGEgc2VwYXJhdGUKPiBlbnRyeSBhbmQgY29uc3VtZXMgY2FwYWNpdHkuCj4gCj4gVGhlIGFw
-cHJvYWNoIGluIHRoaXMgUkZDIGlzIHRvIHRyZWF0IHRoZSByZXNjdHJsIGNvbnRyb2wgSUQgYXMg
-YQo+IGxvZ2ljYWwgSUQuIE9uIGNvbnRyb2xsZXJzIHRoYXQgc3VwcG9ydCBtYXBwaW5nLCBhbGwg
-bG9naWNhbCBJRHMKPiBpbml0aWFsbHkgbWFwIHRvIHJvb3QgZW50cnkgMC4KPiBDcmVhdGluZyBh
-IGNvbnRyb2wgZ3JvdXAgYWxsb2NhdGVzIG9ubHkgYSBsb2dpY2FsIElELCBhbmQgYSBwcml2YXRl
-Cj4gZW50cnkgaXMgYWxsb2NhdGVkIG9uIGEgY29udHJvbGxlciBvbmx5IHdoZW4gdGhhdCBjb250
-cm9sbGVyIGlzIGZpcnN0Cj4gZXhwbGljaXRseSBjb25maWd1cmVkIHRocm91Z2ggc2NoZW1hdGEu
-Cj4gCj4gVGhpcyB3b3VsZCBhbGxvdyBnMS4uZzcgdG8gY29uZmlndXJlIG9ubHkgQiBhbmQgZzgu
-LmczMSB0byBjb25maWd1cmUgb25seSBBOgo+IAo+IENvbnRyb2xsZXIgQToKPiBnMS4uZzcgICAt
-PiByb290IGVudHJ5IDAKPiBnOC4uZzMxICAtPiBwcml2YXRlIGVudHJpZXMgMS4uMjQKPiAKPiBD
-b250cm9sbGVyIEI6Cj4gZzEuLmc3ICAgLT4gcHJpdmF0ZSBlbnRyaWVzIDEuLjcKPiBnOC4uZzMx
-ICAtPiByb290IGVudHJ5IDAKPiAKPiBJbiB0aGlzIGNhc2U6Cj4gCj4gQSB1c2VzIHRoZSByb290
-IGVudHJ5IHBsdXMgMjQgcHJpdmF0ZSBlbnRyaWVzOiAyNSBlbnRyaWVzIGluIHRvdGFsCj4gQiB1
-c2VzIHRoZSByb290IGVudHJ5IHBsdXMgNyBwcml2YXRlIGVudHJpZXM6ICAgOCBlbnRyaWVzIGlu
-IHRvdGFsCj4gCj4gTmVpdGhlciBjb250cm9sbGVyIGV4Y2VlZHMgaXRzIGxvY2FsIGNhcGFjaXR5
-LCBzbyBhbGwgMzIgbG9naWNhbAo+IGNvbnRyb2wgSURzIGNvdWxkIGJlIHByb3ZpZGVkOgo+IAo+
-IEN1cnJlbnQ6ICBudW1fY2xvc2lkcyA9IDgKPiBUaGlzIFJGQzogbnVtX2Nsb3NpZHMgPSAzMgo+
-IAo+IE15IGludGVudGlvbiBpcyBub3QgdG8gZXhwb3NlIGludGVybmFsIGNvbmZpZ3VyYXRpb25z
-IHRvIHVzZXJzLiBUaGUKPiBleGlzdGluZyBjb250cm9sLWdyb3VwIGFuZCBzY2hlbWF0YSBpbnRl
-cmZhY2VzIHJlbWFpbiB1bmNoYW5nZWQsIGFuZAo+IHRoZSBrZXJuZWwgZXN0YWJsaXNoZXMgdGhl
-IG1hcHBpbmdzIGluIHJlc3BvbnNlIHRvIHBvbGljeSB3cml0ZXMuCj4gCj4gQ29udHJvbGxlcnMg
-d2l0aG91dCBtYXBwaW5nIHN1cHBvcnQgd291bGQgcmV0YWluIHRoZWlyIGV4aXN0aW5nCj4gbGlt
-aXRzLiBUaGUgaW50ZW5kZWQgY2hhbmdlIGlzIG9ubHkgdGhhdCB0aGUgaW50ZXJuYWwtdGFibGUg
-c2l6ZSBvZiBhCj4gbWFwcGVkIGNvbnRyb2xsZXIgd291bGQgbm8gbG9uZ2VyIGltcG9zZSBhIGds
-b2JhbCBsaW1pdCBvbiB0aGUgd2hvbGUKPiBzeXN0ZW0uCgpUaGFua3MgZm9yIHRoZSBleHBsYW5h
-dGlvbi4gSWYgSSd2ZSB1bmRlcnN0b29kIGNvcnJlY3RseSwgcGxlYXNlIGNvcnJlY3QgbWUgaWYg
-bm90LCB5b3UncmUgYWx3YXlzCmNyZWF0aW5nIDEtMSBtYXBwaW5ncyBiZXR3ZWVuIHJlcVBBUlRJ
-RCBhbmQgaW50UEFSVElEIGV4Y2VwdCBmb3Igd2hlbiB5b3UgYXJlIG1hcHBpbmcgdG8gdGhlIGRl
-ZmF1bHQKaW50UEFSVElELiBBdCBjb250cm9sIGdyb3VwIGNyZWF0aW9uIHRoZSBtYXBwaW5nIGlz
-IHJlcVBBUlRJRCB0byAnZGVmYXVsdCBpbnRQQVJUSUQnIGFuZCB0aGUgbWFwcGluZwpmb3IgYSBy
-ZXNvdXJjZSBpcyBjaGFuZ2VkIHRvIHJlcVBBUlRJRC0+J3ByaXZhdGUgaW50UEFSVElEJyB3aGVu
-IHRoZSBzY2hlbWF0YSBpcyB3cml0dGVuLiBPbmNlCnlvdSd2ZSBleGhhdXN0ZWQgdGhlIGludFBB
-UlRJRCBmb3Igb25lIGNvbnRyb2wgdGhlbiB0aGF0IGNvbnRyb2wgY2FuJ3QgYmUgY29uZmlndXJl
-ZCBhd2F5IGZyb20gdGhlCmludFBBUlRJRC4gQXNzdW1pbmcgdGhhdCBpcyB0aGUgY2FzZSwgdGhp
-cyBicmVha3MgdGhlIHVzZXIgZXhwZWN0YXRpb25zIG9mIHJlc2N0cmwgb2YgYWx3YXlzIGJlaW5n
-CmFibGUgdG8gd3JpdGUgdG8gYW5kIGNvbmZpZ3VyZSB0aGUgc2NoZW1hdGEgZmlsZSB3aGVuIGl0
-cyB0aGVyZS4gSSB3b3VsZCBjb25zaWRlciB0aGlzIGFuIEFCSSBicmVhay4KCkkgZG8gc2VlIHZh
-bHVlIGluIHN1cHBvcnRpbmcgZGlmZmVyZW50IG51bWJlciBvZiBjb250cm9scyBmb3IgZGlmZmVy
-ZW50IE1QQU0gY29tcG9uZW50cyBvciByZXNjdHJsCnJlc291cmNlcyBidXQgSSB0aGluayB3ZSBu
-ZWVkIHRvIGJlIHZlcnkgY2FyZWZ1bCBub3QgdG8gYnJlYWsgdGhlIEFCSSBoZXJlIGFuZCB0byBj
-cmVhdGUgYSBnb29kCmludGVyZmFjZS4KClRoYW5rcywKCkJlbgoKPiAKPiBJIGhvcGUgdGhpcyBj
-bGFyaWZpZXMgdGhlIHVzZSBjYXNlIEkgYW0gdHJ5aW5nIHRvIGFkZHJlc3MuIEkgd291bGQKPiBh
-cHByZWNpYXRlIHlvdXIgdGhvdWdodHMgb24gd2hldGhlciB0aGlzIGRpc3RpbmN0aW9uIG1ha2Vz
-IHNlbnNlLgo+IAo+IFRoYW5rcywKPiBZdW5odWkKPiAKPj4KPj4gWzFdIGh0dHBzOi8vbG9yZS5r
-ZXJuZWwub3JnL2FsbC8yMDI2MTAyMDEzNDIzOS4zOTIxMzc3LTEtcnVhbmppbmppZUBodWF3ZWku
-Y29tLwo+PiAoU2FtZSBsaW5rIGFzIGluIEppbmppZSdzIG1lc3NhZ2UpCj4+IFsyXSBodHRwczov
-L2dpdC5rZXJuZWwub3JnL3B1Yi9zY20vbGludXgva2VybmVsL2dpdC9tb3JzZS9saW51eC5naXQv
-bG9nLz9oPW1wYW0vbmFycm93aW5nL3YwCj4+IFszXSBodHRwczovL2xvcmUua2VybmVsLm9yZy9h
-bGwvMjAyNjA0MTMwODU0MDUuMTE2NjQxMi0xLXplbmdoZW5nNEBodWF3ZWkuY29tLwo+Pgo+PiBU
-aGFua3MsCj4+Cj4+IEJlbgo+Pgo+Pj4KPj4+Cj4+Pj4gZXhwZWN0ZWQgdG8gbmVlZCBhIHNpbWls
-YXIgbWFwcGluZyBmcm9tIHJlcXVlc3QgUkNJRHMgdG8gY29udHJvbGxlci1sb2NhbAo+Pj4+IGVu
-dHJpZXMuIFJlc2N0cmwgY3VycmVudGx5IHVzZXMgb25lIElEIGJvdGggdG8gaWRlbnRpZnkgYSBj
-b250cm9sIGdyb3VwCj4+Pj4gYW5kIHRvIHNlbGVjdCBpdHMgaGFyZHdhcmUgZW50cnksIHNvIHRo
-ZSBzbWFsbGVzdCB0YWJsZSBsaW1pdHMgdGhlIG51bWJlcgo+Pj4+IG9mIGdyb3VwcyBleHBvc2Vk
-IHRvIHVzZXIgc3BhY2UuCj4+Pj4KPj4+PiBUaGUgZnJhbWV3b3JrIHVzZXMgYSBsb2dpY2FsIGNv
-bnRyb2wgSUQgaW4gZ2VuZXJpYyByZXNjdHJsIHdoaWxlIGVhY2gKPj4+PiBhcmNoaXRlY3R1cmUg
-c2VsZWN0cyBhIGhhcmR3YXJlIGVudHJ5IGFjY29yZGluZyB0byBpdHMgb3duIG1vZGVsOgo+Pj4+
-Cj4+Pj4gICAgICAgICAgICAgICAgICAgICAgICAgIGdlbmVyaWMgcmVzY3RybAo+Pj4+ICAgICAg
-ICAgICAgICAgICAgICAgICAgIGxvZ2ljYWwgY29udHJvbCBJRAo+Pj4+ICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgfAo+Pj4+ICAgICAgICAgICAgICArLS0tLS0tLS0tLS0tLS0tLS0t
-Ky0tLS0tLS0tLS0tLS0tLS0tLSsKPj4+PiAgICAgICAgICAgICAgfCAgICAgICAgICAgICAgICAg
-IHwgICAgICAgICAgICAgICAgICB8Cj4+Pj4gICAgICAgICAgICAgeDg2ICAgICAgICAgICAgIGFy
-bTY0IE1QQU0gICAgICAgUklTQy1WIENCUVJJCj4+Pj4gICAgICAgICBkaXJlY3QgaW5kZXggICAg
-ICAgIE1TQyBtYXBwaW5nICAgICBtYXBwaW5nIChwcm9wb3NlZCkKPj4+PiAgICAgICAgICAgICAg
-fCAgICAgICAgICAgICAgICAgIHwgICAgICAgICAgICAgICAgICB8Cj4+Pj4gICAgICAgIGhhcmR3
-YXJlIGVudHJ5ICAgICBpbnRlcm5hbCBQQVJUSUQgICAgY29udHJvbGxlciBlbnRyeQo+Pj4+Cj4+
-Pj4gV2l0aG91dCBjb250cm9sbGVyLWxvY2FsIHJlcXVlc3QtSUQgbWFwcGluZywgdGhlIHNhbWUg
-cmVxdWVzdCBJRCBkaXJlY3RseQo+Pj4+IGluZGV4ZXMgZXZlcnkgY29udHJvbGxlci4gSWYgZzEg
-Y29uZmlndXJlcyBvbmx5IEEgYW5kIGcyIG9ubHkgQiwgZzEKPj4+PiBjYW5ub3Qgc2VsZWN0IGl0
-cyBwcml2YXRlIGVudHJ5IGluIEEgYW5kIEIncyByb290IGVudHJ5IHdoaWxlIGcyIG1ha2VzCj4+
-Pj4gdGhlIG9wcG9zaXRlIHNlbGVjdGlvbi4gRWFjaCBncm91cCB0aGVyZWZvcmUgY29uc3VtZXMg
-YW4gZW50cnkgaW4gYm90aAo+Pj4+IGNvbnRyb2xsZXJzLiBDb250cm9sbGVyLWxvY2FsIG1hcHBp
-bmcgbWFrZXMgdGhlc2Ugc2VsZWN0aW9ucyBpbmRlcGVuZGVudCwKPj4+PiBzbyBBIG5lZWRzIGVu
-dHJpZXMgb25seSBmb3IgdGhlIHJvb3QgZ3JvdXAgYW5kIGcxIHdoaWxlIEIgbmVlZHMgb25seSB0
-aGUKPj4+PiByb290IGdyb3VwIGFuZCBnMi4KPj4+Pgo+Pj4+IFRoaXMgc2VyaWVzIGdpdmVzIGNv
-bnRyb2wgZ3JvdXBzIGxvZ2ljYWwgSURzLiBBIG5ldyBncm91cCBpbml0aWFsbHkKPj4+PiBzZWxl
-Y3RzIHRoZSByb290IHBvbGljeSBhbmQgY29uc3VtZXMgbm8gcHJpdmF0ZSBlbnRyeSBvbiBhIG5h
-cnJvd2luZwo+Pj4+IGNvbnRyb2xsZXIuIEl0cyBmaXJzdCBleHBsaWNpdCBwb2xpY3kgd3JpdGUg
-YWxsb2NhdGVzIGFuZCBwcm9ncmFtcyBhbgo+Pj4+IGVudHJ5IG9ubHkgb24gdGhlIGFmZmVjdGVk
-IGNvbnRyb2xsZXJzLCB0aGVuIHB1Ymxpc2hlcyB0aGUKPj4+PiByZXF1ZXN0LXRvLWludGVybmFs
-IElEIG1hcHBpbmcuIENvbnRyb2xsZXJzIHRoYXQgaGF2ZSBub3QgYmVlbiBjb25maWd1cmVkCj4+
-Pj4gY29udGludWUgdG8gZm9sbG93IHRoZSByb290IHBvbGljeS4gQSBzYW1lLXZhbHVlIHdyaXRl
-IHN0aWxsIGNyZWF0ZXMgYQo+Pj4+IHByaXZhdGUgcG9saWN5LCBzbyBhIGxhdGVyIHJvb3QgdXBk
-YXRlIGRvZXMgbm90IGNoYW5nZSBpdC4KPj4+Pgo+Pj4+IEVudHJ5IHJlc2VydmF0aW9uIGlzIGNv
-bXBsZXRlZCBiZWZvcmUgYSBtdWx0aS1jb250cm9sbGVyIHBvbGljeSB1cGRhdGUKPj4+PiBhbmQg
-bWFwcGluZyBjaGFuZ2VzIGFyZSBwdWJsaXNoZWQgb25seSBhZnRlciB0aGUgZW50cmllcyBhcmUg
-cHJvZ3JhbW1lZC4KPj4+PiBHcm91cCByZW1vdmFsIG1hcHMgcmVxdWVzdHMgYmFjayB0byB0aGUg
-cm9vdCBlbnRyeSBiZWZvcmUgYW4gaW50ZXJuYWwKPj4+PiBlbnRyeSBvciBsb2dpY2FsIElEIGNh
-biBiZSByZXVzZWQuIENEUCBrZWVwcyBzZXBhcmF0ZSBkYXRhIGFuZCBjb2RlIHJvb3QKPj4+PiBl
-bnRyaWVzIHNvIHRoZSBkZWZhdWx0IHBvbGljaWVzIHJlbWFpbiBkaXN0aW5jdC4KPj4+Pgo+Pj4+
-IElkZW50aXR5LW1hcHBlZCBhcmNoaXRlY3R1cmVzIHJldGFpbiB0aGVpciBjdXJyZW50IGJlaGF2
-aW9yLCBhbmQgSS9PCj4+Pj4gYWxsb2NhdGlvbiBjb250aW51ZXMgdG8gYWRkcmVzcyBhIGhhcmR3
-YXJlIGVudHJ5IGRpcmVjdGx5LiBUaGUgZ2VuZXJpYwo+Pj4+IGZyYW1ld29yayBzdXBwb3J0cyBi
-b3RoIGRpcmVjdC1pbmRleCBhbmQgbWFwcGVkIGNvbnRyb2xsZXJzLiBUaGUgUklTQy1WCj4+Pj4g
-YmFja2VuZCBpdHNlbGYgaXMgb3V0c2lkZSB0aGlzIHNlcmllcy4KPj4+Pgo+Pj4+IEJhc2U6IG5l
-eHQtMjAyNjExMjcKPj4+Pgo+Pj4+IFl1bmh1aSBDdWkgKDEzKToKPj4+PiAgIHJlc2N0cmw6IElu
-dHJvZHVjZSBpbnRlcmZhY2VzIGZvciBsb2dpY2FsIGNvbnRyb2wgSURzCj4+Pj4gICByZXNjdHJs
-OiBBZGQgcHJlcGFyZSwgY29tbWl0IGFuZCBhYm9ydCBob29rcyBmb3IgY29udHJvbCB1cGRhdGVz
-Cj4+Pj4gICByZXNjdHJsOiBBZGQgYSByZWxlYXNlIGhvb2sgYmVmb3JlIGxvZ2ljYWwgY29udHJv
-bCBJRCByZXVzZQo+Pj4+ICAgYXJtX21wYW06IFJlY29yZCBQQVJUSUQgbmFycm93aW5nIGNhcGFj
-aXR5IHBlciBNU0MKPj4+PiAgIGFybV9tcGFtOiBTZWxlY3QgUEFSVElEIG5hcnJvd2luZyBwZXIg
-Y29tcG9uZW50Cj4+Pj4gICBhcm1fbXBhbTogQWRkIGFuIGludGVybmFsIFBBUlRJRCBhbGxvY2F0
-b3IKPj4+PiAgIGFybV9tcGFtOiBBZGQgcmVxdWVzdC10by1pbnRlcm5hbCBQQVJUSUQgbWFwcGlu
-Zwo+Pj4+ICAgYXJtX21wYW06IEFwcGx5IFBBUlRJRCBuYXJyb3dpbmcgdG8gcmVzY3RybCBjb250
-cm9sIGdyb3Vwcwo+Pj4+ICAgYXJtX21wYW06IFNlcGFyYXRlIHJlcXVlc3QgYW5kIGludGVybmFs
-IFBBUlRJRCBsaW1pdHMKPj4+PiAgIGFybV9tcGFtOiBNYXAgQ0RQIGRhdGEgYW5kIGNvZGUgZGVm
-YXVsdHMgc2VwYXJhdGVseQo+Pj4+ICAgYXJtX21wYW06IEFkZCBrdW5pdCB0ZXN0cyBmb3IgUEFS
-VElEIG5hcnJvd2luZwo+Pj4+ICAgc2VsZnRlc3RzL3Jlc2N0cmw6IEFkZCBhIHRlc3QgZm9yIGNv
-bnRyb2wgSUQgYWxsb2NhdGlvbiBhbmQgcmV1c2UKPj4+PiAgIGRvY3MvcmVzY3RybDogRG9jdW1l
-bnQgbG9naWNhbCBjb250cm9sIElEcyBhbmQgaGFyZHdhcmUgZW50cmllcwo+Pj4+Cj4+Pj4gIERv
-Y3VtZW50YXRpb24vZmlsZXN5c3RlbXMvcmVzY3RybC5yc3QgICAgICAgICB8ICA4OCArKwo+Pj4+
-ICBhcmNoL3g4Ni9rZXJuZWwvY3B1L3Jlc2N0cmwvY3RybG1vbmRhdGEuYyAgICAgfCAgMzggKy0K
-Pj4+PiAgZHJpdmVycy9yZXNjdHJsL21wYW1fZGV2aWNlcy5jICAgICAgICAgICAgICAgIHwgODU3
-ICsrKysrKysrKysrKysrKysrLQo+Pj4+ICBkcml2ZXJzL3Jlc2N0cmwvbXBhbV9pbnRlcm5hbC5o
-ICAgICAgICAgICAgICAgfCAgMjUgKy0KPj4+PiAgZHJpdmVycy9yZXNjdHJsL21wYW1fcmVzY3Ry
-bC5jICAgICAgICAgICAgICAgIHwgMjg4ICsrKysrLQo+Pj4+ICBkcml2ZXJzL3Jlc2N0cmwvdGVz
-dF9tcGFtX2RldmljZXMuYyAgICAgICAgICAgfCA2MTkgKysrKysrKysrKysrLQo+Pj4+ICBkcml2
-ZXJzL3Jlc2N0cmwvdGVzdF9tcGFtX3Jlc2N0cmwuYyAgICAgICAgICAgfCAxNzIgKysrKwo+Pj4+
-ICBmcy9yZXNjdHJsL2N0cmxtb25kYXRhLmMgICAgICAgICAgICAgICAgICAgICAgfCAgMjggKy0K
-Pj4+PiAgZnMvcmVzY3RybC9yZHRncm91cC5jICAgICAgICAgICAgICAgICAgICAgICAgIHwgIDE4
-ICstCj4+Pj4gIGluY2x1ZGUvbGludXgvcmVzY3RybC5oICAgICAgICAgICAgICAgICAgICAgICB8
-ICAxNyArLQo+Pj4+ICAuLi4vdGVzdGluZy9zZWxmdGVzdHMvcmVzY3RybC9jdHJsX2lkX3Rlc3Qu
-YyAgfCAzODAgKysrKysrKysKPj4+PiAgdG9vbHMvdGVzdGluZy9zZWxmdGVzdHMvcmVzY3RybC9y
-ZXNjdHJsLmggICAgIHwgICAxICsKPj4+PiAgLi4uL3Rlc3Rpbmcvc2VsZnRlc3RzL3Jlc2N0cmwv
-cmVzY3RybF90ZXN0cy5jIHwgICAxICsKPj4+PiAgMTMgZmlsZXMgY2hhbmdlZCwgMjQ3MCBpbnNl
-cnRpb25zKCspLCA2MiBkZWxldGlvbnMoLSkKPj4+PiAgY3JlYXRlIG1vZGUgMTAwNjQ0IHRvb2xz
-L3Rlc3Rpbmcvc2VsZnRlc3RzL3Jlc2N0cmwvY3RybF9pZF90ZXN0LmMKPj4+Pgo+Pj4KPj4KPj4K
-CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1y
-aXNjdiBtYWlsaW5nIGxpc3QKbGludXgtcmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8v
-bGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
+syzbot ci has tested the following series
+
+[v2] unwind: Minimal DWARF CFI unwinding for user and kernel space
+https://lore.kernel.org/all/20261125061523.1540234-1-irogers@google.com
+* [RFC PATCH v2 01/30] unwind: Add Minimal DWARF CFI bytecode interpreter
+* [RFC PATCH v2 02/30] unwind: Add KUnit tests for Minimal DWARF CFI interpreter
+* [RFC PATCH v2 03/30] unwind_user: Support Minimal DWARF CFI user-space unwinding
+* [RFC PATCH v2 04/30] x86: unwind_user: Support Minimal DWARF CFI user unwinding
+* [RFC PATCH v2 05/30] scripts: Add min_eh_frame build-time .eh_frame minifier
+* [RFC PATCH v2 06/30] kbuild: Wire up CONFIG_UNWINDER_DWARF_CFI_MINIFY object pass
+* [RFC PATCH v2 07/30] objtool/ibt: Ignore .eh_frame relocations during ENDBR validation
+* [RFC PATCH v2 08/30] vmlinux.lds.h: Allow architectures to emit custom RO_DATA sections
+* [RFC PATCH v2 09/30] efi/libstub: Disable unwind tables in x86 and RISC-V EFI stubs
+* [RFC PATCH v2 10/30] tracing: Skip internal ftrace frames under CONFIG_UNWINDER_DWARF_CFI
+* [RFC PATCH v2 11/30] x86: Add DWARF CFI annotations to entry, ftrace, frame, and rethook
+* [RFC PATCH v2 12/30] x86/unwind: Add Minimal DWARF CFI kernel unwinder
+* [RFC PATCH v2 13/30] lib/Kconfig.debug: Allow LATENCYTOP and fault-injection filter with DWARF CFI
+* [RFC PATCH v2 14/30] arm64: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+* [RFC PATCH v2 15/30] arm64: Add DWARF CFI annotations to entry, ftrace, EFI, BPF, and KASAN
+* [RFC PATCH v2 16/30] arm64/unwind: Add Minimal DWARF CFI kernel unwinder
+* [RFC PATCH v2 17/30] riscv: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+* [RFC PATCH v2 18/30] riscv: Add DWARF CFI annotations to entry, ftrace, rethook, and BPF JIT
+* [RFC PATCH v2 19/30] riscv/unwind: Add Minimal DWARF CFI kernel unwinder
+* [RFC PATCH v2 20/30] selftests/perf_events: Add Minimal DWARF CFI deferred user unwind test
+* [RFC PATCH v2 21/30] scripts: Add eh_frame_min.py .eh_frame coverage and size analyzer
+* [RFC PATCH v2 22/30] tools headers: Add linux/kmsan-checks.h copy from the kernel sources
+* [RFC PATCH v2 23/30] tools headers: Add linux/nospec.h copy from the kernel sources
+* [RFC PATCH v2 24/30] tools headers: Add linux/unwind_dwarf_cfi.h copy from the kernel sources
+* [RFC PATCH v2 25/30] tools include: Add linux/uaccess.h stub for userspace tools
+* [RFC PATCH v2 26/30] tools/unwind: Add standalone libLLVM Minimal DWARF CFI verifier
+* [RFC PATCH v2 27/30] tools/unwind: Add multi-arch symbolic instruction lifters for verify_cfi
+* [RFC PATCH v2 28/30] tools/unwind: Add CFG instruction abstract execution oracle to verify_cfi
+* [RFC PATCH v2 29/30] tools/unwind: Add x86-64 ORC cross-check oracle to verify_cfi
+* [RFC PATCH v2 30/30] MAINTAINERS: Add DWARF CFI stack unwinding entry
+
+and found the following issue:
+BUG: using __this_cpu_read() in preemptible code in get_stack_info_noinstr
+
+Full report is available here:
+https://ci.syzbot.org/series/21f90faa-adfc-458d-898d-a34f6ecd4fbe
+
+***
+
+BUG: using __this_cpu_read() in preemptible code in get_stack_info_noinstr
+
+tree:      axboe
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
+base:      4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/67a74083-5801-4aec-a6a2-681c945a93bd/config
+
+check_preemption_disabled: 878 callbacks suppressed
+BUG: using __this_cpu_read() in preemptible [00000000] code: dhcpcd-run-hook/5566
+caller is get_stack_info_noinstr+0x45/0x130
+CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ check_preemption_disabled+0xcd/0xd0
+ get_stack_info_noinstr+0x45/0x130
+ get_stack_info+0x3a/0xf0
+ deref_stack_reg+0x5b/0xc0
+ unwind_next_frame+0x3ea/0x5a0
+ arch_stack_walk+0x11b/0x150
+ stack_trace_save+0xa9/0x100
+ save_stack+0x122/0x230
+ __set_page_owner+0x8d/0x4c0
+ post_alloc_hook+0x1f9/0x250
+ prep_new_page+0x22/0xb0
+ get_page_from_freelist+0x22a1/0x22e0
+ __alloc_frozen_pages_noprof+0x211/0x450
+ alloc_pages_mpol+0x21e/0x390
+ alloc_pages_noprof+0xb1/0x2b0
+ __pud_alloc+0x3a/0x460
+ handle_mm_fault+0x203b/0x2f80
+ do_user_addr_fault+0x7f6/0x1480
+ exc_page_fault+0x6a/0xc0
+ asm_exc_page_fault+0x2b/0x30
+RIP: 0010:rep_stos_alternative+0x40/0x80
+Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
+RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
+RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
+RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
+RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
+R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
+ </TASK>
+BUG: using smp_processor_id() in preemptible [00000000] code: dhcpcd-run-hook/5566
+caller is in_entry_stack+0x12/0x60
+CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ check_preemption_disabled+0xcd/0xd0
+ in_entry_stack+0x12/0x60
+ get_stack_info+0x3a/0xf0
+ deref_stack_reg+0x5b/0xc0
+ unwind_next_frame+0x3ea/0x5a0
+ arch_stack_walk+0x11b/0x150
+ stack_trace_save+0xa9/0x100
+ save_stack+0x122/0x230
+ __set_page_owner+0x8d/0x4c0
+ post_alloc_hook+0x1f9/0x250
+ prep_new_page+0x22/0xb0
+ get_page_from_freelist+0x22a1/0x22e0
+ __alloc_frozen_pages_noprof+0x211/0x450
+ alloc_pages_mpol+0x21e/0x390
+ alloc_pages_noprof+0xb1/0x2b0
+ __pud_alloc+0x3a/0x460
+ handle_mm_fault+0x203b/0x2f80
+ do_user_addr_fault+0x7f6/0x1480
+ exc_page_fault+0x6a/0xc0
+ asm_exc_page_fault+0x2b/0x30
+RIP: 0010:rep_stos_alternative+0x40/0x80
+Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
+RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
+RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
+RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
+RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
+R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
+ </TASK>
+BUG: using __this_cpu_read() in preemptible [00000000] code: dhcpcd-run-hook/5566
+caller is get_stack_info_noinstr+0x45/0x130
+CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ check_preemption_disabled+0xcd/0xd0
+ get_stack_info_noinstr+0x45/0x130
+ get_stack_info+0x3a/0xf0
+ deref_stack_reg+0x5b/0xc0
+ unwind_next_frame+0x3ea/0x5a0
+ arch_stack_walk+0x11b/0x150
+ stack_trace_save+0xa9/0x100
+ save_stack+0x122/0x230
+ __set_page_owner+0x8d/0x4c0
+ post_alloc_hook+0x1f9/0x250
+ prep_new_page+0x22/0xb0
+ get_page_from_freelist+0x22a1/0x22e0
+ __alloc_frozen_pages_noprof+0x211/0x450
+ alloc_pages_mpol+0x21e/0x390
+ alloc_pages_noprof+0xb1/0x2b0
+ __pmd_alloc+0x3a/0x630
+ handle_mm_fault+0xe8b/0x2f80
+ do_user_addr_fault+0x7f6/0x1480
+ exc_page_fault+0x6a/0xc0
+ asm_exc_page_fault+0x2b/0x30
+RIP: 0010:rep_stos_alternative+0x40/0x80
+Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
+RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
+RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
+RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
+RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
+R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
+ </TASK>
+BUG: using smp_processor_id() in preemptible [00000000] code: dhcpcd-run-hook/5566
+caller is in_entry_stack+0x12/0x60
+CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ check_preemption_disabled+0xcd/0xd0
+ in_entry_stack+0x12/0x60
+ get_stack_info+0x3a/0xf0
+ deref_stack_reg+0x5b/0xc0
+ unwind_next_frame+0x3ea/0x5a0
+ arch_stack_walk+0x11b/0x150
+ stack_trace_save+0xa9/0x100
+ save_stack+0x122/0x230
+ __set_page_owner+0x8d/0x4c0
+ post_alloc_hook+0x1f9/0x250
+ prep_new_page+0x22/0xb0
+ get_page_from_freelist+0x22a1/0x22e0
+ __alloc_frozen_pages_noprof+0x211/0x450
+ alloc_pages_mpol+0x21e/0x390
+ alloc_pages_noprof+0xb1/0x2b0
+ __pmd_alloc+0x3a/0x630
+ handle_mm_fault+0xe8b/0x2f80
+ do_user_addr_fault+0x7f6/0x1480
+ exc_page_fault+0x6a/0xc0
+ asm_exc_page_fault+0x2b/0x30
+RIP: 0010:rep_stos_alternative+0x40/0x80
+Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
+RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
+RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
+RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
+RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
+R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
+ </TASK>
+BUG: using __this_cpu_read() in preemptible [00000000] code: dhcpcd-run-hook/5566
+caller is get_stack_info_noinstr+0x45/0x130
+CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ check_preemption_disabled+0xcd/0xd0
+ get_stack_info_noinstr+0x45/0x130
+ get_stack_info+0x3a/0xf0
+ deref_stack_reg+0x5b/0xc0
+ unwind_next_frame+0x3ea/0x5a0
+ arch_stack_walk+0x11b/0x150
+ stack_trace_save+0xa9/0x100
+ kasan_save_track+0x3f/0x90
+ __kasan_slab_alloc+0x6c/0x80
+ kmem_cache_alloc_noprof+0x2b4/0x600
+ __pmd_alloc+0xc1/0x630
+ handle_mm_fault+0xe8b/0x2f80
+ do_user_addr_fault+0x7f6/0x1480
+ exc_page_fault+0x6a/0xc0
+ asm_exc_page_fault+0x2b/0x30
+RIP: 0010:rep_stos_alternative+0x40/0x80
+Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
+RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
+RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
+RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
+RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
+R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
+ </TASK>
+BUG: using smp_processor_id() in preemptible [00000000] code: dhcpcd-run-hook/5566
+caller is in_entry_stack+0x12/0x60
+CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ check_preemption_disabled+0xcd/0xd0
+ in_entry_stack+0x12/0x60
+ get_stack_info+0x3a/0xf0
+ deref_stack_reg+0x5b/0xc0
+ unwind_next_frame+0x3ea/0x5a0
+ arch_stack_walk+0x11b/0x150
+ stack_trace_save+0xa9/0x100
+ kasan_save_track+0x3f/0x90
+ __kasan_slab_alloc+0x6c/0x80
+ kmem_cache_alloc_noprof+0x2b4/0x600
+ __pmd_alloc+0xc1/0x630
+ handle_mm_fault+0xe8b/0x2f80
+ do_user_addr_fault+0x7f6/0x1480
+ exc_page_fault+0x6a/0xc0
+ asm_exc_page_fault+0x2b/0x30
+RIP: 0010:rep_stos_alternative+0x40/0x80
+Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
+RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
+RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
+RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
+RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
+R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
+ </TASK>
+BUG: using __this_cpu_read() in preemptible [00000000] code: dhcpcd-run-hook/5566
+caller is get_stack_info_noinstr+0x45/0x130
+CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ check_preemption_disabled+0xcd/0xd0
+ get_stack_info_noinstr+0x45/0x130
+ get_stack_info+0x3a/0xf0
+ deref_stack_reg+0x5b/0xc0
+ unwind_next_frame+0x3ea/0x5a0
+ arch_stack_walk+0x11b/0x150
+ stack_trace_save+0xa9/0x100
+ kasan_save_track+0x3f/0x90
+ __kasan_slab_alloc+0x6c/0x80
+ kmem_cache_alloc_noprof+0x2b4/0x600
+ __anon_vma_prepare+0xbe/0x4a0
+ do_pte_missing+0x30a2/0x3570
+ handle_mm_fault+0x1807/0x2f80
+ do_user_addr_fault+0x7f6/0x1480
+ exc_page_fault+0x6a/0xc0
+ asm_exc_page_fault+0x2b/0x30
+RIP: 0010:rep_stos_alternative+0x40/0x80
+Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
+RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
+RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
+RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
+RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
+R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
+ </TASK>
+BUG: using smp_processor_id() in preemptible [00000000] code: dhcpcd-run-hook/5566
+caller is in_entry_stack+0x12/0x60
+CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ check_preemption_disabled+0xcd/0xd0
+ in_entry_stack+0x12/0x60
+ get_stack_info+0x3a/0xf0
+ deref_stack_reg+0x5b/0xc0
+ unwind_next_frame+0x3ea/0x5a0
+ arch_stack_walk+0x11b/0x150
+ stack_trace_save+0xa9/0x100
+ kasan_save_track+0x3f/0x90
+ __kasan_slab_alloc+0x6c/0x80
+ kmem_cache_alloc_noprof+0x2b4/0x600
+ __anon_vma_prepare+0xbe/0x4a0
+ do_pte_missing+0x30a2/0x3570
+ handle_mm_fault+0x1807/0x2f80
+ do_user_addr_fault+0x7f6/0x1480
+ exc_page_fault+0x6a/0xc0
+ asm_exc_page_fault+0x2b/0x30
+RIP: 0010:rep_stos_alternative+0x40/0x80
+Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
+RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
+RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
+RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
+RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
+R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
+ </TASK>
+BUG: using __this_cpu_read() in preemptible [00000000] code: dhcpcd-run-hook/5566
+caller is get_stack_info_noinstr+0x45/0x130
+CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ check_preemption_disabled+0xcd/0xd0
+ get_stack_info_noinstr+0x45/0x130
+ get_stack_info+0x3a/0xf0
+ deref_stack_reg+0x5b/0xc0
+ unwind_next_frame+0x3ea/0x5a0
+ arch_stack_walk+0x11b/0x150
+ stack_trace_save+0xa9/0x100
+ kasan_save_track+0x3f/0x90
+ __kasan_slab_alloc+0x6c/0x80
+ kmem_cache_alloc_noprof+0x2b4/0x600
+ __anon_vma_prepare+0x109/0x4a0
+ do_pte_missing+0x30a2/0x3570
+ handle_mm_fault+0x1807/0x2f80
+ do_user_addr_fault+0x7f6/0x1480
+ exc_page_fault+0x6a/0xc0
+ asm_exc_page_fault+0x2b/0x30
+RIP: 0010:rep_stos_alternative+0x40/0x80
+Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
+RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
+RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
+RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
+RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
+R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
+ </TASK>
+BUG: using smp_processor_id() in preemptible [00000000] code: dhcpcd-run-hook/5566
+caller is in_entry_stack+0x12/0x60
+CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ check_preemption_disabled+0xcd/0xd0
+ in_entry_stack+0x12/0x60
+ get_stack_info+0x3a/0xf0
+ deref_stack_reg+0x5b/0xc0
+ unwind_next_frame+0x3ea/0x5a0
+ arch_stack_walk+0x11b/0x150
+ stack_trace_save+0xa9/0x100
+ kasan_save_track+0x3f/0x90
+ __kasan_slab_alloc+0x6c/0x80
+ kmem_cache_alloc_noprof+0x2b4/0x600
+ __anon_vma_prepare+0x109/0x4a0
+ do_pte_missing+0x30a2/0x3570
+ handle_mm_fault+0x1807/0x2f80
+ do_user_addr_fault+0x7f6/0x1480
+ exc_page_fault+0x6a/0xc0
+ asm_exc_page_fault+0x2b/0x30
+RIP: 0010:rep_stos_alternative+0x40/0x80
+Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
+RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
+RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
+RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
+RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
+R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
+ </TASK>
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
