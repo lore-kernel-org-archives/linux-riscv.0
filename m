@@ -2,164 +2,136 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 016C4606A337
-	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 11:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC2DF606A329
+	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 11:07:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=er5jMVae;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=j29LR7ZZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wnnMxDni;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OS/AXmAy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3hXD6B+UlsyO0Cqi3/2NHs7PeXUWnUrBbrggjPV6FHA=; b=er5jMVae1g2S2g+VJ4/9T7Ovp7
-	QblWoW4zAMs3Qniq4YZK3nbZwzDnmqNou6LyxPgJs2IwctKK6klb3qNR3a/CMfqHOXmEVNpRYCVgK
-	3B9gJ1bOD9LwXMudnmbDHTd2LJ+ggNG9Cgv21jV3nStU9KhqkzJV66s8NMtnh3k9FptZ327kuX3kb
-	+KFXDdEkNX8ZcCL4loPNMVXhCgakiQvSLBCP00s5cqyWxoeBhoiwtH4DK912xZhwr4RUfjRYrqsS3
-	q9UhBL9mNDF0GmIQ2Wey28+bxkeRumLp1dYMJ4AJcUu6dyY+rwnLA1Cj6x3wqK0TYez5ucpPPe+7f
-	BaYk/BYA==;
+	bh=zYleKUyKTp5b0+hKUvh2vUtw/joEHQfZN+orQNW4dS4=; b=wnnMxDnikP7gDKkPGb5lqa0T+6
+	1XVtCFi2JwMr2oOuKa3SSV17mjW6IkGtEphixNrE0aIWcez0t3O2SW6DsDkDsm5ZQopZinrZ7gzIx
+	gTQdWAVuAOxJb4axZZn2EafsxJe0vmhAe1F2ypiuWZOBoaHDF3xCdGBvRp57mo6x/MxauEejJIKhP
+	+IDCprYxuLsoAIhzNwOoAiAd2d8ynG9WInQ4Z1NfXi1yQuoqDJS81etFHqrQOItbpvZRGemChZdIe
+	MKDclZ5V/JJDL5jzyxLcnjS0CF8gD7r13htF5NpytkbE0Eo+/5Afa9Kt84C7kamhTHffxsOq9agQz
+	XrB+viHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXz75-00000004FLC-23be;
-	Mon, 30 Nov 2026 11:00:03 +0000
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+	id 1xXzEQ-00000004GtP-08es;
+	Mon, 30 Nov 2026 11:07:38 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXz72-00000004FJ0-3yir;
-	Mon, 30 Nov 2026 11:00:02 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rtThfdBF6ukXaWvC5eboKVnh5ijLc7ht5qpE6ddoMdFl+dSQhr0cAZjqy1OfqxYXWI4fkV6AV6lN5WY9iEy2mrd1EDJrMiFWnuxjESeF1v+Wt1U3vAdFprgtOvR1iy4RwhAju+kr+XSLGrInhBkS+GZo4DBdA1xmhby1sWfI9PMsNqcKM5gfFEn0odKrr8uZqcjC+oWsk6PXHbko0wAU/xrxWoS3yk8dwYF0DqKwGrDiu4hlyWLgbdfw4An8zLALHJ1h1+1jRdcwamxb8fB+Ph6toTS+f3bEHPoaz+ISbHZ03En1YZ7rHZg0fFixIA1fhdP7ILbEOymk+SddyUMgaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=w9OT0iVhNNyLYnHNbKs9hUw6RMa3XrlOht/CFZjz35Q=;
- b=E6oM3G+J3ghe0OEsdXTV44WC8IxReEX6qvFWo0HlUFh9p/S7kcsaAMwnPP5Bx1wZFrIBTgsZX8rR3wGDzdlyY/Nt6fSFoyGIkYQyrCSgSLO6Qs8I58cbTQKMwnwOWB76XWHGXXQMM9oHiqLfJWFsSS0awKFqKjVGgrlI3D+OO28PdAVdI231q7RBj3PQtrMQSSqf0/gDtMTX/vg6Ay32YpCpSLfQx6UrjjRBcWxgwBcTc7/2hYX3y9bAaXKdpUSRGQqHjpy+HyzK+yrqbBzFo2VFlHip/pM2y63bz1KP0+nuKLKQe65g5ohh5MWb0JeGJ15l6QEfm1c8tH8uP8VAiA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=w9OT0iVhNNyLYnHNbKs9hUw6RMa3XrlOht/CFZjz35Q=;
- b=j29LR7ZZQ+I1vovnNJ5OISY1kklamb8xPJx01p5i8NaTSE54yOGCH3l5I6UiWN4hqiBeqrVKkNr4Zr+H8w0/my3nxuyMs3XgjuTWkWA1j+YHqSCnjPTNK05s9irWUlnJ8dC63BY8fNjdQyzbreLnXObjp7BHb66PT5YnuoRKh4PnOGGAUStuaHg/cgzY4vlShTl7wXh6Yn7kJpylbbRyaBigT6YsMGXwgnFlvqgg2k5FmFh0OKZHxhHXG1UanZMzyKaFlso3Z8scIGWUKYZQW3gik9IrnUAM0IWDoouWFdbdAF7kmUshjtRjsPu529lQh8zvcfgTOJOCwBQwY/ppnw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22) by BR0PR04MB389215.eurprd04.prod.outlook.com
- (2603:10a6:2c8:2b::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 10:59:49 +0000
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 10:59:49 +0000
-Date: Mon, 30 Nov 2026 19:04:58 +0800
-From: Bough Chen <haibo.chen@oss.nxp.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Mark Brown <broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>,
-	Feng Chen <feng.chen@amlogic.com>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
-	Yu-Chun Lin <eleanor.lin@realtek.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yogesh Gaur <yogeshgaur.83@gmail.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
-	Michal Simek <michal.simek@amd.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Alvin Zhou <alvinzhou@mxic.com.tw>,
-	Cheng Ming Lin <chengminglin@mxic.com.tw>,
-	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 06/35] spi: spi-mem: Add support for dummy cycles
-Message-ID: <20261130110458.3eyipbw45jqkwlux@shlinux89>
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
- <20261127-macronix-upstreaming-spi-mem-cycles-v2-6-5c93f5e5d630@bootlin.com>
-Content-Disposition: inline
-In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-6-5c93f5e5d630@bootlin.com>
-X-ClientProxiedBy: SI2PR02CA0008.apcprd02.prod.outlook.com
- (2603:1096:4:194::12) To PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22)
+	id 1xXzEN-00000004Gsc-3Vk9;
+	Mon, 30 Nov 2026 11:07:35 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 56839407F2;
+	Mon, 30 Nov 2026 11:07:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B056C1F00924;
+	Mon, 30 Nov 2026 11:07:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796036855;
+	bh=jL/mKf53evmhcWysgGGL90KoohLBapVaUwREM44gFDk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OS/AXmAyoi6x8xiYqnA5GoDy/rolWa+/KYKab+xQz3mOnBnmtudtZANIXTQGrWSvg
+	 t3RXa/CQO/CBRVwTGiHrahvssjpXigFmzMhw2wWLnkbHlX8nUFJU2VL76Am806NxbF
+	 gXcJGBBkI+0vorLPDV5zGvgq4XAifErU+drZrMNdOIL6Orka5auEV8UMxoj7iQJ+Q9
+	 +C2WxbDWiF70ENHyhtKh3SQWFvjn+qAeJigenAKg+0yj+P/EfTv8Jli1TtwcQuNcJR
+	 jzN2B/vkYuWT6z6fLvnmb4QfwYgHdEqaw2XvkwcND5fTQDkpkm48Ye92QkX9cPIAyz
+	 CcbRW0F7kuXtQ==
+Message-ID: <5941e418-db7a-4dc8-b154-a7b33a2a0fc6@kernel.org>
+Date: Mon, 30 Nov 2026 12:07:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|BR0PR04MB389215:EE_
-X-MS-Office365-Filtering-Correlation-Id: 098efbee-1537-4320-818b-08df4ed10d20
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|366016|23010399003|5023799004|4143699003|11063799006|6133799003|261009223027099003|18002099003|22082099003|13003099007|10067099003|56012099006|261102130727099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261102123227099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: m38q0XJL/aAjm+D12/Q0KQIJnFKaBFKdVX87/4F8dy/l/YEL5sck7+CKqIgRUO3Q4k9rd1XQvUfDyl0tMkqvVpTInAL/PlU0ebY9dBZmCvXywHkasWlzvKE08GgXawJrAwLTiQyTc3sR0tggUUehOr1UF+vv5hDH2lcCfJOeLd+2DHlGRgbBYfVqrGascbXHiWEzwblMONKDViWYhKQQX+yzaEkObszcf3XKCn5wC4+6MRT128T7CL2qiAA6X5Hrrl9mKVK1HU32pxlaru5IRLkq+YQzj2/Q0RsjlZl4NHFo0/w6FFBdBr565KXsrDBWZEMhCOlXNQVn2yIEk9VbnChWvPL1qdHlXWGrzIDK+D+n7wALMBQx3pZJCHh1sx9C5/e+9n3h4x9cnjHdUooGZ4fgK6VjaMGlu3VtkSXSmbVpWWuZWz3OPMBEu+GFLdV5it1yM20LPfOsc++UBNC80CANZAHjtA0oS0HPGIl0sPqxPazODaU+L3taUgqmFdu4L6lWzTJJW/I8feo1E4BtMCaicWE8nJXJpnAq4plsgNlklRIUMtxbvQm7gclnQazsJJ+BarTw+BLWRJahuCpexahhyA1+eeuPcR6HGjdCAlSX3/k/gtDdY03sf8hIvEbj
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA6PR04MB11909.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(4143699003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(13003099007)(10067099003)(56012099006)(261102130727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102123227099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?yRjernZBmjT9PryhGTKWYbw6N7PhcEhwQcKVZ8SMobzn6C5S3yN2zDZ5eS4x?=
- =?us-ascii?Q?dOclYIwoKoAh6waPyTVjCG+B1pYZUi+AwTTk3v/jGAJWoLyONSVqst3bX9D9?=
- =?us-ascii?Q?PZ0rvdN8W/Ijrl4FsdsGQquZ5FxszPwE8UUpIGbWwW1bzEm1Vd71OiLakeWm?=
- =?us-ascii?Q?hz+kV6rvlbVoZSHh04sl6DjZ+/DRBictTH7Wg4WjmDrd/JyamZ5woRT7Z1Uf?=
- =?us-ascii?Q?cDKpVOg/nGAVWyhFlJBwoaGev71VM2I4wE8GOcFErZFEC7xxRrvVJO0LEtAf?=
- =?us-ascii?Q?/eMjkZzi4qYnM8KrhuGzGjHo8grKh0c63rw90pdKN4djfJuI2k8dOzZYD93k?=
- =?us-ascii?Q?t0sF+1l2ptX7OWT5zG9DERTWORrRYBV2m+GVzVtfazDQruvLevex5VodomJJ?=
- =?us-ascii?Q?wtMJkUwDLijdiBaZgRcy4f7kga04XseP1JzFVta7/PGg9qPpnonsYLZUT2uW?=
- =?us-ascii?Q?gXaCK/yobh98TiH+rtOSH1zUuJ7ZQ/nR+cjGT0v0IxvsbZdyerl6FsbYhwis?=
- =?us-ascii?Q?3/LUBX4zewNzSrrWOmB2R/Kl0+BL3tBaN49MqgQU2//Et2xfKoYIosWBSsl8?=
- =?us-ascii?Q?SdpuHhsZcEEb0Cyp3KaFIkNHIsFWE9KphE+fwTLh3DKiGv66N/8Jko6if3sV?=
- =?us-ascii?Q?om1tt5l2R/jwBwLG7FJIOlT23YFLqrwlsd1ybkMJrnrgBx6MmNoRw1+28fw8?=
- =?us-ascii?Q?Bvyp1OUzqDuB0wr7dHaiENjslK8RdLytPVvtabk9RdAUQ8djU21CtToFWAWo?=
- =?us-ascii?Q?9cGOlo1S+dEEVkv0L+hkvBRodY64O9GUZs8OmEPe3Ts8rupGNbiP/ndlr4d0?=
- =?us-ascii?Q?W6ZhGpcHMbo5g3DZVdXcY939y+rDNLiRnS18teLFX96ZY155mM8WTCrH1TDm?=
- =?us-ascii?Q?tk8Cwy/jZ6+WOFdjJgmJQf4KzoES1f5ZvtXN/iPXudKJf33PaFXWXjCXTDJf?=
- =?us-ascii?Q?nGUfs/l8LHSVORXfdMV8gdxMLSAZ/8WTFp7DT6FSnc4WW/506BLpidbUZsJQ?=
- =?us-ascii?Q?TwQYI+lCObxekQFTP6fbtUV662T4slWE8JtB0qtkcjHSDgiCHseKyaL2T1jd?=
- =?us-ascii?Q?6WE6FzFmAl1jhLvafPauDVKwbmG+1d4sWLPIaCeRYYYW8/cooQQNnfoqtpTN?=
- =?us-ascii?Q?ubZsZZY7bMdz3Gcovv3ASYmcCzpQr1GCDNN4e8eQ3kBSkyphR6f8JHepf9PL?=
- =?us-ascii?Q?jKBdaD+99m37BEoHoGL44rvbmuUMEqWw6CQr8sJepENeIx2ro2MBHuqHfrE/?=
- =?us-ascii?Q?NwzcOmkPGCxp8v/hH3xDoLeEb0fYty5/jnZdfb40J6hE0pd4fUvSyY9UYe+m?=
- =?us-ascii?Q?8ZlYm5xKYONbMPsROgO32mRH2yivH7h4SN0AY1Q2z3Gskd5Q2Arb2d2PwqQY?=
- =?us-ascii?Q?3vHureV6CrUFACrT3by325DVQkbhYCC2TRPe3GUtf4FFWVyNhyAeoIfJnwEd?=
- =?us-ascii?Q?S7o5z5JbiC0uTmEBIXb1/OilQ8uiXOAbnNRzDd9qo/Okpx+pFEF1MoV57T4E?=
- =?us-ascii?Q?OB0k9+koimzDH50a1K2It6nPsRQok1aKeL9bXr6RleQiS8ZIdBhzZ/VMFOzf?=
- =?us-ascii?Q?FAaf5XDPEOworkVQPkdj0lOJKgjceFJdYrZxoQIrSGVzqdvp64LAaIeeLqtV?=
- =?us-ascii?Q?vaI4r2x51np7ymQb8bQ6HXruU0U46zFWxSDQOmmM7NGLq7vTKASeR724zlKi?=
- =?us-ascii?Q?6K/Y+f1EBkm8mMVeWs8W0j5bcAH4WTafCzjoFhtYylWfxtLtorMVCxurEJi3?=
- =?us-ascii?Q?TSWxtIX6DfNQjVqqrH5z4VM3jcMiD5K1jt+RhFQZh66XBbyW9jEf?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 098efbee-1537-4320-818b-08df4ed10d20
-X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:59:48.9098
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: zXFg6HWiZZE9hBhDAaVDlglmjPq8MTnnwfy4j7ktFT4GRrvbB/ZTQcFiKY5YuTksfedrEuRCUpWOJfCk9jOV68R+NS5GBfys9SuCnCmFf+H08fNukeBfrrsZu1W4dWHf
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR04MB389215
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_030001_154382_E322812B 
-X-CRM114-Status: GOOD (  29.99  )
-X-Spam-Score: 0.0 (/)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
+ <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-mips@vger.kernel.org, linux-arch@vger.kernel.org, linux-mm@kvack.org,
+ kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linux-openrisc@vger.kernel.org
+References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
+ <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+ <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
+ <aw1AzFgKKoBU6X2u@e129823.arm.com>
+ <f61256de-7b63-4de4-bfb7-19308753d4a4@kernel.org>
+ <aw1Vnpe8pS_KqwxJ@e129823.arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <aw1Vnpe8pS_KqwxJ@e129823.arm.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -172,544 +144,70 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 03:22:28PM +0100, Miquel Raynal wrote:
-> The dummy phase is a number of clock cycles, not a number of bytes. SPI
-> NOR flashes commonly require a number of dummy cycles that is not a
-> multiple of 8, and the byte-based representation cannot express it.
+On 11/30/26 11:53, Yeoreum Yun wrote:
+> On Mon, Nov 30, 2026 at 11:40:18AM +0100, David Hildenbrand (Arm) wrote:
+>> On 11/30/26 10:24, Yeoreum Yun wrote:
+>>> Hi David,
+>>>
+>>>
+>>> Thanks. I'll add with
+>>>
+>>>   Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
+>>>
+>>> where applied pXd_offset_lockless() with stack value in the generic implemenation.
+>>
+>> Is this something we want to CC stable and merge early?
 > 
-> Add a dummy.ncycles field and make it the primary representation. Keep
-> dummy.nbytes for the legacy byte-oriented controllers and users. The two
-> fields are mutually exclusive and spi_mem_check_op() enforces that rule.
-> 
-> Controllers that can program an arbitrary number of cycles advertise the
-> dummy_cycles capability and consume dummy.ncycles directly. The core
-> converts the legacy dummy.nbytes to cycles for them, so the users that
-> still describe the dummy phase in bytes keep working. If the byte count
-> cannot be expressed as a whole number of cycles, the operation is
-> rejected.
-> 
-> For the other controllers the core converts dummy.ncycles to the legacy
-> dummy.nbytes representation using the usual maths. If the cycle count
-> cannot be represented exactly, the operation is rejected instead of
-> being silently truncated.
-> 
-> Link: https://lore.kernel.org/all/20220911174551.653599-1-sergiu.moga@microchip.com/
-> Link: https://lore.kernel.org/all/20250115134158.19908-1-pratyush@kernel.org/
-> 
-> Link: https://lore.kernel.org/all/20220911174551.653599-1-sergiu.moga@microchip.com/
-> Link: https://lore.kernel.org/all/20250115134158.19908-1-pratyush@kernel.org/
-> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+> Agree. But I'm testing build on the latest mm-unstable again.
 
-Apply this patch on linux-next meet conflict. Because your another patch already accepted:
-https://lore.kernel.org/all/20260810-winbond-nand-next-phy-tuning-v3-1-a97c3a61e675@bootlin.com/
+Please send against mm-core/for-next :)
 
-You should re-write this patch based on Mark Brown's spi tree.
+> After above. I'd like to send the v3 series with below commit message
+> for this patch:
+> 
+>   mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
+> 
+>   The default helpers fallback to pud_offset(), passing a pointer to the
+>   stack value.
+> 
+>   Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+>   but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+>   pointer to the stack value like the default handlers would.
+> 
+>   With this patch, Drop the arm64 custom variant that did that. As it documents:
+> 
+>           Note: reusing the original pointer means that it may be
+>           dereferenced the same (live) page-table entry multiple times.
+>           This is safe because it is still only loaded once in the
+>           context of each level and the CPU guarantees same-address
+>           read-after-read ordering.
+> 
+>   Do not document this, as the double read will be removed in the next patch.
+> 
+>   Also, this patch fixes the pXd leaf recheck in fast GUP to read the live
+>   entry rather than a stack copy, ensuring that concurrent mapping changes
+>   are detected when the pXd level is folded.
+> 
+>   Fixes: Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
+>   Cc: <stable@vger.kernel.org>
+>   Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> Or, do you want to post this patch separately first?
 
-Regards
-Haibo Chen
-> ---
->  drivers/spi/spi-mem.c          | 224 ++++++++++++++++++++++++++++++++++++++---
->  include/linux/spi/spi-mem.h    |  39 ++++++-
->  include/trace/events/spi-mem.h |   5 +-
->  3 files changed, 245 insertions(+), 23 deletions(-)
-> 
-> diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
-> index a1f129c47698..1642388b7004 100644
-> --- a/drivers/spi/spi-mem.c
-> +++ b/drivers/spi/spi-mem.c
-> @@ -12,6 +12,24 @@
->  #include <linux/spi/spi-mem.h>
->  #include <linux/sched/task_stack.h>
->  
-> +static unsigned int
-> +spi_mem_get_dummy_nbytes(const struct spi_mem_op *op)
-> +{
-> +	u32 bits;
-> +
-> +	if (!op->dummy.ncycles)
-> +		return op->dummy.nbytes;
-> +
-> +	if (!op->dummy.buswidth)
-> +		return 0;
-> +
-> +	bits = (u32)op->dummy.ncycles * op->dummy.buswidth;
-> +	if (op->dummy.dtr)
-> +		bits *= 2;
-> +
-> +	return DIV_ROUND_UP(bits, 8);
-> +}
-> +
->  #define CREATE_TRACE_POINTS
->  #include <trace/events/spi-mem.h>
->  
-> @@ -252,6 +270,111 @@ static bool spi_mem_buswidth_is_valid(u8 buswidth)
->  	return true;
->  }
->  
-> +/**
-> + * spi_mem_dummy_cycles_to_bytes() - Convert the dummy phase cycles to bytes
-> + * @op: the SPI memory operation
-> + *
-> + * Return: the number of dummy bytes on success, a negative error code if the
-> + *	   dummy phase cannot be represented as a whole number of bytes.
-> + *	   If @op->dummy.ncycles is zero, @op->dummy.nbytes is returned.
-> + *
-> + * This helper can be used to convert dummy cycles into dummy bytes for
-> + * controllers that can only insert a whole number of dummy bytes.
-> + */
-> +static int spi_mem_dummy_cycles_to_bytes(const struct spi_mem_op *op)
-> +{
-> +	u32 bits;
-> +
-> +	if (!op->dummy.ncycles)
-> +		return op->dummy.nbytes;
-> +
-> +	if (!op->dummy.buswidth)
-> +		return -EOPNOTSUPP;
-> +
-> +	bits = (u32)op->dummy.ncycles * op->dummy.buswidth;
-> +	if (op->dummy.dtr)
-> +		bits *= 2;
-> +
-> +	if (bits % 8 || bits / 8 > U8_MAX)
-> +		return -EOPNOTSUPP;
-> +
-> +	return bits / 8;
-> +}
-> +
-> +/**
-> + * spi_mem_dummy_bytes_to_cycles() - Convert the dummy phase bytes to cycles
-> + * @op: the SPI memory operation
-> + *
-> + * Return: the number of dummy clock cycles on success, a negative error code
-> + *	   if the dummy phase cannot be represented as a whole number of clock
-> + *	   cycles. If @op->dummy.nbytes is zero, @op->dummy.ncycles is returned.
-> + *
-> + * This helper can be used to convert inlet operations using dummy bytes
-> + * into operations using dummy cycles.
-> + */
-> +static int spi_mem_dummy_bytes_to_cycles(const struct spi_mem_op *op)
-> +{
-> +	u32 bits, bits_per_cycle;
-> +
-> +	if (!op->dummy.nbytes)
-> +		return op->dummy.ncycles;
-> +
-> +	bits_per_cycle = op->dummy.buswidth;
-> +	if (op->dummy.dtr)
-> +		bits_per_cycle *= 2;
-> +	if (!bits_per_cycle)
-> +		return -EOPNOTSUPP;
-> +
-> +	bits = (u32)op->dummy.nbytes * 8;
-> +	if (bits % bits_per_cycle)
-> +		return -EOPNOTSUPP;
-> +
-> +	bits /= bits_per_cycle;
-> +	if (bits > U8_MAX)
-> +		return -EOPNOTSUPP;
-> +
-> +	return bits;
-> +}
-> +
-> +/*
-> + * Controllers either program the dummy phase in clock cycles or in whole
-> + * bytes. Convert the representation used by the operation to the one the
-> + * controller expects.
-> + *
-> + * Return: 0 if the operation is lossless, -EOPNOTSUPP otherwise.
-> + */
-> +static int spi_mem_convert_dummy(struct spi_mem *mem, struct spi_mem_op *op)
-> +{
-> +	struct spi_controller *ctlr = mem->spi->controller;
-> +	int n;
-> +
-> +	if (op->dummy.ncycles) {
-> +		if (spi_mem_controller_is_capable(ctlr, dummy_cycles))
-> +			return 0;
-> +
-> +		n = spi_mem_dummy_cycles_to_bytes(op);
-> +		if (n < 0)
-> +			return n;
-> +
-> +		op->dummy.nbytes = n;
-> +		op->dummy.ncycles = 0;
-> +	} else if (op->dummy.nbytes) {
-> +		if (!spi_mem_controller_is_capable(ctlr, dummy_cycles))
-> +			return 0;
-> +
-> +		n = spi_mem_dummy_bytes_to_cycles(op);
-> +		if (n < 0)
-> +			return n;
-> +
-> +		op->dummy.ncycles = n;
-> +		op->dummy.nbytes = 0;
-> +
-> +		return 0;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
->  static int spi_mem_check_op(const struct spi_mem_op *op)
->  {
->  	if (!op->cmd.buswidth || !op->cmd.nbytes)
-> @@ -259,9 +382,13 @@ static int spi_mem_check_op(const struct spi_mem_op *op)
->  
->  	if ((op->addr.nbytes && !op->addr.buswidth) ||
->  	    (op->dummy.nbytes && !op->dummy.buswidth) ||
-> +	    (op->dummy.ncycles && !op->dummy.buswidth) ||
->  	    (op->data.nbytes && !op->data.buswidth))
->  		return -EINVAL;
->  
-> +	if (op->dummy.nbytes && op->dummy.ncycles)
-> +		return -EINVAL;
-> +
->  	if (!spi_mem_buswidth_is_valid(op->cmd.buswidth) ||
->  	    !spi_mem_buswidth_is_valid(op->addr.buswidth) ||
->  	    !spi_mem_buswidth_is_valid(op->dummy.buswidth) ||
-> @@ -321,6 +448,9 @@ bool spi_mem_supports_op(struct spi_mem *mem, const struct spi_mem_op *op)
->  	if (spi_mem_check_op(&eval_op))
->  		return false;
->  
-> +	if (spi_mem_convert_dummy(mem, &eval_op))
-> +		return false;
-> +
->  	return spi_mem_internal_supports_op(mem, &eval_op);
->  }
->  EXPORT_SYMBOL_GPL(spi_mem_supports_op);
-> @@ -366,6 +496,7 @@ static void spi_mem_access_end(struct spi_mem *mem)
->  static void spi_mem_add_op_stats(struct spi_statistics __percpu *pcpu_stats,
->  				 const struct spi_mem_op *op, int exec_op_ret)
->  {
-> +	int dummy_nbytes = spi_mem_get_dummy_nbytes(op);
->  	struct spi_statistics *stats;
->  	u64 len, l2len;
->  
-> @@ -382,7 +513,7 @@ static void spi_mem_add_op_stats(struct spi_statistics __percpu *pcpu_stats,
->  
->  	/* Use the sum of all lengths as bytes count and histogram value. */
->  	len = op->cmd.nbytes + op->addr.nbytes;
-> -	len += op->dummy.nbytes + op->data.nbytes;
-> +	len += dummy_nbytes + op->data.nbytes;
->  	u64_stats_add(&stats->bytes, len);
->  	l2len = min(fls(len), SPI_STATISTICS_HISTO_SIZE) - 1;
->  	u64_stats_inc(&stats->transfer_bytes_histo[l2len]);
-> @@ -409,31 +540,41 @@ static void spi_mem_add_op_stats(struct spi_statistics __percpu *pcpu_stats,
->  /**
->   * spi_mem_exec_op() - Execute a memory operation
->   * @mem: the SPI memory
-> - * @op: the memory operation to execute
-> + * @ro_op: the memory operation to execute (shall not be edited)
->   *
->   * Executes a memory operation.
->   *
-> - * This function first checks that @op is supported and then tries to execute
-> - * it.
-> + * This function first checks that @ro_op is supported and then tries to
-> + * execute it.
->   *
->   * Return: 0 in case of success, a negative error code otherwise.
->   */
-> -int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
-> +int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *ro_op)
->  {
->  	unsigned int tmpbufsize, xferpos = 0, totalxferlen = 0;
->  	struct spi_controller *ctlr = mem->spi->controller;
-> +	struct spi_mem_op wr_op = *ro_op, *op = &wr_op;
->  	struct spi_transfer xfers[4] = { };
->  	struct spi_message msg;
->  	u8 *tmpbuf;
->  	int ret;
->  
->  	/* Make sure the operation frequency is correct before going futher */
-> -	spi_mem_adjust_op_freq(mem, (struct spi_mem_op *)op);
-> +	spi_mem_adjust_op_freq(mem, op);
-> +
-> +	ret = spi_mem_check_op(op);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Also make sure the dummy phase can be consumed by the controller */
-> +	ret = spi_mem_convert_dummy(mem, op);
-> +	if (ret)
-> +		return ret;
->  
->  	dev_vdbg(&mem->spi->dev, "[cmd: 0x%02x][%dB addr: %#8llx][%2dB dummy][%4dB data %s] %d%c-%d%c-%d%c-%d%c @ %uHz\n",
->  		 op->cmd.opcode,
->  		 op->addr.nbytes, (op->addr.nbytes ? op->addr.val : 0),
-> -		 op->dummy.nbytes,
-> +		 spi_mem_get_dummy_nbytes(op),
->  		 op->data.nbytes, (op->data.nbytes ? (op->data.dir == SPI_MEM_DATA_IN ? " read" : "write") : "     "),
->  		 op->cmd.buswidth, op->cmd.dtr ? 'D' : 'S',
->  		 op->addr.buswidth, op->addr.dtr ? 'D' : 'S',
-> @@ -441,10 +582,6 @@ int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
->  		 op->data.buswidth, op->data.dtr ? 'D' : 'S',
->  		 op->max_freq ? op->max_freq : mem->spi->max_speed_hz);
->  
-> -	ret = spi_mem_check_op(op);
-> -	if (ret)
-> -		return ret;
-> -
->  	if (!spi_mem_internal_supports_op(mem, op))
->  		return -EOPNOTSUPP;
->  
-> @@ -472,6 +609,22 @@ int spi_mem_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
->  		}
->  	}
->  
-> +	/*
-> +	 * spi_mem_convert_dummy() converted the dummy phase to cycles because
-> +	 * the controller advertised the dummy_cycles capability. The regular
-> +	 * SPI transfer path below builds spi_transfer segments and can only
-> +	 * express the dummy phase in bytes, so convert it back. Reject the
-> +	 * operation if the cycle count cannot be represented exactly.
-> +	 */
-> +	if (op->dummy.ncycles) {
-> +		ret = spi_mem_dummy_cycles_to_bytes(op);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		op->dummy.nbytes = ret;
-> +		op->dummy.ncycles = 0;
-> +	}
-> +
->  	tmpbufsize = op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
->  
->  	/*
-> @@ -625,12 +778,22 @@ int spi_mem_adjust_op_size(struct spi_mem *mem, struct spi_mem_op *op)
->  {
->  	struct spi_controller *ctlr = mem->spi->controller;
->  	size_t len;
-> +	int ret;
-> +
-> +	ret = spi_mem_convert_dummy(mem, op);
-> +	if (ret)
-> +		return ret;
->  
->  	if (ctlr->mem_ops && ctlr->mem_ops->adjust_op_size)
->  		return ctlr->mem_ops->adjust_op_size(mem, op);
->  
->  	if (!ctlr->mem_ops || !ctlr->mem_ops->exec_op) {
-> -		len = op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
-> +		int dummy_nbytes = spi_mem_dummy_cycles_to_bytes(op);
-> +
-> +		if (dummy_nbytes < 0)
-> +			return dummy_nbytes;
-> +
-> +		len = op->cmd.nbytes + op->addr.nbytes + dummy_nbytes;
->  
->  		if (len > spi_max_transfer_size(mem->spi))
->  			return -EINVAL;
-> @@ -701,9 +864,12 @@ u64 spi_mem_calc_op_duration(struct spi_mem *mem, struct spi_mem_op *op)
->  	ncycles += ((op->cmd.nbytes * 8) / op->cmd.buswidth) / (op->cmd.dtr ? 2 : 1);
->  	ncycles += ((op->addr.nbytes * 8) / op->addr.buswidth) / (op->addr.dtr ? 2 : 1);
->  
-> -	/* Dummy bytes are optional for some SPI flash memory operations */
-> -	if (op->dummy.nbytes)
-> -		ncycles += ((op->dummy.nbytes * 8) / op->dummy.buswidth) / (op->dummy.dtr ? 2 : 1);
-> +	/* Dummy cycles are optional for some SPI flash memory operations */
-> +	if (op->dummy.ncycles)
-> +		ncycles += op->dummy.ncycles;
-> +	else if (op->dummy.nbytes)
-> +		ncycles += ((op->dummy.nbytes * 8) / op->dummy.buswidth) /
-> +			   (op->dummy.dtr ? 2 : 1);
->  
->  	ncycles += ((op->data.nbytes * 8) / op->data.buswidth) / (op->data.dtr ? 2 : 1);
->  
-> @@ -809,6 +975,21 @@ spi_mem_dirmap_create(struct spi_mem *mem,
->  	desc->mem = mem;
->  	desc->info = *info;
->  	desc->info.op_tmpl = &desc->info.primary_op_tmpl;
-> +
-> +	ret = spi_mem_convert_dummy(mem, &desc->info.primary_op_tmpl);
-> +	if (ret) {
-> +		kfree(desc);
-> +		return ERR_PTR(ret);
-> +	}
-> +
-> +	if (desc->info.secondary_op_tmpl.cmd.opcode) {
-> +		ret = spi_mem_convert_dummy(mem, &desc->info.secondary_op_tmpl);
-> +		if (ret) {
-> +			kfree(desc);
-> +			return ERR_PTR(ret);
-> +		}
-> +	}
-> +
->  	if (ctlr->mem_ops && ctlr->mem_ops->dirmap_create) {
->  		ret = spi_mem_access_start(mem);
->  		if (ret) {
-> @@ -819,6 +1000,8 @@ spi_mem_dirmap_create(struct spi_mem *mem,
->  		ret = ctlr->mem_ops->dirmap_create(desc);
->  
->  		spi_mem_access_end(mem);
-> +	} else {
-> +		ret = -EOPNOTSUPP;
->  	}
->  
->  	if (ret) {
-> @@ -1065,6 +1248,7 @@ int spi_mem_poll_status(struct spi_mem *mem,
->  			u16 timeout_ms)
->  {
->  	struct spi_controller *ctlr = mem->spi->controller;
-> +	struct spi_mem_op eval_op = *op;
->  	int ret = -EOPNOTSUPP;
->  	int read_status_ret;
->  	u16 status;
-> @@ -1074,11 +1258,19 @@ int spi_mem_poll_status(struct spi_mem *mem,
->  		return -EINVAL;
->  
->  	if (ctlr->mem_ops && ctlr->mem_ops->poll_status && !spi_get_csgpiod(mem->spi, 0)) {
-> +		ret = spi_mem_check_op(&eval_op);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = spi_mem_convert_dummy(mem, &eval_op);
-> +		if (ret)
-> +			return ret;
-> +
->  		ret = spi_mem_access_start(mem);
->  		if (ret)
->  			return ret;
->  
-> -		ret = ctlr->mem_ops->poll_status(mem, op, mask, match,
-> +		ret = ctlr->mem_ops->poll_status(mem, &eval_op, mask, match,
->  						 initial_delay_us, polling_delay_us,
->  						 timeout_ms);
->  
-> diff --git a/include/linux/spi/spi-mem.h b/include/linux/spi/spi-mem.h
-> index 0cce6b57242a..fc9f75c0609f 100644
-> --- a/include/linux/spi/spi-mem.h
-> +++ b/include/linux/spi/spi-mem.h
-> @@ -11,6 +11,7 @@
->  #ifndef __LINUX_SPI_MEM_H
->  #define __LINUX_SPI_MEM_H
->  
-> +#include <linux/math.h>
->  #include <linux/spi/spi.h>
->  
->  #define SPI_MEM_OP_CMD(__opcode, __buswidth)			\
-> @@ -75,6 +76,12 @@
->  		.buswidth = __buswidth,				\
->  	}
->  
-> +#define SPI_MEM_OP_DUMMY_CYCLES(__ncycles, __buswidth)		\
-> +	{							\
-> +		.ncycles = __ncycles,				\
-> +		.buswidth = __buswidth,				\
-> +	}
-> +
->  #define SPI_MEM_DTR_OP_DUMMY(__nbytes, __buswidth)		\
->  	{							\
->  		.nbytes = __nbytes,				\
-> @@ -82,6 +89,13 @@
->  		.dtr = true,					\
->  	}
->  
-> +#define SPI_MEM_DTR_OP_DUMMY_CYCLES(__ncycles, __buswidth)	\
-> +	{							\
-> +		.ncycles = __ncycles,				\
-> +		.buswidth = __buswidth,				\
-> +		.dtr = true,					\
-> +	}
-> +
->  #define SPI_MEM_OP_NO_DUMMY	{ }
->  
->  #define SPI_MEM_OP_DATA_IN(__nbytes, __buf, __buswidth)		\
-> @@ -154,10 +168,18 @@ enum spi_mem_data_dir {
->   *	      address value, so users should make sure the value fits in the
->   *	      assigned number of bytes.
->   * @dummy: data for dummy operation
-> - * @dummy.nbytes: number of dummy bytes to send after an opcode or address. Can
-> - *		  be zero if the operation does not require dummy bytes
-> - * @dummy.buswidth: number of IO lanes used to transmit the dummy bytes
-> - * @dummy.dtr: whether the dummy bytes should be sent in DTR mode or not
-> + * @dummy.ncycles: number of dummy clock cycles to insert after an opcode or
-> + *		   address. Can be zero if the operation does not require
-> + *		   dummy cycles. Mutually exclusive with @dummy.nbytes.
-> + * @dummy.nbytes: legacy number of dummy bytes to send after an opcode or
-> + *		  address. Can be zero if the operation does not require dummy
-> + *		  bytes. Mutually exclusive with @dummy.ncycles.
-> + * @dummy.buswidth: number of IO lanes used during the dummy phase. It is
-> + *		    also used to convert @dummy.ncycles to bytes for controllers
-> + *		    that can only insert a whole number of dummy bytes.
-> + * @dummy.dtr: whether the dummy phase is clocked in DTR mode. This only
-> + *	       describes the pin state and does not change the number of
-> + *	       clock cycles.
->   * @data: the data attributes
->   * @data.buswidth: number of IO lanes used to send/receive the data
->   * @data.dtr: whether the data should be sent in DTR mode or not
-> @@ -191,6 +213,7 @@ struct spi_mem_op {
->  	} addr;
->  
->  	struct {
-> +		u8 ncycles;
->  		u8 nbytes;
->  		u8 buswidth;
->  		u8 dtr : 1;
-> @@ -392,6 +415,11 @@ struct spi_controller_mem_ops {
->   *                   is a pause in the transfer (eg. internal bus contention or
->   *                   DMA arbitration on an interconnect). Features such as NAND
->   *                   continuous reads shall not be leveraged.
-> + * @dummy_cycles: Supports programming the exact number of dummy clock cycles.
-> + *                When set, the core converts the legacy @dummy.nbytes to clock
-> + *                cycles. When unset, the core converts @dummy.ncycles to whole
-> + *                dummy bytes for the controller and rejects operations that
-> + *                cannot be converted exactly.
->   */
->  struct spi_controller_mem_caps {
->  	bool dtr;
-> @@ -400,6 +428,7 @@ struct spi_controller_mem_caps {
->  	bool per_op_freq;
->  	bool secondary_op_tmpl;
->  	bool no_cs_assertion;
-> +	bool dummy_cycles;
->  };
->  
->  #define spi_mem_controller_is_capable(ctlr, cap)	\
-> @@ -473,7 +502,7 @@ bool spi_mem_supports_op(struct spi_mem *mem,
->  			 const struct spi_mem_op *op);
->  
->  int spi_mem_exec_op(struct spi_mem *mem,
-> -		    const struct spi_mem_op *op);
-> +		    const struct spi_mem_op *ro_op);
->  
->  const char *spi_mem_get_name(struct spi_mem *mem);
->  
-> diff --git a/include/trace/events/spi-mem.h b/include/trace/events/spi-mem.h
-> index d13f0bcff5e7..9df571d7799d 100644
-> --- a/include/trace/events/spi-mem.h
-> +++ b/include/trace/events/spi-mem.h
-> @@ -22,7 +22,8 @@ TRACE_EVENT(spi_mem_start_op,
->  
->  	TP_STRUCT__entry(
->  		__string(name, mem->name)
-> -		__dynamic_array(u8, op, 1 + op->addr.nbytes + op->dummy.nbytes)
-> +		__dynamic_array(u8, op, 1 + op->addr.nbytes +
-> +				    spi_mem_get_dummy_nbytes(op))
->  		__dynamic_array(u8, data, op->data.dir == SPI_MEM_DATA_OUT ?
->  					  min(op->data.nbytes, 64) : 0)
->  		__field(u32, data_len)
-> @@ -53,7 +54,7 @@ TRACE_EVENT(spi_mem_start_op,
->  				op->addr.val >> (8 * (op->addr.nbytes - i - 1));
->  
->  		memset(((u8 *)__get_dynamic_array(op)) + op->addr.nbytes + 1,
-> -		       0xff, op->dummy.nbytes);
-> +		       0xff, spi_mem_get_dummy_nbytes(op));
->  
->  		__entry->data_len = op->data.nbytes;
->  		__entry->data_buswidth = op->data.buswidth;
-> 
-> -- 
-> 2.56.0
-> 
+Is it possible to move this fix to #1 in the series? then we can easily decide
+what to do.
+
+-- 
+Cheers,
+
+David
 
 _______________________________________________
 linux-riscv mailing list
