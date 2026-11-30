@@ -2,73 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78936606A325
-	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 09:00:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D853606A31C
+	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 09:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AsQ7iQLD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oVTiEJ/U;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qr2HI0A2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CZR7jDd28fALr8yXJaxq1cbkyEqLAr63Z0B0408/xLg=; b=AsQ7iQLDv5wv/+3OC9tO6b2Lqn
-	jYom80dFHoBJC7ht4wSeNG174y3lKsyigkMgGw27LN9M3A7LREHtaO+kzW3np1zCOa1+BeWSflVUo
-	Q2TzuqTCv1uR3MigWl9ZxoMX/H3I80V+HcFEm7IlaxUokVVwhHitYg8+k3nHZViMBaBeM5wzALgIt
-	f3WqE58T88Dmlu40DwWhV7KGMiTJSBy6VFAoSqytTmnBc29Hw+KmeA9Q1H+2/3C/JLj3L0IZOAVQn
-	ePURLOKMFdPePcuxVXB2cFrajIeyHh68/6xxNsIk0Is3EVHUPtHVKAuWB6/V+rdhzBdqw0fFuLu8+
-	hFLiuqow==;
+	bh=2k9oiqLbybgBOQK9eNNukDPIF+2vHWJzgpPONBrH2rQ=; b=oVTiEJ/USbK3c/+m+YlQTfRX6H
+	/hyDfiD9qzefKx98Evha8UaPABA81Ef8QyopqyLzri7biu00N8qkf9QXJPX2SKmGoNpknAJviUp5R
+	cBtYq/yF/SSv2UWGAK0uR0+tyddab9hK5LY01h3fcZA1ibDq9lEtt7MwfB/1/Or1gcIQW3bn94z/i
+	tHtLxjJkEd0rKdBbgSfpHvZsyB73E9yJCF1ferKd+AUCQOd4zFiH4ba/b8/XMHKPh3hqo+ydFr9+s
+	ONY1s0vQPbYGjhtUuhhoSTtIgdikqZuI5OR8U1h88uPobgE1rUtSMYnzeWmGzCkwQCguASh920ZHn
+	8tGiPqpQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxFD-00000003sqY-0jNU;
-	Mon, 30 Nov 2026 09:00:19 +0000
-Received: from mail.loongson.cn ([114.242.206.163])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxF6-00000003smR-3huT
-	for linux-riscv@lists.infradead.org;
-	Mon, 30 Nov 2026 09:00:17 +0000
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8Bxn9ESOw1rKjokAA--.35972S3;
-	Mon, 30 Nov 2026 17:00:02 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAx3c4ROw1rJjs4AA--.45596S2;
-	Mon, 30 Nov 2026 17:00:02 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Pu Lehui <pulehui@huawei.com>,
-	Puranjay Mohan <puranjay@kernel.org>
-Cc: linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf-next v1] riscv, bpf: Remove invoke_bpf_mod_ret in code comment
-Date: Mon, 30 Nov 2026 17:00:00 +0800
-Message-ID: <20261130090000.2848-1-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
+	id 1xXxcs-00000003vWx-47a6;
+	Mon, 30 Nov 2026 09:24:46 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXxcn-00000003vV2-2lSZ;
+	Mon, 30 Nov 2026 09:24:43 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5941916F2;
+	Mon, 30 Nov 2026 01:24:34 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B29483F7D8;
+	Mon, 30 Nov 2026 01:24:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796030677; bh=HCA4yE+LMsZ57xUyWdEZlfGUWpiZA6iNg+H1Y5tZilc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Qr2HI0A24+YJM0AH7TblJV4bFPhRhP+2YF9faODLXzhDXpYGfwmkG7Vm4YeW51HEX
+	 00nhHDXu2cp6eZm5dlNAdZbvNKiUgxFYn7JVqt4tpjiseAZqC5OPdc3CsVCnh2uVfW
+	 dXUc5mqxxO64NCfwR/x4ESGNtsassOD/YCZ/qNXc=
+Date: Mon, 30 Nov 2026 09:24:28 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org
+Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+Message-ID: <aw1AzFgKKoBU6X2u@e129823.arm.com>
+References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
+ <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+ <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: qMiowJAx3c4ROw1rJjs4AA--.45596S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7Aw1fWFyxCF45Zr43tF4rCrX_yoW8WF4xpr
-	W5Gr4fCrWq9ws0qa4Iqay8Xay7Jw1DZF17WFyUKrWSya1qgrW2qr1fta13Aay5CFyFy3WF
-	vrWqgwn8C3WkZ3gCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv
-	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
-	Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
-	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcyxRUUUUU
+Content-Disposition: inline
+In-Reply-To: <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_010013_352794_F62D91F9 
-X-CRM114-Status: GOOD (  10.40  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261130_012441_855076_134934E5 
+X-CRM114-Status: GOOD (  36.17  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,47 +106,178 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-There is no function invoke_bpf_mod_ret(), remove it in the code comment
-to reflect the reality.
+Hi David,
 
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
----
-I guess this is a copy-paste issue from other architectures,
-because there was already no invoke_bpf_mod_ret() in the initial
-commit 49b5e77ae3e2 ("riscv, bpf: Add bpf trampoline support for RV64"):
+> On 11/2/26 12:21, Yeoreum Yun wrote:
+> > From: "David Hildenbrand (Arm)" <david@kernel.org>
+> > 
+> > The default helpers fallback to pud_offset(), passing a pointer to the
+> > stack value.
+> > 
+> > Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+> > but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> > pointer to the stack value like the default handlers would.
+> > 
+> > With this patch, Drop the arm64 custom variant that did that. As it documents:
+> > 
+> > 	Note: reusing the original pointer means that it may be
+> > 	dereferenced the same (live) page-table entry multiple times.
+> > 	This is safe because it is still only loaded once in the
+> > 	context of each level and the CPU guarantees same-address
+> > 	read-after-read ordering.
+> > 
+> > Do not document this, as the double read will be removed in the next patch.
+> > 
+> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> > ---
+> >  arch/arm64/include/asm/pgtable.h    | 23 -----------------------
+> >  include/asm-generic/pgtable-nop4d.h |  7 +++++++
+> >  include/asm-generic/pgtable-nopmd.h |  7 +++++++
+> >  include/asm-generic/pgtable-nopud.h |  7 +++++++
+> >  4 files changed, 21 insertions(+), 23 deletions(-)
+> > 
+> > diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+> > index 763c5a411d64e..b391f325670f8 100644
+> > --- a/arch/arm64/include/asm/pgtable.h
+> > +++ b/arch/arm64/include/asm/pgtable.h
+> > @@ -1141,29 +1141,6 @@ static inline bool pgtable_l5_enabled(void) { return false; }
+> >  #define p4d_clear_fixmap()
+> >  
+> >  #define p4d_offset_kimg(dir,addr)	((p4d_t *)dir)
+> > -
+> > -static inline
+> > -p4d_t *p4d_offset_lockless_folded(pgd_t *pgdp, pgd_t pgd, unsigned long addr)
+> > -{
+> > -	/*
+> > -	 * With runtime folding of the pud, pud_offset_lockless() passes
+> > -	 * the 'pgd_t *' we return here to p4d_to_folded_pud(), which
+> > -	 * will offset the pointer assuming that it points into
+> > -	 * a page-table page. However, the fast GUP path passes us a
+> > -	 * pgd_t allocated on the stack and so we must use the original
+> > -	 * pointer in 'pgdp' to construct the p4d pointer instead of
+> > -	 * using the generic p4d_offset_lockless() implementation.
+> > -	 *
+> > -	 * Note: reusing the original pointer means that we may
+> > -	 * dereference the same (live) page-table entry multiple times.
+> > -	 * This is safe because it is still only loaded once in the
+> > -	 * context of each level and the CPU guarantees same-address
+> > -	 * read-after-read ordering.
+> > -	 */
+> > -	return p4d_offset(pgdp, addr);
+> > -}
+> > -#define p4d_offset_lockless p4d_offset_lockless_folded
+> > -
+> >  #endif  /* CONFIG_PGTABLE_LEVELS > 4 */
+> >  
+> >  #define pgd_set_fixmap(addr)	((pgd_t *)set_fixmap_offset(FIX_PGD, addr))
+> > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+> > index c6a5a43899b50..019c3f074b771 100644
+> > --- a/include/asm-generic/pgtable-nop4d.h
+> > +++ b/include/asm-generic/pgtable-nop4d.h
+> > @@ -39,6 +39,13 @@ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
+> >  	return (p4d_t *)pgd;
+> >  }
+> >  
+> > +static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
+> > +		unsigned long address)
+> > +{
+> > +	return (p4d_t *)pgdp;
+> > +}
+> > +#define p4d_offset_lockless p4d_offset_lockless
+> > +
+> >  #define p4d_val(x)				(pgd_val((x).pgd))
+> >  #define __p4d(x)				((p4d_t) { __pgd(x) })
+> >  
+> > diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
+> > index 4e5aaf253b6a5..1dd5b165234be 100644
+> > --- a/include/asm-generic/pgtable-nopmd.h
+> > +++ b/include/asm-generic/pgtable-nopmd.h
+> > @@ -49,6 +49,13 @@ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
+> >  }
+> >  #define pmd_offset pmd_offset
+> >  
+> > +static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
+> > +		unsigned long address)
+> > +{
+> > +	return (pmd_t *)pudp;
+> > +}
+> > +#define pmd_offset_lockless pmd_offset_lockless
+> > +
+> >  #define pmd_val(x)				(pud_val((x).pud))
+> >  #define __pmd(x)				((pmd_t) { __pud(x) } )
+> >  
+> > diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
+> > index 6c9bca78047c4..5a2b0a81ae197 100644
+> > --- a/include/asm-generic/pgtable-nopud.h
+> > +++ b/include/asm-generic/pgtable-nopud.h
+> > @@ -47,6 +47,13 @@ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
+> >  }
+> >  #define pud_offset pud_offset
+> >  
+> > +static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
+> > +		unsigned long address)
+> > +{
+> > +	return (pud_t *)p4dp;
+> > +}
+> > +#define pud_offset_lockless pud_offset_lockless
+> > +
+> >  #define pud_val(x)				(p4d_val((x).p4d))
+> >  #define __pud(x)				((pud_t) { __p4d(x) })
+> >  
+> > 
+> 
+> This commit seems to fix a real issue as reported by sashiko.
+> 
+> @Levi, can you identify the correct Fixes: tag?
+> 
+> 
+> "On arm64 with CONFIG_PGTABLE_LEVELS=3 (CONFIG_ARM64_4K_PAGES=y and
+> CONFIG_ARM64_VA_BITS_39=y), gup_fast_pud_range() passes a stack pointer as
+> pudp to gup_fast_pud_leaf(), turning the post-pinning PUD revalidation
+> check into a no-op.
+> arch/arm64/include/asm/pgtable.h defines pud_offset_lockless() only when
+> CONFIG_PGTABLE_LEVELS > 3 and lacks a folded override matching
+> p4d_offset_lockless_folded().  When CONFIG_PGTABLE_LEVELS is 3,
+> pud_offset_lockless(p4dp, p4d, addr) falls back to the generic
+> pud_offset(&(p4d), addr), which under <asm-generic/pgtable-nopud.h>
+> evaluates to (pud_t *)&p4d: the address of the local p4d variable on the
+> stack of gup_fast_pud_range() rather than the live page table entry.
+> CPU0                                  CPU1
+> gup_fast_pud_range()
+>   pudp = pud_offset_lockless(p4dp, p4d, addr)
+>     /* pudp = (pud_t *)&p4d */
+>   pud = pudp_get(pudp)
+>   gup_fast_pud_leaf(pud, pudp, ...)
+>                                       munmap() / mprotect()
+>                                         /* zaps or write-protects
+>                                            live PUD entry */
+>     folio = try_grab_folio_fast(...)
+>     pud_val(orig) != pud_val(pudp_get(pudp))
+>       /* reads stack p4d; always false */
+> When lockless fast GUP on a 1GB PUD leaf mapping (such as a 1GB HugeTLB or
+> DAX PUD page) races with munmap(), mprotect(), COW fork() or
+> __split_huge_pud(), gup_fast_pud_leaf() re-reads the unchanged stack copy
+> instead of the live entry and fails to detect that the PUD changed before
+> try_grab_folio_fast() acquired the pin.  Callers can then retain pins on
+> or write to an unmapped or write-protected 1GB folio, causing memory or
+> data corruption."
 
-$ grep -rn "branches saved in invoke_bpf_mod_ret with" .
-./arch/x86/net/bpf_jit_comp.c:4552:		/* Update the branches saved in invoke_bpf_mod_ret with the
-./arch/arm64/net/bpf_jit_comp.c:3524:	/* update the branches saved in invoke_bpf_mod_ret with cbnz */
-./arch/powerpc/net/bpf_jit_comp.c:1150:	/* Update branches saved in invoke_bpf_mod_ret with address of do_fexit */
-./arch/riscv/net/bpf_jit_comp64.c:1300:	/* update branches saved in invoke_bpf_mod_ret with bnez */
+Thanks. I'll add with
 
- arch/riscv/net/bpf_jit_comp64.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
 
-diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
-index a7a7d2f9da85..fb58524cd095 100644
---- a/arch/riscv/net/bpf_jit_comp64.c
-+++ b/arch/riscv/net/bpf_jit_comp64.c
-@@ -1297,7 +1297,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
- 		emit_sd(RV_REG_FP, -(retval_off - 8), regmap[BPF_REG_0], ctx);
- 	}
- 
--	/* update branches saved in invoke_bpf_mod_ret with bnez */
-+	/* update branches with bnez */
- 	for (i = 0; ctx->insns && i < fmod_ret->nr_nodes; i++) {
- 		offset = ninsns_rvoff(ctx->ninsns - branches_off[i]);
- 		insn = rv_bne(RV_REG_T1, RV_REG_ZERO, offset >> 1);
+where applied pXd_offset_lockless() with stack value in the generic implemenation.
+
 -- 
-2.42.0
-
+Sincerely,
+Yeoreum Yun
 
 _______________________________________________
 linux-riscv mailing list
