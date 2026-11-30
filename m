@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85926606A330
-	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 02:30:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB237606A327
+	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 02:31:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u5jg7WiC;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=hW21y+pR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xcvytGkV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PmzhGaIg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,65 +14,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PsZ4rEoyRiQFvvV3zMY3bbrsX2M7ohRb6MFFR228zcY=; b=u5jg7WiCMfqqrOEJuKfb5aQLn3
-	4HMhxgXJuP9+EpYfGsZWci3nknBokF84/J7VvEzLfMknoUipj+muIMSKgRqaU9zZ1D5dujW3RvfRh
-	mkjPK81l+RIiU2MSJaF8vi35Dd5gIYHLSxMdkEV6L4VIZMKaKSKp7Ur3q+DgzdqQCjYCdxGo2fGCF
-	wzbhwy1rF381/ixIXSSIar3inNvSQWFZZzZbGO29B1RkelkJg2m4ot1PwGVf2ET+eGGpaX1LnFbL8
-	7ct77w2xdw2RWvJrksDrcK32wg9gOi905LKbwO507yurK/AAEFGMiy/PDv91xFD9XqaejCLiigCUR
-	wjPj7KFw==;
+	bh=4krZ8wKK4DyRqHzf2XXpPe7BEQ+PPmUZDW038MpH3mE=; b=xcvytGkV3fxImwYyKsoS8eCO0R
+	vZ71wdUBEou0IGhI0V3QC48UjpY2PX2b8LcpwiCpx1yk7Xp1PN9ezxoB4FxCCYDCiXZgzg5JE3Z4P
+	WAlLsJHQAaN5TpYY+hmIhPlkTTriDCDS6tZxG65DTRQLuMW8h7SFloYtb9AGqmgHmzgptnuDLswXz
+	VYi8+iYcIpra+mvyyahg8myRmAqugDBSo2sIoBfhujHQADQHJksnBUMt9Jr6602mCKs8YBaRR4XFV
+	uEBa4sXurClkpGmoiSIcqset5Pj/jENJYfPfXrSpx5MA/zw3CKgUL1r9aBbS71gkQoz5xRNGl3QZb
+	uVX8QPzg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrAF-00000002xcI-0Hpx;
-	Mon, 30 Nov 2026 02:30:47 +0000
-Received: from mail-pg1-x531.google.com ([2607:f8b0:4864:20::531])
+	id 1xXrAQ-00000002xka-210b;
+	Mon, 30 Nov 2026 02:30:58 +0000
+Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrA0-00000002xRf-3Ggj
+	id 1xXrA9-00000002xXL-2MDw
 	for linux-riscv@lists.infradead.org;
-	Mon, 30 Nov 2026 02:30:35 +0000
-Received: by mail-pg1-x531.google.com with SMTP id 41be03b00d2f7-cd69954c755so7118065a12.3
-        for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 18:30:32 -0800 (PST)
+	Mon, 30 Nov 2026 02:30:46 +0000
+Received: by mail-pj1-x102b.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso4000189a91.0
+        for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 18:30:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005832; x=1796610632; darn=lists.infradead.org;
+        d=bytedance.com; s=google; t=1796005840; x=1796610640; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=csoNd3S5tn8gGsHcMOkvk1N3Xrdx6Zc1j9E2v+QAfEs=;
-        b=hW21y+pRsfsDV/6i/V+n3bcVTXoDbj720fB74VXK1Lc2K9PPs8Uh1hmJyHoqyHeiJV
-         l7ujQ1+JlxhoX55+FVhrZsHuxiF8TJFLYm1hkfd6y6QzhRk09xPitnrWHQb81SJK+nYl
-         c90VjrJJC9F5ek39CO6C4xPqI929K9XSBCNmUnjQQMuNXlHurpFYB3jqqCEuX6DG8bPT
-         2QuVaAphjQVTywM43hIyBAkirdAnDsr7FGKLRF/Ff/IoY6zTw3Gy8AE1GKCz5oqKzQBb
-         M/vpDaa6tdHoXW0CNkt+XRXkT7PV3WfpU9bbDUNTxcW5DcEPadZ/HYd61sh/fpqja1Q/
-         V3VA==
+        bh=VpU3VLMLWNv6zNMkFqzgjaAQqglVT2LJ7RyGNlycw0g=;
+        b=PmzhGaIgfjNRZjcNYShZA77s+yL8+DwN9QGZvee631q1JrSauDE7sZULfmJ0AZ4jpq
+         Ob/W6E/BQu5FukLxuJt48fyi5M2vNvXOszc6yI6OMDe6Svx93qS4Sd9eByfdz+AgPEph
+         kP4M1dXBvzjz0JRoAp3kx7bz21LpXn1Cu4z6oeO/SP3JMbdBF6NKHXYrpPdNzWtr5WIh
+         5VTKDg7k81VbJ+AZ2glDLWJGg79uCSsO8PwedefSNwIdExq1ZVT9yvjgo/ngSX3ld9Nq
+         yZnOIMHLMFBjiLpqrRjPzQjY87VOovn1xzvxDANgk/pj2Vc1gtAPsLIiBV8tMmvMgIAJ
+         pvtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005832; x=1796610632;
+        d=1e100.net; s=20260707; t=1796005840; x=1796610640;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=csoNd3S5tn8gGsHcMOkvk1N3Xrdx6Zc1j9E2v+QAfEs=;
-        b=h+4qgZCl996Rx3AAfVz1UY+2nP6/634gOhX1EECfRAQ9TPcVrXIkG90pgKL7IuMlr4
-         bQK29/n2kA8BoqP3Af4AOD1jouLhDtd09Wn9tL9erYsvKdp+U8z8hmSW8rudX9Z3AGw6
-         qpFFRrkEiwR798/n8CFayu9uc5dDSumJskwwxzgMfjmYaZmRb57FlrmPpUXuAIexrY1e
-         wxh5CB2OJMBnM3ldH2SBGugiFtxSkAaVuRLo613w0pIil7pFT+iL/ekJ8vxRMFMI5xXW
-         5lmUGF8YnbA5ww4PC65QHhcTL0H5mV1s50jmDhwoUjGui7mZBEBZ2QCbjqyByfE1LrKj
-         6KPA==
-X-Forwarded-Encrypted: i=1; AL+hErGdc/9Km1/VgiWb3vBok9MD13M9y1KS485hwkwrbvjTDM5DgVkFL3MAHw+b3aJxCAUnJFRVy9AlePR8yQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9O1ycp5LYK45dKYMG2sbQiAlEsp0ysPtbLP86McyxoW5wgPyh0
-	KtRtv9HrZikDzX9j5zJSRwe1s3bm1iGk0KvMd4UXgvhO8PvmQNoh79rZRgtvbCc0urM=
-X-Gm-Gg: AZFdTZfN18txMPCFOzy+S5516bV1J0rpTuYa/4Q1G1S0iqdwyPwBC4NyM6jDFQPrxTG
-	9dWE8Y7iytJNQECa6IbDST0pa8Tz/L5qMhtzD173j2GxlgIy+bv3iF8/NAo4XirNU3F4VzZHZXF
-	/azhwNZ8xSnHa72JHna6mYgKyVYUWG7/jOLoQ4TCqDOnKKxywUHE0tAV9zQu3WtRXN664f2IWXT
-	tSzx1mY+lO6FFrY+ZkOOnD/QPoNEundR5rT4hD8yMc4jdfqCoIFlk9ZHUmBNP4AHVsoOVHFA1Et
-	NxQoScLx7s6fK7FDVRrBmZseg649kJrT2M13XkDFJkAVCKqfWqSgrlOIcFl/9m24bitqRydkVRq
-	DUPLHabjQdaDQ/+6mGytEcabZJdboB8Lyqofy2SNNLSel+rKqc9MpGNzqcLZZRaewTARoXM6fB5
-	fsX24FGSLV6T4XG+QHw4kQefg/FcDXCGSqC9AdjFYpzw8nhxofNry0B53fNlbzIuqcbSs/bXxxK
-	/JdUieWk0nlQNQ1na1xPhgrl4HsDWwm8m+iEEsqyZqki7MG2ibpIoOd73IfrAMsV30SRhlVpPNb
-	T1iL7a2mEUVcWHqXDY6OD7aHJIzLWL/BoTYK/JyoIxZXt/J+qW2Eawjoz9c08CcdYBqj
-X-Received: by 2002:a17:90b:5109:b0:3b1:82fb:7e03 with SMTP id 98e67ed59e1d1-3b41c9b25a2mr34025499a91.11.1796005831567;
-        Sun, 29 Nov 2026 18:30:31 -0800 (PST)
+        bh=VpU3VLMLWNv6zNMkFqzgjaAQqglVT2LJ7RyGNlycw0g=;
+        b=tl6xT9TRTfBxKlhCyRyuiSCA93NHo2+W1H8ckKVTZDtyb6WFDa2K5xmV5ees6wxlJX
+         iduQXBmp/b0CulLrm4ZiBklOa7xPbZJFWos7ruR21h13dggo5/iPf+6Y3LQmTVt5PBxa
+         nBfgdMz9CXRiIt6A1eWiEwRWySUlGfluBVpsywaTvHVvHkXmfYyWfaun7UUpPc72hz0J
+         FFdBwIwxey6GLlqH3jBHwNGFOAXJz11MFwNpCrR9GOmdGMBJSgxqLNQblEZz5zOld12O
+         LV9PKaaQztiMyImhZ3dg8kw+qOFP7xnylHLhh/43Ntlgg2xtDvtbnizERQIQgKr1rhcD
+         xUXg==
+X-Forwarded-Encrypted: i=1; AL+hErFaRR825O2IwwB28mLvSwcvyrSC42kcksY7AThm0d8Hu0eYABAZcIt7APJjwM17Lqqu/rr9NC5NPP64ag==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9E2JWvZ9QtVLkFWKpumm6nqVYm6aBSaVxW/ZGuALJ16p+XDxWT
+	AM7pkSyFjL3HXEebltmXU9/nVEJTY+3iNt8x16Q+vLuPA/ob8TGgu8LRQBKoNPpVx4g=
+X-Gm-Gg: AZFdTZeidAZj9FvZNxJteYC1lhvxMaFZOIapBU1luK3gT4gW6UXDdxR5sCosBeY9Jst
+	kHSyYY9GbfkYr8eoESV9wPB6OStFpqm1DiBQ28exYPp6U4JooT0eiJGkaedpmeniMlp/2Km6XrD
+	fQgG5DbMP0I/2IRgu8gBm683Aq7QUB7cu8w/lWatqFewvGnlgXzDfADA7aVaB66fTHXdKQsF4uq
+	lBtTnp5cRljl8lY4vKvA5IxkK4pylMcTmxwL6KOipPQI3oxS9TPvM44HJ3by71REaNNhUXwmn69
+	Ab/3tFf8lPiuS4IeZJ4BqplJPj3ZyNm6ims4gVrOILXK+emoylugvtSCf+3x4m+XB+xPI/5AHR0
+	OONpkwTFCQx3hxKxKQHjkJcw7X3LZ9KS4krcCKQ79p4HDDSbEtRfo2jH6zTc4X0ucf+M5wyKz8V
+	LMcfF8R7ukloWASsuVqFblvw4CE707a9Od8l34dV1ZBASn0L3AsAMrTv+V1QUP+f3fCagSg+6AP
+	sRc3PKEx9Yeo7Ta5xSvc+WD41R1dpvuzVZiGxncO1WacbO+Zh6UciTntBe747DSKgK4HmIPEW0y
+	tYTNwecV3V8lfEXReCYy1pXjZFXpyyh8Fxg100vWydx6NULE4mvb+rEbiCVbTrunaHTd
+X-Received: by 2002:a17:90b:2701:b0:3b4:184c:c20e with SMTP id 98e67ed59e1d1-3b41c7b6809mr28557514a91.4.1796005840346;
+        Sun, 29 Nov 2026 18:30:40 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.22
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.32
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:30:31 -0800 (PST)
+        Sun, 29 Nov 2026 18:30:40 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -99,17 +99,17 @@ To: tony.luck@intel.com,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
 Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 03/13] resctrl: Add a release hook before logical control ID reuse
-Date: Mon, 30 Nov 2026 10:29:19 +0800
-Message-Id: <20261130022929.71748-4-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 04/13] arm_mpam: Record PARTID narrowing capacity per MSC
+Date: Mon, 30 Nov 2026 10:29:20 +0800
+Message-Id: <20261130022929.71748-5-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_183034_307756_00B3B759 
-X-CRM114-Status: GOOD (  15.22  )
+X-CRM114-CacheID: sfid-20261129_183043_467552_C007EF5C 
+X-CRM114-Status: GOOD (  15.41  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -130,108 +130,72 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A logical control ID may be reused after its group is removed, but any
-remaining controller mapping would make the new group select the old
-policy. Add a release hook after tasks and CPUs leave the group and
-before the logical ID is freed. If release fails, keep the group and ID
-for retry; apply the same rule to failed group creation by quarantining
-an ID whose entries cannot be released.
+PARTID_NRW_IDR reports the number of internal PARTIDs provided by an MSC
+and is not selected by RIS, so every RIS in an MSC sees the same
+capacity. Record the internal PARTID count when the first usable
+narrowing RIS is probed and use it for the existing request PARTID limit
+instead of reading the same register for each RIS. No functional change
+is intended.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- arch/x86/kernel/cpu/resctrl/ctrlmondata.c |  5 +++++
- drivers/resctrl/mpam_resctrl.c            |  5 +++++
- fs/resctrl/rdtgroup.c                     | 16 ++++++++++++++--
- include/linux/resctrl.h                   |  3 +++
- 4 files changed, 27 insertions(+), 2 deletions(-)
+ drivers/resctrl/mpam_devices.c  | 25 +++++++++++--------------
+ drivers/resctrl/mpam_internal.h |  1 +
+ 2 files changed, 12 insertions(+), 14 deletions(-)
 
-diff --git a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-index f6ecbf10ca700..4635069df6174 100644
---- a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-+++ b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-@@ -118,6 +118,11 @@ void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id)
- {
- }
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index 27abf60f4d675..e2791d5368765 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -1131,25 +1131,22 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
+ 		}
+ 	}
  
-+int resctrl_arch_release_ctrl_entries(u32 logical_ctrl_id)
-+{
-+	return 0;
-+}
-+
- u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
- 			    u32 closid, enum resctrl_conf_type type)
- {
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 9d34b1c214d32..72b4f2b2e4b6e 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -1562,6 +1562,11 @@ void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id)
- {
- }
+-	/*
+-	 * RIS with PARTID narrowing don't have enough storage for one
+-	 * configuration per PARTID. If these are in a class we could use,
+-	 * reduce the supported partid_max to match the number of intpartid.
+-	 * If the class is unknown, just ignore it.
+-	 */
++	/* Cache the MSC-wide limit without probing unused resource classes. */
+ 	if (FIELD_GET(MPAMF_IDR_HAS_PARTID_NRW, ris->idr) &&
+ 	    class->type != MPAM_CLASS_UNKNOWN) {
+-		u16 partid_max;
+ 		u32 nrwidr;
  
-+int resctrl_arch_release_ctrl_entries(u32 logical_ctrl_id)
-+{
-+	return 0;
-+}
-+
- void resctrl_arch_reset_all_ctrls(struct rdt_resource *r)
- {
- 	struct mpam_resctrl_res *res;
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index caa9fe68308e5..30dfdc1edbf00 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -4125,7 +4125,11 @@ static int rdtgroup_mkdir_ctrl_mon(struct kernfs_node *parent_kn,
- out_rmid_free:
- 	mkdir_rdt_prepare_rmid_free(rdtgrp);
- out_closid_free:
--	closid_free(closid);
-+	if (resctrl_arch_release_ctrl_entries(closid))
-+		rdt_last_cmd_printf("Control ID %u quarantined after failed creation\n",
-+				    closid);
-+	else
-+		closid_free(closid);
- out_common_fail:
- 	mkdir_rdt_prepare_clean(rdtgrp);
- out_unlock:
-@@ -4209,7 +4213,7 @@ static int rdtgroup_ctrl_remove(struct rdtgroup *rdtgrp)
- static int rdtgroup_rmdir_ctrl(struct rdtgroup *rdtgrp, cpumask_var_t tmpmask)
- {
- 	u32 closid, rmid;
--	int cpu;
-+	int cpu, ret;
+-		err = mpam_read_partsel_reg(msc, PARTID_NRW_IDR, &nrwidr);
+-		if (err)
+-			return err;
+-
+-		partid_max = FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX, nrwidr);
+-
++		if (!msc->nr_intpartids) {
++			err = mpam_read_partsel_reg(msc, PARTID_NRW_IDR, &nrwidr);
++			if (err)
++				return err;
++			msc->nr_intpartids =
++				FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX,
++					  nrwidr) + 1;
++		}
+ 		mpam_set_feature(mpam_feat_partid_nrw, props);
+-		msc->partid_max = min(msc->partid_max, partid_max);
++		msc->partid_max = min_t(u32, msc->partid_max,
++					msc->nr_intpartids - 1);
+ 	}
  
- 	/* Give any tasks back to the default group */
- 	rdt_move_group_tasks(rdtgrp, &rdtgroup_default, tmpmask);
-@@ -4231,6 +4235,14 @@ static int rdtgroup_rmdir_ctrl(struct rdtgroup *rdtgrp, cpumask_var_t tmpmask)
- 	cpumask_or(tmpmask, tmpmask, &rdtgrp->cpu_mask);
- 	update_closid_rmid(tmpmask, NULL);
- 
-+	ret = resctrl_arch_release_ctrl_entries(rdtgrp->closid);
-+	cpumask_clear(&rdtgrp->cpu_mask);
-+	if (ret) {
-+		rdt_last_cmd_printf("Failed to release control ID %u: %d\n",
-+				    rdtgrp->closid, ret);
-+		return ret;
-+	}
-+
- 	rdtgroup_unassign_cntrs(rdtgrp);
- 
- 	free_rmid(rdtgrp->closid, rdtgrp->mon.rmid);
-diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-index db6558a8f47eb..495acf2f83ce6 100644
---- a/include/linux/resctrl.h
-+++ b/include/linux/resctrl.h
-@@ -424,6 +424,9 @@ int resctrl_arch_commit_ctrl_update(u32 logical_ctrl_id);
- 
- void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id);
- 
-+/* Retire entries before ID reuse; partial cleanup must be retryable. */
-+int resctrl_arch_release_ctrl_entries(u32 logical_ctrl_id);
-+
- bool resctrl_enable_mon_event(enum resctrl_event_id eventid, bool any_cpu,
- 			      unsigned int binary_bits, void *arch_priv);
- 
+ 	return 0;
+diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+index 1f86cc158100b..90430bd208ee8 100644
+--- a/drivers/resctrl/mpam_internal.h
++++ b/drivers/resctrl/mpam_internal.h
+@@ -94,6 +94,7 @@ struct mpam_msc {
+ 	struct mutex		probe_lock;
+ 	bool			probed;
+ 	u16			partid_max;
++	u32			nr_intpartids;
+ 	u8			pmg_max;
+ 	unsigned long		ris_idxs;
+ 	u32			ris_max;
 -- 
 2.39.2 (Apple Git-143)
 
