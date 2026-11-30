@@ -2,96 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DB1606A32A
-	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 08:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F83606A33C
+	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 08:41:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H587hfCB;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=eA/D7s+6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f1ixCMC0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVMktVBt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	References:In-Reply-To:To:From:Subject:Cc:Message-Id:Date:Mime-Version:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dnBJCgfmfKXDFCBewId+GJaxHtpM/wgtFeSavgmyigo=; b=H587hfCB3bTxVa1OJl/M0CP2ot
-	GCZpjY84gWpvNMI1jDO/RFFgY9S432Oc6fiEhZz+g2BZt+9T4Reb/RhzfM6eGgbNontc9Rbbbuaev
-	g/pMkDE4bwH72uivGW3WfCW1toytLY352rzc8lNOqQ83RBM4tXc/jNqQFYDhspnrakbnGlC9JgeLB
-	Lavh/fB4y0tV5s2KGM3qgrSCP8wn06Y2flZtAMYG71/pPpakeegUsexg57oUaQkbpcTSXxDNAWKGW
-	u0L5FRh3ScamXxv+siGiowOf68Plan3RSV8p4zNR5ERNvM+sCreIfcKE1nXQWQFWsgSMs0lzTBp8R
-	zqloqZsA==;
+	bh=XzQGcIj2p2I5IdYGrr1t1ZxJRoYlZHv39xJ4D6XFMRw=; b=f1ixCMC0waGTSzw/6CgPecH3/6
+	+nI0SvcePGSibBwPNEXwk5/iKJqZuNoi/lZhYMPkccVXSeLtBFjKlajGQf9rYUnpQ21i6LJ399YuX
+	yjYDFgp+vi38AwguFFTgOUJXjNauwtnikZSAfExYS+BZLCCkRrZ66Dg8xjYVbEkBMkQEBQM38oJ+d
+	QFWMsTSVGhZ18VUjK/GI4ioF43gurwtf9e4pwu/RRSfE1I3OmhfYeP1/g1QBFXToNfi2lkSZvk8NM
+	WFUlWTl27KgCI+ZhSUKv4sEchSZxNK0JYFWfOcYMEcDOgtt6yeUvjRouxCb7gILK8wfLA5BZOrNjR
+	LhZTx2/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwoh-00000003m1G-2n88;
-	Mon, 30 Nov 2026 08:32:57 +0000
-Received: from smtpbgsg2.qq.com ([54.254.200.128])
+	id 1xXwx9-00000003nnB-3W2E;
+	Mon, 30 Nov 2026 08:41:39 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwod-00000003lzh-3le0
+	id 1xXwx2-00000003nmK-0Dze
 	for linux-riscv@lists.infradead.org;
-	Mon, 30 Nov 2026 08:32:54 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796027539;
-	bh=n8Q2k6+sUJRVXTB8E/101NIbyQxKs20Lax+trB7f2AU=;
-	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=eA/D7s+60v7it4m9I2S6CXHwUP25aMQwso2LvQV+KvpeAVuG9PoljbgQbfnwydOTW
-	 hkpNVchz6auwvu82QsCMUuLEZGmnZZVxFoc02rd45PvV2f+Bx5HSUnNFbcBCZUNteZ
-	 TutWyUULoUiWMYqJLEhPf7oMESa61V7eNoQ5G7tE=
-X-QQ-mid: esmtpsz18t1796027533t21bb1fc5
-X-QQ-Originating-IP: xnjZiofelt77CHbWlUsZLH5cxetF7kItdqixiBJASwA=
-Received: from = ( [183.48.246.22])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 16:32:11 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 3211602318136116084
-EX-QQ-RecipientCnt: 19
+	Mon, 30 Nov 2026 08:41:32 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3224E611CA;
+	Mon, 30 Nov 2026 08:41:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256821F00897;
+	Mon, 30 Nov 2026 08:41:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796028090;
+	bh=qYuSCkJ/r9k/UbotS5QpPdN2FJgzu8y90OCuZ16cWZo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RVMktVBtE8E8Qoxb6w+pIhzZJ2WIxnGyjGshuv3F4TytqMtwRBCCRcAXu3bXKzzUa
+	 goNZT60vK/zsilGL4wuG4gUQD15Mf7GvN3PdLuin9IsRtgM4CDyESu49eDDOfA0BIQ
+	 3Lryt2vNgynfOKtthBMCbDrmmBsJQnj7kPh2f/EPwyHGhf4oPIo3tltiLmepQIhnpK
+	 ig+xJjRMrZQRPO9Leh2oKnDsksidQsSwK92wgqLRcOEXS04tWJOGcgGqYj7vAZGUXW
+	 /n6NGybDAnLwUaBuUi7ucISdS9LfFYLwhG/nPCS5XKwKq5jPovUh3xNs9pCH4VEx4J
+	 JaZWvamw7ZgzQ==
+Message-ID: <5f7eebb4-4959-4a2a-8499-e2dea452c4dc@kernel.org>
+Date: Mon, 30 Nov 2026 09:41:18 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Mon, 30 Nov 2026 08:32:09 +0000
-Message-Id: <DN8EMGRBM0PU.1S1QH1UEKO0O7@linux.spacemit.com>
-Cc: "Yixun Lan" <dlan@kernel.org>, "Benson Leung" <bleung@chromium.org>,
- "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Tzung-Bi Shih"
- <tzungbi@kernel.org>, "Guenter Roeck" <groeck@chromium.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>, "Sandie Cao"
- <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>,
- <chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 2/9] dt-bindings: embedded-controller: Add SpacemiT K3
- EC window
-From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-To: "Wang Yang" <yang.wang@deepcomputing.io>
-In-Reply-To: <20261118085742.1817536-3-yang.wang@deepcomputing.io>
-References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>
-	<20261118085742.1817536-3-yang.wang@deepcomputing.io>
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MLS+ZzjmY4bhWdjKJ4u65dCAEFOQcG87b7QEm9FpD4xFK+Aj+NwcAfU4
-	or/ciXNj5KI9RM1hZSXytfhCLALHJgGd9Eb6nNvx+2nrrhJMI/QlozU73d0Hm/4FUfuVePX
-	zXNxViKgiYbwmwdPEXJJyPEhfCagS83O2tM5Mp/mpMCyRLtRG2+s8pSoxBjWJEG1RGo0Y1o
-	rwKLBtoxTLCJFCuWgUtJ/p0rCWQPm1ufTKXzfhLabH9+8hasdanw/AJl2p7mj2qDNnCvrXm
-	+inJGBUIEsuPmYY/5pTCxRFKuw8yxpo4HcYua/uA2rzXmau7nw3caPLy5dOVAOEI/r/tn/h
-	4Hp0mSK2PZHjHnuL76K8kOu1o2skAHlhf0wd2enso6zgCigh6opfqig4zysWkZH/QW5+uB/
-	ulCI4H3cJRvurge2Yaj8ZB0QMl+AJFdmwutJ6WIjXbQ8eVoFK7XY78f/7+IJD/x0JhmlBmj
-	go1V4x4Yl0o6S2R6/Fbdl8/SH6Hp+ty74jnW2sozFKzEWK3tf+oH2YZ463o0rtr7fWBcEJ8
-	OgO6+Cdvvw0BWpmUdV9ntqzXMPINTzJzrL+XlVjyOOUkgum9gMYjXVe44ubSLiseQndcKZY
-	P7s+yzkkQHsHcxt/qnBsIxKHD7KBFDO6HLEzbnMJnWU3cf3SdfcviE0zoIH9ll9Pxw0iAkC
-	sPNn2oaeGBsPaEXXRH9xfEwLv83nuW88mz/Amatp3nywSQ9MMRh3KvQiCaoCFbBPLafKItV
-	pN+jJ74iLqk/xwC9cohpTuVl3IzwoC2V3a4jXR0VeK0Bj2QaS8my2UV3ROYHEbM5IwX6G9D
-	Ltxo5KCqrpmZI17vssKT0w94qUspgZ6C0Q47anqcm/FMu6lua9Hhnnxss3g29+u62Vy7bUo
-	QPjpVyXDNVzmS5nCijm+3Qi808CdzWLl6C9/K6SHI90c6CnFD/B+kkIRlXG130UPNryheBK
-	gKR6Pj/2dN1Tejx7t9ctWSAt1Cy+NytzPUpZ//KffuikZ6xWzF2soDG1OOBNTYueMl4t+PP
-	RgWgbd1wFqXMEPMu77vvE9gg2+tkmn1fe+djAKBQh7uaPgaDUxHQdPpzogDoNT8yQzDb+Eu
-	w==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_003252_688926_BE340167 
-X-CRM114-Status: UNSURE (   7.02  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/8] riscv: defconfig: drop unused legacy netfilter
+ options
+To: Guodong Xu <guodong.xu@oss.qualcomm.com>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, Guo Ren <guoren@kernel.org>,
+ linux-riscv@lists.infradead.org, dmaengine@vger.kernel.org,
+ Guodong Xu <guodong.xu@linux.dev>
+References: <20261129-riscv-defconfig-cleanup-v1-0-a1499084d8bc@oss.qualcomm.com>
+ <20261129-riscv-defconfig-cleanup-v1-1-a1499084d8bc@oss.qualcomm.com>
+Content-Language: en-US
+From: "Vincent Mailhol (Arm)" <mailhol@kernel.org>
+In-Reply-To: <20261129-riscv-defconfig-cleanup-v1-1-a1499084d8bc@oss.qualcomm.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,71 +72,42 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============3215335863105516396=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3215335863105516396==
-Content-Type: multipart/signed;
- boundary=d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Content-Transfer-Encoding: 8bit
+On 11/29/26 13:40, Guodong Xu wrote:
+> Since commit 9fce66583f06 ("netfilter: Exclude LEGACY TABLES on
+> PREEMPT_RT.") these options depend on IP_NF_IPTABLES_LEGACY or
+> IP6_NF_IPTABLES_LEGACY. The defconfig enables neither, so the entries
+> have no effect. arm64 dropped the same entries in commit a54929fb60ed
+> ("arm64: defconfig: Drop unused legacy netfilter options").
+> 
+> Vincent Mailhol posted this removal for all architectures in March
+> 2026 [1].
+> 
+> The resulting .config does not change.
+> 
+> Link: https://lore.kernel.org/r/20260317-arm_defconf_cleanup-v1-2-8eecb7fdd24d@kernel.org [1]
+> Co-developed-by: Vincent Mailhol (Arm) <mailhol@kernel.org>
+> Signed-off-by: Vincent Mailhol (Arm) <mailhol@kernel.org>
+> Acked-by: Paul Walmsley <pjw@kernel.org> # arch/riscv
+> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
 
---d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-
-On Wed, 18 Nov 2026 16:57:35 +0800, Wang Yang wrote:
-> Describe the K3-specific non-linear peripheral window in a vendor
-> binding. Reuse the existing EC keyboard schema and keep the Google EC
-> binding unchanged. Point the vendor controller child schema at this
-> binding.
->
-[...]
->  patternProperties:
->    '^ec@[0-9a-f]+$':
-> -    $ref: /schemas/embedded-controller/google,cros-ec.yaml#
-> +    $ref: /schemas/embedded-controller/spacemit,k3-cros-ec.yaml#
-
-Patch 1 points the ec@ child at google,cros-ec.yaml, which does not
-accept spacemit,k3-cros-ec, and this patch rewrites that line right
-away. Please add the EC binding first and have the controller binding
-reference it from the start, so no intermediate commit describes the
-child wrongly.
-
---=20
-Troy Mitchell
-
---d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaw00iSEcdHJveS5taXRj
-aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+dlAEAu+SXX+lkUv3g
-n6WTX44fk/BIAqrC0Fv9b25RS6QzIGEA/jg8kzBLZdSsqPT0VRqBBZA+/8V7XT/T
-KP1bb0BNgQED
-=gM7v
------END PGP SIGNATURE-----
-
---d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4--
+Acked-by: Vincent Mailhol (Arm) <mailhol@kernel.org>
 
 
---===============3215335863105516396==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Yours sincerely,
+Vincent Mailhol
+
 
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
-
---===============3215335863105516396==--
-
