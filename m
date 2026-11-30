@@ -2,72 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 072C4606A32F
-	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 01:59:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48505606A334
+	for <linux-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 02:30:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e2bVIR2o;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjixdFnH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pQWfSKzY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=WX2NNStA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=f9+VnrAg37ayCE4znqilPPeO+x0u1dc7gvpCIUHNJvk=; b=e2bVIR2oPsiE+01U3nvMmW3vT0
-	3+XYrYEfJE+5dcV76Jrte5EESNsTCxRzRZtrwJt11atuEo64mNYLbSDknPTWu9seWX1ziGo2rLHgD
-	Cuxgu7ge3t/NGtkm5purA3oirHRrSlxs5CMmLOQekbdZvyw7so8apij8aQARHOlLKkWuJ5LHzHcx+
-	ZL3Uh7TwtskozJYNvDnd+Sh59QSOq7G07unLUgacNgtiqusO7NdAoWL3DCCL48854b7djsiUHdend
-	o5z3LqP467WZtF0zmuCRV6qdujCcbaN32+8pT1U+d8JP9UAPHXvpS2WbJmGfw4je/R+CsL/dnRpD9
-	YIuIzp5A==;
+	bh=hz//ocINTwxkMM/GawPN93aZHmPfyQk9qa18/Q95FNw=; b=pQWfSKzYfr+AjUqAVhpXHlOGBT
+	JWzMWbO2VjeSh8CgSlCblTfru4D59J7K6JWOlesFC08xMTtrAG0g3CY8K5GEBopxnwB0hNEkKFXXl
+	thBF00NjRUl/KZNQBPuJ1eCIRS6Ghvwmvi11HEwbKH4UmB8FzsdK4pA+Q0hhZSx57CmhV8+cVKvyD
+	VS7sO0Rd4yA7PHqL/cFWJJnn2uHtc2uuytxJSS4YKjIUpDpu5fCchEmk6e3curzgVivIxo5sm5mjL
+	QvYLT+61LjfKSiGFsmf4fiU3hE4UMRLUwunRvUfP9R3UzO8AqW0UKpFqexI7znopAmolzEkaRdKBt
+	RYnribNA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqfb-00000002sF1-3ldE;
-	Mon, 30 Nov 2026 01:59:07 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xXr9o-00000002xIs-2DN4;
+	Mon, 30 Nov 2026 02:30:20 +0000
+Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqfa-00000002sEv-2nhY
+	id 1xXr9i-00000002xGP-3XZC
 	for linux-riscv@lists.infradead.org;
-	Mon, 30 Nov 2026 01:59:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0B6424309C;
-	Mon, 30 Nov 2026 01:59:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C84531F00896;
-	Mon, 30 Nov 2026 01:59:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796003945;
-	bh=XyplFIzA94Ok6ECcxbxmFic3ugq7HUE84GG07IuddnI=;
-	h=From:Date:Subject:To:Cc;
-	b=BjixdFnHcdPgj5fQBYGDkOBxsiArSUMjmKDrUB8tmVZX7sarVTihyAwcN73vKkCDs
-	 IPQJR6L1D4tUPvbDdjrPF6VXy3UYvpPBO9F9DtlqOVuBjyHDZTeWJKOomOWdmEM75H
-	 4K3JySmaOD1qBMmqRMpW9RuVTHKudn30jCEZHGbhMml1pEZma2iYu/iwBW1y6NxDYW
-	 Ptl20rjDWQi4yhvAFt4tkAaeQQZCe+YTHpGQ8iShNMWFbg+7W6j19QHi8YPpMUfihb
-	 xo8FkxGgis0saQ97EqKwqyUrAlv+SbjmmEcA5QokBrc3kYSzNBP6OVUQZNhaCZWzxx
-	 yf4yJIoYpt3Bw==
-From: "GUO Ren (XuanTie)" <guoren@kernel.org>
-Date: Mon, 30 Nov 2026 01:58:35 +0000
-Subject: [PATCH v8] riscv: errata: Add C-SKY ERRATA WRITE_ONCE fixup
+	Mon, 30 Nov 2026 02:30:19 +0000
+Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so4364670a91.2
+        for <linux-riscv@lists.infradead.org>; Sun, 29 Nov 2026 18:30:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796005814; x=1796610614; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n0vTAbY13GNfvemC9nzQn109YllQkT7d3RuV7g6374U=;
+        b=WX2NNStAjXcv6Kh/Ls9J8rnguAlhiR/NLzKDlvdU6ORJjgM+jP2JpYVj9nNj+tqr3y
+         UZdtdWTpitMcj/n4IQssXv0T2j2xs8fPRZJukR2OuSrR66eaYIoQb/uoUwm06S81IwRR
+         zTX07AYZvN5lbnYdWi7+kYv6pl8hOdLvZAWOoIc8PoxyQ5gUDksDhHgM1Ze9UMiWhyil
+         lZxmG56QViszbfAfywJRo71g0Yo0y17IVswWgev2RqTP9otr6tlBr5/KYcjQOeHo0AjL
+         VjsEopk4BMCaUfmVQ0JczSew5+J2P7BE8XjowOBsvGjlN1kB52dQLBMnqIUC7wUsqNKa
+         cu/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796005814; x=1796610614;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n0vTAbY13GNfvemC9nzQn109YllQkT7d3RuV7g6374U=;
+        b=bwuFUZU1TLiDDH/nRM2K/TrHJ3mni0RMoPW/x5ZZEqAVJCtzZw07Stl//7CSh4Uzkh
+         2GlbFtvB3Ri5AyxzKqny2AXhdHIOVmDOXTdBAuzYpuHc9khnLyRntR3lRg+0lCamHyQw
+         cPX5jCPsZ2HwjGNJkjbgTPSH0RkrExFj8DScwfFGfLoqJo0fVG3c4Va+/5NnJJXDjOIe
+         N7nRYAa1V9rGKKPgZ00fI8mDnJH85wFcJIHx7WsEXJ1ckAE7jMYzsEXbgEBKspRKPv/k
+         T9nZydE8ss+ScwK5dCt0vpRilK0w9sY+AkbApMNB7zhY0Bbq7gaOUGzCLTJEeJOLbqHp
+         Jy/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFp752NpdyFG2pt9Wx16VhMnoA31pj8jr/mlcnsGUgSv7o+pnrOlQmqsv1jATatqvQiRKLZ8VtLQIxEqg==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/tvakSWltn9QF1aMkDUsDzEGgCLUuUB1NDo7uHYXLWrtNELzd8
+	LY7zEQfnOtTfA18HY1grZlmaS2b2Ty0KpYG1JaaeCmGBFNKy2UOoLXZgooqYVZj8aP0=
+X-Gm-Gg: AZFdTZfMM2P23XlTlbxl+ra4i3JTz6kCmIbTynTbq8H+VWLonhGGRo6owZtVuGus4bQ
+	R74o/ylEXXH6VfTVh/hTBksJ25NJfAsmX8rIvgIaPiEFdFrrn+qh/RA+BXQnCTHiD33j6zqe/4K
+	sMoR7vtG8MdQjqbpT4k6NERL4f0qET95yvG4wpe2YBpTeXcnzhaokRKaZXORBjoPxLAK6z4cqCs
+	0r+7TyJcYTmJAxdWva0X88whnFKnpPB81LqYm8OWUY+u7/r+1sEXsM7Xdzz+fAG6gdTriX3O19I
+	2/q1HxOEikDqEoDK/mQPs3+lTH+FiD4oyPJMYcTrBgxONbIE6Ihh2dVimW7+QKTRYn8WIDMMej1
+	swCLjchEaD4BB6+2EvwWhQKbQ+cf6/sPG8d3b/JGpmMeoekXNeoOMJS1dGkL2p2Za0nciedhq0K
+	kHtlIjdlcJzZMAySu80glzWNbRJAcOIwGnOD93EylrWXHn+rjWbs0KSeglFJxFW/hNx7ZW+MW8H
+	jZPppARImxUo7IgLeAfrNqydOcqRwkk+cp+gSGzCf42hqYc6IxIUZwe3ywTOCDEZDrf/i5s0E7i
+	bDpgob8Xuz27LCYS8ZpaExgRPDmfYUjz9ES8mwTjGYP//R8kzA04V8NtIvLsasR647Hw4BoGkak
+	vWGUupYeG4bJ94w==
+X-Received: by 2002:a17:90b:5109:b0:3b1:82fb:7e03 with SMTP id 98e67ed59e1d1-3b41c9b25a2mr34024427a91.11.1796005813683;
+        Sun, 29 Nov 2026 18:30:13 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.04
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 18:30:13 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: tony.luck@intel.com,
+	reinette.chatre@intel.com,
+	ben.horgan@arm.com,
+	Dave.Martin@arm.com,
+	james.morse@arm.com,
+	babu.moger@amd.com,
+	fustini@kernel.org,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	fenghuay@nvidia.com,
+	shuah@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org
+Cc: Yunhui Cui <cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 01/13] resctrl: Introduce interfaces for logical control IDs
+Date: Mon, 30 Nov 2026 10:29:17 +0800
+Message-Id: <20261130022929.71748-2-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261130-write_once-v8-1-3e98413e2d4c@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAErYDGsC/22Oyw6CMBREf4V0bUlvBQqu/A9DTC0XqI/W3AJqC
- P8u4IaFy5PMnJmRBSSLgR2ikREONljvZsh3ETOtdg1yW83MpJAZgEz4i2yHZ+8M8kpLqBQobZR
- kc+FJWNv3KjuVPw795YqmWwxLoib/4F1LqLdSIUAqkDEUqUqzhANvek/ojjckh/fYU7OUWxs6T
- 5/16qCWkb+vBjULEkhzXeyF1rnYasppmr5PypCr9AAAAA==
-X-Change-ID: 20261124-write_once-da21d717ac72
-To: Drew Fustini <fustini@kernel.org>, Han Gao <gaohan@iscas.ac.cn>, 
- Inochi Amaoto <inochiama@gmail.com>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Arnd Bergmann <arnd@arndb.de>, 
- Chen Wang <chen.wang@linux.dev>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-arch@vger.kernel.org, sophgo@lists.linux.dev, 
- Alexandre Ghiti <alexghiti@rivosinc.com>, 
- Leonardo Bras <leobras@redhat.com>, Yao Zi <me@ziyao.cc>, 
- Chen Wang <unicorn_wang@outlook.com>, 
- Xiaoguang Xing <xiaoguang.xing@sophgo.com>, 
- "GUO Ren (XuanTie)" <guoren@kernel.org>
-X-Mailer: b4 0.16.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_183014_892197_A6E93AEA 
+X-CRM114-Status: GOOD (  12.28  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,279 +131,165 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The early version of C-SKY C910 core has a store merge buffer
-delay problem. The store merge buffer could improve the store queue
-performance by merging multi-store requests, but when there are not
-continued store requests, the prior single store request would be
-waiting in the store queue for a long time. That would cause
-significant problems for communication between multi-cores. This
-problem was found on sg2042 platform with the qspinlock lock torture
-test.
+resctrl currently uses a control group ID both to identify the group and
+to select a hardware entry. Request-ID mapping allows these IDs to
+differ, while I/O allocation continues to identify a physical entry.
+Introduce separate architecture interfaces for control-group
+initialization, policy updates and I/O allocation. The x86 and MPAM
+backends retain their existing identity behavior.
 
-So appending a fence w.o could immediately flush the store merge
-buffer and let other cores see the write result.
-
-This will apply the WRITE_ONCE errata to handle the non-standard
-behavior via appending a fence w.o instruction for WRITE_ONCE().
-
-This problem is only observed on the sg2042 hardware platform: it
-takes hours of locktorture stress testing to trigger the livelock
-once, and an interrupt can break the livelock. No user space
-application has been observed to hit this problem, so there is no
-need to modify user space WRITE_ONCE(). The vDSO code runs in user
-space context as well, so its WRITE_ONCE() does not need the errata
-fence either.
-
-Acked-by: Arnd Bergmann <arnd@arndb.de>
-Reviewed-by: Alexandre Ghiti <alexghiti@rivosinc.com>
-Reviewed-by: Leonardo Bras <leobras@redhat.com>
-Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
-Tested-by: Han Gao <gaohan@iscas.ac.cn>
-Tested-by: Yao Zi <me@ziyao.cc>
-Cc: Chen Wang <unicorn_wang@outlook.com>
-Cc: Xiaoguang Xing <xiaoguang.xing@sophgo.com>
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: Drew Fustini <fustini@kernel.org>
-Co-developed-by: Han Gao <gaohan@iscas.ac.cn>
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-Reviewed-by: Drew Fustini <fustini@kernel.org>
-Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
-Changelog
+ arch/x86/kernel/cpu/resctrl/ctrlmondata.c | 19 +++++++++++++++++--
+ drivers/resctrl/mpam_resctrl.c            | 19 +++++++++++++++++--
+ fs/resctrl/ctrlmondata.c                  |  4 ++--
+ fs/resctrl/rdtgroup.c                     |  2 +-
+ include/linux/resctrl.h                   |  7 ++++++-
+ 5 files changed, 43 insertions(+), 8 deletions(-)
 
-v8:
- - Add Reviewed-by: Drew Fustini <fustini@kernel.org>, who tested v7
-   on QEMU -cpu thead-c906 with CONFIG_DEBUG_VIRTUAL=y: it boots fine
-   and the vDSO has no entries in .alternative.
- - Refine the tile.
-
-v7:
-https://lore.kernel.org/linux-riscv/20261124-write_once-v7-1-4158a930aa80@kernel.org/
- - Define BUILD_VDSO for the riscv vDSO build (as arm64, powerpc and
-   others do) and use it to keep the WRITE_ONCE errata alternative out
-   of the vDSO. The vdso getrandom code uses WRITE_ONCE(), so v6 added
-   .alternative entries to the vDSO and booting with
-   CONFIG_DEBUG_VIRTUAL=y hit VIRTUAL_BUG_ON() in vmalloc_to_page(),
-   as reported by Drew Fustini:
-   https://lore.kernel.org/linux-riscv/awPgjwuswbjeDftg@thelio/
-   Fold in Han Gao's "riscv: vdso: Define BUILD_VDSO" patch:
-   https://lore.kernel.org/linux-riscv/20261124-riscv-vdso-build-vdso-v1-1-c52b0b3592dc@iscas.ac.cn/
- - Clarify in the commit message why user space and the vDSO are not
-   affected by the livelock.
- - Rebase on v7.4-rc4.
-
-v6:
-https://lore.kernel.org/linux-riscv/20261120012712.1957564-1-guoren@kernel.org/
- - Refine the title
- - Focus on SG2042 fixup
- - Rebase on v7.4-rc3
-
-v5:
-https://lore.kernel.org/linux-riscv/20260421143154.1590156-1-guoren@kernel.org/
- - Add Acked-by: Arnd Bergmann <arnd@arndb.de> for asm/generic
- - Add Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
- - Rebase on v7.0
-
-v4:
-https://lore.kernel.org/linux-riscv/20260412143116.1445893-1-guoren@kernel.org/
- - Add Reviewed-by: Alexandre Ghiti <alexghiti@rivosinc.com>
-   (https://lore.kernel.org/linux-riscv/1cfdf6c1-a384-43ad-9588-284335d073f7@ghiti.fr/)
- - Add Tested-by: Yao Zi <me@ziyao.cc>
- - Rebase on v7.0-rc7
-
-v3:
-https://lore.kernel.org/linux-riscv/20260125063941.443777-1-guoren@kernel.org/
- - Rebase on 6.19-rc6.
- - Remove errata_list_vendors patch which has been merged.
- - Add Tested-by tag.
-
-v2:
-https://lore.kernel.org/linux-riscv/20250713155321.2064856-1-guoren@kernel.org/
- - Add new header file for errata_list_vendors.
- - Rebase newest kernel version.
-
-v1:
-https://lore.kernel.org/all/20241214143039.4139398-1-guoren@kernel.org/
----
-Changes in v8:
-- Add Reviewed-by: Drew Fustini <fustini@kernel.org>, who tested v7
-  on QEMU -cpu thead-c906 with CONFIG_DEBUG_VIRTUAL=y: it boots fine
-  and the vDSO has no entries in .alternative.
-- No functional change; code is identical to v7.
-- Link to v7: https://patch.msgid.link/20261124-write_once-v7-1-4158a930aa80@kernel.org
-
-To: Paul Walmsley <pjw@kernel.org>
-To: Palmer Dabbelt <palmer@dabbelt.com>
-To: Albert Ou <aou@eecs.berkeley.edu>
-To: Alexandre Ghiti <alex@ghiti.fr>
-To: Arnd Bergmann <arnd@arndb.de>
-To: Chen Wang <chen.wang@linux.dev>
-To: Inochi Amaoto <inochiama@gmail.com>
-Cc: linux-riscv@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-arch@vger.kernel.org
-Cc: sophgo@lists.linux.dev
----
- arch/riscv/Kconfig.errata                    | 18 +++++++++++++++++
- arch/riscv/errata/thead/errata.c             | 20 +++++++++++++++++++
- arch/riscv/include/asm/errata_list_vendors.h |  3 ++-
- arch/riscv/include/asm/rwonce.h              | 30 ++++++++++++++++++++++++++++
- arch/riscv/kernel/vdso/Makefile              |  1 +
- include/asm-generic/rwonce.h                 |  2 ++
- 6 files changed, 73 insertions(+), 1 deletion(-)
-
-diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
-index 4f77b3c6d7fd..dfa99f1cfd4e 100644
---- a/arch/riscv/Kconfig.errata
-+++ b/arch/riscv/Kconfig.errata
-@@ -179,4 +179,22 @@ config ERRATA_THEAD_GHOSTWRITE
- 
- 	  If you don't know what to do here, say "Y".
- 
-+config ERRATA_THEAD_WRITE_ONCE
-+	bool "Apply C-SKY WRITE_ONCE errata"
-+	depends on ERRATA_THEAD
-+	default y
-+	help
-+	  The early version of C-SKY C9xx cores of sg2042 & th1520 have a
-+	  store merge buffer delay problem. The store merge buffer could
-+	  improve the store queue performance by merging multi-store
-+	  requests, but when there are no continued store requests, the
-+	  prior single store request would be waiting in the store queue
-+	  for a long time. That would cause significant problems for
-+	  communication between multi-cores. Appending a fence w.o could
-+	  immediately flush the store merge buffer and let other cores
-+	  see the write result.
-+
-+	  This will apply the WRITE_ONCE errata to handle the non-standard
-+	  behavior via appending a fence w.o instruction for WRITE_ONCE().
-+
- endmenu # "CPU errata selection"
-diff --git a/arch/riscv/errata/thead/errata.c b/arch/riscv/errata/thead/errata.c
-index 6f1c683f0ec0..64683882d50b 100644
---- a/arch/riscv/errata/thead/errata.c
-+++ b/arch/riscv/errata/thead/errata.c
-@@ -168,6 +168,23 @@ static bool errata_probe_ghostwrite(unsigned int stage,
- 	return true;
+diff --git a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
+index 46ec3fa368ebf..1c2b20f623a37 100644
+--- a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
++++ b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
+@@ -47,7 +47,7 @@ int resctrl_arch_update_one(struct rdt_resource *r, struct rdt_ctrl_domain *d,
+ 	return 0;
  }
  
-+static bool errata_probe_write_once(unsigned int stage,
-+				    unsigned long arch_id, unsigned long impid)
+-int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
++static int resctrl_arch_update_domains_id(struct rdt_resource *r, u32 id)
+ {
+ 	struct resctrl_staged_config *cfg;
+ 	struct rdt_hw_ctrl_domain *hw_dom;
+@@ -67,7 +67,7 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
+ 			if (!cfg->have_new_ctrl)
+ 				continue;
+ 
+-			idx = resctrl_get_config_index(closid, t);
++			idx = resctrl_get_config_index(id, t);
+ 			if (cfg->new_ctrl == hw_dom->ctrl_val[idx])
+ 				continue;
+ 			hw_dom->ctrl_val[idx] = cfg->new_ctrl;
+@@ -89,6 +89,21 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
+ 	return 0;
+ }
+ 
++int resctrl_arch_init_ctrl_domains(struct rdt_resource *r, u32 logical_ctrl_id)
 +{
-+	if (!IS_ENABLED(CONFIG_ERRATA_THEAD_WRITE_ONCE))
-+		return false;
-+
-+	/* target-c9xx cores report arch_id and impid as 0 */
-+	if (arch_id != 0 || impid != 0)
-+		return false;
-+
-+	if (stage == RISCV_ALTERNATIVES_BOOT ||
-+	    stage == RISCV_ALTERNATIVES_MODULE)
-+		return true;
-+
-+	return false;
++	return resctrl_arch_update_domains_id(r, logical_ctrl_id);
 +}
 +
- static u32 thead_errata_probe(unsigned int stage,
- 			      unsigned long archid, unsigned long impid)
- {
-@@ -183,6 +200,9 @@ static u32 thead_errata_probe(unsigned int stage,
- 
- 	errata_probe_ghostwrite(stage, archid, impid);
- 
-+	if (errata_probe_write_once(stage, archid, impid))
-+		cpu_req_errata |= BIT(ERRATA_THEAD_WRITE_ONCE);
++int resctrl_arch_update_domains(struct rdt_resource *r, u32 logical_ctrl_id)
++{
++	return resctrl_arch_update_domains_id(r, logical_ctrl_id);
++}
 +
- 	return cpu_req_errata;
++int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id)
++{
++	return resctrl_arch_update_domains_id(r, physical_ctrl_id);
++}
++
+ u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
+ 			    u32 closid, enum resctrl_conf_type type)
+ {
+diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+index 5468367776e26..2cb098eaf22a1 100644
+--- a/drivers/resctrl/mpam_resctrl.c
++++ b/drivers/resctrl/mpam_resctrl.c
+@@ -1505,7 +1505,7 @@ int resctrl_arch_update_one(struct rdt_resource *r, struct rdt_ctrl_domain *d,
+ 	return mpam_apply_config(dom->ctrl_comp, partid, &cfg);
  }
  
-diff --git a/arch/riscv/include/asm/errata_list_vendors.h b/arch/riscv/include/asm/errata_list_vendors.h
-index 02b5ab0d23a8..678cd0d42b42 100644
---- a/arch/riscv/include/asm/errata_list_vendors.h
-+++ b/arch/riscv/include/asm/errata_list_vendors.h
-@@ -19,7 +19,8 @@
- #define	ERRATA_THEAD_MAE 0
- #define	ERRATA_THEAD_PMU 1
- #define	ERRATA_THEAD_GHOSTWRITE 2
--#define	ERRATA_THEAD_NUMBER 3
-+#define	ERRATA_THEAD_WRITE_ONCE 3
-+#define	ERRATA_THEAD_NUMBER 4
- #endif
+-int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
++static int resctrl_arch_update_domains_id(struct rdt_resource *r, u32 id)
+ {
+ 	int err;
+ 	struct rdt_ctrl_domain *d;
+@@ -1523,7 +1523,7 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
+ 			if (!cfg->have_new_ctrl)
+ 				continue;
  
- #ifdef CONFIG_ERRATA_MIPS
-diff --git a/arch/riscv/include/asm/rwonce.h b/arch/riscv/include/asm/rwonce.h
-new file mode 100644
-index 000000000000..327a663f90d2
---- /dev/null
-+++ b/arch/riscv/include/asm/rwonce.h
-@@ -0,0 +1,30 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+
-+#ifndef __ASM_RWONCE_H
-+#define __ASM_RWONCE_H
-+
-+#include <linux/compiler_types.h>
-+#include <asm/alternative-macros.h>
-+#include <asm/vendorid_list.h>
-+#include <asm/errata_list_vendors.h>
-+
-+#if defined(CONFIG_ERRATA_THEAD_WRITE_ONCE) && !defined(NO_ALTERNATIVE) \
-+					    && !defined(BUILD_VDSO)
-+
-+#define __WRITE_ONCE(x, val)				\
-+do {							\
-+	*(__volatile__ typeof(x) *)&(x) = (val);	\
-+	asm volatile(ALTERNATIVE(			\
-+		"nop",					\
-+		"fence w, o",				\
-+		THEAD_VENDOR_ID,			\
-+		ERRATA_THEAD_WRITE_ONCE,		\
-+		CONFIG_ERRATA_THEAD_WRITE_ONCE)		\
-+		: : : "memory");			\
-+} while (0)
-+
-+#endif /* CONFIG_ERRATA_THEAD_WRITE_ONCE && !NO_ALTERNATIVE && !BUILD_VDSO */
-+
-+#include <asm-generic/rwonce.h>
-+
-+#endif	/* __ASM_RWONCE_H */
-diff --git a/arch/riscv/kernel/vdso/Makefile b/arch/riscv/kernel/vdso/Makefile
-index c023046a3fd7..b99645672634 100644
---- a/arch/riscv/kernel/vdso/Makefile
-+++ b/arch/riscv/kernel/vdso/Makefile
-@@ -35,6 +35,7 @@ endif
+-			err = resctrl_arch_update_one(r, d, closid, t,
++			err = resctrl_arch_update_one(r, d, id, t,
+ 						      cfg->new_ctrl);
+ 			if (err)
+ 				return err;
+@@ -1533,6 +1533,21 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
+ 	return 0;
+ }
  
- ccflags-y := -fno-stack-protector
- ccflags-y += -DDISABLE_BRANCH_PROFILING
-+ccflags-y += -DBUILD_VDSO
- ccflags-y += -fno-builtin
- ccflags-y += $(CONFIG_CC_OPT_INLINE_MEMSET)
- ccflags-y += $(KBUILD_BASE_ISA)$(CFI_MARCH)
-diff --git a/include/asm-generic/rwonce.h b/include/asm-generic/rwonce.h
-index 52b969c7cef9..4e2d941f15a1 100644
---- a/include/asm-generic/rwonce.h
-+++ b/include/asm-generic/rwonce.h
-@@ -50,10 +50,12 @@
- 	__READ_ONCE(x);							\
- })
++int resctrl_arch_init_ctrl_domains(struct rdt_resource *r, u32 logical_ctrl_id)
++{
++	return resctrl_arch_update_domains_id(r, logical_ctrl_id);
++}
++
++int resctrl_arch_update_domains(struct rdt_resource *r, u32 logical_ctrl_id)
++{
++	return resctrl_arch_update_domains_id(r, logical_ctrl_id);
++}
++
++int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id)
++{
++	return resctrl_arch_update_domains_id(r, physical_ctrl_id);
++}
++
+ void resctrl_arch_reset_all_ctrls(struct rdt_resource *r)
+ {
+ 	struct mpam_resctrl_res *res;
+diff --git a/fs/resctrl/ctrlmondata.c b/fs/resctrl/ctrlmondata.c
+index a37b245fd02a0..eb3248350254b 100644
+--- a/fs/resctrl/ctrlmondata.c
++++ b/fs/resctrl/ctrlmondata.c
+@@ -827,7 +827,7 @@ static int resctrl_io_alloc_init_cbm(struct resctrl_schema *s, u32 closid)
+ 			       sizeof(d->staged_config[0]));
+ 	}
  
-+#ifndef __WRITE_ONCE
- #define __WRITE_ONCE(x, val)						\
- do {									\
- 	*(volatile typeof(x) *)&(x) = (val);				\
- } while (0)
-+#endif
+-	ret = resctrl_arch_update_domains(r, closid);
++	ret = resctrl_arch_update_io_alloc(r, closid);
+ out:
+ 	rdt_staged_configs_clear();
+ 	return ret;
+@@ -1058,7 +1058,7 @@ ssize_t resctrl_io_alloc_cbm_write(struct kernfs_open_file *of, char *buf,
+ 	if (ret)
+ 		goto out_clear_configs;
  
- #define WRITE_ONCE(x, val)						\
- do {									\
-
----
-base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-change-id: 20261124-write_once-da21d717ac72
-
-Best regards,
---  
-GUO Ren (XuanTie) <guoren@kernel.org>
+-	ret = resctrl_arch_update_domains(r, io_alloc_closid);
++	ret = resctrl_arch_update_io_alloc(r, io_alloc_closid);
+ 
+ out_clear_configs:
+ 	rdt_staged_configs_clear();
+diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+index c56cc1507c917..caa9fe68308e5 100644
+--- a/fs/resctrl/rdtgroup.c
++++ b/fs/resctrl/rdtgroup.c
+@@ -3861,7 +3861,7 @@ static int rdtgroup_init_alloc(struct rdtgroup *rdtgrp)
+ 				goto out;
+ 		}
+ 
+-		ret = resctrl_arch_update_domains(r, rdtgrp->closid);
++		ret = resctrl_arch_init_ctrl_domains(r, rdtgrp->closid);
+ 		if (ret < 0) {
+ 			rdt_last_cmd_puts("Failed to initialize allocations\n");
+ 			goto out;
+diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
+index b6b4519a51908..a5e3e4b3fd836 100644
+--- a/include/linux/resctrl.h
++++ b/include/linux/resctrl.h
+@@ -410,7 +410,12 @@ static inline u32 resctrl_get_default_ctrl(struct rdt_resource *r)
+ /* The number of closid supported by this resource regardless of CDP */
+ u32 resctrl_arch_get_num_closid(struct rdt_resource *r);
+ u32 resctrl_arch_system_num_rmid_idx(void);
+-int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid);
++
++int resctrl_arch_init_ctrl_domains(struct rdt_resource *r, u32 logical_ctrl_id);
++
++int resctrl_arch_update_domains(struct rdt_resource *r, u32 logical_ctrl_id);
++
++int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id);
+ 
+ bool resctrl_enable_mon_event(enum resctrl_event_id eventid, bool any_cpu,
+ 			      unsigned int binary_bits, void *arch_priv);
+-- 
+2.39.2 (Apple Git-143)
 
 
 _______________________________________________
