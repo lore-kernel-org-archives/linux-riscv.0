@@ -2,40 +2,40 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3901A606A332
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 13:29:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD92606A320
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 13:29:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xu7c0gWU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JDngcNZY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RYgvPv1DMrRVQgDgf9hRQDdnQt3n/dnLTUVoPy+dXgA=; b=xu7c0gWU91k6g0hkrfkDqGqI8z
-	CmHWdaYrx1JdziS+26i8r+PAslH/eFCOMhLKCBCHcVazmnDU7udx13jjnaI1h2K/uadhtSmrAskxt
-	OBTlCB8UXRtziBMnk4T6DI7GfL0oaWhcFjMq03chd2ZIR543p3IeJHHoYaGTtvaId/+AFlfNyPZZk
-	UOJ//t25atjCnPdTLlw6KcbU8ZzjbNqXD54PHwTt10bH/sUvCV9hvxFOD6QwAlBeBf+gQVK1CaZDW
-	ar+z0DO7T+01G6M+dtm9XMJ/K0WMNQEy5Wf3dr4Q6I7Gkn/sLjb3Vr4l5aL5QE75gNrKqKWun/fpa
-	ZBgybfCg==;
+	bh=cAvmdbcVPQQDzr10FXNZs4U3912BqCL+bLly2f0iJr0=; b=JDngcNZYjrfH9HbEqk3OJpxMYk
+	Fq4FMX4jYhVCJelbXHLzCmYWSEEVKZ8WCJSCH0sNcAi1Sqp2hrv2Kp9HvjXBe3bJMedOCxDsRg2A5
+	1A0Mfptm0teJVtCCUolxQJzfd/VXcLAVpCmCbGWWMs142FzONymyZpjnU9c6E1HTm1CRRt/mtj7W0
+	964uCo3fFR91GXK9A8gzotJk8I4tW1ZWj0uH6ovdCGZO62ILsjh1mNFb9OGq6Epv4Ml4tZ4vwuTNa
+	ggzsblQ+NKpIo3Ft+kErvlgvLpexIFUmgF3x6ug/fx3KEVOAsP9ysxUFnPh4HlWh9t0sdxDNAoZh6
+	HspqyU8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNvK-00000008G1g-23n4;
-	Tue, 01 Dec 2026 13:29:34 +0000
-Received: from dggmsgout12.his.huawei.com ([124.71.93.112])
+	id 1xYNvO-00000008G3w-2qVu;
+	Tue, 01 Dec 2026 13:29:38 +0000
+Received: from dggmsgout13.his.huawei.com ([124.71.94.104])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNvG-00000008Fyn-0LH1
+	id 1xYNvH-00000008Fyq-38Do
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 13:29:33 +0000
+	Tue, 01 Dec 2026 13:29:34 +0000
 Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jf1v61ZXvz1yXV
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jf1v62YwJz1rr42
 	for <linux-riscv@lists.infradead.org>; Tue,  1 Dec 2026 21:29:06 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id AB1C64056B
+	by mail.maildlp.com (Postfix) with ESMTP id 840644056B
 	for <linux-riscv@lists.infradead.org>; Tue,  1 Dec 2026 21:29:20 +0800 (CST)
 Received: from ultra.huawei.com (unknown [10.90.53.71])
-	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCHveyvyw5roXYmGg--.32601S4;
+	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCHveyvyw5roXYmGg--.32601S2;
 	Tue, 01 Dec 2026 21:29:20 +0800 (CST)
 From: Pu Lehui <pulehui@huaweicloud.com>
 To: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
@@ -59,36 +59,34 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Alexandre Ghiti <alex@ghiti.fr>,
 	Pu Lehui <pulehui@huawei.com>,
 	Pu Lehui <pulehui@huaweicloud.com>
-Subject: [PATCH bpf-next 2/4] riscv, bpf: Reuse tailcall epilogue across tailcall sites
-Date: Tue,  1 Dec 2026 13:34:02 +0000
-Message-Id: <20261201133404.2227100-3-pulehui@huaweicloud.com>
+Subject: [PATCH bpf-next 0/4] riscv, bpf: Miscellaneous JIT optimizations
+Date: Tue,  1 Dec 2026 13:34:00 +0000
+Message-Id: <20261201133404.2227100-1-pulehui@huaweicloud.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201133404.2227100-1-pulehui@huaweicloud.com>
-References: <20261201133404.2227100-1-pulehui@huaweicloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: gCh0CgCHveyvyw5roXYmGg--.32601S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxuFyUur1fAFWfZw1xWw48WFg_yoWrCrWkpF
-	WUKwn3CrZYqF1IgF9rJFWDXr1akw4qva43Gr1UC3yFkanFqrWkW3WFk34Y9ry5ury8WrWr
-	XFZ8Kr1fu3WkA37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm014x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
-	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
-	8EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2AI
-	xVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20x
-	vE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xv
-	r2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04
-	v7MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
-	AF67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE
-	2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
-	vEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVj
-	vjDU0xZFpf9x0pRHKZLUUUUU=
+X-CM-TRANSID: gCh0CgCHveyvyw5roXYmGg--.32601S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Kr17Jr4DXF13ZF15XrW7twb_yoW8Jw4DpF
+	4fKry3ZrykXr13Zws3JayUX3W3tr4ku3y3Xr47tryxZ3Z09ry2grn5Kw48uryakFyrXw1F
+	vrn09r1rCw1kZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9j14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s
+	0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xII
+	jxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr
+	1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxa
+	n2IY04v7MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4
+	AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE
+	17CEb7AF67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMI
+	IF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4l
+	IxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvf
+	C2KfnxnUUI43ZEXa7sRidbbtUUUUU==
 X-CM-SenderInfo: psxovxtxl6x35dzhxuhorxvhhfrp/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_052930_476765_9252A81D 
-X-CRM114-Status: GOOD (  14.45  )
+X-CRM114-CacheID: sfid-20261201_052932_171740_90B388A0 
+X-CRM114-Status: UNSURE (   5.10  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,127 +102,41 @@ Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Pu Lehui <pulehui@huawei.com>
 
-Currently, the RV64 BPF JIT emits a full tailcall epilogue inline at
-every bpf_tail_call() site. For programs with multiple tailcalls,
-duplicating the register restoration and stack unwinding sequences
-bloats the JIT image.
+This series brings four improvements to the RISC-V BPF JIT:
 
-Emit the tailcall epilogue only at the first bpf_tail_call() site and
-record its offset in ctx->tc_epilog_off, then have subsequent tailcall
-sites jump to it after loading the target address. Keeping the normal
-epilogue separate preserves ret (jr ra) for hardware return address
-stack (RAS) prediction and avoids extra instructions on the normal exit
-path. Also rename the fixed_addr parameter of emit_jump_and_link() and
-emit_call() to can_relax to better reflect its meaning.
+- Patch 1 fixes forward jump offset calculation across JIT passes so
+  large programs (e.g. no_limits/dump) converge in 2 passes instead of
+  hitting NR_JIT_ITERATIONS.
+- Patch 2 reuses the tailcall epilogue across multiple bpf_tail_call()
+  sites on RV64 to shrink JIT image size.
+- Patch 3 introduces a per-image PLT on RV64 to eliminate stop_machine()
+  in bpf_arch_text_poke(), reducing trampoline attach/detach latency.
+- Patch 4 removes the now-redundant RV64 arch_bpf_trampoline_skip() and
+  4-byte-aligns the skip nop in invoke_bpf_prog().
 
-Tested with synthetic programs containing 10 and 100 distinct
-bpf_tail_call() sites on RV64 (with RVC enabled):
+This series has been tested with riscv-bpf-daily and passed:
+https://github.com/pulehui/riscv-bpf-daily/pull/26
 
-  Program       Before      After       Savings
-  tailcall_10   1368 B      1272 B      -96 B   (-7.02%)
-  tailcall_100  11816 B     10800 B     -1016 B (-8.60%)
+Pu Lehui (4):
+  riscv, bpf: Fix forward jump offset calculation during JIT passes
+  riscv, bpf: Reuse tailcall epilogue across tailcall sites
+  riscv, bpf: Eliminate stop_machine in bpf_arch_text_poke with
+    per-image PLT
+  riscv, bpf: Remove arch_bpf_trampoline_skip
 
-Signed-off-by: Pu Lehui <pulehui@huawei.com>
----
- arch/riscv/net/bpf_jit.h        |  1 +
- arch/riscv/net/bpf_jit_comp64.c | 19 +++++++++++++++----
- arch/riscv/net/bpf_jit_core.c   |  2 ++
- 3 files changed, 18 insertions(+), 4 deletions(-)
+ arch/riscv/net/bpf_jit.h        |  19 ++--
+ arch/riscv/net/bpf_jit_comp32.c |   5 +-
+ arch/riscv/net/bpf_jit_comp64.c | 192 +++++++++++++++++++++++---------
+ arch/riscv/net/bpf_jit_core.c   |  51 ++++-----
+ 4 files changed, 176 insertions(+), 91 deletions(-)
 
-diff --git a/arch/riscv/net/bpf_jit.h b/arch/riscv/net/bpf_jit.h
-index 3603bbfcb120..28f024b5f722 100644
---- a/arch/riscv/net/bpf_jit.h
-+++ b/arch/riscv/net/bpf_jit.h
-@@ -86,6 +86,7 @@ struct rv_jit_context {
- 	int stack_size;
- 	int tcc_offset;
- 	int stack_arg_sz;
-+	int tc_epilog_off;
- 	u64 arena_vm_start;
- 	u64 user_vm_start;
- };
-diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
-index dfea7d24155e..1846d0a6e030 100644
---- a/arch/riscv/net/bpf_jit_comp64.c
-+++ b/arch/riscv/net/bpf_jit_comp64.c
-@@ -25,6 +25,9 @@
- #define RV_REG_TCC RV_REG_T5
- #define RV_REG_ARENA RV_REG_S7 /* For storing arena_vm_start */
- 
-+static int emit_jump_and_link(u8 rd, s64 rvoff, bool can_relax,
-+			      struct rv_jit_context *ctx);
-+
- static const int regmap[] = {
- 	[BPF_REG_0] =	RV_REG_T6,
- 	[BPF_REG_1] =	RV_REG_A0,
-@@ -380,6 +383,14 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
- 	if (is_12b_check(off, insn))
- 		return -1;
- 	emit_ld(RV_REG_T3, off, RV_REG_T2, ctx);
-+
-+	/* reuse the tailcall epilogue emitted at the first site */
-+	if (ctx->tc_epilog_off) {
-+		off = ninsns_rvoff(ctx->tc_epilog_off - ctx->ninsns);
-+		return emit_jump_and_link(RV_REG_ZERO, off, true, ctx);
-+	}
-+
-+	ctx->tc_epilog_off = ctx->ninsns;
- 	__build_epilogue(true, ctx);
- 	return 0;
- }
-@@ -405,12 +416,12 @@ static void init_regs(u8 *rd, u8 *rs, const struct bpf_insn *insn,
- 		*rs = bpf_to_rv_reg(insn->src_reg, ctx);
- }
- 
--static int emit_jump_and_link(u8 rd, s64 rvoff, bool fixed_addr,
-+static int emit_jump_and_link(u8 rd, s64 rvoff, bool can_relax,
- 			      struct rv_jit_context *ctx)
- {
- 	s64 upper, lower;
- 
--	if (rvoff && fixed_addr && is_21b_int(rvoff)) {
-+	if (can_relax && rvoff && is_21b_int(rvoff)) {
- 		emit(rv_jal(rd, rvoff >> 1), ctx);
- 		return 0;
- 	} else if (in_auipc_jalr_range(rvoff)) {
-@@ -431,7 +442,7 @@ static bool is_signed_bpf_cond(u8 cond)
- 		cond == BPF_JSGE || cond == BPF_JSLE;
- }
- 
--static int emit_call(u64 addr, bool fixed_addr, struct rv_jit_context *ctx)
-+static int emit_call(u64 addr, bool can_relax, struct rv_jit_context *ctx)
- {
- 	s64 off = 0;
- 	u64 ip;
-@@ -445,7 +456,7 @@ static int emit_call(u64 addr, bool fixed_addr, struct rv_jit_context *ctx)
- 		off = addr - ip;
- 	}
- 
--	return emit_jump_and_link(RV_REG_RA, off, fixed_addr, ctx);
-+	return emit_jump_and_link(RV_REG_RA, off, can_relax, ctx);
- }
- 
- static inline void emit_kcfi(u32 hash, struct rv_jit_context *ctx)
-diff --git a/arch/riscv/net/bpf_jit_core.c b/arch/riscv/net/bpf_jit_core.c
-index 91b14945d3f2..5efada7b081a 100644
---- a/arch/riscv/net/bpf_jit_core.c
-+++ b/arch/riscv/net/bpf_jit_core.c
-@@ -22,6 +22,8 @@ static int build_body(struct rv_jit_context *ctx, bool extra_pass, int *offset)
- 	const struct bpf_prog *prog = ctx->prog;
- 	int i;
- 
-+	/* reset per-pass tailcall epilogue offset */
-+	ctx->tc_epilog_off = 0;
- 	for (i = 0; i < prog->len; i++) {
- 		const struct bpf_insn *insn = &prog->insnsi[i];
- 		int start_ninsns = ctx->ninsns;
 -- 
 2.34.1
 
