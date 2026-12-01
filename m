@@ -2,58 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9449606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 05:09:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6941606A33C
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 06:02:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FciSQFlz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJkNmeIh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cddLXA6/;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=SHeqtlts
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:Cc:To:From:Subject:
-	References:In-Reply-To:Message-Id:MIME-Version:Content-Type:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:References:Message-Id:
+	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Mla4nf/w+sY8MnEpsZmXDYHmZKInA9r2Hjqs8VGfF34=; b=FciSQFlzSSJZnqbsfAoOKi/slD
-	t+ClQxK3XsuiVF1RRQ/uVv5xk5v2L2R8w7bFZjL/PRXfid5aHVvY2MdyP0oC3e/iFvZ+8UbooJv2v
-	tho0eChshwHnA0GzC5IXqR+DqDf2/E6yT+VvjHEDroZvC4oYa+WhzL66CGxRTs5HAp8PdILoammGS
-	YkiNOyB4eF126zHX3Gxnhxqkz6LfAfQHGICMDOpAw1dizwR984mrG4luaSAcRuRMzX8jxfvz9On//
-	30RuopaSWMQzPUHPA2mUVpUAVpm5Adkf7lQ4mXxhAJR44vzgEat5teCotjz6VPE8pTwM4hjWXl9mJ
-	R5m2++vQ==;
+	bh=U105q0oWJrbsNCnsywPSup8+AaOuXUUjoVXPfbDCaDw=; b=cddLXA6/teN/MTaQ/IgXs74Noy
+	0vA6eAl8d4Qqjf1n7q+Xb2a9Nu8qscCcWeefdDv2rZBpwiWPqvRkBHFEYTViCLtx13ACYVkK79snt
+	egYuYHS2o6pG0HlxiAhnLVvwQc2bPeNNXoqtc0l+U7JL75AlyfcuSj7viAdeyvLxUZsfff+7qh6FK
+	FYwPK7lNeX9tkz9jffnKgulQSQc6MBD7sX4vJcfpoJkLgqn/AyYFPuvqb+9X7RcPBaTvUCf3KW88D
+	zrvqHjpcHWLXT2ofP2PrpjL1o3ueGv2OUy0K560m0CvJw5ksZI+D5W0hQU+/rfmDfv9FBg5ZLOG6s
+	WywosZ3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYG6n-00000006gZO-0ZVK;
-	Tue, 01 Dec 2026 05:08:53 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYGwq-00000006lgN-2ZCo;
+	Tue, 01 Dec 2026 06:02:40 +0000
+Received: from smtpbguseast2.qq.com ([54.204.34.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYG6R-00000006gMb-2O2m;
-	Tue, 01 Dec 2026 05:08:31 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A4CF6613FD;
-	Tue,  1 Dec 2026 05:08:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A3E31F00893;
-	Tue,  1 Dec 2026 05:08:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796101710;
-	bh=JtSUcPdJ89aL8ygW/bTFcT/AYyFlq2sRTki1IRyFkv8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=PJkNmeIhvAjG7XscqQ0fRHnWpzb7knDIgWXCEbomhTXWlJq8GgN1F3uWgGjOe7S4S
-	 b1R3nl/HUF+h3bcCRYftGGOogb3Tg7qvGUU6TV54jTbQ4UvDbVeyGbg4fJVu67ocKO
-	 VjNGN3LBglxipdWfEcT4Gks7i/rEnKKU0Owh/coxv4mTDOv6TbFaHL5dkxOe2rkUly
-	 KOMmRI5GqnSMJSW4BKYEd2b1QhPk2FsRWnfaPy8VBK5F0MS/propSiXsQBP72Ly+W5
-	 T/pRXA0XpNAueY1wGTVAhAuswWv/uhZ6IL2XUnqPFHp9NiNPQBHFvRy5B1HRLnRveo
-	 F9ZW7qsZr0Uvg==
-Content-Type: multipart/mixed; boundary="===============1979937825657277329=="
+	id 1xYGwk-00000006leS-2Kvj
+	for linux-riscv@lists.infradead.org;
+	Tue, 01 Dec 2026 06:02:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796104924;
+	bh=9C52lpLiBLTqVNoMP6Pk+VG3W7y3HBDs9tcYTD0Fhy4=;
+	h=From:Date:Subject:MIME-Version:Message-Id:To;
+	b=SHeqtlts+sCfAtqDkT0sYPMkGhstVj86eF8MDLfKj/XL8fXwl/X7tuVB//NQ36qvN
+	 XYvrkS4invIQO5b/nteiwtaoB42QyUIypa3psuxkV8CY8pq1NViZh3O4vr8cAWGfwU
+	 4ZkDeiecHQhvcfrOStRheKOE4bOPiGys9Zxywykc=
+X-QQ-mid: zesmtpgz7t1796104917te71f9376
+X-QQ-Originating-IP: 3hmhweGFTh+Dm2dv231nzPhOg79h2FUj/158hvPqhlc=
+Received: from = ( [120.237.158.181])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 01 Dec 2026 14:01:53 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 10261913326406226087
+EX-QQ-RecipientCnt: 19
+From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Date: Tue, 01 Dec 2026 06:01:34 +0000
+Subject: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <b1e91154cf4de089c651430a2fe68f3fbb43b3aceee9a28edb11ff3a76f74d3a@mail.kernel.org>
-In-Reply-To: <20261201042201.3199928-5-song@kernel.org>
-References: <20261201042201.3199928-5-song@kernel.org>
-Subject: Re: [PATCH v3 04/22] bpf: Mark the BPF trampoline helpers notrace
-From: bot+bpf-ci@kernel.org
-To: song@kernel.org,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,live-patching@vger.kernel.org,linux-arch@vger.kernel.org,linux-arm-kernel@lists.infradead.org,linuxppc-dev@lists.ozlabs.org,linux-riscv@lists.infradead.org,bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,mhiramat@kernel.org,mark.rutland@arm.com,peterz@infradead.org,tglx@kernel.org,frederic@kernel.org,paulmck@kernel.org,catalin.marinas@arm.com,will@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,chleroy@kernel.org,pjw@kernel.org,palmer@dabbelt.com,aou@eecs.berkeley.edu,alex@ghiti.fr,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,ojeda@kernel.org,kernel-team@meta.com,song@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 05:08:27 +0000 (UTC)
+Message-Id: <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
+References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
+In-Reply-To: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2756;
+ i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
+ bh=TWUUxEaz342Ge9sbZBACWBfcGLPnf8wNgtYdi+ZPS+8=;
+ b=owGbwMvMwCU2g/N9w09jE33G02pJDNl8ScfP9Bs39hry/mQzPrTtg6iguoNDh3BfonbSm9ePi
+ 1kXp3J2lLIwiHExyIopsnQ/4NlW4BNlWyBQ6Aszh5UJZAgDF6cATOTieob/gauVY5guTJyc3KXE
+ c1tsqTyr0MkVLzzZze1mRGbeTOkJYWSYreHz465lySc2sbXt7Ev4jjBu4M/eJWDw85PLSpuuQ6F
+ sAA==
+X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
+ fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: OJjygrmAaYksJhAVsKdOF8MT67G3toNRIyKERrEm9nO/vlNHsQdjsWTP
+	oxs1j0+0DkV0HIAk0km0AAml2Alebkf/2JffBC78jWjqc5PQmAVagMWBPqKDc2mHgqHN8o/
+	IibDgfNmIDnj9s3lbMZbQuJbVAsmA1E0c42bq9FIn8CpT8yhoR9wM1rHZ3Hft9PFi/IHjhT
+	DIUaUI8G0a7FuJ4lnWW19XCsoBPpjNwy62Q0oPmAvsf7uZ8rBWQ/jPeTRhumjEET5jcIFo0
+	1M+tX0+WHmTCWw17SadUfVw6JqYZyjj3D5p6SkCHKoo7vTWgGvXkFCMI00DVuGUsrFL9m9C
+	KaLlFycJDPffM8rNhER4wXsc63dmMksjdMXFdPfFuV/+bctH2FvcEN0gnmGpi2K9Ag4Iv4M
+	sscAtzJO+EWw1bwcY3+yOYAHSQIIdA3B/OqzCrfdAh5QofEWp7Q1aA3h5cDZYB4G0/tSlJz
+	LtgqaBCpMzeK5i3t6khTKCudEoKNmkPEsQdIOjBioqbdfdmxMWgwDjH110p5xn2AiJa0siX
+	DFRQec4hQmoCjCfldAPtGGUEO0AKcCP8K0KGnVuPkXNsWswcoix4bhGI4/ZgG6CrHeP5k1t
+	Cpa6PcPUJbZX8LOiYaWdaYp0Ta8iZKaAClqeK/7oYPuvv1AVyNoWyrYHQ1fQ1ZJWxp4D80G
+	ZuYy5YNcD96pfUsm/846iNJMUy990a83L3YlMl1m3NNO1UNRjfE+S2oVZ+kTO3xclHq6ZtK
+	+Ve0YuHfDqEszKXW/JmyRyT5c08AKnubrenyPAvSE55aw9qlk+059hFyQxYA1SRf95L2nSm
+	w87YSMUf2rO2aYfI6+O5hpaKuXkCEnLvDNdW213BdpD3jyeK/oGcJJLYXfIvBCbt57gnGFz
+	qwTQcFrl3clrjNN6GNgfktnIlled8j1n8MAOCoA7fA4EYoV/FwNrSOzTd6WdOxCwvpjSK5+
+	jfrG2Kl028FUAjoZhnvMvxQ2m1FwPfINMmKyIYJcvKY0rSUZy7H82CvyNVlSV1JyObXi45m
+	xm1aES8qgLcIVF9avrynubD4bIgW1N/Im5vO6CT0X7q/3/u6SWTGSfsWr6t7hwHqsMnzHwQ
+	dD+tHcCdgNJ8sGc1FEI+psBuqgaBH2iU+f03EafnqTzd1ldzqCdc8c=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_220235_124072_36BF7608 
+X-CRM114-Status: UNSURE (   9.09  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,163 +106,64 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Cc: devicetree@vger.kernel.org, =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, Iker Pedrosa <ikerpedrosam@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1979937825657277329==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-> bpf: Mark the BPF trampoline helpers notrace
-
-TL;DR:
-- Possible unbounded BPF trampoline recursion if powerpc local_add helpers
-  stay unmarked notrace
-- Same possible recursion on arm64 via unmarked __percpu_add_case_64() used by
-  percpu_ref helpers
-
-> diff --git a/arch/x86/include/asm/local.h b/arch/x86/include/asm/local.h
-> --- a/arch/x86/include/asm/local.h
-> +++ b/arch/x86/include/asm/local.h
-> @@ -16,7 +16,7 @@ typedef struct {
->  #define local_read(l)	atomic_long_read(&(l)->a)
->  #define local_set(l, i)	atomic_long_set(&(l)->a, (i))
->
-> -static inline void local_inc(local_t *l)
-> +static inline void notrace local_inc(local_t *l)
-
-The commit message says local_inc() and local_add() are marked "on x86",
-because u64_stats_inc() and u64_stats_add() reach them from
-bpf_prog_inc_misses_counter() and __update_prog_stats().
-
-Should the powerpc equivalents be covered as well?  powerpc64 also
-supports BPF trampolines and has its own plain __inline__ helpers in
-arch/powerpc/include/asm/local.h:
-
-#define LOCAL_OP_RETURN(op, c_op)                                     \
-static __inline__ long local_##op##_return(long a, local_t *l)        \
-...
-#define local_inc_return(l)             local_add_return(1LL, l)
-#define local_inc(l)                    local_inc_return(l)
-
-On 64-bit, local64_inc() and local64_add() map to local_inc() and
-local_add() (include/asm-generic/local64.h), so:
-
-__bpf_prog_enter_recur()
-  bpf_prog_inc_misses_counter()
-    u64_stats_inc()
-      local64_inc()
-        local_add_return()
-
-__bpf_prog_exit*()
-  __update_prog_stats()
-    u64_stats_inc()/u64_stats_add()
-      local_add_return()/local_add()
-
-Nothing in this series touches arch/powerpc/include/asm/local.h, and a
-later commit in the series (compiler_types: Move notrace from inline to
-__always_inline) removes the implied notrace from plain inline.  If an
-out-of-line local_add_return() gets a patchable entry, attaching to it
-would make __bpf_prog_enter_recur() reject the program and call
-bpf_prog_inc_misses_counter(), which re-enters the trampoline, without
-bound.
-
-loongarch looks similar one level down: local_inc()/local_add() are
-macros for atomic_long_inc()/atomic_long_add(), ending in
-arch_atomic64_add(), a plain static inline in
-arch/loongarch/include/asm/atomic-amo.h.
-
-Should the powerpc local_add()/local_add_return() helpers be marked
-notrace together with the x86 ones?
-
-[ ... ]
-
-> diff --git a/include/linux/percpu-refcount.h b/include/linux/percpu-refcount.h
-> --- a/include/linux/percpu-refcount.h
-> +++ b/include/linux/percpu-refcount.h
-
-[ ... ]
-
-> @@ -195,7 +195,7 @@ static inline bool __ref_is_percpu(struct percpu_ref *ref,
->   *
->   * This function is safe to call as long as @ref is between init and exit.
->   */
-> -static inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
-> +static inline void notrace percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
->  {
->  	unsigned long __percpu *percpu_count;
->
-
-This marks percpu_ref_get_many() and percpu_ref_put_many() notrace because
-__bpf_tramp_enter() and __bpf_tramp_exit() call them.  On arm64, though,
-the per-CPU op they use is still a plain inline helper that nothing in the
-series marks:
-
-this_cpu_add()
-  this_cpu_add_8()
-    __percpu_add_case_64()
-
-and this_cpu_sub() is this_cpu_add() with a negated value.  In
-arch/arm64/include/asm/percpu.h the helper is generated as:
-
-#define __PERCPU_OP_CASE(w, sfx, name, sz, op_llsc, op_lse)           \
-static inline void                                                    \
-__percpu_##name##_case_##sz(void __percpu *pcp, unsigned long val)    \
-
-The arm64 trampoline calls __bpf_tramp_enter() before the fentry programs
-when BPF_TRAMP_F_CALL_ORIG is set, so:
-
-arm64 trampoline
-  __bpf_tramp_enter()
-    percpu_ref_get()
-      percpu_ref_get_many()
-        this_cpu_add()
-          __percpu_add_case_64()
-
-and likewise __bpf_tramp_exit() -> percpu_ref_put_many() -> this_cpu_sub().
-
-The only later commit in the series touching arch/arm64/include/asm/percpu.h
-is "arm64: Mark helpers called from noinstr code notrace", which marks only
-__kern_my_cpu_offset().  Its changelog says clang emits an out-of-line copy
-of that helper in an arm64 defconfig build, and __percpu_add_case_64() has a
-longer ALTERNATIVE asm body, so an out-of-line copy seems at least as
-plausible.
-
-Once "compiler_types: Move notrace from inline to __always_inline" lands,
-such a copy gets a patchable entry.  An fexit or fmod_ret program attached
-to it would recurse:
-
-trampoline -> __bpf_tramp_enter() -> __percpu_add_case_64() -> trampoline
--> __bpf_tramp_enter() -> ...
-
-This happens before any __bpf_prog_enter*() recursion check runs.  On x86
-this_cpu_add() is an asm macro, so this is specific to arm64.
-
-Should the arm64 __percpu_*_case_*() helpers, or at least the add case used
-here, be marked notrace as part of this commit?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46577721107
---===============1979937825657277329==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
-
---===============1979937825657277329==--
-
+VGhlIFNwYWNlbWlUIHRpbWVyIGJsb2NrIHByb3ZpZGVzIHRocmVlIDMyLWJpdCBjb3VudGVycywg
+ZWFjaCB3aXRoIHRocmVlCm1hdGNoIGNvbXBhcmF0b3JzIGFuZCBhbiBpbnRlcnJ1cHQgb3V0cHV0
+LiBEZXNjcmliZSBpdHMgcmVnaXN0ZXIgcmFuZ2UsCmludGVycnVwdHMsIGZ1bmN0aW9uYWwgYW5k
+IGJ1cyBjbG9ja3MsIGFuZCByZXNldC4KCkszIHVzZXMgdGhlIHNhbWUgcmVnaXN0ZXIgaW50ZXJm
+YWNlLCBzbyBkZXNjcmliZSBpdHMgdGltZXIgd2l0aCBhClNvQy1zcGVjaWZpYyBjb21wYXRpYmxl
+IGZvbGxvd2VkIGJ5IHRoZSBLMSBmYWxsYmFjay4KClRlc3RlZC1ieTogRnLDqWTDqXJpYyBNYWjD
+qSA8ZnJlZGVyaWMubWFoZUBjaXJhZC5mcj4gIyBCUEktRjMKUmV2aWV3ZWQtYnk6IElrZXIgUGVk
+cm9zYSA8aWtlcnBlZHJvc2FtQGdtYWlsLmNvbT4KUmV2aWV3ZWQtYnk6IEFuYW5kIE1vb24gPGxp
+bnV4LmFtb29uQGdtYWlsLmNvbT4KVGVzdGVkLWJ5OiBBbmFuZCBNb29uIDxsaW51eC5hbW9vbkBn
+bWFpbC5jb20+ClNpZ25lZC1vZmYtYnk6IFRyb3kgTWl0Y2hlbGwgPHRyb3kubWl0Y2hlbGxAbGlu
+dXguc3BhY2VtaXQuY29tPgotLS0KIC4uLi9iaW5kaW5ncy90aW1lci9zcGFjZW1pdCxrMS10aW1l
+ci55YW1sICAgICAgICAgIHwgNzEgKysrKysrKysrKysrKysrKysrKysrKwogMSBmaWxlIGNoYW5n
+ZWQsIDcxIGluc2VydGlvbnMoKykKCmRpZmYgLS1naXQgYS9Eb2N1bWVudGF0aW9uL2RldmljZXRy
+ZWUvYmluZGluZ3MvdGltZXIvc3BhY2VtaXQsazEtdGltZXIueWFtbCBiL0RvY3VtZW50YXRpb24v
+ZGV2aWNldHJlZS9iaW5kaW5ncy90aW1lci9zcGFjZW1pdCxrMS10aW1lci55YW1sCm5ldyBmaWxl
+IG1vZGUgMTAwNjQ0CmluZGV4IDAwMDAwMDAwMDAwMC4uNzY5Y2I3OGE4NDg3Ci0tLSAvZGV2L251
+bGwKKysrIGIvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3RpbWVyL3NwYWNlbWl0
+LGsxLXRpbWVyLnlhbWwKQEAgLTAsMCArMSw3MSBAQAorIyBTUERYLUxpY2Vuc2UtSWRlbnRpZmll
+cjogKEdQTC0yLjAtb25seSBPUiBCU0QtMi1DbGF1c2UpCislWUFNTCAxLjIKKy0tLQorJGlkOiBo
+dHRwOi8vZGV2aWNldHJlZS5vcmcvc2NoZW1hcy90aW1lci9zcGFjZW1pdCxrMS10aW1lci55YW1s
+IworJHNjaGVtYTogaHR0cDovL2RldmljZXRyZWUub3JnL21ldGEtc2NoZW1hcy9jb3JlLnlhbWwj
+CisKK3RpdGxlOiBTcGFjZW1pVCBLMSB0aW1lcgorCittYWludGFpbmVyczoKKyAgLSBUcm95IE1p
+dGNoZWxsIDx0cm95Lm1pdGNoZWxsQGxpbnV4LnNwYWNlbWl0LmNvbT4KKworZGVzY3JpcHRpb246
+CisgIFRoZSB0aW1lciBibG9jayBjb250YWlucyB0aHJlZSAzMi1iaXQgdXAgY291bnRlcnMsIGVh
+Y2ggd2l0aCB0aHJlZSBtYXRjaAorICBjb21wYXJhdG9ycyBhbmQgYW4gaW50ZXJydXB0IG91dHB1
+dC4gRWFjaCBjb3VudGVyIGNhbiB1c2UgdGhlIGZ1bmN0aW9uYWwKKyAgY2xvY2sgb3IgdGhlIGlu
+dGVybmFsIDMyLjc2OCBrSHogY2xvY2sgYW5kIHN1cHBvcnRzIGZyZWUtcnVubmluZyBhbmQKKyAg
+cGVyaW9kaWMgb3BlcmF0aW9uLgorCitwcm9wZXJ0aWVzOgorICBjb21wYXRpYmxlOgorICAgIG9u
+ZU9mOgorICAgICAgLSBjb25zdDogc3BhY2VtaXQsazEtdGltZXIKKyAgICAgIC0gaXRlbXM6Cisg
+ICAgICAgICAgLSBjb25zdDogc3BhY2VtaXQsazMtdGltZXIKKyAgICAgICAgICAtIGNvbnN0OiBz
+cGFjZW1pdCxrMS10aW1lcgorCisgIHJlZzoKKyAgICBtYXhJdGVtczogMQorCisgIGNsb2NrczoK
+KyAgICBpdGVtczoKKyAgICAgIC0gZGVzY3JpcHRpb246IEZ1bmN0aW9uYWwgY2xvY2sKKyAgICAg
+IC0gZGVzY3JpcHRpb246IEFQQiBidXMgY2xvY2sKKworICBjbG9jay1uYW1lczoKKyAgICBpdGVt
+czoKKyAgICAgIC0gY29uc3Q6IGZ1bmMKKyAgICAgIC0gY29uc3Q6IGJ1cworCisgIGludGVycnVw
+dHM6CisgICAgbWluSXRlbXM6IDEKKyAgICBpdGVtczoKKyAgICAgIC0gZGVzY3JpcHRpb246IENv
+dW50ZXIgMCBpbnRlcnJ1cHQKKyAgICAgIC0gZGVzY3JpcHRpb246IENvdW50ZXIgMSBpbnRlcnJ1
+cHQKKyAgICAgIC0gZGVzY3JpcHRpb246IENvdW50ZXIgMiBpbnRlcnJ1cHQKKworICByZXNldHM6
+CisgICAgbWF4SXRlbXM6IDEKKworcmVxdWlyZWQ6CisgIC0gY29tcGF0aWJsZQorICAtIHJlZwor
+ICAtIGNsb2NrcworICAtIGNsb2NrLW5hbWVzCisgIC0gaW50ZXJydXB0cworICAtIHJlc2V0cwor
+CithZGRpdGlvbmFsUHJvcGVydGllczogZmFsc2UKKworZXhhbXBsZXM6CisgIC0gfAorICAgICNp
+bmNsdWRlIDxkdC1iaW5kaW5ncy9jbG9jay9zcGFjZW1pdCxrMS1zeXNjb24uaD4KKworICAgIHRp
+bWVyQGQ0MDE0MDAwIHsKKyAgICAgICAgY29tcGF0aWJsZSA9ICJzcGFjZW1pdCxrMS10aW1lciI7
+CisgICAgICAgIHJlZyA9IDwweGQ0MDE0MDAwIDB4MTAwPjsKKyAgICAgICAgY2xvY2tzID0gPCZz
+eXNjb25fYXBiYyBDTEtfVElNRVJTMT4sCisgICAgICAgICAgICAgICAgIDwmc3lzY29uX2FwYmMg
+Q0xLX1RJTUVSUzFfQlVTPjsKKyAgICAgICAgY2xvY2stbmFtZXMgPSAiZnVuYyIsICJidXMiOwor
+ICAgICAgICBpbnRlcnJ1cHRzID0gPDIzPjsKKyAgICAgICAgcmVzZXRzID0gPCZzeXNjb25fYXBi
+YyBSRVNFVF9USU1FUlMxPjsKKyAgICB9OwoKLS0gCjIuNTYuMAoKCl9fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdAps
+aW51eC1yaXNjdkBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3Jn
+L21haWxtYW4vbGlzdGluZm8vbGludXgtcmlzY3YK
