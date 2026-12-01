@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7908D606A327
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 04:27:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF90606A327
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 04:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I05U49BT;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fsausKB+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mj8MK+4d;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2+WuA15
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,35 +14,35 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Bwf30o6UKxOj6kmSwSutIHLXv6wxucWuMcWD589bseo=; b=I05U49BT6oKBneXS7YcG/YAFc3
-	p9/MBsWSYC8r3I+qnposeECVnLNWuqeIe+Mz8k0jcPYq2Y5jZn99znpZsCE2wak1kMJl/M/Goj41+
-	vXB3Dk3WPcg5iiaCLAMMHdn7SC03RU0XMsVKoodCPD3AgeoXtLSNRgCaVz4xoUIZOi3j3ppMP/NyZ
-	2oS5I352NdXFZwdjSp+ZD787shnQWa28uyulPhYUJbjbKkNCd/ZUSl4sGjHug13zW6t8klOzTNlAg
-	0uEwnat9l7GoxaAv02M14sku1MHq0jLfyHT+uuFCyj+aw9On6G4NsywzepEmT7PwaDjoArzO1aW65
-	AbtN0dOQ==;
+	bh=0rB9x1PM/FqO7sYljHz2CxzUGANqjsu8AoRVMcC8y0s=; b=Mj8MK+4dTCFey2c3vyhR5zKLpg
+	5cH2H47ksX4rMFC99aCrvRBaRlrjDtB0ec3kyk7n37F/vCYTu8Ckfvtqe5yYgOgqlF+XwdKK+HgAS
+	kp7ESzzDi+gvpSMN9jRaAQEH4qcaJi7km+fL2XsvK4x5SD6IkLi0tBmNfuzq4cmZ7iOhedLpm2PHl
+	UmR434TZY9eGRs+Kk25gsP3d8S0+EqvQCtPmjVGQsUJhrFJ8KFFKI2yWrvwXGUpJbe3OcwlszCh0O
+	Nj4d2fDsGNec6/AkxDZ4IdjoWw69UG6LMEa3pPXfNRxGUUtfus3tSGFYEaUvwaOf6fw23felkDubt
+	GNxefnRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFSh-00000006a60-0870;
-	Tue, 01 Dec 2026 04:27:27 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYFTB-00000006aXr-3QL9;
+	Tue, 01 Dec 2026 04:27:58 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFSP-00000006Zni-0Htz;
-	Tue, 01 Dec 2026 04:27:09 +0000
+	id 1xYFSz-00000006aR0-0ebi;
+	Tue, 01 Dec 2026 04:27:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7139D618D3;
-	Tue,  1 Dec 2026 04:27:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48B1E1F00926;
-	Tue,  1 Dec 2026 04:26:55 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 91C03618D3;
+	Tue,  1 Dec 2026 04:27:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E8F21F0089C;
+	Tue,  1 Dec 2026 04:27:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099228;
-	bh=A2t5iu5t/ovKZpN5dcwwK9F5J8Fu+nquR65gCkL+VN4=;
+	s=k20260515; t=1796099263;
+	bh=yKqnrKn4RW+HA8NjdXBlHxhvtAIbXGQzzZrxoeoc0kw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fsausKB+tXcBLx0oLZpTS2OXwBee2l1MKKgRGSBwTIKUqo+OhzLkhca74ACTuK/eu
-	 FsJQv1/QUe1C7WG9KJcUzxpBf/x97yMG1a2ij/D20ey4lH4hdjzWmpEkoYjo83eeXH
-	 bJepsMyLgg7ePjAuw8BhcvpDU92SSU2PeNUjeJprZqbc3eabhllRTCz24MklJS7j2B
-	 vq0djWuP9/47a72QUN8VqHQMCahRpoErVfu2Bfka0qkxzhRblimKnEOLhJgKONRro8
-	 3zG5ah4JrP7sKS6yhzfjzKdjhiDFuQjEFXqdVb6AuQRrkkTX/bazZsuTYGOkxB1iHV
-	 DSI5Dy8RmTUtQ==
+	b=B2+WuA15eeH8JQYqD/NXXbI09vHcJRxurqXgY7VGhMl39w2xIzmfX248jbr1hX2pS
+	 UIYBUrbYY/aVt2Ne/Irpx8xaTunJgMYg6SmxVm0oUNMhKZuykJtXHaRXq9z1em1sWV
+	 U6vLSfNTp52ZerESFqo5LeVY9SDoDOXHYDDcqMH3Dkpg3epbAUztb4AjU6PvFZCikI
+	 nscNjyNakLWMm9K7ichiEii0sCcs5oBm5XFTHn+cKcRnIF1Fkfb7EaYak4JYIIfL9e
+	 6lHkuTnhqvZvDHxg4p5a15beGxsU1aKv0eSuntTRsuLhL5odBMYcev0ozW5oVlD2n2
+	 lc+fU7ORrrBzA==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -75,9 +75,9 @@ Cc: rostedt@goodmis.org,
 	ojeda@kernel.org,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v3 16/22] context_tracking: Mark exception_enter() and exception_exit() notrace
-Date: Mon, 30 Nov 2026 20:21:55 -0800
-Message-ID: <20261201042201.3199928-17-song@kernel.org>
+Subject: [PATCH v3 18/22] arm64: Mark helpers called from noinstr code notrace
+Date: Mon, 30 Nov 2026 20:21:57 -0800
+Message-ID: <20261201042201.3199928-19-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
 References: <20261201042201.3199928-1-song@kernel.org>
@@ -102,46 +102,151 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The tracing code uses preempt_enable_notrace(), which calls
-preempt_schedule_notrace(). Tracing can happen before the kernel has
-left user context, so preempt_schedule_notrace() calls exception_enter()
-to leave it before calling the scheduler. exception_enter() therefore
-runs while RCU may not be watching. exception_enter() and
-exception_exit() are plain inline functions, so an out-of-line copy is
-untraced only because inline implies notrace. With clang, a powerpc
-ppc64le_defconfig build has such a copy of exception_enter(), called
-from preempt_schedule_notrace().
+Some arm64 noinstr code calls plain inline helpers at points where
+tracing is not safe:
+
+ - el0_ia(), el0_pc(), el0_breakpt() and el0_softstp() call
+   is_ttbr0_addr(), which reads TCR_EL1 with read_tcr() to compute
+   TASK_SIZE, and arm64_apply_bp_hardening(), which reads the per-CPU
+   offset with __kern_my_cpu_offset(). el0_pc() also calls
+   instruction_pointer(). This runs before arm64_enter_from_user_mode(),
+   while RCU is not watching.
+
+ - __sdei_handler() calls system_uses_hw_pan(), cpu_has_pan(),
+   arm64_kernel_unmapped_at_el0() and __kern_my_cpu_offset() before
+   irqentry_nmi_enter().
+
+ - The context tracking code, irqentry_nmi_enter() and
+   irqentry_nmi_exit() use __kern_my_cpu_offset() for per-CPU accesses
+   while RCU is not watching, and the noinstr sched_clock() read
+   functions raw_counter_get_cntpct_stable() and
+   raw_counter_get_cntvct_stable() use it too.
+
+ - The alternative callback kvm_patch_ich_vtr_el2() calls
+   is_hyp_mode_available().
+
+ - cpu_idle_poll() calls cpu_relax() between ct_cpuidle_enter() and
+   ct_cpuidle_exit(), while RCU is not watching. The other function it
+   calls there, tick_check_broadcast_expired(), is noinstr.
+
+With clang, an arm64 defconfig build has out-of-line copies of all of
+these helpers, called from the functions above. The copies are untraced
+only because inline implies notrace.
 
 Mark them notrace explicitly. No functional change.
 
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/context_tracking.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/arm64/include/asm/cpufeature.h     | 4 ++--
+ arch/arm64/include/asm/memory.h         | 2 +-
+ arch/arm64/include/asm/mmu.h            | 2 +-
+ arch/arm64/include/asm/percpu.h         | 2 +-
+ arch/arm64/include/asm/ptrace.h         | 2 +-
+ arch/arm64/include/asm/vdso/processor.h | 2 +-
+ arch/arm64/include/asm/virt.h           | 2 +-
+ 7 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/include/linux/context_tracking.h b/include/linux/context_tracking.h
-index af9fe87a0922..0059328995cc 100644
---- a/include/linux/context_tracking.h
-+++ b/include/linux/context_tracking.h
-@@ -48,7 +48,7 @@ static __always_inline void user_exit_irqoff(void)
- 		__ct_user_exit(CT_STATE_USER);
+diff --git a/arch/arm64/include/asm/cpufeature.h b/arch/arm64/include/asm/cpufeature.h
+index 7d7b8eb7f72f..e1602d5de94f 100644
+--- a/arch/arm64/include/asm/cpufeature.h
++++ b/arch/arm64/include/asm/cpufeature.h
+@@ -774,7 +774,7 @@ static __always_inline bool system_supports_fpsimd(void)
+ 	return alternative_has_cap_likely(ARM64_HAS_FPSIMD);
  }
  
--static inline enum ctx_state exception_enter(void)
-+static inline enum ctx_state notrace exception_enter(void)
+-static inline bool system_uses_hw_pan(void)
++static inline bool notrace system_uses_hw_pan(void)
  {
- 	enum ctx_state prev_ctx;
- 
-@@ -63,7 +63,7 @@ static inline enum ctx_state exception_enter(void)
- 	return prev_ctx;
+ 	return alternative_has_cap_unlikely(ARM64_HAS_PAN);
+ }
+@@ -955,7 +955,7 @@ static inline bool cpu_has_hw_af(void)
+ 						ID_AA64MMFR1_EL1_HAFDBS_SHIFT);
  }
  
--static inline void exception_exit(enum ctx_state prev_ctx)
-+static inline void notrace exception_exit(enum ctx_state prev_ctx)
+-static inline bool cpu_has_pan(void)
++static inline bool notrace cpu_has_pan(void)
  {
- 	if (!IS_ENABLED(CONFIG_HAVE_CONTEXT_TRACKING_USER_OFFSTACK) &&
- 	    context_tracking_enabled()) {
+ 	u64 mmfr1 = read_cpuid(ID_AA64MMFR1_EL1);
+ 	return cpuid_feature_extract_unsigned_field(mmfr1,
+diff --git a/arch/arm64/include/asm/memory.h b/arch/arm64/include/asm/memory.h
+index a2b7a33966ff..e9a89fb32d50 100644
+--- a/arch/arm64/include/asm/memory.h
++++ b/arch/arm64/include/asm/memory.h
+@@ -223,7 +223,7 @@
+ #include <asm/sections.h>
+ #include <asm/sysreg.h>
+ 
+-static inline u64 __pure read_tcr(void)
++static inline u64 __pure notrace read_tcr(void)
+ {
+ 	u64  tcr;
+ 
+diff --git a/arch/arm64/include/asm/mmu.h b/arch/arm64/include/asm/mmu.h
+index 5e1211c540ab..0889a37c4299 100644
+--- a/arch/arm64/include/asm/mmu.h
++++ b/arch/arm64/include/asm/mmu.h
+@@ -55,7 +55,7 @@ typedef struct {
+  */
+ #define ASID(mm)	(atomic64_read(&(mm)->context.id) & 0xffff)
+ 
+-static inline bool arm64_kernel_unmapped_at_el0(void)
++static inline bool notrace arm64_kernel_unmapped_at_el0(void)
+ {
+ 	return alternative_has_cap_unlikely(ARM64_UNMAP_KERNEL_AT_EL0);
+ }
+diff --git a/arch/arm64/include/asm/percpu.h b/arch/arm64/include/asm/percpu.h
+index 3cc316091d66..0cb3a02b1f5f 100644
+--- a/arch/arm64/include/asm/percpu.h
++++ b/arch/arm64/include/asm/percpu.h
+@@ -37,7 +37,7 @@ static inline unsigned long __hyp_my_cpu_offset(void)
+ 		    "mrs " dst ", tpidr_el2",				\
+ 		       ARM64_HAS_VIRT_HOST_EXTN)
+ 
+-static inline unsigned long __kern_my_cpu_offset(void)
++static inline unsigned long notrace __kern_my_cpu_offset(void)
+ {
+ 	unsigned long off;
+ 
+diff --git a/arch/arm64/include/asm/ptrace.h b/arch/arm64/include/asm/ptrace.h
+index ad0ad30b36cd..5927ccfdf6b5 100644
+--- a/arch/arm64/include/asm/ptrace.h
++++ b/arch/arm64/include/asm/ptrace.h
+@@ -360,7 +360,7 @@ static inline unsigned long regs_get_kernel_argument(struct pt_regs *regs,
+ struct task_struct;
+ int valid_user_regs(struct user_pt_regs *regs, struct task_struct *task);
+ 
+-static inline unsigned long instruction_pointer(struct pt_regs *regs)
++static inline unsigned long notrace instruction_pointer(struct pt_regs *regs)
+ {
+ 	return regs->pc;
+ }
+diff --git a/arch/arm64/include/asm/vdso/processor.h b/arch/arm64/include/asm/vdso/processor.h
+index 7abb0cc81cd6..4b246882d41c 100644
+--- a/arch/arm64/include/asm/vdso/processor.h
++++ b/arch/arm64/include/asm/vdso/processor.h
+@@ -7,7 +7,7 @@
+ 
+ #ifndef __ASSEMBLER__
+ 
+-static inline void cpu_relax(void)
++static inline void notrace cpu_relax(void)
+ {
+ 	asm volatile("yield" ::: "memory");
+ }
+diff --git a/arch/arm64/include/asm/virt.h b/arch/arm64/include/asm/virt.h
+index a5bde8cc5df5..6b5e557b8ba2 100644
+--- a/arch/arm64/include/asm/virt.h
++++ b/arch/arm64/include/asm/virt.h
+@@ -104,7 +104,7 @@ static inline bool pkvm_force_reclaim_guest_page(phys_addr_t phys)
+ #endif
+ 
+ /* Reports the availability of HYP mode */
+-static inline bool is_hyp_mode_available(void)
++static inline bool notrace is_hyp_mode_available(void)
+ {
+ 	/*
+ 	 * If KVM protected mode is initialized, all CPUs must have been booted
 -- 
 2.53.1-Meta
 
