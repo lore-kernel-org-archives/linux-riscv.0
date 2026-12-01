@@ -2,99 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD17B606A320
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 03:57:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBF4606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 03:59:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g2tbCNpP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wtw+rkEa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JAdSXTTv;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a55At87i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9zCyhBImBF8uEl/Lu3Gm8js+QvSxSgedutLTwhRdhb8=; b=g2tbCNpP6aL3uXuNeSIz32OoEC
-	MhvM0CiFDYOTWquZfK1c2xlJ2xnjauJKooEe6A8Dc+7PPGI1d2HfZEjKysLE5decZ5TQTztNZRwtq
-	7nxRD6BfIKUXe8eLyEJeT4gQ5UsXoI27+kOi0X3Ay77Ywx/uQd5pIkPn6H9bSLZjk7QGUifJ/HlHF
-	MKJ9APHJWVolAl6tnBRghL1Ir421qkUc1xFUz0iSbC+AMmA/00JVcfOGKr7LWQRqnmAuAbyLsOgA6
-	p4e6TPng+YtOxsQX8LihGTHQuyGPbCqT6P/YOq++jm/FO0cYjf4zw6a7TuoDoamZfuW3QculuZ1V9
-	DdC10Ohg==;
+	bh=cylAMmsRQAXaFE3KLML8nTqlQnDUHM8Al6mQ/BrLDXY=; b=JAdSXTTvMxFAVBX2zE0kAiAbbi
+	4ChqHQ3s4dvX8Xpj2RjwTkMHoMH+am3EE2J2lgIvusX2/nfGRbtWwe9Zddn99+smzbLAnnkmly/ae
+	HT6h1PLDq3zx6NNf8Ng3gvLpjPzdQIXMoRmhYpJEWJbCL5MT6pkDAuEaLfhxQ3FUGdWUfE76Nskbo
+	u5SYwbt2q7sSks1OK7QFfWdlZEF7h3ZHdKmkzUWYIp4tvjQOYlOKRzv06KZ7IpYT+uVpigwUDpbXB
+	0Splc1dstxwnPQmAsvGTsg9io40u5eNB+7XKI9hN+oE7OgVTVwC5BI5syUq1HS7Da8mXeVuR4eD1K
+	dQwjP70Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYEzB-00000006UeS-0Hon;
-	Tue, 01 Dec 2026 03:56:57 +0000
-Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
+	id 1xYF21-00000006Up3-3mgH;
+	Tue, 01 Dec 2026 03:59:53 +0000
+Received: from mail-pj2-x00.google.com ([2607:f8b0:4864:39::])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYEz8-00000006Ue5-0jvK
+	id 1xYF1y-00000006UoL-1FDD
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 03:56:55 +0000
-Received: by mail-pg1-x52e.google.com with SMTP id 41be03b00d2f7-ccca948203aso7633579a12.3
-        for <linux-riscv@lists.infradead.org>; Mon, 30 Nov 2026 19:56:53 -0800 (PST)
+	Tue, 01 Dec 2026 03:59:51 +0000
+Received: by mail-pj2-x00.google.com with SMTP id 98e67ed59e1d1-3b40a2025b0so771473a91.0
+        for <linux-riscv@lists.infradead.org>; Mon, 30 Nov 2026 19:59:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796097413; x=1796702213; darn=lists.infradead.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wWu2M6fZPNuVhY4ixCygPV0kdsXUlehVTo+pmbxDmsM=;
-        b=Wtw+rkEaUWNG89QLObZ4419RuqNdPhGG9trOWgk/ETM8PPo8ydCwlSMehGFPlGjiBW
-         13SYowtzIC0l+WYDx9vwVHvbZxSju4Hc6B6jKTV2lGz6TVUaPyLo47kXjh7sVa4js5oZ
-         CETqgPO91tPwZKOhm7OB5qMUM2fc2y45NjUgnmu2EOj2d94RA5tQljuneLWrYKwhvPYK
-         HoyZ4z7CLSOZPpf1bPGcVGTvXr6bXJZan26hEW5p8MEc39wnGiIByL6IqK+y4GEG9VH3
-         4uJo/6JLHEeHdZZAnCtuBydSpAPkU1OMrfPnV+I9f3VyfAmWd0ztpPr41cV6whwlxZtO
-         gHgw==
+        d=gmail.com; s=20260707; t=1796097589; x=1796702389; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xXreIexpxLl41tC32Yh4UKH8BI4r2PafZ3CmQY1owok=;
+        b=a55At87iybCu2E6AxoVbrp7Ji85EoUQxFDdd3+TitO8uHNYe6cblntkJq5BDb9lDbv
+         vZccA25B+r0SSwwrWVR8erasxfnrwBJt4IPMD77HCfggoQ37JvKFffRH9GPMVdwmyAcN
+         S49V7htWnlcHmePMdSh7E3TZGTEWyVvRmwjreZPO1gSoSQioktgmnEAUEWhTsvS/NXke
+         UAFPpJqiPjyhDcG3ZYwfp9anPGxSA/MSD3jlmXVvkORdgc+B2EWrcnwXQvCq0OG+yHJZ
+         RFhf0t0qkkUwYJ47q1njaefbln1rPdV2FauUA4XJ52YJbxg4QSHd7ybKxOwI5WL7Jr7M
+         8sbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796097413; x=1796702213;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wWu2M6fZPNuVhY4ixCygPV0kdsXUlehVTo+pmbxDmsM=;
-        b=QUqEIE9n6dkiozSQbYqPRIeT55n8dwDFWvzsqMnZfP2x30r8VeVEZauDw5OxVTS0ED
-         yGQOBX3LU9/SUu6TMWUy0bsUSnW7MmY/+Y9KQBym01z8xuv2yOfYtw7uYgWaR9EVK3Pe
-         82LKDJily/Rq6DtzZWKLd27SqKmlqUOzndxn7pitl1Yn2mZ16EnkD3MW6CzPUPR4aXiO
-         7h0y+ABKmK5VMgLvMb80r9iM2mv1TjMyE/NZh9IK7XYmnmkRaQz59JXT2dVPUry/RHJu
-         Viad+blMrfBkqz0h0iOSb8F66Pq4OEdKD8S5MF5iCxlBbDMVpQOI5kl+DD9Hoab6Migv
-         Pr8Q==
-X-Gm-Message-State: APuU4Z+qE8LnD2of+Uo10L6l5VdNQ0BnbN9dykSz5Uczkt+APis/xA33
-	EztkY5aF/k9JwNotNdlFb4Bm9XDdpjfEF6U5zixhe8emXTvRznGaDa6K0BkTXg==
-X-Gm-Gg: AZFdTZdkbac2t+IKfV+HJzzWJEWEa8cyVU2KIgBkQZOxu1uf8sGTOK0vrm2wq4Si6OM
-	JIqzOvl9tTEZcXTWOmUKGL9oZPK1GnK4xF41zhBwtsvtkGj2hqsqQ/D67KrhSH6Bdjq/o5nXkzh
-	58HRfxljItBXlFf9l3RzPh+Yi0RQ73rr4OzHpZrO+CmL/kbx1JcPhylm3zKWlhnUaUxKNDiQo+o
-	abnkIIYeveN9XW1zb3sGH+LnWNdpVUDlc0A3K6vt1QsIG3DGyGXbvehZsvRlwoYjmAfXoxUrjWG
-	J4VOc41+JZphCOrwR7aUq2fQf4vEPAXOXzPdavxL+y4MlUm1XNe2R8s4AI/wCqFelRTZAmcd3ms
-	BS7BD6ML8jRJMD0Qh+PS4latoevispW8T/IPNk6yfY3I2Dy1c4zHPxelRUB3qKNR68TKk6ch7bA
-	ezeFQ9Lv1nlYz6DRBPO+Hrbm5E5uV12E77pSPM6jZBoMmDezUU8JT4TESDO86mttgi35+pMaaRN
-	N+rjIxnqx4ejB1NI+S5uJ589kVUngINdZRd/lckweo1gz+zqIzRssY12wOuRgCkVGcHfSB5c7N9
-	K7QxvEBW5hgBXLxa4QoLP4FTUx7ugynE0QhbrSofIWBXn0iCRj6FNrER2Kf0Y7FWEK7DmbpWNnq
-	xck1zlzOTYvSCAeEl+Pjyw23lRvtpq/Rm/Q==
-X-Received: by 2002:a05:6a21:6f11:b0:3f8:d7eb:1ac1 with SMTP id adf61e73a8af0-4014d456c18mr37532421637.53.1796097412457;
-        Mon, 30 Nov 2026 19:56:52 -0800 (PST)
-Received: from localhost ([153.61.198.248])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c86d821637sm19299876b3a.0.2026.11.30.19.56.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 19:56:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796097589; x=1796702389;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xXreIexpxLl41tC32Yh4UKH8BI4r2PafZ3CmQY1owok=;
+        b=aWTZJlwnKI96ui3akR1tlgp+A0laq2ghepmqQC8Df0qQjfU+v86WNak1dcMo8Pd5jO
+         F1z9ebL99Xy9eo10scFq5EnIq+bBIIF0UaBA0mE4s9vDG4a+gXxwcpxGmNH7oitT/v/Z
+         7SnNYwgNap1IdoMbRBrSP8XaEJOl7j9j/FGJP9emhRi5zDy81YhEzPvDzE0Ek+nYYq+O
+         +PE8gEuPzOKsZyAWr1xPmyV3s3tz5X9Kgi7D8euLSwoIsOPnSQYgA54JnSoabQ1w+s0O
+         29pk58zhMZLqwRfLhRlj7kUUj6QyW/dM7k9z5/Haitn9cYcmSmT7pO0j89g0u8Qsx5rZ
+         tvSA==
+X-Forwarded-Encrypted: i=1; AL+hErEL3KTPUlwVSiM1XKWy5F/fVPtfMEk0tO/YpTuI8sndXl8pY0XD5mPv+fboWlkTLSf6OTp7D+COhtLYSw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+9ejRyuFqHeknIqBcACQ54JMTORcqi+O+7Chasv9YfpMbJfiqv
+	a/ztI4Q7CvtvIkDgkMuBPx7tF87KNOW4lHNao9mujASXo6XP38fBjh12
+X-Gm-Gg: AZFdTZff0qpuBRHMe0tr6XYUIB/i77Bh9IBFeafvuoEl+X2NcXDr92Q3udHcq9bR1DA
+	HgBQEV5tJ4+UMpfkExCTKBJMrtzbq1Sx3Lyv4GVJgPLFfClWZSdA4T3Nqpd2psn0srLXwvc08fk
+	8jHHYrW/NqvVWUS+1scZy+/B/bqaDPy6rbueYjoIDwvWEy2GeRiaxIxXl2j8LZo7kcnxwnNZSDY
+	edar+C6mpybkZtPcrXeprjwFfNTMkU9QJzeB+qjYZs7X8wV0o81l/WRmQV1Ak2gB8Wk0XUvDZSV
+	mbgWN1xMbbeYL34T9dknfCx6qG71fXdOTXgMjqCdRCoT045iaNzvPIXApBn4s0XA8gQEjHSRgnU
+	7FosjmPziB+TgYfm2q44WTBQkzXTYoDx9nh4AqPURLm7zMlj48Wr9/3A5tSlt/n+eKloRqXGZo2
+	I+2pJBSIuIXkuLxs7SLXYVYfVP8DDmQ4Li4cjym6fqmSIk8PqqN0ksRdCxNbukLLrKS6BN0/Lzc
+	pmrERgfzhXaHB/Id3tS9dvzEyoJq9W2gJRpcpnitS/rr4bAoGl6zYhXKCPuaYIfn/Iy3WofpUUe
+	6jpjFnToXk+M9rOtO11QolD/apNlh1OqMDjbhe6jAOJK2Kamau8PzTE8a21OwoRim4N0eNKW51I
+	p9L+M1kF9TS/10jm354JS7VaHwk/b
+X-Received: by 2002:a05:6a21:2c15:b0:3fa:349a:f54c with SMTP id adf61e73a8af0-4014de5db82mr27983379637.30.1796097589072;
+        Mon, 30 Nov 2026 19:59:49 -0800 (PST)
+Received: from zihui.lxd ([137.132.218.138])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285ccf4sm18243323b3a.12.2026.11.30.19.59.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 19:59:48 -0800 (PST)
+From: Zihui Guo <youzih27@gmail.com>
+To: Anup Patel <anup@brainfault.org>
+Cc: Atish Patra <atish.patra@linux.dev>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Quan Zhou <zhouquan@iscas.ac.cn>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org
+Subject: [PATCH] RISC-V: KVM: Redirect software-check exceptions without henvcfg.LPE/SSE
+Date: Tue,  1 Dec 2026 03:59:43 +0000
+Message-ID: <20261201035943.3737302-1-youzih27@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Tue, 01 Dec 2026 03:56:51 +0000
-Message-Id: <DN93E8440I53.33AUGEGVYCH1A@gmail.com>
-Cc: <linux-riscv@lists.infradead.org>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v1] riscv, bpf: Remove invoke_bpf_mod_ret in
- code comment
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Pu Lehui" <pulehui@huawei.com>,
- =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, "Puranjay Mohan"
- <puranjay@kernel.org>
-X-Mailer: aerc 0.20.1-355-gf870624f6c37
-References: <20261130090000.2848-1-yangtiezhu@loongson.cn>
- <676a79e8-2c68-4d04-85c1-ab94ea7656cf@huawei.com>
- <0e7d9ed9-bfa2-a66d-c6b5-76427dddcf7d@loongson.cn>
-In-Reply-To: <0e7d9ed9-bfa2-a66d-c6b5-76427dddcf7d@loongson.cn>
+MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_195654_223407_AF5BBCB2 
-X-CRM114-Status: GOOD (  21.09  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_195950_341197_46BA353D 
+X-CRM114-Status: GOOD (  13.53  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,68 +104,103 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gTW9uIE5vdiAzMCwgMjAyNiBhdCAxMjoyMSBQTSBVVEMsIFRpZXpodSBZYW5nIHdyb3RlOgo+
-IE9uIDExLzMwLzI2IDc6NTYgUE0sIFB1IExlaHVpIHdyb3RlOgo+PiAKPj4gCj4+IE9uIDIwMjYv
-MTEvMzAgMTc6MDAsIFRpZXpodSBZYW5nIHdyb3RlOgo+Pj4gVGhlcmUgaXMgbm8gZnVuY3Rpb24g
-aW52b2tlX2JwZl9tb2RfcmV0KCksIHJlbW92ZSBpdCBpbiB0aGUgY29kZSBjb21tZW50Cj4+PiB0
-byByZWZsZWN0IHRoZSByZWFsaXR5Lgo+Pj4KPj4+IFNpZ25lZC1vZmYtYnk6IFRpZXpodSBZYW5n
-IDx5YW5ndGllemh1QGxvb25nc29uLmNuPgo+Pj4gLS0tCj4+PiBJIGd1ZXNzIHRoaXMgaXMgYSBj
-b3B5LXBhc3RlIGlzc3VlIGZyb20gb3RoZXIgYXJjaGl0ZWN0dXJlcywKPj4+IGJlY2F1c2UgdGhl
-cmUgd2FzIGFscmVhZHkgbm8gaW52b2tlX2JwZl9tb2RfcmV0KCkgaW4gdGhlIGluaXRpYWwKPj4+
-IGNvbW1pdCA0OWI1ZTc3YWUzZTIgKCJyaXNjdiwgYnBmOiBBZGQgYnBmIHRyYW1wb2xpbmUgc3Vw
-cG9ydCBmb3IgUlY2NCIpOgo+Pj4KPj4+ICQgZ3JlcCAtcm4gImJyYW5jaGVzIHNhdmVkIGluIGlu
-dm9rZV9icGZfbW9kX3JldCB3aXRoIiAuCj4+PiAuL2FyY2gveDg2L25ldC9icGZfaml0X2NvbXAu
-Yzo0NTUyOsKgwqDCoMKgwqDCoMKgIC8qIFVwZGF0ZSB0aGUgYnJhbmNoZXMgCj4+PiBzYXZlZCBp
-biBpbnZva2VfYnBmX21vZF9yZXQgd2l0aCB0aGUKPj4+IC4vYXJjaC9hcm02NC9uZXQvYnBmX2pp
-dF9jb21wLmM6MzUyNDrCoMKgwqAgLyogdXBkYXRlIHRoZSBicmFuY2hlcyBzYXZlZCAKPj4+IGlu
-IGludm9rZV9icGZfbW9kX3JldCB3aXRoIGNibnogKi8KPj4+IC4vYXJjaC9wb3dlcnBjL25ldC9i
-cGZfaml0X2NvbXAuYzoxMTUwOsKgwqDCoCAvKiBVcGRhdGUgYnJhbmNoZXMgc2F2ZWQgaW4gCj4+
-PiBpbnZva2VfYnBmX21vZF9yZXQgd2l0aCBhZGRyZXNzIG9mIGRvX2ZleGl0ICovCj4+PiAuL2Fy
-Y2gvcmlzY3YvbmV0L2JwZl9qaXRfY29tcDY0LmM6MTMwMDrCoMKgwqAgLyogdXBkYXRlIGJyYW5j
-aGVzIHNhdmVkIGluIAo+Pj4gaW52b2tlX2JwZl9tb2RfcmV0IHdpdGggYm5leiAqLwo+Pj4KPj4+
-IMKgIGFyY2gvcmlzY3YvbmV0L2JwZl9qaXRfY29tcDY0LmMgfCAyICstCj4+PiDCoCAxIGZpbGUg
-Y2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKPj4+Cj4+PiBkaWZmIC0tZ2l0
-IGEvYXJjaC9yaXNjdi9uZXQvYnBmX2ppdF9jb21wNjQuYyAKPj4+IGIvYXJjaC9yaXNjdi9uZXQv
-YnBmX2ppdF9jb21wNjQuYwo+Pj4gaW5kZXggYTdhN2QyZjlkYTg1Li5mYjU4NTI0Y2QwOTUgMTAw
-NjQ0Cj4+PiAtLS0gYS9hcmNoL3Jpc2N2L25ldC9icGZfaml0X2NvbXA2NC5jCj4+PiArKysgYi9h
-cmNoL3Jpc2N2L25ldC9icGZfaml0X2NvbXA2NC5jCj4+PiBAQCAtMTI5Nyw3ICsxMjk3LDcgQEAg
-c3RhdGljIGludCBfX2FyY2hfcHJlcGFyZV9icGZfdHJhbXBvbGluZShzdHJ1Y3QgCj4+PiBicGZf
-dHJhbXBfaW1hZ2UgKmltLAo+Pj4gwqDCoMKgwqDCoMKgwqDCoMKgIGVtaXRfc2QoUlZfUkVHX0ZQ
-LCAtKHJldHZhbF9vZmYgLSA4KSwgcmVnbWFwW0JQRl9SRUdfMF0sIGN0eCk7Cj4+PiDCoMKgwqDC
-oMKgIH0KPj4+IC3CoMKgwqAgLyogdXBkYXRlIGJyYW5jaGVzIHNhdmVkIGluIGludm9rZV9icGZf
-bW9kX3JldCB3aXRoIGJuZXogKi8KPj4gCj4+IEkgdGhpbmsgdGhpcyBpcyBhIGJpdCB2YWd1ZS4g
-SG93IGFib3V0Ogo+PiAvKiBwYXRjaCBmbW9kX3JldCBub3BzIHdpdGggYm5leiB0byBza2lwIG9y
-aWdfY2FsbCAqLwo+PiAKPj4+ICvCoMKgwqAgLyogdXBkYXRlIGJyYW5jaGVzIHdpdGggYm5leiAq
-Lwo+Pj4gwqDCoMKgwqDCoCBmb3IgKGkgPSAwOyBjdHgtPmluc25zICYmIGkgPCBmbW9kX3JldC0+
-bnJfbm9kZXM7IGkrKykgewo+Pj4gwqDCoMKgwqDCoMKgwqDCoMKgIG9mZnNldCA9IG5pbnNuc19y
-dm9mZihjdHgtPm5pbnNucyAtIGJyYW5jaGVzX29mZltpXSk7Cj4+PiDCoMKgwqDCoMKgwqDCoMKg
-wqAgaW5zbiA9IHJ2X2JuZShSVl9SRUdfVDEsIFJWX1JFR19aRVJPLCBvZmZzZXQgPj4gMSk7Cj4K
-PiBUaGUgcmVhc29uIEkgd3JvdGUKPiAvKiB1cGRhdGUgYnJhbmNoZXMgd2l0aCBibmV6ICovCj4g
-aXMgdG8ga2VlcCBpdCBzeW1tZXRyaWMgd2l0aCB0aGUgZWFybGllciBjb21tZW50Cj4gLyogdXBk
-YXRlIGJyYW5jaCB3aXRoIGJlcXogKi8KPiBpbiBpbnZva2VfYnBmX3Byb2coKSwgYW5kIGFsc28g
-Y29uc2lzdGVudCB3aXRoIHRoZSBMb29uZ0FyY2gKPiBCUEYgSklUIGltcGxlbWVudGF0aW9uIChh
-cmNoL2xvb25nYXJjaC9uZXQvYnBmX2ppdC5jKSwgd2hpY2gKPiB1c2VzIHRoZSBleGFjdCBzYW1l
-IHBocmFzaW5nIGluIGJvdGggcGxhY2VzLgo+Cj4gQWxzbywgYnJhbmNoZXNfb2ZmW10gaXMgcG9w
-dWxhdGVkIHJpZ2h0IGFib3ZlIHRoaXMgbG9vcCB3aXRoCj4gdGhlIGNvbW1lbnQgLyogbm9wIHJl
-c2VydmVkIGZvciBjb25kaXRpb25hbCBqdW1wICovLCBzbyB0aGUKPiBjb250ZXh0IGlzIHF1aXRl
-IGNsb3NlIGFuZCBjbGVhciBoZXJlLgo+Cj4gSSBhbSBmaW5lIHdpdGggZWl0aGVyIHdheSwgbGV0
-J3Mgc2VlIHdoYXQgQmrDtnJuIGFuZCBQdXJhbmpheQo+IHRoaW5rLCBhbmQgSSBjYW4gc2VuZCBh
-IHYyIGlmIHRoZSBtb3JlIGRlc2NyaXB0aXZlIGNvbW1lbnQgaXMKPiBwcmVmZXJyZWQuCgpOYWNr
-IHRoaXMgcGF0Y2ggYW5kIGRvbid0IHNlbmQgcGF0Y2hlcyBsaWtlIHRoaXMgYW55bW9yZSB0aGF0
-IHR3ZWFrIGNvbW1lbnRzCmluIHRoZSBub24gb2J2aW91cyB3YXkuClN0ZWVyIHlvdXIgdG9rZW5z
-IHRvIHVzZWZ1bCB3b3JrLgpUaGlzIHBhdGNoIGlzIG5vdCBoZWxwZnVsLiBQdXJlIHdhc3RlIG9m
-IHRva2VucyBhbmQgaHVtYW4ncyB0aW1lLgoKcHctYm90OiBjcgoKCl9fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdAps
-aW51eC1yaXNjdkBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3Jn
-L21haWxtYW4vbGlzdGluZm8vbGludXgtcmlzY3YK
+Landing pads for VU-mode are enabled by the guest's senvcfg.LPE.
+henvcfg.LPE and henvcfg.SSE only cover VS-mode, yet KVM redirects
+software-check exceptions to the guest only when one of them is set.
+When a guest enables landing pads for its processes but not for its
+kernel, which a Linux guest does on a vCPU with Zicfilp but without
+Zicfiss, hedeleg does not delegate the exception, a landing-pad
+violation in any guest process is taken in HS-mode, the
+EXC_SOFTWARE_CHECK case leaves ret at -EFAULT, and KVM_RUN fails. An
+unprivileged process in the guest can thus stop the whole VM.
+
+kvm_riscv_vcpu_trap_redirect() has the same condition on forwarding
+SPELP, so a trap redirected from VU-mode loses the ELP state of such a
+guest.
+
+Redirect software-check exceptions from the guest unconditionally and
+always forward SPELP. Without Zicfilp, SPELP reads as zero.
+
+Fixes: 864260d71d82 ("RISC-V: KVM: Handle software-check exits for VCPU")
+Signed-off-by: Zihui Guo <youzih27@gmail.com>
+---
+Tested in a nested setup: QEMU 11.1.91 (virt, aia=aplic-imsic, cpu max
+with zicfilp=true, zicfiss=false) as the machine, this tree as the L1
+host with KVM, kvmtool, and the same kernel as the guest. Without
+Zicfiss the guest enables landing pads only for its processes. A guest
+process enables them with prctl(PR_SET_CFI) and jumps through a6 to a
+target that is not an lpad.
+
+Before, KVM_RUN fails and kvmtool exits:
+
+  kvm [66]: VCPU exit error -14
+  kvm [66]: SEPC=0x1075c SSTATUS=0x8000000200806620 HSTATUS=0x200201080
+  kvm [66]: SCAUSE=0x12 STVAL=0x2 HTVAL=0x0 HTINST=0x0
+
+After, the guest kernel gets the exception, the process is killed with
+SIGSEGV (si_code SEGV_CPERR), and the VM keeps running.
+
+The SPELP part is not covered by this test. Not tested on hardware; the
+test program is available on request.
+
+Assisted-by: Claude:claude-opus-5-5
+
+ arch/riscv/kvm/vcpu_exit.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/arch/riscv/kvm/vcpu_exit.c b/arch/riscv/kvm/vcpu_exit.c
+index cab46eb32e9d..e1c440c7d441 100644
+--- a/arch/riscv/kvm/vcpu_exit.c
++++ b/arch/riscv/kvm/vcpu_exit.c
+@@ -175,12 +175,14 @@ void kvm_riscv_vcpu_trap_redirect(struct kvm_vcpu *vcpu,
+ 	/* Clear Guest SSTATUS.SIE bit */
+ 	vsstatus &= ~SR_SIE;
+ 
+-	/* Change Guest SSTATUS.SPELP bit */
+-	if (vcpu->arch.cfg.henvcfg & ENVCFG_LPE) {
+-		vsstatus &= ~SR_SPELP;
+-		vsstatus |= vcpu->arch.guest_context.sstatus & SR_SPELP;
+-		vcpu->arch.guest_context.sstatus &= ~SR_SPELP;
+-	}
++	/*
++	 * Change Guest SSTATUS.SPELP bit. Landing pads for VU-mode are
++	 * enabled by the guest's senvcfg.LPE, so this cannot depend on
++	 * henvcfg.LPE. Without Zicfilp, SPELP reads as zero.
++	 */
++	vsstatus &= ~SR_SPELP;
++	vsstatus |= vcpu->arch.guest_context.sstatus & SR_SPELP;
++	vcpu->arch.guest_context.sstatus &= ~SR_SPELP;
+ 
+ 	/* Update Guest SSTATUS */
+ 	ncsr_write(CSR_VSSTATUS, vsstatus);
+@@ -275,8 +277,7 @@ int kvm_riscv_vcpu_exit(struct kvm_vcpu *vcpu, struct kvm_run *run,
+ 		ret = 0;
+ 		break;
+ 	case EXC_SOFTWARE_CHECK:
+-		if (vcpu->arch.cfg.henvcfg & (ENVCFG_LPE | ENVCFG_SSE))
+-			ret = vcpu_redirect(vcpu, trap);
++		ret = vcpu_redirect(vcpu, trap);
+ 		break;
+ 	default:
+ 		break;
+
+base-commit: bd68956997dddcc3b1a7dd2fadadf584529027a1
+-- 
+2.43.0
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
