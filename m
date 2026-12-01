@@ -2,116 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFD4606A33D
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 09:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2870E606A339
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 09:56:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ytheFKfA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=N8XMauFB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kqmUeQLt;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N803RsyS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=J11CjGa4cuEim4WQXkk45xkC/huW0F4dJZQ5Lty3cBs=; b=ytheFKfAI11rPw6PzCD8Bosk1T
-	YsjrjgSIowf2bBk8dpky1sHmSzhxr4VtGVVNXDQn01PbVD8DFrtLy15L/H7xvDpveWJppcyU3MhmG
-	MRes5V8rCHBk8N8LsLHRAPvBPLbaGeSQlIuI/hQGJAeiOwEuFsrE+o9EkwVtGjVSIJ67aBK4TVsND
-	7zfrRYAMNDRkA0opsA4mxUpFzwSZWdnkCKkfRtUYbhBg25IZnQIIg3a0Tax2TwGhM8izA0ymWcOLz
-	lK/7IUSkYlAcr2c3ItHrgGFaDVpCgpTSMAXGsu2P7t/qr2DEYMKjvXn0nldhBEx3C/TzBnwrlpJ0y
-	Y+7GYD6g==;
+	bh=7VDgV4xKfk1jMM2TVRgx2dESEX4Lq7tv2Du3A3UKhJA=; b=kqmUeQLtVeLyeTz+I8VbP77Kji
+	3M2xg7/x9Ps/fYM43G543sIpB6iTOVKI7y4jlFyFXK4fK/DeUrEuWkm+3XGHa0dUkB9Ej3ld+TLqV
+	bLBbAQo9IRdnnI9qL5UZAbJQWWXjTbE7HuR15tOlBEsIM8ruZ8evDe/+R5EEfG0V0hFOjMbmo0LYJ
+	81GlQffPUPiXQWyjnwIrrOXxhGrZF+KiGr0GzQBVMI79jfwn5JV322fT014FqFCC8oAPOAaUzp8tk
+	mY+GnAcJywWxpCkPaljEsc9ogOfQ97r2qjFLMU2mx0ECoJV4RT57JQCkP3QyR2y7jNZOtDa4ELPUm
+	sazjyvgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKZQ-00000007H7T-26P1;
-	Tue, 01 Dec 2026 09:54:46 +0000
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+	id 1xYKan-00000007HPU-0U2u;
+	Tue, 01 Dec 2026 09:56:09 +0000
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKZO-00000007H79-1hLp
+	id 1xYKaj-00000007HOj-0tyH
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 09:54:43 +0000
-Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-386bd881d39so5251938eec.1
-        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 01:54:41 -0800 (PST)
+	Tue, 01 Dec 2026 09:56:06 +0000
+Received: by mail-pf1-x431.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so6849270b3a.1
+        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 01:56:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1796118881; x=1796723681; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3iyoEpZRCOqrDZp02QwHPxrbeyYqiEBIRUknRoANSxA=;
-        b=N8XMauFByvg2OZ6qEZMqGo3t9QTIhIjrisfO/WG51hsn+8R6PnjQaUtDM47hTT3phE
-         ZMl8JTcdefp2/3cIhL/EQrFoDiLF8syyaqeEwvAfsqqZr4jbOfJW+5rx/0zgvTgYwYUs
-         VgfCRrAczjtr9NLoSR/TvbNKyVcomJq8jXwPBZoAWlNHYNQlkn7PwcsD1lG5BbtHrIob
-         +hrab+XJCGt+WsZyDdABQGHD5t8urAyonAk5RCWrJ0rBXeFRUcW4fax3FgRiA2XFsljB
-         P3fI8KE2WeMbYf3QX4I/fBx5eUK1l0R2js0NA4hpjmZk3X/ux0DLdE+DA49JsCBYUvng
-         i3NA==
+        d=gmail.com; s=20260707; t=1796118964; x=1796723764; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DnvFWrG9d2887cTwBEs9k5oC9nhNKfQiVyrcArmbHag=;
+        b=N803RsySmc2NUWAWMiDP1Sv2FRHxPsPb/PNzQqw9/NyDtCVeYEr5aVWB+X+rVu1LvV
+         dPJxARAsjEKp09pud3PvolnJJ23RM+MPsXoaNc1ecyYZG2doliO5fulXKauM+2y4ec7X
+         3yWoaNEoVYOphCXkIl+F7F3pnHedg3s3GKXfVLXFymBZYgt3N+o5IXkZe0ImWkHtdLHu
+         XB4AnUj6bmnJX47SeAUdB0T/XCZ8UuZ88l4vziguj5/mrG3WYRj+YTCLtVNyQJZl6MTO
+         nBqlvod89ZYAYs46q3W+mvdLFyOHAReNkRvuQx5/4sfxEldJTApyFfm+O0Pj9+iGRisX
+         99iQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796118881; x=1796723681;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3iyoEpZRCOqrDZp02QwHPxrbeyYqiEBIRUknRoANSxA=;
-        b=J71sjxFnoW7lE10vOGEquVXhp0IehHqf1EEQH/1FQd+D4PWvZwkYX0a1Wpuenrvmtt
-         /GXO84qsAFI6e3vAf0xtTwtimp7HrFT9NdV4N5w9Yg5K2svB7aGWJgthIdYFe23Qh7Bv
-         ymEUENbdrB2BOEvvjCP8ZSocNnu0lc05kgvFC2CdChg6HDEdoNC93x0sOFCBvT5E4R2b
-         dXFqSTrADUa73yI/A7arDh6Qt8YWuRtx8GyNBYfJpVi43KDcwl/A+C/0cFIuTaHuubVp
-         nhHSAW8GkSggSKTa6QJUeF4j4aTNxPELKIPyljL8heYgmKGa5MkaACPjKFWsncRFwNgi
-         7Tew==
-X-Forwarded-Encrypted: i=1; AL+hErEH7n+fKr+DLjIA+7xBwEkUjMQ9o48MIU3MRye1BlolkHlMWp9UDkpmC3abaXQv3ewiqaNwoxY+sMrK9Q==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+7C4mOAoopA2zR5+QEnyqeESKap8mpBrcBfjS19abovbF3GRWW
-	HF+OLdXU47SEM3KBSmEc1ftgSvjtBFRfG/US4FgrcTWYPDVgbEyGfCa7TGpy5b99CyM=
-X-Gm-Gg: AZFdTZdFDs1W2GEU6HR2NHwKKFrDqZ6tVtHNuLmp/qCe8L2VdQ4XtJQV0EgqCGC2xM6
-	udPplMvI39XWaU7CxdwIyCPo4xkM41rUbhUbZvFG2DKCj5juIUDizpkXt2oEytGpeVrtqauq210
-	vi3u14GfzudSPUAzt35k+BGzHx6WpphiQ5Vni2rothIHZAqAlU4oSN7jhnMfWaK37no/KUUqsph
-	CzyU46+/zWkZIWoYqJAwl6Noiqmml53iPz1StR+q6ZAF0O7pN2+HQixIVPX+U03wsjefkgIz0Z0
-	5hTLKQQDfZvs6x8V7NtmrRufYb/xuWhJ7mT/TnN6Y5N/dUI3Yidvr3FFISP2VTBwieIndmQ25Hd
-	GNgFCyT6ndHaBauT1iwSeTxLdSO9weZ6SRIGd5yz+QtAg5DGlT3PJGUFJ+SJyMBAMOSNCB3ErAZ
-	ErU6LxHq4LKEj59vX2zk3mhgFlmJ+AY2u2EIVmFoFp/OYde8HW1L6hUPYeSFpJ4R8OPm9EJ43Pp
-	IwuX1qgls7BGO38INBgPZfGeg3qMuBZ0fa/cAatMxV4XaUX/5z4tC0V/zlQpYkywDu/voKBc3MD
-	iOa0hRlq22JW0jV/X2WDOA/j9FiS+VLJ0kMP6a6j8Riy
-X-Received: by 2002:a05:693c:8083:b0:376:6530:248f with SMTP id 5a478bee46e88-38570a3717dmr42037701eec.24.1796118881150;
-        Tue, 01 Dec 2026 01:54:41 -0800 (PST)
-Received: from sw08.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm33746862eec.27.2026.12.01.01.54.40
+        d=1e100.net; s=20260707; t=1796118964; x=1796723764;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DnvFWrG9d2887cTwBEs9k5oC9nhNKfQiVyrcArmbHag=;
+        b=RgeTAzSEtp4Q3i+OLagj/YO12arhgDZpSLGTTIzD7OgEg3bM4EaEZq4HLSPFmZU14S
+         aBWPGIRyFO+BWfzyYPVRu2M998eAmKIvxAY1etA1NvvB4HZpV1rHJVCr2AxKadoauNkk
+         g+Z4R8gNC82lGDsvyG6G4hN4pOw3q4JD8ofM2DuDeKV9zkloIl3FKNk0ipsWIct8psp9
+         CEVGtuP/8wFhd2hOvU7rdYXhTKWYC2fsD47BOVI0GkYXzUCOsV8PhEW2SzDEf5OQ/b9v
+         ZgidIDLYByyIbZu5ozHt5Cd5+cm/cURabALpZmmh15KsJsA8yW3qlyHFpe5oi2JELK+P
+         t+ug==
+X-Forwarded-Encrypted: i=1; AL+hErH09Stndk+s2X6SFPQAfhRcDn0TfX6WRc9KjoFlPbhejsVmsbbFMXaloifclDL0VIcnWuk3Qj3opZnz9Q==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8Td5I6irzHz+frke9Arw+oUGjy/IBRtxjRXD+NNaXTbPL4vNQz
+	09IP9zegMMAZfH2kpJT524fvla5KKSWVr0nE1nGQwI7ZE2lTO4Gr/eJM
+X-Gm-Gg: AZFdTZcxSZvkBjZEXjpN+Q4XwWQB7ZA+n2Az8bLrF8rPi1v67jhHUhOBAEIGLA/8IGs
+	fFpbuoJ5O7O4yb9Mk2mFKdLsq24DMkfchYLeaAcvB/FsBZVFtm0D9HBYyp2Iti9DHsnnpDYGmvD
+	wh8QUFJup2MTSm/nCCtBwCSlaJR55U+jGwX32cN9tsUnIDY0/OMWn6jTcliJcodJCO4b9Px/SCK
+	TF7ZCpU8H2JmgOJB5PGeJP9Q/A3WKVIL/OrJUrzbIqG0lD/7RCBSP5BYn3MHasQtDqP4XZwQIbf
+	V1m8oMKxzQM9BwfFW/zqiLCAiQ0RpK26muZ0xpg1F0WkiPrixrTnUYa9vhiHjPaJRNy9ln7yJcY
+	e8P3n+iLWMQ4j5Q71H+MoI82TDixdS9RjoDxps9LkqQOzy/0Ncf3SY48e7PHJvjZMXUJcDhtJa/
+	c6QhJYKw+LxdmfmREQk7V4OpIkWyC8duXFmVjdIVkOTmLKLamA4BdBLjr7Gh6AlN5Gc4Myke4UU
+	XG/sOFoubsLQ42MkazQcuJr77qd70xKBEof5r6mCOew7bfOz9smYQ8/DQ+0i/BOWWWzY+VKo+J5
+	+p8QpGTNa6mE82RTY3Xen4qU
+X-Received: by 2002:a05:6a00:1d99:b0:88d:4241:9fa4 with SMTP id d2e1a72fcca58-8c87c486ba1mr21386225b3a.11.1796118963933;
+        Tue, 01 Dec 2026 01:56:03 -0800 (PST)
+Received: from duge-G3-3500 ([138.199.21.246])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4c43bsm19023321b3a.26.2026.12.01.01.55.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:54:40 -0800 (PST)
-From: Leo Liang <leo.liang@sifive.com>
-To: Mayuresh Chitale <mayuresh.chitale@oss.qualcomm.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Ian Rogers <irogers@google.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Mayuresh Chitale <mchitale@gmail.com>,
-	Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Andrew Jones <andrew.jones@oss.qualcomm.com>,
-	Sunil V L <sunilvl@oss.qualcomm.com>,
-	Anup Patel <anup.patel@oss.qualcomm.com>,
-	Zane Leung <liangzhen@linux.spacemit.com>,
-	linux-riscv@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 09/14] gtrace: Add RISC-V Trace ramsink driver
-Date: Tue,  1 Dec 2026 01:54:36 -0800
-Message-ID: <20261201095436.1913501-1-leo.liang@sifive.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <4ea1823645f6841ddb551eb9a7bb81bd0879e57f.1795512532.git.mayuresh.chitale@oss.qualcomm.com>
-References: <4ea1823645f6841ddb551eb9a7bb81bd0879e57f.1795512532.git.mayuresh.chitale@oss.qualcomm.com>
+        Tue, 01 Dec 2026 01:56:03 -0800 (PST)
+Date: Tue, 1 Dec 2026 17:55:56 +0800
+From: Jiayu Du <duge1256@gmail.com>
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: srini@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, dlan@kernel.org, me@ziyao.cc, aurelien@aurel32.net, 
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	p.zabel@pengutronix.de, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/3] nvmem: Add read-only SpacemiT K3 eFuse support
+Message-ID: <22wk65eoc3uetcif3s4tmur5mtmvntrfgbcjo4wbt4d34tgu3l@bheabe7v64w3>
+References: <20261129144250.3212056-1-duge1256@gmail.com>
+ <20261129144250.3212056-3-duge1256@gmail.com>
+ <DN8BH95I9G6U.17LCLAR9QRLPS@linux.spacemit.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <DN8BH95I9G6U.17LCLAR9QRLPS@linux.spacemit.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_015442_468990_51122867 
-X-CRM114-Status: GOOD (  18.52  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_015605_253569_E1C2BCD5 
+X-CRM114-Status: GOOD (  12.77  )
+X-Spam-Score: 1.5 (+)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,95 +107,46 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mayuresh,
+On Mon, Nov 30, 2026 at 06:04:18AM +0000, Troy Mitchell wrote:
+> On Sun Nov 29, 2026 at 2:42 PM GMT, Jiayu Du wrote:
+> > Add read-only NVMEM access to bank 0 and bank 7 of the SpacemiT K3 eFuse
+> > controller. These banks contain temperature calibration parameters and
+> > other configuration data.
+> >
+> > Banks 1 and 2 contain the root key and SSK. Keep them outside the
+> > readable NVMEM ranges.
+> >
+> > Reload the shadows during probe and cache the data for subsequent reads.
+> > Use a 512-byte NVMEM space with bank-based offsets and keepouts for the
+> > other banks.
+> >
+> > Signed-off-by: Jiayu Du <duge1256@gmail.com>
+> > Tested-by: Aurelien Jarno <aurelien@aurel32.net>
+> Tested on CoM260 with both the vendor firmware and a build that skips the
+> eFuse reload; nvmem contents match the shadow registers
 
-> +	if (wp < priv->start || wp >= priv->end ||
-> +	    (!wrap && wp < priv->prev_wp))
-> +		return 0;
-> +
-> +	if (wrap) {
-> +		gtrace_write_pair(comp->pdata, priv->start, RVTRACE_RAMSINK_WPLOW_OFF,
-> +				  RVTRACE_RAMSINK_WPHIGH_OFF);
-> +		src.cur = wp - priv->start;
-> +		priv->prev_wp = priv->start;
-> +		/*
-> +		 * There is no way to tell if trRamWp wrapped around more than once. As a
-> +		 * result priv->prev_wp can't be used and the entire buffer must be copied
-> +		 * even though some data might be duplicated.
-> +		 */
-> +		bytes = priv->size;
-> +	} else {
-> +		src.cur =  priv->prev_wp - priv->start;
-> +		bytes = wp - priv->prev_wp;
-> +		priv->prev_wp = wp;
-> +	}
-
-Consider the following trace sessions:
-
-  session 1 writes 60 bytes, no wrap, WP = 60        buffer: [0,60) = S1
-  session 2 writes 70 bytes: [60,100), wraps, [0,30) WP = 30, wrap set
-                                                     buffer: [0,30)  = S2 (end of it)
-                                                             [30,60) = S1 (stale)
-                                                             [60,100)= S2 (start of it)
-
-The wrap path copies the whole buffer starting at WP, so the AUX buffer gets
-30 stale bytes of S1 followed by all 70 bytes of S2. Nothing from S2 is lost,
-but the output contains data that does not belong to the session.
-
-Could we reset WP to the start of the buffer after every copy ?
-The non-wrap case then always copies [start, wp), and a wrap can only
-happen when one session produces more data than the buffer holds.
-prev_wp then becomes unnecessary, as does the "wp < priv->prev_wp" check.
-
-Does something like below make sense?
-
---- a/drivers/hwtracing/gtrace/rvtrace-ramsink.c
-+++ b/drivers/hwtracing/gtrace/rvtrace-ramsink.c
-@@ rvtrace_ramsink_copyto_auxbuf()
--	if (wp < priv->start || wp >= priv->end ||
--	    (!wrap && wp < priv->prev_wp))
-+	if (wp < priv->start || wp >= priv->end)
- 		return 0;
- 
- 	if (wrap) {
--		gtrace_write_pair(comp->pdata, priv->start, RVTRACE_RAMSINK_WPLOW_OFF,
--				  RVTRACE_RAMSINK_WPHIGH_OFF);
- 		src.cur = wp - priv->start;
--		priv->prev_wp = priv->start;
- 		/*
- 		 * There is no way to tell if trRamWp wrapped around more than once.
- 		 * The entire buffer must be copied even though some data might be duplicated.
- 		 */
- 		bytes = priv->size;
- 	} else {
--		src.cur =  priv->prev_wp - priv->start;
--		bytes = wp - priv->prev_wp;
--		priv->prev_wp = wp;
-+		src.cur = 0;
-+		bytes = wp - priv->start;
- 	}
- 
- 	/* Keep the latest trace when the destination aux buffer cant hold all the data */
-@@
- 	tbuf_to_pbuf_copy(&src, &dst, bytes);
-+
-+	/* Next session starts at the beginning of the buffer */
-+	gtrace_write_pair(comp->pdata, priv->start, RVTRACE_RAMSINK_WPLOW_OFF,
-+			  RVTRACE_RAMSINK_WPHIGH_OFF);
-+
- 	dev_dbg(&comp->dev, "Copied %zu bytes\n", bytes);
- 	return bytes;
- }
+Thanks for reviewing and testing this on CoM260!
 
 Best regards,
-Leo
+Jiayu Du
+
+> 
+> Tested-by: Troy Mitchell <troy.mitchell@linux.spacemit.com> # CoM260
+> Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+> 
+> -- 
+> Troy Mitchell
+> 
+
+
 
 _______________________________________________
 linux-riscv mailing list
