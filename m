@@ -2,42 +2,42 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17080606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE30606A331
 	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:24:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=drNv7nwU;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=OIOjFUB+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xwq7zDmq;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Xb2ZyOnR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=k0AnuicxJbbdQcdKlfwVsOuOlfMZm6FjDmn/967nFpc=; b=drNv7nwUlS3dslCUVZYOS/hdYR
-	cexih9kQCGxCTZ5mSisOHBWXuSHfFz9jtPQLwL/gKRcErYfQA+FFzpxflPqWGudz5R6nt2FuuuXez
-	vvQQZOXI2BvZvHV+uJZIVQmO6kG34ocTwsc/vwvrXO6V5KFtZjQpneUUwszK2hZ7CJgPz97OEdBy7
-	KmW+Y1a63aQKwSX+RA5u5K2Fvjp/5+MXIUSqCVbM+BejsuvaOfuTciun/QcN8fzLY9JxwJ99Y/s5x
-	HApo3lI0orEw4zJY0HzdQI41mNj4nTllznmCT/pNEtLulgsNImLcVGYTXXOey8vEaOiB2W9AO47+G
-	0e4KSIFQ==;
+	bh=XGuijB0ZerYlum79FBUyaptM28YPNGElYrkZ4D3fXOw=; b=Xwq7zDmqEIWu8NBkNLevu0QM6i
+	lmWnKYejZL68bFqPabo5Mc3gAVOoZxnJnrX7QIP1/5fEOoQOcJucMRsrNqXFGtLgkXnlgKcVyS3Ej
+	MkQLkCn57uVT13w2UM1TFOZxEnlVLLJ8LAVZXpC9i5QB4MGM13ze5pvceRc94H90E6CXtDbCq9eUR
+	1Tw9bQp40T+UXdiMkhsnQpBSYxldkuWzvpg6axCkb+h1KxlkYh0oaXw1AbwvTd64f3lT6uyVxMTWW
+	hyXdj5NH8+JpWfm3c/wX1NoSb/vGMxMY6dImAf9qAf7XanlBpfT/IMnezDtZmFIaQos+8wA4kzu8+
+	tb+TKX5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL2B-00000007MMk-2FE5;
-	Tue, 01 Dec 2026 10:24:27 +0000
-Received: from out28-100.mail.aliyun.com ([115.124.28.100])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL24-00000007MJ1-3YUi
-	for linux-riscv@lists.infradead.org;
+	id 1xYL2A-00000007MLr-12ev;
 	Tue, 01 Dec 2026 10:24:26 +0000
+Received: from out28-5.mail.aliyun.com ([115.124.28.5])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYL22-00000007MIX-4AdK
+	for linux-riscv@lists.infradead.org;
+	Tue, 01 Dec 2026 10:24:24 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796120655; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=JZa718OfETH/B9Zgcj/B49GF6RBCTAG/nzdZ8fGFOQs=;
-	b=OIOjFUB+0MOXebYAYs4gDO6RIcVFkD+X3an5uzhS034Yo+U21LgmnKlIC4dr9JnZB6+BgEJSAwrKkN0cUk5dxkhWSUNiDdmgvTWCN8C5M1VTspvHtSPnFYY4kFxVrY3xw/JuPc93i2BJe9uYIYYhdbBTguX+2RZg9hsyLhYlZes=
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.04437435|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0128017-0.000717129-0.986481;FP=17857667371572416402|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kE4ydBy_1796120652;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE4ydBy_1796120652 cluster:ay29)
+	t=1796120653; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=ram7+q7jc6CMp1G544/fW7CGVKHD0mnRllg6Y6fios8=;
+	b=Xb2ZyOnRwWBtWcC+oz8Dgii0YHkIyH2Nrx0he7oybgcoQ3ItE8v1137hvDJGjP7cvC/rY/4MJ3RDTOBBCc8XNLIPa9TWOiXBl2oIbXqGx9LKWxvHBx4FJqiHEXRiMwZbfxSrV9Nw0KJHi4QMBwAf4XE/3hD55LWSFpujOIsCn+M=
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.0444584|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.305389-0.0045985-0.690012;FP=18226678027234400130|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kE4ydAH_1796120650;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE4ydAH_1796120650 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 18:24:14 +0800
+          Tue, 01 Dec 2026 18:24:12 +0800
 From: Fang Xieyan <fangxy@xiaopeng.com>
 To: Andy Lutomirski <luto@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>,
@@ -58,17 +58,15 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	linux-riscv@lists.infradead.org,
 	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 1/5] vdso: Provide a sanitized subset of UAPI types
-Date: Tue,  1 Dec 2026 18:24:06 +0800
-Message-ID: <20261201102410.44071-2-fangxy@xiaopeng.com>
+Subject: [RFC PATCH 0/5] vdso: Provide a sanitized subset of UAPI types for vDSO code
+Date: Tue,  1 Dec 2026 18:24:05 +0800
+Message-ID: <20261201102410.44071-1-fangxy@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261201102410.44071-1-fangxy@xiaopeng.com>
-References: <20261201102410.44071-1-fangxy@xiaopeng.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_022423_940494_78A1D482 
-X-CRM114-Status: GOOD (  23.12  )
+X-CRM114-CacheID: sfid-20261201_022420_664564_0FF2327F 
+X-CRM114-Status: GOOD (  17.09  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,186 +80,136 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The sanctioned include/vdso headers pull in <linux/types.h> and the UAPI
-time headers. When building the kernel, those headers resolve to the
-kernel-internal include/linux and include/asm-generic variants, so vDSO
-code ends up depending on kernel-internal headers such as
-include/asm-generic/bitsperlong.h, even though vDSO code is supposed to
-use only the include/vdso/ headers.
+This series prototypes the "vDSO-specific types" option discussed in the
+bitsperlong thread:
+https://lore.kernel.org/all/20261123170833.30158-1-fangxy@xiaopeng.com/
 
-Add include/vdso/types.h providing a self-contained sanitized subset of
-the types that vDSO code shares: the basic integer types with their
-plain u8..u64 aliases and bool (mirroring asm-generic/int-ll64.h and
-linux/types.h), size_t/ssize_t (from the compiler, so they always match
-the target C ABI), the legacy time types (mirroring
-asm-generic/posix_types.h) and the clock IDs (mirroring
-uapi/linux/time.h). The header includes nothing itself, so consumers get
-the types without pulling in any kernel-internal header.
+Today the sanctioned include/vdso headers take their types from
+<linux/types.h> or the UAPI time/types headers. In kernel builds those
+resolve to the kernel-internal include/linux and include/asm-generic
+variants, so vDSO code ends up depending on kernel-internal headers such
+as include/asm-generic/bitsperlong.h, even though vDSO code is supposed
+to use only include/vdso/ headers.
 
-Architecture overridable types follow the UAPI convention instead of
-being hardcoded: __kernel_long_t carries the UAPI macro sentinel, so an
-architecture that defines it before including this header keeps
-precedence, the way x86 does for x32 in the UAPI; no vDSO build needs
-that today. __kernel_old_time_t follows __kernel_long_t, mirroring the
-generic UAPI, which provides no separate override for it.
-__kernel_suseconds_t is not mirrored at all: no vDSO code refers to the
-type name (sparc64 overrides it with 'int' in its UAPI), it only
-appears inside struct __kernel_old_timeval.
+Patch 1 adds a self-contained include/vdso/types.h providing the small
+subset of types the vDSO shares (basic integer types and their plain
+aliases, bool, size_t, the legacy time typedefs, clock IDs), mirroring
+the UAPI and kernel type headers without including them. Architecture-
+specific overrides keep the UAPI convention: __kernel_long_t carries
+the macro guard that lets an architecture install its own definition
+ahead of the generic one, as x86 does for x32 in the UAPI, though no
+vDSO build needs an override today. __kernel_old_time_t simply follows
+it. __kernel_suseconds_t is deliberately not defined here, as no vDSO
+code refers to the typedef directly; it remains available through the
+existing UAPI time structures, untouched for architectures like sparc64
+that define it as 'int'. Patch 2 drops redundant kernel
+header includes from the x86 vDSO sources as preparation, making the
+asm/div64.h include explicit so the x86 mul_u32_u32() implementation
+keeps taking effect on 32-bit builds. Patch 3 switches the five
+sanctioned headers (datapage.h, gettime.h, getrandom.h, time.h,
+auxclock.h) over to it. Patches 4 and 5 then drop the now-redundant
+direct includes of internal headers from the riscv and loongarch vDSO
+sources, taking those
+architectures to the include-free shape arm64 already has; they are a
+first sample of the follow-up cleanup and can be dropped or extended to
+the remaining archs if the design is reworked.
 
-The time structs (struct __kernel_timespec, struct __kernel_old_timeval
-and struct timezone) are intentionally not mirrored yet: the vDSO build
-still reaches the UAPI time headers through other kernel headers (e.g.
-asm/msr.h -> linux/percpu.h -> linux/time64.h), so defining them here
-would conflict. They continue to come from the UAPI headers until those
-remaining dependencies are isolated in follow-up work.
+What this series does NOT do, on purpose:
 
-The new header has no users yet and there is no functional change.
+ - It does not mirror the time structs (struct __kernel_timespec,
+   struct __kernel_old_timeval, struct timezone) yet: the vDSO build
+   still reaches the UAPI time headers through unrelated kernel-header
+   paths (e.g. asm/msr.h -> linux/percpu.h -> linux/time64.h on x86),
+   so mirroring them here would conflict. Breaking those remaining
+   chains is follow-up work.
 
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
----
-The new header has no users yet, so this patch alone cannot affect any
-build; the x86_64 and arm64 builds in this series verify the consumers.
-A clang -fsyntax-only sparc64 probe that mirrors the include sequence of
-arch/sparc/vdso/vclock_gettime.c (<linux/compiler.h>, <linux/types.h>,
-<vdso/types.h>) compiles cleanly; hardcoding __kernel_suseconds_t as
-long instead fails there with the expected 'long' vs 'int' typedef
-conflict, which is why the type is not mirrored.
-The __kernel_long_t guard is inert in the current tree: no vDSO build
-installs an override (the x86 x32 vDSO objects are objcopy'd from the
--m64 ones, and no vDSO .cmd file in the x86 or i386 object trees uses
--mx32, while under __KERNEL__ the x86 uapi posix_types layer is not
-visible), so it only preserves the UAPI convention for a future
-override.
-checkpatch --strict reports 0 errors (the new-typedef and _Bool
-CamelCase warnings are inherent false positives for a types header).
+ - It only cleans up riscv and loongarch sources in patches 4/5; the
+   direct includes in the arm, mips and powerpc vDSO sources, riscv's
+   hwprobe.c (still needs <linux/string.h>), and the leaks in
+   lib/vdso/gettimeofday.c are left as similar follow-ups.
 
- include/vdso/types.h | 109 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 109 insertions(+)
+ - It does not touch the areas of the in-flight absolute-reloc series
+   (relocation checking) or the math64 series (BITS_PER_* macros and
+   CLOCK_AUX precision): no file in this series overlaps with them.
+
+Verification:
+
+ - x86_64 defconfig (CONFIG_IA32_EMULATION=y, CONFIG_X86_X32_ABI=y):
+   bzImage builds cleanly with 0 errors at each commit of the series
+   (bisectable); vdso32.so.dbg, vdso64.so.dbg and vdsox32.so.dbg are
+   produced at the tip.
+ - arm64 defconfig cross-build (aarch64-linux-gnu-gcc): Image builds
+   cleanly with 0 errors with the full series applied, vdso.so.dbg is
+   produced (arm64 compat vdso32 is not built by defconfig and thus
+   not covered here).
+ - Additional archs with the full series applied: arm (gcc), riscv64,
+   loongarch64 and s390x (clang) all build cleanly and produce their
+   vDSO shared objects.  On mips64 and powerpc64 (clang) the vDSO
+   objects (vdso.so / vdso64.so.dbg) also build cleanly; the full-tree
+   failures there (clang integrated-assembler limitations on arch/mips
+   GAS macros, and the bootwrapper needing a powerpc cross-gcc)
+   reproduce identically on the unpatched baseline.
+ - Native i386 defconfig: bzImage builds cleanly with the full series;
+   the resulting vdso32 vclock_gettime.o is size-identical to the
+   unpatched baseline, with matching per-function sizes and an
+   -E -dD dump showing mul_u32_u32() defined by the asm/div64.h
+   implementation, so the x86 one is still in effect on 32-bit builds.
+ - sparc64 has no usable toolchain here, so its type visibility was
+   checked with a clang -fsyntax-only probe mirroring the include
+   sequence of arch/sparc/vdso/vclock_gettime.c
+   (<linux/compiler.h>, <linux/types.h>, <vdso/types.h>); it compiles
+   cleanly, while hardcoding __kernel_suseconds_t as long fails the
+   same probe with the expected 'long' vs 'int' typedef conflict.
+ - With patches 4 and 5 applied, fresh riscv64 and loongarch64 defconfig
+   builds (clang) remain clean with 0 errors and still produce their
+   vdso.so(.dbg).
+ - No arch-specific adaptation patches were needed on any of the
+   architectures tested.
+ - checkpatch --strict: 0 errors on all five patches.
+ - Base: v7.4-rc5 (fe6ff8d5d675).  The per-commit build results were
+   collected on v7.4-rc4; none of the fifteen files touched by this
+   series changed between the two tags, and the x86 vDSO rebuilds
+   byte-identically on this base.
+
+The design question from the thread above (vDSO-specific types vs a
+sanitized subset generated from the UAPI headers) is still open, so
+this is posted as RFC; happy to rework if the preferred direction is
+different.
+
+Fang Xieyan (5):
+  vdso: Provide a sanitized subset of UAPI types
+  x86/vdso: Drop redundant kernel header includes
+  vdso: Switch the sanctioned headers to vdso/types.h
+  riscv: Drop redundant internal header includes from the vDSO sources
+  loongarch: Drop redundant internal header includes from the vDSO
+    sources
+
+ arch/loongarch/vdso/vgetrandom.c            |   1 -
+ arch/loongarch/vdso/vgettimeofday.c         |   1 -
+ arch/riscv/kernel/vdso/getrandom.c          |   1 -
+ arch/riscv/kernel/vdso/vgettimeofday.c      |   2 -
+ arch/x86/entry/vdso/common/vclock_gettime.c |  10 +-
+ arch/x86/entry/vdso/common/vgetcpu.c        |   2 +-
+ arch/x86/entry/vdso/vdso64/vgetrandom.c     |   2 -
+ arch/x86/include/asm/vdso/gettimeofday.h    |   1 -
+ arch/x86/include/asm/vgtod.h                |   2 -
+ include/vdso/auxclock.h                     |   3 +-
+ include/vdso/datapage.h                     |   3 +-
+ include/vdso/getrandom.h                    |   2 +-
+ include/vdso/gettime.h                      |   2 +-
+ include/vdso/time.h                         |   2 +-
+ include/vdso/types.h                        | 109 ++++++++++++++++++++
+ 15 files changed, 122 insertions(+), 21 deletions(-)
  create mode 100644 include/vdso/types.h
 
-diff --git a/include/vdso/types.h b/include/vdso/types.h
-new file mode 100644
-index 000000000000..9afaaf22688e
---- /dev/null
-+++ b/include/vdso/types.h
-@@ -0,0 +1,109 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _VDSO_TYPES_H
-+#define _VDSO_TYPES_H
-+
-+#ifndef __ASSEMBLER__
-+
-+/*
-+ * Sanitized subset of the UAPI types for vDSO code.
-+ *
-+ * The definitions below mirror the UAPI integer and time types
-+ * (asm-generic/int-ll64.h, asm-generic/posix_types.h and the clock IDs
-+ * from linux/time.h) plus the plain u8..u64 aliases and bool from the
-+ * kernel-internal type headers, but they are provided here without
-+ * including any of those headers: when building the kernel, those
-+ * headers resolve to the kernel-internal include/linux and
-+ * include/asm-generic variants, which vDSO code must not depend on.
-+ *
-+ * The time structs (struct __kernel_timespec, struct __kernel_old_timeval
-+ * and struct timezone) are not mirrored here: the vDSO build still pulls
-+ * in the UAPI time headers through other kernel headers, so defining them
-+ * here would conflict. They continue to come from the UAPI headers until
-+ * those remaining dependencies are isolated.
-+ *
-+ * Keep this header self-contained and in sync with the UAPI ABI.
-+ */
-+
-+typedef __signed__ char __s8;
-+typedef unsigned char __u8;
-+
-+typedef __signed__ short __s16;
-+typedef unsigned short __u16;
-+
-+typedef __signed__ int __s32;
-+typedef unsigned int __u32;
-+
-+typedef __signed__ long long __s64;
-+typedef unsigned long long __u64;
-+
-+typedef __s8 s8;
-+typedef __u8 u8;
-+typedef __s16 s16;
-+typedef __u16 u16;
-+typedef __s32 s32;
-+typedef __u32 u32;
-+typedef __s64 s64;
-+typedef __u64 u64;
-+
-+typedef _Bool bool;
-+
-+/*
-+ * size_t and ssize_t come from the compiler rather than mirroring
-+ * __kernel_size_t/__kernel_ssize_t, so they always match the target
-+ * C ABI, including 32-bit vDSO variants built inside 64-bit kernels.
-+ */
-+typedef __SIZE_TYPE__ size_t;
-+typedef __PTRDIFF_TYPE__ ssize_t;
-+
-+typedef int __kernel_clockid_t;
-+typedef __kernel_clockid_t clockid_t;
-+
-+typedef long long __kernel_time64_t;
-+
-+/*
-+ * Mirror the generic UAPI definitions, which derive from
-+ * __kernel_long_t. That type is architecture overridable in the UAPI,
-+ * where a macro sentinel guards it so that an architecture can define
-+ * the type ahead of the generic one, as x86 does for x32. The same
-+ * guard is kept here, although no vDSO build overrides the type today.
-+ * __kernel_old_time_t simply follows __kernel_long_t; the UAPI has no
-+ * separate override for it. __kernel_suseconds_t is deliberately not
-+ * mirrored: no vDSO code refers to the type name, it only appears
-+ * inside struct __kernel_old_timeval, which still comes from the UAPI
-+ * headers (sparc64 overrides it with 'int').
-+ */
-+#ifndef __kernel_long_t
-+typedef long __kernel_long_t;
-+#endif
-+
-+typedef __kernel_long_t __kernel_old_time_t;
-+
-+/*
-+ * Clock IDs, mirroring include/uapi/linux/time.h.
-+ */
-+#define CLOCK_REALTIME			0
-+#define CLOCK_MONOTONIC			1
-+#define CLOCK_PROCESS_CPUTIME_ID	2
-+#define CLOCK_THREAD_CPUTIME_ID		3
-+#define CLOCK_MONOTONIC_RAW		4
-+#define CLOCK_REALTIME_COARSE		5
-+#define CLOCK_MONOTONIC_COARSE		6
-+#define CLOCK_BOOTTIME			7
-+#define CLOCK_REALTIME_ALARM		8
-+#define CLOCK_BOOTTIME_ALARM		9
-+/*
-+ * The driver implementing this got removed. The clock ID is kept as a
-+ * place holder. Do not reuse!
-+ */
-+#define CLOCK_SGI_CYCLE			10
-+#define CLOCK_TAI			11
-+
-+#define MAX_CLOCKS			16
-+
-+#define CLOCK_AUX			MAX_CLOCKS
-+#define MAX_AUX_CLOCKS			8
-+#define CLOCK_AUX_LAST			(CLOCK_AUX + MAX_AUX_CLOCKS - 1)
-+
-+#endif /* __ASSEMBLER__ */
-+
-+#endif /* _VDSO_TYPES_H */
 -- 
 2.50.1
 
