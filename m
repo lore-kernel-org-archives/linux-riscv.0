@@ -2,153 +2,133 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48DE606A320
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 09:57:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEA9E606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:13:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GyUgXlbU;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=evz1VIUz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DsPSpMLj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npQSeu/U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3Km/1XkV8BM0eMmtFVTqZhRvLwtn4xFxNqphdPTLXys=; b=GyUgXlbUmv/CF27fagclQJr50b
-	9ojx+H1ngmjHhxD6xn8ojK7DGlLZTkmBPo6v1mTZCbIR86Fv+vulAZYAuBkC50/KIQ19mLn/PwYmF
-	C1M5wQ7tLaiaRqdrteLzs5ohFC/ENbxwK7+dB4/tInJt7z9MaXf6oicvi182v/qfzoeu6yCnHvrEt
-	dtvgi6yTuvYiRRS2qc0hCMaS8y7bRynNg19+UFJ/aTkulvXcf5CgaA9z2+eojxpXzsIHeOKWlrryx
-	B8r8JzzVE7hdyZ0639jrKlRvg26OHUwVb38BU3rjiYWtnnQEiU9rXOFwXZS7mmevrj2eZQIB1joBJ
-	k6jIievA==;
+	bh=8RIbKdP+x/poSYmCvqKmtddxK0fbsvQD6naqOwoz3N0=; b=DsPSpMLjQonVjr9B3jy1/Gr0km
+	nDJwie92dSBjl18fUgpV3Xz2tU4W47shSAyEE7yLfFPIQvJRzH9gR/OdUFjU9UAx8QOnE9SQwmkY6
+	gMpwtj54nv7g6pKDE+TYk8NFH7kd/MQfDXyFnSoCwndWbA1BaaWSxWpECzBMQem6CZ663SU4AWhUt
+	IjNLmdqNjZJGgCTdGBg3DWhsV9jlYu9IbvURa9YAcCORnxAPOxLBGmI6VpnH1IAxcIVRlTomOT5Us
+	stIfY0Z8OaZXizwC8QeE8qcQcp1KW0PAKcDVM34HLToSzzKnhCSbPOz2YAXtl/t1dcQwWii/jhLiy
+	qF9lOG/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKcP-00000007HaP-1seY;
-	Tue, 01 Dec 2026 09:57:49 +0000
-Received: from mail-australiasoutheastazolkn190100000.outbound.protection.outlook.com ([2a01:111:f403:d40e::] helo=MEUPR01CU001.outbound.protection.outlook.com)
+	id 1xYKr6-00000007KI4-29ik;
+	Tue, 01 Dec 2026 10:13:00 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKcM-00000007HZn-3gBQ
-	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 09:57:48 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rzmJHEihfJiVwH+Rr0/VrtVGxVtsGUktYXTaNYTrzrA8my6Gabmc+bwRF12LEyEiYcVr3bn9dD1iis3LCGubf7dwE2HYGc1sIvZXJFBYtB6S4l8QnO3cxJpqpc0UcqONr6X0I3QipK9l3z3p9WX8+qrylvgRJxtSlJrkOraJWqVHKbq4yfQbE0JM5mjKDrbjOSc4c15G44dG6Q1K7mgTJ5oHXlHE1fb/zLGBiiwUUHIDVQsYoIQh+2JA7iLheff78zp/KH1cL4esFvYbbIxpIR1iBymN/v7PglrTw0EG9sSbADtoMK2QwA9pPPqOzjgaHdGD5rsBn4gIP8OaWuuwyA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=q/f07Gyi8hf2ceIjATxivGJbAlBn+8ANnIiVRJ/IU4Q=;
- b=OsQlse0YqvmfBN88zGag4TIVWTfqgHXSIHRZ+HqGX4rHvCjy2YSb4pTmei6Fu47myBUkfnCdIKxa40w3AxR1LpgNt4Jxkz7iUmQtG1ZXqZeI7zo3mkZzGZeBKQO0kOFNHdHXMH8+ZoJYzbNoiNz6rqK91obkc036kFo7kt2NxvIU5NlRLnMEA3Do2wX8gT6FciYIvEIYwxfDDxQZiKYMKfrwIk2kU3mNuiarxIhszse4BJKIUUxeNReTGycyXwkq07Zn36YFb0GDmol/PJRTKWa2itaJUUFUEY0JaRqj7tj1XMmv51Kw7hYi0jHHdfXXxcz7zE2eLtjMnYspWnXMuQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=q/f07Gyi8hf2ceIjATxivGJbAlBn+8ANnIiVRJ/IU4Q=;
- b=evz1VIUztUOgp+63ogcSTOHJSjWYYgfPoyi3UOQQFhKWnrp6p4WtoFTo5ouPESBoLUCOQP+sof77Stslo0FK6dF3upfnahkZGa85nX6gVlRpIrPYjGnyx62AXh+BbT2neFgly8P5dvzovYAkQI/Jo9rO0MHR1Tn2Ff8MKxZORs3hxn2t1oaPlYWfWmyiRepE5eXbUoX2IXskIRx9+XpL4Dm0ArKS0xJ2SikbQAz+yFZdF7IifkuoTQdtx6TkwrqOfqoyDyfV3C8AyWpDP09mLl1rlRSDa9mmRD1xFUSdEkl0BbPTmOfo3R3fBJ9OfDhiaZZa1Naxy6C50aJ8BSkoXQ==
-Received: from SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:261::8) by
- SY8P300MB0758.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:292::6) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.13; Tue, 1 Dec 2026 09:57:02 +0000
-Received: from SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
- ([fe80::338a:60df:663b:c222]) by SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
- ([fe80::338a:60df:663b:c222%3]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 09:57:02 +0000
-From: Fengwei Tan <tfx2001@outlook.com>
-To: Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>
-Cc: Fengwei Tan <tfx2001@outlook.com>,
-	linux-riscv@lists.infradead.org
-Subject: [PATCH] riscv: Fix comment placement in struct kernel_mapping
-Date: Tue,  1 Dec 2026 17:56:37 +0800
-Message-ID: <SY8P300MB00419E568561B9AF5F0E5500B54D2@SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM>
-X-Mailer: git-send-email 2.56.1
-X-Change-ID: 20261201-kernel-mapping-comment-dc3a2e03dd62
-X-ClientProxiedBy: PH8PR02CA0024.namprd02.prod.outlook.com
- (2603:10b6:510:2d0::16) To SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
- (2603:10c6:10:261::8)
-X-Microsoft-Original-Message-ID: <20261201-kernel-mapping-comment-v1-1-1fc7b3a3951e@outlook.com>
+	id 1xYKqu-00000007KFg-37nG;
+	Tue, 01 Dec 2026 10:12:48 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2E49140039;
+	Tue,  1 Dec 2026 10:12:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 081421F00893;
+	Tue,  1 Dec 2026 10:12:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796119967;
+	bh=cJWv8rzLol9or5PcO4EUN5DUE0m+KaS7HIHsCJVT52I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=npQSeu/UGDr2GtTLgurTyyK0b6CpTgGy9qw60tVDcqVgaXJZve5OXTXpid/wDhLWY
+	 L4+0MJTB7vkNJvfcHSc3dukbb6lDE0s6CxNQKbXtmjvnoV6Qj9seIYpTN2Nx67TlvU
+	 ExUrUfbO6u/hOLTBUOtJ+CaxKkC1OuSfGwDwS5FsfN5ailWabnv8rU4d+JlzTpMTiM
+	 h8NlXFZbYGkSzHrlK7bedFjKh0w/7KihjjLzPGJSqNkIk+HxoxB/jQ4edkpE1c04uf
+	 VYaApHPDbpagmAnbETV5FUYS+cT3msmdDrOf/tyUCPAOv4s/ml7zBs1x32lUCjCcIk
+	 ezlPWdFvuHUdg==
+Message-ID: <613d6203-e28c-4a00-bb47-cb1a41ee2029@kernel.org>
+Date: Tue, 1 Dec 2026 11:12:29 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SY8P300MB0041:EE_|SY8P300MB0758:EE_
-X-MS-Office365-Filtering-Correlation-Id: ca705214-053c-415c-7ab1-08df4f9172b7
-X-Microsoft-Antispam: BCL:0;ARA:14566002|25010399006|4140399003|39105399006|24021099003|8060799015|19110799012|22141099003|260925184616899003|5062599005|15080799012|5072599009|6090799003|41001999006|23021999003|22091999003|24121999003|40105399003|26121999007|3412199025|440099028|26104999009|1710799026;
-X-Microsoft-Antispam-Message-Info: =?utf-8?B?Ty8rcExlSldmdmI0Nk1OdVIrOVJhQ0l1Ym40Z2tuWFhzQnA0RU1zS1NheHFT?=
- =?utf-8?B?VEczRFZvTUJTandCWkQ0ZzJKSk9ReU80NXlTc3p4dzUwaU9ZUDhMLzl6RTJp?=
- =?utf-8?B?amVTcHN1ZkNnSXYrZnZxZTJjTWZhVFpUdjRvRmN4M0FPVVdrbkExQm9TTVQ1?=
- =?utf-8?B?V1p1YUF6MDA4TTJmeS9KbFhuTnJTTzJ0QjJXVGlYWDBmRlVNYWtmWHdkcUhu?=
- =?utf-8?B?aXFXaWZKWmE0cmlSWVlMWk54Q3BKVnZpbUpMcG5JQkdLa3JSOWg0S21SWGww?=
- =?utf-8?B?cHkzbXVJQUhKc3F2U3FJRXJKcmNWL2VkUWtkS0U2RXBNcjRWR1krYnlyLzFC?=
- =?utf-8?B?aTVNSkhBendHUzlLc2xWZnFOVSswWnZlejZVamM3ZWNIa2tBNWt1cm1PZHBY?=
- =?utf-8?B?MzEvczBQMVQ0TWVRR3FVWUFIaWx3MFVoK3BOQTE5cktKYlZjZHBSZXU4MTRh?=
- =?utf-8?B?WEU2UkZqM0hzOFRHVlMzY3ZJR0ZxTzRVNllrK1hyTUtaMVE2RkNFbXhCcm5h?=
- =?utf-8?B?K1hTdnZvcjlONy9JelZENFBDS2JCRGJUOVFZTWRabmcyZUV2elF0dm1icFdT?=
- =?utf-8?B?dHd5c2YzRHpEVEgweVIrT0ZUbEszdExaZHdpTHNSd3dzRjZ1dEhIUDN0VzJ5?=
- =?utf-8?B?dXRJM21TU21CUDlYS01ud2pZcjlhcTN4Mm81QW5mam1YalZOcFpDbUVMcDlv?=
- =?utf-8?B?YkZXdVlac2lXdHNnSWsvVXVWMUNQZEZiK1hxNkRITXkrZFEzM21Ec2RMSWgz?=
- =?utf-8?B?UE9pMXNtUVBVVUxWcnFmRWtwQjBhdTFsdlJYdVZSUUNveU1VVUp0TGs4VlpX?=
- =?utf-8?B?eVdYMW01YncrUDh3QXMyYkpwa2ZCVmRjQUNCU1M2aWZGelZLZUwwekJzeldM?=
- =?utf-8?B?c2JjaGFuMHEydGVWNzcxTVpFN2ltNDVUQnNrckwvQTVuQ0t0bDVNT1hDN3Iy?=
- =?utf-8?B?bWkxU3Y2ZnNHY3B0cUI0VkFVTzlQciswME5sUmdyaEJvdjB2SU1PTVBDVXJq?=
- =?utf-8?B?L0ZocWl4ampsa1FjanJUSFR3RU1LT2Z1TEM4dENKNUQ2VzI3Y2k3ZnVSdHZ5?=
- =?utf-8?B?MjdEUXNGb1VtSnVJU0VzVGxBVFYwYitWZGdhUEUyQTRybSs3N29YRmtaRGxS?=
- =?utf-8?B?eHNEOXM5ek80ZWJyUGt2ZStiSkFFenR3TnpHUld4MnhQc1VRWmxUTWJxdUZX?=
- =?utf-8?B?NnZML05IMkNHSmYzL1E1U3h4b3BKOCtTN1hJQTZRdU82cHhNSmVqTWdxMWp4?=
- =?utf-8?B?OGUrdFU3K2lFeEpiMmx4TytOV3dVakRYK3lLazFTekpXQ1Vxd2FkdG5MUWVM?=
- =?utf-8?B?MzdDQ2NqZXo4TXVjd3U3Mm1mKzhIYUV0U0h4eEVjU2pPaHhzdFVwbnpHVkVB?=
- =?utf-8?B?R3AvekN0YnFZS2R2T2JxV2tPSXdZMEhNM3o2QTZRdDh4U3hsY0RGZ2xFd05l?=
- =?utf-8?B?WjBZZCsvMVJTZlhqTVZJS3lsZ1RXWHcvU3R5dnRCVHk1T2pObkZUNGxvM0lI?=
- =?utf-8?B?TFY1SHhUZEhJL1B0cEdKOWlIUFFYWWphZHFkS1FFa21JVDFkRDN1eWxhMFJt?=
- =?utf-8?Q?ZVcchOuzBV8ToqpgFjcio6ltY=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bEIvNGFJR2g3UHYxWk1sVkpsQTZwTnAvL3hvUnlKT0ZDK2xIcTNZejZFeXpJ?=
- =?utf-8?B?bzZDWHhLVmNMaGpCWUZaZHU4bjB5VFRjdC9WY1BSZUFxaGlZT25jenl0K21x?=
- =?utf-8?B?WTZkUXdCQzkxSjZyaXJVYmI4RE1UeXJqKy9aY0xWQTVMUVU4ZUdCYVd5RlZJ?=
- =?utf-8?B?enA3ZkNKSVE4NmNqdlN2aGdkYkpnMXY5Z2VPWi9WTEt5aGZ4c0tKMDdmZGY5?=
- =?utf-8?B?cnF1UkRLc21wcmFVV1BwWCtmeEdwODdHMGo5UGc5STdxM3hJYUR5OERpSHkr?=
- =?utf-8?B?RmZUSlBKMkZhSFVuTXdjN29keWVQSVd3eCtKek9oOHRKRC9aSlBuMFhueXdz?=
- =?utf-8?B?RHY0dTgwMHd6bWdZbE1FdkRMZTBKZFFBaXh5ZmVnS2VtZUg3dkxMSlkrYTNh?=
- =?utf-8?B?VWxwN2RUYm5XMzBSczl2a3NHUWl3NDVxUTFIT09NdUhLcEVQQWJKV2piVHF6?=
- =?utf-8?B?SlZBYm5rZkJZTUF5OTFlVXUveHdvNHNVYzJ2TXVVVFIxajFFUFBEWDV5N1pT?=
- =?utf-8?B?STZhY0hpdEgvL0luZlBtNG8yREFqME96MSsyU1VVdmFXRWNyTFhsWEtxc29n?=
- =?utf-8?B?amR1MkNUUUR6S2xydGV6NC9GYmVLY2ZLSmxNWXZXdnJNTlpNcGhxREtENjJY?=
- =?utf-8?B?b2p3a01xU28zOXZOV3U3a09lOVczeWtsbUE2ckp5aFM2eHFjYmd4UCtVVWl4?=
- =?utf-8?B?aHBLaTkrVnhMREkwY0FLL05DVTZxaXNWUWc1VDlBbTFzVW1TVEdXeGtKcVBU?=
- =?utf-8?B?Nm8rTzJWcW5WaGlkWEFycEZtZE1MQnQ4QjhZby9CRm5IK2pvT3MwNFNjS3gw?=
- =?utf-8?B?WisxSWFHSTBiZEVmMWEyV0tGcHFMOEpMNDgvVFlGUmRScDdrWDNKL2RwL3Jw?=
- =?utf-8?B?RjVJdTY5WUV1RlpsYWJGcGdMeXYvcDhGYUZ5c3dremxva1MzR0pEaU5wWHhS?=
- =?utf-8?B?dU5XdmtodUlxN0dSajg4THZtVyt2U1BDazhpZlBBWEh2SWFpcUlsOURCMk13?=
- =?utf-8?B?cDdhcGF4ZnhEM1c3YVRneVgxMXpJODhZeTE3cVB3bVlENjNLdkc4S1krdDhl?=
- =?utf-8?B?Z1lXZEIrZjVrQjlvRmZwV0cwN29HV2E4LzVDSmJYbHJWQ2NoYlNJYk9mZUc4?=
- =?utf-8?B?N0tyMVZiTVRsVklBUkhLY0w2VFJIUklBVEwrMEVBaGVQVFlUUjBya2ZDZ0RM?=
- =?utf-8?B?VkVrZ0lNR1A4R3d1U21DcUlCbnVhelB5alpWNDNYd3VicDQyVG1WZWh5aGtP?=
- =?utf-8?B?V1IxZkZZdytSamtSMmJDSGVsNW1VWW5GaHQ4TElteWZkbE55b0ZiYzl3em04?=
- =?utf-8?B?TVRMNFo0ZEFBdGZNL1hxeUZRQ3FBSXI0SlFQWlZpK09kZ3FiSmcwREQvTU5x?=
- =?utf-8?B?Y1B4VG8zSkVJY2FxeE1YdjRwbXdlbjE2ZHFuQkc2Z2NZZzJEdjI5a1k3aGtD?=
- =?utf-8?B?QUJSbG9xL01xZG9wR1V0azBuSGh0THZJS0xmSmRZc2hTSlZZbmU4eWpmRjFU?=
- =?utf-8?B?Vy9oS3VJSFFWVHcxS1F2STUrb2tHQm55Tm5IRDlkWWMyUXR6MXRvQ2hEK0xt?=
- =?utf-8?B?QnFTQnJjMHp1TzlRM04yYS9VOENCQmdKL2ZVazFwRFIyRWYrV3VYNzFZOEdh?=
- =?utf-8?B?VStlZ1hmeVAxTHZnazg3S3lUMmZmVXFFWnNKWW1OUk15Q1BmTm1POWt5Q1ZZ?=
- =?utf-8?B?eHY3WE5mcVhZYmswcjlBK2tpTTRWdzhNTERPVmQ2b3IvRXFYTlZ6bkMzUTU4?=
- =?utf-8?B?RGN1eHZ0bFk1Ynl2WXVHM0RmTFJjOFBLUTM2NVZlRmFOaTNMQmZpYUhia0Zu?=
- =?utf-8?B?ajJrOXNQcytBNkZsQ1J5RjFvam5ZbHE5aVBoWDlHMjZCT1Q3SDQzSkFUc2Z0?=
- =?utf-8?Q?zS7oMPt9CgvB/?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ca705214-053c-415c-7ab1-08df4f9172b7
-X-MS-Exchange-CrossTenant-AuthSource: SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:57:02.6215
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY8P300MB0758
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_015746_933973_D0DB744C 
-X-CRM114-Status: UNSURE (   9.47  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
+ compile-time folded pgtable
+To: Andrew Morton <akpm@linux-foundation.org>,
+ Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
+ <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>,
+ Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+ Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-mips@vger.kernel.org, linux-arch@vger.kernel.org, linux-mm@kvack.org,
+ kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linux-openrisc@vger.kernel.org,
+ stable@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -161,52 +141,61 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The comment "Offset between kernel mapping virtual address and kernel
-load address" describes va_kernel_pa_offset.
+On 12/1/26 01:05, Andrew Morton wrote:
+> On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
+> 
+>> Using ptep_get() and its counterparts in common code is suboptimal on
+>> kernel configurations with generic compile-time folded page tables.
+>> By default, ptep_get() and its friends expands to READ_ONCE(),
+>> forcing the compiler to emit a load even when the value is not used afterwards.
+>>
+> 
+> lazy drive-by comment:
+> 
+>>  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
+>>  arch/arm/include/asm/page-nommu.h           |  4 +-
+>>  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
+>>  arch/arm/include/asm/pgtable.h              |  2 -
+>>  arch/arm64/include/asm/pgtable.h            | 23 --------
+>>  arch/loongarch/include/asm/pgtable.h        |  2 +
+>>  arch/loongarch/kvm/mmu.c                    | 20 ++++---
+>>  arch/mips/include/asm/pgtable.h             |  2 +
+>>  arch/openrisc/include/asm/pgtable.h         |  3 --
+>>  arch/riscv/kvm/mmu.c                        | 20 ++++---
+>>  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
+>>  arch/x86/include/asm/pgtable.h              | 14 +++++
+>>  arch/x86/kernel/cpu/common.c                |  2 +-
+>>  arch/x86/kernel/machine_kexec_64.c          |  2 +-
+>>  arch/x86/mm/dump_pagetables.c               | 18 ++++---
+>>  arch/x86/mm/init.c                          |  2 +-
+>>  arch/x86/mm/pat/set_memory.c                |  6 +--
+>>  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
+>>  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
+>>  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
+>>  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
+>>  21 files changed, 369 insertions(+), 140 deletions(-)
+> 
+> afaict, this series is an unquantified speed/.text improvement?  That's
+> a lot of churn!  What actual benefit are we getting from it?
 
-Commit e1cf2d009b00 ("riscv: Remove CONFIG_PAGE_OFFSET") moved
-page_offset into the non-XIP branch, and commit 9b3a2be84803
-("riscv: Remove support for XIP kernel") subsequently removed XIP kernel
-support. This placed page_offset directly beneath the comment, making it
-appear to describe page_offset instead.
+This is one relevant bit in the description above:
 
-Move the comment down to va_kernel_pa_offset. No functional change.
+"This issue was recently reported by Christophe Leroy [1] for ppc32
+preventing futher code conversion to ptep_get()/pmdp_get()/... helper
+and the same behavior can also be observed on arm64 when built with
+2- or 3-level page tables"
 
-Signed-off-by: Fengwei Tan <tfx2001@outlook.com>
----
- arch/riscv/include/asm/page.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+-- 
+Cheers,
 
-diff --git a/arch/riscv/include/asm/page.h b/arch/riscv/include/asm/page.h
-index b4bbae55e931..b67bba2e070a 100644
---- a/arch/riscv/include/asm/page.h
-+++ b/arch/riscv/include/asm/page.h
-@@ -93,8 +93,8 @@ struct kernel_mapping {
- 	uintptr_t size;
- 	/* Offset between linear mapping virtual address and kernel load address */
- 	unsigned long va_pa_offset;
--	/* Offset between kernel mapping virtual address and kernel load address */
- 	unsigned long page_offset;
-+	/* Offset between kernel mapping virtual address and kernel load address */
- 	unsigned long va_kernel_pa_offset;
- };
- 
-
----
-base-commit: 2359fc3f3501b9de725c1f5699344c3ad11ac607
-change-id: 20261201-kernel-mapping-comment-dc3a2e03dd62
-
-Best regards,
---  
-Fengwei Tan <tfx2001@outlook.com>
+David
 
 _______________________________________________
 linux-riscv mailing list
