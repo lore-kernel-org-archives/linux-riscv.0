@@ -2,113 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E3D606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AAB606A327
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:55:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dFlYES6y;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRbtY42f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wXdxN182;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrPyBKI1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:References:Message-Id:
+	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0u5l69xwBXXRgRytBK+kNy0LdVp0xTayIcpr5ck4F1c=; b=dFlYES6yyYp4NaIFxHtvHvWJCy
-	Z8jFsSKzhZUT1GRj+CXMtrF56efIXdycy0d0ArQP676t91a+BvjHp+TYKNOaqNieDe43ULPemzUAs
-	1nvX9oTWBcIaZQ9XSTDtozq4TH2C5Gur41R4C0LXkzxHrMolTXAxHQ0J4XvKwI1WBauVi3XoywiSz
-	f2HFiG2E/T1yuV05vDYFP0057ZFjXgRYbiBJK1RdNJlS3Gz30jOspk3nTcIrvkqZuOb9ecst5x6Uq
-	LgMrTragiZ+Uf2+syXFjrFzfhpVsUTRJXeHCmxHRWsM6JYPRRBKyZ2X3D3NMW9AL6rsOMbIKBzAcw
-	bjqpSxNQ==;
+	bh=BwydJiPuxfQvGoeN5DedCEpgBenjmHUEVZPL9HVEm5s=; b=wXdxN182Rde395mxJQrmc0ouSa
+	cqKZqvfDSh+BKI8YQJ2DG3cz2FDCTz/JOKCavcMza/4br9+lQDK1kPjL0a0zhUHnm6N3h4s/deSDV
+	j5vNlOvThv4Lh92GJSVLu2I7QMxC6VJ/prVF1ej6gOSrDtArRaJNP0cUKqiIztb2mah5w8spbJ91A
+	Ep8zocnaBMIrFtWK8RRUpq8nC65uOj4Ld9UnQB97u+E7a+GsfzATpUz2dtOj71mXdZw6mQEg84MiX
+	7uxI8h3lEk9v4E8oqOF75pEGK3AD12SgFFXG/Bxrk6MiFBt4pJV06uaWrMRE/Qofq+NiqSIBwG/W4
+	sYw8Rneg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLUX-00000007So2-1DCg;
-	Tue, 01 Dec 2026 10:53:45 +0000
-Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536])
+	id 1xYLWH-00000007T1M-2Uue;
+	Tue, 01 Dec 2026 10:55:33 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLUT-00000007Sn8-2d4Q
+	id 1xYLWF-00000007T0v-3vd5
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 10:53:43 +0000
-Received: by mail-pg1-x536.google.com with SMTP id 41be03b00d2f7-cde5a7d7849so5027808a12.0
-        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 02:53:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796122420; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FQObuzPLwCJvGqlFnLYhoXNko1ElLwRcDOpKLZDtfpEDzIyM6sNOoMi99jN5ybo978
-         /vTnhp8I56ykPXNyMkU1BdlZXq91FbgOXhftnYO9ykuIB7jJ5/sf6ccMBV1aTBKqS5rR
-         L1vT3nJu1088oNlSOkPxUYrYS/vUb++taiizZnP9Ybdz54lLYF+tK27iks8VmwCFOULf
-         W0djyiiVyTh+WII4j832QpE3n5KPm9liF4tbSk9YT8xWzUlvQ/URZojXpyyP/iAoOxDp
-         iiH+dao5XRIE5XvEOwWSnY8JGxTbdU+/dLIXa89olkUhqlBoInz+2BnuakovuaWukFhg
-         olVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=1X/q0uc3uMJsf7Up5Qo8uro7M44Us0N/Lk8MdAiTeug=;
-        fh=w6rh8RTKI+QKSsqddjGEdLED0iwf4xtdfQllMy5YKwA=;
-        b=MTD4zbJs2plDMncz5ErHTWEyZIn1XkkwMlHFD3EwrVxuR+9BiDfT35UGvFNY5bLJQT
-         3mgGU1n9jF7DVHBc2O9SQybyX+i/Mmfm5n/FKerLGQPbNwoor3YJYFmBwSROAmCyLLdp
-         SSz6ZLMLF/DfHysG9nEGlKYr+/5zhN7R4fZfjKvQ/Y7KfdO0/ph0aFkAnx2F9MAlmTF2
-         D/UV37wg9aqg9nZaA7tavTd6dYEPym3iMtK2Snp8b7iLKDDu7qSPnsEzIeEhO59FpncT
-         E18vgBWCyFRE/FsV6HITqTRzkk8o9D5s2CDsvu6r45ed073MTbce4rHsO1BKB0Fr48cr
-         UfzA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796122420; x=1796727220; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1X/q0uc3uMJsf7Up5Qo8uro7M44Us0N/Lk8MdAiTeug=;
-        b=GRbtY42fgknLdGx9afz83x6QMPlxclmuS0cxjFeISfb7uftiQsSkRs22yTlqdI7AdE
-         ipmqm4pnZ2uCSObEbBirNXoxyf6nZbFlp+xXsmaCDHpKLOe7SwtiEmokk0aQk6l6oOut
-         7JLe+f9MY9yUUvc95wrLKY4+Bqqvq5D7naAm8CBcLZ0phdwaRN9RvOrvf9kUdfd212+Y
-         Eefg0K2P+qSI58UcY/KoNjnqjtcdw0EUrWAJXA36hT4HPiXw85GCkl9wI5cyNQTOi2ki
-         XXyMYdH2vck1TApS9Rs44Kni+jM2oxx6qrEVTxD+ZEL6FErRTNDzCdvzpalPlIDiP9WO
-         ArxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122420; x=1796727220;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1X/q0uc3uMJsf7Up5Qo8uro7M44Us0N/Lk8MdAiTeug=;
-        b=w3Yd4DlRwUTOt1u95RXtMhCeadR2PhsGOdATZfcXih59dcdSs/u9ec5/0xFhw1WFC4
-         U+EE4lGPBctOaojysPWhlvbsXGtUdNZ+72K7x1wYOD0C3IxQ5NvYqE+9k7hvynmpM372
-         x8hRwQT7oHilF5HkuTSHds0RGMuzxfcEhYIWbGmdUjc4jHXfuS+WHntR1iJ9AZnprFlm
-         m6SvKSBokXJc9eloV+U/P68htYOt8N0OaN9OCGOE9vzsGOlgano+FOkc/ksUXf1DfUFu
-         AM+th1OgEm6ht0Q9E91utou5tFaJZFR9zOYJsx1zyqTfbPgDz8Z4WGQpUGLWy6U1UUpa
-         mqUA==
-X-Forwarded-Encrypted: i=1; AL+hErEGnkQPHboHI+DdWboAYY0wApKmv1UqYfDuUryfOCEdgTvZgh1MW7TYn8w7qnFzGCamUY4LC84p5C0mkw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+o3hmH/dziMj7cpNYukvriZ3OG1IrfmgkOHMrExDm+GCggprFc
-	8R+xPNlQKA9ExpJm3BaN6Syq4TlNyGsIqzPG+/Leg9zLl1TIdVaHn/yuK+H0pIWuNntZtJf2Rt3
-	iANdAaj+CZ1MGuvoOORL560A71ZzQcVQ=
-X-Gm-Gg: AZFdTZcc7sPh271bxbYtX55ZYOcoaNVlMrSY/HFgLRZ0GGqpNY7Vn/Uim4KMeEqZXpb
-	23aOMzrRzVilrPQgF6eYnb1pooLTZYcoDK71mvV7lUFlpL9BNkfmCD/hDci1VbpzyUwyOzz4Eo3
-	MpONKTXrwhhoCxwG2bLGp4DFZyu7ZDzYItlrlnI8FP3xZpSjkgoso2iBx4ya0i9ckCi4gsKLprX
-	DFBgMDTSdOI91+SbyDg69do3hddSaqLllsWnKQgsNWDDwcplnP8AggaS3iF/07KWgKHf3sWmCSG
-	b9cuId7s+LDOgSTq1+BY25A96yG6sNNIHHQs4vhNsjX3TjaykNe6O3HO/P3xHZbqDGk7yNk0ZxM
-	Y62QZsJfRiQTQn/0NivT42hr5wNoYP4mg8gteXA==
-X-Received: by 2002:a17:90b:3d50:b0:3b4:d312:8fb4 with SMTP id
- 98e67ed59e1d1-3b4d31292ebmr26119059a91.43.1796122420493; Tue, 01 Dec 2026
- 02:53:40 -0800 (PST)
+	Tue, 01 Dec 2026 10:55:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9509F415D1;
+	Tue,  1 Dec 2026 10:55:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5173A1F000C1;
+	Tue,  1 Dec 2026 10:55:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796122531;
+	bh=ySJ2ZDNUlrm0bCES1ieeniilfk7hHgDijKO3VuFpxxY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=jrPyBKI1epfYXa9pQyuJy4ehLanc0WK1m2EmIz9d3snEhQ13ccmKXsG2nlaDDS2ti
+	 OzDj56UEfUV3AUqXUQXBeF6+t6F69oDDNUB5inJZWfH6Rs5CGEAKR0PhLcP6o/+zqs
+	 YjmsyH74xfBMftaUT4RCZj+dG7k9ez32N+7nGWJsIUs/issKv3vkfeYSsPsjJGFmbF
+	 WUlCzykpOg7jIFjZf/WHRhKmaF+mSLzgqy53d6u7AlYY8Zj1rIapw4o26c5eiZ/fk7
+	 1oOh2ZtfmcuFYkd5SE1C3B5h49Gma/VQ06CMQoIPbj9iiGoq6tE5yO+rejwwPp7YxV
+	 kRvE8CNBIesww==
+From: Yixun Lan <dlan@kernel.org>
+Date: Tue, 01 Dec 2026 10:54:40 +0000
+Subject: [PATCH RESEND v2 1/8] mmc: sdhci-of-k1: No pinctrl state switching
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261105103125.2727341-1-chunyan.zhang@linux.spacemit.com> <DN70HEN4EFL9.RHMQ0H4T77RG@pigmoral.tech>
-In-Reply-To: <DN70HEN4EFL9.RHMQ0H4T77RG@pigmoral.tech>
-From: Chunyan Zhang <zhang.lyra@gmail.com>
-Date: Tue, 1 Dec 2026 18:53:03 +0800
-X-Gm-Features: Aa3M54oKVnFexD_SO-JyNStb9teBHLPXmTkIoUtTyUytHWqkreh3SaqMP6C4ASU
-Message-ID: <CAAfSe-uyETDTxp4zyLWbLHAiRhtmz=AR_N3bOPhY_aqA8OYCwQ@mail.gmail.com>
-Subject: Re: [PATCH V2] riscv: dts: spacemit: k3: add USB3 port A (DRD) nodes
-To: Junhui Liu <junhui.liu@pigmoral.tech>
-Cc: Yixun Lan <dlan@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, spacemit@lists.linux.dev, devicetree@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, linux-kernel@vger.kernel.org
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_025341_665820_DE745E56 
-X-CRM114-Status: GOOD (  19.40  )
-X-Spam-Score: -2.1 (--)
+Message-Id: <20261201-07-k3-sdhci-fix-v2-1-6645f4fe6eb1@kernel.org>
+References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
+In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
+To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1064; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=8mXC4NMP+roK5u+bHb4MqPKuyHjzTykrkfNsZkr0hVU=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeAABD6cjkATHQvoc5Qkn9BMWLUrgyGMCo55
+ 5Uegyj48NiJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6ngBsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
+ maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
+ QACgkQMarqR1lNu+1aghAAnedsF7B305b+Lp1Cr5KNyyF4GvA8W/Hmw10LxJ4TguDp0ZEVK1iCI
+ kHJ0+DiwRWKgPYSwQfOWimIIAqUctqmnikwHO3+O2Vku6eVzKiI/JOroGKxhXDfoIGqASab+Qsn
+ +kyeW+Ev9HOrunuJolmXFVF7Zs5JJVWQrdJmoxnMb9Wpm0QuJnNg2m9lHkxMYWT+NXI4hEwTFEI
+ IjVUTSNf12J08N3n/pBohwLvaITk3f8z4Ub/YMNSwk0AwgTeVTc0gQR9ejYS7DcmWE41ayfeGXf
+ bKngoZAaE7M9/St5u8Tz2Bibly6BXbcUoFkiwQDgRlHycVgy9WUQnoFQZ9S2NWiNyJpOlUmzBLk
+ UWJJB0TyvOdMgDfanJQkjeSBdn23f+mzQzzCjUYluE1y6OhwjqD25GE4XpBc69mmZ+F+an8kmKk
+ q+UxurpVRbQ0nTN32FzQOtBGbhJ2eJnebeilSReSwVf+MNbQy9mZsv5VvAJ7eUnTG5n090n5tvt
+ Rc1lgQ1oUuwOFTVA8E8lpSJcfaR+L8oM6aRLeI6tjjxncQb4SGE92GE5lehu0N16Q6LOSkyKOQ/
+ GCY/xbKKulrFidu/5gBkHofbmuj8aX7TimQfDPvH2p6VhQzhIIDkN5EAT95Xhvs+xPkpRNit9jG
+ qYzorKW8AVpC4fZklVYXQY5D+vymNA=
+X-Developer-Key: i=dlan@kernel.org; a=openpgp;
+ fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,57 +81,51 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Cc: Trevor Gamblin <tgamblin@baylibre.com>, Hung-Chun Tseng <alan.tseng.cs@gmail.com>, linux-mmc@vger.kernel.org, Adrian Hunter <adrian.hunter@intel.com>, linux-kernel@vger.kernel.org, Vincent Legoll <legoll@online.fr>, Long Wan <long.wan@linux.spacemit.com>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, Yixun Lan <dlan@kernel.org>, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, Iker Pedrosa <ikerpedrosam@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Junhui,
+From: Long Wan <long.wan@linux.spacemit.com>
 
-On Sun, 29 Nov 2026 at 01:15, Junhui Liu <junhui.liu@pigmoral.tech> wrote:
->
-> Hi Chunyan,
->
-> Thanks for your work, but I found an issue when testing this patch...
->
-> On Thu Nov 5, 2026 at 6:31 PM CST, Chunyan Zhang wrote:
-> > Describe the DWC3 controller and its USB 2.0 PHY for USB3 port A
-> > of the K3 SoC.
-> >
-> > Only the U2 lane is described: Port A's SuperSpeed PHY has no driver
-> > yet, so the port runs at high-speed (maximum-speed = "high-speed").
-> >
-> > On the K3 Pico-ITX, Port A is a Type-C connector behind a FUSB301 CC
-> > controller, which is not described yet. Nothing configures the
-> > FUSB301, so the port relies on its power-on CC mode. Enable Port A
-> > with dr_mode = "peripheral"; it is device-only until the CC
-> > controller is described.
->
-> In my testing, this patch alone does not make the USB gadget work unless
-> I manually run the following command after the kernel has booted:
->
->   devmem2 0xcad30040 w 0xA4080401
->
-> 0xCAD30040 is a register in Port A's USB3 PHY. It seems that even when
-> using only USB2, the USB3 PHY registers still need to be configured,
-> so USB3 PHY driver support appears to be needed first for the gadget
-> to work properly.
+No need to switch pinctrl state if the SDHCI controller only support 1.8v
+IO voltage which DT will only provide a "default" pinctrl state, otherwise
+function pinctrl_select_state() will trigger a NULL pointer error.
 
-I re-ran it from a clean environment and confirm your finding: with
-the DT change alone the
-gadget does not enumerate, and writing 0xcad30040 bit[10] by hand makes it work.
-So the U2-only description is not self-sufficient, and my earlier test
-result was misleading -- I was focused on adb usage. Sorry for the noise.
+Fixes: 00a97fc57c09 ("mmc: sdhci-of-k1: add regulator and pinctrl voltage switching support")
+Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
+Signed-off-by: Yixun Lan <dlan@kernel.org>
+---
+ drivers/mmc/host/sdhci-of-k1.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Please ignore this patch for now.
+diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
+index 37b0911e7cf2..9596d79fa97f 100644
+--- a/drivers/mmc/host/sdhci-of-k1.c
++++ b/drivers/mmc/host/sdhci-of-k1.c
+@@ -407,8 +407,12 @@ static int spacemit_sdhci_start_signal_voltage_switch(struct mmc_host *mmc,
+ 	if (ret)
+ 		return ret;
+ 
++	/* No pinctrl */
+ 	if (!sdhst->pinctrl)
+ 		return 0;
++	/* No "uhs" state */
++	if (!sdhst->pinctrl_uhs)
++		return 0;
+ 
+ 	/* Select appropriate pinctrl state based on signal voltage */
+ 	switch (ios->signal_voltage) {
 
-Thanks,
-Chunyan
+-- 
+2.56.0
+
 
 _______________________________________________
 linux-riscv mailing list
