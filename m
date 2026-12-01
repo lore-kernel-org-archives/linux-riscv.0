@@ -2,65 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3FB606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 20:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 306C5606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 21:46:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y3wc8Id1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXSdvuYU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0nVwN/dH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3fTBgFE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0ql7yTSXHTRdaO1xytSyZqqppvV7dYZUBrOm5HuQYKk=; b=y3wc8Id1Wja6FvAx71011Kq4Tw
-	cBvB/ykb+97mE20mjvv3FAUOeJTrf6EfKt75ys/SQURY9BaLq+otEbaUFG17WZbPOSYYybhMAEiIL
-	JVRu22VOQYmjOsLQji2LVzJpcpbv7AQqLjaQgOoVMkrRszNTI4Rrh4niGSwwMW3mWSHnbS48YozPz
-	yrGAfbbTtwEjWOsk/gm2FyK/tpOQgHKewubZySu//TGO41Q+3Gj9dMwEoF6u6UVy8zAVMor+w1CCm
-	DWIFtOFgbUHAtYTE58rkhExl9VoUIkcSYwyfvFfzuTw3M/AfF99B6v7GCjlvh6aT5+Uv+xYvHdfuu
-	0bGn1tng==;
+	bh=UMumtKlR1cSy+339J/hx5Bk+u6fSlMVM1r6kKFO00/Q=; b=0nVwN/dHEtUW49n2lxRz68lc+3
+	yibES3L1jp1LE6bsKb+Ga1/8U9fd5gZ16pMAqClbjbvQFbrRNEQ46O1lxIHVQO2+S9EX0EhdktFyJ
+	hzXkwOgYan1nrS4Z1x7W5j/koaebtuqsiD5gwBYVfgPAuQ83uIwcDdd1PyHxgAt9lp9CA7f7jqANV
+	4qk/YaLtYgyG2N7QeGBhUprLf3IYaZ+L4jIOZqWawKV0I+n3Ba7HLSXbJJvGABAefYx1a+tQfCcFH
+	YzxLDB5mHVcxBrToSN2ECgxOlwhqvo6nrFF6fztSl726+go3mvTYj+nePYaQmHO3ndM9Ttk2LBNYN
+	znASjn7w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUve-00000009Rf5-1ZSx;
-	Tue, 01 Dec 2026 20:58:22 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYVft-00000009UQB-3MAD;
+	Tue, 01 Dec 2026 21:46:09 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUvY-00000009Rea-0l2I
+	id 1xYVfs-00000009UPu-2Cos
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 20:58:18 +0000
+	Tue, 01 Dec 2026 21:46:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 649F542A5B;
-	Tue,  1 Dec 2026 20:58:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334D91F000C1;
-	Tue,  1 Dec 2026 20:58:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A015945027
+	for <linux-riscv@lists.infradead.org>; Tue,  1 Dec 2026 21:46:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8334C1F00898
+	for <linux-riscv@lists.infradead.org>; Tue,  1 Dec 2026 21:46:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796158695;
-	bh=qqw2Zlrw4WmqXI5u+J33hDSqXTLSHr6KAGYMSo2Qnvk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YXSdvuYUC3/Jv69C92BvrT4kLOyGGYjofe8lhZsPpgJwL1NXvdLviXUVBmPdm95ja
-	 cmHwtZFSCk4M6tFlc/J9SsSfuEhExJxjj525Rg95ye4XWRIo4evdw+IO+a2kKh3M2y
-	 PtCzLXQj25jH9P02ocCzXlJDKi9+SvvXiRa6FfVgcj7osQdQBrKIko6UH7gUykrzR3
-	 wbV2jU08ZiBPQPBICGTxs7sS/lhOdRXzQcvVamFtBa3KCSx9Y6Wk2QT4UjkAlN6k3+
-	 bXAlpA4REeXuJk1Apfz3Ig95Lb9yvHoIRDr+Yl7REpK576Oh1oz1LO9EU79OpNjD/w
-	 XVFxKaXf+FZGA==
-Date: Tue, 1 Dec 2026 13:58:09 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Paul Walmsley <pjw@kernel.org>
-Cc: wang.yechao255@zte.com.cn, linux-acpi@vger.kernel.org,
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-	zhanjie9@hisilicon.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	rafael@kernel.org, viresh.kumar@linaro.org, zhenglifeng1@huawei.com,
-	pierre.gondois@arm.com, palmer@dabbelt.com, lenb@kernel.org
-Subject: Re: [PATCH] ACPI: RISC-V: Fix false warning in cppc_read_ffh() for
- same-CPU reads
-Message-ID: <20261201205809.GA1860806@ax162>
-References: <20260609192856874Y8AaPpKL5TnmbgiWI8DI3@zte.com.cn>
- <b73841de-e818-a783-ac03-ed80feaf0903@kernel.org>
+	s=k20260515; t=1796161567;
+	bh=wUXSBYaUe6vHrh++UBlUPfAhplbrKQAGaYCULaMZXRA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=K3fTBgFEeoiUqz4c5A5Iyko6PMvXI88r0IjL063lm7fued40mbXWdvLqWGi24XEwG
+	 4/BcNKCei3ms8Wjc/Ny+zpVsM7lYP9QzZnC6FDN1Oxtqhjpqf5UP2Apy9TaM6UWDND
+	 tw7yn40vV9Fgm2blws7hSyKPVl6k/u4+lzVQktCC7OHJN4qEQr0BILHivG8uov/MaF
+	 nxIi65ybJpkceVwdMnwN5R4FhfAHzpgp6WEf3u2BpJ9y4CtMSKmCWmm6bZzDoFiAXZ
+	 /4x8BD8E0L7XuHN0GttAKtyd53zGGm/nXSUT8EQuN0O2gs4SYbJduAI3ohSOqF0jrE
+	 4rorD9VQpg78A==
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-949dcf80821so862319885a.0
+        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 13:46:07 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHjBfid2UtpAGvvguR8pAMhcR4H9UxwZBwCEv7V8Pu0UVU5glRy4Yn2tqbgXIrbt8+7r3n98Lyw2SXbbA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9qOZdsxu/JjBK8Sq0G5/u70AcsYO9suGUnQcIw3VJFHUbLC8Mm
+	QlLVpur6Xn2KvC7pk4QDQJbRWqVmgqULvuilAFzVpS4ZWhX97/9wiGlmN1IFbGF2eIRN5M3hp9g
+	bZgEbmvx6ofCdLNThI2inB+aGlxl6NgE=
+X-Received: by 2002:a05:620a:448e:b0:949:673f:72b8 with SMTP id
+ af79cd13be357-949bab7c484mr6588776885a.82.1796161566275; Tue, 01 Dec 2026
+ 13:46:06 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <b73841de-e818-a783-ac03-ed80feaf0903@kernel.org>
+References: <20261201042201.3199928-1-song@kernel.org> <20261201042201.3199928-2-song@kernel.org>
+ <20261201074353.GB2883950@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261201074353.GB2883950@noisy.programming.kicks-ass.net>
+From: Song Liu <song@kernel.org>
+Date: Tue, 1 Dec 2026 13:45:54 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW5MhbQqfGxrvp9LyT2W6_7C=w5qxDF1y8PiktASztYdzQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r49r9vyLEjdDfWC1tX6EcCpBukCGA9PCKoevK80h8X1fUKb0drYHdd5N4
+Message-ID: <CAPhsuW5MhbQqfGxrvp9LyT2W6_7C=w5qxDF1y8PiktASztYdzQ@mail.gmail.com>
+Subject: Re: [PATCH v3 01/22] x86/paravirt: Mark native pv_ops helpers notrace
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	live-patching@vger.kernel.org, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org, 
+	mhiramat@kernel.org, mark.rutland@arm.com, tglx@kernel.org, 
+	frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, 
+	will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
+	chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
+	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
+	ojeda@kernel.org, kernel-team@meta.com
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,76 +84,36 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 06:18:16PM -0700, Paul Walmsley wrote:
-> On Tue, 9 Jun 2026, wang.yechao255@zte.com.cn wrote:
-> 
-> > Commit 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in
-> > ticks for non-PCC regs") changed the CPPC Frequency Invariance Engine
-> > to read AMU counters directly from the scheduler tick for non-PCC
-> > register spaces (like FFH), instead of deferring to a kthread. This
-> > means cppc_read_ffh() is now called with IRQs disabled from the tick
-> > handler, triggering the warning.
-> > 
-> > This is the same fix as commit df6e4ab654dc ("arm64: topology: Fix
-> > false warning in counters_read_on_cpu() for same-CPU reads").
-> > 
-> > Fixes: 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in ticks for non-PCC regs")
-> > Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
-> 
-> Thanks, queued for v7.4-rc.
-
-This patch breaks the -Werror clang build in -next with:
-
-  drivers/acpi/riscv/cppc.c:112:8: error: variable 'ret' is used uninitialized whenever 'if' condition is false [-Werror,-Wsometimes-uninitialized]
-    112 |                         if (WARN_ON_ONCE(cpu != smp_processor_id()))
-        |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  include/asm-generic/bug.h:119:33: note: expanded from macro 'WARN_ON_ONCE'
-    119 | #define WARN_ON_ONCE(condition) ({                                      \
-        |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    120 |         int __ret_warn_on = !!(condition);                              \
-        |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    121 |         if (unlikely(__ret_warn_on))                                    \
-        |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    122 |                 __WARN_FLAGS(#condition,                                \
-        |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    123 |                              BUGFLAG_ONCE |                             \
-        |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    124 |                              BUGFLAG_TAINT(TAINT_WARN));                \
-        |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    125 |         unlikely(__ret_warn_on);                                        \
-        |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    126 | })
-        | ~~
-  drivers/acpi/riscv/cppc.c:120:7: note: uninitialized use occurs here
-    120 |                 if (ret)
-        |                     ^~~
-  drivers/acpi/riscv/cppc.c:112:4: note: remove the 'if' if its condition is always true
-    112 |                         if (WARN_ON_ONCE(cpu != smp_processor_id()))
-        |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    113 |                                 return -EPERM;
-  drivers/acpi/riscv/cppc.c:100:9: note: initialize the variable 'ret' to silence this warning
-    100 |         int ret;
-        |                ^
-        |                 = 0
-  1 error generated.
-
-Seems legitimate?
-
--- 
-Cheers,
-Nathan
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+T24gVHVlLCBEZWMgMSwgMjAyNiBhdCAxMjo0NuKAr0FNIFBldGVyIFppamxzdHJhIDxwZXRlcnpA
+aW5mcmFkZWFkLm9yZz4gd3JvdGU6Cj4KPiBPbiBNb24sIE5vdiAzMCwgMjAyNiBhdCAwODoyMTo0
+MFBNIC0wODAwLCBTb25nIExpdSB3cm90ZToKPiA+IFRoZSBuYXRpdmUgaW1wbGVtZW50YXRpb25z
+IG9mIHNldmVyYWwgcHZfb3BzIGFyZSBzdGF0aWMgaW5saW5lIGZ1bmN0aW9ucwo+ID4gaW4gaGVh
+ZGVycy4gcHZfb3BzIHN0b3JlcyB0aGVpciBhZGRyZXNzLCBzbyB3aXRoIENPTkZJR19QQVJBVklS
+VF9YWEwgdGhlCj4gPiBjb21waWxlciBlbWl0cyBhbiBvdXQtb2YtbGluZSBjb3B5IG9mIGVhY2gg
+b25lLCBhbmQgcHZfb3BzIGNhbGxzIGdvIHRvCj4gPiB0aGF0IGNvcHkuIFRvZGF5IHRoZXNlIGNv
+cGllcyBhcmUgbm90IHRyYWNlZCBvbmx5IGJlY2F1c2UgdGhlIGlubGluZQo+ID4gbWFjcm8gaW1w
+bGllcyBub3RyYWNlLgo+ID4KPiA+IFNvbWUgY2FsbGVycyBvZiB0aGVzZSBoZWxwZXJzIG11c3Qg
+bm90IGJlIHRyYWNlZDoKPiA+IHJlc3RvcmVfcHJvY2Vzc29yX3N0YXRlKCkgaXMgbm90cmFjZSBh
+bmQgcnVucyBkdXJpbmcgcmVzdW1lLAo+ID4gX19zd2l0Y2hfdG8oKSBpcyBfX25vdHJhY2VfZnVu
+Y2dyYXBoLCBhbmQgYXJjaC94ODYva2VybmVsL2NwdS9jb21tb24uYwo+ID4gYW5kIGFyY2gveDg2
+L2tlcm5lbC90c2MuYywgd2hpY2ggY2FsbCBzZXZlcmFsIG9mIHRoZW0sIGFyZSBidWlsdAo+ID4g
+d2l0aG91dCAtcGcuCj4gPgo+ID4gTWFyayB0aGVzZSBoZWxwZXJzIG5vdHJhY2UgZXhwbGljaXRs
+eSwgbGlrZSBuYXRpdmVfd3JpdGVfbXNyKCkgYW5kCj4gPiBuYXRpdmVfd3JpdGVfbXNyX3NhZmUo
+KSBhbHJlYWR5IGFyZSwgc28gdGhleSBzdGF5IHVudHJhY2VkIGlmIGlubGluZSBubwo+ID4gbG9u
+Z2VyIGltcGxpZXMgbm90cmFjZS4gTm8gZnVuY3Rpb25hbCBjaGFuZ2UuCj4KPiBJIG11c3Qgc2F5
+Li4gSSBoYXRlIHRoaXMgd2l0aCBhIHBhc3Npb24uIFRoaXMgaXMgdW5tYWludGFpbmFibGUgZ2Fy
+YmFnZS4KCkZvciB0aGVzZSBoZWFkZXIgZmlsZXMsIHNoYWxsIHdlIGp1c3Qgcy9pbmxpbmUvX19h
+bHdheXNfaW5saW5lL2c/CgpUaGFua3MsClNvbmcKCl9fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdApsaW51eC1yaXNj
+dkBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4v
+bGlzdGluZm8vbGludXgtcmlzY3YK
