@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE438606A320
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84A1606A325
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wGxDBOc2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aO0CUJxt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MDj3bA+j;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj1y1KmE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -14,62 +14,62 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WNc2HYy2gYl07HOzbZ9NOwVmFBC6ye18pfEAQfQ1TZY=; b=wGxDBOc2m3KmG8HnH5Kt2IPNQU
-	sevEUcJ+tq6gN5Z7/yxTf2G2uX9uajskvKdZIftLEOV/TKQK8okCApQN9YFvcJ6LNAekJiMhGqRMQ
-	jc2kkBWob54VxiaY+tfMh1/j2Rt2WV6MgQA7LNNK0TFgoYc9WZ+5mtXmKgh6u5kATxI+RXaj/KOj1
-	KU5oYox1UsPpJicerHe3g+PDAwUyqEOpdhzaFQIINW8mG/fbuwcpbyMlKZsKhWBfI0ophEeeG8C8V
-	hNvm7JIm4bUHmpZeYBBafC7+ITc/jS+24nq0Ju3juDjPJeFVKqZWnMMMdStuAlXpk4h32OHIRYtz6
-	e0Xr9HZg==;
+	bh=kc+TKEBR91ZujU2VeYm5RLAYrHaRKfqWWFNKLfm4J5U=; b=MDj3bA+j918yBVK6b3wRoP4vVI
+	FYoByJ93unZQoGXqgF5b+7va/Lw9RZ4IJZnOf0Z5il0wKQ6gHnN34xAJQp7jdspo1pftfuLOoOzKP
+	RZppeml667d9gJi/jTS6dKS6dsnIwAoMsW2CRZnhhzmfc9TSWGCu/svFMkpCxxcZufLWK4Dye6mFa
+	sfJsjyzPhBqYR1gReh2/YviqjIrhotBqXho3/vN80z/wn2ubwbjU1bdddZDcy/CYlONLFItXp1Zp3
+	S3GXqe038uWwhiPXSxzo2+9eA0VxW4T2S8slWWTtfqg7ymnuTq/l5jS81rCMTOULrD4/PH0bfzR3n
+	+sfsSJiw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWT-00000007T7S-0exJ;
-	Tue, 01 Dec 2026 10:55:45 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYLWf-00000007TK3-40Pl;
+	Tue, 01 Dec 2026 10:55:57 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWR-00000007T6h-3Pcy
+	id 1xYLWe-00000007THt-2FSz
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 10:55:43 +0000
+	Tue, 01 Dec 2026 10:55:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 453BF61EC4;
-	Tue,  1 Dec 2026 10:55:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37FB51F00897;
-	Tue,  1 Dec 2026 10:55:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 016496244F;
+	Tue,  1 Dec 2026 10:55:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 570E21F00897;
+	Tue,  1 Dec 2026 10:55:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122543;
-	bh=AU+2+aAKpCKAG2TjhVg9oZckgOB7m6UMAbvmrsviRm4=;
+	s=k20260515; t=1796122555;
+	bh=Hax2UOWX0fxqTw1Wli+fFkjRLSvbtnLh2wHfzVxficE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=aO0CUJxtiRIo8FmP7FZh6Amu/13c3QCqJ8VuMR70UFzmmBI2Oiwo02Tp8fHJ0OFDR
-	 vTzFJHo8OFKXmFYgxGs0n4JlIElSN7Al+Qoeizsc8ZsdDcYpxihwIwdgeyQd/Zvapj
-	 bvF7yxZ4Wdn9YPvr/xnruJhQTOJS8+vL3lpcSuG+EnfT0E+IZj122Se1/TRuGLs46S
-	 oxIDHgmtdmdNsfx3zT/6pinIffrHnEc063+v9YqwwuWa+DB+1ZzTfw7q4pTzTbnW9n
-	 +kh03pQZRl2SJY9Wx3aXz0OOkL++nXZyFbSka+/iwq0KEwVSZMjTEr8cxCRRvz5Rev
-	 FbY52fDS///sg==
+	b=Sj1y1KmEtWULefgjZa/QjTplxTVSsNxZRIR17k6owk4/CN3oMv6eiU1MyMbp9EHKB
+	 PqEMDSeZ8VJiSgCzEs03NR6qh5ba66XljRcGRSPzkCLdpu01ICxJ0Vqu/TYhKMQ2vp
+	 UhEfa17WjVg0YiidcYQpZzC8IIbkurY89QvCN0rjlu2YGJ8W5aD1xSYdnFkwIsANP9
+	 52KPgDfzF/v2sa+b36OC/95cf6JgmLtiqCXHVA9A7U8eS2g1SDfPnyEj1ICLAdIxjb
+	 Z76LxhrnxcE8HGMp2mYGJ0DCRgkEcnDbdNkwUnGPgqFrcuPhCsClv1RTtWD45m8Veg
+	 ut1eb1XyN1OFw==
 From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:43 +0000
-Subject: [PATCH RESEND v2 4/8] mmc: sdhci-of-k1: Improve power control
+Date: Tue, 01 Dec 2026 10:54:46 +0000
+Subject: [PATCH RESEND v2 7/8] mmc: sdhci-of-k1: Improve RX tuning window
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-07-k3-sdhci-fix-v2-4-6645f4fe6eb1@kernel.org>
+Message-Id: <20261201-07-k3-sdhci-fix-v2-7-6645f4fe6eb1@kernel.org>
 References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1065; i=dlan@kernel.org;
- h=from:subject:message-id; bh=bGtE5+romsUh+Sad1pDbHy6hMRGj3+ZqI7UY2fL/7Ew=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeKRy7NocFyRIbzovy0/JLZdLQArNtrreqQu
- 5/OA134RZSJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nihsUgAAAAAAEAA5t
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1387; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=pzjxa++K2gkQ2A4FB2T4fVi8GEyhZ0C/9iQBlkfkHVk=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeTzghGXcxXBO0JTJz0V2C8xLY6UrwO8Cr1u
+ hRWIisNsXyJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nkxsUgAAAAAAEAA5t
  YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
  maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+11Rw//cTigX4PMzWeS9Zajl0Dzs919yE5NjAIjz6OQbZezr04atXqGjTkFR
- 6tWjU8RmcNFGA2YGzDpnYzwaC/9HROEYx8KLuYUDbljzF1KmJytjs3hYCb+Kl2fVNsCM8odJiPy
- PPAzalGCPo1TeXXNkCIr6PRD3D2dxaG8MIFY2AbjiUFFvc+XXElQ1ntGzJyG116WAY1YIqkM0/v
- cWLH9q/HYObJ9424gysIo9ZF3vuDuhEXLkw2tErUonG3QecZNkvNa/EETcvnqo+EJnYqJn1rphz
- 9ymkNzYsMXiZvW/XT4bnSTMh0Gt4C/DJ8XRoagsPi18H/Wot3hIzZJ8RRamddlnA3V4+Yp91lp6
- tFlh45RE5y/QOqpr7Fs8CNwiCjj5W1GLU1+hozSHCmS/o5gMGOb73XpA0zAH09fRWsNIYO50sUP
- lufiZlC3HS1RB1miZqcAeMynJPrBxUx3JbJY/O66g7E4VtPfV/WzJSzcSo63J8qWYn7t+YdllZG
- SMK3huKalXaBcbVPG71+lSus20BO0shnMbvMcPF9QMTwT86tHw3IKqIluco8Sb6E7EomiNMR6Oh
- W+LcVdZ7P2yDJPy5Two+YYXqt+BuC9Dt8/27eXLELnGvTjcZv+nY+HhUSGoK4MnWD/w+iiFHjLC
- hRhh32vjxrmmKJ9R8IeTaU9IiwlL8I=
+ QACgkQMarqR1lNu+2Z0RAAhAueEX3bk39PKaK6pKBMGPqdkuZDCz+9J49qE99llco72ooe81wbY
+ +tRcyc4XuOP28PKJ7sLydZKeX3Fjkq1WtAB+Py2YpQOISQueH1XN8Br0KjwbO1MFeFizI8J7Hia
+ dU4YZmakowoVZIkE8nqhNJ9Y4mXTqsiXnmUTOPZGN5KpFE08Q4gxs7UL2zimUGC3KkvzmOOird4
+ 9LymhtWHCx1S9UU0Zjs/qJt26fsgfGSZBy+4obvoqp4GzgC7CX0tpZ3QXUu2ns269CiUgHzWyiH
+ HiEHT9WuM+ZgnAhmxspymZ71xRjCCX3NYiaFRc7m0KEKg0cGSaONn1wiRInCvu3mOrZzr8Xea/V
+ tF3UUhvplqM7NpN69gEmpmCgufwdJXf5G1LXVOyJkF5l5P9eBtSr5oA9slpFVzzwO1gI6AiFqRf
+ TIUiTPt5k3KMZMJiKno5+omWhxp9fxP3wyqhXawNmhjF5OVDbMgaWVKBQhb4/J0Sym5USAOOTlC
+ qppe2ZP4FA5j01xrQoOlksneW5+YqC3VxRMkj4UjsoLnm6JGXnIPoi9ke5AGNVD53KJ/xaWb+Ho
+ 1Pq0VJQntx3cLTZiGE59MaV2cjwuJDkUW4B9yHm38hgXgB/WNqjmQjpl5RTspUOUMIjAGo5ZjVW
+ OySkLcWgGBJKFmHfgvR56NYbE1covA=
 X-Developer-Key: i=dlan@kernel.org; a=openpgp;
  fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -94,30 +94,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Long Wan <long.wan@linux.spacemit.com>
 
-The default sdhci_set_power() skips the SD bus voltage select field
-entirely when a vmmc regulator is present, leaving SD Bus Power in off
-state of the power control register. To fix this, configure the bus
-voltage explicitly.
+Raise the minimum delay codes of RX tuning window from 3 to 50, to more
+accurately retrieve a valid configuration.
 
-Fixes: e5502d15b0f3 ("mmc: sdhci-of-k1: add support for SpacemiT K1 SoC")
+A window of 3 codes wide leaves no sampling margin, which will result
+tuning tests reporting success on a configuration that drifts out of the
+window under thermal or power variation.
+
+Fixes: e9cb83c10071 ("mmc: sdhci-of-k1: add comprehensive SDR tuning support")
 Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
 Signed-off-by: Yixun Lan <dlan@kernel.org>
 ---
- drivers/mmc/host/sdhci-of-k1.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/mmc/host/sdhci-of-k1.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index f86f3636f5a9..5fb4692b58cd 100644
+index ba01434284eb..9f15cc6a4a8c 100644
 --- a/drivers/mmc/host/sdhci-of-k1.c
 +++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -497,6 +497,7 @@ static const struct sdhci_ops spacemit_sdhci_ops = {
- 	.reset			= spacemit_sdhci_reset,
- 	.set_bus_width		= sdhci_set_bus_width,
- 	.set_clock		= spacemit_sdhci_set_clock,
-+	.set_power		= sdhci_set_power_and_bus_voltage,
- 	.set_uhs_signaling	= spacemit_sdhci_set_uhs_signaling,
- 	.platform_execute_tuning = spacemit_sdhci_execute_tuning,
- };
+@@ -87,6 +87,7 @@
+ #define SPACEMIT_RX_DLINE_REG		0
+ #define SPACEMIT_RX_TUNE_DELAY_MIN	0x0
+ #define SPACEMIT_RX_TUNE_DELAY_MAX	0xFF
++#define SPACEMIT_RX_TUNE_WINDOW_LIMIT	50
+ 
+ #define SPACEMIT_TX_TUNING_DLINE_REG	0x00
+ #define SPACEMIT_TX_TUNING_DELAYCODE	127
+@@ -316,7 +317,7 @@ static int spacemit_sdhci_execute_tuning(struct sdhci_host *host, u32 opcode)
+ 		max_pass_start = current_start;
+ 	}
+ 
+-	if (max_pass_len < 3) {
++	if (max_pass_len < SPACEMIT_RX_TUNE_WINDOW_LIMIT) {
+ 		dev_err(mmc_dev(host->mmc), "Tuning failed: no stable window found\n");
+ 		return -EIO;
+ 	}
 
 -- 
 2.56.0
