@@ -2,77 +2,122 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D5F606A327
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:56:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98205606A320
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 11:05:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KnS4qpvu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXZGabR6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TOxa6w1h;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uYlD3gEe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:References:Message-Id:
-	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xRDG1A6cCs8WgcNSUfoFXrsy4xbDfPadEHZuQHrjal8=; b=KnS4qpvupagrtfZrNhYnFDKDOt
-	DQIhmrmmeD7GcuRca9p+XCcC8iCX3j8+52m09FKuEoyy1bam38izl+SbgF0XsFnPRbmCf8l9E9n0o
-	0mXVCKtCx8BCsb17HQ+rnQe99U/waLkTT4QdzUFlKpHzZxn4lgGTY5leFrxF/+61vtpFxI+7jI95t
-	P6z5jmHHX0qV9mfJ5/7o/ns+gt8aMFvOtUEE0MF8/vhdBuPmWbfLnfZd19LuhSqtNewT1IL9D8/s6
-	iotBhqsQauuCQI0hxMb3T7R03UibNP8px+ZJ4MTViTmF/VSngmKTBWOxVKkgFPQlb7PbhfhxIYphP
-	MD1udXIQ==;
+	bh=be4dISKxUB6EmSoTemF5mbpE9ZOt+yKjuO6EgesAWAY=; b=TOxa6w1hF34yxyr3bppCk9wzxp
+	74bbNDU9tgSDCcCmP5dIePQ6VftbPDnU7WzV2zp9dpjE/Mxj3WPy+IqO9LNNHupGfIG9xuRgCnN1l
+	V+whS4OZ1VeZs/QA/NVqfv4hUxkBXi7WXADHEY0P7XmuP+JGszB6S7qI5Do4kBHQy8iyfXQesD4tZ
+	piy+FU0rklnJdFAgtQR0URjXmXFRyb7iJHPutQrxC6I1ZrtBVaKKuVyS4b5CK+/ZDy7x8MCEJRd11
+	qZe+ygp0gKqcUts6emJDABlDmeJuq1jWCC76Dl1s0HNOAFJco8se6lzyDk1w+i+w6iU22rnI6kGgt
+	laVkQ1+A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWk-00000007TP9-0yfC;
-	Tue, 01 Dec 2026 10:56:04 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYLfS-00000007VDq-21VF;
+	Tue, 01 Dec 2026 11:05:02 +0000
+Received: from mail-lf1-x12b.google.com ([2a00:1450:4864:20::12b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWh-00000007TLj-24ui
+	id 1xYLfH-00000007V9z-3so0
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 10:55:59 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 43CE7440AF;
-	Tue,  1 Dec 2026 10:55:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7DB1F00925;
-	Tue,  1 Dec 2026 10:55:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122559;
-	bh=IaO3wxijy5H6uk34LSBWCZz3rMSvoG+kTEjiW0ZI7T4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CXZGabR6cEzwYFVSQSq4YdktYkBpndqY4rnsBvbIgO/M23mFv9ocyfXySDt9v+OFX
-	 GSFPD9bKxsyVb9FfqJnqMIeVlq7a0DJikjmSkWFY5z9fEGjgbSSjFHJRLTj0w9l09b
-	 qtJMni0CiUuOqPBD0vnS/jSnUhPoZCaOHTjWuKkvRB8+5Hm9DFI2FSJ7Sr8hHSJGHf
-	 VDgUz83olSH1Z0SVqwMdRJTvEMLNd6I7K9mWlpu54iSf4yxcFUVX4x8cgHG55zOxtN
-	 oItC+M7HLTzjs342/SQIt4bl18bhxu+4Yj6s5/ODR/U6hiBT/cz4Qmmpv57B5QhilX
-	 +LB4dgNwFygdg==
-From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:47 +0000
-Subject: [PATCH RESEND v2 8/8] mmc: sdhci-of-k1: Implement SD clock gating
- for voltage switch
+	Tue, 01 Dec 2026 11:04:54 +0000
+Received: by mail-lf1-x12b.google.com with SMTP id 2adb3069b0e04-5c154a41f8aso961180e87.2
+        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 03:04:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796123090; cv=none;
+        d=google.com; s=arc-20260327;
+        b=P6SCixr0d4a9LSki1t4qporYerxNcRakBlNaJG5fIZDmgS6BgZUs0rRDx0rep3mp8I
+         j2FSGOwxHh8ar36e5azMiq2NXs4fhWQNQR3bsnkPwbEMbhk9RJuqyFbDRCVXUH9DwJZo
+         pzbf0I5UDCRLL2LhWmOfbAybMocxwGb+k/s3VMhNUoanBzJ6iFbVxcbs4DeLVduDYP0l
+         yaXPSvUNrcx591aJJzDSB+muEA8jHKSxYEJepvVDsEnA4yJn2qzQPyo+I1hwiZNJkKA5
+         uOfza3IV7Q4N3+RO8sBVdjAm9SbHnnYODHD7ttsUo4aoWfVm0eQOGXNqt6ymu61ylM2n
+         fIag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zwOhsBNNkbBcGI2eUOxS4qjg2dhhOP5D2xs7WepUNzI=;
+        fh=EtKIaLUzJeWZk1GpeT4mWGrtPa8vYnq1Z/nAelrtv6E=;
+        b=lvdQrRzeoIdcLD9DnK3sD1cnlIyxWrRTgHc5uYUX0wrQlgR7WRy3YRvjqZzl27sOKl
+         Yc/JXPG750FsCNJao0e7wUHCneT6HY/5xYQSduzzvSpmWd+r02q7ItX0SWgLk8ISL/Qm
+         GeERXt8w81IXkqll7k0rMi/SaWkED6LtnCZC12+ecsJLeIzrDe29gicLD1O6/4K7YNmv
+         w9cAQzo1mxSmEVaY9Z3KVuU69FLKJ0CPY3NkmM3l7il5jW7i5kQs/BKaIsJUe9AST/Dt
+         D+rEsfYvVMw8oVHXQ8tw2x6YiRGhU5A7QI8vaDq2a9ZWKiNZsvMrF5hwgobndqvfHJNq
+         EbJw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796123090; x=1796727890; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zwOhsBNNkbBcGI2eUOxS4qjg2dhhOP5D2xs7WepUNzI=;
+        b=uYlD3gEeFTk/Oov7jk66kBD5yyqCvxTM/mUAImmsaeZ8Qbl9GsWth4+kKoJIyromI4
+         59xAnTZTm/kfEoM7I7n2hu1ebmCakpBQGbsD56damzRwretBmBKopyzzNtWsMUl544P9
+         8tQOCBl+0wPFaI8ITC3IUiAcUlazwCODlwMhFMwBEYZVlMe6l71+qw2J8D2jZVXUKa6b
+         9nAlFvyBTPsYX1jS+ZdhjTp4l9I/Go70QqC/jE5Ug8uSQ1CEyvoTiKRue824kyHXM2Kv
+         KzooL7iO7IJIqcFtlRDDiWxyAyZHLaWvkUaVyhG985auT86UR80U6L6HcWfJgyNXIGnT
+         KgRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796123090; x=1796727890;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zwOhsBNNkbBcGI2eUOxS4qjg2dhhOP5D2xs7WepUNzI=;
+        b=YJdu4FOEQotIsAsGtD2qXRfLVhKw3fMr1mNZqNgqD3AU1LyJ7HdWY1On7yeUPbBi3d
+         Ec1E90fI2Voch9MeDFIY2YCfkUw/A3s7T1CBFGHF05RnoBUyo1uFdeJP6bPyHSgnAi7R
+         rRmP6Fi2Ad9970GXXg+KHmI0lIE25Kf8TcadkV17zsiXP/68zd7M9hDgKClT+Meygxv8
+         6huP/M5OzbsFs2KcJTLgYk/YIhjuK8Ha4hQuJcEU+5wC/zlv88sOXfgy8hl6yJWt7PIY
+         FwiTivQpSMVXgxKO90XrgD7pleGg+8v/aL7Oy3S8VraIfKT95gaJyr8O21/Z/DfD+Ahd
+         mHbg==
+X-Forwarded-Encrypted: i=1; AL+hErHt7wzDy+qtOrGM9kAczdIw75ttfdjb8mhbC1UHwM44ApjAGNPYYYMjlN9Hw43fDlJ+z+oRZRnSD8pgqg==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9RMLisRxHHTj8UOqIgZ6gfPQqmsy+a5YCvUxKdh0msOm3qRYLf
+	tdUMJVdUtJ0l5nq7hGUgL7CS8s7w8gpjImioAlqwvgA7QCvZVGhM31Y05JsuN8SZOffmah85nsk
+	QZ2gdcuFpae1HYGprv2jFa5QnMXo6E0s=
+X-Gm-Gg: AZFdTZcHXBCVhezxxZMYgPhu3A6GmHETN5g7klX4798MjciIbYmALhSiNg1wN8fyw3z
+	sGKTSN7bP7kFXrTJLyN2vjycrvsRXq4QWxwWzPJmLPT6aa4JoF53KJxIpWz1A5XRIuhvECKPJrL
+	aK834PTfb9jQHlVGEFrjFaqBCcdcfTXJSVNjDbv0brOLncwfQpyYWq384TO/mMI3CMpprcp7mYN
+	gw1IXj41z6rnpcwj8+YCLOqI7s/u4gK+un2mGokvqJbpLA78RnyEDzNrduWpsbwa40mZSJCMFg5
+	KnOPgVV/YqT+dOaQXjr8r0TaPawOnKhaAB9yjJcYumRF9yXnsz/Baab71vmBnT3rq3xF1BN3KHi
+	BNuQGfaMKf8MJdvVDMdrChzCxTb3lxCCvDrRcR1ZRPEwbAygMe0gzLZctfmnAj9PT6iC2QWB1Ub
+	uN8xcMvZsOsxTb9pVEQJ72VPGGj07tSxCHv9yFRCSYi+hS2RLlYBfAsZUbG+EPL7JGwBl1PdZCt
+	51SF7qepVeyGTGot1k6kvxUsgxD4jfLbUyL9hVwtcitVDqoqG+hhY8lwmC3EH5JpDNGycRj
+X-Received: by 2002:a05:6512:318d:b0:5bf:d00a:b6c0 with SMTP id
+ 2adb3069b0e04-5c1bc78eb99mr14314954e87.3.1796123089349; Tue, 01 Dec 2026
+ 03:04:49 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-07-k3-sdhci-fix-v2-8-6645f4fe6eb1@kernel.org>
-References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
-In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
-To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4567; i=dlan@kernel.org;
- h=from:subject:message-id; bh=UopBhX6Q1RXGnqvLn2YFeFl8w4uPe5G7UAouRTpLxt0=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeXQnU717jnMrUu4geKQdDYXzhlM+wbK2u0c
- cUonTKFm2eJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nlxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
- maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+3rDg//b6dfMNJbakaj6+ikA5F7M5FyJjN+kKSdIfRPZ0vsZMg9hby4f/Ni0
- 1YGYeilJq/4LQWEXewxoabrbzUl82/OTDdc35pDbBnvhbge08rnhX3/p3AHmVXj8jgRp7j5t8G3
- mFVKOHsUqHUlpIyEicFsgd3HP0PIghEG4U7uGQVPVvbS+eDC/hb6fbl6cunsl8a9QCZcjS5E9sE
- ZTXsQOkQtZk0QnIMmwgUmM1HT2mUvDZzRgvSqe9TDHWWWYSpCwYF6MJjJOR/ztBw1N7lbOgFUU0
- azZfytX4IxQjWWun25I1uvsCeNyP9birq+beoW2FdywHPr8aCO8uoAK0dcgFA8BDTwAO6ynKVrO
- dmaecwwKNCTwwYQGmcL1KAuoBnIZhCd3hGrYEtpImGOWSsgXCbKSkryOcKcLNEZAgg9x4lFr7XV
- zq3VozOvhijUAjk446T7EkuW75xWEO7QW3RYL5FpeoidETVAlPMygQlq1SK61cy9KyZ2bqdDaov
- Gz/bAo+FgP1g3ZFJfbSFlRBgbrQFgySzodAKt5bXiEYBg+Y3GOlpVeDALnSgLexFGpYMYlGcmX4
- Ws06uJHsodbuP6UCJ9Jv0nMyCH3ZNAbgtyh1i/Nf/O8VmY5Dqv828t4A4PQ5QpJ4gT53JDI/gLU
- 5/9QryG7AQGLfUVQnruy+f0PESYt94=
-X-Developer-Key: i=dlan@kernel.org; a=openpgp;
- fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
+References: <20261201042201.3199928-1-song@kernel.org> <20261201042201.3199928-23-song@kernel.org>
+In-Reply-To: <20261201042201.3199928-23-song@kernel.org>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 1 Dec 2026 12:04:38 +0100
+X-Gm-Features: Aa3M54p7tteeQlmj0a3cSz_K8javV2rt3HujXKL8GOv6GvzWiTCBXxm-Y2L0tzg
+Message-ID: <CANiq72=aHwWOMrve4AOH4Xef_fRbozuSxr+i6cpukX32ia7ahw@mail.gmail.com>
+Subject: Re: [PATCH v3 22/22] compiler_types: Move notrace from inline to __always_inline
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	live-patching@vger.kernel.org, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org, 
+	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
+	kernel-team@meta.com
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_030452_487710_E6940CEB 
+X-CRM114-Status: UNSURE (   7.74  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,140 +127,26 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Cc: Trevor Gamblin <tgamblin@baylibre.com>, Hung-Chun Tseng <alan.tseng.cs@gmail.com>, linux-mmc@vger.kernel.org, Adrian Hunter <adrian.hunter@intel.com>, linux-kernel@vger.kernel.org, Vincent Legoll <legoll@online.fr>, Long Wan <long.wan@linux.spacemit.com>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, Yixun Lan <dlan@kernel.org>, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, Iker Pedrosa <ikerpedrosam@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Long Wan <long.wan@linux.spacemit.com>
-
-reset() permanently set OVRRD_CLK_OEN and FORCE_CLK_ON for SD/SDIO hosts
-and never cleared them, so the SD clock was forced on for the lifetime of
-the controller and hardware auto gating never took effect.
-
-These bits are only needed during the CMD11 1.8V voltage switch, where
-the clock has to keep running so DAT[3:0] can be sampled after the
-switch. Add a set_clk_gate() helper, force the clock on from set_clock()
-when CMD11 is in flight, and restore auto gating from card_busy() once
-the switch completes.
-
-card_busy() is registered for all card types since the CMD11 sequence is
-an SD/SDIO path and the DAT[0] level check is generic.
-
-Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
-Signed-off-by: Yixun Lan <dlan@kernel.org>
----
- drivers/mmc/host/sdhci-of-k1.c | 49 ++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 45 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 9f15cc6a4a8c..e99e972f006b 100644
---- a/drivers/mmc/host/sdhci-of-k1.c
-+++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -12,6 +12,7 @@
- #include <linux/mmc/card.h>
- #include <linux/mmc/host.h>
- #include <linux/mmc/mmc.h>
-+#include <linux/mmc/sd.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/of_device.h>
-@@ -163,6 +164,16 @@ static void spacemit_sdhci_prepare_tuning(struct sdhci_host *host)
- 		spacemit_sdhci_setbits(host, SDHC_HS200_USE_RFIFO, SPACEMIT_SDHC_PHY_FUNC_REG);
- }
- 
-+static void spacemit_sdhci_set_clk_gate(struct sdhci_host *host, unsigned int auto_gate)
-+{
-+	if (auto_gate)
-+		spacemit_sdhci_clrbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
-+				       SPACEMIT_SDHC_OP_EXT_REG);
-+	else
-+		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
-+				       SPACEMIT_SDHC_OP_EXT_REG);
-+}
-+
- static void spacemit_sdhci_reset(struct sdhci_host *host, u8 mask)
- {
- 	sdhci_reset(host, mask);
-@@ -173,9 +184,6 @@ static void spacemit_sdhci_reset(struct sdhci_host *host, u8 mask)
- 	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
- 		/* SD/SDIO: bypass PHY, use TX internal clock */
- 		spacemit_sdhci_setbits(host, SDHC_TX_INT_CLK_SEL, SPACEMIT_SDHC_TX_CFG_REG);
--
--		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
--				       SPACEMIT_SDHC_OP_EXT_REG);
- 	} else {
- 		/* eMMC: use PHY function mode */
- 		spacemit_sdhci_setbits(host, SDHC_PHY_FUNC_EN | SDHC_PHY_PLL_LOCK,
-@@ -212,6 +220,20 @@ static void spacemit_sdhci_set_clock(struct sdhci_host *host, unsigned int clock
- 		spacemit_sdhci_clrbits(host, SDHC_TX_INT_CLK_SEL, SPACEMIT_SDHC_TX_CFG_REG);
- 
- 	sdhci_set_clock(host, clock);
-+
-+	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
-+		/*
-+		 * During CMD11 voltage switch to 1.8V, temporarily force the
-+		 * clock on to ensure DAT[3:0] can be sampled correctly after
-+		 * the switch. Auto gating is restored in card_busy() once the
-+		 * switch completes.
-+		 */
-+		if ((SDHCI_GET_CMD(sdhci_readw(host, SDHCI_COMMAND)) == SD_SWITCH_VOLTAGE) &&
-+		    host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_180) {
-+			if (clock)
-+				spacemit_sdhci_set_clk_gate(host, 0);
-+		}
-+	}
- };
- 
- static void spacemit_sdhci_phy_dll_init(struct sdhci_host *host)
-@@ -497,6 +519,23 @@ static inline void spacemit_sdhci_get_pins(struct device *dev,
- 		sdhst->pinctrl_default, sdhst->pinctrl_uhs);
- }
- 
-+static int spacemit_sdhci_card_busy(struct mmc_host *mmc)
-+{
-+	struct sdhci_host *host = mmc_priv(mmc);
-+	u32 present_state;
-+
-+	present_state = sdhci_readl(host, SDHCI_PRESENT_STATE);
-+
-+	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
-+		if ((SDHCI_GET_CMD(sdhci_readw(host, SDHCI_COMMAND)) == SD_SWITCH_VOLTAGE) &&
-+		    host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_180)
-+			/* Recover auto clock after voltage switch */
-+			spacemit_sdhci_set_clk_gate(host, 1);
-+	}
-+
-+	return !(present_state & SDHCI_DATA_0_LVL_MASK);
-+}
-+
- static const struct sdhci_ops spacemit_sdhci_ops = {
- 	.get_max_clock		= spacemit_sdhci_clk_get_max_clock,
- 	.reset			= spacemit_sdhci_reset,
-@@ -561,8 +600,10 @@ static int spacemit_sdhci_probe(struct platform_device *pdev)
- 
- 	sdhci_get_of_property(pdev);
- 
-+	mops = &host->mmc_host_ops;
-+	mops->card_busy = spacemit_sdhci_card_busy;
-+
- 	if (!(host->mmc->caps2 & MMC_CAP2_NO_MMC)) {
--		mops = &host->mmc_host_ops;
- 		mops->hs400_prepare_ddr	= spacemit_sdhci_pre_select_hs400;
- 		mops->hs400_complete	= spacemit_sdhci_post_select_hs400;
- 		mops->hs400_downgrade	= spacemit_sdhci_pre_hs400_to_hs200;
-
--- 
-2.56.0
-
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+T24gVHVlLCBEZWMgMSwgMjAyNiBhdCA1OjI54oCvQU0gU29uZyBMaXUgPHNvbmdAa2VybmVsLm9y
+Zz4gd3JvdGU6Cj4KPiAtI2RlZmluZSBfX2Fsd2F5c19pbmxpbmUgICAgICAgICAgICAgICAgIGlu
+bGluZSBfX2F0dHJpYnV0ZV9fKChfX2Fsd2F5c19pbmxpbmVfXykpCj4gKyNkZWZpbmUgX19hbHdh
+eXNfaW5saW5lICAgICAgICAgICAgICAgICBpbmxpbmUgX19hdHRyaWJ1dGVfXygoX19hbHdheXNf
+aW5saW5lX18pKSBub3RyYWNlCgpUaGUgTExNcyBwb2ludCBvdXQgdGhhdCB0aGlzIHdvdWxkIGJy
+ZWFrLCBhbmQgeWVhaDogdGhpcyBoZWFkZXIgaXMKc3VwcG9zZWQgdG8gc3RhbmQgb24gaXRzIG93
+biAocGxlYXNlIHNlZSB0aGUgY29tbWVudCBhdCB0aGUgdG9wIG9mIHRoZQpmaWxlKSwgc28gaWYg
+dGhpcyB3b3VsZCBuZWVkIHRvIGRvIHNvbWV0aGluZyBlbHNlIChsaWtlIG1vdmluZwpgX19hbHdh
+eXNfaW5saW5lYCBvdXQgb2YgdGhlIGZpbGUsIGxpa2UgYF9fcHJlc2VydmVfbW9zdGAgd2hpY2gg
+YWxzbwp1c2VzIGBub3RyYWNlYCkuCgpUaGFua3MhCgpDaGVlcnMsCk1pZ3VlbAoKX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtcmlzY3YgbWFpbGlu
+ZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJh
+ZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yaXNjdgo=
