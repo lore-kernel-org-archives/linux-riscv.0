@@ -2,98 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E156606A32D
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 09:49:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 938D7606A33A
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 09:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n+n8/3rB;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sp6WFv5d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aVWGTVcu;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZT6SAmIO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=whM5ohMBG7kihSG1mwlECIv9ZArYSOmvaYgOLGvWIdI=; b=n+n8/3rBvJASgXNqAy8e3dzJ0R
-	/e10mZaXtl5oFXBD/iY2HvfoOhczuPAP2O69L7cZ/nVOw+8VbewrLNQ40jy5lX20IXqHlknvdMOWg
-	BZAYeT3mJoy5ykeBLVCRS2ejj/oCjN+eyrwVgIzLBRUIOoouj7Q1NY7bEC7ZtyM5ccXO/Tl1Vly9S
-	8kEUY4t6cnxaTkLzuwlxxBXINwprzbL5JV9twVi6ZHPSiq1toCeEZhh2OTSUSAPzKLQHHHnkdqZBT
-	7WFoIkQ/EJWrJYwLokI92Fphk0TOeT2Jw0us5KvTXqKoO9t6sn9BDDo9B8nJVbem83QngXVXTQXni
-	6q9jp9HQ==;
+	bh=OUQyNtNFPTtIYYopSKPDyTi+Do3Si6LGh0S9n/R42j4=; b=aVWGTVcu5jY/u8gnpfFU4Gpw95
+	UseoKOnsxRja1DLlRWvr1QfALZcDnJ7SA6zidsBXZDdQCvHJgHfoxoiViCX7oYH3Ddbn5cYkIGVJq
+	D4ONJZ/m1xqtj1iJg/05NUsEv8w4K64OE+vbf/taPgS1P8vcXdw7mLKRKUj1HiZfTum7Vl0pqKXKI
+	tLTVSKhzOHzYO3gg3QUmh/ajBDAraKinzpBd4srWBVZ8mUbYlNva3ffm1mchiMFd7LC4SznYrnhiI
+	lxngw625Oy5fmcY4bvLf6lYhbQBm7yy1M2xc4cRKRvKniZVZ2+qYeDTZ4D9qgZd3GpFUw8TQwJVT+
+	SPyRySUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKTZ-00000007Fni-0DbZ;
-	Tue, 01 Dec 2026 09:48:42 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKTT-00000007Flx-1P1J;
-	Tue, 01 Dec 2026 09:48:37 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0558D14BF;
-	Tue,  1 Dec 2026 01:48:29 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6409B3F7D8;
-	Tue,  1 Dec 2026 01:48:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796118511; bh=gi7tNZ4VdyEcfq2jlO7BNf9xmGHJFup8YLVRu1tfifs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=sp6WFv5dwtp8D20ZnB2y/btL6gkPrB+PBsUez9gYEkzKT5jaP4tM6aMIVcpg6Lc83
-	 6TreTlYDmg5vxm3CUTZZ+IDtU89MokDfDj0jMHBWEBqo4TTuLukHiBsQ6/sul+FQNY
-	 TOburUHJngwcQYSvq2OUxRhKM3PKU9O4pxoBuaTg=
-Date: Tue, 1 Dec 2026 09:48:20 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
-	Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
- compile-time folded pgtable
-Message-ID: <aw6X5Jf90_bV6KJ8@e129823.arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
+	id 1xYKVI-00000007GIb-1zsV;
+	Tue, 01 Dec 2026 09:50:28 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYKVG-00000007GII-0KTD
+	for linux-riscv@lists.infradead.org;
+	Tue, 01 Dec 2026 09:50:26 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8895842A5F;
+	Tue,  1 Dec 2026 09:50:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D6131F00893;
+	Tue,  1 Dec 2026 09:50:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796118625;
+	bh=bjIbP/0vaRndTUONSgG5uGIGtKOzlT8z8xZXNnE1MUM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZT6SAmIOs4cYkFC8xZWGjxQYjxekvQi9DDcpTyq6etnX0dIW+Avvm+OE23hprh+P1
+	 DlCiQC9Bg+l9g3QXGOlWobrcLmOX2L4qULZs4saUcu6ks9clxCoMXHu6pou44FKij5
+	 v3NtlK3UWX9g8NlZrfctXY5MDvEpE7NTPjt3pP45haMdczdnZtueHEfSr2yD9Hb/ME
+	 NBJGmSz3USrNq3Tui12IKS2cJtUklBLMckm25kzetNKQ5LfBaK19Fp8wx1TDzoJORo
+	 Ac+rwif4FtMbZ5xgacXCpD8GWYDpJQAqS1balwBuNFULllddI/a8BJzTam/jBGcVC8
+	 Mt9zsYQdzwfHA==
+Message-ID: <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org>
+Date: Tue, 1 Dec 2026 10:50:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_014835_457051_2C62D0A9 
-X-CRM114-Status: GOOD (  17.37  )
-X-Spam-Score: -4.4 (----)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>
+References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
+ <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,83 +115,30 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Cc: devicetree@vger.kernel.org, =?UTF-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?= <frederic.mahe@cirad.fr>, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, Iker Pedrosa <ikerpedrosam@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 04:05:13PM -0800, Andrew Morton wrote:
-> On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
-> 
-> > Using ptep_get() and its counterparts in common code is suboptimal on
-> > kernel configurations with generic compile-time folded page tables.
-> > By default, ptep_get() and its friends expands to READ_ONCE(),
-> > forcing the compiler to emit a load even when the value is not used afterwards.
-> > 
-> 
-> lazy drive-by comment:
-> 
-> >  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
-> >  arch/arm/include/asm/page-nommu.h           |  4 +-
-> >  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
-> >  arch/arm/include/asm/pgtable.h              |  2 -
-> >  arch/arm64/include/asm/pgtable.h            | 23 --------
-> >  arch/loongarch/include/asm/pgtable.h        |  2 +
-> >  arch/loongarch/kvm/mmu.c                    | 20 ++++---
-> >  arch/mips/include/asm/pgtable.h             |  2 +
-> >  arch/openrisc/include/asm/pgtable.h         |  3 --
-> >  arch/riscv/kvm/mmu.c                        | 20 ++++---
-> >  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
-> >  arch/x86/include/asm/pgtable.h              | 14 +++++
-> >  arch/x86/kernel/cpu/common.c                |  2 +-
-> >  arch/x86/kernel/machine_kexec_64.c          |  2 +-
-> >  arch/x86/mm/dump_pagetables.c               | 18 ++++---
-> >  arch/x86/mm/init.c                          |  2 +-
-> >  arch/x86/mm/pat/set_memory.c                |  6 +--
-> >  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
-> >  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
-> >  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
-> >  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
-> >  21 files changed, 369 insertions(+), 140 deletions(-)
-> 
-> afaict, this series is an unquantified speed/.text improvement?  That's
-> a lot of churn!  What actual benefit are we getting from it?
-
-Actually, this patch series is not expected to bring significant
-improvements in overall performance or .text size.
-Rather, it is a preparatory step towards replacing direct page table
-accesses, such as direct dereferences or READ_ONCE(), with
-the standard accessor pXdp_get() [1].
-
-Therefore, while there are no significant overall improvements or
-regressions, individual functions benefit from the removal of suboptimal code.
-
-For example, on arm64 with CONFIG_PGTABLE_LEVELS=3, I measured
-the performance 10 times using perf after applying this series,
-comparing the results against mm-core/for-next:
-
-+----------------------------+-------------+------------------+
-| function                   | size change | exec time change |
-+----------------------------+-------------+------------------+
-| perf_get_page_size         |      -3.00% |          -2.10%  |
-| walk_pgd_range             |      -1.37% |          -1.70%  |
-| __apply_to_page_range      |      -1.23% |          -0.23%  |
-+----------------------------+-------------+------------------+
-
-Thanks! 
-
-Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-
--- 
-Sincerely,
-Yeoreum Yun
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+T24gMDEvMTIvMjAyNiAwNzowMSwgVHJveSBNaXRjaGVsbCB3cm90ZToKPiBUaGUgU3BhY2VtaVQg
+dGltZXIgYmxvY2sgcHJvdmlkZXMgdGhyZWUgMzItYml0IGNvdW50ZXJzLCBlYWNoIHdpdGggdGhy
+ZWUKPiBtYXRjaCBjb21wYXJhdG9ycyBhbmQgYW4gaW50ZXJydXB0IG91dHB1dC4gRGVzY3JpYmUg
+aXRzIHJlZ2lzdGVyIHJhbmdlLAo+IGludGVycnVwdHMsIGZ1bmN0aW9uYWwgYW5kIGJ1cyBjbG9j
+a3MsIGFuZCByZXNldC4KPiAKPiBLMyB1c2VzIHRoZSBzYW1lIHJlZ2lzdGVyIGludGVyZmFjZSwg
+c28gZGVzY3JpYmUgaXRzIHRpbWVyIHdpdGggYQo+IFNvQy1zcGVjaWZpYyBjb21wYXRpYmxlIGZv
+bGxvd2VkIGJ5IHRoZSBLMSBmYWxsYmFjay4KPiAKPiBUZXN0ZWQtYnk6IEZyw6lkw6lyaWMgTWFo
+w6kgPGZyZWRlcmljLm1haGVAY2lyYWQuZnI+ICMgQlBJLUYzCj4gUmV2aWV3ZWQtYnk6IElrZXIg
+UGVkcm9zYSA8aWtlcnBlZHJvc2FtQGdtYWlsLmNvbT4KPiBSZXZpZXdlZC1ieTogQW5hbmQgTW9v
+biA8bGludXguYW1vb25AZ21haWwuY29tPgo+IFRlc3RlZC1ieTogQW5hbmQgTW9vbiA8bGludXgu
+YW1vb25AZ21haWwuY29tPgoKRHJvcCBUZXN0ZWQtYnkgdGFncywgbm90IGFwcGxpY2FibGUuCgpQ
+bGVhc2UgZG8gbm90IGFkZCB0aGVtIGJsaW5kbHksIHdoZW4gdGhleSBtYWtlIG5vIHNlbnNlLgoK
+QmVzdCByZWdhcmRzLApLcnp5c3p0b2YKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdApsaW51eC1yaXNjdkBsaXN0
+cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGlu
+Zm8vbGludXgtcmlzY3YK
