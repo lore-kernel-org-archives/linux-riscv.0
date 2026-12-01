@@ -2,132 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E382606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 11:22:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2282B606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 11:26:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fx9yyjTc;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzKrlJds
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fbZeFaXT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jyhHUgrt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Subject:Cc:To:From:Message-ID:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fQJEgx7OcvNzwk798obWJxddP64V8puzORBOS6YE1Fo=; b=fx9yyjTcwYFdit2XgUi0hylMrP
-	2YA8k8N/8ylw8cObrQ8uUFKwfTx5V0lrt3k4sjiiAadZRPzXQnAMdNZxCSLiJSy4KUIC0KTiMnX8s
-	0f5vowNvqI/3YG/iBUeeA568g3cMwmrvNZgUJFgBANuTSMtR/BpnleEBuL9ise+NaYlnMm0Lu+u8f
-	dTWkqsUwCNBWiwPjE6xTJcdtRAG2p+nFeEGDGUfOv785L+8y9iiDDdJ0nv13z5dk5Ki0j8pIwQuzq
-	ccRf7S5DoFrKzInDRyoq6F4FPhp83Z5Wd6cJKICXeBAc8Kfo9oP2Av6DXkJbWM2bqOznM3V7iV+cQ
-	q5tGZsew==;
+	bh=NLB59Udm3AV4mebIIOKgiJuBjR8Ar8XkmHLHJHtqJ+0=; b=fbZeFaXTBNHUWAeprDJ4wxAuKu
+	3QG6HY9i6saPsTL2FlQBhRzY1oMbvO5hQdhMPgQBMse90u/B2fJznzyBq6DOWMdw8dV/IkWOMe8fz
+	0il01pWyc0+MubnIrpLGymrxeYewbG42nxvpMUgWjpjokOQYExoB3LXR1TwhCt0PRErSzV6pzLN2k
+	Jy5mLUv9XZZ31ppQmpe+w3ubKN56f4YFiJoK70F/lo5YPqy5sfywCz1DYo25RUl/KCdll2dX+wnP9
+	Y/GrwH3M2Uap8UDdJbBzQN6KPi+2JYVyjldbWaXWclmUj+FGIN2KwMJTiP/yzN8ZcRnOsUnn9YTKP
+	B/GEzFfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLw7-00000007Xmf-40DO;
-	Tue, 01 Dec 2026 11:22:15 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYM0N-00000007ZTI-32lN;
+	Tue, 01 Dec 2026 11:26:39 +0000
+Received: from mail-dl2-x04.google.com ([2607:f8b0:4864:38::4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLvu-00000007Xh2-2rws;
-	Tue, 01 Dec 2026 11:22:08 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CE55961D8C;
-	Tue,  1 Dec 2026 11:22:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17AF01F0089F;
-	Tue,  1 Dec 2026 11:21:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796124121;
-	bh=peZWHnL2UZcfK/F8/Cel9fkQeD7rJYEspaFILsI8HxM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nzKrlJds18G/x/TKqnTP88fK5DzQNA5bqNvtp5423/6RJAIPUyJBOAGF4kfYasEmF
-	 EKu4h/rJZDnHOqIqvinThkrS+ZnIotjeAcTN2qogOu7DK1kl583fEs+oPURX05Y1rb
-	 n8sXXOqqgBHAO0I14yxe1nBR7clFojvRqLggoN1ksHxmIZqBJwQFjkmViS4+0vyOUQ
-	 Dck2mw88cdmsv31KMD3RRAX32C+1boHfN51+Tj6+4uHoYh0RWdFSIuUs4hHqpINPhK
-	 8PoZ1UC/IZkZfMGqGHyfKQwQa0AZd49wYZd9PYHoCKlfpQrDJ8NeafNDFJz5WvdNJf
-	 b6otzy2M5AWig==
-Message-ID: <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
-Date: Tue, 1 Dec 2026 12:21:46 +0100
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 01/20] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+	id 1xYM0F-00000007ZLv-0tkG
+	for linux-riscv@lists.infradead.org;
+	Tue, 01 Dec 2026 11:26:37 +0000
+Received: by mail-dl2-x04.google.com with SMTP id a92af1059eb24-1b573ae2265so855140c88.1
+        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 03:26:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796124388; x=1796729188; darn=lists.infradead.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XmINFcmbWw5Ki+5zwrwXg8M7RnbNqtZiZNzO+n3Tdlg=;
+        b=jyhHUgrtXHzATI4kWL/jXvudIdiPFyjgC1fdIXNGClRZCpnPEKsWbElmiSKWPOA3fL
+         ZTP0bhyPM2P1cJGbiLiYohHal1CwAImWofJ0jzjXv5UkrA2OVftHrhiwACKU4JQOCQKA
+         2jFZxzGRzhKpWdKxg1C1AneAmTfQoMn2cd2lY6iBlrtf0d8A+/px2BehBhG6qbQXY4xS
+         m+yTmS1rJpWiHD4IYpOZL3vyCcvyhIaIZvXJEQrdLBSFWmrEKt4MYCrh41zIiy7NkScr
+         smpSXjHlflD1FsTYF5myWu28rHiN0ccY+33qoECfRjARUjTfKYqJpLl28m0FgZx3uSq1
+         o0LQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796124388; x=1796729188;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XmINFcmbWw5Ki+5zwrwXg8M7RnbNqtZiZNzO+n3Tdlg=;
+        b=t4jRCqiEeM5OIms6crAg4v4SzLR29J17kGSUhCPKAQw55FwWxglQTnyodv24x72W5U
+         jWOSGPM3zw26UKKfmnckd+rB8uVMJBBocoFpdBEMOHpq6z1Py2bud751Vd5xTAdL94Lk
+         t51zxftrEezOwGf9ZgNl4KzDDI93nKjcZCc+m6X3yzcxSaD1TeHjc+p5NqAY2Tx9Wf6u
+         5Wa7vzc0KYFFLJ+ObkXMa+3syUaF8/MO0y40udBKOjRKuNqYkAtAkJaJ5aYNbTTwT8Wz
+         kmgjHhXz2gP2XlFsCa57mEYwb3aM2ickOII/KaHSfFvJ8wIBgxZQQ55RMj5na2gHzO8J
+         /88g==
+X-Forwarded-Encrypted: i=1; AL+hErEKx7hYev5Akdu+xflC/mOFCyby6KDzSHgguMmIXCFtySv8DDRCjoZC7kZ21QAsgzC7FM/rCUSHx+kPHQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/w1qhBjzS8G2fQ5r3Skl6VAw1S754iSKPdi2N6lyz3lp0hawcp
+	IEo7n3j+j2sbUd3PCT/yAqERW0egjsqdVqtoiQBFSKFn0liSOdrb23Dd
+X-Gm-Gg: AZFdTZfjUYYINzAz4l5JesWHCs89WxP2RYWG9yoA61+0S5JYYLuIpG0f5/b/Hw1vQkl
+	4iQ9cjJI7JJUSuqBlFaDwAFvzzEnN0x7r1Grel/1mPyj8+MSFVNq04JQykjMZZpJdqVn3MGaRG9
+	FJ8Y59S21qVKLj8j3nnSi/9weLIBSjmZ3BAy4jmCtoyq3lclwzmibj1fcOfW5aaqu+WD/5u3yiY
+	eyp0I579J2HCEAqBDQaHjjsaCpdWlN3TcG7f0sHMziD2PmIxO5TCx6NtpiYwXH0zUiYcAWv47S1
+	1j9qA/920xu+VYttxx09Lv/HuMUm+7Fdb/+8oAlSG37P7TUFhbrcvdc1VhObSS+CnmSxwdJR6tK
+	pJhLjg6uR4fHwWqC51JqHz41ClnUetghNV7GmM5CtvefHA7/dOH651phXF77rgXSZzfmTkBqIbB
+	23ReDgMzFjsWLlwooLDwOanou1N9AyXdJBpMd/VsoA3R5r8/nGFF7h7D8W9oDIdUS1ScVwOQ1Z/
+	9fa2jch+V0pVD+7DjT9QvIfaQBdvtBv21DDn2wX/yNzzwHmDDgZ9vgeCaY/rKAoqlWoTBrAbZHK
+	Mw6znSBg2XV6eqt3iuCFZBeac909dsGyKfnY/HNH
+X-Received: by 2002:a05:7022:7e8c:b0:14d:c53a:f6a0 with SMTP id a92af1059eb24-1b55689eb35mr37611278c88.13.1796124387462;
+        Tue, 01 Dec 2026 03:26:27 -0800 (PST)
+Received: from localhost ([2403:2c80:17:1e::206d])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm131563263c88.14.2026.12.01.03.26.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 03:26:27 -0800 (PST)
+Date: Tue, 01 Dec 2026 19:26:24 +0800
+Message-ID: <34e2e32da21148891df762ab186d1042.codykang.hk@gmail.com>
+From: Cody Kang <codykang.hk@gmail.com>
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>,
+ Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Philipp Zabel <p.zabel@pengutronix.de>,
  Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
  Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
+ Yao Zi <me@ziyao.cc>,
+ Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Guodong Xu <docular.xu@gmail.com>, Icenowy Zheng <uwu@icenowy.me>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Sarah Emery <sarah.emery@canonical.com>, Ze Huang <ze.huang@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
+ dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org,
+ devicetree@vger.kernel.org, spacemit@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
+ linux-clk@vger.kernel.org
+Subject: Re: [PATCH v4 00/16] drm/spacemit: add SpacemiT K3 display support
+In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_032632_072005_FF88BD6A 
+X-CRM114-Status: GOOD (  11.26  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -140,49 +121,40 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/30/26 18:18, Yeoreum Yun wrote:
-> From: "David Hildenbrand (Arm)" <david@kernel.org>
+Hi all,
 
-We should adjust the title to
+On Sun, 29 Nov 2026 20:32:12 +0800, Cody Kang via B4 Relay wrote:
+[...]
+> Their Tested-by tags were given on v3. Because v4 changes this much, I
+> have not carried them over: no patch of v4 has a Tested-by. A retest of
+> v4 would be very welcome.
 
+For those who want to test, v4 is available as a git branch:
 
-mm/pgtable: define (p4d|pud|pmd)_offset_lockless() for folded page tables
+  https://github.com/OpenHOX/linux/tree/k3-display-v4-test
 
-> 
-> The default helpers fallback to pud_offset(), passing a pointer to the
-> stack value.
-> 
-> Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> pointer to the stack value like the default handlers would.
-> 
-> With this patch, Drop the arm64 custom variant that did that. As it documents:
+The branch is drm-misc-next (5ce32a0c94a8) plus:
 
-s/Drop/drop/
+- the 16 patches of this series, as posted
+- the clock patch that Jerome Brunet applied to clk-spacemit (patch 6
+  of v3), which the display needs at run time
+- three commits that enable the eDP panel of the Pico-ITX, which is
+  not inclded in this series.
 
-> 
-> 	Note: reusing the original pointer means that it may be
-> 	dereferenced the same (live) page-table entry multiple times.
-> 	This is safe because it is still only loaded once in the
-> 	context of each level and the CPU guarantees same-address
-> 	read-after-read ordering.
+The test cases I run on the Pico-ITX and the CoM260-IFX, with example
+commands and what to expect from each, are here:
 
-That's not the actual comment we had in there ;)
+  https://gist.github.com/codykang-dev/8289822363ed977d18aa4e7cc1e6f5c3
 
-
-All things I can fix up.
-
--- 
-Cheers,
-
-David
+Cody
 
 _______________________________________________
 linux-riscv mailing list
