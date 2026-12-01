@@ -2,112 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDBF606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 12:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3901A606A332
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 13:29:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pc38IhaL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oktKGwn0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xu7c0gWU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6RehkOWOgHDIXgrLxLjbAtEECDBcGQxXNRfx+v6CySk=; b=pc38IhaLuuvo1uGeeI4cDVbB3i
-	ncQUADa2rmSBhdaBWDBUVTfoMgNx3Kk74022Bez05bC7hLl5QbuN93FMbChnXBVMBAjdIaUTf0EAS
-	6xg60euRNqNS2g490UtbitjfL17C7JWJUwyW+h26dsjrOQA5sGZyNUpJHrmSXJbt2Nmo26prrTcQZ
-	PKOvzY8SeY2I6t4/XiCzhil62yCYpvJyx0TQ1WyoVksrBKL9SeaTABzGlf9FGyLNoTjPnmCsKeSJJ
-	vdDoSBtBs7j75y1RC7c/doGvz9EL8EV8VgxGAriAvFDFDEDlJRDRWAImT/DIh4K4YCM5vXib13iSf
-	6r23flew==;
+	bh=RYgvPv1DMrRVQgDgf9hRQDdnQt3n/dnLTUVoPy+dXgA=; b=xu7c0gWU91k6g0hkrfkDqGqI8z
+	CmHWdaYrx1JdziS+26i8r+PAslH/eFCOMhLKCBCHcVazmnDU7udx13jjnaI1h2K/uadhtSmrAskxt
+	OBTlCB8UXRtziBMnk4T6DI7GfL0oaWhcFjMq03chd2ZIR543p3IeJHHoYaGTtvaId/+AFlfNyPZZk
+	UOJ//t25atjCnPdTLlw6KcbU8ZzjbNqXD54PHwTt10bH/sUvCV9hvxFOD6QwAlBeBf+gQVK1CaZDW
+	ar+z0DO7T+01G6M+dtm9XMJ/K0WMNQEy5Wf3dr4Q6I7Gkn/sLjb3Vr4l5aL5QE75gNrKqKWun/fpa
+	ZBgybfCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNLo-00000007qBT-0Es2;
-	Tue, 01 Dec 2026 12:52:52 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYNvK-00000008G1g-23n4;
+	Tue, 01 Dec 2026 13:29:34 +0000
+Received: from dggmsgout12.his.huawei.com ([124.71.93.112])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNLm-00000007qAo-046p;
-	Tue, 01 Dec 2026 12:52:50 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BC22441591;
-	Tue,  1 Dec 2026 12:52:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209641F0092C;
-	Tue,  1 Dec 2026 12:52:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129569;
-	bh=NE4rqwt0aDwH+miD/xpzeVPCHRv52Q9cjifTSo6F1Xo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oktKGwn0vdh9E9lCSYAoaP7X76atmPx2RgkCy+WW4FhhWCRqDDdAtUb1D3wXBUnum
-	 DqlT5Pqgg03UUvO7RH/S05yxnv/x+J7ywseyfy+7DlcTahQJ5Y+sRFz/4mbk1m4/fX
-	 ca6jdEK3eyb/nBbqRDKnHRFgauV1UL8mEeTVwr+SrpN7BhmjDpH4psIMtkkTseIBUk
-	 8BxMEdI2yBZ0Vn3sbQfKtBNbrhulPlv3bGY92aWJfdf+Mg4lZ817MUNErjzPLvPfJf
-	 hv1FE3kRb2gmCZL5MYY7UMkt6k+w0zzs5sE2JjLnUa3pPzVnmeEeoVXi8P5jQXRRSI
-	 VBxzymvlZ2lpA==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>,
-	Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
+	id 1xYNvG-00000008Fyn-0LH1
+	for linux-riscv@lists.infradead.org;
+	Tue, 01 Dec 2026 13:29:33 +0000
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jf1v61ZXvz1yXV
+	for <linux-riscv@lists.infradead.org>; Tue,  1 Dec 2026 21:29:06 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id AB1C64056B
+	for <linux-riscv@lists.infradead.org>; Tue,  1 Dec 2026 21:29:20 +0800 (CST)
+Received: from ultra.huawei.com (unknown [10.90.53.71])
+	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCHveyvyw5roXYmGg--.32601S4;
+	Tue, 01 Dec 2026 21:29:20 +0800 (CST)
+From: Pu Lehui <pulehui@huaweicloud.com>
+To: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	bpf@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Puranjay Mohan <puranjay@kernel.org>,
 	Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
 	Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org,
-	stable@vger.kernel.org,
-	Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
-Date: Tue,  1 Dec 2026 13:52:22 +0100
-Message-ID: <179612937612.21767.14588433831450071031.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+	Pu Lehui <pulehui@huawei.com>,
+	Pu Lehui <pulehui@huaweicloud.com>
+Subject: [PATCH bpf-next 2/4] riscv, bpf: Reuse tailcall epilogue across tailcall sites
+Date: Tue,  1 Dec 2026 13:34:02 +0000
+Message-Id: <20261201133404.2227100-3-pulehui@huaweicloud.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201133404.2227100-1-pulehui@huaweicloud.com>
+References: <20261201133404.2227100-1-pulehui@huaweicloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-CM-TRANSID: gCh0CgCHveyvyw5roXYmGg--.32601S4
+X-Coremail-Antispam: 1UD129KBjvJXoWxuFyUur1fAFWfZw1xWw48WFg_yoWrCrWkpF
+	WUKwn3CrZYqF1IgF9rJFWDXr1akw4qva43Gr1UC3yFkanFqrWkW3WFk34Y9ry5ury8WrWr
+	XFZ8Kr1fu3WkA37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUm014x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
+	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+	Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
+	8EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2AI
+	xVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20x
+	vE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xv
+	r2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04
+	v7MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
+	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
+	AF67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE
+	2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
+	vEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVj
+	vjDU0xZFpf9x0pRHKZLUUUUU=
+X-CM-SenderInfo: psxovxtxl6x35dzhxuhorxvhhfrp/
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_052930_476765_9252A81D 
+X-CRM114-Status: GOOD (  14.45  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,94 +102,132 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 17:18:33 +0000, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expands to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
-> 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing futher code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
-> 
-> [...]
+From: Pu Lehui <pulehui@huawei.com>
 
-I fixed up all things I reported (commit messages, cover letter in merge
-commit, smaller fixups) and pushed it to a topic branch to give it
-some exposure in -next.
+Currently, the RV64 BPF JIT emits a full tailcall epilogue inline at
+every bpf_tail_call() site. For programs with multiple tailcalls,
+duplicating the register restoration and stack unwinding sequences
+bloats the JIT image.
 
-Levi, it would be good to send an official v4. You can see all the fixed
-up commits on the branch below.
+Emit the tailcall epilogue only at the first bpf_tail_call() site and
+record its offset in ctx->tc_epilog_off, then have subsequent tailcall
+sites jump to it after loading the target address. Keeping the normal
+epilogue separate preserves ret (jr ra) for hardware return address
+stack (RAS) prediction and avoids extra instructions on the normal exit
+path. Also rename the fixed_addr parameter of emit_jump_and_link() and
+emit_call() to can_relax to better reflect its meaning.
 
-tree: mm/core.git
-branch: core-7.5.folded
+Tested with synthetic programs containing 10 and 100 distinct
+bpf_tail_call() sites on RV64 (with RVC enabled):
 
-Applied patches will appear soon in mm-next, followed by linux-next.
+  Program       Before      After       Savings
+  tailcall_10   1368 B      1272 B      -96 B   (-7.02%)
+  tailcall_100  11816 B     10800 B     -1016 B (-8.60%)
 
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
+Signed-off-by: Pu Lehui <pulehui@huawei.com>
+---
+ arch/riscv/net/bpf_jit.h        |  1 +
+ arch/riscv/net/bpf_jit_comp64.c | 19 +++++++++++++++----
+ arch/riscv/net/bpf_jit_core.c   |  2 ++
+ 3 files changed, 18 insertions(+), 4 deletions(-)
 
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
-        https://git.kernel.org/mm/core/c/6564cc97
-[02/20] ARM: mm: make nommu pgd_t a scalar
-        https://git.kernel.org/mm/core/c/28d66222
-[03/20] ARM: mm: make 2-level pgd_t a scalar
-        https://git.kernel.org/mm/core/c/4a240a55
-[04/20] ARM: mm: remove custom pgdp_get()
-        https://git.kernel.org/mm/core/c/e84a1737
-[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/6f717fc7
-[06/20] MIPS: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/e20c807c
-[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
-        https://git.kernel.org/mm/core/c/296a08f0
-[08/20] loongarch: kvm: remove stack copy address of pXd in pXd_offset()
-        https://git.kernel.org/mm/core/c/bfa25acc
-[09/20] riscv: kvm: remove stack copy address of pXd in pXd_offset()
-        https://git.kernel.org/mm/core/c/f9d6060a
-[10/20] riscv: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
-        https://git.kernel.org/mm/core/c/616c8b83
-[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascend order from PGD
-        https://git.kernel.org/mm/core/c/6097176c
-[12/20] x86/mm: Introduce helper for checking direct map 1G page support
-        https://git.kernel.org/mm/core/c/bc54d4d3
-[13/20] x86: mm: use pgtable_level enum in effective_prot_pXd()
-        https://git.kernel.org/mm/core/c/c7fbc5e3
-[14/20] x86: mm: carve out the generic compile-time folded pgtable case in effective_prot()
-        https://git.kernel.org/mm/core/c/a330dee4
-[15/20] openrisc/pgtable: drop __pmd_offset()
-        https://git.kernel.org/mm/core/c/0a90b8ae
-[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
-        https://git.kernel.org/mm/core/c/cb108376
-[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
-        https://git.kernel.org/mm/core/c/3410e8df
-[18/20] mm/pgtable: disallow calling (pgd|p4d|pud)_page, pgd_page_vaddr() and (p4d|pud)_pgtable with dummy
-        https://git.kernel.org/mm/core/c/c0611c1d
-[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
-        https://git.kernel.org/mm/core/c/2276a877
-[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
-        https://git.kernel.org/mm/core/c/20280c60
-
+diff --git a/arch/riscv/net/bpf_jit.h b/arch/riscv/net/bpf_jit.h
+index 3603bbfcb120..28f024b5f722 100644
+--- a/arch/riscv/net/bpf_jit.h
++++ b/arch/riscv/net/bpf_jit.h
+@@ -86,6 +86,7 @@ struct rv_jit_context {
+ 	int stack_size;
+ 	int tcc_offset;
+ 	int stack_arg_sz;
++	int tc_epilog_off;
+ 	u64 arena_vm_start;
+ 	u64 user_vm_start;
+ };
+diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
+index dfea7d24155e..1846d0a6e030 100644
+--- a/arch/riscv/net/bpf_jit_comp64.c
++++ b/arch/riscv/net/bpf_jit_comp64.c
+@@ -25,6 +25,9 @@
+ #define RV_REG_TCC RV_REG_T5
+ #define RV_REG_ARENA RV_REG_S7 /* For storing arena_vm_start */
+ 
++static int emit_jump_and_link(u8 rd, s64 rvoff, bool can_relax,
++			      struct rv_jit_context *ctx);
++
+ static const int regmap[] = {
+ 	[BPF_REG_0] =	RV_REG_T6,
+ 	[BPF_REG_1] =	RV_REG_A0,
+@@ -380,6 +383,14 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
+ 	if (is_12b_check(off, insn))
+ 		return -1;
+ 	emit_ld(RV_REG_T3, off, RV_REG_T2, ctx);
++
++	/* reuse the tailcall epilogue emitted at the first site */
++	if (ctx->tc_epilog_off) {
++		off = ninsns_rvoff(ctx->tc_epilog_off - ctx->ninsns);
++		return emit_jump_and_link(RV_REG_ZERO, off, true, ctx);
++	}
++
++	ctx->tc_epilog_off = ctx->ninsns;
+ 	__build_epilogue(true, ctx);
+ 	return 0;
+ }
+@@ -405,12 +416,12 @@ static void init_regs(u8 *rd, u8 *rs, const struct bpf_insn *insn,
+ 		*rs = bpf_to_rv_reg(insn->src_reg, ctx);
+ }
+ 
+-static int emit_jump_and_link(u8 rd, s64 rvoff, bool fixed_addr,
++static int emit_jump_and_link(u8 rd, s64 rvoff, bool can_relax,
+ 			      struct rv_jit_context *ctx)
+ {
+ 	s64 upper, lower;
+ 
+-	if (rvoff && fixed_addr && is_21b_int(rvoff)) {
++	if (can_relax && rvoff && is_21b_int(rvoff)) {
+ 		emit(rv_jal(rd, rvoff >> 1), ctx);
+ 		return 0;
+ 	} else if (in_auipc_jalr_range(rvoff)) {
+@@ -431,7 +442,7 @@ static bool is_signed_bpf_cond(u8 cond)
+ 		cond == BPF_JSGE || cond == BPF_JSLE;
+ }
+ 
+-static int emit_call(u64 addr, bool fixed_addr, struct rv_jit_context *ctx)
++static int emit_call(u64 addr, bool can_relax, struct rv_jit_context *ctx)
+ {
+ 	s64 off = 0;
+ 	u64 ip;
+@@ -445,7 +456,7 @@ static int emit_call(u64 addr, bool fixed_addr, struct rv_jit_context *ctx)
+ 		off = addr - ip;
+ 	}
+ 
+-	return emit_jump_and_link(RV_REG_RA, off, fixed_addr, ctx);
++	return emit_jump_and_link(RV_REG_RA, off, can_relax, ctx);
+ }
+ 
+ static inline void emit_kcfi(u32 hash, struct rv_jit_context *ctx)
+diff --git a/arch/riscv/net/bpf_jit_core.c b/arch/riscv/net/bpf_jit_core.c
+index 91b14945d3f2..5efada7b081a 100644
+--- a/arch/riscv/net/bpf_jit_core.c
++++ b/arch/riscv/net/bpf_jit_core.c
+@@ -22,6 +22,8 @@ static int build_body(struct rv_jit_context *ctx, bool extra_pass, int *offset)
+ 	const struct bpf_prog *prog = ctx->prog;
+ 	int i;
+ 
++	/* reset per-pass tailcall epilogue offset */
++	ctx->tc_epilog_off = 0;
+ 	for (i = 0; i < prog->len; i++) {
+ 		const struct bpf_insn *insn = &prog->insnsi[i];
+ 		int start_ninsns = ctx->ninsns;
 -- 
-Cheers,
+2.34.1
 
-David
 
 _______________________________________________
 linux-riscv mailing list
