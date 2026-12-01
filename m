@@ -2,88 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F33A606A331
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 14:42:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81844606A32F
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 14:42:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s+TLUAXs;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=W/YQSDzE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dN+0RlcF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HAbAIs2Q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uKpsHDTNl+NJkmFb6mAwFTL6TgFC+lZ29nMkhJDvn/g=; b=s+TLUAXshF/AKvXcva9ok5SP15
-	Hvgy55JWCgdUfHytr7whulb0PxbyHi+oHa2tpTDZZcbPw5Tf7KDjdKU4uiLBPXcZOFNrWTIzBqyhq
-	CULXl7dWAqIUR0bn8PR5lnVAoRtiNhKe379WSpgr0zWrhh8Ex/YoBSwtfn4CA1RWPZCpsumjxuxwo
-	e5GkXSXCqsOkJn9B2nifc9BuDro5nF7OrVPQcXFNMPKQm/REC8gnNDyforVbM4UJrrzd/jjhbbywS
-	aTw3sIqcgG7E7e7U4ZZxSHU27atc1WD6nySBelXA/MBXeCYzXtwlQHUtxGTUe8JUGEADyZpvedkz+
-	4ldmWRjg==;
+	bh=G9gKmPlxluEtrH5wjcei2B5SbkbOyaudwMJ35Pw1AHo=; b=dN+0RlcFLGWHOy1VkShLkD+ltd
+	oUeNobo7cmmDOSV5BTrPDjc3BE1MywNgjdW2Kda8sHALyXN8vefv4Zlx9L3dwwfpkdGjT++p0gOCJ
+	uejyTrQwILGvGI+ekYnPevlsUbXlz7XSfeB+YS3aM3EWKdjWheaseyQRSQY8mAwtw3KbRgyKieid/
+	83z3MNxFOrojdt3QkCU1nyth4RCcwk3lyolQNX3C3dfeCWVSmePqfV5ccNmGI13b5ePIVAtLpL2+D
+	DFNgWO/52+4emSJOfXvJg+GFzqqW9G2yKu3HEYe5vFDVqvO5XulWhDb0LJkARFCn5NOmwplSz6xUu
+	DBF79p8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYP4A-00000008PLs-2sM1;
-	Tue, 01 Dec 2026 14:42:46 +0000
-Received: from mail-vs1-xe30.google.com ([2607:f8b0:4864:20::e30])
+	id 1xYP47-00000008PKy-2RCp;
+	Tue, 01 Dec 2026 14:42:43 +0000
+Received: from mail-vs1-xe36.google.com ([2607:f8b0:4864:20::e36])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYP47-00000008PKw-3bEq
+	id 1xYP42-00000008PKN-2ZJ5
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 14:42:45 +0000
-Received: by mail-vs1-xe30.google.com with SMTP id ada2fe7eead31-7cc0e865dd1so4013240137.1
-        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 06:42:43 -0800 (PST)
+	Tue, 01 Dec 2026 14:42:40 +0000
+Received: by mail-vs1-xe36.google.com with SMTP id ada2fe7eead31-745497ac8fcso4296507137.0
+        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 06:42:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796136162; x=1796740962; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BDfBT8/d0sbSCmLaj4hM6JgHJXcau0zwFymqaugkSVo=;
-        b=W/YQSDzEiFsjVZMDkBrN1znxHzpL8x46MJVCY/MnEptHxzTAjaYp5n97SUuTxW9Mgg
-         Am2jRRXpr4qIdR6CcOUICobWOOQzHmjvFL+iqg7WJHwdAamOD56JPWEgexfn4TVkZ6Or
-         jd9ycHg8tnPm7t/ud1VnXeejW9eOuTxDA2l3O28rnx8vuFQ63AH8q8Sp5Nl4ETz7xskz
-         cnAiNxOf84NAqD6FYEHnnRxqP9x2FXoSEQCpgwonViCPr0s0jRoI3o+G4mIAQjHeFHeT
-         MAZrK5V+11+TSnNTpBgBumF2rq/uSZsPrSFUMziocXYJwbS5s/BRdb/DMYanREPxfDky
-         /i2Q==
+        d=baylibre.com; s=google; t=1796136157; x=1796740957; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=oCx1kxRktGgEi/XO2Cfdy01CZLjnvqs+Nm6tKMu8yU0=;
+        b=HAbAIs2QuRc4UBErWrK0yDKqH1e77QHzVAf5SPttNM8d2X36un2tQGY04pCMuxUoYM
+         5VKsoXNJeh6CEt4nDPl0f20X5lg9FoSnG11vkEXRujd/LIQbZx7wjN703b4LoCGwMVZG
+         4Os/rVtT1zjwS0kqDqnRcM6JJYd7vGszN+W9M7sm7HY0yRaAIfYnWVfIblBjbz48kP09
+         1qG0tM8lctzHZD6YWkFGPX6c+znhJk/ZwKASmO9OZWELy468Vq9l/FCIuv5nCsaZmqg7
+         0oFFJxzzIBV7XLB0dBuwjPqyPOk7KNly9SdOZ+4eVy/NrxuhUefc0KFIzXbneIAUX5V6
+         6SgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796136162; x=1796740962;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BDfBT8/d0sbSCmLaj4hM6JgHJXcau0zwFymqaugkSVo=;
-        b=fpJCBBaBINe/0U5DtWUy7VF4uxal/BvvnBMmFEbhrgNq4LNsuRvdCINEyNZEL6T9Eo
-         /314CpHdsQ5M49phvOTHoMFjFvAsBYb/Vl9TFj4gq6JJBg4p9PLL9rm/7tDZ+CtrbVm3
-         TCiDJMNwXDcBxTUXrNdEyydR82HmTiqzmk9V4+4shbte0upsxJ0Td3YoiUN/jEwsnAAM
-         RUxsRgjGoVNlxzJFEwIsyfslhrtCyp3nF4IxPzYRq4MjA0i8MTO4i8sTsoTBYoayAtZD
-         u/U4bfyHh8kE46aeNeDqp1VxqrOZeooPvMDjEqHx14zYmymzqmab5QgrDDXOGxPTnjHa
-         yARA==
-X-Forwarded-Encrypted: i=1; AL+hErEZwUFsxjlp5GoWTLnLlIfcoDTSrfxbXXFmZYQ3mLeuieTS8dgTnfLioGcz57lNE5BBVu/xZyDcroqTQg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+rkVV7HmEwJ9IsQScsVGb1YfKszxDvOmkZoiAhMBcSH2HBxRDm
-	ySxI3Z8tri7VVDsv6uQ1kqSaifx7MLl9PeXA+NhazIvIWmcJfUYrvsg37tUfx683ZuE=
-X-Gm-Gg: AZFdTZdjUkDk/ZWli5f6/5PXWRpg7NRIT5Yr7FwuNr5n/uZAWB2UUNqAQoMOVtTFNkj
-	34Qynj6vXjIynn6jfAVzHIwIundLhQ4oKe/A0PwkfRynm9iRfF+QIEM2p1xoWXt99NV7f05zDFE
-	B1OAgYiL1aBacenjy5qKPmBfRNkLRkv/Uv7K2svBx1JdsZ57sQDggywfJBB3j8QwB7gdlXksAEa
-	gceBsg3MFWEuevc8pgbsWJyHeJeSSJ7bR3v59IvoK8h3ueN5Bi87fMdphK6GiXuX6FdaRI8R1HI
-	rcZ6t7kmIc3r/Pk35vKuBCkwrk4WfP5Oh5rxFZMrArDewrgCDor56AMzpq9aQUUJnegz/gi08Fw
-	SRb3wA/hwiOX0ANSeT/g3sYml2+IdDQdi8mtaTAitCHLEGDk6fGEox3MSjFZ1zN3DbTQrriZxHJ
-	wL9xqkjBfTpeWGWBOgvhtL7nYR/UiHLjIexmGdZhjY/2gzbwGZIn1QMmjKTj6l7SU+uT0y4oAEF
-	5bcXcFBbjSbrMmCenYH7+7gNEDRsKXJSSFH4T/lNsARweJ1OVvARcdLypc47xvEN0NCgnaI86GC
-	d2xaa4h+KcfOk4UQ02Khhp//yy7zuRECavsHyKSWvCvlxgr6Xl1M10VXhC0VYovSIAmDp7ynj1E
-	9UDidMkbFkQ==
-X-Received: by 2002:a05:6102:5813:b0:7b2:508e:3d57 with SMTP id ada2fe7eead31-7d72b3688c2mr22848097137.4.1796136161898;
-        Tue, 01 Dec 2026 06:42:41 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796136157; x=1796740957;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oCx1kxRktGgEi/XO2Cfdy01CZLjnvqs+Nm6tKMu8yU0=;
+        b=13veQG6GW4s0NB1Gj5GnRRxLpVW4WXTYsVM/5+DSTIRvaCvq7HyXrW6q03+Hjx/iOp
+         hITr19HbZ4GJHdntoJ8/GCrIDtemI9k9TPEaTMsBNbdYeMyOvj6ADZlWwJ6wI9K1uDH2
+         fETFitGCvd+q4zVsRHGCAGRSHYdFsMfr7kF78oSaLorkzRvWtlBKVwzUbT/dGsVBLGqH
+         FeFdjtRnpEjWp4zn0LnlL8i4Ju34g/UhtSocH79AhvduIdsHMBG2ta8DkfzA9UykroyK
+         U7ZYbJ9qcNTXIp+f/o0MQlOEoj0c1SE+KdYY+be6rIqQdfyTCz28nWYqFTgf8MoKy2tv
+         LI4A==
+X-Forwarded-Encrypted: i=1; AL+hErEeicgM+bmCr1ZSgcVaqkooFNQaPuykuB9m2/TYptYbzMX+13vcbEWjGyqtkJGPqFAsuWfW7bLx/Ep1aA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/J96bA0Uq6YdEZZSCuBD85IZQiAVEvYo8gQFyrMk4zoX1e52t+
+	e2IQxywpqAqmSJzzQVGgPzvnjBBDt+Eog+uEUFU/Ria6OunwjuuDFyKUAIvWAnyhRR0=
+X-Gm-Gg: AZFdTZfJuc8GI0D9gaYoCRcdviONPJRBENUd4GzlPFhI7zif+sd6ch18zz+pG1a8r4u
+	IjNH1+MLOzTrcI4yQgLqhYGvCrdv3+6ZcvsXSZqdb2NixQ3oaqHc+AFTLm47pmTi9lz6US6K5D1
+	iaUUcv5V9C0WERjv1MGPdldIgIE4T9nLmWI1mQu8Ql6dZpTyvqAAq+rD6kkMzdNfgAHpK//xGiO
+	gY6r5AvXn/ti1DhQzTiEfWUdG4MCxN5uQstW1TwfebrlVuVWY6dgdD7DVeEuv+ac7PIwtQjx/gE
+	Q482s/A8m8V8hVFFU1zMCt4VUtk0Az+LNnyxdcINPbw1T3OFFFugkLa8aWT5/gEq0eYGRBv3e3a
+	mmdWKZuqrAF8yjiZNbEREwW0c2m532TKlkDCzsJeuWkla9YmTbTc2M0ETLqyEvo5B6PuZBNvgMD
+	Hw7jtm9Aax+FfbIvz8FQYO5yY738xDeFoXGZKKHruWhPOQ75o/BlxGiGU0I6d35xfZ1yBZ3CcwF
+	+mYsKxJk4jjSnorXCjPuYY7JonzS1NtlXWciTJ+SIqSUY52eiduF+49VfoI7OhThMiyam/0UWGq
+	owNxfbwHE+PXCVTj8p2e6WSCswF3Q+d1VCQ3ROENwf+8EhOPK/BM8V340/XwWbYVP/Ue3Z9IBmR
+	ODZZw+wiwWk0=
+X-Received: by 2002:a05:6102:3f13:b0:7c3:9a36:bbda with SMTP id ada2fe7eead31-7d72b368b75mr23438837137.5.1796136156607;
+        Tue, 01 Dec 2026 06:42:36 -0800 (PST)
 Received: from [127.0.1.1] ([2804:14c:4c5:8bf0:2981:b589:f3d:704d])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d8dc6cfc97sm18513522137.5.2026.12.01.06.42.36
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d8dc6cfc97sm18513522137.5.2026.12.01.06.42.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:42:41 -0800 (PST)
+        Tue, 01 Dec 2026 06:42:36 -0800 (PST)
 From: Hiago De Franco <hfranco@baylibre.com>
-Date: Tue, 01 Dec 2026 11:41:40 -0300
-Subject: [PATCH v2 1/3] dt-bindings: pwm: sophgo: add PWM controller for
- CV1800B
+Subject: [PATCH v2 0/3] Add PWM support for the Sophgo CV1800B
+Date: Tue, 01 Dec 2026 11:41:39 -0300
+Message-Id: <20261201-milkv-duo-pwm-v2-0-8878b93f0db9@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-milkv-duo-pwm-v2-1-8878b93f0db9@baylibre.com>
-References: <20261201-milkv-duo-pwm-v2-0-8878b93f0db9@baylibre.com>
-In-Reply-To: <20261201-milkv-duo-pwm-v2-0-8878b93f0db9@baylibre.com>
+X-B4-Tracking: v=1; b=H4sIAKPcDmsC/12NwQ6CMBAFf4Xs2Zq2IEVP/ofhQMsiq0BJC1VC+
+ HcBPXmcZN68GTw6Qg+XaAaHgTzZbgV5iMDURXdHRuXKILlMheAJa6l5BlaOlvWvliWy0kZmmqf
+ nGNZN77Ci99675V/2o36gGbbIZtTkB+um/TCIzfu1hfprB8E4iyuhshSLk9LqqoupIe3waGwL+
+ bIsH5Swm7C/AAAA
+X-Change-ID: 20261104-milkv-duo-pwm-42fbc28b0693
 To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>, 
@@ -96,9 +97,8 @@ Cc: Chen Wang <unicorn_wang@outlook.com>, linux-pwm@vger.kernel.org,
  Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.14.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_064243_911748_B85F5A8B 
-X-CRM114-Status: UNSURE (   9.42  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261201_064238_673170_FFDA0B42 
+X-CRM114-Status: GOOD (  15.06  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,42 +119,73 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Sophgo CV1800B SoC has four PWM controller instances that are
-derived from the controllers found on the SG2042 and SG2044 SoCs.
+This series adds support for the PWM controller of the Sophgo CV1800B,
+the SoC used on the Milk-V Duo. The same block is also found on the
+CV181x and SG200x, which share cv180x.dtsi.
 
-Add the "sophgo,cv1800b-pwm" compatible string and update the binding
-title to cover all supported SoCs.
+The CV1800B has four PWM controller instances at 0x03060000, 0x03061000,
+0x03062000 and 0x03063000, each with four channels, for 16 outputs in
+total. The register layout is derived from the controller already
+supported by drivers/pwm/pwm-sophgo-sg2042.c, so instead of adding a
+separate driver the new SoC is handled by a new chip_data variant in that
+driver, as suggested during the review of the previous submissions [1].
+
+Compared to the SG2044, the CV1800B differs in these points:
+
+ - PERIOD and HLPERIOD are 30 bits wide and PERIOD must be strictly
+   greater than HLPERIOD. A 100% duty cycle is therefore not
+   representable, and the period must be at least two input clock cycles.
+ - POLARITY has the opposite meaning: with bit 0, HLPERIOD counts the low
+   part of the period and the pin idles low; with bit 1, HLPERIOD counts
+   the high part and the pin idles high.
+ - A POLARITY change takes effect immediately, even while the channel is
+   running, and does not need PWMUPDATE.
+ - HLPERIOD/PERIOD written while the channel is running are only latched
+   on a 0 -> 1 transition of PWMUPDATE. Toggling PWMSTART must not be used
+   for that, as it restarts the counter.
+ - When the counter is stopped the pin is parked at the level selected by
+   POLARITY; emitting the inactive level would require changing POLARITY, so
+   the driver switches the pin to input mode while the channel is disabled.
+
+Patch 1 extends the DT binding, patch 2 adds the CV1800B variant to the
+driver and updates the Kconfig help text, and patch 3 adds the
+controller nodes to the shared cv180x.dtsi.
+
+The hardware behaviour described above was verified on a Milk-V Duo with
+a logic analyzer (GP4 routed to PWM, i.e. pwm1 channel 1), at 1 kHz/25%
+and at 0.5 Hz: polarity mapping, PWMUPDATE latching with a running
+channel, and the pin state of a disabled channel.
+
+This follows the earlier CV1800B PWM submissions by Jingbao Qiu (v1-v7)
+and Thomas Bonnefille (v8).
+
+[1] https://lore.kernel.org/lkml/20250509-pwm_sophgo-v8-0-cfaebeb8ee17@bootlin.com/
 
 Signed-off-by: Hiago De Franco <hfranco@baylibre.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
 ---
- Documentation/devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v2:
+- Added myself as MODULE_AUTHOR, as suggested.
+- Added review-by and acked-by to commit description.
+- Link to v1: https://patch.msgid.link/20261117-milkv-duo-pwm-v1-0-3f1786ea57b7@baylibre.com
 
-diff --git a/Documentation/devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml b/Documentation/devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml
-index e0e91aa237ec5b7e917b86d132a2c1a356d0616b..11544b47c1b373f55d984c0b0452a22c1aa26be5 100644
---- a/Documentation/devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml
-+++ b/Documentation/devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml
-@@ -4,7 +4,7 @@
- $id: http://devicetree.org/schemas/pwm/sophgo,sg2042-pwm.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: Sophgo SG2042 PWM controller
-+title: Sophgo SG2042/SG2044/CV1800B PWM controller
- 
- maintainers:
-   - Chen Wang <unicorn_wang@outlook.com>
-@@ -18,6 +18,7 @@ allOf:
- properties:
-   compatible:
-     enum:
-+      - sophgo,cv1800b-pwm
-       - sophgo,sg2042-pwm
-       - sophgo,sg2044-pwm
- 
+---
+Hiago De Franco (3):
+      dt-bindings: pwm: sophgo: add PWM controller for CV1800B
+      pwm: sophgo-sg2042: add support for CV1800B
+      riscv: dts: sophgo: cv180x: add PWM controller nodes
 
+ .../devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml |   3 +-
+ arch/riscv/boot/dts/sophgo/cv180x.dtsi             |  40 ++++
+ drivers/pwm/Kconfig                                |   7 +-
+ drivers/pwm/pwm-sophgo-sg2042.c                    | 202 ++++++++++++++++++++-
+ 4 files changed, 242 insertions(+), 10 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261104-milkv-duo-pwm-42fbc28b0693
+
+Best regards,
 -- 
-2.47.3
+Hiago
 
 
 _______________________________________________
