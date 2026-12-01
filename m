@@ -2,74 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AAB606A327
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:55:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C5BF606A32C
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:55:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wXdxN182;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrPyBKI1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P/7+AB6y;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxVxX0hP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:References:Message-Id:
-	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:To:MIME-Version:Message-Id:Date:Subject
+	:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BwydJiPuxfQvGoeN5DedCEpgBenjmHUEVZPL9HVEm5s=; b=wXdxN182Rde395mxJQrmc0ouSa
-	cqKZqvfDSh+BKI8YQJ2DG3cz2FDCTz/JOKCavcMza/4br9+lQDK1kPjL0a0zhUHnm6N3h4s/deSDV
-	j5vNlOvThv4Lh92GJSVLu2I7QMxC6VJ/prVF1ej6gOSrDtArRaJNP0cUKqiIztb2mah5w8spbJ91A
-	Ep8zocnaBMIrFtWK8RRUpq8nC65uOj4Ld9UnQB97u+E7a+GsfzATpUz2dtOj71mXdZw6mQEg84MiX
-	7uxI8h3lEk9v4E8oqOF75pEGK3AD12SgFFXG/Bxrk6MiFBt4pJV06uaWrMRE/Qofq+NiqSIBwG/W4
-	sYw8Rneg==;
+	bh=uJTpmgSz96tdxIb/mGLuAybrtXAKPQ1pckLXt6I39jQ=; b=P/7+AB6ykOwAOkp3uyqk2sHcJL
+	lXdZeizC0lTRPTLmLkgxK4t0sA59cgZJSy2rn5udjMCHrZyeePHOCbzrk17nWdVeWv72JQWQuOrKy
+	eFdws0dNMxLEaWH2Y9zZ++kCN9YZ4i9gJtSttMmt70dLtfT+N0MfVooJ5xCRX/F3xWdk9wX/ZI/DA
+	ff+76WazaaNVbjjwVYLHPHxBRGQWpo0jp/x0ySwkVEQSEusWtDT1L5sjD2fifELFMXdbRdtetZji5
+	nvxer7yMnm5OFJikivEkLH0/h7FOd2+o2jtR3sFQVP+ewUyhYOLCFMjxIgVb2kxIZ/4uzNyqlydy7
+	23X3RINA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWH-00000007T1M-2Uue;
+	id 1xYLWH-00000007T1G-26g0;
 	Tue, 01 Dec 2026 10:55:33 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWF-00000007T0v-3vd5
+	id 1xYLWB-00000007T0t-3ZOt
 	for linux-riscv@lists.infradead.org;
 	Tue, 01 Dec 2026 10:55:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9509F415D1;
-	Tue,  1 Dec 2026 10:55:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5173A1F000C1;
+	by tor.source.kernel.org (Postfix) with ESMTP id 23ACA6126D;
 	Tue,  1 Dec 2026 10:55:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9271F00893;
+	Tue,  1 Dec 2026 10:55:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122531;
-	bh=ySJ2ZDNUlrm0bCES1ieeniilfk7hHgDijKO3VuFpxxY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jrPyBKI1epfYXa9pQyuJy4ehLanc0WK1m2EmIz9d3snEhQ13ccmKXsG2nlaDDS2ti
-	 OzDj56UEfUV3AUqXUQXBeF6+t6F69oDDNUB5inJZWfH6Rs5CGEAKR0PhLcP6o/+zqs
-	 YjmsyH74xfBMftaUT4RCZj+dG7k9ez32N+7nGWJsIUs/issKv3vkfeYSsPsjJGFmbF
-	 WUlCzykpOg7jIFjZf/WHRhKmaF+mSLzgqy53d6u7AlYY8Zj1rIapw4o26c5eiZ/fk7
-	 1oOh2ZtfmcuFYkd5SE1C3B5h49Gma/VQ06CMQoIPbj9iiGoq6tE5yO+rejwwPp7YxV
-	 kRvE8CNBIesww==
+	s=k20260515; t=1796122526;
+	bh=LF/YpVFaPCLqhiWxY3FJ0YdOK88p0WMidBzOX2SH4Zs=;
+	h=From:Subject:Date:To:Cc;
+	b=IxVxX0hPrgPh2zpqcLFvxshwUcKZgJjaNnZ03uiA4aMNcDkMQ7BS3mbjK4ISgBlL6
+	 LWf6eZxv4lMHIYoI2d5VhsM6tnNhtjXuWVtdQAaLrQg1ZiloiEaMj1pCiggsqzd9El
+	 zYORjp8nmjsZMLHr7oU5b7KevKuUoUSN0Vsykl49adAbCQfOslOnZ0jrEXjhI+Hbes
+	 rHRvDXyIolNIvcxAhMvABEnOR9b1SUcIyWeoS6OpTkbGAkf9Mqw4Mf6TtM9Z35QlHJ
+	 CMRTxpaDNl9PzurcNpFVjpHuWjkVzucIY/dVr1oP2T1v+ZJf8vvwzdt7DMddbwkhb+
+	 LqKaoSYMn1c7w==
 From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:40 +0000
-Subject: [PATCH RESEND v2 1/8] mmc: sdhci-of-k1: No pinctrl state switching
+Subject: [PATCH RESEND v2 0/8] mmc: spacemit: Improve clock and tuning
+ logic
+Date: Tue, 01 Dec 2026 10:54:39 +0000
+Message-Id: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-07-k3-sdhci-fix-v2-1-6645f4fe6eb1@kernel.org>
-References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
-In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22QMQ+CMBSE/wrpbE1bKIiTg6wOOhoG2z6kYkBba
+ DSE/24BY2J0vMu97y6vRxaMBovWQY8MOG11U3vBFgGS5ak+A9bKa8QIi0lKKCYJrkJsVSk1LvQ
+ DS+BJoqgSiYiRv7oZ8PZEPKJ9dsh2W5TPvu3EBWQ74sZkqW3bmOdU7eiUf7ewnxbni7GgXHJFi
+ jgq1KYCU8N12ZjzhHfsA6Dsz0znmZiHqeIpicOIrr4AwzzQwL3zH2jn9fkwvADN10KuHwEAAA=
+ =
+X-Change-ID: 20260901-07-k3-sdhci-fix-ce577d1db7b6
 To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1064; i=dlan@kernel.org;
- h=from:subject:message-id; bh=8mXC4NMP+roK5u+bHb4MqPKuyHjzTykrkfNsZkr0hVU=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeAABD6cjkATHQvoc5Qkn9BMWLUrgyGMCo55
- 5Uegyj48NiJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6ngBsUgAAAAAAEAA5t
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1549; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=btsMh3oSeW8GpmEk7q+l/56lXfnZPnFviW+LOrxyEUc=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqd9gtyh28/xbIwoQMIy1aokSt0mQHUIpRS02
+ AXjwPZZRBaJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nfRsUgAAAAAAEAA5t
  YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
  maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+1aghAAnedsF7B305b+Lp1Cr5KNyyF4GvA8W/Hmw10LxJ4TguDp0ZEVK1iCI
- kHJ0+DiwRWKgPYSwQfOWimIIAqUctqmnikwHO3+O2Vku6eVzKiI/JOroGKxhXDfoIGqASab+Qsn
- +kyeW+Ev9HOrunuJolmXFVF7Zs5JJVWQrdJmoxnMb9Wpm0QuJnNg2m9lHkxMYWT+NXI4hEwTFEI
- IjVUTSNf12J08N3n/pBohwLvaITk3f8z4Ub/YMNSwk0AwgTeVTc0gQR9ejYS7DcmWE41ayfeGXf
- bKngoZAaE7M9/St5u8Tz2Bibly6BXbcUoFkiwQDgRlHycVgy9WUQnoFQZ9S2NWiNyJpOlUmzBLk
- UWJJB0TyvOdMgDfanJQkjeSBdn23f+mzQzzCjUYluE1y6OhwjqD25GE4XpBc69mmZ+F+an8kmKk
- q+UxurpVRbQ0nTN32FzQOtBGbhJ2eJnebeilSReSwVf+MNbQy9mZsv5VvAJ7eUnTG5n090n5tvt
- Rc1lgQ1oUuwOFTVA8E8lpSJcfaR+L8oM6aRLeI6tjjxncQb4SGE92GE5lehu0N16Q6LOSkyKOQ/
- GCY/xbKKulrFidu/5gBkHofbmuj8aX7TimQfDPvH2p6VhQzhIIDkN5EAT95Xhvs+xPkpRNit9jG
- qYzorKW8AVpC4fZklVYXQY5D+vymNA=
+ QACgkQMarqR1lNu+0seg//YmCQVGgIv8CSmTIm2Jc7j+Uh9FT/bkYwIp0alag1D9btnmLjW/Yts
+ 8BN9QpMrrUS2oweN4bUZD89P04t1Rg6ckzgyrokIOGiRhcvGTIklJEHv7nKr7D/fpxyxfGH1JqI
+ gg9Q71uQNykBbgSdD8oSVFtrYAZ0cdwAXYNyMDSv62HIAIE1DO0NmqAMPTbUZwQvl/yPU23H6Jp
+ GPTlqWNy7s+bXqF05CSY3tRHMTaZV5Eq9eRC5QFeJtcC/9Qz8IsY1lku861xfPWDzNT1ty/EHen
+ 1Xi9fuAY/A1op1QuS0cgj1Q2BKsQ/hMynPlplgT/IeEa5FB8QnpWCaKQ36iYlXJPr26ZohukRO0
+ M0zAc1f55l2cddQ4tw5NYLtU/UDUbzinH5GJxFgUAYBHzi8KesGsRPVaV6FTkVNIkBW5zSQCKrD
+ a1lp1uwbsLDOv/7h2goDopKoQZqISSwkOAKRJo/HZ1dQ/hZUVXtUv6VAL5BNVBzRxIjxs86skVQ
+ /0E57053FWc4uDEtceHJ3zqNCCas2Pxtvv7qte91KdjKX/e8pCTjslCGRgVYUP6anx/lcU/yaLb
+ 4mJy9718Smaguuse8+X2Op/rZeJyKPQ6jY7Z5IuHMv5pgODXEmsE9f3gAh0iq8Jhrr6BAjeoxib
+ QnJemQDlzRVGAo7myba8LpvL2aE3Rc=
 X-Developer-Key: i=dlan@kernel.org; a=openpgp;
  fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -92,39 +97,48 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Long Wan <long.wan@linux.spacemit.com>
+This series includes some bug fixes and improvement to
+SpacemiT SDHCI driver, which relate to pinctrl, PHY,
+clock, tuning logic. Most of them are quite independent,
+but put them together here for people to easy review.
 
-No need to switch pinctrl state if the SDHCI controller only support 1.8v
-IO voltage which DT will only provide a "default" pinctrl state, otherwise
-function pinctrl_select_state() will trigger a NULL pointer error.
+Reason for the RESEND:
+ Rebasing on top of "Introduce tx delay DT property" [1],
+it would make sashiko bot fail to apply [8/8], so decouple 
+the dependency and resend base on tag v7.4-rc1.
+ 
 
-Fixes: 00a97fc57c09 ("mmc: sdhci-of-k1: add regulator and pinctrl voltage switching support")
-Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
+Link: https://patch.msgid.link/20261125-07-k3-sdhci-dts-v2-0-a069659ba025@kernel.org [1]
 Signed-off-by: Yixun Lan <dlan@kernel.org>
 ---
- drivers/mmc/host/sdhci-of-k1.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Changes in v2:
+- Fix clock defer probe error
+- Fix pinctrl state check
+- Add macro for tx_tuning window limit
+- Link to v1: https://patch.msgid.link/20260902-07-k3-sdhci-fix-v1-0-b15c5d0f64fd@kernel.org
 
-diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 37b0911e7cf2..9596d79fa97f 100644
---- a/drivers/mmc/host/sdhci-of-k1.c
-+++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -407,8 +407,12 @@ static int spacemit_sdhci_start_signal_voltage_switch(struct mmc_host *mmc,
- 	if (ret)
- 		return ret;
- 
-+	/* No pinctrl */
- 	if (!sdhst->pinctrl)
- 		return 0;
-+	/* No "uhs" state */
-+	if (!sdhst->pinctrl_uhs)
-+		return 0;
- 
- 	/* Select appropriate pinctrl state based on signal voltage */
- 	switch (ios->signal_voltage) {
+---
+Long Wan (6):
+      mmc: sdhci-of-k1: No pinctrl state switching
+      mmc: sdhci-of-k1: Improve power control
+      mmc: sdhci-of-k1: Configure PHY mode
+      mmc: sdhci-of-k1: Use finest delay granularity for RX tuning
+      mmc: sdhci-of-k1: Improve RX tuning window
+      mmc: sdhci-of-k1: Implement SD clock gating for voltage switch
 
--- 
-2.56.0
+Yixun Lan (2):
+      mmc: sdhci-of-k1: Handle clock probe deferral
+      mmc: sdhci-of-k1: Drop duplicated voltage settings
+
+ drivers/mmc/host/sdhci-of-k1.c | 84 +++++++++++++++++++++++++++++++++---------
+ 1 file changed, 66 insertions(+), 18 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260901-07-k3-sdhci-fix-ce577d1db7b6
+
+Best regards,
+--  
+Yixun Lan <dlan@kernel.org>
 
 
 _______________________________________________
