@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84A1606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0CE2606A32C
 	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MDj3bA+j;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj1y1KmE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=clJQjexm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4XCicNL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -14,62 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kc+TKEBR91ZujU2VeYm5RLAYrHaRKfqWWFNKLfm4J5U=; b=MDj3bA+j918yBVK6b3wRoP4vVI
-	FYoByJ93unZQoGXqgF5b+7va/Lw9RZ4IJZnOf0Z5il0wKQ6gHnN34xAJQp7jdspo1pftfuLOoOzKP
-	RZppeml667d9gJi/jTS6dKS6dsnIwAoMsW2CRZnhhzmfc9TSWGCu/svFMkpCxxcZufLWK4Dye6mFa
-	sfJsjyzPhBqYR1gReh2/YviqjIrhotBqXho3/vN80z/wn2ubwbjU1bdddZDcy/CYlONLFItXp1Zp3
-	S3GXqe038uWwhiPXSxzo2+9eA0VxW4T2S8slWWTtfqg7ymnuTq/l5jS81rCMTOULrD4/PH0bfzR3n
-	+sfsSJiw==;
+	bh=EY4yd8EucVtRqt3h4+HsNoVdiyr9ZqZPVaaU0f4Zyms=; b=clJQjexmzRdccEKW6mKMgOid8G
+	5Qk+NSd4E++vAAcFT9pTto52TBQqyFf8MxxhiOrOwOdH3/ZPc47dZv+0Y5FYA0R1xGP3hfHnOv4Vs
+	QDyCqEBzsYhdfCj0yWzqDCyUKBkp+QhDOxDgUktfBeYLR/YGkF0N9uQUSJNMohCVvrBeOUw9vDFVV
+	mi+AbEuCNsCFA6o2StxooZ6EDCW/DEK5y/SymkMlQUWuCXMHupcg5XwdGGaFkzMzvsiQFb9fJH8+K
+	U10yu9TJ+UYZSCxy8TyDtc38ur1A7WfcR/QIRrWTJaPg2y4vNK1VZxfwwJ0zJDipuE+JDVl81Jix5
+	qBtowkTQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWf-00000007TK3-40Pl;
-	Tue, 01 Dec 2026 10:55:57 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYLWb-00000007TEM-3ZCM;
+	Tue, 01 Dec 2026 10:55:53 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWe-00000007THt-2FSz
+	id 1xYLWa-00000007TCv-0wRa
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 10:55:56 +0000
+	Tue, 01 Dec 2026 10:55:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 016496244F;
-	Tue,  1 Dec 2026 10:55:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 570E21F00897;
+	by sea.source.kernel.org (Postfix) with ESMTP id 019824013F;
 	Tue,  1 Dec 2026 10:55:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFBE01F00893;
+	Tue,  1 Dec 2026 10:55:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122555;
-	bh=Hax2UOWX0fxqTw1Wli+fFkjRLSvbtnLh2wHfzVxficE=;
+	s=k20260515; t=1796122551;
+	bh=CgPusSp6bcuOiib2JGEnxpXJAb/dvMBPPNmtjzcdoI0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Sj1y1KmEtWULefgjZa/QjTplxTVSsNxZRIR17k6owk4/CN3oMv6eiU1MyMbp9EHKB
-	 PqEMDSeZ8VJiSgCzEs03NR6qh5ba66XljRcGRSPzkCLdpu01ICxJ0Vqu/TYhKMQ2vp
-	 UhEfa17WjVg0YiidcYQpZzC8IIbkurY89QvCN0rjlu2YGJ8W5aD1xSYdnFkwIsANP9
-	 52KPgDfzF/v2sa+b36OC/95cf6JgmLtiqCXHVA9A7U8eS2g1SDfPnyEj1ICLAdIxjb
-	 Z76LxhrnxcE8HGMp2mYGJ0DCRgkEcnDbdNkwUnGPgqFrcuPhCsClv1RTtWD45m8Veg
-	 ut1eb1XyN1OFw==
+	b=W4XCicNLLZMbZT3GMx+GGqcguQQnOewdvZP0gsr3X0AWGyFJ0cqJahgpby4a2TOSB
+	 /DGKMK1WFm4XUSlzOtA38x03LkEwJ7Hyh02+oO3nM6P5b5eIHWyWf8rTwhyZxdIZze
+	 91asAL6zR4H9ccUeRcbn01oNLu+cPkMz/CNdJ5A/mOaiSONdVbtBCc/GXIwneBbk2t
+	 g1OuAxxESCQYAwCCo4l/DGORDAQttQhp73KzNjN0GMq+niiP4T682VEMPt/nR8h3wM
+	 50dOTPoBp9Bn+xf5PcDb1e4HX3qVxyU7Tpie8q/2P1TvG7pMaHb0nOrzD3hV+Qm4eY
+	 pji8Hl8nG9K3A==
 From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:46 +0000
-Subject: [PATCH RESEND v2 7/8] mmc: sdhci-of-k1: Improve RX tuning window
+Date: Tue, 01 Dec 2026 10:54:45 +0000
+Subject: [PATCH RESEND v2 6/8] mmc: sdhci-of-k1: Use finest delay
+ granularity for RX tuning
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-07-k3-sdhci-fix-v2-7-6645f4fe6eb1@kernel.org>
+Message-Id: <20261201-07-k3-sdhci-fix-v2-6-6645f4fe6eb1@kernel.org>
 References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1387; i=dlan@kernel.org;
- h=from:subject:message-id; bh=pzjxa++K2gkQ2A4FB2T4fVi8GEyhZ0C/9iQBlkfkHVk=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeTzghGXcxXBO0JTJz0V2C8xLY6UrwO8Cr1u
- hRWIisNsXyJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nkxsUgAAAAAAEAA5t
+X-Developer-Signature: v=1; a=openpgp-sha256; l=956; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=9SIRsP3GiG07Lhl+yM3Wnl5vHNOolK0h74aY2XDXOgQ=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeQSIlr+JFSL2DU4AZIInIrd33SCY7a42623
+ xtYJx1Bcz+JAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nkBsUgAAAAAAEAA5t
  YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
  maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+2Z0RAAhAueEX3bk39PKaK6pKBMGPqdkuZDCz+9J49qE99llco72ooe81wbY
- +tRcyc4XuOP28PKJ7sLydZKeX3Fjkq1WtAB+Py2YpQOISQueH1XN8Br0KjwbO1MFeFizI8J7Hia
- dU4YZmakowoVZIkE8nqhNJ9Y4mXTqsiXnmUTOPZGN5KpFE08Q4gxs7UL2zimUGC3KkvzmOOird4
- 9LymhtWHCx1S9UU0Zjs/qJt26fsgfGSZBy+4obvoqp4GzgC7CX0tpZ3QXUu2ns269CiUgHzWyiH
- HiEHT9WuM+ZgnAhmxspymZ71xRjCCX3NYiaFRc7m0KEKg0cGSaONn1wiRInCvu3mOrZzr8Xea/V
- tF3UUhvplqM7NpN69gEmpmCgufwdJXf5G1LXVOyJkF5l5P9eBtSr5oA9slpFVzzwO1gI6AiFqRf
- TIUiTPt5k3KMZMJiKno5+omWhxp9fxP3wyqhXawNmhjF5OVDbMgaWVKBQhb4/J0Sym5USAOOTlC
- qppe2ZP4FA5j01xrQoOlksneW5+YqC3VxRMkj4UjsoLnm6JGXnIPoi9ke5AGNVD53KJ/xaWb+Ho
- 1Pq0VJQntx3cLTZiGE59MaV2cjwuJDkUW4B9yHm38hgXgB/WNqjmQjpl5RTspUOUMIjAGo5ZjVW
- OySkLcWgGBJKFmHfgvR56NYbE1covA=
+ QACgkQMarqR1lNu+1KcQ/+ICHPKNbgYr8FIHLn6xL7E1fJ1KNfxfmLQTp8YoIIb18ipuKKwqvF+
+ XafcFmSP98ZFIcPf3JGwMoTLjc0MfvvwEHuCT9KiYK2rlFIQH1EXItN9ZD3pyh90rWP0YOu2ccD
+ z8BiRWGWSSaDD3fu9CjnwfK/8196QiGMu8tRkPojyeAbPKxZq2AUm/XUIiVIRTbcWlx4/U7aNiP
+ XicfZyV4nSV2wgy0n2xTguJiQ0YTRhzMVCMSxW2OfaobnYJYZZDrHW5jZK7g06FVw20loVRCWbN
+ L4KlYeirQSQNtUGXIyF53WhBb1tdoNgtq+D1qdEg+fheeashW18UoYR/sxukF8IkOcxjI2ZoSb3
+ Xv3QeUR/Fy6gDp2FJDSxKwwfjgsQUPmkrhiwlkOBJIEjjHis0Z2EL8GWoA0KSOGyltJzW8QlDb4
+ nyT+9amrzxJjYRfE36WwtaZqAePSkEUbQxISNv6Yz4Xqykxj1khJzjXevbbG79OvmUSs6fCQxmr
+ rbp4HUxv5r/jFCDmO0RXiI866ZnRNV8nKn590xaWTak2XufSCyQZEoo64AhKgo9sUArcqgw4a2m
+ Sf8+eZV7fqdbbx/IH1VVmJJmrHnxK22/fHMp5MwSiR/E8e7jVOaPUYXc277EKVcRaYlTpqdNq3i
+ A58+Bc5gr9sj3h13PyJ/QwNzZH3KI8=
 X-Developer-Key: i=dlan@kernel.org; a=openpgp;
  fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -94,41 +95,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Long Wan <long.wan@linux.spacemit.com>
 
-Raise the minimum delay codes of RX tuning window from 3 to 50, to more
-accurately retrieve a valid configuration.
-
-A window of 3 codes wide leaves no sampling margin, which will result
-tuning tests reporting success on a configuration that drifts out of the
-window under thermal or power variation.
+Initialize the RX delay line to 0 (finest step size) instead of 9.
+This improves tuning precision by allowing smaller delay increments
+when searching for the optimal sampling point.
 
 Fixes: e9cb83c10071 ("mmc: sdhci-of-k1: add comprehensive SDR tuning support")
 Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
 Signed-off-by: Yixun Lan <dlan@kernel.org>
 ---
- drivers/mmc/host/sdhci-of-k1.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/mmc/host/sdhci-of-k1.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index ba01434284eb..9f15cc6a4a8c 100644
+index 01bc0f4bd6de..ba01434284eb 100644
 --- a/drivers/mmc/host/sdhci-of-k1.c
 +++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -87,6 +87,7 @@
- #define SPACEMIT_RX_DLINE_REG		0
+@@ -84,7 +84,7 @@
+ #define  SDHC_RX_DLINE_GAIN             BIT(8)
+ #define  SDHC_TX_DLINE_REG_MASK         GENMASK(23, 16)
+ 
+-#define SPACEMIT_RX_DLINE_REG		9
++#define SPACEMIT_RX_DLINE_REG		0
  #define SPACEMIT_RX_TUNE_DELAY_MIN	0x0
  #define SPACEMIT_RX_TUNE_DELAY_MAX	0xFF
-+#define SPACEMIT_RX_TUNE_WINDOW_LIMIT	50
  
- #define SPACEMIT_TX_TUNING_DLINE_REG	0x00
- #define SPACEMIT_TX_TUNING_DELAYCODE	127
-@@ -316,7 +317,7 @@ static int spacemit_sdhci_execute_tuning(struct sdhci_host *host, u32 opcode)
- 		max_pass_start = current_start;
- 	}
- 
--	if (max_pass_len < 3) {
-+	if (max_pass_len < SPACEMIT_RX_TUNE_WINDOW_LIMIT) {
- 		dev_err(mmc_dev(host->mmc), "Tuning failed: no stable window found\n");
- 		return -EIO;
- 	}
 
 -- 
 2.56.0
