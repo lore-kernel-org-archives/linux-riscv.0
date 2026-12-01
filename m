@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8564606A336
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:55:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE438606A320
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TyYm4rlo;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYr/7OxW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wGxDBOc2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aO0CUJxt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -14,63 +14,62 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6GH4CMHxa8wqQ7foDfqjVNqI+YJLCI2tEthsMx3mSRo=; b=TyYm4rlo1EUN7anL/I8QQTplbL
-	bzI/BLLSEKg5YLMrovWbsDQWPTJwdu9xfzU6nmMeViT8J1iFVyETQKyj+W/DKYLD1+HINgDhotDeH
-	fUPN6wa1iotkusrZ5mjIFNlGulUvWHRq0zzDQXyMMurUKj2QhnV1KJCA2cz5+ZJ69OnZXteSzQOIr
-	yp65o3HecdfKTHUepZBupE5ZQaQq33B5FA2yDbI3go3W44xXCEHFu0A6yk2NBWlEl/PWjAkqBU+r/
-	deAHkjsh6tL5ERgK+wKBWBO/9TcZJ8ZslXMCdF9/ALpTxnZ6E6tyUTRE8dHBK5wDxnB3jtxbLuzhI
-	Y1Y9YNSg==;
+	bh=WNc2HYy2gYl07HOzbZ9NOwVmFBC6ye18pfEAQfQ1TZY=; b=wGxDBOc2m3KmG8HnH5Kt2IPNQU
+	sevEUcJ+tq6gN5Z7/yxTf2G2uX9uajskvKdZIftLEOV/TKQK8okCApQN9YFvcJ6LNAekJiMhGqRMQ
+	jc2kkBWob54VxiaY+tfMh1/j2Rt2WV6MgQA7LNNK0TFgoYc9WZ+5mtXmKgh6u5kATxI+RXaj/KOj1
+	KU5oYox1UsPpJicerHe3g+PDAwUyqEOpdhzaFQIINW8mG/fbuwcpbyMlKZsKhWBfI0ophEeeG8C8V
+	hNvm7JIm4bUHmpZeYBBafC7+ITc/jS+24nq0Ju3juDjPJeFVKqZWnMMMdStuAlXpk4h32OHIRYtz6
+	e0Xr9HZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWM-00000007T3k-346m;
-	Tue, 01 Dec 2026 10:55:38 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYLWT-00000007T7S-0exJ;
+	Tue, 01 Dec 2026 10:55:45 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWJ-00000007T2L-167W
+	id 1xYLWR-00000007T6h-3Pcy
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 10:55:35 +0000
+	Tue, 01 Dec 2026 10:55:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 098F3411B8;
-	Tue,  1 Dec 2026 10:55:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1891F000C1;
-	Tue,  1 Dec 2026 10:55:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 453BF61EC4;
+	Tue,  1 Dec 2026 10:55:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37FB51F00897;
+	Tue,  1 Dec 2026 10:55:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122534;
-	bh=endcR5H+rs3vlwpaZPB8084aORzUIZzHqcqHDQsy3d8=;
+	s=k20260515; t=1796122543;
+	bh=AU+2+aAKpCKAG2TjhVg9oZckgOB7m6UMAbvmrsviRm4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=OYr/7OxW3/RaS9T8828DmpCS5jc6PuyjZK+gnMnoDYtS1w4vsEUhKpbetDPhY1qCO
-	 yTtZw3IzhcHuw+QcQcPtvKb7DcEuFuEXSZ9VliEsfzjtQk8+cRod6d5jMHY5YHFVpH
-	 y/UgntireI639IJSyZazVATZrPunhZjzRZbexUnD4cfJ+xXNKN+eV2ecrwuqb4YG3X
-	 20FHqPTYifJt07V8nrqN3lr0pWmXJ6iv4oy9ukLpo34UKHY/Miq36uuo5RBDupjtBc
-	 WJ8o8T9wIqctFk20ANOVWvG3gCO07O5n5JfRNHTJq7rv1/7fQ5c51+lp+jYnde/651
-	 2R+YSWkKf1oOw==
+	b=aO0CUJxtiRIo8FmP7FZh6Amu/13c3QCqJ8VuMR70UFzmmBI2Oiwo02Tp8fHJ0OFDR
+	 vTzFJHo8OFKXmFYgxGs0n4JlIElSN7Al+Qoeizsc8ZsdDcYpxihwIwdgeyQd/Zvapj
+	 bvF7yxZ4Wdn9YPvr/xnruJhQTOJS8+vL3lpcSuG+EnfT0E+IZj122Se1/TRuGLs46S
+	 oxIDHgmtdmdNsfx3zT/6pinIffrHnEc063+v9YqwwuWa+DB+1ZzTfw7q4pTzTbnW9n
+	 +kh03pQZRl2SJY9Wx3aXz0OOkL++nXZyFbSka+/iwq0KEwVSZMjTEr8cxCRRvz5Rev
+	 FbY52fDS///sg==
 From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:41 +0000
-Subject: [PATCH RESEND v2 2/8] mmc: sdhci-of-k1: Handle clock probe
- deferral
+Date: Tue, 01 Dec 2026 10:54:43 +0000
+Subject: [PATCH RESEND v2 4/8] mmc: sdhci-of-k1: Improve power control
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-07-k3-sdhci-fix-v2-2-6645f4fe6eb1@kernel.org>
+Message-Id: <20261201-07-k3-sdhci-fix-v2-4-6645f4fe6eb1@kernel.org>
 References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=964; i=dlan@kernel.org;
- h=from:subject:message-id; bh=zBaW7xqGAwC05N1GBJ/yDlDVd6hMVu4PAnZF0n0Oz/4=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeDYHT9S1BLEVSlrH/+0USE/CQnHEAZwklSV
- g1jFFvVesmJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6ngxsUgAAAAAAEAA5t
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1065; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=bGtE5+romsUh+Sad1pDbHy6hMRGj3+ZqI7UY2fL/7Ew=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeKRy7NocFyRIbzovy0/JLZdLQArNtrreqQu
+ 5/OA134RZSJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nihsUgAAAAAAEAA5t
  YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
  maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+2neA//c5AlO/WM8G/aOumRktqoeSnDnrKkoPw7rEuzBJ8FkCm4cG2GUAVLv
- iTjeuxV9yMJTf2drTCharlOBXVnvVYrxkFA9sYEtXaf/yqZJv6vp4FLyrBVJlISUjoWk6XIBF2U
- 6om3a6uN4QZpQHYGYqAtcT4Edmj9kEiIjHp0hKXufII0tIHFDa/MG8RKg04/PvxllCVwPOlhJzv
- vIU+OznCGfHh0d9LGr+zMu41U0qut+i0sKNn/w4HLRF88vCmptwtoHWb82w1s/l7pjZNmQndATV
- +6Y46RlUb0dak4T4NaNQ0PZTkA3kyKhUho7sovrWMe4W/yfXzi00+VCiqeq8tgW0LJgTkMTNOfc
- 7k4FFqb9o+i7UdM9T5aqCObzdbiDTgj9DZLlj4pVPfA+H0aGqeTlaV3o9W/5rP+fr1CHA83+MU2
- h3dhPpYymmylu5LfcqpeXti3ZRNosJRK+e7dLQ7QyUrx72n5pM5+w8pgQFRQjw43eRoTvs/BOYx
- 1n61Xq49gSdQyZEwEQZ91wo1iXxMbG+RB3PU3T5XM/LO2pjYpBMLGG80uQ3q7Y2st3yEdkFqkIh
- hcoEDGRSvfOo/pELMGUOkPfA5QtejxZmCJawqyhbGLXzhUNwI9hsm3ind15MM4VtuXZfCrpC7Va
- 0dDZCu1etRvn965+bIdhzh7aQ7gwe8=
+ QACgkQMarqR1lNu+11Rw//cTigX4PMzWeS9Zajl0Dzs919yE5NjAIjz6OQbZezr04atXqGjTkFR
+ 6tWjU8RmcNFGA2YGzDpnYzwaC/9HROEYx8KLuYUDbljzF1KmJytjs3hYCb+Kl2fVNsCM8odJiPy
+ PPAzalGCPo1TeXXNkCIr6PRD3D2dxaG8MIFY2AbjiUFFvc+XXElQ1ntGzJyG116WAY1YIqkM0/v
+ cWLH9q/HYObJ9424gysIo9ZF3vuDuhEXLkw2tErUonG3QecZNkvNa/EETcvnqo+EJnYqJn1rphz
+ 9ymkNzYsMXiZvW/XT4bnSTMh0Gt4C/DJ8XRoagsPi18H/Wot3hIzZJ8RRamddlnA3V4+Yp91lp6
+ tFlh45RE5y/QOqpr7Fs8CNwiCjj5W1GLU1+hozSHCmS/o5gMGOb73XpA0zAH09fRWsNIYO50sUP
+ lufiZlC3HS1RB1miZqcAeMynJPrBxUx3JbJY/O66g7E4VtPfV/WzJSzcSo63J8qWYn7t+YdllZG
+ SMK3huKalXaBcbVPG71+lSus20BO0shnMbvMcPF9QMTwT86tHw3IKqIluco8Sb6E7EomiNMR6Oh
+ W+LcVdZ7P2yDJPy5Two+YYXqt+BuC9Dt8/27eXLELnGvTjcZv+nY+HhUSGoK4MnWD/w+iiFHjLC
+ hRhh32vjxrmmKJ9R8IeTaU9IiwlL8I=
 X-Developer-Key: i=dlan@kernel.org; a=openpgp;
  fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -93,33 +92,32 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Propagate the error code when clock subsystem isn't ready, so
-it will fallback to proper probe deferral mechanism.
+From: Long Wan <long.wan@linux.spacemit.com>
+
+The default sdhci_set_power() skips the SD bus voltage select field
+entirely when a vmmc regulator is present, leaving SD Bus Power in off
+state of the power control register. To fix this, configure the bus
+voltage explicitly.
 
 Fixes: e5502d15b0f3 ("mmc: sdhci-of-k1: add support for SpacemiT K1 SoC")
+Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
 Signed-off-by: Yixun Lan <dlan@kernel.org>
 ---
- drivers/mmc/host/sdhci-of-k1.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/mmc/host/sdhci-of-k1.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 9596d79fa97f..68b9958f8683 100644
+index f86f3636f5a9..5fb4692b58cd 100644
 --- a/drivers/mmc/host/sdhci-of-k1.c
 +++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -445,11 +445,11 @@ static inline int spacemit_sdhci_get_clocks(struct device *dev,
- 
- 	sdhst->clk_core = devm_clk_get_enabled(dev, "core");
- 	if (IS_ERR(sdhst->clk_core))
--		return -EINVAL;
-+		return PTR_ERR(sdhst->clk_core);
- 
- 	sdhst->clk_io = devm_clk_get_enabled(dev, "io");
- 	if (IS_ERR(sdhst->clk_io))
--		return -EINVAL;
-+		return PTR_ERR(sdhst->clk_io);
- 
- 	pltfm_host->clk = sdhst->clk_io;
- 
+@@ -497,6 +497,7 @@ static const struct sdhci_ops spacemit_sdhci_ops = {
+ 	.reset			= spacemit_sdhci_reset,
+ 	.set_bus_width		= sdhci_set_bus_width,
+ 	.set_clock		= spacemit_sdhci_set_clock,
++	.set_power		= sdhci_set_power_and_bus_voltage,
+ 	.set_uhs_signaling	= spacemit_sdhci_set_uhs_signaling,
+ 	.platform_execute_tuning = spacemit_sdhci_execute_tuning,
+ };
 
 -- 
 2.56.0
