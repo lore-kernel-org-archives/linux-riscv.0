@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 938D7606A33A
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 09:50:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D243606A337
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 09:51:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aVWGTVcu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZT6SAmIO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cptF4Hcb;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zknx/+xC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -14,42 +14,42 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OUQyNtNFPTtIYYopSKPDyTi+Do3Si6LGh0S9n/R42j4=; b=aVWGTVcu5jY/u8gnpfFU4Gpw95
-	UseoKOnsxRja1DLlRWvr1QfALZcDnJ7SA6zidsBXZDdQCvHJgHfoxoiViCX7oYH3Ddbn5cYkIGVJq
-	D4ONJZ/m1xqtj1iJg/05NUsEv8w4K64OE+vbf/taPgS1P8vcXdw7mLKRKUj1HiZfTum7Vl0pqKXKI
-	tLTVSKhzOHzYO3gg3QUmh/ajBDAraKinzpBd4srWBVZ8mUbYlNva3ffm1mchiMFd7LC4SznYrnhiI
-	lxngw625Oy5fmcY4bvLf6lYhbQBm7yy1M2xc4cRKRvKniZVZ2+qYeDTZ4D9qgZd3GpFUw8TQwJVT+
-	SPyRySUg==;
+	bh=YsJcwvl9wBSAzCYlCq3NgmUm8bezF3ytpkEqo9luiLk=; b=cptF4HcbcCipsLEYztL11msRsz
+	ylCYtBfxtWaqoVfhF1t0pzUSsXxFIN7ZdAG7vdsIAnOeTWNLz9kvi5Sh3Q3kuVv7zk+LfdmssnEuU
+	IuCU3GaLTZXKX4DmmIsQmEi2D+TT6RTlY3whXb7tWSMbuExkD31exFOePWrxyaKY6NgcmURIoaQH3
+	fmy5erE8pIbntR075Yp++qpLXeOqBDdWc9FA9yY9lXD9Xn56Sn1b16u6Ve2dovb9FEdKGAcGMs2m8
+	5sn1XamrgR4HLBjwNphHIDRs/gMfzjLalqU0epFf7ekmo0obbc7zAnA5Et39lrPYU8ks9/jCqFpI7
+	W7Uj/8HA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKVI-00000007GIb-1zsV;
-	Tue, 01 Dec 2026 09:50:28 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYKVd-00000007GNP-2PLU;
+	Tue, 01 Dec 2026 09:50:49 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKVG-00000007GII-0KTD
+	id 1xYKVa-00000007GMs-0zwr
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 09:50:26 +0000
+	Tue, 01 Dec 2026 09:50:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8895842A5F;
-	Tue,  1 Dec 2026 09:50:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D6131F00893;
-	Tue,  1 Dec 2026 09:50:18 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6D3756156C;
+	Tue,  1 Dec 2026 09:50:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39DED1F0089A;
+	Tue,  1 Dec 2026 09:50:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118625;
-	bh=bjIbP/0vaRndTUONSgG5uGIGtKOzlT8z8xZXNnE1MUM=;
+	s=k20260515; t=1796118645;
+	bh=2RZ4jW9Pf6Wvz3bN+pSkmF5xdNjWG49VEoFrHXlNkOo=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZT6SAmIOs4cYkFC8xZWGjxQYjxekvQi9DDcpTyq6etnX0dIW+Avvm+OE23hprh+P1
-	 DlCiQC9Bg+l9g3QXGOlWobrcLmOX2L4qULZs4saUcu6ks9clxCoMXHu6pou44FKij5
-	 v3NtlK3UWX9g8NlZrfctXY5MDvEpE7NTPjt3pP45haMdczdnZtueHEfSr2yD9Hb/ME
-	 NBJGmSz3USrNq3Tui12IKS2cJtUklBLMckm25kzetNKQ5LfBaK19Fp8wx1TDzoJORo
-	 Ac+rwif4FtMbZ5xgacXCpD8GWYDpJQAqS1balwBuNFULllddI/a8BJzTam/jBGcVC8
-	 Mt9zsYQdzwfHA==
-Message-ID: <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org>
-Date: Tue, 1 Dec 2026 10:50:16 +0100
+	b=Zknx/+xC+706QKS3oU13ryhXFzL/hmDzNXh7Xz/fIno7EDnQ/VRbNEifFK71hi713
+	 5wKLLw8akK3CU0Zvcxwt+3r7ruR8w7z6ATHfJ0l2wMM4dKW+tJy8txxOVSS7ugNtTN
+	 P/GGJmbzwpiQIa+42lYR8liplQh+rC52AnBTS35FkpXodaqyezJ9H4eeUhDhs1g6C/
+	 b5Ldep92ml+oTTxAeykIjH1RC/4LTTyspLzcvkao7n3Pi5z8ngF6YOZ6q5TTKCTXfX
+	 Vm32FaFo9n1vCPSBF5VlA4RTPEb2A0tX5KOd4i/+AVolE9AEp3kRUuH9I/tjcDLvLL
+	 bOBAtXbOgQJzg==
+Message-ID: <6184ffbb-e4db-4ee3-8078-c178079fa866@kernel.org>
+Date: Tue, 1 Dec 2026 10:50:37 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+Subject: Re: [PATCH v4 5/5] MAINTAINERS: Add entry for SpacemiT timer
 To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
  Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
  <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -59,7 +59,7 @@ To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
  Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
  Alexandre Ghiti <alex@ghiti.fr>
 References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
- <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
+ <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -105,7 +105,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
+In-Reply-To: <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,19 +126,13 @@ X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gMDEvMTIvMjAyNiAwNzowMSwgVHJveSBNaXRjaGVsbCB3cm90ZToKPiBUaGUgU3BhY2VtaVQg
-dGltZXIgYmxvY2sgcHJvdmlkZXMgdGhyZWUgMzItYml0IGNvdW50ZXJzLCBlYWNoIHdpdGggdGhy
-ZWUKPiBtYXRjaCBjb21wYXJhdG9ycyBhbmQgYW4gaW50ZXJydXB0IG91dHB1dC4gRGVzY3JpYmUg
-aXRzIHJlZ2lzdGVyIHJhbmdlLAo+IGludGVycnVwdHMsIGZ1bmN0aW9uYWwgYW5kIGJ1cyBjbG9j
-a3MsIGFuZCByZXNldC4KPiAKPiBLMyB1c2VzIHRoZSBzYW1lIHJlZ2lzdGVyIGludGVyZmFjZSwg
-c28gZGVzY3JpYmUgaXRzIHRpbWVyIHdpdGggYQo+IFNvQy1zcGVjaWZpYyBjb21wYXRpYmxlIGZv
-bGxvd2VkIGJ5IHRoZSBLMSBmYWxsYmFjay4KPiAKPiBUZXN0ZWQtYnk6IEZyw6lkw6lyaWMgTWFo
-w6kgPGZyZWRlcmljLm1haGVAY2lyYWQuZnI+ICMgQlBJLUYzCj4gUmV2aWV3ZWQtYnk6IElrZXIg
-UGVkcm9zYSA8aWtlcnBlZHJvc2FtQGdtYWlsLmNvbT4KPiBSZXZpZXdlZC1ieTogQW5hbmQgTW9v
-biA8bGludXguYW1vb25AZ21haWwuY29tPgo+IFRlc3RlZC1ieTogQW5hbmQgTW9vbiA8bGludXgu
-YW1vb25AZ21haWwuY29tPgoKRHJvcCBUZXN0ZWQtYnkgdGFncywgbm90IGFwcGxpY2FibGUuCgpQ
-bGVhc2UgZG8gbm90IGFkZCB0aGVtIGJsaW5kbHksIHdoZW4gdGhleSBtYWtlIG5vIHNlbnNlLgoK
-QmVzdCByZWdhcmRzLApLcnp5c3p0b2YKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdApsaW51eC1yaXNjdkBsaXN0
-cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGlu
-Zm8vbGludXgtcmlzY3YK
+T24gMDEvMTIvMjAyNiAwNzowMSwgVHJveSBNaXRjaGVsbCB3cm90ZToKPiBBZGQgYSBtYWludGFp
+bmVyIGVudHJ5IGZvciB0aGUgU3BhY2VtaVQgSzEvSzMgdGltZXIgYmluZGluZyBhbmQKPiBjbG9j
+a3NvdXJjZSBkcml2ZXIuCj4gCj4gVGVzdGVkLWJ5OiBGcsOpZMOpcmljIE1haMOpIDxmcmVkZXJp
+Yy5tYWhlQGNpcmFkLmZyPiAjIEJQSS1GMwo+IFJldmlld2VkLWJ5OiBJa2VyIFBlZHJvc2EgPGlr
+ZXJwZWRyb3NhbUBnbWFpbC5jb20+Cj4gUmV2aWV3ZWQtYnk6IEFuYW5kIE1vb24gPGxpbnV4LmFt
+b29uQGdtYWlsLmNvbT4KPiBUZXN0ZWQtYnk6IEFuYW5kIE1vb24gPGxpbnV4LmFtb29uQGdtYWls
+LmNvbT4KUmVhbGx5LCB3aGF0IHdhcyB0ZXN0ZWQgaGVyZT8KCkJlc3QgcmVnYXJkcywKS3J6eXN6
+dG9mCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51
+eC1yaXNjdiBtYWlsaW5nIGxpc3QKbGludXgtcmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRw
+Oi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
