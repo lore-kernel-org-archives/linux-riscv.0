@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2970D606A33D
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:55:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8564606A336
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iz8+jndh;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODrB1yLq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TyYm4rlo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYr/7OxW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -14,62 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QCQQhE6FSrr7WY+U9df/fl6bmHl+gY0x/zbC6peBjc8=; b=iz8+jndhuKBqTsTuKV5pLQl3jF
-	+Ayx6DUQs7iSpx3OhTPdgUFG3w2woKxY/yny1MyLD2Th7thdf3PAVLH/jfFLqdw4AvkiZHZ3Pr1CN
-	Tt8zlZcbn5odxMn+PZh+L5FafM5BAKlKzzUl+Yz5ufg5pywiDkfKfD8/Y8zB7t6fCXW1fOZgFhsL3
-	0+N21X1MP/A6q67/ha5PybKwauz/wgoB5FrNOpd5KQe97vtgxvbwCA1ZS9o8fsXyl4ywiMmdrQEDF
-	RaLNc21UIojt/o4dxdqLjBQ3rMBbnfTnW3fTf6hdaLJ3gmv8kJTgkeKY9uCwwp+NnERemRkyA3uJ7
-	P+db46Lg==;
+	bh=6GH4CMHxa8wqQ7foDfqjVNqI+YJLCI2tEthsMx3mSRo=; b=TyYm4rlo1EUN7anL/I8QQTplbL
+	bzI/BLLSEKg5YLMrovWbsDQWPTJwdu9xfzU6nmMeViT8J1iFVyETQKyj+W/DKYLD1+HINgDhotDeH
+	fUPN6wa1iotkusrZ5mjIFNlGulUvWHRq0zzDQXyMMurUKj2QhnV1KJCA2cz5+ZJ69OnZXteSzQOIr
+	yp65o3HecdfKTHUepZBupE5ZQaQq33B5FA2yDbI3go3W44xXCEHFu0A6yk2NBWlEl/PWjAkqBU+r/
+	deAHkjsh6tL5ERgK+wKBWBO/9TcZJ8ZslXMCdF9/ALpTxnZ6E6tyUTRE8dHBK5wDxnB3jtxbLuzhI
+	Y1Y9YNSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWV-00000007T9v-30aD;
-	Tue, 01 Dec 2026 10:55:47 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYLWM-00000007T3k-346m;
+	Tue, 01 Dec 2026 10:55:38 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWU-00000007T8u-3o8h
+	id 1xYLWJ-00000007T2L-167W
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 10:55:46 +0000
+	Tue, 01 Dec 2026 10:55:35 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 871E044358;
-	Tue,  1 Dec 2026 10:55:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733291F00919;
-	Tue,  1 Dec 2026 10:55:43 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 098F3411B8;
+	Tue,  1 Dec 2026 10:55:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1891F000C1;
+	Tue,  1 Dec 2026 10:55:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122546;
-	bh=RwhFYQSA/8ypKNIo/MzB78MmxdO/VX2J1qkaKKNjhC4=;
+	s=k20260515; t=1796122534;
+	bh=endcR5H+rs3vlwpaZPB8084aORzUIZzHqcqHDQsy3d8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ODrB1yLqJ4ZLisNwUWyuyFan7FTtI6vlci7LkjKce1gPA56Jimw7UP0hlTK4IEQ3K
-	 JVaskjuH34mg+dqJr2Jk12SpWdOnWa0vH3KaPBGabAWcW3nwQEPYYX/UiqOkKwJM9m
-	 voeULbl08RhZ/v6DZc9cje24fwwft91yMlPGvdjhryAzrl7M4lZXq0nrDU1cm8wZJN
-	 kotqoBHB9nFkPNiw7x5OXZEhIZJ2S3jH2+XEgPdwYy5SEklW4FvQc16tSgCrTJHQrg
-	 RJG0AhE36cCWMekyWn+bsnMC4Ns6yU9QL0wc/mk4X4Nd6Sma2l6qfWGeHHlIkf/kRs
-	 lDt1kEWDGixJA==
+	b=OYr/7OxW3/RaS9T8828DmpCS5jc6PuyjZK+gnMnoDYtS1w4vsEUhKpbetDPhY1qCO
+	 yTtZw3IzhcHuw+QcQcPtvKb7DcEuFuEXSZ9VliEsfzjtQk8+cRod6d5jMHY5YHFVpH
+	 y/UgntireI639IJSyZazVATZrPunhZjzRZbexUnD4cfJ+xXNKN+eV2ecrwuqb4YG3X
+	 20FHqPTYifJt07V8nrqN3lr0pWmXJ6iv4oy9ukLpo34UKHY/Miq36uuo5RBDupjtBc
+	 WJ8o8T9wIqctFk20ANOVWvG3gCO07O5n5JfRNHTJq7rv1/7fQ5c51+lp+jYnde/651
+	 2R+YSWkKf1oOw==
 From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:44 +0000
-Subject: [PATCH RESEND v2 5/8] mmc: sdhci-of-k1: Configure PHY mode
+Date: Tue, 01 Dec 2026 10:54:41 +0000
+Subject: [PATCH RESEND v2 2/8] mmc: sdhci-of-k1: Handle clock probe
+ deferral
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-07-k3-sdhci-fix-v2-5-6645f4fe6eb1@kernel.org>
+Message-Id: <20261201-07-k3-sdhci-fix-v2-2-6645f4fe6eb1@kernel.org>
 References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2246; i=dlan@kernel.org;
- h=from:subject:message-id; bh=YGxyXQVCihCbqPnJAo/N7J52g2gAjL3nk9PsjnTp6QY=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeN4ZPYil1Hn69eXWyvfSmg6I21M6YvrKk4p
- R2FiAdrM9KJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6njRsUgAAAAAAEAA5t
+X-Developer-Signature: v=1; a=openpgp-sha256; l=964; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=zBaW7xqGAwC05N1GBJ/yDlDVd6hMVu4PAnZF0n0Oz/4=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeDYHT9S1BLEVSlrH/+0USE/CQnHEAZwklSV
+ g1jFFvVesmJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6ngxsUgAAAAAAEAA5t
  YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
  maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+06sg/+IQkLiotzpze1XekBdTZqL29ye1V/LL99jFbec7C4i+iu5KgiTO65h
- 46s7UcYR4/0YRtISU86FQNDGYw5EeAQr8bdF1z6p6osJ6inaD304sIR2qvA0NyRyt8wQHajNoIj
- 1BqYsrdijbpPFobWwVDmV+Tnmx5rkaNP3RWWapebb0nF6oIQ45/yeJiiZ6/LJG4ynpoXHzZLk89
- fSjMGsPamZlan8wInFGce/Fn739/zS2An5WxCXF0oNt9kHNio5YdKIH1gUJzmemaryVnE7bojgd
- vCOMX0ZaGzUdbOxmMBiLQgB66D/JY6ZR0IInvj5r8EstQjyzhJgFRZgNWL8FQMJ5Y5QRSeCd9UT
- irPz65iRx5shOPp8blVQF+7EKXkxnORYjBC+QB4ojYdCHGsyT9bri1BW1uZyJsee8KIvS9vsPJq
- 10DAPHzhI5uOebSLnVRI16UxfqBBoFgtlohkk5NS0/JBa97MXdy9Jki8LVyyFhaFaKA2AJVAQ8i
- +mb7OE/GfnqQ1/aF+BMi6foZTb/ob2VmC0hChpm5+HaxQHrvRa6Nm9YDl9jpDfli5rEwWedMpUK
- GpT1aaVZwfFbcYcTIK7EEoPJOIJBdPhc4R0mpQ4uYMMdtYGPcMrRGc6sEU5BzqS1qbSxeeHCB9b
- +h9WeVhqJhoKV8MBh8yNGSV2xkWLbI=
+ QACgkQMarqR1lNu+2neA//c5AlO/WM8G/aOumRktqoeSnDnrKkoPw7rEuzBJ8FkCm4cG2GUAVLv
+ iTjeuxV9yMJTf2drTCharlOBXVnvVYrxkFA9sYEtXaf/yqZJv6vp4FLyrBVJlISUjoWk6XIBF2U
+ 6om3a6uN4QZpQHYGYqAtcT4Edmj9kEiIjHp0hKXufII0tIHFDa/MG8RKg04/PvxllCVwPOlhJzv
+ vIU+OznCGfHh0d9LGr+zMu41U0qut+i0sKNn/w4HLRF88vCmptwtoHWb82w1s/l7pjZNmQndATV
+ +6Y46RlUb0dak4T4NaNQ0PZTkA3kyKhUho7sovrWMe4W/yfXzi00+VCiqeq8tgW0LJgTkMTNOfc
+ 7k4FFqb9o+i7UdM9T5aqCObzdbiDTgj9DZLlj4pVPfA+H0aGqeTlaV3o9W/5rP+fr1CHA83+MU2
+ h3dhPpYymmylu5LfcqpeXti3ZRNosJRK+e7dLQ7QyUrx72n5pM5+w8pgQFRQjw43eRoTvs/BOYx
+ 1n61Xq49gSdQyZEwEQZ91wo1iXxMbG+RB3PU3T5XM/LO2pjYpBMLGG80uQ3q7Y2st3yEdkFqkIh
+ hcoEDGRSvfOo/pELMGUOkPfA5QtejxZmCJawqyhbGLXzhUNwI9hsm3ind15MM4VtuXZfCrpC7Va
+ 0dDZCu1etRvn965+bIdhzh7aQ7gwe8=
 X-Developer-Key: i=dlan@kernel.org; a=openpgp;
  fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -92,59 +93,33 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Long Wan <long.wan@linux.spacemit.com>
+Propagate the error code when clock subsystem isn't ready, so
+it will fallback to proper probe deferral mechanism.
 
-Apply PHY configuration only for eMMC hosts which enable PHY function mode,
-and configure drive strength and bias. While for SD/SDIO hosts mode, bypass
-the PHY mode and select TX internal clock instead.
-
-Fixes: f87b273e4b6d ("mmc: sdhci-of-k1: enable essential clock infrastructure for SD operation")
-Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
+Fixes: e5502d15b0f3 ("mmc: sdhci-of-k1: add support for SpacemiT K1 SoC")
 Signed-off-by: Yixun Lan <dlan@kernel.org>
 ---
- drivers/mmc/host/sdhci-of-k1.c | 24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ drivers/mmc/host/sdhci-of-k1.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 5fb4692b58cd..01bc0f4bd6de 100644
+index 9596d79fa97f..68b9958f8683 100644
 --- a/drivers/mmc/host/sdhci-of-k1.c
 +++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -169,21 +169,25 @@ static void spacemit_sdhci_reset(struct sdhci_host *host, u8 mask)
- 	if (mask != SDHCI_RESET_ALL)
- 		return;
+@@ -445,11 +445,11 @@ static inline int spacemit_sdhci_get_clocks(struct device *dev,
  
--	spacemit_sdhci_setbits(host, SDHC_PHY_FUNC_EN | SDHC_PHY_PLL_LOCK,
--			       SPACEMIT_SDHC_PHY_CTRL_REG);
-+	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
-+		/* SD/SDIO: bypass PHY, use TX internal clock */
-+		spacemit_sdhci_setbits(host, SDHC_TX_INT_CLK_SEL, SPACEMIT_SDHC_TX_CFG_REG);
-+
-+		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
-+				       SPACEMIT_SDHC_OP_EXT_REG);
-+	} else {
-+		/* eMMC: use PHY function mode */
-+		spacemit_sdhci_setbits(host, SDHC_PHY_FUNC_EN | SDHC_PHY_PLL_LOCK,
-+				       SPACEMIT_SDHC_PHY_CTRL_REG);
+ 	sdhst->clk_core = devm_clk_get_enabled(dev, "core");
+ 	if (IS_ERR(sdhst->clk_core))
+-		return -EINVAL;
++		return PTR_ERR(sdhst->clk_core);
  
--	spacemit_sdhci_clrsetbits(host, SDHC_PHY_DRIVE_SEL,
--				  SDHC_RX_BIAS_CTRL | FIELD_PREP(SDHC_PHY_DRIVE_SEL, 4),
--				  SPACEMIT_SDHC_PHY_PADCFG_REG);
-+		spacemit_sdhci_clrsetbits(host, SDHC_PHY_DRIVE_SEL,
-+					  SDHC_RX_BIAS_CTRL | FIELD_PREP(SDHC_PHY_DRIVE_SEL, 4),
-+					  SPACEMIT_SDHC_PHY_PADCFG_REG);
+ 	sdhst->clk_io = devm_clk_get_enabled(dev, "io");
+ 	if (IS_ERR(sdhst->clk_io))
+-		return -EINVAL;
++		return PTR_ERR(sdhst->clk_io);
  
--	if (!(host->mmc->caps2 & MMC_CAP2_NO_MMC))
- 		spacemit_sdhci_setbits(host, SDHC_MMC_CARD_MODE, SPACEMIT_SDHC_MMC_CTRL_REG);
-+	}
+ 	pltfm_host->clk = sdhst->clk_io;
  
- 	spacemit_sdhci_setbits(host, SDHC_GEN_PAD_CLK_ON, SPACEMIT_SDHC_LEGACY_CTRL_REG);
--
--	if (host->mmc->caps2 & MMC_CAP2_NO_MMC)
--		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
--				       SPACEMIT_SDHC_OP_EXT_REG);
- }
- 
- static void spacemit_sdhci_set_uhs_signaling(struct sdhci_host *host, unsigned int timing)
 
 -- 
 2.56.0
