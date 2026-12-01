@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E45606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 04:25:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE322606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 04:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gvbdHfAG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXNqXvo/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wOXqBpbN;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0yEW3oj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,35 +14,35 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zhFEoXxHQmdRPWxrPMPqVXO+JGcD9xYRguGqwms43V4=; b=gvbdHfAGG7ulUR1lYB/zncU7Xp
-	mtXo+a7W4dlaSdgCcnIfM2uSuyasw50/GWb63SSIYB93/6Indu0rtXCCTw08V1Win1zxxQ8mDrnzq
-	d2IejMnQDmF/IR3XQfg3p8z13uNHUeyXWCf1IyI2goKmVPAaiUNYpCHfuD5kLh8JjL9MjE/ZmeaDS
-	7bcoeXmmqLdTGgF8Vkh2tEI+p9ZWVEi8JWiqXc0Q7d+SEHngld0hETt4rliTg302aFcOz/m4eLszM
-	siBJkGFcb5nsWvvtrV4bbFw2ZJyZUmMrE73NFjMJYn/QDcoX/8A864VTRzYCFYO5jmk/aqhlQNGm/
-	OnZkxoZQ==;
+	bh=2MLdzECb+ggthbgnjwvAPAEE9nrv9MlfWueRPziLsI0=; b=wOXqBpbNqp4KK8vV0xxiakl1Or
+	mUxRAhBCl4fjSvSsKO1P+LEBiqSzpbFyyrXoK6aj0zh/F2GBnEl5WDftyQf307nYJ1GOqI7E8UZKT
+	9ZIDvcXwMdwm4/8I2bnze2gHsvuQAjkwBFwMibsE5mVtBCS0n6syXP9IcMTfKHqtleYEv1sTiKmRa
+	AYdkrItBJKHrwPhVHUbPcdNcKjJ30iaGW3Zt//1/TmdW1DSpm2ru4lXCrjzHwsK1BgMjNwdMlBzxU
+	jElucuKezb1pT663fPMMr7uwNSCsHrbyP+jDM3Hx7SGbXDTQx6myYOM/KVv41rA2gP1Sv0pr3es/f
+	AwmGeWKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFQO-00000006Y6b-3sUF;
-	Tue, 01 Dec 2026 04:25:04 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYFQe-00000006YK2-13TF;
+	Tue, 01 Dec 2026 04:25:20 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFQI-00000006XzF-199W;
-	Tue, 01 Dec 2026 04:24:59 +0000
+	id 1xYFQY-00000006YFi-323i;
+	Tue, 01 Dec 2026 04:25:14 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AE569611F6;
-	Tue,  1 Dec 2026 04:24:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E9C1F00927;
-	Tue,  1 Dec 2026 04:24:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6D3CF43254;
+	Tue,  1 Dec 2026 04:25:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659C31F00919;
+	Tue,  1 Dec 2026 04:25:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099097;
-	bh=02EoNYzm02/bgARBBVzIhOL2s122D3CcCKO90ckJYg4=;
+	s=k20260515; t=1796099114;
+	bh=2ouiGm+zvfQIZ2MpKrn4zCCLYDp9tm6tnMppipcPWs8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FXNqXvo/sakV6sB/viRSH4HiRzimUgzet5eqUcgFPr4W1NurDzbfCsqXzsutIQTH+
-	 cljn26KVD4RmJS5dy4klPzOGJT2Tui6ggC0NAQTRwfI35neCh2iqvdO2uOFx8o1/Wq
-	 xhEPB4TJnhaitZDcfTGF/GQ7T9K4W0t5QoWJoYMdB9sohxS20DSO153BUJ661FFqvZ
-	 5vmXAuXwMUnraYp1jGTYjGHce7eGwG2UUcm3WQ8M6D1VxrTRKRoprQnTPkNEzvxrzY
-	 co/IhiAMQR0NwZiuRnyQ1mU4b3HkSJj65rrdCgpwQwfHu7BShoxuVlL8GvL4+k1UVr
-	 XhoqCuHVDcJCw==
+	b=L0yEW3ojb5fT/szF2ouDrejz9MhnrJdrPNLwOL/mpGprrMjgqxsUOu2c9KF+GBX6t
+	 s7O+kpgqhxVTYBMrbBORgibRQlLQ67nt24z51Mnr0h10YkevWLLGFSIN5Ieg4MWAnC
+	 fmF+N4Ba2OWv4FqmH7J8jWua8qQJB8juvJCaffBpuJmwVP9F2Rysg5JFXizyPc+Ngn
+	 td5muxMmgZzRJuk7AlyqgK5KnT6/H/0/i9B5E2lpB+Qt9o2d97DMBzAdZucqwj+QYK
+	 p3IOp98dgQuy0xastn69yu6dzkd8krj+z+4/k9+AgeJPWUnQT6gsA8CRWwpk1ge/NV
+	 S0LhfN6bPGmrQ==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -75,9 +75,9 @@ Cc: rostedt@goodmis.org,
 	ojeda@kernel.org,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v3 09/22] arm64: Mark the preempt count helpers notrace
-Date: Mon, 30 Nov 2026 20:21:48 -0800
-Message-ID: <20261201042201.3199928-10-song@kernel.org>
+Subject: [PATCH v3 10/22] powerpc, csky, mips, sh: Mark the accessors behind current notrace
+Date: Mon, 30 Nov 2026 20:21:49 -0800
+Message-ID: <20261201042201.3199928-11-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
 References: <20261201042201.3199928-1-song@kernel.org>
@@ -102,76 +102,79 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ftrace_test_recursion_trylock() reads preempt_count() to find the
-current context, and preempt_disable_notrace() and
-preempt_enable_notrace() use __preempt_count_add(),
-__preempt_count_sub(), __preempt_count_dec_and_test() and
-should_resched(). On arm64 these are plain inline functions. If the
-compiler emits one of them out of line, that copy is untraced only
-because inline implies notrace, and tracing it would recurse before the
-recursion check takes effect.
+ftrace_test_recursion_trylock() reads current->trace_recursion before
+it knows whether it is safe to trace, so reading current must never be
+a traced call. On powerpc, get_current() is a plain inline function. On
+csky, mips and sh, current comes from the generic get_current(), which
+calls current_thread_info(), and current_thread_info() is a plain inline
+function. An out-of-line copy of any of these is untraced only because
+inline implies notrace.
 
-Mark them, and preempt_count_set(), notrace explicitly. The x86 and
-generic versions are __always_inline. No functional change.
+Mark them notrace explicitly. On the other architectures that support
+the function tracer, get_current() is already __always_inline. No
+functional change.
 
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- arch/arm64/include/asm/preempt.h | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ arch/csky/include/asm/thread_info.h | 2 +-
+ arch/mips/include/asm/thread_info.h | 2 +-
+ arch/powerpc/include/asm/current.h  | 2 +-
+ arch/sh/include/asm/thread_info.h   | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/include/asm/preempt.h b/arch/arm64/include/asm/preempt.h
-index 75a592b7f47f..d371e09c1521 100644
---- a/arch/arm64/include/asm/preempt.h
-+++ b/arch/arm64/include/asm/preempt.h
-@@ -7,12 +7,12 @@
- #define PREEMPT_NEED_RESCHED	BIT(32)
- #define PREEMPT_ENABLED	(PREEMPT_NEED_RESCHED)
+diff --git a/arch/csky/include/asm/thread_info.h b/arch/csky/include/asm/thread_info.h
+index fdd4f8ad45ac..d39498883c9a 100644
+--- a/arch/csky/include/asm/thread_info.h
++++ b/arch/csky/include/asm/thread_info.h
+@@ -42,7 +42,7 @@ struct thread_info {
+ #define thread_saved_lr(tsk) \
+ 	((unsigned long)(((struct switch_stack *)(tsk->thread.sp))->r15))
  
--static inline int preempt_count(void)
-+static inline int notrace preempt_count(void)
+-static inline struct thread_info *current_thread_info(void)
++static inline notrace struct thread_info *current_thread_info(void)
  {
- 	return READ_ONCE(current_thread_info()->preempt.count);
+ 	unsigned long sp;
+ 
+diff --git a/arch/mips/include/asm/thread_info.h b/arch/mips/include/asm/thread_info.h
+index 2707dad260dd..4d531efd89ec 100644
+--- a/arch/mips/include/asm/thread_info.h
++++ b/arch/mips/include/asm/thread_info.h
+@@ -64,7 +64,7 @@ extern struct thread_info *__current_thread_info;
+ register struct thread_info *__current_thread_info __asm__("$28");
+ #endif
+ 
+-static inline struct thread_info *current_thread_info(void)
++static inline notrace struct thread_info *current_thread_info(void)
+ {
+ 	return __current_thread_info;
  }
+diff --git a/arch/powerpc/include/asm/current.h b/arch/powerpc/include/asm/current.h
+index bbfb94800415..9663d3737d5c 100644
+--- a/arch/powerpc/include/asm/current.h
++++ b/arch/powerpc/include/asm/current.h
+@@ -12,7 +12,7 @@ struct task_struct;
+ #include <linux/stddef.h>
+ #include <asm/paca.h>
  
--static inline void preempt_count_set(u64 pc)
-+static inline void notrace preempt_count_set(u64 pc)
+-static inline struct task_struct *get_current(void)
++static inline notrace struct task_struct *get_current(void)
  {
- 	/* Preserve existing value of PREEMPT_NEED_RESCHED */
- 	WRITE_ONCE(current_thread_info()->preempt.count, pc);
-@@ -41,14 +41,14 @@ static inline bool test_preempt_need_resched(void)
- 	return !current_thread_info()->preempt.need_resched;
- }
+ 	struct task_struct *task;
  
--static inline void __preempt_count_add(int val)
-+static inline void notrace __preempt_count_add(int val)
- {
- 	u32 pc = READ_ONCE(current_thread_info()->preempt.count);
- 	pc += val;
- 	WRITE_ONCE(current_thread_info()->preempt.count, pc);
- }
+diff --git a/arch/sh/include/asm/thread_info.h b/arch/sh/include/asm/thread_info.h
+index 471db5173036..9e1ccdd70a7d 100644
+--- a/arch/sh/include/asm/thread_info.h
++++ b/arch/sh/include/asm/thread_info.h
+@@ -63,7 +63,7 @@ struct thread_info {
+ register unsigned long current_stack_pointer asm("r15") __used;
  
--static inline void __preempt_count_sub(int val)
-+static inline void notrace __preempt_count_sub(int val)
+ /* how to get the thread information struct from C */
+-static inline struct thread_info *current_thread_info(void)
++static inline notrace struct thread_info *current_thread_info(void)
  {
- 	u32 pc = READ_ONCE(current_thread_info()->preempt.count);
- 	pc -= val;
-@@ -75,13 +75,13 @@ static inline int __preempt_count_sub_return(int val)
- 	return pc;
- }
- 
--static inline bool should_resched(int preempt_offset)
-+static inline bool notrace should_resched(int preempt_offset)
- {
- 	u64 pc = READ_ONCE(current_thread_info()->preempt_count);
- 	return unlikely(pc == preempt_offset);
- }
- 
--static inline bool __preempt_count_dec_and_test(void)
-+static inline bool notrace __preempt_count_dec_and_test(void)
- {
- 	/*
- 	 * We must load the combined 'preempt_count' after decrementing
+ 	struct thread_info *ti;
+ #if defined(CONFIG_CPU_HAS_SR_RB)
 -- 
 2.53.1-Meta
 
