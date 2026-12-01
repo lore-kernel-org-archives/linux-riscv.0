@@ -2,89 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C016B606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 11:28:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FA3606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 11:29:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SzHFyjZK;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=NAESA-Selector1 header.b=j5nCoE+v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yo9bBxTi;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=MxPVyZ6Q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hRWyxmPz1yZLkrhlaie51mmo1/utTaCor8MqRs2M5VU=; b=SzHFyjZKJGMTs5BH+GgBdn81kp
-	BVIGHqgUWBvNIeUeH+gagQJyumiXXU7e605WWE8gH804aaTrAl6Es6+eiLj05ePn3b8yiuTRUHDqv
-	PcsuEgm6u4X8PvFQLFPnNKnGTg/vom9kT4KsTW2uZszG0Uq7OPWgJENPlRWjQW7Xm8nY16LQzvSI+
-	gnuEgUAVDQrw33rWnLUcdOHx/oAgNyu5fRv7Y3xiRFjVBQNpXs+3+Elfn92LGDcT8l3QV8DDqpFMu
-	9sjH/3THYj/qJPYRUCq06dF5rEoYarENMoo35Z9OPXA5Xv9vUHjCJMXOCQVbXOx0QunlW3GzNALtF
-	JchJh+xQ==;
+	bh=JJ25XNNfQcm4H84tJoAvo/JvkuyqPvpmIM5Gy/l+Xm8=; b=yo9bBxTiwDLivFbK+yFxGeH5xS
+	dSEpjkHHyfgA0Rct0Xgbhvqr3rLRcnFTriORL3/KemBKcWelt2znaI5z+pNmyck2q6C+io5XixaLZ
+	aa+LGMW6bdC8d8G5rHeMWbDW841Icl9dVZE5HHGMYQbj65sCQXAbPcmM9vhZzOXnWQT9IDNfgf7if
+	XDTv3eG94vV7KBN/8gtAIblLKvpp9UifR0OZMpm6jJKS5IU7iMs1ZU+fZNpT6nRfkLtcrdHjfGNbd
+	y6b14F900AQQLuJJKI8/j0O/hDcJGT/djSOwwag4UG3iIIoDolcmBwQKV/7h/meXY4xQ2gYei76Dp
+	+HLxSTrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYM1i-00000007aHa-0FVJ;
-	Tue, 01 Dec 2026 11:28:02 +0000
-Received: from naesa04.arrow.com ([216.150.161.24])
+	id 1xYM34-00000007asi-0b7S;
+	Tue, 01 Dec 2026 11:29:26 +0000
+Received: from todd.t-8ch.de ([159.69.126.157])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYM0i-00000007ZWl-0zcn
+	id 1xYM2G-00000007aSj-1U8G
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 11:27:22 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=einfochips.com; i=@einfochips.com; l=7462; q=dns/txt;
-  s=NAESA-Selector1; t=1796124420; x=1827660420;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=MYLv2KNNEGvdW73twnv18jAwm3V0MjlYz21I8ePf4sA=;
-  b=j5nCoE+vdyESgfkgqyMSsxocXgh1X+btuIfRbV8s1sx0Qr5nnYNMSBeh
-   jfAPFh2M7xJrgSoG9ykh7tygwp6NpeR8CUU+vj7MVs0xRL0I+aWtAza6w
-   7XmwqGAInHyQIIAkmwNUOuaFYB5v2oG5wBA77Jw7RxpvcDVERxBidf+hJ
-   pq7CUw89K8ei9XSnX1RqLdjcO0ERkTsD5qVRAKX55webivZaFDGbD7mhS
-   SOZnVp5kNBXfgDQXxWA1h7Z0cJXVDgEkSUXosehXTruOL0oxTif5KDECm
-   P3LCEuzKig/vS/6xZ2nblnwuQIzUlgFMjCatG8t9NxK9zCIscujnYEkGs
-   Q==;
-X-CSE-ConnectionGUID: Rix15H+FRSq/sDFNOwe/xA==
-X-CSE-MsgGUID: cYu/34r2TD2AiapDHUd7hg==
-X-IronPort-AV: E=Sophos;i="6.27,244,1787032800"; 
-   d="scan'208";a="129285214"
-Received: from unknown (HELO eicahmirelay01.einfochips.com) ([10.100.49.50])
-  by naesa04out.arrow.com with ESMTP; 01 Dec 2026 04:26:49 -0700
-Received: from AHMCPU1888.localdomain ([172.25.5.100]) by eicahmirelay01.einfochips.com with Microsoft SMTPSVC(10.0.20348.1);
-	 Tue, 1 Dec 2026 16:56:41 +0530
-From: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Mervyn Pretorius <mervynpretorius.oss@gmail.com>,
-	linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	Min Lin <linmin@eswincomputing.com>
-Cc: Yulin Lu <luyulin@eswincomputing.com>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Darshan Prajapati <darshan.prajapati@einfochips.com>,
-	Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>,
-	Pritesh Patel <pritesh.patel@einfochips.com>
-Subject: [PATCH v6 6/7] riscv: dts: eswin: add I2C controller support
-Date: Tue,  1 Dec 2026 16:56:40 +0530
-Message-Id: <20261201112641.493136-7-pinkesh.vaghela@einfochips.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
-References: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
+	Tue, 01 Dec 2026 11:28:57 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1796124507;
+	bh=ZrNlMSLpWkzivb6KS2HylQCSsGRr4/FbVlqqllpZDAM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=MxPVyZ6QD5gMb93RtLY7Cg4aPBHoDGcLFaMU3LBp0kfPqB4e5YPAZnv4V+wIbYk3w
+	 r0VatawW7B2MFoJmcm9w5tN9KEuexOwSoOqys8a+62EfMPw0eO/9hHjbn4SK75DAeX
+	 u6T9T+x3kZ1lAuGczczOXwZUTm06yzAhHR6PnfOA=
+Date: Tue, 1 Dec 2026 12:28:27 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: Fang Xieyan <fangxy@xiaopeng.com>
+Cc: Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, x86@kernel.org, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Arnd Bergmann <arnd@arndb.de>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-arch@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 1/5] vdso: Provide a sanitized subset of UAPI types
+Message-ID: <19a9e94d-0ff4-4461-b3e9-e5b40ef03ceb@message-id.t-8ch.de>
+References: <20261201102410.44071-1-fangxy@xiaopeng.com>
+ <20261201102410.44071-2-fangxy@xiaopeng.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginalArrivalTime: 01 Dec 2026 11:26:41.0735 (UTC) FILETIME=[D69F5570:01DD8186]
+Content-Disposition: inline
+In-Reply-To: <20261201102410.44071-2-fangxy@xiaopeng.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_032700_426748_F02B51CC 
-X-CRM114-Status: UNSURE (   7.40  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261201_032836_862359_D79FA98F 
+X-CRM114-Status: GOOD (  29.10  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,290 +71,115 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Pritesh Patel <pritesh.patel@einfochips.com>
+On 2026-12-01 18:24:06+0800, Fang Xieyan wrote:
+(...)
 
-Add I2C nodes for EIC7700 SoC.
-Also add nodes for corresponding slave devices in dts file and
-enable them for HiFive Premier P550 board
+> ---
+> The new header has no users yet, so this patch alone cannot affect any
+> build; the x86_64 and arm64 builds in this series verify the consumers.
+> A clang -fsyntax-only sparc64 probe that mirrors the include sequence of
+> arch/sparc/vdso/vclock_gettime.c (<linux/compiler.h>, <linux/types.h>,
+> <vdso/types.h>) compiles cleanly; hardcoding __kernel_suseconds_t as
+> long instead fails there with the expected 'long' vs 'int' typedef
+> conflict, which is why the type is not mirrored.
+> The __kernel_long_t guard is inert in the current tree: no vDSO build
+> installs an override (the x86 x32 vDSO objects are objcopy'd from the
+> -m64 ones, and no vDSO .cmd file in the x86 or i386 object trees uses
+> -mx32, while under __KERNEL__ the x86 uapi posix_types layer is not
+> visible), so it only preserves the UAPI convention for a future
+> override.
+> checkpatch --strict reports 0 errors (the new-typedef and _Bool
+> CamelCase warnings are inherent false positives for a types header).
+> 
+>  include/vdso/types.h | 109 +++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 109 insertions(+)
+>  create mode 100644 include/vdso/types.h
+> 
+> diff --git a/include/vdso/types.h b/include/vdso/types.h
+> new file mode 100644
+> index 000000000000..9afaaf22688e
+> --- /dev/null
+> +++ b/include/vdso/types.h
+> @@ -0,0 +1,109 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +#ifndef _VDSO_TYPES_H
+> +#define _VDSO_TYPES_H
+> +
+> +#ifndef __ASSEMBLER__
+> +
+> +/*
+> + * Sanitized subset of the UAPI types for vDSO code.
+> + *
+> + * The definitions below mirror the UAPI integer and time types
+> + * (asm-generic/int-ll64.h, asm-generic/posix_types.h and the clock IDs
+> + * from linux/time.h) plus the plain u8..u64 aliases and bool from the
+> + * kernel-internal type headers, but they are provided here without
+> + * including any of those headers: when building the kernel, those
+> + * headers resolve to the kernel-internal include/linux and
+> + * include/asm-generic variants, which vDSO code must not depend on.
 
-Signed-off-by: Pritesh Patel <pritesh.patel@einfochips.com>
-Signed-off-by: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
----
- .../dts/eswin/eic7700-hifive-premier-p550.dts |  52 +++++
- arch/riscv/boot/dts/eswin/eic7700.dtsi        | 180 ++++++++++++++++++
- 2 files changed, 232 insertions(+)
+I am really not a fan of all the duplication.
+It would be much nicer if we can avoid pulling in the non-UAPI headers
+when building the vDSO. (And have a compile-time check enforcing this)
+Also this current version still defers some important questions to the
+future without any hints on how they would be resolved.
 
-diff --git a/arch/riscv/boot/dts/eswin/eic7700-hifive-premier-p550.dts b/arch/riscv/boot/dts/eswin/eic7700-hifive-premier-p550.dts
-index fd005b6b5e09..037802281393 100644
---- a/arch/riscv/boot/dts/eswin/eic7700-hifive-premier-p550.dts
-+++ b/arch/riscv/boot/dts/eswin/eic7700-hifive-premier-p550.dts
-@@ -40,6 +40,58 @@ vcc_1v8: regulator-vcc1v8 {
- 	};
- };
- 
-+&aon_i2c0 {
-+	status = "okay";
-+
-+	eeprom@50 {
-+		compatible = "atmel,24c02";
-+		reg = <0x50>;
-+	};
-+};
-+
-+&aon_i2c1 {
-+	status = "okay";
-+
-+	adc@10 {
-+		compatible = "microchip,pac1934";
-+		reg = <0x10>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		channel@1 {
-+			reg = <0x1>;
-+			shunt-resistor-micro-ohms = <1000>;
-+			label = "VDD_SOM";
-+		};
-+
-+		channel@2 {
-+			reg = <0x2>;
-+			shunt-resistor-micro-ohms = <1000>;
-+			label = "VDD_SOC";
-+		};
-+
-+		channel@3 {
-+			reg = <0x3>;
-+			shunt-resistor-micro-ohms = <1000>;
-+			label = "VDD_CPU";
-+		};
-+
-+		channel@4 {
-+			reg = <0x4>;
-+			shunt-resistor-micro-ohms = <1000>;
-+			label = "VDD_LPDDR";
-+		};
-+	};
-+
-+	power-sensor@44 {
-+		compatible = "ti,ina226";
-+		reg = <0x44>;
-+		#io-channel-cells = <1>;
-+		label = "sys_power";
-+		shunt-resistor = <1000>;
-+	};
-+};
-+
- &gpio84_pins {
- 	bias-disable;
- 	input-disable;
-diff --git a/arch/riscv/boot/dts/eswin/eic7700.dtsi b/arch/riscv/boot/dts/eswin/eic7700.dtsi
-index 4ebffe52a34f..a1575d1ef226 100644
---- a/arch/riscv/boot/dts/eswin/eic7700.dtsi
-+++ b/arch/riscv/boot/dts/eswin/eic7700.dtsi
-@@ -315,6 +315,156 @@ uart4: serial@50940000 {
- 			status = "disabled";
- 		};
- 
-+		i2c0: i2c@50950000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x50950000 0x0 0x8000>;
-+			interrupts = <105>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C0_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c0_pins>;
-+			resets = <&reset EIC7700_RESET_I2C0>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c1: i2c@50960000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x50960000 0x0 0x8000>;
-+			interrupts = <106>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C1_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c1_pins>;
-+			resets = <&reset EIC7700_RESET_I2C1>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c2: i2c@50970000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x50970000 0x0 0x8000>;
-+			interrupts = <107>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C2_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c2_pins>;
-+			resets = <&reset EIC7700_RESET_I2C2>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c3: i2c@50980000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x50980000 0x0 0x8000>;
-+			interrupts = <108>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C3_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c3_pins>;
-+			resets = <&reset EIC7700_RESET_I2C3>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c4: i2c@50990000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x50990000 0x0 0x8000>;
-+			interrupts = <109>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C4_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c4_pins>;
-+			resets = <&reset EIC7700_RESET_I2C4>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c5: i2c@509a0000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x509a0000 0x0 0x8000>;
-+			interrupts = <110>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C5_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c5_pins>;
-+			resets = <&reset EIC7700_RESET_I2C5>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c6: i2c@509b0000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x509b0000 0x0 0x8000>;
-+			interrupts = <111>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C6_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c6_pins>;
-+			resets = <&reset EIC7700_RESET_I2C6>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c7: i2c@509c0000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x509c0000 0x0 0x8000>;
-+			interrupts = <112>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C7_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c7_pins>;
-+			resets = <&reset EIC7700_RESET_I2C7>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c8: i2c@509d0000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x509d0000 0x0 0x8000>;
-+			interrupts = <113>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C8_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c8_pins>;
-+			resets = <&reset EIC7700_RESET_I2C8>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c9: i2c@509e0000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x509e0000 0x0 0x8000>;
-+			interrupts = <114>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C9_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c9_pins>;
-+			resets = <&reset EIC7700_RESET_I2C9>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
- 		gpio@51600000 {
- 			compatible = "snps,dw-apb-gpio";
- 			reg = <0x0 0x51600000 0x0 0x80>;
-@@ -379,6 +529,36 @@ reset: reset-controller@51828300 {
- 			reg = <0x0 0x51828300 0x0 0x200>;
- 			#reset-cells = <1>;
- 		};
-+
-+		aon_i2c0: i2c@51830000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x51830000 0x0 0x8000>;
-+			interrupts = <290>;
-+			clocks = <&clk EIC7700_CLK_GATE_AON_I2C0_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c10_pins>;
-+			resets = <&reset EIC7700_RESET_ANO0>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		aon_i2c1: i2c@51838000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x51838000 0x0 0x8000>;
-+			interrupts = <291>;
-+			clocks = <&clk EIC7700_CLK_GATE_AON_I2C1_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c11_pins>;
-+			resets = <&reset EIC7700_RESET_ANO1>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
- 	};
- };
- 
--- 
-2.34.1
+Maybe you could start by chipping away on the header dependency chains
+pulling in kernel headers from the vDSO builds. These will need to go
+away in any case. And when they are gone the problem will have become
+simpler and easier to discuss.
 
+The same goes for the usage of UAPI types over kernel types:
+size_t -> __kernel_size_t, clockid_t -> __kernel_clockid_t, etc.
+
+> + *
+> + * The time structs (struct __kernel_timespec, struct __kernel_old_timeval
+> + * and struct timezone) are not mirrored here: the vDSO build still pulls
+> + * in the UAPI time headers through other kernel headers, so defining them
+> + * here would conflict. They continue to come from the UAPI headers until
+> + * those remaining dependencies are isolated.
+> + *
+> + * Keep this header self-contained and in sync with the UAPI ABI.
+> + */
+
+(...)
+
+> +typedef int __kernel_clockid_t;
+> +typedef __kernel_clockid_t clockid_t;
+
+While we are at it, the vDSO should just use __kernel_clockid_t instead
+of clockid_t.
+
+> +
+> +typedef long long __kernel_time64_t;
+> +
+> +/*
+> + * Mirror the generic UAPI definitions, which derive from
+> + * __kernel_long_t. That type is architecture overridable in the UAPI,
+> + * where a macro sentinel guards it so that an architecture can define
+> + * the type ahead of the generic one, as x86 does for x32. The same
+> + * guard is kept here, although no vDSO build overrides the type today.
+
+So this type is broken on x32 now? I am aware that we don't really build the
+x32 anyways and x32 is on its way out. But this is a very brittle pattern.
+
+> + * __kernel_old_time_t simply follows __kernel_long_t; the UAPI has no
+> + * separate override for it. __kernel_suseconds_t is deliberately not
+> + * mirrored: no vDSO code refers to the type name, it only appears
+> + * inside struct __kernel_old_timeval, which still comes from the UAPI
+> + * headers (sparc64 overrides it with 'int').
+
+What is the longterm plan here?
+
+
+(...)
 
 _______________________________________________
 linux-riscv mailing list
