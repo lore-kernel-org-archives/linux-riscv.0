@@ -2,105 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F3E606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 22:28:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218A3606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 23:13:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rt3MnRrz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XdhzMbyS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=07XT1I3a;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFQDjrKM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3uHBHBMDAHbFRXkzRHORCWYPLyDy/sGuNEeWfocqTwc=; b=Rt3MnRrzKTz7gHcPyHZvdT/3Cs
-	P04cacCuxn3pCW62W0N1691+VqJkbODsLkXWzmcMK3J3NQJMKcIPH3eanWzHK7psCvyTQEULGbb2c
-	qIK2zcXqpUWkmBARks9TbpLjBojfLIsmtBv2dYxbjLbZP+EhRESxhC6E7TMzbmCjQYL/XBn0eFwh7
-	+tyiq24OppMjhsBBkmntbwLaBRyGWoDxWFIk8CkeRkkL13+sm2APjWquF6OTmZTxNEmW325b6bMY+
-	KKg1ixtDl7xrJLEHFM8bn0NE9LoTjeiLCCdvpvlIYC7oAJfuUe/7umVgaosgku+wAWR9/OSl4i+cM
-	bnjK7X2Q==;
+	bh=JMpRoJ6Dyq8iw8dKNzUlpWtF4SEx6Q1G1Z4I70lj4qw=; b=07XT1I3aAtFmtMLmTXNPy2QQNr
+	AvTo94lO6+RN3XefoFNogYEDleEwT8sKQocQwjnM9Tsh0m7gblhrZojceFnMzMyseCbHsHbwj2hbu
+	GWv4EsCA+UFk7ZZF+nnqv/0chkkEe+3hIu1sOTP8cOJvaWxH6qS4eUPsWZX8jGYEFbGJuFQkwTTVL
+	3/4Ggc9zD8uimnVQkrb2aiHFpndF6UrGTW7dDzs0QebSCHYicIwsmo7ITAUk805CqfncFDfTTqwrb
+	7J61Z+e3oFuIqrOP5qmlmiDj7HdGTVH6DjizKomHe/aDZHUEH+mIgI/2QgI8pnRS0LFW2hz3SdA10
+	9kQc0cxw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYWKK-00000009YVF-48WD;
-	Tue, 01 Dec 2026 22:27:57 +0000
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+	id 1xYX2X-00000009csQ-3r0N;
+	Tue, 01 Dec 2026 23:13:37 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYWKI-00000009YTK-1Cax
+	id 1xYX2X-00000009crt-0M6U
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 22:27:55 +0000
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so10353183f8f.1
-        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 14:27:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796164072; x=1796768872; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wbj5JqWWV4jdn+f1XdTY4XISElhgx/9zPO0xmRUXTuw=;
-        b=XdhzMbySWEBq05J7i2jaEG3vZ36zpQ6OjObJOhtXb4z/xAXchSBAIdxXpgF5iOAK1y
-         r4Dmhi0AY2bwIydkGXzBgO502oANbzfiywEz5qdP2LWpJ+oWNJK1TA3gRwW8EFwy4uaN
-         /KADacnEjqJvx7STJ6mtzPV+8etMTrKmT7EIGxFG9PBcGNa8IEQokHs4NgdsmRsQkbMp
-         I2kvvIFl4Eb9ckuSSeLRcfH+Ws8ReZUzmHRVDCf+6MFT/EJ14VdykKbWp80hppn8prY3
-         X4NyWa3CIZUU4tMzzG2yTnGFDeBfoOCaUzrj+8eF6nsB15C/tnMnD/Z4B+AlR/OuWaC4
-         pEGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796164072; x=1796768872;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wbj5JqWWV4jdn+f1XdTY4XISElhgx/9zPO0xmRUXTuw=;
-        b=iOXVnPVsh9Ghi0ZyS84CvThuYv1u1paI2uPX13KDCSOQQG6OuWW56O0346OdZvU2SC
-         8DEctR76mqp23RdorNZTDbq49ehAoAfto4R8dLMN7LlpLtk0IpKiXkXbzhQ8jzv6klfw
-         Xch6CJzjZiDlcnp0cvL5mlx0n7l+6jAZYE40eVkBWYztCK5awWvyPvKza2nWuorx96MP
-         q8LQQcjzq47ner74ErfOD9nBSy+gS3dx6VTPj7AqLvZIKbHSwigBkmSnNNfIemvoiURB
-         iMVGTfR0alNBJbV1Doj+WHZEzkOyqsYUYto3HCLvXS3wqg/aIMRDwdU0pPdueAZz2KDm
-         Tu3A==
-X-Forwarded-Encrypted: i=1; AL+hErHEzvYARwZ/pTGpcWN4jjSfUHL06YpEWIJJgALWoJa3/iP67qCVdBI9NOEvfXhaEcbnBGTIzvwNW1karA==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9EXNO69VtINB7NlQJM/e3CnS17TbjJsvQ3un06cNAhIGMqHfJj
-	0wUs9L2M8FiNNrKsTPUXUOjnlzDMovxWbCAVH+ZD57H+w2pNV/TPYkbM
-X-Gm-Gg: AZFdTZfZzvCgnKH+PRBDsRAV7qBSCbTQoqZzRcmSaf+pz0DGIef6goL6c38hYuEfdDx
-	zv5vWG12/28rzM2NW5gB0HIqlPk8pc5bit7iRMNczBUVCl35zFmFZdgG9kHEKozO8e8F3C8Gc94
-	7zNAVSUrmAzlV66WFPn7TPLaHONuo32tijBFBcQ9J81APgh9V6unT/X84EIhK6+5pjX5eDwRwus
-	8uWCuWv0yrVXt4ofw+Pp/HhAifUZ+P/y5fvnWs7xVzHfPvokj68KSeF78ZS/YxmUGxaAHZN2IaT
-	Iar9YHvGvD3wzyyxgfMD0vfNNFElUhXmmscDw/iKNDoTIguOPYFVdNB2CwSXv1EZokTUo+JMYSj
-	psxwh/RUlvUf6ATu0Df6evzqOGuMzZ7kpX/x6jlc+Vzj+HIYAurYOBqhE7c08jJpvLMwstIzTgQ
-	6BvnLIAQGwCmLlbk4rYap2bM8ozzjw5bL7ArwyXhjFGG1froqpUUa+ntE3fFBWj48y4iR6NA6Kg
-	iEflmA3jDC8w0/s4HaDbhjYmudGhczGOprnLLiIijusszB6qHbPLBDHozPEhzhpJ3Ur/0MqPyFf
-	4SHf6MOUU/F0Q4K72COwZGoGzpnHU63D4r3u4K8sy6dhhuzslpPDpPMg7dzA3m1Q
-X-Received: by 2002:a5d:5d10:0:b0:4a7:f82a:7f6d with SMTP id ffacd0b85a97d-4abaa9769demr80962224f8f.6.1796164072148;
-        Tue, 01 Dec 2026 14:27:52 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm80687526f8f.59.2026.12.01.14.27.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:27:51 -0800 (PST)
-Date: Tue, 1 Dec 2026 22:27:50 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
- bpf@vger.kernel.org, rostedt@goodmis.org, mhiramat@kernel.org,
- mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org,
- frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com,
- will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
- npiggin@gmail.com, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-Message-ID: <20261201222750.5f97992a@pumpkin>
-In-Reply-To: <c031cef6-6796-47a1-8465-9dcf2198b479@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
-	<20261201111333.2bc36726@pumpkin>
-	<c031cef6-6796-47a1-8465-9dcf2198b479@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	Tue, 01 Dec 2026 23:13:37 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 40D8361F15;
+	Tue,  1 Dec 2026 23:13:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFD101F00893;
+	Tue,  1 Dec 2026 23:13:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796166816;
+	bh=Jyk+NNx43NGTaAjIQofXoAlqCixqtuzUEp0pNu1JB3Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OFQDjrKM6X7aumwGnX3Sk6H7DOwJRcOxmU9p05TrqLyMdY5f520e7OExcwe7OzklD
+	 lJO+5fU/5WapR6eQZMdIJfTbmGv9VXh9hM2NoGgg5A9kLYKiOYgMvRdJvt/5a/z/i+
+	 X0QBsjeAvvCTO98hU0qSVLo6ycFIwIe+FW1+cdhZ9mPG5g6BrM8URQut5zoJ0RFvXL
+	 VbYsEEAWqimBajliugsTa7tQmegZ8tq8nXFk6gcrOy0TsTo/Rt1tqGgSPBxJyFmt+E
+	 be37GnCXzR8+7YU6NHiKfPllfjw9wzNJYCVS4aByeUXXN0jXDS/4uQwizr12lqO9Cd
+	 tK2I7A4uMZHlg==
+Date: Tue, 1 Dec 2026 17:13:33 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Han Gao <gaohan@iscas.ac.cn>
+Subject: Re: [PATCH v4 02/13] dt-bindings: mailbox: add Zhihe A210 AP to E902
+ mailbox
+Message-ID: <179616681320.518235.8303667816665137565.robh@kernel.org>
+References: <20261121-a210-scmi-v4-0-4a795a0a9fc9@iscas.ac.cn>
+ <20261121-a210-scmi-v4-2-4a795a0a9fc9@iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_142754_334933_C778545C 
-X-CRM114-Status: GOOD (  13.24  )
-X-Spam-Score: -1.1 (-)
+Content-Disposition: inline
+In-Reply-To: <20261121-a210-scmi-v4-2-4a795a0a9fc9@iscas.ac.cn>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,39 +65,39 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: Drew Fustini <fustini@kernel.org>, Radu Rendec <radu@rendec.net>, Yao Zi <me@ziyao.cc>, Daniel Lezcano <daniel.lezcano@kernel.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>, Vivian Wang <wangruikang@iscas.ac.cn>, linux-riscv@lists.infradead.org, Jiri Slaby <jirislaby@kernel.org>, Inochi Amaoto <inochiama@gmail.com>, Alexandre Ghiti <alex@ghiti.fr>, Anup Patel <anup@brainfault.org>, Jassi Brar <jassisinghbrar@gmail.com>, Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>, linux-serial@vger.kernel.org, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Albert Ou <aou@eecs.berkeley.edu>, Paul Walmsley <paul.walmsley@sifive.com>, Michal Simek <michal.simek@amd.com>, Paul Walmsley <pjw@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org, Samuel Holland <samuel.holland@sifive.com>, Palmer Dabbelt <palmer@dabbelt.com>, Thomas Gleixner <tglx@kernel.org>, Han Gao <rabenda.cn@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.3 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVHVlLCAxIERlYyAyMDI2IDIzOjAzOjU1ICswMTAwCiJDaHJpc3RvcGhlIExlcm95IChDUyBH
-Uk9VUCkiIDxjaGxlcm95QGtlcm5lbC5vcmc+IHdyb3RlOgoKPiBMZSAwMS8xMi8yMDI2IMOgIDEy
-OjEzLCBEYXZpZCBMYWlnaHQgYSDDqWNyaXTCoDoKPiA+IE9uIE1vbiwgMzAgTm92IDIwMjYgMjA6
-MjE6MzkgLTA4MDAKPiA+IFNvbmcgTGl1IDxzb25nQGtlcm5lbC5vcmc+IHdyb3RlOgo+ID4gICAK
-PiA+PiBTaW5jZSBjb21taXQgNDU5NTllZTdhYTY0ICgiZnRyYWNlOiBEbyBub3QgZnVuY3Rpb24g
-dHJhY2UgaW5saW5lZAo+ID4+IGZ1bmN0aW9ucyIpLCBldmVyeSBmdW5jdGlvbiBtYXJrZWQgaW5s
-aW5lIGlzIGFsc28gbm90cmFjZS4gV2hlbiB0aGUKPiA+PiBjb21waWxlciBkb2VzIG5vdCBpbmxp
-bmUgc3VjaCBhIGZ1bmN0aW9uLCB0aGUgb3V0LW9mLWxpbmUgY29weSBjYW5ub3QKPiA+PiBiZSB0
-cmFjZWQgd2l0aCBmdHJhY2UsIGNhbm5vdCBiZSBhIEJQRiBmZW50cnkvZmV4aXQgdGFyZ2V0LCBh
-bmQgY2Fubm90Cj4gPj4gYmUgbGl2ZXBhdGNoZWQuICAKPiA+IAo+ID4gVGhhdCBzZWVtcyBlbnRp
-cmVseSByZWFzb25hYmxlIHRvIG1lLgo+ID4gQW55dGhpbmcgbWFya2VkIGlubGluZSBpcyByZWFs
-bHkgZXhwZWN0ZWQgdG8gYmUgaW5saW5lZCAoZXZlbiBpZiB0aGUKPiA+IGNvbXBpbGVyIGRlY2lk
-ZXMgb3RoZXJ3aXNlKS4gIAo+IAo+IE9idmlvdXNseSBub3QsIHNlZSBjb21taXQgNjBhM2NkZDA2
-Mzk0ICgieDg2OiBhZGQgb3B0aW1pemVkIGlubGluaW5nIikKClRoYXQgaXMganVzdCBiZWNhdXNl
-IHNvbWUgdGhpbmdzIGFyZSBtYXJrZWQgaW5saW5lIHRoYXQgcmVhbGx5IHNob3VsZG4ndCBiZS4K
-QW5kIHRoZXkgYXJlIHN0aWxsIG1hcmtlZCBpbmxpbmUsIGFuZCB0aGUgY29kZSBhdXRob3IgcHJv
-YmFibHkgZXhwZWN0ZWQgdGhlbQp0byBiZSBpbmxpbmVkLCB0aGF0IHBhdGNoIGp1c3QgbGV0cyB0
-aGUgY29tcGlsZXIgbm90IGlubGluZSB0aGVtLgpJdCBoYXMgYWxzbyBmb3JjZWQgYSBsb3Qgb2Yg
-b3RoZXIgY29kZSBiZSBtYXJrZWQgYWx3YXlzX2lubGluZSAKSSByZW1lbWJlciB0aGUgc2hlZXIg
-YW1vdW50IG9mIG9iamVjdCBjb2RlIHRoYXQgc29tZSBsYXJnZSAodG9vIGxhcmdlKQpuZXN0ZWQg
-I2RlZmluZXMgZ2VuZXJhdGVkIG9uIHRoZSBTWVNWIGtlcm5lbCAtIGlubGluZWQgYmxvYXQgaXNu
-J3QgbmV3LgoKRGF2aWQKCj4gCj4gQ2hyaXN0b3BoZQoKCl9fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdApsaW51eC1y
-aXNjdkBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxt
-YW4vbGlzdGluZm8vbGludXgtcmlzY3YK
+
+On Sat, 21 Nov 2026 03:15:48 +0800, Han Gao wrote:
+> The Zhihe A210 has an E902 management core next to its application
+> processors. Each side owns a mailbox block and rings the other side by
+> writing to its slice of the other side's mailbox.
+> 
+> The application processors ring E902 through their slice of the E902
+> mailbox. E902 rings back through the application processor mailbox and
+> writes INFO0 or INFO1 there to say which of its two doorbells it rang.
+> The doorbells carry no data, and clients such as SCMI keep their
+> messages in shared memory.
+> 
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> ---
+>  .../bindings/mailbox/zhihe,a210-ap-mailbox.yaml    | 67 ++++++++++++++++++++++
+>  1 file changed, 67 insertions(+)
+> 
+
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
