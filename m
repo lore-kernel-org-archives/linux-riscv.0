@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 738B9606A320
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 18:11:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22C5606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 18:11:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KuxKuNyq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=qoXC3uuQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v79USu63;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=hsGplcew
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,70 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tBJMPLjAmr2XX/g0pHhxFGc7XjaJy2JePdf26j1tifo=; b=KuxKuNyqGZ/+vk0WUNMLhFHrFn
-	atmoj91o327KmzJ0/mXV7WVGnrdqVpTEjmYkCMug2Thk8US/aWD9jNW52Kb/tvm3zg7aG0ih3uXgl
-	CbZrW1JLTxjpZEUuZ2Iby/H62dhX4yGhClhfycsZ20Kg+cZ4E5ZXv9ZR/qHd/DZg8De0960Hso9P6
-	BItv/Q51hAd8+N/mTdbE9a6h+FCnJ7OAOeaFEjXnQSC3ixIE5Rmy4i4kViRB6CYlpJIrltTSh4KGg
-	h6ho0fqNq6xKpUre4f93JhmQ5dvZKpDAmYup683gBCs9brsy0TmyLLxFAWF+sYq5JafUiMDDUNX/W
-	qDhl2fEg==;
+	bh=A7c9cH41UToG86Dt4OIaW2b+m+2VLWRDjkrvzQltveI=; b=v79USu63NR/EWRecwcjgKDQL/t
+	hEatZu9242mT9+pK8LV1uhukmeXceyaXEIN5AFQZQPBw8SmWJxS9SehUi+skG2+TAl1f5UIDWodCm
+	CHVEO0NkhCy0twyugZUEH57sAfd4LGkFX+lT1Ka2zoUGCb969IaNsaFnZr7PAiLaT34dlQq8rmmGe
+	l35UP7IpL8GCiAPHeffs5FYIJ/uckg1MNdrAup9dfSf6NyiR+4CiBRIdDWsIpOkFVZmZEKL2BR2RD
+	K0qirRCYcFkhP34HRJxBPdsJI/SgEl8P4KU/aC1XvvGTz01mqJp5XqrkNJ7XpZLjnwljI5vOt9hPv
+	IXZIxAkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYSK5-000000092Hv-3W94;
-	Tue, 01 Dec 2026 18:11:25 +0000
+	id 1xYSK8-000000092Il-0CNk;
+	Tue, 01 Dec 2026 18:11:28 +0000
 Received: from retz.cirad.fr ([194.199.235.221])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYSK3-000000092GN-1a1T
+	id 1xYSK4-000000092Gs-3rbU
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 18:11:24 +0000
+	Tue, 01 Dec 2026 18:11:26 +0000
 Received: from retz.cirad.fr (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTPS id C451C20D4CBB;
-	Tue,  1 Dec 2026 19:11:21 +0100 (CET)
+	by retz.cirad.fr (Postfix) with ESMTPS id 3EFD720D4CB6;
+	Tue,  1 Dec 2026 19:11:23 +0100 (CET)
 Received: from localhost (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTP id 9C68B20D4CB6;
-	Tue,  1 Dec 2026 19:11:21 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 9C68B20D4CB6
+	by retz.cirad.fr (Postfix) with ESMTP id 10CF520D4CBF;
+	Tue,  1 Dec 2026 19:11:23 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 10CF520D4CBF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796148681;
-	bh=t/1Ic+3iFTwfejt6O4amO5kf489FVZ8JEN/iSpDMjs0=;
+	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796148683;
+	bh=N1VuToZSpr5AA3t0V00awSc+r0gqNy8evb/WjtAX35E=;
 	h=From:To:Date:Message-ID:MIME-Version;
-	b=qoXC3uuQScIHWXHPLyGEa0ZS+IH4eSLZVIp72iwMT5VXKt/EUIXU6dwrDp4TIhAOb
-	 QT3K6XGjaSnlSk6z9HlLR89ok62s0EM0qOkNmCnc8G9rfGQO2xn69mnEEWCMeESbMm
-	 8ONjv67rDp5nmyTeUBLRWM4DeN8DQGzehjV3N2xvZhFRpbahevLp4IfGHGT7dyG+/j
-	 bXwKJPVt/Hyn2iPo3Fcb7oVXWYaqqplL0nu6rLh4aohKzSB1mk9cyS83oiQjOVmueL
-	 Pcv/5Bpuu7w0vDtDAb53MRLqsOA9yrXqlVTtmXL1jHqEzp2vpp877hCBeS5dk1hx/O
-	 ETTeuB2l7gA3g==
+	b=hsGplcew4YuIpkqFeg2X5k3u11WPBT2n13ahEnM2/g2PhngOe0OTFpwmBSUphZNUs
+	 PYNo2vvFrw/U8sO6FnAwzPkupzpNmkEJcdMPzui/2uhBgtEw5Q6AU2vBSQjoMdXup1
+	 avANge+9fOAryis3VnxKFqNMMCJ0zT0U1zIwScu6Lfhmn2qWmRHI0bKZu+xT2jzo9L
+	 lhR1f82+H7ETMuOGSvO+GC+iA5HB06JOZbOcOdG+Frn6RUNsvwEepzxWCdWtHwqVed
+	 2nhhVez54fmln/M0JIhRHcNQvNa0Bt+3bwW3GOnxKbng2tqFMys/W3VrTArEzzDVdA
+	 Qd8bGxl9EA5Mg==
 X-Virus-Scanned: amavis at retz.cirad.fr
 Received: from retz.cirad.fr ([127.0.0.1])
  by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id MHPLkxxWT3Nn; Tue,  1 Dec 2026 19:11:21 +0100 (CET)
+ id 5asIUqZCFXuo; Tue,  1 Dec 2026 19:11:23 +0100 (CET)
 Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
-	by retz.cirad.fr (Postfix) with ESMTPSA id D2CFC20D4CBB;
-	Tue,  1 Dec 2026 19:11:20 +0100 (CET)
+	by retz.cirad.fr (Postfix) with ESMTPSA id 3D47820D4CBD;
+	Tue,  1 Dec 2026 19:11:22 +0100 (CET)
 From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
-To: Liu Changjie <liucj1228@outlook.com>
+To: Guodong Xu <guodong.xu@oss.qualcomm.com>
 Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Yixun Lan <dlan@kernel.org>,
-	linux-can@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	spacemit@lists.linux.dev,
-	linux-riscv@lists.infradead.org
-Subject: Re: [PATCH can-next v1 0/3] Add support for the SpacemiT K1 CAN0 controller
-Date: Tue,  1 Dec 2026 19:10:44 +0100
-Message-ID: <20261201181104.1436476-2-frederic.mahe@cirad.fr>
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Radim Krcmar <rkrcmar@qti.qualcomm.com>,
+	Andrew Jones <andrew.jones@linux.dev>,
+	Aurelien Jarno <aurelien@aurel32.net>,
+	linux-kselftest@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v10 0/4] riscv: hwprobe: Expose RVA23U64 base behavior
+Date: Tue,  1 Dec 2026 19:10:46 +0100
+Message-ID: <20261201181104.1436476-4-frederic.mahe@cirad.fr>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
-References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+In-Reply-To: <20261126-rva23u64-hwprobe-v2-v10-0-bea130335fc4@oss.qualcomm.com>
+References: <20261126-rva23u64-hwprobe-v2-v10-0-bea130335fc4@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_101123_568878_EB0BDF5F 
-X-CRM114-Status: UNSURE (   4.82  )
+X-CRM114-CacheID: sfid-20261201_101125_424140_3EFCF584 
+X-CRM114-Status: UNSURE (   4.07  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -99,16 +100,13 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgTGl1LAoKVGVzdGVkIG9uIGEgQmFuYW5hIFBpIEJQSS1GMywgdjcuNC1yYzUgKHBhdGNoIDMg
-bmVlZGVkIGEgc21hbGwgbWFudWFsCmZpeCB0byBhcHBseSB0aGVyZSksIHdpdGggY2FuMCBlbmFi
-bGVkIGluIHRoZSBib2FyZCBEVC4gVGhlIGNvbnRyb2xsZXIKcHJvYmVzIGF0IDgwIE1IeiwgYW5k
-IGluIGludGVybmFsIGxvb3BiYWNrIG1vZGUgMTAwLzEwMCBjbGFzc2ljIGZyYW1lcwooNTAwIGti
-aXQvcykgYW5kIDEwMC8xMDAgQ0FOIEZEIGZyYW1lcyAoNjQgYnl0ZXMsIDEvNSBNYml0L3MpIGNv
-bWUgYmFjawp3aXRoIG5vIGVycm9ycy4gTm8gdHJhbnNjZWl2ZXIgb24gbXkgc2lkZSwgc28gdGhl
-IHBpbnMgYXJlIHVudGVzdGVkLgpXPTEsIGR0YnNfY2hlY2sgYW5kIGR0X2JpbmRpbmdfY2hlY2sg
-YXJlIGNsZWFuLgpUZXN0aW5nIGRvbmUgd2l0aCB0aGUgaGVscCBvZiBDbGF1ZGUgKEFJIGFzc2lz
-dGFudCkuCgpUZXN0ZWQtYnk6IEZyw6lkw6lyaWMgTWFow6kgPGZyZWRlcmljLm1haGVAY2lyYWQu
-ZnI+ICMgQlBJLUYzCgpGcsOpZMOpcmljCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fXwpsaW51eC1yaXNjdiBtYWlsaW5nIGxpc3QKbGludXgtcmlzY3ZAbGlz
-dHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3Rp
-bmZvL2xpbnV4LXJpc2N2Cg==
+SGkgR3VvZG9uZywKClRlc3RlZCB2MTAgb24gYSBCYW5hbmEgUGkgQlBJLUYzIChTcGFjZW1pVCBL
+MSwgUlZBMjIgd2l0aCBWKSwgdjcuNC1yYzU6Ci9wcm9jL2NwdWluZm8gc2hvd3MgImlzYSBiYXNl
+czogcnY2NGltYSIgYW5kIGh3cHJvYmUgQkFTRV9CRUhBVklPUgpyZXR1cm5zIElNQSBvbmx5LCB3
+aXRob3V0IFJWQTIzVTY0LCBhcyBleHBlY3RlZCBmb3IgdGhpcyBTb0MuIFRoZSByaXNjdgpod3By
+b2JlIHNlbGZ0ZXN0cyBwYXNzLgpUZXN0aW5nIGRvbmUgd2l0aCB0aGUgaGVscCBvZiBDbGF1ZGUg
+KEFJIGFzc2lzdGFudCkuCgpUZXN0ZWQtYnk6IEZyw6lkw6lyaWMgTWFow6kgPGZyZWRlcmljLm1h
+aGVAY2lyYWQuZnI+ICMgQlBJLUYzCgpGcsOpZMOpcmljCgpfX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1yaXNjdiBtYWlsaW5nIGxpc3QKbGludXgt
+cmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWls
+bWFuL2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
