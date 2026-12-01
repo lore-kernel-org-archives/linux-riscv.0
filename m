@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E28606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 17:09:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0004C606A325
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 17:09:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LEyG1w0a;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=oz2cKGJC;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jjJH1EDG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zeTfe1Cl;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Zo6Mfp1V;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=k2Ot72mT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,53 +15,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RJxlpIh6phRr0NNoGEIP1mJDgRcb/+rzI5/aRrDsB18=; b=LEyG1w0aC/ip6EtW5yGLfg11L/
-	pCr37xf2z22TxfNVJn8c1O8jWrUkthDOVhZT3UojnHdSQdnc2MsLOlC3jvDofONplpwxIPyJ7jPXy
-	+zRRXal4NVWrxI7WHo/fiZZ9DSGh0Zho7cLcf05c7PQl20LnWW45F9r5rL0RPSAjCLCuh5w2vy11t
-	siOsvcDp9l2YBapiajWvRg/hDsLP98QsxV1De9GLXrGPrcFyFXRBwx4aydo8JCfdbOMKZ1OPK6kmB
-	h7C71iJct24NvQ9AsZyKtyMLUO8z239Mr2v1bMg5NO74C7c/ImWy6olykQVYdMyyFx43cWuqKpunL
-	4Fe8B82w==;
+	bh=eola7umS++eWUOUD5ZMxIol+/J8/+LLn40DUsK/dcKI=; b=zeTfe1ClGfyDV5Ir4L37lAQarl
+	8mNrgPeUN31/CSVDQKSACOKvnvLLuFJxFXTSY2iLCQyCPTRubQlCdpCN5u28MzeUapS4OXHSdXbhW
+	0uCHlL5/IgNz1aZnub599232iEGOxHWuxw3yyU2BzcJEIjNGn9Dydx1BkCavEcsnDbKbabIXjjL+i
+	wU3cXYGD47h+VnYOza8uG4Gh8NZsm/G817LXkWqrsini3sY2nHrTu5Y2j3ekMS8ues2nD3pGyqzPZ
+	N52PVlDCCGMkrbLzDexfKy4oE8mRv8qb3Sm6DlcVbpeUDg+PTXgmR0dP6Gqo9rYvppeD8OyVcWIzy
+	EjMIH9Sw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYRM4-00000008sIo-2J5z;
-	Tue, 01 Dec 2026 17:09:24 +0000
+	id 1xYRMJ-00000008sXY-0wUu;
+	Tue, 01 Dec 2026 17:09:39 +0000
 Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYRM2-00000008sEs-0vbD;
-	Tue, 01 Dec 2026 17:09:22 +0000
+	id 1xYRMG-00000008sVI-3GMW;
+	Tue, 01 Dec 2026 17:09:37 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=Cc:To:In-Reply-To:References:Message-Id
 	:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender
 	:Reply-To:Content-ID:Content-Description;
-	bh=qDYPyXdaWa7rpn+OyiioRGttsVws3f+PLIF0ftwL0ug=; b=oz2cKGJCyQ0Q4LgK01a+Cve+br
-	YaSG+62Yw/IAsIzY3DssByQI9L4jsf1alBovyN1wQS3OaqELKV5/uaCT13bZS3OGlM80aIFVPHWol
-	iYMslDhMQmcJflv2AgCujNACXhje3G1LZ7OhW4uv3x6m10o147YxFy8QWk+iP4v9yD7cQctvo0OBL
-	51Y12s1C6RBvDq03iQ73ShK/CIZNLSyxMxpq/V052r+EO0JhCGo7cSxse8YD0wgtf22JK0ECowz9q
-	OR4+/9Ey1gofTes8Ap/KI9i3s/hs1gQKkUcBSd2/+cewUmodMNrs9DkuM/xhcGTsE8Qxa1IyyQZuZ
-	ep5SfCpA==;
+	bh=D3cdYqMOy5gSGW+C+sJhiaOyugjNBtyTl/Ge+hnxSNM=; b=Zo6Mfp1VMydBrexfKoCImMtDmg
+	9+dMXyvy3NxlvtZTmTKQFOYHN+O/vaEsN4Xv8RHVMV4KF76ObkfBo8W2g/lps6twEbFqdC4NJwuYo
+	LgkrrrcSD7KB4PJN1DaDBaEEuvK5yZv5wU01/DXVAWz4v7hDUWuVzOWSbOd7eXXWxaerXl/mlT2wV
+	oPa1Lypt81w93DmFncBlmhwuRihz/BABQcUK9UluqxQKSQZDo44X+qcIe80/ll34H9s0HiXKqAEs8
+	NIuzT5mhu40ms4+vxt1NDkWHiCX8PbSH1fc/hVHJJNlMaU3WeKL4I+EN4ICP6xRIQ3F9JXkaU8OgX
+	zvxm93zg==;
 Received: from foss.arm.com ([217.140.110.172])
 	by casper.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYRLx-00000009NeU-3NQB;
-	Tue, 01 Dec 2026 17:09:21 +0000
+	id 1xYRMB-00000009NtL-27wA;
+	Tue, 01 Dec 2026 17:09:35 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CDDAD1BCA;
-	Tue,  1 Dec 2026 09:09:13 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4E0BA1BD0;
+	Tue,  1 Dec 2026 09:09:27 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 502393F7D8;
-	Tue,  1 Dec 2026 09:09:10 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A7ED33F7D8;
+	Tue,  1 Dec 2026 09:09:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144956; bh=+KBaR9xdH42kwtvoV9c1J5cCqIDm9424w/5ZdQUaAzU=;
+	t=1796144970; bh=R9bRCD5m/3D38nug2fd2gxDlO7ATHYUeIQKzY8uKVrE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=jjJH1EDGz8wrTUmOXDUqfLDW2I4mjyuAsE0e/eWDFUB3TCXpb1U3/BG2M0pzSFxuW
-	 DljMX9vMsx/F232nwemp96NETn3RmV7X61aXKlJ/R7cOe3Xe0+Z5qg+NjV19jKsGCB
-	 sZRNjJN3smidzqe3vX3HCMRIaibiqN0P1hLuqZhM=
+	b=k2Ot72mTm5zL7584sJFxIyIOPO9hFiNEteeg4ObG9vRknzWmbvt/yO9P6BE9AHH/i
+	 XNht/2nhpf4UJmDUI6nej4jp3xUV5roE2m9eEI7HIoSnbKNN8VloCgL4gpy2A0kjLp
+	 NKh4aWG5BMve+9/dqi9x7z7FNwVX+TPRD3Ob2KMA=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:19 +0000
-Subject: [PATCH v4 17/20] mm/pgtable: catch abuse of folded dummy
- pgd_t/p4d_t/pud_t
+Date: Tue, 01 Dec 2026 17:07:21 +0000
+Subject: [PATCH v4 19/20] mm/pgtable: disallow calling folded
+ set_pgd/set_p4d/set_pud with dummy
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-dummy_ptxp3-v4-17-9dec1da6a49a@arm.com>
+Message-Id: <20261201-dummy_ptxp3-v4-19-9dec1da6a49a@arm.com>
 References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -92,24 +92,25 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
  linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>
+ linux-openrisc@vger.kernel.org, Yeoreum Yun <yeoreum.yun@arm.com>, 
+ Muhammad Usama Anjum <usama.anjum@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4817; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=SHhiXKXLLkLkt0HUYzwHQ/SSdTnePqn+kUp5/k8KuOo=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7Cb4k3PtYzMTw5k+OXYOcMskuHrnd3uCtv5
- aAOaB3/gWmJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wgAKCRBt1cPRWsUx
- M9rxC/wOm8X6gmAb5thJDS+NCuZ3vBnDEAOrAPpiYF5KIKTk3k1C+DK/Bdns/zwcznixv/UHEpO
- 62PoKlGmzTLxwkaErHtQdU5ARQbw6jIFOCFxfcWhGCdEEA9RPhaYFUUBiMZLEXNtK7ErxFzPqSk
- Nm9+RVOA5rAlfeZLL0rDVLxl4PPVgG5KgDaECirNppf+uNcswfmdMMM7qKwkz6QJsR1c7P12uDr
- rya8qrCLXZOFq1gmjCHFDtuu/pQaYF42yf5F3YVGhfx1cuuwbN42jELw+4OzChicUBQ+s8raMNt
- UwDiKclIJVrap1pF5GRCRe4meMQE0KETWgu4zuW3la3VS6DOm7FchBGP0PFz2PPYmP0T1bhOwEQ
- U3Zdt9EcVvy91+3QjahIe9A6D3CQE5cPdrEkg2HP3rFfrNeDKIThQM251hvh7gRB9VA/ATRFktZ
- bZPtt8yaU1DGZ665Yt/qIIUeq7T9k/fWv3P1NinGlg0diV9U7E9+AQgDL2yIXuqZvJDuo=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3491; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=gy+Ej7FtQpsh1KLyz6rA9EUVpynWMS+QLtgnLzOGdd4=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7DIXQmDyuI9CDEGpDd6fPTNjfgS2QQ8KRP9
+ p841mpoqPWJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wwAKCRBt1cPRWsUx
+ MyFgC/0f3MFT7yyakcYs684xfm8JvOY6YoTe0GjEIFACXSAOI7aZvwy29pg4qq4oRzOTyEtbQAK
+ /VPTHYq3VboVIREcIL16t8zMO87dhocgXDLZZEyoG8ClyVwc2t3ip0bpMagKHceGbRXBp6Mk9E+
+ ijKGVMqlMuUkD4N+JliWSuqRbgvpUzDveG0yjb95JKC3xg4huYBcsSGiZ+60p6TvwmmNfte0AWJ
+ juTk8T0lKItUAnI2wrnXoRuwRDnr6ZwHA+HYbO3ZhwhGWBUq+fqQZxRk7alLi1opEZBMmcwaZNF
+ u2q3xlfqQncKkxBZzAeYZB0d2oVXWXcTtd5t1qeDIpgpekLNuy8pLzoNuvEqVgPxjybMZY5z6l2
+ 74lEbHr4trrprow9ILiX3F2L/J0zSJMEUTw1+tK70zOe4rJ/hAZB5rd9GZ61auCl9ies/XyBxL9
+ 68I/LtESI/HoTkVTyE3XGgeDjbt7v9ImGAeuYZ7Xr7e+yYCJUlzIPj5Qzu2oPYzvJhVFM=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_170918_319746_26175952 
-X-CRM114-Status: GOOD (  11.91  )
+X-CRM114-CacheID: sfid-20261201_170932_179117_EEF94AB7 
+X-CRM114-Status: GOOD (  13.62  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -132,148 +133,94 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-Catch and prevent all abuse with dummy values on the stack
-similar to:
+pXdp_get() could return a dummy value for a page-table level folded at
+compile time. Passing this value to set_pXd() could cause unexpected
+behavior.
 
-	pud_t pud = pudp_get(pudp);
-	pmd_t *pmdp = pud_offset(&pud, addr);
+Prevent this at compile time: make the compiler complain if
+set_pgd()/set_p4d()/set_pud() are called with dummy values for folded
+page-table levels.
 
-While this approach relies on the compiler propagating constants, it
-should catch most of the issues in practice. It would have caught all
-the issues were found through manual inspection.
-
-To avoid build issues particularly on x86, where pgd_val() might not be
-around in some inclusion paths, perform the new checks from wrapper
-macros.
+Since there are places where set_pXd() is called even when
+the corresponding page-table level is folded at compile time,
+drop the incorrect comments for set_pXd().
 
 Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
+Co-developed-by: Yeoreum Yun <yeoreum.yun@arm.com>
 Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
+Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- include/asm-generic/pgtable-nop4d.h | 21 +++++++++++++++++----
- include/asm-generic/pgtable-nopmd.h | 22 +++++++++++++++++-----
- include/asm-generic/pgtable-nopud.h | 22 +++++++++++++++++-----
- 3 files changed, 51 insertions(+), 14 deletions(-)
+ include/asm-generic/pgtable-nop4d.h | 11 ++++++-----
+ include/asm-generic/pgtable-nopmd.h | 10 +++++-----
+ include/asm-generic/pgtable-nopud.h | 11 ++++++-----
+ 3 files changed, 17 insertions(+), 15 deletions(-)
 
 diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-index 62dfd4920b19f..2d84fb1cdf3ae 100644
+index 1c076c4dbca0b..c40b78de5657e 100644
 --- a/include/asm-generic/pgtable-nop4d.h
 +++ b/include/asm-generic/pgtable-nop4d.h
-@@ -41,17 +41,30 @@ static inline pgd_t pgdp_get(const pgd_t *pgdp)
- }
- #define pgdp_get pgdp_get
+@@ -27,11 +27,12 @@ static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
  
--static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
-+#define pgd_check_dummy(pgd) BUILD_BUG_ON(__builtin_constant_p(pgd_val(pgd)))
+ #define pgd_populate(mm, pgd, p4d)		do { } while (0)
+ #define pgd_populate_safe(mm, pgd, p4d)		do { } while (0)
+-/*
+- * (p4ds are folded into pgds so this doesn't get actually called,
+- * but the define is needed for a generic inline function.)
+- */
+-#define set_pgd(pgdptr, pgdval)	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval })
 +
-+static __always_inline p4d_t *__p4d_offset(pgd_t *pgdp, unsigned long address)
- {
--	return (p4d_t *)pgd;
-+	return (p4d_t *)pgdp;
- }
- 
--static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
-+#define p4d_offset(pgdp, address)					\
++#define set_pgd(pgdptr, pgdval)						\
 +({									\
-+	pgd_check_dummy(*(pgdp));					\
-+	__p4d_offset(pgdp, address);					\
-+})
-+
-+static __always_inline p4d_t *__p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
- 		unsigned long address)
- {
- 	return (p4d_t *)pgdp;
- }
--#define p4d_offset_lockless p4d_offset_lockless
-+
-+#define p4d_offset_lockless(pgdp, pgd, address)				\
-+({									\
-+	pgd_check_dummy(*(pgdp));					\
-+	__p4d_offset_lockless(pgdp, pgd, address);			\
++	pgd_check_dummy(pgdval);					\
++	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval });			\
 +})
  
- #define p4d_val(x)				(pgd_val((x).pgd))
- #define __p4d(x)				((p4d_t) { __pgd(x) })
+ static inline pgd_t pgdp_get(const pgd_t *pgdp)
+ {
 diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
-index ae636260a2d16..03f19dfa8e1f3 100644
+index f3979cd878bd4..ecae9c8d94149 100644
 --- a/include/asm-generic/pgtable-nopmd.h
 +++ b/include/asm-generic/pgtable-nopmd.h
-@@ -51,18 +51,30 @@ static inline pud_t pudp_get(const pud_t *pudp)
- }
- #define pudp_get pudp_get
+@@ -37,11 +37,11 @@ static inline void pud_clear(pud_t *pud)	{ }
  
--static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
-+#define pud_check_dummy(pud) BUILD_BUG_ON(__builtin_constant_p(pud_val(pud)))
-+
-+static __always_inline pmd_t *__pmd_offset(pud_t *pudp, unsigned long address)
- {
--	return (pmd_t *)pud;
-+	return (pmd_t *)pudp;
- }
--#define pmd_offset pmd_offset
+ #define pud_populate(mm, pmd, pte)		do { } while (0)
  
--static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
-+#define pmd_offset(pudp, address)					\
+-/*
+- * (pmds are folded into puds so this doesn't get actually called,
+- * but the define is needed for a generic inline function.)
+- */
+-#define set_pud(pudptr, pudval)			set_pmd((pmd_t *)(pudptr), (pmd_t) { pudval })
++#define set_pud(pudptr, pudval)						\
 +({									\
-+	pud_check_dummy(*(pudp));					\
-+	__pmd_offset(pudp, address);					\
-+})
-+
-+static __always_inline pmd_t *__pmd_offset_lockless(pud_t *pudp, pud_t pud,
- 		unsigned long address)
- {
- 	return (pmd_t *)pudp;
- }
--#define pmd_offset_lockless pmd_offset_lockless
-+
-+#define pmd_offset_lockless(pudp, pud, address)				\
-+({									\
-+	pud_check_dummy(*(pudp));					\
-+	__pmd_offset_lockless(pudp, pud, address);			\
++	pud_check_dummy(pudval);					\
++	set_pmd((pmd_t *)(pudptr), (pmd_t) { pudval });			\
 +})
  
- #define pmd_val(x)				(pud_val((x).pud))
- #define __pmd(x)				((pmd_t) { __pud(x) } )
+ static inline pud_t pudp_get(const pud_t *pudp)
+ {
 diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
-index a309434e2c006..1f81ade2c3d5b 100644
+index 1f89eddf56943..d955ce0769856 100644
 --- a/include/asm-generic/pgtable-nopud.h
 +++ b/include/asm-generic/pgtable-nopud.h
-@@ -48,18 +48,30 @@ static inline p4d_t p4dp_get(const p4d_t *p4dp)
- }
- #define p4dp_get p4dp_get
+@@ -34,11 +34,12 @@ static inline bool p4d_leaf(p4d_t p4d)		{ return false; }
  
--static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
-+#define p4d_check_dummy(p4d) BUILD_BUG_ON(__builtin_constant_p(p4d_val(p4d)))
+ #define p4d_populate(mm, p4d, pud)		do { } while (0)
+ #define p4d_populate_safe(mm, p4d, pud)		do { } while (0)
+-/*
+- * (puds are folded into p4ds so this doesn't get actually called,
+- * but the define is needed for a generic inline function.)
+- */
+-#define set_p4d(p4dptr, p4dval)	set_pud((pud_t *)(p4dptr), (pud_t) { p4dval })
 +
-+static __always_inline pud_t *__pud_offset(p4d_t *p4dp, unsigned long address)
- {
--	return (pud_t *)p4d;
-+	return (pud_t *)p4dp;
- }
--#define pud_offset pud_offset
- 
--static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
-+#define pud_offset(p4dp, address)					\
++#define set_p4d(p4dptr, p4dval)						\
 +({									\
-+	p4d_check_dummy(*(p4dp));					\
-+	__pud_offset(p4dp, address);					\
-+})
-+
-+static __always_inline pud_t *__pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
- 		unsigned long address)
- {
- 	return (pud_t *)p4dp;
- }
--#define pud_offset_lockless pud_offset_lockless
-+
-+#define pud_offset_lockless(p4dp, p4d, address)				\
-+({									\
-+	p4d_check_dummy(*(p4dp));					\
-+	__pud_offset_lockless(p4dp, p4d, address);			\
++	p4d_check_dummy(p4dval);					\
++	set_pud((pud_t *)(p4dptr), (pud_t) { p4dval });			\
 +})
  
- #define pud_val(x)				(p4d_val((x).p4d))
- #define __pud(x)				((pud_t) { __p4d(x) })
+ static inline p4d_t p4dp_get(const p4d_t *p4dp)
+ {
 
 -- 
 2.43.0
