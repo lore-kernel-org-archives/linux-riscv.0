@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D7F8606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 01:18:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8263606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 01:31:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K87y3k4y;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlPTjs7R
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zdySACl1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBnwUtla
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,49 +14,47 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	In-Reply-To:Subject:cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QFFt7Qh0odiRE84IYzrjF7Mm+0SucyWfvYZRe0qRy9E=; b=K87y3k4ygaG11DncuXuyNQ21q/
-	diB9Ybb+kmDxqT/pgH5TuRIHAj5CZH7c+wVlcX+TlW81qOR4U0rsJduW//NdCgrXJ/MN+7YvEE6me
-	p7EjCUGjyb7ZuxqqfkzhICxwOQvySRIvuCrmIiLENy1E9L9KYJ4X5i0RlYpBu/u+0hp+SUQVH+4zE
-	soDCSMtJserm8TXPERIx9QwJzR/stArGI4a9tfKkjFf59HcrR236ZYEsAo+lk6YWw0LP0MvOrYCPy
-	x9fkww8ubfj3TazKNETZyElsCW9O9383JthP2Nc7QScotreoI5Xf6/+ZXwDGmDrPMPHjE2Zt7IWvF
-	R7I0tz0w==;
+	bh=V8jgc0ha5aJDUdk2v349i7CUjZ23qf21TcqNUiJARpI=; b=zdySACl128+0nH79orbHt4F0Cn
+	Yhh4wOtWR9kpem4jBECeogq9sWzBToqBJta191oxbCG1S2FFdIqHYm7zp+uDK14aLV953QEOhy+kq
+	q9ARNfxgzqHjbCLeYaIfm3HfKc/4xvmLm6apTsQ/tIb2vymLgp5wgQ7fT2zCokrhcEKVp6UwHyyRY
+	K5poQXomQyjBjPfYz8niuNunPPJSzLRowa7N8F7yPh9+O30ranyJg+3/nl/mtc9MmIJYMWpkTkMgk
+	LRgnfaWDtZ1qsDGyPR8CWhEJ2cdTH1A6ZRZpldB6s5120AT35BBlNsDWanwqkD94o8H9ZnPWN1lbY
+	VmkaXoSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYCVk-00000006AQi-3tnS;
-	Tue, 01 Dec 2026 01:18:24 +0000
+	id 1xYCib-00000006BY4-0N8B;
+	Tue, 01 Dec 2026 01:31:41 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYCVj-00000006AQc-2wlv
+	id 1xYCia-00000006BXg-1DOz
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 01:18:23 +0000
+	Tue, 01 Dec 2026 01:31:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CE73360122;
-	Tue,  1 Dec 2026 01:18:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 599171F0089A;
-	Tue,  1 Dec 2026 01:18:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 70AA661403;
+	Tue,  1 Dec 2026 01:31:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D9561F00893;
+	Tue,  1 Dec 2026 01:31:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796087902;
-	bh=Vajjx3G917y+HHOGikE6IhwGkB8uCe3+8YFHrzHdWA8=;
+	s=k20260515; t=1796088699;
+	bh=eThAYvstj0dQkoj9CojpiBe5lQEo/oLOgO2hti/DUjQ=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=VlPTjs7RWf2R1vL1z1g8anEaTXGCEC8nKZrcuHGpdV+n2C+OM+JEFiTuhJJxDFDpu
-	 x6DlesJmbEbwismjFgG1r2iNUK6ia3hMDhGH0tsLBj0+E/Ha+rPn94W3Y5F86w/b1Y
-	 WewwBkC7X0RM9PAxSw1yMZzTjpZ64BSht4XpCwqxyxsziqNF5sium+0of+4vB0MH7O
-	 lTSBMeRvPAT5FHzntAFcmmvciZB1pHwUdUGTNSkXiK424Ef7P3bmeF1Xbigs3XhC+v
-	 baOBnvK8f5TnQNklX6+HlPR+RPwIlB2g2otczGFmaqFYC4RCxm7Fw9VHRZbeD831Y9
-	 L6uYzh7Ap8XWQ==
-Date: Mon, 30 Nov 2026 18:18:16 -0700 (MST)
+	b=MBnwUtlarUacMGD8ei1onvEFn8QFMiAajpZxfCREH72e2mINdNl/dTMNd91dNldCC
+	 s+s/T160JCHjya9ek5U8QFdNIy6bV1nM7INHCqN4HZf+bzTtK05JbaEO9mZse4DIYG
+	 crvm0iMsYFUrstJh4HdYmr5+Q+rQQSxWQbVp2J/Cijj5N2yY4j5HnK8xadTc3yK3I7
+	 J8YZq/TC9Ksjpe6JjChZ2WbAs0TvpPnK7E6Hy4LpiaJW2dptnK6LufvQC1vmCXhtVu
+	 +FIZ/a2YPJFB1jPErmRnuIUgY/SdMRgz1EmQ0AjJtlG31bOwKaDQUcRo4uqP0ky0O6
+	 bwVQo2/3xAUOw==
+Date: Mon, 30 Nov 2026 18:31:35 -0700 (MST)
 From: Paul Walmsley <pjw@kernel.org>
-To: wang.yechao255@zte.com.cn
-cc: linux-acpi@vger.kernel.org, linux-riscv@lists.infradead.org, 
-    linux-kernel@vger.kernel.org, zhanjie9@hisilicon.com, 
-    aou@eecs.berkeley.edu, alex@ghiti.fr, rafael@kernel.org, 
-    viresh.kumar@linaro.org, zhenglifeng1@huawei.com, pierre.gondois@arm.com, 
-    palmer@dabbelt.com, pjw@kernel.org, lenb@kernel.org
-Subject: Re: [PATCH] ACPI: RISC-V: Fix false warning in cppc_read_ffh() for
- same-CPU reads
-In-Reply-To: <20260609192856874Y8AaPpKL5TnmbgiWI8DI3@zte.com.cn>
-Message-ID: <b73841de-e818-a783-ac03-ed80feaf0903@kernel.org>
-References: <20260609192856874Y8AaPpKL5TnmbgiWI8DI3@zte.com.cn>
+To: Jun Sun <jsun@junsun.net>
+cc: linux-riscv@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com, 
+    aou@eecs.berkeley.edu, alex@ghiti.fr, linux-kernel@vger.kernel.org, 
+    junyan.lin@spacemit.com
+Subject: Re: [PATCH] riscv: cpufeature: remove _RO from use_hcontext for
+ KVM=m
+In-Reply-To: <20260609183250.41892-1-jsun@junsun.net>
+Message-ID: <51dcf7fc-8121-6d46-5d45-19fe9c15f8e2@kernel.org>
+References: <20260609183250.41892-1-jsun@junsun.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -71,29 +69,21 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 9 Jun 2026, wang.yechao255@zte.com.cn wrote:
+On Tue, 9 Jun 2026, Jun Sun wrote:
 
-> Commit 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in
-> ticks for non-PCC regs") changed the CPPC Frequency Invariance Engine
-> to read AMU counters directly from the scheduler tick for non-PCC
-> register spaces (like FFH), instead of deferring to a kthread. This
-> means cppc_read_ffh() is now called with IRQs disabled from the tick
-> handler, triggering the warning.
-> 
-> This is the same fix as commit df6e4ab654dc ("arm64: topology: Fix
-> false warning in counters_read_on_cpu() for same-CPU reads").
-> 
-> Fixes: 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in ticks for non-PCC regs")
-> Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
+> use_hcontext is in __ro_after_init but only referenced from KVM's
+> __jump_table. With KVM=m, jump_label_init_ro() never sees it, so
+> it is never sealed. Module load then tries to write to the RO key
+> in jump_label_add_module() and oopses.
 
-Thanks, queued for v7.4-rc.
+Looks like this isn't against mainline?  
 
 
 - Paul
