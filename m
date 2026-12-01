@@ -2,97 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB6A606A320
-	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 01:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEA76606A32F
+	for <linux-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 01:52:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZIwAWXTU;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=wOuRXsAz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RA1Al/G/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SrMyyR6s
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OPTOokv8joJ8W4DHipmborAhLIYXbpte7qkOLQZifAk=; b=ZIwAWXTU7o+vyeBFWLdIBV8TD4
-	HPWEov3RYjTGlx4a6ERKcfiAosYvW3CT/hvX5evQV8MDDCM/wmvmV3yvcww6c9/00XOHruHwGNkUY
-	oJ4Y+NvwQPTpAm2GN4VfTA51pkvFZ5BJJ7Inq24IXxBDchdi9XO5R22Zo42fwuKeUV2G9BTWMUqsw
-	G5whp/Cj346+okIIIxs9VsInhOTcpnyMvf3KX/8RCHNJuUqPYz8oZY/SCLE4rabHQtIoJrnullFxl
-	iqf247nvCwmQBid5s5rixLfhyiGUx3ialI8jyuCTaE9cp5ZPqP0sxzZ7pK3rdMs+UvPE0lLuicUfo
-	gaZWiRug==;
+	bh=1nngCkH13fnPXDdFuTKuN5BIFNsRNmlGW3AeKpOW7SY=; b=RA1Al/G/mk77/3BqyGuESvshzs
+	qmfAUMpnY+137JCPTGbToxfntZMcooQd/sx1FOJt7WdqKqnG7iy6c3HMrGWNzYd7dpz1bf8y77UIK
+	K9H9sNxWDH93tgCragd6Pg7FoWA7qu9+Khg047mywbKp7E4LEwhxT8wvz6VqHfMOXMCGbhSjybw4O
+	DdxjHFqtJ6V2pHA64oc/OqnCNKEWOdXeLAnrBeIELSBSoOZhbTkWCHQJdkwKM7kDRe+xej2ziCIG1
+	JVwPApBuqHDXtArGTDrmLFNR2O85oHvHiQ6sMqsM9Hoc17IrhQBgDghUBW+Zsa4MLu0pd9xd0BLaU
+	vy7ICu0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYCxW-00000006CnK-23VC;
-	Tue, 01 Dec 2026 01:47:06 +0000
-Received: from smtpbgbr1.qq.com ([54.207.19.206])
+	id 1xYD34-00000006DEJ-1TZZ;
+	Tue, 01 Dec 2026 01:52:50 +0000
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYCxQ-00000006Cmn-1X7z
+	id 1xYD31-00000006DD5-1Zt7
 	for linux-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 01:47:05 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796089582;
-	bh=7dMHK2a/9Uax4+pXKqMT4y3DWlUvrQQ5EGLRJsH/l9w=;
-	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=wOuRXsAzfTBM7BF1Cq4gFk38ZmkJzBKZ0de/zHlxAPbCY8kfNZFBIcUI/ZgSjYF3V
-	 LM3t7K2uPbzrRpdmdiwDgLIhjQMHRfVolJ3OFOVsq/4ctFO0FgQazplWp6/G6KPLEN
-	 VTKGOgv+AGbirip7ZqhWsUm4Kw/JDQAEE/KAfSP0=
-X-QQ-mid: zesmtpgz6t1796089575td4350060
-X-QQ-Originating-IP: tcFItvUw2yUTVu+nT6VqpXG1cUcZj0l+1Ef7S14zIhs=
-Received: from localhost ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 01 Dec 2026 09:46:12 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 9981684194162239085
-EX-QQ-RecipientCnt: 19
+	Tue, 01 Dec 2026 01:52:48 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so100883575e9.2
+        for <linux-riscv@lists.infradead.org>; Mon, 30 Nov 2026 17:52:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796089963; x=1796694763; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iC1RNAsTi86xRlCA/iV6XGBcki5hyqoMB82WvI4AHpo=;
+        b=SrMyyR6sjYjAoHTbID2pfih9ETJF/s7/AIQffuFFSJWOWcbPwzZSW+pGROj1vxz6n9
+         lRdEiwPN+y3IFzv9ElB45U8NivYaYmLtgjtsfTefCqoRJsmckhjpzUNlD4eUN2qJBy9P
+         d88/2ZvtSplblvylu0lzaYAdQkTR7bF8chzwIoNvetvbo/SEg3aK91mcxwxBD5uEorVk
+         DThcflbhZZQzwNO12/NLKy5ET1FUOdXHXz7jr52Qc5c+sWExSOOXZHEGGUxVU07sKq9p
+         8NB9snNRCGOv5JcN7He1bFCv8/np5ksKDg8wRGm7cSfaU2kiGMudcWo003o7qV/SugJ9
+         Ozgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796089963; x=1796694763;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iC1RNAsTi86xRlCA/iV6XGBcki5hyqoMB82WvI4AHpo=;
+        b=KIgkDbwUrG8hKU6YbW25tCmxxQCAQE1fp79Cy6tI2gsymeAmOoyqp5cYeaY8kgBruM
+         gvEu6BIks4niLEJfYvh44SZdKdvuBHKWym/w8/TDpsyP5YEi4ya95SNrX57BWeaYEzUG
+         mGU0uRh2JkF9fQA1N1waVY1J6ldvOpWC9HpYafEoPAZmG8PjefAlD/Ah5VHNmnnnEnvN
+         ERMm6FrVi3hUV/Y6rNzc09zImvhJwoHPZlQb9ryWuzgq61RUzKKUNeLV9B5bLgskLxTC
+         yHMaTQigfB9VyO2kerLICK7p+k0lYBwNwArMY2ZUXo+yOifgF8QDwlYydtacXE/G7mSm
+         VesQ==
+X-Forwarded-Encrypted: i=1; AL+hErEhQJqY/3IH5pdrNGvWalLLL7eDSipeSx366jpDcU2dEq6Cf49gJ8N9V2Jh+Gg4UZTZOrzrYsNglbQiVw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+HzGU/QKW2yVMq6Fo7aSZ/At2zTZWpCDL6xxjjlQ1fQ9+RnmS4
+	3R2+8JoC4Bxr4yctm2NI60LHWwx8JwmcbcOEQmHcEavKB98f6vz5gvRd
+X-Gm-Gg: AZFdTZeS9Vx605Fd1Q4ffh8mSKB9SDCDYgWJXiFI4pzMPcU8RSMDAlk7SrYyH4417HD
+	0PNMbvG14LrQ+OjmdGnysF0HHQg3JrlElAc5wwZbfVA9v0mcDW0C3dcxAictbGpQE1xUL10Y8ug
+	gDSuDOMwTfxCC9rrfKfrvV7ahYwfFxB7Q/3vGwgQukJw7xtTCruPf7YDxEmliyYc3uux89SHi3k
+	9J6DnGI7eRm8iUe2wlIWwnmcVmCpUel7u8Ekw3plI6XP091dOncpKwfOnAJB46T7J36laMjUu6R
+	LihHQ+3VDmVpo9WxZGllv/s+lgC718XxFYthHXRAKDN+oyvKg85tuoCN0LEHibwn/nAyrlEhE2B
+	75PcNkIkw7CNygGxlg3akd0tClEIJGZGirJ4/qgaZ4qRi7FlruJC0xhdN+oy7hTNJ/LV+U/Ldyf
+	tV81HK2DToWdJWbl22DTQF2E80ejZaFHePpvnAf58IXVzzjEg5ieqrT28mx61/Jpw0+7P0Fn9Gu
+	RYliIxcINGs8cbhZhCeEoVGAMyKsElgbO0yzeJrjNMaDAWmMWROGUKWj3YT3YOkbBR454qcFcYA
+	z7vLqIpqPjBOUotYgfY3a+TAW9PxHZg5qAFtRg==
+X-Received: by 2002:a05:600c:a087:b0:4a2:5267:3cd4 with SMTP id 5b1f17b1804b1-4bb887c9fbamr742460255e9.3.1796089963155;
+        Mon, 30 Nov 2026 17:52:43 -0800 (PST)
+Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.52.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 17:52:42 -0800 (PST)
+From: Eric Curtin <ericcurtin17@gmail.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	David Hildenbrand <david@redhat.com>,
+	Greg Marsden <greg.marsden@oracle.com>,
+	Ivan Ivanov <ivan.ivanov@suse.com>,
+	Kalesh Singh <kaleshsingh@google.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Matthias Brugger <mbrugger@suse.com>,
+	Miroslav Benes <mbenes@suse.cz>,
+	Will Deacon <will@kernel.org>,
+	Vlastimil Babka <vbabka@suse.cz>,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Guo Ren <guoren@kernel.org>,
+	linux-riscv@lists.infradead.org,
+	bpf@vger.kernel.org,
+	linux-csky@vger.kernel.org
+Subject: [RFC PATCH v2 00/43] Boot-time page size selection for arm64 (core)
+Date: Tue,  1 Dec 2026 01:51:32 +0000
+Message-ID: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Tue, 01 Dec 2026 09:46:12 +0800
-Message-Id: <DN90M6YJMUWY.3K38LQ5LDBIPZ@linux.spacemit.com>
-Cc: "alessio.belle" <alessio.belle@imgtec.com>, "luigi.santivetti"
- <luigi.santivetti@imgtec.com>, "maarten.lankhorst"
- <maarten.lankhorst@linux.intel.com>, "mripard" <mripard@kernel.org>,
- "tzimmermann" <tzimmermann@suse.de>, "airlied" <airlied@gmail.com>,
- "simona" <simona@ffwll.ch>, "dlan" <dlan@kernel.org>, "pjw"
- <pjw@kernel.org>, "palmer" <palmer@dabbelt.com>, "aou"
- <aou@eecs.berkeley.edu>, "alex" <alex@ghiti.fr>, "imagination"
- <imagination@lists.freedesktop.org>, "dri-devel"
- <dri-devel@lists.freedesktop.org>, "linux-kernel"
- <linux-kernel@vger.kernel.org>, "linux-riscv"
- <linux-riscv@lists.infradead.org>, "spacemit" <spacemit@lists.linux.dev>
-Subject: Re: [PATCH v3] drm/imagination: re-check firmware idle state before
- runtime suspend
-From: "Baihui Liang" <liangbaihui@linux.spacemit.com>
-To: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "gye976"
- <gye976@gmail.com>
-X-Mailer: aerc 0.17.0
-References: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com> <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com> <DN7QK1JOUKNZ.3CL5H25O5N27L@linux.spacemit.com>
-In-Reply-To: <DN7QK1JOUKNZ.3CL5H25O5N27L@linux.spacemit.com>
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: NvH2zBBgt3uTbHQBI0ANtSRwupee/uwac/ksp539uVSQMlQx6pxLatKi
-	tP0ViUvthglO2HXmyB2DG5CHoL9E2ysBfs3tGR7UceVtrzHYlGmEpq14Xk9HGa7andIijh2
-	WwEXNh57I14JPTJtZTKHlnN14yh+nsEjFJaxqJURsEeAIz62IovLMEWFzAAtwiKomUUBcGH
-	OhkxNhIKJZ/jVAy85lT1diwLWiDqfttMiFEavlOnICzX4XSe6y0Wo7xKb6dJm/SmIO3TfWO
-	iVWeVNyBpYmDgMWMEOl1yIA8rn8czZ6deY7vAP92o8fggj74TISTDWtsvMfwXCrs1B+v/pP
-	Cx/qJQYqQGnsL+62Ck0j8vnDUfQ5FdJI02oS8TRYpr+Z3mNyepmlH7uLKuSXDhL+7jD1wvB
-	lhSGW9vxMynlHqf9Y2LCj8aP5j+xX8KiN2xDf+U7kiMnLZBzqApUBdqDYlMn6kDHNmJJL8Q
-	vONr0VkI2HtA3JFQEgGyl3wvqLhN3FcmbKh8eRbQv3eJv2hked/wCaMeASncbpejXE6QVmO
-	wfAhvssAkEVp1cqyV0ifmNXdMAAtsbk8BC/UwqYeoy7U11IeT6teOTKzXu4sYWic52GpxPf
-	O6M9/pOwPyefLNSaZ4pCFXu/h6V3LMR+FvnmL6WvIVoasCCv4w86iNOWi1SVHu4/L+2qyNO
-	SUjRRqF34yc7yK3wKCyE5USFbN0PGLjUT+C0zmEn6THqCEVTqCFssL2JxFl+xKzKv1eRg5P
-	EFISCBL3NiYzXwMN8N7VbYOFkJDVNoyTdiBWH+kTskvkIRjNVzomOpsdrJ3mkneMRGneUVi
-	4zW4GeRrqgdxY8a+5ko4559dFrQkSliMHBQ8+C5Nr0b2XmCQ8SGMvPs2c9IPTJktMtZ4e7O
-	mVlAdhN7CB5ouiBouWyrvrX1XfI5JU74Zr4k7n+wmlrmX47Pyh5iQIqosDt74ceiBfr4RGz
-	713ZcmwYaVbVV7BCDMj83PdZr2u+CPDmRKjnVqhbIboi1jkz7opT1vb4CoVld0URecWau8/
-	E32khiYWbI8PCAlVSLsZv8uegisHVKLukzOZZbetauIPHTuRQprIti4rVLXYuPWNT2fW/mf
-	SCrnoV3Gsqb
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_174701_264983_F1AF0CD5 
-X-CRM114-Status: GOOD (  29.20  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_175247_509723_777110F0 
+X-CRM114-Status: GOOD (  21.76  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,88 +122,275 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Gyeyong and Troy,
+From: Eric Curtin <eric.curtin@docker.com>
 
-On Sun Nov 29, 2026 at 9:40 PM CST, Troy Mitchell wrote:
-> Hi Gyeyoung and Baihui,
->
-> On Sun Nov 29, 2026 at 6:27 AM GMT, Gyeyoung Baek wrote:
-> > Hi Baihui,
-> >
-> > On Fri, Nov 27, 2026 at 12:41 PM Baihui Liang
-> > <liangbaihui@linux.spacemit.com> wrote:
-> >>
-> >> pvr_power_device_idle() rejects runtime suspend while the firmware
-> >> hasn't reached ROGUE_FWIF_POW_IDLE. The PM core doesn't reschedule
-> >> idle notification after rejection, so no further pm_runtime_put()
-> >> arrives on an idle GPU and the device stays powered indefinitely.
-> >>
-> >> Move the idle check into pvr_power_device_suspend() and return -EBUSY
-> >> after pm_runtime_mark_last_busy() so the PM core reschedules the
-> >> autosuspend timer and retries until the firmware is idle.
-> >>
-> >> Factor the power-off sequence into a helper and call it from the
-> >> removal path with runtime PM disabled, bypassing the idle check.
-> >> Power off before destroying the job and free-list ID arrays, since
-> >> the IRQ handler can still process firmware commands during shutdown
-> >> and look up free-list IDs.
-> >>
-> >
-> > This looks like the right fix to me. However, testing it on J722S
-> > exposed a separate, pre-existing issue:
-> > - The firmware doesn't seem to report ROGUE_FWIF_POW_IDLE after boot
-> >   until it has processed a command.
-> > - Without this patch the GPU just stays active after probe; with it,
-> >   runtime suspend is retried indefinitely.
-> >
-> > I've sent a fix for that separately [1]. I think that one should be
-> > applied before this patch. With both, it works fine on J722S.
->
-> Thanks for testing on J722S. I don't think this patch depends on [1],
-> though. The post-boot idle report is a separate, pre-existing issue.
-> So I'd leave the order to the maintainers, and Baihui doesn't need
-> to mention the dependency.
+This is a continuation of Ryan Roberts's boot-time page size selection
+series [1]. I have rebased it onto v7.4-rc5, folded in the feedback from
+the v1 thread and Ryan's v2 work-in-progress branches [2], and split it
+up as Ryan proposed. This posting is the core: the PAGE_SIZE_MIN/MAX
+infrastructure, the mm and kernel changes it needs and the arm64
+implementation. The conversions of individual subsystems and drivers
+(fs, net, sound, drm, block, ...) follow as separate series to the
+relevant maintainers; they only depend on patch 1. Ryan, I hope you are
+happy for me to carry this forward; shout if you would rather post it
+yourself.
 
-Agreed with Troy and thanks for testing on J722S and catching that
-separate issue. I'll keep this patch standalone and leave the merge
-order to the maintainers.
+arm64 supports 4K, 16K and 64K base pages, but the size is fixed at
+compile time, so distributions that want several sizes ship several
+kernels. With CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=y the size is chosen at
+boot with arm64.pagesize=4k|16k|64k (default set by
+ARM64_BOOT_TIME_PAGE_SIZE_DEFAULT), and PAGE_SIZE, PAGE_SHIFT, PAGE_MASK
+and the pgtable geometry macros become __ro_after_init variables. Where
+a constant is unavoidable (static arrays, struct layouts, BUILD_BUG_ON(),
+case labels) code uses PAGE_SIZE_MIN/PAGE_SIZE_MAX. For fixed page size
+configurations these collapse to the old constants and the generated
+code is meant to be unchanged.
 
-> >
-> > Two minor things:
-> > - The Fixes tag seems to be missing (as sashiko suggested)
->
-> Agreed.
->
-> > - The reproduction steps from v1 (repeated vulkaninfo on K3) are no
-> >   longer in the commit message. It would be good to add them back, so
-> >   it's clear when the issue occurs.
->
-> Yes, below the --- line.
->
-> With these addressed:
->
-> Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
->
-> > [1] https://lore.kernel.org/dri-devel/20261129-pvr-fw-idle-after-boot-v1-1-f56572cc8f4c@gmail.com/
+Patches 1-13 are generic: the macros (patch 1), section alignment,
+page_frag, the split pmd lock, THREAD_SIZE and a few core users. Patches
+14-33 and 40 are the arm64 plumbing, 34-39, 41 and 42 are further core
+conversions found while building, and patch 43 adds the Kconfig option
+and documentation last, so every patch builds with fixed page sizes.
 
-Thanks both for the testing and review!
+Changes since v1:
+ - Rebased onto v7.4-rc5; picked up Ryan's v2-1-wip fixes and the review
+   comments from the v1 thread.
+ - Split into this core series plus per-subsystem series.
+ - Fixed bugs found in an independent review of the whole series (KVM
+   stage-2 mapping size on demotion, map_fdt() state, hibernate image
+   buffers, module constructor ordering vs module_param, others).
+ - Added -Werror=undef when the option is enabled. #if PAGE_SIZE ...
+   otherwise silently evaluates the runtime variable as 0.
+ - Added arm64.pagesize= documentation and a Kconfig default size.
+ - Dropped patches that are already upstream.
 
-I'll add the Fixes tag and put the K3 reproduction steps back below
-the '---' line in v4.
+Testing:
+ - arm64 defconfig with the option enabled builds and boots to userspace
+   with 4K, 16K and 64K, under QEMU/KVM on an NVIDIA GB10 (DGX Spark),
+   and with 4K and 16K under QEMU/HVF on an Apple M1. A small userspace
+   test (fork/COW, mremap, mincore, memfd, THP, tmpfs and ext4-on-loop
+   I/O) passes at each size; the kernel log is checked for warnings.
+ - allmodconfig with the option enabled (KASAN off) builds cleanly with
+   all the per-subsystem conversions applied.
+ - defconfig builds with fixed 4K, 16K and 64K pages are unchanged, and
+   this series alone builds at all three.
+ - Not done: mm selftests, LTP, KASAN or LPA2 runs, and no new
+   performance numbers; Ryan's v1 numbers [1] still stand as a guide. Most
+   driver conversions are compile-tested only.
 
-Since the maintainer also requested some code changes on this patch,
-I'll drop the Tested-by and Reviewed-by tags for v4 and CC you both
-once it's ready.
+Known limitations: 48-bit VA only, MMAP_RND_BITS, SECTION_SIZE_BITS and
+ARCH_FORCE_MAX_ORDER are sized for the worst case (64K) and the image
+carries the static buffers for the largest page size.
 
-Best regards,
-Baihui
+The full tree, including the subsystem conversions, is at:
+  https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
+
+Tool use: the rebase conflict resolution, most of the build-fix
+conversions in the subsystem series, the review pass and the commit
+message drafting were done with an LLM coding assistant (opencode with
+Claude Sonnet), driven and tested as described above. Ryan's original
+patches keep his authorship and sign-off; I have not hand-reviewed every
+driver change, so please read them with that in mind.
+
+[1] https://lore.kernel.org/all/20241014105514.3206191-1-ryan.roberts@arm.com/
+[2] https://gitlab.arm.com/linux-arm/linux-rr, features/boot-time-page-size-v2-1-wip
+
+Eric Curtin (9):
+  mm: page_frag: Add _MIN/_MAX variants of PAGE_FRAG_CACHE_MAX_SIZE
+  arm64: pi: Clear the FDT ptes on every remap in map_fdt()
+  arm64: Convert remaining page-size switches to if/else
+  vdso: Lay out the data pages in VDSO_PAGE_SIZE units
+  mm: Use fixed sizes for shmem str_dup and swap cache PFN bits
+  crash: Size the vmcoreinfo page array for the smallest page size
+  arm64: Size kasan and pKVM stacktrace arrays for PAGE_SIZE_MAX
+  exit: Use THREAD_SIZE_MAX for lowest_to_date
+  tracing: Use PAGE_SIZE_MIN/MAX in the uprobe check and undefsyms page
+
+Ryan Roberts (34):
+  mm: Add macros ahead of supporting boot-time page size selection
+  vmlinux.lds: Align page-aligned sections to PAGE_SIZE_MAX
+  mm: page_frag: Use PAGE_SIZE_MIN/MAX limits in page_frag_cache
+  mm: Avoid split pmd ptl if pmd level is run-time folded
+  mm/vmstat: Use THREAD_SIZE_MAX for the KSTACK_* counters
+  fork: Permit boot-time THREAD_SIZE determination
+  cgroup: Use DEFINE_GLOBAL_PAGE_SIZE_VAR for the kernfs_ops tables
+  bpf: Do not embed page-aligned members in struct bpf_ringbuf
+  PM: hibernate: Do not size swap structures to exactly PAGE_SIZE
+  perf/core: Handle a boot-time PAGE_SIZE in format attrs and mlock
+  KVM: Check struct kvm_run against PAGE_SIZE_MIN
+  crash: Check crash_notes size against PAGE_SIZE_MIN
+  arm64: Make INIT_DIR_SIZE and INIT_IDMAP_DIR_SIZE usable from C
+  arm64: pi: Pass the early pgtable allocation limit to map_range()
+  arm64: Introduce macros required for boot-time page size selection
+  arm64: Parameterise early pgtable size macros by page shift
+  arm64: Add arm64.pagesize= command line override
+  arm64: pi: Select the page size at runtime during early boot
+  arm64: Test PAGE_SIZE instead of CONFIG_ARM64_*K_PAGES
+  arm64: Align image sections to PAGE_SIZE_MAX
+  arm64: Map the trampoline rodata at its aligned offset
+  arm64: fixmap: Size slots and page tables for PAGE_SIZE_MIN
+  arm64: Size and align the zero page and FDT ptes for PAGE_SIZE_MAX
+  arm64: Convert KVM and hugetlb size switches to if/else
+  arm64: mm: Make page size dependent BUILD_BUG_ON() checks runtime
+  arm64: cpufeature: Add capabilities for the page size in use
+  arm64: Look up the page size at runtime in assembly code
+  arm64: Support runtime folding of the pmd level
+  arm64: Support runtime folding in idmap_kpti_install_ng_mappings
+  arm64: Patch TRAMP_VALIAS into instructions at boot
+  arm64: Determine THREAD_SIZE at boot time
+  mm/damon/lru_sort: Initialise the stub access pattern at boot
+  mm/zsmalloc: Size static limits for the worst-case page size
+  arm64: Enable boot-time page size selection
+
+ .../admin-guide/kernel-parameters.txt         |  11 +
+ Documentation/arch/arm64/booting.rst          |   4 +-
+ Documentation/arch/arm64/memory.rst           |  21 ++
+ arch/alpha/include/asm/page.h                 |   1 +
+ arch/arc/include/asm/page.h                   |   1 +
+ arch/arm/include/asm/page.h                   |   1 +
+ arch/arm64/Kconfig                            |  54 ++++-
+ arch/arm64/Makefile                           |   5 +
+ arch/arm64/include/asm/assembler.h            |  78 ++++++-
+ arch/arm64/include/asm/cpufeature.h           |  44 +++-
+ arch/arm64/include/asm/efi.h                  |   2 +-
+ arch/arm64/include/asm/fixmap.h               |  28 ++-
+ arch/arm64/include/asm/hugetlb.h              |  15 +-
+ arch/arm64/include/asm/kernel-pgtable.h       | 153 +++++++++----
+ arch/arm64/include/asm/kvm_arm.h              |  23 +-
+ arch/arm64/include/asm/kvm_hyp.h              |  11 +
+ arch/arm64/include/asm/kvm_pgtable.h          |   6 +-
+ arch/arm64/include/asm/linkage.h              |   2 +-
+ arch/arm64/include/asm/memory.h               |  55 +++--
+ arch/arm64/include/asm/page-def.h             |   9 +
+ arch/arm64/include/asm/pgalloc.h              |  15 +-
+ arch/arm64/include/asm/pgtable-geometry.h     |  46 ++++
+ arch/arm64/include/asm/pgtable-hwdef.h        |  34 ++-
+ arch/arm64/include/asm/pgtable-prot.h         |   2 +-
+ arch/arm64/include/asm/pgtable.h              | 147 ++++++++----
+ arch/arm64/include/asm/processor.h            |  10 +-
+ arch/arm64/include/asm/sections.h             |   1 +
+ arch/arm64/include/asm/smp.h                  |   1 +
+ arch/arm64/include/asm/sparsemem.h            |  15 +-
+ arch/arm64/include/asm/stacktrace/nvhe.h      |   2 +-
+ arch/arm64/include/asm/sysreg.h               |  54 +++--
+ arch/arm64/include/asm/tlb.h                  |   3 +
+ arch/arm64/kernel/asm-offsets.c               |   2 +-
+ arch/arm64/kernel/cpu_errata.c                |  53 +++++
+ arch/arm64/kernel/cpufeature.c                |  68 ++++--
+ arch/arm64/kernel/efi.c                       |   2 +-
+ arch/arm64/kernel/entry.S                     |  48 +++-
+ arch/arm64/kernel/head.S                      |  46 +++-
+ arch/arm64/kernel/hibernate-asm.S             |   6 +-
+ arch/arm64/kernel/image-vars.h                |  14 ++
+ arch/arm64/kernel/image.h                     |   4 +
+ arch/arm64/kernel/pi/idreg-override.c         |  50 +++-
+ arch/arm64/kernel/pi/map_kernel.c             | 186 +++++++++++----
+ arch/arm64/kernel/pi/map_range.c              | 214 ++++++++++++++++--
+ arch/arm64/kernel/pi/pi.h                     |  68 +++++-
+ arch/arm64/kernel/relocate_kernel.S           |  10 +-
+ arch/arm64/kernel/vdso-wrap.S                 |   4 +-
+ arch/arm64/kernel/vdso.c                      |   4 +-
+ arch/arm64/kernel/vdso32-wrap.S               |   4 +-
+ arch/arm64/kernel/vmlinux.lds.S               |  56 ++---
+ arch/arm64/kvm/arm.c                          |  10 +
+ arch/arm64/kvm/hyp/nvhe/Makefile              |   1 +
+ arch/arm64/kvm/hyp/nvhe/host.S                |  12 +
+ arch/arm64/kvm/hyp/nvhe/hyp.lds.S             |   4 +-
+ arch/arm64/kvm/hyp/nvhe/mm.c                  |  30 ++-
+ arch/arm64/kvm/hyp/nvhe/pgtable-geometry.c    |  16 ++
+ arch/arm64/kvm/hyp/nvhe/stacktrace.c          |   3 +-
+ arch/arm64/kvm/mmu.c                          |  31 +--
+ arch/arm64/lib/copy_page.S                    |  59 +++--
+ arch/arm64/lib/mte.S                          |  27 ++-
+ arch/arm64/mm/Makefile                        |   1 +
+ arch/arm64/mm/fault.c                         |  12 +-
+ arch/arm64/mm/fixmap.c                        |  38 ++--
+ arch/arm64/mm/hugetlbpage.c                   |  55 ++---
+ arch/arm64/mm/init.c                          |  27 +--
+ arch/arm64/mm/kasan_init.c                    |  25 +-
+ arch/arm64/mm/mmu.c                           | 126 +++++++++--
+ arch/arm64/mm/pgd.c                           |  12 +-
+ arch/arm64/mm/pgtable-geometry.c              |  32 +++
+ arch/arm64/mm/proc.S                          | 131 +++++++----
+ arch/arm64/mm/ptdump.c                        |   6 +-
+ arch/arm64/tools/cpucaps                      |   3 +
+ arch/csky/include/asm/page.h                  |   3 +
+ arch/hexagon/include/asm/page.h               |   2 +
+ arch/loongarch/include/asm/page.h             |   2 +
+ arch/m68k/include/asm/page.h                  |   1 +
+ arch/microblaze/include/asm/page.h            |   1 +
+ arch/mips/include/asm/page.h                  |   1 +
+ arch/nios2/include/asm/page.h                 |   2 +
+ arch/openrisc/include/asm/page.h              |   1 +
+ arch/parisc/include/asm/page.h                |   1 +
+ arch/powerpc/include/asm/page.h               |   2 +
+ arch/riscv/include/asm/page.h                 |   1 +
+ arch/s390/include/asm/page.h                  |   1 +
+ arch/sh/include/asm/page.h                    |   1 +
+ arch/sparc/include/asm/page.h                 |   3 +
+ arch/um/include/asm/page.h                    |   2 +
+ arch/x86/include/asm/page_types.h             |   2 +
+ arch/xtensa/include/asm/page.h                |   1 +
+ drivers/firmware/efi/libstub/arm64.c          |   3 +-
+ drivers/irqchip/irq-gic-v3-its.c              |   2 +-
+ include/asm-generic/pgtable-geometry.h        |  86 +++++++
+ include/asm-generic/vmlinux.lds.h             |  44 ++--
+ include/linux/linkage.h                       |   4 +-
+ include/linux/mm.h                            |  17 +-
+ include/linux/mm_types.h                      |   2 +-
+ include/linux/mm_types_task.h                 |   4 +-
+ include/linux/page_frag_cache.h               |   2 +-
+ include/linux/percpu-defs.h                   |   4 +-
+ include/linux/perf_event.h                    |   2 +-
+ include/linux/pgtable.h                       |   2 +-
+ include/linux/sched.h                         |   4 +-
+ include/linux/thread_info.h                   |  10 +-
+ include/linux/vm_event_item.h                 |  14 +-
+ include/linux/vmcore_info.h                   |   1 +
+ include/vdso/datapage.h                       |  10 +-
+ include/vdso/page.h                           |   4 +
+ init/main.c                                   |   7 +-
+ kernel/bpf/core.c                             |  11 +-
+ kernel/bpf/ringbuf.c                          |  67 +++---
+ kernel/cgroup/cgroup.c                        |   8 +-
+ kernel/crash_core.c                           |   4 +-
+ kernel/events/core.c                          |   3 +-
+ kernel/exit.c                                 |  16 +-
+ kernel/fork.c                                 |  57 ++---
+ kernel/module/main.c                          |   4 +-
+ kernel/power/power.h                          |   3 +-
+ kernel/power/snapshot.c                       |  10 +-
+ kernel/power/swap.c                           | 129 +++++++++--
+ kernel/trace/trace_uprobe.c                   |   2 +-
+ kernel/trace/undefsyms_base.c                 |   3 +-
+ lib/vdso/datastore.c                          |  34 +--
+ lib/vdso/gettimeofday.c                       |   4 +-
+ mm/Kconfig                                    |   8 +
+ mm/damon/lru_sort.c                           |   4 +-
+ mm/kasan/report.c                             |   3 +-
+ mm/mm_init.c                                  |   2 +-
+ mm/page_frag_cache.c                          |  17 +-
+ mm/shmem.c                                    |   4 +-
+ mm/swap.h                                     |   7 +-
+ mm/vmstat.c                                   |  14 +-
+ mm/zsmalloc.c                                 |  18 +-
+ virt/kvm/kvm_main.c                           |   2 +-
+ 133 files changed, 2244 insertions(+), 793 deletions(-)
+ create mode 100644 arch/arm64/include/asm/pgtable-geometry.h
+ create mode 100644 arch/arm64/kvm/hyp/nvhe/pgtable-geometry.c
+ create mode 100644 arch/arm64/mm/pgtable-geometry.c
+ create mode 100644 include/asm-generic/pgtable-geometry.h
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
 _______________________________________________
 linux-riscv mailing list
