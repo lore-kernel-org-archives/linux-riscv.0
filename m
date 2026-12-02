@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB02606A323
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 00:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B67606A31A
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 00:47:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KIkkRI5R;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVIiHBr6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oMiXPldn;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmUqcMyV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,47 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	In-Reply-To:Subject:cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=S2F70yIEAjwE4QE9f5/t3J2zi1XfPWNzymP7yy+nmY4=; b=KIkkRI5RVuaE2uO0qmbVZhqB/9
-	TzWwaSRJvH+GkgwlvOWRrZx4PVIA0jiwfPcinvdXzz6WgS/tSANYz2SB/IiU0rRe8i11rH4gjSYOD
-	vNKmtKAw3xaAEX3KCiPJkC2HTDP5IotOlJZEv96MESiwU+WMCRJL/7a3IBMqoBifgcHPTeWdjVwyE
-	buVd2myce8R5f0+WlelfcTM0NopkVeSYHrnNuJqQHPvKZylneYFghKtFAONCSD98b7t66yisuLNAG
-	Qn8r3q+gp2ZTbmq7RDwKbPgn5/6U4lpoJmLf++SwQWIuix6XmucaNxr/gKLckGF/3DqifUsHPLatn
-	2xyDuH9g==;
+	bh=lwg2CY6lSWOiIN7H7ga8ErEiWJOIa0SvHJ+KByxbXc0=; b=oMiXPldnQVZolZSTJnAQpQ8euo
+	s0reCDMf621+SgqOfsXLZrfvc/Ixo3eX29l9LViWUowbUfE55MSdluFc7tx7J8xsjh3qxjkDQAD5q
+	4DaKkb9GqnX0sbVh/NQN8FYEBpG+b1XBjcauYZ2ETaKZCzu2S1sUB7TkqtAL1tAGWs8jOy5Ut5Wd+
+	6qv/2aHGy7xUyd5B8ldGc2f4W5jf2SsPD/iox8PlFg99mF9vHUwRBeQn5epI6S/WfvZrkWOYa5qXS
+	YIEAHMUDL1zFTIXue4TZqvO6bfk3Nl7uMbtJ3Jx0KNAVPJkcoTDPZlEepiMaPF4BUGtj9BpxRmmuP
+	RnrSCIag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYUS-00000009ojx-2xJB;
-	Wed, 02 Dec 2026 00:46:32 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYYV0-00000009p0v-0DcP;
+	Wed, 02 Dec 2026 00:47:06 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYU8-00000009ohI-0Uqy;
-	Wed, 02 Dec 2026 00:46:24 +0000
+	id 1xYYUy-00000009ozU-1CVt;
+	Wed, 02 Dec 2026 00:47:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8D17E61140;
-	Wed,  2 Dec 2026 00:46:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B43421F00893;
-	Wed,  2 Dec 2026 00:46:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BE2A3439CB;
+	Wed,  2 Dec 2026 00:47:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB6BF1F00893;
+	Wed,  2 Dec 2026 00:47:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796172371;
-	bh=p2FA1sAcIQiOXABrusfaPNoIe3YtBYpyFnb5484RQiI=;
+	s=k20260515; t=1796172423;
+	bh=T2/mHTc74h39VwiyJ0Wz+sFhUcgTOoFsh6sQI3PIPm0=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=EVIiHBr6YXQhXSpejXclG2/sgSCZKad7nthEe1uiYZJLaF1ypvvzghzJ7jhLsitvD
-	 BR/9pgSdEvywebzdTRbaOaSZ7mbKf+WvtP/uRJqNxhfXbs4HEosXuoo29j6pMg6fFK
-	 wA2pQI3QH/XxDhzVZY+v4x1dzy16C+UqD86Con85GYu54+FMp/uc2DXRrzEwafVHat
-	 OsXOkbaU4SBc78XV2h1kJRSmojKTPiM1rW/KgMr3tnXiyf9zyQ932oIn4H/b38pQpw
-	 EyoXq8s1jX4jk//M36IT3cbrU5IY3aqHBVlFlmkjAEjSHxZvh6mEcoLACGGRyeZavP
-	 UZfsWIeSv/otA==
-Date: Tue, 1 Dec 2026 17:46:07 -0700 (MST)
+	b=AmUqcMyVOvuukl1+9SBs7VpqDZll+r6jCCg6ddFXnOe/gLkKP7793TCtESgnRSTM6
+	 wfYDFVWT7gqufgK709VfXhX2kBDxuEJoU+zeQHL/OAVK3ml8BSvHQojsneTMtzZ/1S
+	 nJZiueCM2/dxZcTEbssPtO4kBqFiV0igneYoATMDbswwL39Wr4PgEMBP+Q8l84YwXI
+	 Du6unWQSYBGM3RwGU3IQDSXEpULVdYVKRXwDvG17LbCeS46XirK02nJBb1kkExWo0I
+	 JwTjFMnvtqss2/PYZzkQ17XceWOD7LhowNnn7leLtDzdNIefXpuTllI5dVuKGmtyx/
+	 e94J2HF0qZBZw==
+Date: Tue, 1 Dec 2026 17:47:02 -0700 (MST)
 From: Paul Walmsley <pjw@kernel.org>
 To: Paul Walmsley <pjw@kernel.org>
-cc: Samuel Holland <samuel.holland@sifive.com>, 
-    Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>, 
-    Palmer Dabbelt <palmer@dabbelt.com>, linux-kernel@vger.kernel.org, 
-    kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
-    Andy Chiu <tchiu@tenstorrent.com>
-Subject: Re: [PATCH 2/3] riscv: Deprecate vector state prctl/sysctl
-In-Reply-To: <55b85c06-c9fb-0940-8570-2ef3b213ae4c@kernel.org>
-Message-ID: <230ddf37-7843-d0e2-b3b0-47c2118919b3@kernel.org>
-References: <20261007085126.222688-1-samuel.holland@sifive.com> <20261007085126.222688-3-samuel.holland@sifive.com> <55b85c06-c9fb-0940-8570-2ef3b213ae4c@kernel.org>
+cc: Anup Patel <anup@brainfault.org>, 
+    Samuel Holland <samuel.holland@sifive.com>, 
+    Atish Patra <atish.patra@linux.dev>, Palmer Dabbelt <palmer@dabbelt.com>, 
+    linux-kernel@vger.kernel.org, kvm-riscv@lists.infradead.org, 
+    linux-riscv@lists.infradead.org, Andy Chiu <tchiu@tenstorrent.com>
+Subject: Re: [PATCH 3/3] RISC-V: KVM: Decouple vector prctl state from VM
+ ISA
+In-Reply-To: <339ed7fc-99e0-3c1e-516a-12037dc04ffd@kernel.org>
+Message-ID: <9620b652-aea2-9e07-878b-b47fcc746380@kernel.org>
+References: <20261007085126.222688-1-samuel.holland@sifive.com> <20261007085126.222688-4-samuel.holland@sifive.com> <339ed7fc-99e0-3c1e-516a-12037dc04ffd@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -82,29 +83,21 @@ On Tue, 1 Dec 2026, Paul Walmsley wrote:
 > 
 > > The ability to prevent userspace from executing vector instructions was
 > > provided as a escape hatch for software that was broken by adding vector
-> > state to the signal context. This appears to be unused in practice, and
-> > creates confusion in the extension support returned by hwprobe(), as in
-> > this one special case an extension reported as present by hwprobe() is
-> > unusable.
+> > state to the signal context. This was hooked up to KVM so a process that
+> > could not use V in userspace also could not create a KVM VM with V in
+> > the ISA.
 > > 
-> > Since we believe it is safe to always allow vector usage, hide the prctl
-> > and sysctl behind a Kconfig option and mark them as deprecated, so they
-> > can be removed in the future. Note that significant userspace software
-> > like glibc already considers these controls explicitly unsupported.
+> > Remove this connection as it does not really help with any compatibility
+> > concerns. A VMM that does not understand V will not include it in the
+> > virtual machine's ISA.
 > > 
 > > Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
 > 
-> Thanks, queued for v7.5.
+> I'd like to queue this one up for v7.5 along with the rest of the series.  
+> Please let me know if you have any objections -
 
-Ugh, sorry, dropping this one and the next one.  Radim's comments make 
-sense to me.  Will plan to keep patch one.
-
-Samuel, what do you think about Andy's proposal in 
-
-   https://lore.kernel.org/linux-riscv/auTjwQoRqV5ayKdx@Tao-Chiu's-Mac/
-
-?  Also Radim's comment about updating the selftests and vector.rst makes 
-sense as well, as part of an updated series.
+For the reasons described by Radim, I'm going to drop this one until 
+Samuel or someone else has the chance to update the series.
 
 
 - Paul
