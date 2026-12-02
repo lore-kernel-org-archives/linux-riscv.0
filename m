@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1609A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87986606A31A
 	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 15:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ILRpYX6+;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeOCSJKa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZIiw6eml;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9kDPIsL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=eHXDhd0zuI+DzjHEOcVZV2rbQWwHabv6T2pmyiqHCCY=; b=ILRpYX6+yHdiSAAI+3OJEk9Clq
-	dbLW6QBosZvWq+N+J77YEEJEBCWwze1XtxrjEOyBoll/KKpYP3swho8YpLahjULI3dX18AjnYBEwG
-	Q8QQwGQ237BzcKBqja6kTZLinDErqOPLeyXCUxUV2b3UM7m03fm9X6Xqq7bEYJ1qcFtuZCFYhm0uD
-	h30rIglJW9VOjGdF6q/wcRKPnCmhlfSVAqZ9lPc6iCtqt0qoHRPVZHWYRNPlfLGXGouIwUExGSsT6
-	JGPLMqr7I2KQHn+0AFrhN19qe7UopLXDxymWlfr7fL59pZQ/c4R20PQaBw+1Kb+rOMUWU4+KURwmS
-	hr6N+P4A==;
+	bh=wzgfDjEHGCVjYsIdozRel3C/262NhgIVxKl6CsPkSNM=; b=ZIiw6emlAoEf9M9S1JsJHSMg5d
+	H4qSuQxja/2n5u62BwEyg0UOx2GjgmyLuI6zcw5xfPKjxKa+MUWK9VAZAu5Zb81KhF40/wR/0er8q
+	wm079/nefOLfSSqpt5jcV8CXMJLDP4Tq8lBytpwAnZKsvdfmjob95RTGFYDbIJqJAA0FKiNC4t9M4
+	J9gaiKWCV4wTeP1uatNC2xjTL4iRyzWYzyLiafRCOiTXN9gHuqatNKVH3SP7qjozdf6EvAs8WqEf3
+	+jk7yiSnxvGtiSGGoF4X25v7RxAt/4FYqTQ5Jj9nTLSX8SfzG2dAhiX050QGUgUerA3wEOjNMHpwJ
+	8NP1y4CQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYm9S-0000000BvtM-0WHl;
+	id 1xYm9S-0000000BvtR-19Ql;
 	Wed, 02 Dec 2026 15:21:46 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYm9Q-0000000Bvst-1pCX
+	id 1xYm9Q-0000000Bvss-3ARE
 	for linux-riscv@lists.infradead.org;
 	Wed, 02 Dec 2026 15:21:44 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3384645575;
+	by sea.source.kernel.org (Postfix) with ESMTP id 27DD4438E9;
 	Wed,  2 Dec 2026 15:21:44 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796224903;
-	b=QKetAhKgTsZ8b7is2qea0ORdQc/Yh4BpL1weVNtlHb1aJLkzyYs134Ec0trWKvvCfI1t
-	 kcuyJOl5uepTXY9eylbrgjlFQKKa3nBhAC6A/5GAEZ0V2cbtoAVtJxA4QTzlYq2k9oI5H
-	 KqEimQsNzvEMEFopZkQ7+G/Kvk+6ORTzMzozMpDNhvTj9UrAdCvVX4qbzzDJWkdxrmwph
-	 JF1bwS/s92+my4uDQLGJc7Ww9qPQnm87eOU++aQ11ARxhuMzBjv94FkcxesRGpjeHg12I
-	 AOjRDk2STYYY8wjoj26DocbZEg/0Thl+DWgQZCKluOxppuacLJl+nmQ8Av6bYsnqAOA==
+	b=h1F/RWJNa5JRWZB87cRLFVZR8ikBbomMaVGI8rfFMgN2IroLkZ5P4uolSsbV3g41patx
+	 89plq2r5zCPmAiV4ApizDj/xEbdoPUilXpyB2f9JZQTjcY67T1ac6oaY7YR8Ow/bctt3E
+	 KRc4t3cH9/xjBbRmz4AHi8MlsyjqmIXlEQEbVMr5RaJMmZRwXv8FLYmbitQ4RQpSRdfoh
+	 O0enlkUhkYqYjWUHZ36vThOg97Dogs8V8jxU4niB+nQWs4pAP/odMoGHyiyorKZ5xyDv4
+	 46e6ss2jPmGH3m+GWkIdL1DrQSmcNdrkW21XdtFyTKwSQaubKyFHHuyyUHuE1czn6xQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796224903;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=O8IElzxjqMQJ9EmBIa0/9YgZRkTTB3zoVA/QCHT2JbE=;
-	b=A2eRnIpwox5H4KM9SvKOb8K3XVsinbmqVId6HNoaOzsQLjIHB+5xWcKM2+84zqcqGE+U
-	 FxlYq4xJ+/JZALIc09/Bf+btfGr5jE52BBSYQib3ZLlo2rAkk1E9nKGc3mLDhYim0DXtQ
-	 SS790feHxKedAqpo2WJyVY33IvYDYNyzO0r4i50d0EuiSdLXAnmtDnFdpb5lv77iiBuxg
-	 I11y0xXIg6YTKmwS4PW2UsYr5Q3RV8ZVM1QAc/qTSsyukFShgpe9VBJbTwtcK2KMJaMTZ
-	 hrtloBEyQiJ1nQuOwBYJzEUOEFP0EBh5cMVVB+4dC12HiCy/pnP4RfmXTDRenq4Loqg==
+	bh=hV/k/f5fbJcjPJ2ZODj4J4biesErKEozmiKxvry9Ils=;
+	b=Gcc8JRQF6wyUqaYbaUXbEb2WXMlHXF5ihiWiDh90NzJ8UD+4B1cv4RiCK3ommaM7oOir
+	 zClta6xxUceeilLPTiahZ0JZxVG2jBMuO7KzaKnfSHeL048ncbc7UdvQlIQt8jX3xPJUm
+	 jBMbyf4XRBIN+Ce1JWLLY4oFYP/PgC03v+sq5WMOqGcAzn4BZLhuk/gZWnAYz3E+8DvNN
+	 40+fj2QvhXyA3mIVLiwIVqtv3JcuPZ4aPcAdsbB+fiYXkwFJegcUX8O+VIpJKHHratbIo
+	 SrRNQnuw1fG6fl7DOfS0LlUTinfqdcGSZ6rnLgxLZtUDKIIzzJBeIVD+91yIKlQwdOA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1939B1F0092A;
-	Wed,  2 Dec 2026 15:21:33 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A26391F00924;
+	Wed,  2 Dec 2026 15:21:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796224903;
-	bh=O8IElzxjqMQJ9EmBIa0/9YgZRkTTB3zoVA/QCHT2JbE=;
+	bh=hV/k/f5fbJcjPJ2ZODj4J4biesErKEozmiKxvry9Ils=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OeOCSJKaHo1F3aByW/myYerT0cyHKVDjsE9h4RlIc9oF9GHRkHkgN/0MumwJpQB5U
-	 Q87KnyTKioZvP45nQMqgVxthJFRMg5tQ4K8+8bcsri0ijcAPp6fowVHlPRh/gErRcM
-	 dHzBLJl2ANBKdF0KDtkwpJtaWi3gUTSY+YWA82B+4VBkkYQccjSWue3/Ir9u1GeB6Z
-	 liGSt44EILPcr9VUN3ZCYqON3E5FP6uzHZYYraBju95+rF9BoXvamvraCOK7/ctdRu
-	 iKre1XdAnTHa6VqyQT/HppbgXTjDPf6xsE91EWmoO9IYxc/jh8hMr9B68bMjw6POnu
-	 XwirbvzO/n9xQ==
+	b=a9kDPIsL2KgWIHi/046oDBGxrs1ydLuky04K7MDedJNVMPwVPMMq9rF33q35h40nZ
+	 4PWSNmgGkV3kzu1Jl1EHeRkuxT08SJk0UdoMoeY1SOvMZrOTkl4rK1txo/8u3agELP
+	 M0ke1wHBb6c1GWQYtWWt1ufl6AfGn/9eKT2JHTsJGmGzjYTEmhBgQKAXEEnOY2HVbj
+	 WHfCjQz6lARzL4hxzweWXlsuV4HkV43AmOdaLBM0xsgGpST8Sm7RBxTy5NRuUp9+Xm
+	 Q60Uz10G9/pexuzZw99UMnjlNUflJK/ChMJ6K/Q3sWnKhNnGqN0QRN1RVhHTXilaWQ
+	 fCaHOTlp/OG0Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 994D54F4BD;
+	by lkml.kernel.org (Postfix) with ESMTP id 29C634F49B;
 	Wed,  2 Dec 2026 15:21:32 +0000 (UTC)
 From: Aleksa Paunovic via B4 Relay <devnull+aleksa.paunovic.htecgroup.com@kernel.org>
-Date: Wed, 02 Dec 2026 16:21:24 +0100
-Subject: [PATCH v5 4/8] dt-bindings: interrupt-controller: Add MIPS P8700
- ACLINT MSWI
+Date: Wed, 02 Dec 2026 16:21:21 +0100
+Subject: [PATCH v5 1/8] dt-bindings: riscv: cpus: add mips,p8700
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-p8700-dts-v5-4-9d8829ef4841@htecgroup.com>
+Message-Id: <20261202-p8700-dts-v5-1-9d8829ef4841@htecgroup.com>
 References: <20261202-p8700-dts-v5-0-9d8829ef4841@htecgroup.com>
 In-Reply-To: <20261202-p8700-dts-v5-0-9d8829ef4841@htecgroup.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -100,11 +99,11 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Aleksa Paunovic <aleksa.paunovic@htecgroup.com>, 
  Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796224891; l=1430;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796224891; l=841;
  i=aleksa.paunovic@htecgroup.com; s=20250806; h=from:subject:message-id;
- bh=zFOUG0JTBN6Duoy/8XI+grpvovTujt3/U4G1NG7BFIQ=;
- b=9Y1HanDKw0H16raCDFLGIFCCqmKfD67tUzUm1znQ7BTJgqcpxEXA1p21y3cwIBExvhzBehjsS
- MBsIkEAEuL4DbceSC9aALdMhLZ08zaQJSJ6UEDKXb7y0rBlF6wxx9QW
+ bh=lv7fN/1sfes4OW73tQF/sEOIFoYV8Fh2hXDbsngJw9E=;
+ b=NHz8ZXy5SStLNCxs24Rmy7tF7mphmk/iisXz5OzQeOIcFRDGNBZr28W7ht8LwEB4tnqKQiTmU
+ UY9D7JeR4AHDZIgQL1rSJdiYc7jx+bNYRdv1J3UPJAyEjJamNLOdbeZ
 X-Developer-Key: i=aleksa.paunovic@htecgroup.com; a=ed25519;
  pk=Dn4KMnDdgyhlXJNspQQrlHJ04i7/irG29p2H27Avd+8=
 X-Endpoint-Received: by B4 Relay for aleksa.paunovic@htecgroup.com/20250806
@@ -132,41 +131,26 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Aleksa Paunovic <aleksa.paunovic@htecgroup.com>
 
-Document the aclint mswi compatible for the MIPS P8700.
+Document the MIPS P8700 compatible.
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Aleksa Paunovic <aleksa.paunovic@htecgroup.com>
 ---
- .../bindings/interrupt-controller/thead,c900-aclint-mswi.yaml | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ Documentation/devicetree/bindings/riscv/cpus.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-mswi.yaml b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-mswi.yaml
-index 62fd220e126e650e3800d8eee2a749fdbbde6108..3255ea666e1560ccca239264786fa49d444e8101 100644
---- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-mswi.yaml
-+++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-mswi.yaml
-@@ -21,6 +21,7 @@ properties:
-           - enum:
-               - anlogic,dr1v90-aclint-mswi
-           - const: nuclei,ux900-aclint-mswi
-+      - const: mips,p8700-aclint-mswi
- 
-   reg:
-     maxItems: 1
-@@ -46,4 +47,14 @@ examples:
-                             <&cpu4intc 3>;
-       reg = <0x94000000 0x00010000>;
-     };
-+
-+  - |
-+    mswi@16150000 {
-+        compatible = "mips,p8700-aclint-mswi";
-+        reg = <0x16150000 0x4000>;
-+        interrupts-extended = <&cpu1intc 3>,
-+                              <&cpu2intc 3>,
-+                              <&cpu3intc 3>,
-+                              <&cpu4intc 3>;
-+    };
- ...
+diff --git a/Documentation/devicetree/bindings/riscv/cpus.yaml b/Documentation/devicetree/bindings/riscv/cpus.yaml
+index 0da219ae6769767a9b7f41f179a3559ae7160d69..3e7016687fb67c53856310f97f4ba587ba6b89e0 100644
+--- a/Documentation/devicetree/bindings/riscv/cpus.yaml
++++ b/Documentation/devicetree/bindings/riscv/cpus.yaml
+@@ -48,6 +48,7 @@ properties:
+               - amd,mbv64
+               - andestech,ax45mp
+               - canaan,k210
++              - mips,p8700
+               - nuclei,ux900
+               - sifive,bullet0
+               - sifive,e5
 
 -- 
 2.43.0
