@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED43606CC58
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0DF606A335
 	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 00:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RdUatJ44;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VlN37RMX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PB+j2357;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fQT91I/d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=nYxBjnLRUl++v5FUMgmHHfZRk0bw8+39rZmhvcilWc8=; b=RdUatJ44I4gcyIjLOC0/Oh1jPo
-	wMgylqSRoYDNGgj04FGEoqmTF26pwIJMnKKzZGGvtYN3qqMKTZojSovFX8BDjOK9x4t26IhDKg7e3
-	B1HyNueMzqYntkeNie/Sgzc7P78UtehOoU8J+iTAl1C7FhXzYE5E1mvrxVBkCu9tZZzq69DMMCLFP
-	25Ay4RCeoRmt2c7lzYUpwRi6BfpV8/BJ+V/T8mYCCGTL+kbZ6N1g9H2TGYYuSpiHIASf6eRzSMxVS
-	vHl0XEyK221r/uRGx8kdqncPGTcFtgrJjU38Z700QVp6RAWR2HRGFpQE1KGzTpLX4hsuGu4UDekD/
-	wc8QTxkA==;
+	bh=ZtMfVauA/psFjJ7NOQcnwSrYohBx79bzTGp6RCAD8as=; b=PB+j2357cUja6dMhbo59P4Pg/w
+	xibqj3c0viW1eJpvqxCCGrKhdaJHBrvsGiO6TfdzJFyUnbTsrCjd5kVPtmVpQuuRQdQ7uE4FJLNCS
+	GL7qNc+X1/g6gu+2QQ8t395UlJIgWGj2qi5XTkdCLH3NY0jynzK7Yh9NnIZtBTqzGXKNqFaCmQBlO
+	YCS9QXDwYsRe3YnmTn1XRVHUux+aGuxJwXYK0fML5wxZe96XTG2l+RSvwPQNb3gClnpVRDCNdRyot
+	7RZSIKNfZKX8wnqtxzBSYr1Qwk0DIa2/Jy6TdE/V9F/AgU430xUt3BKmjIg5nJbz9VJcmmQWLud6w
+	ZoPpG76g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYOG-00000009lzF-3KvO;
-	Wed, 02 Dec 2026 00:40:11 +0000
-Received: from mail-oi1-x247.google.com ([2607:f8b0:4864:20::247])
+	id 1xYYOO-00000009mAb-1x4m;
+	Wed, 02 Dec 2026 00:40:16 +0000
+Received: from mail-oi1-x245.google.com ([2607:f8b0:4864:20::245])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYOB-00000009lrq-2QL8
+	id 1xYYOF-00000009lux-1CQV
 	for linux-riscv@lists.infradead.org;
-	Wed, 02 Dec 2026 00:40:05 +0000
-Received: by mail-oi1-x247.google.com with SMTP id 5614622812f47-57289376805so11195615b6e.1
-        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 16:40:02 -0800 (PST)
+	Wed, 02 Dec 2026 00:40:12 +0000
+Received: by mail-oi1-x245.google.com with SMTP id 5614622812f47-4e778acdbc6so14888238b6e.3
+        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 16:40:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796172002; x=1796776802; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796172005; x=1796776805; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=43Iit3IWV1Iw56A/lAmfjsB6VdP5DsVPwlhQLf9aGf4=;
-        b=VlN37RMX/GMJ6gCHQ7HcBEV/qDxsigiQ9gnt5lZG9HgmLc8dub4QqibsFv+pJ+YjWy
-         OYGOmLFQZ2QvAADVBnb3k1x6cOob8s2DiYNq+yCZa+3B5BvHS5UAT3I/N8WnZPQgnCd1
-         9Ea90ou3tHIcwfjeL56LbypkIE23vcbNgE8yBVuXbMn/BdFQDOGRX3H97HMWttMnFOfQ
-         g62uz21j0rGEH8Y0wD1EynR1sduFwd+xpMHp7n1OGitCy0iNC6aEuAI6op6yhfz41spn
-         9X89ugLqK6d7d0S694sgZ+GfgA4YwJ8JawTqxyXEfUQCnbm2aNvnIZ2s33yLKpxE2Ekx
-         aPKQ==
+        bh=aKQT30cn2pf/y3b+kQGkBs5TU2t9zD5yc76Bsizq4bU=;
+        b=fQT91I/dcTJYO7bps81iH2Kv2L9lTEoA+1HSRrD1w/3qRHi/zh/yAFEwj+me5pIJdf
+         2LnkRMfurIRjMnXOGWT6SzJWQ/jfpw/IC82vkIrL7jwYQnXc2ZofSa4Li71ISKWY+aAQ
+         Kmid5RHt9ksH+K/7WepO/XBAtbjSExcgrIqt7cRFl608lUc/hJTHW1ApfZRgrkI2dM1Y
+         riLaZT0ZHE9dGhtzzNjAWkQwgqJEiiNm2Si15nnov9YngdC88ahPSM8RTwEd0aUb1Q7u
+         rVl2jvkhZe0QrXpyfcxZ5brjET+cVMtfh9ImMIoSh3Wj1HWeYAfY4YrhQYoH+8vNzR0V
+         OXyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796172002; x=1796776802;
+        d=1e100.net; s=20260707; t=1796172005; x=1796776805;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=43Iit3IWV1Iw56A/lAmfjsB6VdP5DsVPwlhQLf9aGf4=;
-        b=Isk5POCTHLnn/3ljkj2H7tJ9EYK8+47BT2EsWOlb1FY5JZmI6tgiaiw/zHwEXmcdPb
-         YoPT/C+GGOO4fbRwHCcppIToZxDbimyImq6wUP9QsnbxgLtchMSDhdwoN5zoLB6BGEo+
-         ooFQmu3pzTt2fxILS+pk5LSFbJtKUcpsXJoSq/itErKjkmq8sIRlj9qUa344QO+m5ebM
-         UpiP9qFJBi01kXTAGLCZaaDfD7rsekgKYJrY9hp5xTS2tNbJwgs45UO34VEYMTMrWJDw
-         KLyZuUco5HZs0VzYzZ+xRblnP18rM8Q4E/oiGIDb93OQmIRHM0Ppk+dAt6UiBW+NMv7o
-         Yg2A==
-X-Forwarded-Encrypted: i=1; AL+hErGv0BRQig+gBOMnTbZfqgYAzajp7CJIDHkp+yMKsZmFviCxhuTQt4joVO/i9pCgtOfe7hjdJz/F8kr82Q==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9Xw9MGw7qbdv+xR0DwTLmyEz5/qR36v71uJP1t5p+67xFV27+j
-	3sY17ghSA21UAPt6KRcG4HX+xelXKxBscv+/+Iv/S2qzJmv0UOzf3b5tj3TjEJx2Gzb0uTWiysp
-	53Qu9GRiIMg5tVg==
-X-Received: from ilbej4-n2.prod.google.com ([2002:a05:6e02:4e04:20b0:543:4359:a143])
+        bh=aKQT30cn2pf/y3b+kQGkBs5TU2t9zD5yc76Bsizq4bU=;
+        b=iuZnJNuOurIVOfG4ln2DA+NiVLiQLmv76qMLTjGLIJhuHl8+KLRgf66bpsWG8vGEq3
+         Hh8v3AkQ9DKK40wnvpbKqGx5uJAtAcYm+eeTU2LFQWgWERNJ6PF6Cmqj/cia74YZMdbN
+         hFwzw5mHi6GedauhaidwLkmH42FaBLBq1d1iMhxSfVotI9+ZbCjt/pWUuVcNwh3M15b7
+         GepLTelKy4SOJt2qJW4LsRg5PLRTxMvzX0M/Q9z9UibRg+FmDzEhqcwhUpquWnyMRVBo
+         hsRzCOs6e2o0cnT69jCdFAFF/Ysgy3t3xizOWmZhLXLBzlF5q0wp3nzY0G+eFLPeS1ux
+         1fzQ==
+X-Forwarded-Encrypted: i=1; AL+hErHv6CrgMmfrV3xQDbEBgsHcgHBJ/lB23/ObAtsMzYx48a0IW6xQy0E1hVGh+ZQDJUUl0I19A1ppEbRaWw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/0gayeCSLTWw4mBYRSRgVQG6ZDvG+b+7R0XJK/mz3HtkX2j7b1
+	EMLuDbhX0zbV8hDuOcvsCqAAz47mHBa2L53iers5euUhB3xKrJe1ePvkR9peEAd7xcdhvo/SkWt
+	9fn5qFABRZm7L8w==
+X-Received: from iobp17-n2.prod.google.com ([2002:a05:6602:8691:20b0:9c7:6dd9:edb5])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:10c1:b0:575:d57b:6f54 with SMTP id 5614622812f47-57a0771508cmr42175856b6e.5.1796172001841;
- Tue, 01 Dec 2026 16:40:01 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:39:40 +0000
+ 2002:a05:6808:1a0c:b0:4cb:818f:d56f with SMTP id 5614622812f47-57a0a4048femr41749037b6e.23.1796172005225;
+ Tue, 01 Dec 2026 16:40:05 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:39:43 +0000
 In-Reply-To: <20261202003955.3607156-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202003955.3607156-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202003955.3607156-4-dmatlack@google.com>
-Subject: [PATCH 03/18] selftests/liveupdate: Build objects in $(OUTPUT)
+Message-ID: <20261202003955.3607156-7-dmatlack@google.com>
+Subject: [PATCH 06/18] selftests/liveupdate: Support test definitions in vmtest.sh
 From: David Matlack <dmatlack@google.com>
 To: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
@@ -85,8 +85,8 @@ Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
 	Vipin Sharma <vipinsh@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_164003_621366_358039C3 
-X-CRM114-Status: GOOD (  10.85  )
+X-CRM114-CacheID: sfid-20261201_164007_373923_FE874BF0 
+X-CRM114-Status: GOOD (  20.80  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,38 +108,222 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Build the objects of the test programs in $(OUTPUT), next to the
-programs, rather than in the source directory.
+Allow a test to be described by a <test>.vmtest.sh file, which
+vmtest.sh sources. A test definition can set the test binary to run and
+the arguments to pass to it, extra QEMU arguments, the QEMU timeout, and
+a host-side check to run after the test passes in the VM. vmtest.sh
+writes the arguments to /test_args in the initrds, and init passes them
+to the test binary in both stages.
 
-The programs depend on %.o, which is relative to the source directory,
-so make builds the objects there with its implicit rule even when
-building with O= or OUTPUT=. Make the programs depend on
-$(OUTPUT)/%.o instead, and add an explicit rule for it that also
-creates the object's directory, so that programs can live in
-subdirectories.
+This lets tests that need more than the default VM, e.g. a specific PCI
+topology, keep their setup out of vmtest.sh. Test definitions can also
+live in subdirectories, e.g. "vmtest.sh -T pci/root_port".
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- tools/testing/selftests/liveupdate/Makefile | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ tools/testing/selftests/liveupdate/init.c    | 49 +++++++++++++++++++-
+ tools/testing/selftests/liveupdate/vmtest.sh | 44 +++++++++++++++---
+ 2 files changed, 84 insertions(+), 9 deletions(-)
 
-diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
-index 634211c66652..31517a07f531 100644
---- a/tools/testing/selftests/liveupdate/Makefile
-+++ b/tools/testing/selftests/liveupdate/Makefile
-@@ -23,7 +23,11 @@ TEST_DEP_FILES := $(patsubst %.o, %.d, $(LIBLIVEUPDATE_O))
- TEST_DEP_FILES += $(patsubst %.o, %.d, $(TEST_O))
- -include $(TEST_DEP_FILES)
+diff --git a/tools/testing/selftests/liveupdate/init.c b/tools/testing/selftests/liveupdate/init.c
+index 824c9da2facf..bcb401295801 100644
+--- a/tools/testing/selftests/liveupdate/init.c
++++ b/tools/testing/selftests/liveupdate/init.c
+@@ -19,6 +19,8 @@
+ #define KERNEL_IMAGE "/kernel"
+ #define INITRD_IMAGE "/initrd.img"
+ #define TEST_BINARY "/test_binary"
++#define TEST_ARGS "/test_args"
++#define MAX_TEST_ARGS 32
  
--$(TEST_GEN_PROGS) $(TEST_GEN_PROGS_EXTENDED): $(OUTPUT)/%: %.o $(LIBLIVEUPDATE_O)
-+$(TEST_O): $(OUTPUT)/%.o: %.c
-+	$(Q)mkdir -p $(@D)
-+	$(CC) $(CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c $< -o $@
+ static int mount_filesystems(void)
+ {
+@@ -95,21 +97,64 @@ static int kexec_load(void)
+ 	return err;
+ }
+ 
++/*
++ * Split the contents of TEST_ARGS, if it exists, into @args at whitespace.
++ * Returns the number of arguments, or -1 on error.
++ */
++static int read_test_args(char *buf, size_t size, char **args, int max)
++{
++	int fd, nr_args = 0;
++	ssize_t len;
++	char *p;
 +
-+$(TEST_GEN_PROGS) $(TEST_GEN_PROGS_EXTENDED): $(OUTPUT)/%: $(OUTPUT)/%.o $(LIBLIVEUPDATE_O)
- 	$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH) $< $(LIBLIVEUPDATE_O) $(LDLIBS) -o $@
++	fd = open(TEST_ARGS, O_RDONLY);
++	if (fd < 0)
++		return 0;
++
++	len = read(fd, buf, size - 1);
++	close(fd);
++	if (len < 0)
++		return -1;
++	buf[len] = 0;
++
++	for (p = buf; *p; ) {
++		if (*p == ' ' || *p == '\n') {
++			*p++ = 0;
++			continue;
++		}
++
++		if (nr_args == max)
++			return -1;
++
++		args[nr_args++] = p;
++		while (*p && *p != ' ' && *p != '\n')
++			p++;
++	}
++
++	return nr_args;
++}
++
+ static int run_test(int stage)
+ {
++	char *argv[3 + MAX_TEST_ARGS + 1] = {TEST_BINARY, "-s"};
+ 	char stage_arg[32];
++	char args[1024];
+ 	int status;
+ 	pid_t pid;
  
- EXTRA_CLEAN += $(TEST_O)
+ 	snprintf(stage_arg, sizeof(stage_arg), "%d", stage);
++	argv[2] = stage_arg;
++
++	if (read_test_args(args, sizeof(args), &argv[3], MAX_TEST_ARGS) < 0) {
++		fprintf(stderr, "INIT: Failed to read %s\n", TEST_ARGS);
++		return -1;
++	}
+ 
+ 	pid = fork();
+ 	if (pid < 0)
+ 		return -1;
+ 
+ 	if (!pid) {
+-		char *const argv[] = {TEST_BINARY, "-s", stage_arg, NULL};
+-
+ 		execve(TEST_BINARY, argv, NULL);
+ 		fprintf(stderr, "INIT: execve failed\n");
+ 		_exit(1);
+diff --git a/tools/testing/selftests/liveupdate/vmtest.sh b/tools/testing/selftests/liveupdate/vmtest.sh
+index b24a8bb774ca..797190d4b47c 100755
+--- a/tools/testing/selftests/liveupdate/vmtest.sh
++++ b/tools/testing/selftests/liveupdate/vmtest.sh
+@@ -13,6 +13,25 @@ headers_dir=""
+ initrd=""
+ KEEP_WORKSPACE=0
+ 
++# A test named "foo" either runs the binary "foo" built by the Makefile, or is
++# described by foo.vmtest.sh. A test definition is sourced after $arch,
++# $target, $test_dir and $workspace_dir are set, and may override any of the
++# following:
++#
++#   TEST_BINARY          Test binary to run, as named in the Makefile
++#                        (default: the test name)
++#   TEST_ARGS            Arguments for the test binary in both stages
++#   TEST_QEMU_ARGS       Extra QEMU arguments
++#   TEST_TIMEOUT         Timeout for the QEMU run
++#   test_check()         Host-side check, run after the test passes in the VM
++TEST_ARGS=()
++TEST_QEMU_ARGS=()
++TEST_TIMEOUT="30s"
++
++function test_check() {
++	return 0
++}
++
+ source "$test_dir/../kselftest/ktap_helpers.sh"
+ 
+ function get_arch_conf() {
+@@ -42,7 +61,7 @@ Options:
+ 	-d)	path to the kernel build directory (default: .luo_test_build.<arch>)
+ 	-j)	number of jobs for compilation
+ 	-t)	run test for target_arch (aarch64, x86_64, riscv64)
+-	-T)	test name to run (default: luo_kexec_simple)
++	-T)	test name to run, e.g. luo_kexec_simple or pci/root_port (default: luo_kexec_simple)
+ 	-w)	custom workspace directory (default: creates temp dir)
+ 	-k)	keep workspace directory
+ 	-h)	display this help
+@@ -138,17 +157,19 @@ function build_kernel() {
+ function mkinitrd() {
+ 	local build_dir=$1
+ 	local kernel_path=$2
+-	local test_name=$3
+-	local make_cmd=$4
++	local make_cmd=$3
+ 	local output="$workspace_dir/build"
+ 	local init="$output/init"
+-	local test_binary="$output/$test_name"
++	local test_binary="$output/$TEST_BINARY"
+ 
+ 	# Build the test binary and the init process
+ 	mkdir -p "$output"
+ 	$make_cmd -C "$test_dir" NOLIBC=1 OUTPUT="$output" \
+ 		KHDR_INCLUDES="-I$headers_dir/include" "$init" "$test_binary"
+ 
++	# init passes these to the test binary in both stages
++	echo "${TEST_ARGS[*]}" > "$workspace_dir/test_args"
++
+ 	cat > "$workspace_dir/cpio_list_inner" <<EOF
+ dir /dev 0755 0 0
+ dir /proc 0755 0 0
+@@ -156,6 +177,7 @@ dir /debugfs 0755 0 0
+ nod /dev/console 0600 0 0 c 5 1
+ file /init $init 0755 0 0
+ file /test_binary $test_binary 0755 0 0
++file /test_args $workspace_dir/test_args 0644 0 0
+ EOF
+ 
+ 	# Generate inner_initrd.cpio
+@@ -169,6 +191,7 @@ nod /dev/console 0600 0 0 c 5 1
+ file /init $init 0755 0 0
+ file /kernel $kernel_path 0644 0 0
+ file /test_binary $test_binary 0755 0 0
++file /test_args $workspace_dir/test_args 0644 0 0
+ file /initrd.img $workspace_dir/inner_initrd.cpio 0644 0 0
+ EOF
+ 
+@@ -185,15 +208,17 @@ function run_qemu() {
+ 	cmdline="$cmdline liveupdate=on panic=-1"
+ 
+ 	echo "# Serial Log: $serial"
+-	timeout 30s \
++	timeout "$TEST_TIMEOUT" \
+ 	$qemu_cmd -m 1G -smp 2 -no-reboot -nographic -nodefaults \
+ 		  -accel kvm -accel hvf -accel tcg \
+ 		  -serial file:"$serial" \
+ 		  -append "$cmdline" \
+ 		  -kernel "$kernel_path" \
+-		  -initrd "$initrd"
++		  -initrd "$initrd" \
++		  "${TEST_QEMU_ARGS[@]}"
+ 
+ 	grep "TEST PASSED" "$serial" &> /dev/null || fail "Liveupdate failed"
++	test_check || fail "Host-side check failed"
+ }
+ 
+ function target_to_arch() {
+@@ -248,6 +273,11 @@ function main() {
+ 
+ 	local arch=$(target_to_arch "$target")
+ 
++	TEST_BINARY="$test_name"
++	if [ -f "$test_dir/$test_name.vmtest.sh" ]; then
++		source "$test_dir/$test_name.vmtest.sh"
++	fi
++
+ 	if [ -z "$build_dir" ]; then
+ 		build_dir="$kernel_dir/.luo_test_build.$arch"
+ 	fi
+@@ -262,7 +292,7 @@ function main() {
+ 	build_kernel "$build_dir" "$make_cmd_build" "$KERNEL_IMAGE" "$target"
+ 
+ 	local final_kernel="$build_dir/arch/$arch/boot/$KERNEL_IMAGE"
+-	mkinitrd "$build_dir" "$final_kernel" "$test_name" "$make_cmd"
++	mkinitrd "$build_dir" "$final_kernel" "$make_cmd"
+ 
+ 	run_qemu "$QEMU_CMD" "$KERNEL_CMDLINE" "$final_kernel"
+ 	ktap_test_pass "$test_name succeeded"
 -- 
 2.56.1.911.g883d8bcb20-goog
 
