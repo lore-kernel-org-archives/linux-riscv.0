@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327EF606A68C
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 02:39:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C2C606A68C
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 02:39:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l/YsQ9RJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TGW9D+ay
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=foKMU+ao;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NtIPYAVS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,64 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=rrGtWfFxUmwgYSHzF1UeCmJwXdALhkbr56c+OYGyyRk=; b=l/YsQ9RJr+Cy9E4yOs4bE9BXoJ
-	sJRcFEKx+yAekHBUfdrRc48jGkTEhPpf8A3tSMWjK8KwQPhKnoRULiUzJaqOxrZ5zyJiB7Bon0w/E
-	Kq1luUm/gAaYldgETYggsEVBYn+qd10m3JiDpcEyuHNKywW4u+ZGdnL+d/ItUSW8Hj6hl2kVpz8j8
-	jvYp66DZbHFIC4BqxGkk7QXvMtKuq8E+KcVDIN1LAD4RuvHnxocfEBNdmeBdS2i2VrmfyXlRene6C
-	ki2JnbGv9QcKOnggVPJh5u5J4J+1wObAciuT1rRZjU7URoj1Pf42Xt7twJYegFCuRhYUOQfohiyMT
-	S/hhGogw==;
+	bh=jM8DqQoMEkXBgh38MJf4mxWR3/Tp62HRvnBZRVp6m2k=; b=foKMU+aoVGlGMh0ueGpW1xSaxX
+	TzigEqF4ktJGxNn6nba9YAx2V4Ns9pH0Xh14QNG9wmV0etwO/gsr0NR6bppThIwNI0Gt9czSkJl22
+	fbvoY46PvNIAoeYB91A7s8oaJx6GZpAmdxzfNDX6BoKDYOwrHIceLU7RUgF7u+kRdj0xDydVsbEJZ
+	Mejy5gxxardQTNe99rxevIZPuGJoWXRiJtAVFUvvf7oRhJ7GM8S6doxxwiwt2/oO2Pfx8LbdSF5zB
+	teZGcdvHkDwRtELiEYRQFLcgm+KABrP6UzUpD6RlcYD/zcWFvY2tPtVK59atYNdwUdYvPdYDEKKow
+	0frpxj/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYaFp-00000009yaP-1jOr;
-	Wed, 02 Dec 2026 02:39:38 +0000
-Received: from mail-pj1-x1045.google.com ([2607:f8b0:4864:20::1045])
+	id 1xYaFx-00000009yeK-01cQ;
+	Wed, 02 Dec 2026 02:39:41 +0000
+Received: from mail-pl1-x647.google.com ([2607:f8b0:4864:20::647])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYaFm-00000009yXK-0kV9
+	id 1xYaFu-00000009ya8-218A
 	for linux-riscv@lists.infradead.org;
-	Wed, 02 Dec 2026 02:39:32 +0000
-Received: by mail-pj1-x1045.google.com with SMTP id 98e67ed59e1d1-3b55745994eso3031921a91.0
-        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 18:39:29 -0800 (PST)
+	Wed, 02 Dec 2026 02:39:39 +0000
+Received: by mail-pl1-x647.google.com with SMTP id d9443c01a7336-2f14314e32eso22229745ad.1
+        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 18:39:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179169; x=1796783969; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796179172; x=1796783972; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uYM6bE3hfstdDWUjpvRSDQ+mOPm6FPie6rLt8UvL9Ag=;
-        b=TGW9D+ayYdvAmMadCcGmoAZ856rCQGBn/Se9JHZz2EwqrxmFOV9Tc3aztRVVEAPeUo
-         MEAr7a8OEdQNFiYYak0e81obIKoibK2DuQRJw24AtBSDxd+qn5+uQdAefa6w1Bb8SLtv
-         5sHCMJoBW8AzWb/kLuvEniVw95U2NWBIS34xJqLv9SYpumv7/r3JzLr2L0ry3dgfZVc2
-         5O2U8LCwCz+CeRiAqI9cCnvkreXOZTJIrmZ5twY2P2i6kVjvkzV67KDZgqN7sOqx3jGv
-         6cfn1e+mx4H1yPg/3+YQVJ4YRuYTrL6qfQTzMtMgacWznC8E/W9vZdDoZHiHmlgRO3D2
-         4n8Q==
+        bh=07DNobY33VZaSbTxdp80jhubPI2w45YNR/JgVYA6NIs=;
+        b=NtIPYAVSVfM/RDxm596WAVZc4RGpszwAAkRhMp2l0C8bUPOcXhrR8y36xQxuoiUyDy
+         2EkD7h35Q6NYRhzKLBKiPYl5cUNN7aiaUHNcpCzGwq/OYkaNuRiZ65q6zsvViI98iRT3
+         j88VxvoxVm6n3uVifeV16lpifbqtoXXJej+moSzKcCP+HwYs4CLRVXeCV7eFff9p2Lo7
+         6gbiGiln4zHEmgeNsRwKrTOBkrq1L6YLqs757JkErE1srMQHyWWeRHAdmxo7vpiRLyvW
+         TdPFbWY+XItw6N8iGU7ca0MODYO64bjPpGxNrdXV+MeOuCICL+4wUlrW5eF9Txr0wFDk
+         sfXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179169; x=1796783969;
+        d=1e100.net; s=20260707; t=1796179172; x=1796783972;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uYM6bE3hfstdDWUjpvRSDQ+mOPm6FPie6rLt8UvL9Ag=;
-        b=Ynr7z1TZgJgyZofAu6ZJ6jJwxApm4sWU4yHfUiXl8xH5PecSS5xvdtmYHVMTIV49e5
-         g2T9gy9sP968uxYMqQaS6D8tBnyiLmnTBkc7Oa5OhQ17EqprDJ0nXtcoo2scmkh/KeyZ
-         2tuad2vCWUQrMsXR7lKDRJj8Rg/mgXuXYdrjoG7nS5ZNVxGRT8ZNj6Mo2tN3G/hE1XoZ
-         f8clP/1rPiOs0PizWopdM5Uw57ct7UjVqpNJeO6DTGU03RSVUCJfuJrc0XWpjRh8r8d2
-         rpL1vis351ve34KUzcoWxArEWnQRS7qGJKRfW2xrA2I9sKWX+p4MvQ38q+RBFIglDbfm
-         1ppw==
-X-Forwarded-Encrypted: i=1; AL+hErF5X7qLnrOlHoRu2cJkGc5dzOnECfjFF/boLgVqQYIcAQZQdoDOI87MCcPpej3jfGYUZXK70ASvfxjuQQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+Fdpoa7AySDLpIGdvB4YhFN26seGhx/ZKvt8ByensILn4xaIjs
-	QKVu+fFujbSCT/gZk5SIZKKQgDkDiO8nzA2EAS5O41RCr8toE3qU5O/LrOkQa2lb/y6Ej6utar3
-	lcTY6euohyarBdOcqJ1D4Gg==
-X-Received: from pjbov16.prod.google.com ([2002:a17:90b:2590:b0:3b4:c0b:389d])
+        bh=07DNobY33VZaSbTxdp80jhubPI2w45YNR/JgVYA6NIs=;
+        b=eFCZJDzluSZeFHUnUyl/M0f8oS3for6hpQ5co3KliOlp74+qlcYtYFQm7mOTdiGuXl
+         FRqQrws8oFWvLoPg3p0IoCW7GEq3GtxIIhWQU/e1maelCRRegRMvJOibzI6B6zjXNdRj
+         m8JZ1T29SVzkXb1+FUj49qr+n975XO8sfm6CJJGCgg0ZuRv19utdA+cMk3fRxddwwu62
+         LqmItMrlZ49EoewKaGrswsyczJDVczOHdwp/0ID2+DdvGJ0bAIVK2SuTfUkZzRP19rhd
+         gYSy4Ls/ipHsn9uGJi4sT5UzXuC4SpxnxcHXrz5UGgrE0PyTn7x5XbgXVJ4Q+xGQXO6G
+         A6uw==
+X-Forwarded-Encrypted: i=1; AL+hErEYslm+l/eRm6Wy8mK/dxduDA1chFoehp0m/jMr3u5ifxYymnYiLhHHRuu0SuttFcqOHpFjtBBZad5CbQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9qG7pguAjqHxLRZiZ2XSNME5dRvi8O/QuqaVMyNonnznlj6ro3
+	1DpdIwhbeRUlAqG8aECkJ/N1HEMY2E7g51MWGaDHLT4IYzDn3iCkB10rOxoGrB4xtingiOYybCO
+	HzHZdpIl6Sl2ok22IG70clQ==
+X-Received: from plbaz1.prod.google.com ([2002:a17:902:a581:b0:2ef:d0d7:afa3])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:3e81:b0:3a8:337d:228a with SMTP id 98e67ed59e1d1-3b41c7bc57cmr25880218a91.6.1796179168402;
- Tue, 01 Dec 2026 18:39:28 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:09 +0000
+ 2002:a17:902:c942:b0:2ed:4456:fb2a with SMTP id d9443c01a7336-2f03f1bfa64mr384086535ad.36.1796179171595;
+ Tue, 01 Dec 2026 18:39:31 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:11 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-3-jthoughton@google.com>
-Subject: [PATCH v2 02/12] btrfs: Don't copy encoded read data to user memory
- when canceled
+Message-ID: <20261202023920.595207-5-jthoughton@google.com>
+Subject: [PATCH v2 04/12] stacktrace: Don't unwind the user stack without an mm
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -98,8 +97,8 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
 	James Houghton <jthoughton@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_183930_245934_B0AEE658 
-X-CRM114-Status: GOOD (  17.55  )
+X-CRM114-CacheID: sfid-20261201_183938_641504_89A558D4 
+X-CRM114-Status: GOOD (  18.01  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,49 +120,58 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-btrfs_uring_read_finished() copies the data of an io_uring encoded read
-to the submitter's buffers with copy_page_to_iter(). It runs as io_uring
-task work, but io_uring may also run it with tw.cancel set from other
-contexts when the submitting task can't run it: from a kworker when the
-submitting task has exited (io_tctx_fallback_work()), or from
-io_cancel_local_task_work() when a DEFER_TASKRUN ring is torn down.
+stack_trace_save_user() only refuses to unwind the user stack of tasks
+with PF_KTHREAD set. It used to check for !current->mm, but commit
+7e8e6816c649 ("stacktrace: Use PF_KTHREAD to check for kernel threads")
+switched to PF_KTHREAD, as kernel threads can temporarily use a user mm.
+However, that doesn't cover all tasks without an mm:
 
-In a kworker, current->mm is NULL, and the copy does not reliably fail:
-the user half of the address space belongs to whatever mm happens to be
-lazily loaded, if any, so the data may be written into an unrelated
-process.
+ - A user task that has already gone through exit_mm(), e.g. when an
+   event fires from exit_files(), exit_task_work() or the final context
+   switch in do_exit().
+ - PID 1 before it execs init, and usermode helper children before they
+   exec, which are created with user_mode_thread() and don't have
+   PF_KTHREAD set. E.g. booting with trace_options=userstacktrace and
+   an event enabled with trace_event= unwinds PID 1's "user stack"
+   during initcalls.
 
-Don't copy the data when the task work is canceled, and complete the
-command with -ECANCELED.
+With the ftrace userstacktrace option enabled, the architecture
+unwinders then read the user stack without an mm. That access does not
+reliably fail: the user half of the address space belongs to whatever
+mm happens to be lazily loaded, if any, so the unwinder may read
+another task's memory.
 
-Fixes: 34310c442e17 ("btrfs: add io_uring command for encoded reads (ENCODED_READ ioctl)")
-Reviewed-by: Jens Axboe <axboe@kernel.dk>
+Use is_user_task() instead, which also checks current->mm, as perf
+already does for the same reason since commit 76ed27608f7d ("perf:
+sched: Fix perf crash with new is_user_task() helper"). This also stops
+unwinding the user stack of PF_USER_WORKER threads, which never run in
+user space, matching perf.
+
+Fixes: 7e8e6816c649 ("stacktrace: Use PF_KTHREAD to check for kernel threads")
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- fs/btrfs/ioctl.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ kernel/stacktrace.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-index ba239d0d1a6d..51ac911c8afd 100644
---- a/fs/btrfs/ioctl.c
-+++ b/fs/btrfs/ioctl.c
-@@ -4633,6 +4633,16 @@ static void btrfs_uring_read_finished(struct io_tw_req tw_req, io_tw_token_t tw)
- 		goto out;
- 	}
+diff --git a/kernel/stacktrace.c b/kernel/stacktrace.c
+index afb3c116da91..f96a5ec12f6c 100644
+--- a/kernel/stacktrace.c
++++ b/kernel/stacktrace.c
+@@ -228,8 +228,12 @@ unsigned int stack_trace_save_user(unsigned long *store, unsigned int size)
+ 		.size	= size,
+ 	};
  
+-	/* Trace user stack if not a kernel thread */
+-	if (current->flags & PF_KTHREAD)
 +	/*
-+	 * If the request is being canceled, e.g. because the submitting task
-+	 * has exited, this may run from a kworker or in a different task, so
-+	 * don't copy the data to the submitter's buffers.
++	 * Trace user stack only if this is a user task that still has an mm,
++	 * i.e. not a kernel thread or user worker, and not a task that has
++	 * already gone through exit_mm().
 +	 */
-+	if (unlikely(tw.cancel)) {
-+		ret = -ECANCELED;
-+		goto out;
-+	}
-+
- 	if (priv->compressed) {
- 		index = 0;
- 		page_offset = 0;
++	if (!is_user_task(current))
+ 		return 0;
+ 
+ 	arch_stack_walk_user(consume_entry, &c, task_pt_regs(current));
 -- 
 2.56.1.911.g883d8bcb20-goog
 
