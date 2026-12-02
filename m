@@ -2,94 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39840606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC0F606A682
 	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 23:36:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rl87yaq+;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uyPmrFBK;
-	dkim=fail reason="signature verification failed" header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=u3bNx2K1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LAkcVx2F;
+	dkim=permerror header.d=pm.me header.i=@pm.me header.a=rsa-sha1 header.s=protonmail3 header.b=i9oaPjnn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Subject:From:To
+	:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rbIDUZl9F7sTVNoSWSNLoXouG9cmaU8a+rPJ59otGJg=; b=rl87yaq+v9+zIEOJiO917C9aZh
-	MeG0ikmG+tAE5EhQzMjjMAEByS3Di+4lhlvm7jh66/51olNREtjgQkrAYcivChbfbiR6DSrdRjClg
-	nh07V/VdDmd2iSEpVMosfaOB4qFDLL/7sdfqjBmvo/WG10hh23+yORQ2RagxTuJv641FeMyit2xzM
-	i6uu2xoWaITPghH4u3tkVg0T9BaUtvzOGnGtghc+7tl7YMvwaLgEEEGs7FWACB6PZW7XmOSoWKnDP
-	LR9zoCQmrn+nwHmnzq6TP8534OqaZfOUFFz3jYCjZFzy1l4LzpLt/BOUvDBcP20arier9rQzecnYZ
-	PLjn3gfQ==;
+	bh=IVZfTNjeTWUwaHNViSRrjgWOTs6sOcb/gur4IjuHeJI=; b=LAkcVx2FCJl+6ec5zO9RF6YYLy
+	ae4D/vwB0fx5XoQuFrBZPiQeIlPZJhQvfv50XcZUja1HDz7bJLMOA9jrqA2pA9ghZ7MSxNPccwBMn
+	WXIMzrET0fCxA/WI6lakGDzUQTpsSe101VQXze7IEmOKbp9NOPNHfNOWLWgBe5Q1LXZHn8+uXk+Ep
+	36j7dDN8OrftukigfXZRNlnGF7yDbh0gBzkELQMgBB6D+UUu+kBRw8FzVYXdCwgz6NKaQPBVdyCOs
+	NoTfKoZJ+Xf3lkCe/oJEjWNSz0fHskvKFbuAs0b2nN7ipI+JhcVL2Q8MzYiTKr6RIrwga3khd6+tj
+	GrqkB3pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xigjI-00000004mLh-0Z80;
-	Tue, 29 Dec 2026 23:35:44 +0000
-Received: from galois.linutronix.de ([193.142.43.55])
+	id 1xigjH-00000004mLQ-3K2F;
+	Tue, 29 Dec 2026 23:35:43 +0000
+Received: from mail-10631.protonmail.ch ([79.135.106.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVX1-00000005B5Y-2WFC;
-	Mon, 07 Dec 2026 10:01:17 +0000
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796637673;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3XYr71ZoCKwPFC7LbbTUxRZcIHeb06YcRA7GjG0wEqM=;
-	b=uyPmrFBKoOIaApve7Ys4gpwrjnsirEWyNUeIBoWQl5l2+681mGkQKQzjq1moebmrlq1rT8
-	obAOpFCYpFI5fuxiIdtSbtRz2Yuhomcz3Bg6AuPDWS2o79jWDBTjGC1IqpRpuOzvX2GtI9
-	Va66sWrboFsKwbr7iwDrEfB/seZ/T+ZL+dSw8wIV83QeAnx6LroYQKMsRSZoFJ1IK+/jgN
-	Gw0ig8u6N/3dae5CiC+nxcNH1n2M2gFAQnRJfuW4fWMAPmb7Y2s1a9yX5cvmKeCli7Dhk1
-	p6u8ZA1bhegUPvTLu65LtS1WrqBoVDodsKfd0UICwz9949L9TRBaj6IYebvDAA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796637673;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3XYr71ZoCKwPFC7LbbTUxRZcIHeb06YcRA7GjG0wEqM=;
-	b=u3bNx2K13BXDrXwA+WF/40gx6pO/27r/YIer97QSlbZoTkHyDuRGp7tDPBD2PqZj3GGG6M
-	8A42Jem3kG+PXPCw==
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Justinien Bouron <jbouron@amazon.com>,
-	Nam Cao <namcao@linutronix.de>
-Subject: [PATCH 2/2] mm: Generalize page fault trace points
-Date: Mon,  7 Dec 2026 11:01:00 +0100
-Message-ID: <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
-In-Reply-To: <cover.1796634200.git.namcao@linutronix.de>
-References: <cover.1796634200.git.namcao@linutronix.de>
+	id 1xYpd5-0000000CbHy-0Hjv
+	for linux-riscv@lists.infradead.org;
+	Wed, 02 Dec 2026 19:04:36 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1796238266; x=1796497466;
+	bh=5fejnh0+B06aLR8cBh/ruXoBoa92CUaKTZBCyrOA6lg=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=i9oaPjnnWeJfEfXSEsh2jjAV6hrpzYXJt6EmFEakufTTHZLegSJ6x62qH5uYtsXOt
+	 XVRMf20Z/Lw6/Mq+nxbxq5QYpWoRxwzDw/VaZhO2NRjqvwvqZZDsvqtSl9CH7vQ7NV
+	 q4dfHN8wUBaJSZSQdr/0yPu8H4tOPaFbIRIVRGMpU16p1Z+WohLbHiy1W1LUXnOPJH
+	 BWGT7rNc1KDUOMPaINZXBAuI8HH9LLOfCL/0c/xCXV96SK5hNrfi8d98qN/EF2IUT2
+	 AwgS0FwULHoYP9+mjljDPMdOCVbH+R/PxZR1gfYASOcGAfMbZ8NPpf7DBI0t24tBZr
+	 uLAZF5xKxNsAA==
+Date: Wed, 02 Dec 2026 19:04:19 +0000
+To: "dlan@kernel.org" <dlan@kernel.org>
+From: Ioannis Karazournias <i.karazournias@pm.me>
+Subject: Re: [PATCH RESEND v2 0/8] mmc: spacemit: Improve clock and tuning logic
+Message-ID: <-z5xd_HsUdN3D5AoSe6L2ChKIVbJGceyyEPhqCXDcEcQ9-rsH93JkHzH75EZ1H0Q_6w-B8c6OuaFx8YaVYTt5Cp7-7lKK9Ogb7eiiUrtEAs=@pm.me>
+Feedback-ID: 157843342:user:proton
+X-Pm-Message-ID: f4be033c8ff86c1dcec812850bb806bf6ac98aee
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Bad-Reply: 'Re:' in Subject but no References or In-Reply-To headers
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_020115_786767_AB98E8C7 
-X-CRM114-Status: GOOD (  13.22  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261202_110435_326536_A7393928 
+X-CRM114-Status: UNSURE (   2.79  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-Mailman-Approved-At: Tue, 29 Dec 2026 15:35:42 -0800
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,124 +65,36 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Cc: "tgamblin@baylibre.com" <tgamblin@baylibre.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "alan.tseng.cs@gmail.com" <alan.tseng.cs@gmail.com>, "linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>, "adrian.hunter@intel.com" <adrian.hunter@intel.com>, "ulfh@kernel.org" <ulfh@kernel.org>, "legoll@online.fr" <legoll@online.fr>, "long.wan@linux.spacemit.com" <long.wan@linux.spacemit.com>, "troy.mitchell@linux.spacemit.com" <troy.mitchell@linux.spacemit.com>, "linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>, "spacemit@lists.linux.dev" <spacemit@lists.linux.dev>, "ikerpedrosam@gmail.com" <ikerpedrosam@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The page fault trace points are only implemented for x86 and riscv.
-However, there is some interest in adding this for arm64 as well.
+Tested on the Orange Pi RV2 (SpacemiT K1) with its onboard AP6256
+(BCM43456) SDIO WiFi on sdhci1 (fixed 1.8 V vqmmc, "default" pinctrl
+state only), on v6.18 under OpenWrt.
 
-Instead of repeating the same code for each architectures, move these trace
-points into mm_account_fault() and make them available for all
-architectures.
+I hit the same two crashes while bringing up the WiFi: the 32-bit
+access to SDHCI_HOST_CONTROL2 faulting in probe (fixed by 3/8), and the
+NULL pinctrl state in the voltage switch path (fixed by 1/8).
 
-Link: https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
-Link: https://lore.kernel.org/lkml/20260902115216.49158-1-jbouron@amazon.com/
-Signed-off-by: Nam Cao <namcao@linutronix.de>
----
- arch/riscv/mm/fault.c |  8 --------
- arch/x86/mm/fault.c   | 15 ---------------
- mm/memory.c           |  9 +++++++++
- 3 files changed, 9 insertions(+), 23 deletions(-)
+With this series applied the card enumerates as UHS-I SDR104 at
+204.8 MHz, brcmfmac loads its firmware, and AP mode on 5 GHz VHT80 runs
+at ~220/260 Mbit/s down/up over about two hours of testing. The SD card
+on sdhci0 keeps working at SDR104.
 
-diff --git a/arch/riscv/mm/fault.c b/arch/riscv/mm/fault.c
-index 83fc2e93ca48..aac99d23e86e 100644
---- a/arch/riscv/mm/fault.c
-+++ b/arch/riscv/mm/fault.c
-@@ -19,9 +19,6 @@
- #include <asm/ptrace.h>
- #include <asm/tlbflush.h>
- 
--#define CREATE_TRACE_POINTS
--#include <trace/events/exceptions.h>
--
- #include "../kernel/head.h"
- 
- static void show_pte(unsigned long addr)
-@@ -293,11 +290,6 @@ void handle_page_fault(struct pt_regs *regs)
- 	if (kprobe_page_fault(regs, cause))
- 		return;
- 
--	if (user_mode(regs))
--		trace_page_fault_user(addr, regs, cause);
--	else
--		trace_page_fault_kernel(addr, regs, cause);
--
- 	/*
- 	 * Fault-in kernel-space virtual memory on-demand.
- 	 * The 'reference' page table is init_mm.pgd.
-diff --git a/arch/x86/mm/fault.c b/arch/x86/mm/fault.c
-index 6e769477bf4d..a6cda486ee15 100644
---- a/arch/x86/mm/fault.c
-+++ b/arch/x86/mm/fault.c
-@@ -36,9 +36,6 @@
- #include <asm/fred.h>
- #include <asm/sev.h>			/* snp_dump_hva_rmpentry()	*/
- 
--#define CREATE_TRACE_POINTS
--#include <trace/events/exceptions.h>
--
- /*
-  * Returns 0 if mmiotrace is disabled, or if the fault is not
-  * handled by mmiotrace:
-@@ -1454,22 +1451,10 @@ void do_user_addr_fault(struct pt_regs *regs,
- }
- NOKPROBE_SYMBOL(do_user_addr_fault);
- 
--static __always_inline void
--trace_page_fault_entries(struct pt_regs *regs, unsigned long error_code,
--			 unsigned long address)
--{
--	if (user_mode(regs))
--		trace_page_fault_user(address, regs, error_code);
--	else
--		trace_page_fault_kernel(address, regs, error_code);
--}
--
- static __always_inline void
- handle_page_fault(struct pt_regs *regs, unsigned long error_code,
- 			      unsigned long address)
- {
--	trace_page_fault_entries(regs, error_code, address);
--
- 	if (unlikely(kmmio_fault(regs, address)))
- 		return;
- 
-diff --git a/mm/memory.c b/mm/memory.c
-index 2ea57d557f06..1afb5a1f87d1 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -81,6 +81,10 @@
- 
- #include <trace/events/kmem.h>
- 
-+#define CREATE_TRACE_POINTS
-+#include <trace/events/exceptions.h>
-+#undef CREATE_TRACE_POINTS
-+
- #include <asm/io.h>
- #include <asm/mmu_context.h>
- #include <asm/tlb.h>
-@@ -6902,6 +6906,11 @@ static inline void mm_account_fault(struct mm_struct *mm, struct pt_regs *regs,
- 	if (!regs)
- 		return;
- 
-+	if (user_mode(regs))
-+		trace_page_fault_user(address, regs, flags);
-+	else
-+		trace_page_fault_kernel(address, regs, flags);
-+
- 	perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, address);
- 
- 	if (major)
--- 
-2.47.3
+One hang was seen with an earlier build that capped the SDIO clock at
+50 MHz (34 MHz actual); it has not happened again since the cap was
+removed.
+
+Tested-by: Ioannis Karazournias <i.karazournias@pm.me>
+
 
 
 _______________________________________________
