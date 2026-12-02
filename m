@@ -2,99 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3167D606A32C
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 09:36:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C24D606A335
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 10:00:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xezV7D57;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoERje+y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HhV5wau+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TM4IVIeiTIb5zH2Nk6Qt3rXCnIUaFYvx2vPIdO+NRoo=; b=xezV7D57/JqBCW7yV/19fqK7kz
-	fT3SljXulodftSlc0ahfbEd9RU5bj8vq79TFno4W1etEtNZ+6oX8+HLjTbnZ6LmZgv46aqzHJoPjq
-	mh0efacFPY8w7lpr0OlTgbAvaz/MbtPjktmlufRp02Kr7shMRUIHJ20s+KvjSIRCoAK5J7gAhlPaH
-	Z/XsbUx+ObDD0GQidC9PiX9NQuo2y7JAoeBKh5sQaBiRrV9OqEuz9jfvRCSbcqw7MlVmml/+aO+hs
-	Dz2HWJtbdBKq/dkxiBwrUGe8TPKoJKVOnGAdSMgeO1Pt+pFObXSq7RfMqrOLoqOcZgQ6jGHjGbcUJ
-	+cq/pOiA==;
+	bh=JhTdds5TZfoieIh0GXyymudhMWUb6T9q+y61xpaQDKs=; b=HhV5wau+t5YGBYWFrZuUkHi0ka
+	qGgeh1mtzRZDdK6FRBNcBhTXvDk5/3Vntjv42umOFIc1+SFVxsvNhyxbdHf2DwqZK9VOZouOzezGd
+	yPNyEguqTtDgh4o4MRVhQafb59hEuHTfueINDTyN9jarOHlBFKRbqv/pjcZocdeEqJg1G8opsoL5x
+	aKrQ0w1Cr3+hOCGF0cc0ZzBx+R4N9RrrLrmbAg5j+P8UbmYQUTdFuWDa1953iL2b0+FaagERJdb8w
+	PAa9mVF638jwvS6Ss7JgA3iTa4n5Q28v+pY09aouBJZ5t8JPvh2xYGxOOGj1CJY3JY1OFUY2FWDop
+	0kt4kUrQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYglT-0000000As3r-3gV4;
-	Wed, 02 Dec 2026 09:36:39 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYh8L-0000000AyAj-2tnP;
+	Wed, 02 Dec 2026 10:00:17 +0000
+Received: from mail-m49197.qiye.163.com ([45.254.49.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYglR-0000000As3L-2IEF;
-	Wed, 02 Dec 2026 09:36:37 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 46D7B402FD;
-	Wed,  2 Dec 2026 09:36:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883151F0089C;
-	Wed,  2 Dec 2026 09:36:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204196;
-	bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JoERje+yJEVAP7daT6AJUw3y4IFcWZwYpvm5V6ajCYbgnMfNqsr9SdaWMCoF2cJTC
-	 6aQsu0V22p9q8gwJOGXDSOFCEWzzBiZHrdd/l5eI0+hDML4WcHmuCZeCKedXaUzy8K
-	 RQA625Gujj1PSTEo0ypZHy04T1z4RCIFIu70W5IhDSRW3AHtlDSbbjYPoVCQUtz6OS
-	 pNwj77C0179xHrPKve6asVHkivqpPK/l+hHirM0j6/Q2VD+LuT1Cgq43ml7flBbJLd
-	 kbQgESzoabUIR7GVPg/9RXLY43NleZe+JkyzfSe8Dejkdv4DBFd+Vvf8DWi8VcZz/I
-	 6d/rJhburgGMw==
-Date: Wed, 2 Dec 2026 09:36:19 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Eric Curtin <ericcurtin17@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Muchun Song <muchun.song@linux.dev>, 
-	Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>, 
-	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Russell King <linux@armlinux.org.uk>, 
-	Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>, 
-	Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>, 
-	Fugang Duan <fugang.duan@cixtech.com>, 
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>, Kiryl Shutsemau <kas@kernel.org>, 
-	Rick Edgecombe <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jacky Huang <ychuang3@nuvoton.com>, 
-	Shan-Chun Hung <schung@nuvoton.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
-	Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
-	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev, 
-	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linaro-mm-sig@lists.linaro.org
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-Message-ID: <aw_jWZ_swp33wzh7@gremlin>
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+	id 1xYh8E-0000000Ay0f-21MP
+	for linux-riscv@lists.infradead.org;
+	Wed, 02 Dec 2026 10:00:14 +0000
+Received: from Vostro-3710.. (unknown [14.220.232.40])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56d1ff3f6;
+	Wed, 2 Dec 2026 18:00:05 +0800 (GMT+08:00)
+From: Chukun Pan <amadeus@jmu.edu.cn>
+To: Yixun Lan <dlan@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	Chukun Pan <amadeus@jmu.edu.cn>
+Subject: [PATCH 1/2] riscv: dts: spacemit: correct regulator for BPI-F3
+Date: Wed,  2 Dec 2026 18:00:00 +0800
+Message-Id: <20261202100001.1278152-1-amadeus@jmu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+X-HM-Tid: 0aa23632723d03a2kunm76ffe0d24bf171
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGE0aVktOGktITxhKHU9PS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKT1VJSUtVSUhJVU9LWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_020010_784912_B72F9099 
+X-CRM114-Status: UNSURE (   6.55  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,56 +73,162 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Obviously NAK to this, and everything you're doing. Stop.
+Correct the regulators name based on the schematic. Remove
+regulators that do not have driver/device dependencies.
 
-On Wed, Dec 02, 2026 at 03:17:36AM +0000, Eric Curtin wrote:
-> From: Eric Curtin <eric.curtin@docker.com>
-> The patches here convert RDMA drivers. They apply on top of the core series
-> [1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
+Signed-off-by: Chukun Pan <amadeus@jmu.edu.cn>
+---
+As per previous discussions[1], remove regulators that do not
+have driver/device dependencies.
+[1] https://lore.kernel.org/lkml/20260516134602-GKA3679294@kernel.org/
+---
+ .../boot/dts/spacemit/k1-bananapi-f3.dts      | 60 ++++++++-----------
+ 1 file changed, 25 insertions(+), 35 deletions(-)
 
-The 'core series' is you taking somebody's previously submitted work, feeding it
-into an LLM and putting your name on it.
+diff --git a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts b/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
+index 7994d8eaf337..32b62f9522e9 100644
+--- a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
++++ b/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
+@@ -37,50 +37,40 @@ led1 {
+ 		};
+ 	};
+ 
+-	pcie_vcc_3v3: regulator-pcie-vcc3v3 {
++	pcie_vcc3v3: regulator-pcie-vcc3v3 {
+ 		compatible = "regulator-fixed";
+-		regulator-name = "PCIE_VCC3V3";
++		regulator-name = "pcie_vcc3v3";
+ 		regulator-min-microvolt = <3300000>;
+ 		regulator-max-microvolt = <3300000>;
+ 		regulator-always-on;
+ 	};
+ 
+-	reg_dc_in: regulator-dc-in-12v {
++	vcc4v0_sys: regulator-vcc4v0-sys {
+ 		compatible = "regulator-fixed";
+-		regulator-name = "dc_in_12v";
+-		regulator-min-microvolt = <12000000>;
+-		regulator-max-microvolt = <12000000>;
+-		regulator-boot-on;
+-		regulator-always-on;
+-	};
+-
+-	reg_vcc_4v: regulator-vcc-4v {
+-		compatible = "regulator-fixed";
+-		regulator-name = "vcc_4v";
++		regulator-name = "vcc4v0_sys";
+ 		regulator-min-microvolt = <4000000>;
+ 		regulator-max-microvolt = <4000000>;
+ 		regulator-boot-on;
+ 		regulator-always-on;
+-		vin-supply = <&reg_dc_in>;
+ 	};
+ 
+-	regulator-usb3-vbus-5v {
++	vcc5v_vbus: regulator-vcc5v-vbus {
+ 		compatible = "regulator-fixed";
+-		regulator-name = "USB30_VBUS";
++		enable-active-high;
++		gpio = <&gpio K1_GPIO(97) GPIO_ACTIVE_HIGH>;
++		regulator-name = "5v_vbus";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+ 		regulator-always-on;
+-		gpio = <&gpio K1_GPIO(97) GPIO_ACTIVE_HIGH>;
+-		enable-active-high;
+ 	};
+ 
+-	usb3_hub_5v: regulator-usb3-hub-5v {
++	vcc5v0_hub: regulator-vcc5v0-hub {
+ 		compatible = "regulator-fixed";
+-		regulator-name = "USB30_HUB";
++		enable-active-high;
++		gpio = <&gpio K1_GPIO(123) GPIO_ACTIVE_HIGH>;
++		regulator-name = "vcc5v0_hub";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+-		gpio = <&gpio K1_GPIO(123) GPIO_ACTIVE_HIGH>;
+-		enable-active-high;
+ 	};
+ };
+ 
+@@ -226,13 +216,13 @@ pmic@41 {
+ 		reg = <0x41>;
+ 		bootph-pre-ram;
+ 		interrupts = <64>;
+-		vin1-supply = <&reg_vcc_4v>;
+-		vin2-supply = <&reg_vcc_4v>;
+-		vin3-supply = <&reg_vcc_4v>;
+-		vin4-supply = <&reg_vcc_4v>;
+-		vin5-supply = <&reg_vcc_4v>;
+-		vin6-supply = <&reg_vcc_4v>;
+-		aldoin-supply = <&reg_vcc_4v>;
++		vin1-supply = <&vcc4v0_sys>;
++		vin2-supply = <&vcc4v0_sys>;
++		vin3-supply = <&vcc4v0_sys>;
++		vin4-supply = <&vcc4v0_sys>;
++		vin5-supply = <&vcc4v0_sys>;
++		vin6-supply = <&vcc4v0_sys>;
++		aldoin-supply = <&vcc4v0_sys>;
+ 		dldoin1-supply = <&buck5>;
+ 		dldoin2-supply = <&buck5>;
+ 
+@@ -352,11 +342,11 @@ &pcie1_phy {
+ 
+ &pcie1_port {
+ 	phys = <&pcie1_phy>;
+-	vpcie3v3-supply = <&pcie_vcc_3v3>;
++	vpcie3v3-supply = <&pcie_vcc3v3>;
+ };
+ 
+ &pcie1 {
+-	vpcie3v3-supply = <&pcie_vcc_3v3>;
++	vpcie3v3-supply = <&pcie_vcc3v3>;
+ 	status = "okay";
+ };
+ 
+@@ -368,11 +358,11 @@ &pcie2_phy {
+ 
+ &pcie2_port {
+ 	phys = <&pcie2_phy>;
+-	vpcie3v3-supply = <&pcie_vcc_3v3>;
++	vpcie3v3-supply = <&pcie_vcc3v3>;
+ };
+ 
+ &pcie2 {
+-	vpcie3v3-supply = <&pcie_vcc_3v3>;
++	vpcie3v3-supply = <&pcie_vcc3v3>;
+ 	status = "okay";
+ };
+ 
+@@ -418,7 +408,7 @@ &usb_dwc3 {
+ 	hub_2_0: hub@1 {
+ 		compatible = "usb2109,2817";
+ 		reg = <0x1>;
+-		vdd-supply = <&usb3_hub_5v>;
++		vdd-supply = <&vcc5v0_hub>;
+ 		peer-hub = <&hub_3_0>;
+ 		reset-gpios = <&gpio K1_GPIO(124) GPIO_ACTIVE_LOW>;
+ 	};
+@@ -426,7 +416,7 @@ hub_2_0: hub@1 {
+ 	hub_3_0: hub@2 {
+ 		compatible = "usb2109,817";
+ 		reg = <0x2>;
+-		vdd-supply = <&usb3_hub_5v>;
++		vdd-supply = <&vcc5v0_hub>;
+ 		peer-hub = <&hub_2_0>;
+ 		reset-gpios = <&gpio K1_GPIO(124) GPIO_ACTIVE_LOW>;
+ 	};
+-- 
+2.34.1
 
-> of each other. Patches authored by Ryan Roberts come from his v1 [2],
-> updated for v7.4-rc5. The full tree is at:
->   https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
->
-> Testing: allmodconfig with the option enabled builds cleanly on arm64
-> with all of these applied, and the defconfig kernel boots to userspace
-> with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
-> this series is not otherwise exercised on hardware.
->
-> Tool use: these conversions were prepared with an LLM coding assistant
-> (opencode with Claude Sonnet), driven by build errors and followed by an
-
-Sonnet... *shakes head*.
-
-> automated review pass. I have not hand-audited every patch, so please
-> review with that in mind and tell me where you would prefer a different
-> approach for your subsystem.
-
-"Please donate your actual human time to stuff I got an LLM to do and do not
-understand."
-
->
->  .clang-format                                 |    807 +
-
-<... 12 MiB of text ...>
-
-Sigh.
-
-Please stop with this, you clearly haven't a clue what you're doing and we're
-not interested in your faulty AI slop, thanks.
-
---
-Cheers, Lorenzo
 
 _______________________________________________
 linux-riscv mailing list
