@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B77F2606A322
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 16:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09270606A31A
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 16:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=48MKSxsv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=A8O2pNuJ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kSr+08YW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1Ww7vkyg;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=OU4J5q7r;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ABp9B8g4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -15,60 +15,59 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tPNHt+dzLQZn/+/qxE/XFbOg+fqQTv2nLy1oqqzVubw=; b=48MKSxsvqZZkZf1D3v5vElkdYC
-	WxtBohySTQSM0XdlpnFoCNPOkZqUjBAUoNYmwa9M2Tp9OgKpdMP0+nAIIv4liv6GQzcFhbttuNwNc
-	KVn3xRq1mwWTFsLGsmSElckdsaTKRymrpwVQ7lV9F8UC4l5pqkO15+MSrwJIgGqxSJeu1jjX//nQH
-	UCkBTeMPEfIesa7I16OvhUQdzQXL+VT31la06+fVWIvfTkwXOb9Vi8zp1t6C8JFH+t/FdZ62S4bl6
-	1XsYqPRA1GFt96zbtZsfn/AtBEwVXCVceeLrl0sHHxw9cT+/b7RGA3P0Ce4ce/Lv2UdnOeploP2iF
-	/RUluglg==;
+	bh=zYR6xIw9nLrh9g1y4zDaQ9/kPQH5UQW4WDJlDqH4Exo=; b=1Ww7vkygOS3HvjKW1NLurVmQ5A
+	waYBP4o858jP/KFzQPY1SJnZJOrZgPdcIa5cJ7TOw2soQ0JmpOTzPt6WPXl6sGoTLprLVjEStBjhW
+	Glk9T0c9irxwVzzKOUb/uXLNbJmaN3qA5o43pVrg9FszuJe60JHqRmk5ziZz+PjWztKfbWi8Te+3R
+	2Mm7gz+sPZ6zph0OKHTaFpWXO77sYhqfoLaP1oP0lRVvGqxeBGhh/LqUioH5yUn4xd8dcS6lqoZBN
+	KwHoPQDF/h6QRkPpwVTOx6rG3seuiyE+fQyrZEl/Bc2xw241uLAVcHHDs9qst6n00VP1HdrQ3Kgq/
+	TdoIWZmQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnCa-0000000CBBF-2c0B;
-	Wed, 02 Dec 2026 16:29:04 +0000
+	id 1xYnCl-0000000CBbU-0uDz;
+	Wed, 02 Dec 2026 16:29:15 +0000
 Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnCT-0000000CAqC-1fsd;
-	Wed, 02 Dec 2026 16:28:57 +0000
+	id 1xYnCj-0000000CBVe-1KS7;
+	Wed, 02 Dec 2026 16:29:13 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=References:Content-Type:Cc:To:
 	In-Reply-To:Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=Fsc8x+sLGGZ30bVrZxHrQcpwFc64GPBYooGqWZ2eJsA=; b=A8O2pNuJ1fq50VnfSR3KAW/gOj
-	osV9Wb0o9V6v1miiJNcmPWiI+mr1rpniMLngss4Q4IkA0Ct0pklrQ07YIx6SnVxQxXAlXqXvoCZ8p
-	rQldYvSodg1SrWgr4ustiLPVdV7LPLWrgyEKDfZrJW4bxwc4CFBHAZH1IqGT9fDKDPCt2wIoeVvOp
-	bB33Sh6Dalry9XsT4whq4gk4XDFgox2fmrA51GYH5G/bKSy9GXa3Y/RYFgI1ugiDl9QTzrcWgkUI1
-	QQkjfXBJgUAV02UBVYK1mu3xVQrokLhhZXkQBCFzPU97JMCoQkc/XRyDmGdRBsbT0bgQEF9n2nbYB
-	KAbbD2SQ==;
-Received: from mailout1.w1.samsung.com ([210.118.77.11])
+	bh=Hwn+KozTjqbKLEcXpvaSk85eL6QS1Y+pGx+rClS7K7k=; b=OU4J5q7rqnE0+dA3Hsxga5rSho
+	s3Z/dcSkeK0lLbcauEHxV/k0RjYNszyYNvjPJMMmZbFmIou37R/Z+MB6nEm3oyno+3RzKfdIEkDRc
+	2pd+mTHSIxItZZfqmWCT7LOF/5lRTfcx5fYYbHy6AxPnFpdCC9RqVWBgpmF6VZ78XFwD0+pDAmqCG
+	0IUioeoMPsSbPq1uBISpwRSZbG1seafI5N5GUkWeMy+jQgab4VJCU0gmRZHELe8Vp6tzmTePycATi
+	zkLsq536Nkqr+9jvQDg1AAq1+bFRHvXLd1EdlsHx5KN+QDCNtF6rktUvk6aLbSN5nBnGk+4sQhNx8
+	npHJGdug==;
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
 	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnC6-00000005BEf-1fxz;
-	Wed, 02 Dec 2026 16:28:47 +0000
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162832euoutp0143fb72c5ee375d0c7294b00068baafa7~tfK3G1p9j0983409834euoutp01_;
-	Wed,  2 Dec 2026 16:28:32 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202162832euoutp0143fb72c5ee375d0c7294b00068baafa7~tfK3G1p9j0983409834euoutp01_
+	id 1xYnC9-00000005BUk-3Vnc;
+	Wed, 02 Dec 2026 16:29:08 +0000
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162836euoutp026bd5c9adec4e21a9e67684d70482c047~tfK67En6C3226532265euoutp02B;
+	Wed,  2 Dec 2026 16:28:36 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162836euoutp026bd5c9adec4e21a9e67684d70482c047~tfK67En6C3226532265euoutp02B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796228912;
-	bh=Fsc8x+sLGGZ30bVrZxHrQcpwFc64GPBYooGqWZ2eJsA=;
+	s=mail20170921; t=1796228916;
+	bh=Hwn+KozTjqbKLEcXpvaSk85eL6QS1Y+pGx+rClS7K7k=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=kSr+08YWpyYPIJolt4Xh/qZr5hXVdITq59U481eg2fiwMf1JyBlBbG6izw4cMWqQz
-	 tTkN4DDDknu8+SqLUSdJoMEavVafPzHxxTwJJ0SO1Jhr0NM+61JhTqBvtt0P84Uzgr
-	 vcVNy0bj7ZrVDcCkvsjH+URvJuV8XEkPO9V6p484=
+	b=ABp9B8g4xX1p8Nj2s0tqFMkcDeXcdOvlFem3Qh9M0tjvYyfc+lVtImh9kz4JbonSs
+	 CzhesCHDaOskJKB6oRGQ5JuE5PvT6olWExuUkJoY7PctQU4UY0PExC7kcU+zFsTi+o
+	 Th27j3goxcgQXruU7Dpe0ymGFkwyZOtwVznqaqLw=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162831eucas1p15f56cfa008a34a0e359a80114dbaad56~tfK2a1p7z2021920219eucas1p1j;
-	Wed,  2 Dec 2026 16:28:31 +0000 (GMT)
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162835eucas1p29a529c685761ae2680b5939767bc3b16~tfK6EVaUs1064910649eucas1p2P;
+	Wed,  2 Dec 2026 16:28:35 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162829eusmtip2f6d430f827b0576bfeb829b5d4cf94eb~tfK0vxJ9v1327413274eusmtip2S;
-	Wed,  2 Dec 2026 16:28:29 +0000 (GMT)
+	20261202162833eusmtip268bfa62d11e51f4e2a83cc2724ba329a~tfK4SyK551276912769eusmtip2X;
+	Wed,  2 Dec 2026 16:28:33 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:28:09 +0100
-Subject: [PATCH v9 11/16] drm/bridge: inno-hdmi: Make the supported HDMI
- version selectable
+Date: Wed, 02 Dec 2026 17:28:11 +0100
+Subject: [PATCH v9 13/16] soc: starfive: Add jh7110-vout-subsystem driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-jh7110-clean-send-v9-11-6e546abf0ee8@samsung.com>
+Message-Id: <20261202-jh7110-clean-send-v9-13-6e546abf0ee8@samsung.com>
 In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
 	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
@@ -89,26 +88,26 @@ To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
 	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
 	Sadhasivam <mani@kernel.org>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2279;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5686;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=DLsoliVQRkmTp4KsuliarCXtspw7w7bKK3hmGo0Yews=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIvvzjBitnP7bVxXcmRz3O6DnCu+8jl5HbDiDQuvL
-	+Ase76mo5SFQYyDQVZMkeXsxmgjyX8MT8uPP/4FM4eVCWQIAxenAEzEpYORoXGKSYaSjP7S+dt3
-	aXfaXcj8zxr7KfOQ5ryCU0bLHFRCUhkZmsJdH53cWMT6eb5YudWKaq51JzXrluSocrRmdmRlB9a
-	wAAA=
+	bh=1hgfOIYoTQ5Ija5HE+RRppVXAzt2wlD596t2L8iUqQI=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuEvcWJl05r1EyG3x5OUzpwtuzDZhyvH6y/bs4TSJp
+	lV/ji+a31HKwiDGwSArpshydmO0keQ/hqflxx//gpnDygQyhIGLUwAmcsOckeFF1P7t0x9cEGrL
+	3XOBdzHjstjM49HzGz9/YDMu7EtVeNTFyNAUmTrzSm7t+YKEWZPfbZ75tehjbRnHm/tRltuaTFd
+	/a2AAAA==
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162831eucas1p15f56cfa008a34a0e359a80114dbaad56
+X-CMS-MailID: 20261202162835eucas1p29a529c685761ae2680b5939767bc3b16
 X-Msg-Generator: CA
-X-RootMTR: 20261202162831eucas1p15f56cfa008a34a0e359a80114dbaad56
+X-RootMTR: 20261202162835eucas1p29a529c685761ae2680b5939767bc3b16
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202162831eucas1p15f56cfa008a34a0e359a80114dbaad56
+X-CMS-RootMailID: 20261202162835eucas1p29a529c685761ae2680b5939767bc3b16
 References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-	<CGME20261202162831eucas1p15f56cfa008a34a0e359a80114dbaad56@eucas1p1.samsung.com>
+	<CGME20261202162835eucas1p29a529c685761ae2680b5939767bc3b16@eucas1p2.samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_162835_157677_F69D460A 
-X-CRM114-Status: GOOD (  14.00  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261202_162839_456330_9E200DC8 
+X-CRM114-Status: GOOD (  21.73  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,7 +117,7 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Cc: Joshua Peisach <jpeisach@ubuntu.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Maud Spierings <maud_spierings@murena.io>, linux-rockchip@lists.infradead.org, Icenowy Zheng <zhengxingda@iscas.ac.cn>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, linux-riscv@lists.infradead.org, Graham Markall <hello@big-grey.co.uk>, Owen O'Hehir <oo.hehir@gmail.com>, linux-arm-kernel@lists.infradead.org, Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Joshua Peisach <jpeisach@ubuntu.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Maud Spierings <maud_spierings@murena.io>, linux-rockchip@lists.infradead.org, Conor Dooley <conor.dooley@microchip.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, Byron Stanoszek <gandalf@winds.org>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, linux-riscv@lists.infradead.org, Graham Markall <hello@big-grey.co.uk>, Owen O'Hehir <oo.hehir@gmail.com>, linux-arm-kernel@lists.infradead.org, Marek Szyprowski <m.szyprowski@samsung.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
@@ -129,57 +128,150 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-inno_hdmi_probe() advertises HDMI 1.2 for every integration, which caps
-the TMDS character rate at 165 MHz. That matches the Rockchip variants,
-whose PHY configuration tables stop at 165 MHz, but not every SoC that
-uses this controller: the StarFive JH7110 supports HDMI 1.4b and drives
-pixel clocks up to 297 MHz for 3840x2160 and 4096x2160 at 30 Hz.
+Nothing in the video output subsystem can reach its own registers until
+the NoC display bus clock and reset are up and PD_VOUT is powered, and
+those are shared by every device in the region. Leaving them to whichever
+consumer probes first works by accident and stops working as soon as the
+probe order changes.
 
-Add a plat_data field for the supported version and keep HDMI 1.2 when
-it is left unset, so the Rockchip integrations are unchanged.
+Add a driver for the subsystem node that takes the bus clock and reset,
+holds a runtime PM reference so genpd keeps PD_VOUT powered, and then
+populates its children. All three are released only once the last child
+is gone.
 
+Tested-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Tested-by: Byron Stanoszek <gandalf@winds.org>
 Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- drivers/gpu/drm/bridge/inno-hdmi.c | 3 ++-
- include/drm/bridge/inno_hdmi.h     | 3 +++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ drivers/soc/starfive/Kconfig                 | 16 ++++++
+ drivers/soc/starfive/Makefile                |  1 +
+ drivers/soc/starfive/jh7110-vout-subsystem.c | 82 ++++++++++++++++++++++++++++
+ 3 files changed, 99 insertions(+)
 
-diff --git a/drivers/gpu/drm/bridge/inno-hdmi.c b/drivers/gpu/drm/bridge/inno-hdmi.c
-index b14510e5e1f00d78aa08506f252a14839be8e7cf..a6970a4e2bf802a61e895cd10014c291036aa580 100644
---- a/drivers/gpu/drm/bridge/inno-hdmi.c
-+++ b/drivers/gpu/drm/bridge/inno-hdmi.c
-@@ -1168,7 +1168,8 @@ struct inno_hdmi *inno_hdmi_probe(struct platform_device *pdev,
- 	hdmi->bridge.type = DRM_MODE_CONNECTOR_HDMIA;
- 	hdmi->bridge.vendor = "Inno";
- 	hdmi->bridge.product = "Inno HDMI";
--	hdmi->bridge.supported_hdmi_ver = HDMI_VERSION_1_2;
-+	hdmi->bridge.supported_hdmi_ver = plat_data->supported_hdmi_ver ?:
-+					  HDMI_VERSION_1_2;
+diff --git a/drivers/soc/starfive/Kconfig b/drivers/soc/starfive/Kconfig
+index e19994a212d4af49eaed595bab6fecc19677b2b3..d57480c42f2b6b06142b591e6ccef4909aced978 100644
+--- a/drivers/soc/starfive/Kconfig
++++ b/drivers/soc/starfive/Kconfig
+@@ -21,4 +21,20 @@ config SOC_STARFIVE_JH7110_HDMI_SUBSYSTEM
+ 	  for the "PHY" and the "controller", which have their own clocks
+ 	  and roles but share the register space.
  
- 	hdmi->bridge.ddc = inno_hdmi_i2c_adapter(hdmi);
- 	if (IS_ERR(hdmi->bridge.ddc))
-diff --git a/include/drm/bridge/inno_hdmi.h b/include/drm/bridge/inno_hdmi.h
-index cc5099d05f641eef5de91ed5becde7337c04b013..89a38f26091eda1ef7818fea9d1d9c99e4ae019e 100644
---- a/include/drm/bridge/inno_hdmi.h
-+++ b/include/drm/bridge/inno_hdmi.h
-@@ -6,6 +6,7 @@
- #ifndef __INNO_HDMI__
- #define __INNO_HDMI__
- 
-+#include <linux/hdmi.h>
- #include <linux/types.h>
- 
- #include <drm/drm_modes.h>
-@@ -34,6 +35,8 @@ struct inno_hdmi_plat_data {
- 	struct inno_hdmi_phy_config *default_phy_config;
- 	/* Clock the register interface from the TMDS clock, not the system clock. */
- 	bool reg_clk_source_tmds;
-+	/* HDMI version the integration supports; HDMI 1.2 if left unset. */
-+	enum hdmi_version supported_hdmi_ver;
- };
- 
- struct inno_hdmi *inno_hdmi_bind(struct platform_device *pdev,
++config SOC_STARFIVE_JH7110_VOUT_SUBSYSTEM
++	tristate "StarFive JH7110 video output subsystem driver"
++	depends on ARCH_STARFIVE || COMPILE_TEST
++	depends on OF
++	select PM
++	help
++	  This option enables the parent driver for the StarFive JH7110
++	  video output subsystem, which the documentation calls dom_vout_top.
++
++	  The subsystem covers the DC8200 display controller, the HDMI
++	  transmitter, the video output clock generator and the video output
++	  system controller. They share one NoC port whose clock and reset
++	  gate access to the whole register region, and the region sits in
++	  the PD_VOUT power domain. This driver owns those resources and
++	  holds them for as long as any of its children exist.
++
+ endmenu
+diff --git a/drivers/soc/starfive/Makefile b/drivers/soc/starfive/Makefile
+index 36fbb6f984986e4794ffb2c6c1485b6644efc4eb..3b8b8a6847f9021920a9af7296c49e1c45114c34 100644
+--- a/drivers/soc/starfive/Makefile
++++ b/drivers/soc/starfive/Makefile
+@@ -1,3 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-y += socinfo/
+ obj-$(CONFIG_SOC_STARFIVE_JH7110_HDMI_SUBSYSTEM) += jh7110-hdmi-subsystem.o
++obj-$(CONFIG_SOC_STARFIVE_JH7110_VOUT_SUBSYSTEM) += jh7110-vout-subsystem.o
+diff --git a/drivers/soc/starfive/jh7110-vout-subsystem.c b/drivers/soc/starfive/jh7110-vout-subsystem.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..af632692e2139d9d07edd478a299b170ad1b7104
+--- /dev/null
++++ b/drivers/soc/starfive/jh7110-vout-subsystem.c
+@@ -0,0 +1,82 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Driver for the StarFive JH7110 video output subsystem
++ *
++ * Copyright (c) 2025 Samsung Electronics Co., Ltd.
++ * Author: Michal Wilczynski <m.wilczynski@samsung.com>
++ *
++ * The display hardware sits behind a single NoC port whose clock and reset
++ * gate access to every register in the region, inside the PD_VOUT power
++ * domain. Nothing below this node can reach its own registers until all three
++ * are up, so bring them up here and hold them for as long as any child device
++ * exists, rather than leaving them to whichever consumer happens to probe
++ * first.
++ */
++
++#include <linux/clk.h>
++#include <linux/module.h>
++#include <linux/of_platform.h>
++#include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
++#include <linux/reset.h>
++
++static void jh7110_vout_subsys_pm_put(void *data)
++{
++	pm_runtime_put_sync(data);
++}
++
++static int jh7110_vout_subsys_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct reset_control *bus_rst;
++	struct clk *bus_clk;
++	int ret;
++
++	/*
++	 * Take a runtime PM reference for the lifetime of this device. genpd
++	 * only keeps PD_VOUT powered while something actually holds it, and
++	 * an unclocked or unpowered access to this region wedges the bus.
++	 */
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		return ret;
++
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to power on PD_VOUT\n");
++
++	ret = devm_add_action_or_reset(dev, jh7110_vout_subsys_pm_put, dev);
++	if (ret)
++		return ret;
++
++	bus_clk = devm_clk_get_enabled(dev, NULL);
++	if (IS_ERR(bus_clk))
++		return dev_err_probe(dev, PTR_ERR(bus_clk),
++				     "Failed to enable NoC bus clock\n");
++
++	bus_rst = devm_reset_control_get_exclusive_deasserted(dev, NULL);
++	if (IS_ERR(bus_rst))
++		return dev_err_probe(dev, PTR_ERR(bus_rst),
++				     "Failed to deassert NoC bus reset\n");
++
++	return devm_of_platform_populate(dev);
++}
++
++static const struct of_device_id jh7110_vout_subsys_of_match[] = {
++	{ .compatible = "starfive,jh7110-vout-subsystem", },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, jh7110_vout_subsys_of_match);
++
++static struct platform_driver jh7110_vout_subsys_driver = {
++	.probe = jh7110_vout_subsys_probe,
++	.driver = {
++		.name = "jh7110-vout-subsystem",
++		.of_match_table = jh7110_vout_subsys_of_match,
++	},
++};
++module_platform_driver(jh7110_vout_subsys_driver);
++
++MODULE_AUTHOR("Michal Wilczynski <m.wilczynski@samsung.com>");
++MODULE_DESCRIPTION("StarFive JH7110 video output subsystem driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.34.1
