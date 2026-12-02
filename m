@@ -2,94 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB0D8606A6A3
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 02:28:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C100606A682
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 02:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nBzLtFq4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZJ9HjqAk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lhee6e30
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LMezUOLZh2rIeD+HdkjXCVbE48BK44xTDtsfum76ZDw=; b=nBzLtFq4H+Q7I4ueLG8V4Y5CuQ
-	rh+tIR3S8GnNeQ2ocZKC75NB89fHa2f6+mp6WbAmcIn2n+T5v3F4/p5i2RpNP5OQROhrPw1Sde3dr
-	LBUokITc2WvTqskvRCpqtb1ieaJp/U7+qMRCVa6qZbIuVhcWnqZQNIu9KUIP2zxIqdxWfUjAVi7Z4
-	SksU09U43LgjOvDkMYJCjqUPeEA7h7uwe+jd+yY44ZdJTWky7y5fMZDhq+oi7hUTMt9LO4QkFkU3H
-	6c2+/YhguNYiwjj9QCk2QZOP5tsRM+t/yhdJrUuGsVX9xk5IL1TR0/PnneTmTfJ5jQj0cW5jpnzBm
-	wf3YjMHw==;
+	bh=STm7+FhyBAoyKWCA27NHQ8udU/Ho6bnUOf0j54UaXfY=; b=ZJ9HjqAk0qSlju8b+SwlrXIdzL
+	jh0HfBYmVWovP+kcKDFKSGAnZF5T4eSioP3ioUrLQNs/dBcn3lGIP4qkKbWlMJzDjQFKpSwxADi4R
+	PY6SdvjEDDHx6As2fhkHzo1IVcGl9TOMQcNyGjV0g6Ff4skPFbx5LPkJFKHFkquLaycml130YXffh
+	9+1LOf3uNwhWFbtHclbq5XS1m6GguobxAzwc7cT9XAByRLpf3USGYBk3i6gp76+NHNcWnHaLggiYb
+	/IZJR9urjHdlhI7kzadz/HRQ5igoFCZXUB6c/XNoSQL8E3KvWxgj9Nc0n/9wEY457ml0WQLa8reL4
+	N6GObE3Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYa4h-00000009xXY-37sq;
-	Wed, 02 Dec 2026 02:28:03 +0000
-Received: from dggmsgout12.his.huawei.com ([124.71.93.112])
+	id 1xYa8N-00000009y80-0xTl;
+	Wed, 02 Dec 2026 02:31:51 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYa4c-00000009xVG-0V8Z
+	id 1xYa8L-00000009y7n-470x
 	for linux-riscv@lists.infradead.org;
-	Wed, 02 Dec 2026 02:28:01 +0000
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jfM9Q1QRpz20Bp
-	for <linux-riscv@lists.infradead.org>; Wed,  2 Dec 2026 10:27:38 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.252])
-	by mail.maildlp.com (Postfix) with ESMTP id 9E4674056D
-	for <linux-riscv@lists.infradead.org>; Wed,  2 Dec 2026 10:27:53 +0800 (CST)
-Received: from ultra.huawei.com (unknown [10.90.53.71])
-	by APP3 (Coremail) with UTF8SMTPA id _Ch0CgCHjP8ngg9rQwEQGg--.2592S6;
-	Wed, 02 Dec 2026 10:27:53 +0800 (CST)
-From: Pu Lehui <pulehui@huaweicloud.com>
-To: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	bpf@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
+	Wed, 02 Dec 2026 02:31:50 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 22E35605D4;
+	Wed,  2 Dec 2026 02:31:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D241F00893;
+	Wed,  2 Dec 2026 02:31:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796178708;
+	bh=p2IyNRmE6DaTBC3XkRu8AUuHlNQt/uPmSMM6SqLElTI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Lhee6e30QojdmRLZbIJR+4qsD511abHF3KcHpBvysVvSo5A+TT0ygn0xaKkHDykeO
+	 XZWt/s32CzoxhX1HhzQSI3zuQANdPTlu4JrZvWFd3WOfGp2Wq3I9cvGJH47Yz2J9hK
+	 zjCgAv9TAYJ1vsD/Xiy+L+iaA2XvIHQqgvQMP18Y+e/PdrDVLrqpspxG1BpEESzD4l
+	 9eRh1Q0IMW7M4HhtACTpFcuiiDQLkLlTTsxLd08Do0NXnjiih1glOcwiquZEt+lZVo
+	 761V/pQhlMkWjKbfPfuD17R5FVi3xdbpwStLB7s3C8DaUIiEF+qEf8oM3McOnN5X2c
+	 uoUbvVVVyLj2A==
+Date: Wed, 2 Dec 2026 02:31:46 +0000
+From: Yixun Lan <dlan@kernel.org>
+To: E Shattow <e@freeshell.de>
+Cc: Hung-Chun Tseng <alan.tseng.cs@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Pu Lehui <pulehui@huawei.com>,
-	Pu Lehui <pulehui@huaweicloud.com>
-Subject: [PATCH bpf-next v2 4/4] riscv, bpf: Remove arch_bpf_trampoline_skip
-Date: Wed,  2 Dec 2026 02:32:37 +0000
-Message-Id: <20261202023237.3775024-5-pulehui@huaweicloud.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202023237.3775024-1-pulehui@huaweicloud.com>
-References: <20261202023237.3775024-1-pulehui@huaweicloud.com>
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] riscv: dts: spacemit: mark K1 boot nodes
+ bootph-pre-ram
+Message-ID: <20261202023146-GKA26959@kernel.org>
+References: <20261024092558.143621-1-alan.tseng.cs@gmail.com>
+ <20261124231909-GKB245721@kernel.org>
+ <311a1481-0849-4865-88f4-636f13c2c6dc@freeshell.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _Ch0CgCHjP8ngg9rQwEQGg--.2592S6
-X-Coremail-Antispam: 1UD129KBjvJXoW7Zw4Uur48GFy8Jr1fZrWkJFb_yoW8KrWkpF
-	sxCrsxArWDXr48XFn2qa18Xr15t3yvgF17JrWvkay0yay2vr98tFWvkwn0vr9YkFW8Cr1a
-	vFZ09asxZw1DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
-	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
-	z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
-	4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE
-	3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2I
-	x0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8
-	JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2
-	ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
-	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
-	AF1VAY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4l
-	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r
-	1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIY
-	CTnIWIevJa73UjIFyTuYvjTRNdb1DUUUU
-X-CM-SenderInfo: psxovxtxl6x35dzhxuhorxvhhfrp/
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_182758_499284_F33D79C7 
-X-CRM114-Status: GOOD (  10.92  )
-X-Spam-Score: -2.6 (--)
+Content-Disposition: inline
+In-Reply-To: <311a1481-0849-4865-88f4-636f13c2c6dc@freeshell.de>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,84 +77,94 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Pu Lehui <pulehui@huawei.com>
+Hi E Shattow,
 
-Now that the preceding commit extends bpf_arch_text_poke() to cover the
-functionality of arch_bpf_trampoline_skip(), the RV64-specific
-implementation is redundant. Remove it in favor of the generic weak
-implementation which calls bpf_arch_text_poke().
+On 16:49 Tue 24 Nov     , E Shattow wrote:
+> Hi Yixun,
+> 
+> On 11/24/26 15:19, Yixun Lan wrote:
+> > Hi Hung-Chun, 
+> > 
+> > On 17:25 Sat 24 Oct     , Hung-Chun Tseng wrote:
+> >> On the SpacemiT K1 the BootROM loads the next boot stage into SRAM, and
+> >> that stage sets up DRAM. This series marks the nodes it needs for that
+> >> bootph-pre-ram: the SoC clocks, UART, boot media and the two I2C buses
+> >> in k1.dtsi, and the board EEPROM (which holds the DRAM configuration),
+> >> the PMIC rails and the SPI NOR in the board files.
+> >>
+> >> The vendor confirmed that the BootROM itself does not access the
+> >> EEPROM [1]. It is tagged because bootph-pre-ram covers the phase that
+> >> sets up SDRAM, and DRAM cannot be trained without it.
+> >>
+> >> Testing: all K1 DTBs build, and dtbs_check is clean for them with and
+> >> without this series.
+> >>
+> >> I used Claude to help read the U-Boot SPL and the device trees. I
+> >> checked the changes and ran dtbs_check myself.
+> >>
+> >> Changes in v3:
+> >> - Reword both commit messages to describe the hardware instead of what
+> >>   an SPL does, and drop the U-Boot paragraph from patch 1 (E)
+> >> - Tag i2c2 in k1.dtsi too, as every K1 board has the EEPROM there
+> >> - Tag eeprom@50 on the OrangePi RV2 and R2S, missed in v2 (Sashiko)
+> >> - Drop the Assisted-by tags, see commit 1e035297ffda
+> >> - Keep E's Reviewed-by on both patches, as the changes are the ones
+> >>   discussed on v2
+> >> - Link to v2: https://lore.kernel.org/all/20261017180141.3477743-1-alan.tseng.cs@gmail.com/
+> >>
+> >> Changes in v2:
+> >> - Tag i2c8 in k1.dtsi instead of in every board file (Yixun)
+> >> - Rebase onto the spacemit dt-for-next branch
+> >> - Link to v1: https://lore.kernel.org/all/20261012235624.77993-1-alan.tseng.cs@gmail.com/
+> >>
+> >> [1] https://lore.kernel.org/all/20261021083425-GKA125937@kernel.org/
+> >>
+> >> Hung-Chun Tseng (2):
+> >>   riscv: dts: spacemit: k1: mark boot-critical SoC nodes bootph-pre-ram
+> >>   riscv: dts: spacemit: mark K1 board boot devices bootph-pre-ram
+> >>
+> > I'd not put this series on hold, we generally could address other
+> > remains of issue/improvement later. so with
+> > 
+> > Reviewed-by: Yixun Lan <dlan@kernel.org>
+> 
+> With regard to mainline U-Boot use of devicetree-rebasing there is a
+> robust method in U-Boot build system for overrides such that we may
+> adopt these proposed changes there before they are accepted in Linux.
+> 
+Yes, I'm aware of this, and that's fine by me
 
-Also align the skip nop in invoke_bpf_prog() to 4 bytes with c.nop when
-RVC is enabled, as bpf_arch_text_poke() requires 4-byte alignment for
-atomic single-instruction patching.
+> With changes-requested all addressed for v4 I expect the shape of this
+> will be good and it is not holding back anything in Linux kernel. The
+> hold is only due having to ask for what the closed-source BootROM is
+> doing and waiting for this confirmation now instead of having access to
+> see its code directly. There are intellectual property warnings
+> published by SpacemiT prohibiting reverse-engineering the BootROM so it
+> cannot be expected to proceed any more quickly than asking and waiting
+> for a reply.
+> 
+I don't fully understand your concern here, neither bootph-pre-ram nor
+the Device Tree will be used by BootROM, there is no dependency between them..
 
-Signed-off-by: Pu Lehui <pulehui@huawei.com>
----
- arch/riscv/net/bpf_jit_comp64.c | 25 +++++--------------------
- 1 file changed, 5 insertions(+), 20 deletions(-)
+> If you would like to abandon the approach I suggest of considering the
+> effects of BootROM peripheral configuration as a hardware environment
+> needing device tree description and bootph-pre-ram hints for
+> constrained-memory SPL, then that topic can also be discussed. Please be
+> clear what your expectations are, thanks!
+> 
+As my knowledge, the bootph-pre-ram property is used by the filtering mechanism
+(via fdtgrep) of U-Boot's Device Tree to retain necessary nodes in the SPL phase.
+You can check final result spl/u-boot-spl.dtb.
 
-diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
-index ac655db5239f..7d15617aee1b 100644
---- a/arch/riscv/net/bpf_jit_comp64.c
-+++ b/arch/riscv/net/bpf_jit_comp64.c
-@@ -10,7 +10,6 @@
- #include <linux/filter.h>
- #include <linux/memory.h>
- #include <linux/smp.h>
--#include <linux/stop_machine.h>
- #include <asm/text-patching.h>
- #include <asm/cfi.h>
- #include <asm/percpu.h>
-@@ -918,24 +917,6 @@ static int gen_poke_insn(void *target, void *ip, void *plt_slot, u32 *insn,
- 	return 0;
- }
- 
--int arch_bpf_trampoline_skip(void *nop, void *target)
--{
--	u32 old_insn = rv_nop();
--	u32 new_insn = rv_jal(RV_REG_ZERO, (target - nop) >> 1);
--	int ret;
--
--	if (memcmp(nop, &old_insn, sizeof(old_insn)))
--		return -EFAULT;
--
--	cpus_read_lock();
--	mutex_lock(&text_mutex);
--	ret = patch_text(nop, &new_insn, sizeof(new_insn));
--	mutex_unlock(&text_mutex);
--	cpus_read_unlock();
--
--	return ret;
--}
--
- int bpf_arch_text_poke(void *ip, enum bpf_text_poke_type old_t,
- 		       enum bpf_text_poke_type new_t, void *old_addr,
- 		       void *new_addr)
-@@ -1083,8 +1064,12 @@ static int invoke_bpf_prog(struct bpf_tramp_image *im, struct bpf_tramp_node *no
- 	int ret, branch_off;
- 	struct bpf_prog *p = node->link->prog;
- 	int cookie_off = offsetof(struct bpf_tramp_run_ctx, bpf_cookie);
--	void *skip = ctx->ro_insns + ctx->ninsns;
-+	void *skip;
- 
-+	/* make sure skip address is 4-byte aligned */
-+	if (rvc_enabled() && (ninsns_rvoff(ctx->ninsns) & 2))
-+		emitc(rvc_nop(), ctx);
-+	skip = ctx->ro_insns + ctx->ninsns;
- 	/* nop, patched to a jal over this prog when it is detached */
- 	emit(rv_nop(), ctx);
- 
 -- 
-2.34.1
-
+Yixun Lan (dlan)
 
 _______________________________________________
 linux-riscv mailing list
