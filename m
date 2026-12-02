@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87986606A31A
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 15:24:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E2D606A325
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 15:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZIiw6eml;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9kDPIsL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Urgzkf4G;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyO+AD21
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wzgfDjEHGCVjYsIdozRel3C/262NhgIVxKl6CsPkSNM=; b=ZIiw6emlAoEf9M9S1JsJHSMg5d
-	H4qSuQxja/2n5u62BwEyg0UOx2GjgmyLuI6zcw5xfPKjxKa+MUWK9VAZAu5Zb81KhF40/wR/0er8q
-	wm079/nefOLfSSqpt5jcV8CXMJLDP4Tq8lBytpwAnZKsvdfmjob95RTGFYDbIJqJAA0FKiNC4t9M4
-	J9gaiKWCV4wTeP1uatNC2xjTL4iRyzWYzyLiafRCOiTXN9gHuqatNKVH3SP7qjozdf6EvAs8WqEf3
-	+jk7yiSnxvGtiSGGoF4X25v7RxAt/4FYqTQ5Jj9nTLSX8SfzG2dAhiX050QGUgUerA3wEOjNMHpwJ
-	8NP1y4CQ==;
+	bh=SlTDO/EFeAcTv6KSpw8E2P71UqrUlAqQLb0NVtR4F3Y=; b=Urgzkf4GCvmLhm5qDq5Jhe9Vq3
+	S3jRcV7XiEbcj3kCqf3ZjBdg+hPV0bQH7e/Pg2IVShLLE8rt4mBg3TUjb02BEOswW6lpisVV6L80r
+	fkjntImJeeG7kdf8kW8GLKmuUAToPUMdr9UKBKEwwtw0mC585MXrVOHPXbl5pNptINQ5nXVbtSEyE
+	gxUxsTWtNkmCsAdp7NEwXep7NUUxkTdDg3lx1UfUKFQpl/49nHuZmDzBXfqTExisyXt2QoVGHHaqE
+	oK097E9fgslAGbmQ9f6E+SG1KszJkxOAlO16Gr0/mbtjcS0U3x1f5j1GZQ+HKf2TBH/2a86GtzuUy
+	Rw6w70Gg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYm9S-0000000BvtR-19Ql;
-	Wed, 02 Dec 2026 15:21:46 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYm9m-0000000Bw6A-3N8b;
+	Wed, 02 Dec 2026 15:22:06 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYm9Q-0000000Bvss-3ARE
+	id 1xYm9j-0000000Bw2k-1kpN
 	for linux-riscv@lists.infradead.org;
-	Wed, 02 Dec 2026 15:21:44 +0000
+	Wed, 02 Dec 2026 15:22:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 27DD4438E9;
-	Wed,  2 Dec 2026 15:21:44 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 30801444A5;
+	Wed,  2 Dec 2026 15:22:03 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796224903;
-	b=h1F/RWJNa5JRWZB87cRLFVZR8ikBbomMaVGI8rfFMgN2IroLkZ5P4uolSsbV3g41patx
-	 89plq2r5zCPmAiV4ApizDj/xEbdoPUilXpyB2f9JZQTjcY67T1ac6oaY7YR8Ow/bctt3E
-	 KRc4t3cH9/xjBbRmz4AHi8MlsyjqmIXlEQEbVMr5RaJMmZRwXv8FLYmbitQ4RQpSRdfoh
-	 O0enlkUhkYqYjWUHZ36vThOg97Dogs8V8jxU4niB+nQWs4pAP/odMoGHyiyorKZ5xyDv4
-	 46e6ss2jPmGH3m+GWkIdL1DrQSmcNdrkW21XdtFyTKwSQaubKyFHHuyyUHuE1czn6xQ==
+	t=1796224923;
+	b=zJSIWSpwFKaiNr1kbVCJCwfB8pZE+YZz5hC6ogvSRl+8wDU6q+4qWEXi2nBzR9Sol/Hp
+	 jDiDrkO7dKs3xwC+grqoIdWV8BD2Py82bmbmzL+Ocvvfm+tVOgUUWlo4i4g1aX9AfS2vM
+	 Fhx677eYBY1gBps3B+z16261D6g4eOhb4kYKF8H9ZzhzObUwVWHswruEcLUpvBiiAy517
+	 DhZJLJI/6jTllJKkpb08azGicIkVolitK/3vdp3aDUvQzTE9miOAIakY263kafi7YE1K6
+	 2hHMFHoFSKHoMG99Odi1jENi+7ambcmGKZ4HGG/7qwXc6jiBaOWcHsC2w4UaDPBKaVQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796224903;
+	c=relaxed/relaxed; t=1796224923;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hV/k/f5fbJcjPJ2ZODj4J4biesErKEozmiKxvry9Ils=;
-	b=Gcc8JRQF6wyUqaYbaUXbEb2WXMlHXF5ihiWiDh90NzJ8UD+4B1cv4RiCK3ommaM7oOir
-	 zClta6xxUceeilLPTiahZ0JZxVG2jBMuO7KzaKnfSHeL048ncbc7UdvQlIQt8jX3xPJUm
-	 jBMbyf4XRBIN+Ce1JWLLY4oFYP/PgC03v+sq5WMOqGcAzn4BZLhuk/gZWnAYz3E+8DvNN
-	 40+fj2QvhXyA3mIVLiwIVqtv3JcuPZ4aPcAdsbB+fiYXkwFJegcUX8O+VIpJKHHratbIo
-	 SrRNQnuw1fG6fl7DOfS0LlUTinfqdcGSZ6rnLgxLZtUDKIIzzJBeIVD+91yIKlQwdOA==
+	bh=tIxCTm1jnkogO0qe7ZkDy/eWucIvI1gk3nDIsM7jSRU=;
+	b=eR1uDlavCO/ThyCqZXZFqo4O3tK+ciJ2nfzebclfttXzA6wBTg/UjavP6ms8t4kFKd4L
+	 3RUEcTYuNXCyXmpHpE9pm+8NW0y4MhTSWlOLZY1eJ3/7xRbxUSvEyNe9/olS2P8+sBHCh
+	 +o5ox9hzEGUVXyMnAxs3K/1xLlnRIO5g0URFFt6fy3RPjnBayCAE0imvSVlw1zOTrmCFV
+	 AJVKQUnXInny4FI/ExDh3GVAqHHH91VE2ZVPSruiNEaXAY4GdyovJ4kSOcFuv6/SXMwZg
+	 BBvHim45yvHfbhC93XhFs5wLNjSdBNGWGBRt5Q8okcD6RL3A27q1c7vI1R/D4G6Jmdw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A26391F00924;
-	Wed,  2 Dec 2026 15:21:32 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 984421F0092B;
+	Wed,  2 Dec 2026 15:21:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224903;
-	bh=hV/k/f5fbJcjPJ2ZODj4J4biesErKEozmiKxvry9Ils=;
+	s=k20260515; t=1796224922;
+	bh=tIxCTm1jnkogO0qe7ZkDy/eWucIvI1gk3nDIsM7jSRU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a9kDPIsL2KgWIHi/046oDBGxrs1ydLuky04K7MDedJNVMPwVPMMq9rF33q35h40nZ
-	 4PWSNmgGkV3kzu1Jl1EHeRkuxT08SJk0UdoMoeY1SOvMZrOTkl4rK1txo/8u3agELP
-	 M0ke1wHBb6c1GWQYtWWt1ufl6AfGn/9eKT2JHTsJGmGzjYTEmhBgQKAXEEnOY2HVbj
-	 WHfCjQz6lARzL4hxzweWXlsuV4HkV43AmOdaLBM0xsgGpST8Sm7RBxTy5NRuUp9+Xm
-	 Q60Uz10G9/pexuzZw99UMnjlNUflJK/ChMJ6K/Q3sWnKhNnGqN0QRN1RVhHTXilaWQ
-	 fCaHOTlp/OG0Q==
+	b=kyO+AD21wwUylckTJjpp84ZC5TtJ981ktq1bu6eTp4R2roHi7fAMeZYJUzDwBF3Hg
+	 NkgLx4XBl4DUb7Sg2HJzed5incC+omXrJuHf+9uBUswJG0Ct8L6WRI/UQRple8yQCC
+	 zuRbZuSBRfheW4B/lhcKidSQOYYoPBuHo6RBgbwXiC16FUk0iYxb+MqOYWulMApaSC
+	 S2A4T4Xj+ePw2GRjc5tZ8VdsYwrMAAPFMwA9hcytiFsLf5n2Djz5itDfaXCa92taAZ
+	 yBIHEp/7LXjS9Q5Q6MmPUS8USg8akmdS2cE7POqE6rAUbGdpYNPhqQl74x/j58hn5a
+	 cRNX7/1XJTiVQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 29C634F49B;
+	by lkml.kernel.org (Postfix) with ESMTP id BEA524F4C1;
 	Wed,  2 Dec 2026 15:21:32 +0000 (UTC)
 From: Aleksa Paunovic via B4 Relay <devnull+aleksa.paunovic.htecgroup.com@kernel.org>
-Date: Wed, 02 Dec 2026 16:21:21 +0100
-Subject: [PATCH v5 1/8] dt-bindings: riscv: cpus: add mips,p8700
+Date: Wed, 02 Dec 2026 16:21:25 +0100
+Subject: [PATCH v5 5/8] dt-bindings: timer: Add MIPS P8700 ACLINT MTIMER
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-p8700-dts-v5-1-9d8829ef4841@htecgroup.com>
+Message-Id: <20261202-p8700-dts-v5-5-9d8829ef4841@htecgroup.com>
 References: <20261202-p8700-dts-v5-0-9d8829ef4841@htecgroup.com>
 In-Reply-To: <20261202-p8700-dts-v5-0-9d8829ef4841@htecgroup.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Aleksa Paunovic <aleksa.paunovic@htecgroup.com>, 
  Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796224891; l=841;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796224891; l=2574;
  i=aleksa.paunovic@htecgroup.com; s=20250806; h=from:subject:message-id;
- bh=lv7fN/1sfes4OW73tQF/sEOIFoYV8Fh2hXDbsngJw9E=;
- b=NHz8ZXy5SStLNCxs24Rmy7tF7mphmk/iisXz5OzQeOIcFRDGNBZr28W7ht8LwEB4tnqKQiTmU
- UY9D7JeR4AHDZIgQL1rSJdiYc7jx+bNYRdv1J3UPJAyEjJamNLOdbeZ
+ bh=NmIYyLj+gJ6O//Yk7OxU878XkPBa6KujS6dDK+sOfuA=;
+ b=541zTE+r1hcA11kRLe+FKZiMtgR5+TI1EJJ6TUyDgA84e08MTqlpitrgS85cDpIX/nnv4P8c4
+ RbnUnV8hxCbCx3asctoTxlkt0llVRDKzCY81E9SX6RphzieH1YzBfK+
 X-Developer-Key: i=aleksa.paunovic@htecgroup.com; a=ed25519;
  pk=Dn4KMnDdgyhlXJNspQQrlHJ04i7/irG29p2H27Avd+8=
 X-Endpoint-Received: by B4 Relay for aleksa.paunovic@htecgroup.com/20250806
@@ -131,26 +131,89 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Aleksa Paunovic <aleksa.paunovic@htecgroup.com>
 
-Document the MIPS P8700 compatible.
+Document the MIPS P8700 ACLINT MTIMER.
+Extend support for both mtimecmp and mtime registers
+within the ACLINT MTIMER, identified via reg-names.
+
+When both registers are present, the order is fixed to
+mtime first and mtimecmp second because both OpenSBI
+and U-Boot expect this behavior of the riscv,aclint-mtimer compatible.
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Aleksa Paunovic <aleksa.paunovic@htecgroup.com>
 ---
- Documentation/devicetree/bindings/riscv/cpus.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ .../bindings/timer/thead,c900-aclint-mtimer.yaml   | 39 ++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/riscv/cpus.yaml b/Documentation/devicetree/bindings/riscv/cpus.yaml
-index 0da219ae6769767a9b7f41f179a3559ae7160d69..3e7016687fb67c53856310f97f4ba587ba6b89e0 100644
---- a/Documentation/devicetree/bindings/riscv/cpus.yaml
-+++ b/Documentation/devicetree/bindings/riscv/cpus.yaml
-@@ -48,6 +48,7 @@ properties:
-               - amd,mbv64
-               - andestech,ax45mp
-               - canaan,k210
-+              - mips,p8700
-               - nuclei,ux900
-               - sifive,bullet0
-               - sifive,e5
+diff --git a/Documentation/devicetree/bindings/timer/thead,c900-aclint-mtimer.yaml b/Documentation/devicetree/bindings/timer/thead,c900-aclint-mtimer.yaml
+index cf7c82e980f674afcf59fc726742dc4f49c1a820..e74816c171d9e9b3417806c531969085d260977a 100644
+--- a/Documentation/devicetree/bindings/timer/thead,c900-aclint-mtimer.yaml
++++ b/Documentation/devicetree/bindings/timer/thead,c900-aclint-mtimer.yaml
+@@ -21,13 +21,19 @@ properties:
+           - enum:
+               - anlogic,dr1v90-aclint-mtimer
+           - const: nuclei,ux900-aclint-mtimer
++      - const: mips,p8700-aclint-mtimer
+ 
+   reg:
++    minItems: 1
+     items:
++      - description: MTIME Registers, or MTIMECMP Registers if only one
++          region is present
+       - description: MTIMECMP Registers
+ 
+   reg-names:
++    minItems: 1
+     items:
++      - enum: [ mtime, mtimecmp ]
+       - const: mtimecmp
+ 
+   interrupts-extended:
+@@ -42,6 +48,28 @@ required:
+   - reg-names
+   - interrupts-extended
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: mips,p8700-aclint-mtimer
++    then:
++      properties:
++        reg:
++          minItems: 2
++        reg-names:
++          items:
++            - const: mtime
++            - const: mtimecmp
++    else:
++      properties:
++        reg:
++          maxItems: 1
++        reg-names:
++          items:
++            - const: mtimecmp
++
+ examples:
+   - |
+     timer@ac000000 {
+@@ -53,4 +81,15 @@ examples:
+       reg = <0xac000000 0x00010000>;
+       reg-names = "mtimecmp";
+     };
++
++  - |
++    timer@16108050 {
++        compatible = "mips,p8700-aclint-mtimer";
++        reg = <0x16108050 0x8>, <0x16154000 0x7ff8>;
++        reg-names = "mtime", "mtimecmp";
++        interrupts-extended = <&cpu1intc 7>,
++                              <&cpu2intc 7>,
++                              <&cpu3intc 7>,
++                              <&cpu4intc 7>;
++    };
+ ...
 
 -- 
 2.43.0
