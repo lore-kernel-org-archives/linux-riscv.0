@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DCE606A323
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 11:06:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B9D606A31A
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 11:06:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RggVhJX/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=openrv64.org header.i=@openrv64.org header.a=rsa-sha256 header.s=mail header.b=chrlX9bZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jpEtmOsm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=openrv64.org header.i=@openrv64.org header.a=rsa-sha256 header.s=mail header.b=RXb95aff
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,51 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/FOfUDMUg6Em85VGCG37Ek0tDYiO0BaM+yIQW3wkYJM=; b=RggVhJX/r4FklEX68vWpgeqkBZ
-	xKr5m1w87XcQ6W6S27zMwS0B2vldJcGUv1EHersXJsC1ACbwGxdnCnTqxhGxg5CvtK7K90OipLtXO
-	cuiM1IdYtFODLb53LspHx6A+Wn97BbtSbYGGg4EQVwA2wmHcI6oKbCEy6b18tgmukfGfLcJbn1dZd
-	5zAxqqRYehfjAGBjcZRSWdf4nY4Cdt7uztNtN2ToR1xa6yV+6Z6aLdwM2cWbv4ZeLceTbvBWHuzix
-	rQ4W8ZkGzbPtdTnbcslKunQOeQAy2ifmXae6kDo01H45EvHqelp1xsYZBtCfoA7r5TOdhvFBJpRT5
-	cCDivN0A==;
+	bh=58VOW6bDpS1SKEIcvlI7nxUIm66k9i8p4CcHR/Jx6QA=; b=jpEtmOsmEcBF8ZDJ/CL040Xhpv
+	CxbE5V9rtMnTlPr3c/zteI9n9Ht3neAqiSo8hpqnkfTMpWGQ98das6TqsZlA9otv4oesZ4r6SYBxt
+	uj2FuJKhY26ht1hqqBvr8boemkUYBSKwpQvaj1RrvqZbnTDXtQejPEGe+NhwKXny2VqKZ3Uv8gOo2
+	NxvGcRIM2SFmBdpXfjFFlkJYOqQuaaAWlMBb05IDOfqmmA8i9HkBElppmKkdokG13+VvZ0cwUhyCi
+	sX8i9OCPcMyHbuGARG7eq1IgtLnTsnDKOhiEhHfojDoDUXkgLvLoNkmeKL0F4JkS6M3ZNhPXt+z3K
+	Bd+vZ95A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYiAI-0000000BGWW-2koq;
-	Wed, 02 Dec 2026 11:06:22 +0000
+	id 1xYiAM-0000000BGZX-0Abd;
+	Wed, 02 Dec 2026 11:06:26 +0000
 Received: from ec2-50-18-237-193.us-west-1.compute.amazonaws.com ([50.18.237.193] helo=mail.321.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYiAG-0000000BGVD-0tFQ
+	id 1xYiAJ-0000000BGXF-18Zx
 	for linux-riscv@lists.infradead.org;
-	Wed, 02 Dec 2026 11:06:21 +0000
+	Wed, 02 Dec 2026 11:06:24 +0000
 Received: from xev.wo.x3ns.net (78-73-21-30-no600.tbcn.telia.com [78.73.21.30])
-	by mail.321.com (Postfix) with ESMTPSA id F0E029D87BF;
-	Wed,  2 Dec 2026 11:06:18 +0000 (UTC)
+	by mail.321.com (Postfix) with ESMTPSA id 302698D78E5;
+	Wed,  2 Dec 2026 11:06:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=openrv64.org;
-	s=mail; t=1796209580;
-	bh=Ad5TyWcAg2dj1nOOOkZdepR1w1hhq3WO1Z07RoAo7GI=;
+	s=mail; t=1796209583;
+	bh=Xjw9LRZQ4UQzi406F9esAkRztkS8IZd0lnTb6mOXltE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=chrlX9bZ15F2XeV7m3r44P7u1jLATKUYpySBfUpWSfrGEkAhbus2APpmP0Pu0Bvp6
-	 fA/x7f3tCOf7mRgVL6/YomIkgs8/F+GQtfvQgjf2XxHC0R93JJR5UTNM3uLlWcGYMk
-	 h71jjiKKjY5zurpBA54xY3XyHyRyL0OhgcQ9HV6iH3BhjTnROhEtjIOhgVFvfouXe6
-	 k2qI9VJQpryF3qM0swdzvByJxVubVRtDevX7jXBRqbPfNtPQvYkwPetyadTkn4/8V3
-	 6iH/O4fhYDWmWQKv8pHS0OMqAwZia5GIwJN3+EnWGXlNKZ/rHGc2F6ZPVmUTQbOBZY
-	 EP0d32ZvHJD2w==
+	b=RXb95affhWJ2MYSmo8+lI0V5eEScEOVegJUBSMqajELfIB6BxuC/WebumIoCHBhOY
+	 42J+F0MrrcBgjoqtFA05bjEmCcZbR/U7WD6Ek7ZY7LqrOVOAAbIXG3xl6bZ45OxSkr
+	 pEARtlUzMubiMvtZd3diUTfI0SeaXppuoIc9FNEHVowfAiBS0QmQpj7YrNeGsm0YJj
+	 PP4LONVuD/hVO/RXRIPAstBGYek3B+1XCfsxvQkBNirOQ9Ie5RqHiGcQoQLerP8G8k
+	 +Y5UJk8RPRO7wHtk7havpn48vHLUNPimU0LdiIsbiU00hdlzdQDz1k2lJxxVARS72r
+	 eaPPUUrQZIB3g==
 From: Ananth Jasty <ananth@openrv64.org>
 To: linux-riscv@lists.infradead.org
 Cc: Ananth Jasty <ananth@openrv64.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
-	Andy Chiu <tchiu@tenstorrent.com>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Subject: [RFC PATCH 2/4] riscv: constrain ELF tasks with ISA-compatible CPU masks
-Date: Wed,  2 Dec 2026 11:06:08 +0000
-Message-ID: <20261201-asymmetric-fpu-rfc-2-af15b40d06de@openrv64.org>
+	Andy Chiu <tchiu@tenstorrent.com>
+Subject: [RFC PATCH 4/4] selftests/riscv: test ELF FPU requirements across exec and cpusets
+Date: Wed,  2 Dec 2026 11:06:10 +0000
+Message-ID: <20261201-asymmetric-fpu-rfc-4-af15b40d06de@openrv64.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201-asymmetric-fpu-rfc-0-af15b40d06de@openrv64.org>
 References: <20261201-asymmetric-fpu-rfc-0-af15b40d06de@openrv64.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_030620_272641_FF920795 
-X-CRM114-Status: GOOD (  22.72  )
+X-CRM114-CacheID: sfid-20261202_030623_385938_8C89FBAC 
+X-CRM114-Status: GOOD (  26.42  )
 X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,396 +78,651 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Represent a task's ISA affinity as a pointer to a shared, immutable CPU
-mask. NULL means no ISA restriction. The ELF loader selects the mask,
-fork inherits it and exec replaces it. Reuse the scheduler's compatible-CPU
-hooks to enforce the restriction and restore saved user affinity when it
-is removed by exec.
+Exercise hard-float placement, rejected non-FPU affinity, fork inheritance
+and restoration of saved affinity by soft-float exec. Generate a soft-float
+ELF with a hard-float interpreter to test interpreter-only requirements
+through the real loader.
 
-Keep ELF classification in elf.c and CPU enforcement independent of the
-specific extension. Single- or double-float executables or interpreters
-select the F+D mask; reject quad-float ABI and incompatible deadline
-admission only when asymmetric FP policy is active.
+Build the driver and soft helper with nolibc and an integer-only ISA, so
+the same exec/fork chains also check option-disabled, CONFIG_FPU=n and
+homogeneous systems. Check running CPUs as well as affinity masks, and
+keep HWCAP expectations separate from per-CPU hwprobe discovery.
 
-The mask interface leaves room for later ISA policies without adding
-speculative extension bits, per-task cpumask allocations or vector ABI.
-Future policies must supply a mask satisfying all active requirements and
-provide its lifetime, isolation and hotplug guarantees.
-
-Both affinity and FP policy keys remain disabled until discovery and CPU
-protection are installed in the next patch. The disabled scheduler path
-stays inline behind a static key.
+Add a cgroup v2 wrapper that places only the helper children in a temporary
+non-FPU cpuset. Check compatibility fallback to an ancestor and return to
+the saved non-FPU affinity on soft-float exec. Document setup and skips.
 
 Assisted-by: LLM
 Signed-off-by: Ananth Jasty <ananth@openrv64.org>
 ---
-Please review ELF admission, saved affinity, deadline constraints and
-cpuset fallback. The policy questions and runtime limits are in 0/4.
+The integer-only driver also runs with policy disabled. Tests exercise
+the real ELF interpreter path and temporary cgroup v2 cpusets. FP-state
+stress and hotplug evidence in 0/4 come from the separate harness.
 OpenAI Codex assistance includes code, tests and message preparation.
 
- arch/riscv/Kconfig                    |  1 +
- arch/riscv/include/asm/elf.h          | 26 +++++++++++++++++
- arch/riscv/include/asm/fpu.h          |  6 ++++
- arch/riscv/include/asm/isa_affinity.h | 24 ++++++++++++++++
- arch/riscv/include/asm/mmu_context.h  | 31 ++++++++++++++++++++
- arch/riscv/include/asm/processor.h    |  3 ++
- arch/riscv/include/asm/thread_info.h  |  2 ++
- arch/riscv/include/uapi/asm/elf.h     |  6 ++++
- arch/riscv/kernel/Makefile            |  1 +
- arch/riscv/kernel/elf.c               | 41 +++++++++++++++++++++++++++
- arch/riscv/kernel/fpu_asymmetric.c    |  7 +++++
- arch/riscv/kernel/process.c           | 19 +++++++++++++
- 12 files changed, 167 insertions(+)
- create mode 100644 arch/riscv/include/asm/isa_affinity.h
- create mode 100644 arch/riscv/kernel/elf.c
+ tools/testing/selftests/riscv/Makefile        |   2 +-
+ tools/testing/selftests/riscv/elf/.gitignore  |   3 +
+ tools/testing/selftests/riscv/elf/Makefile    |  27 +++
+ tools/testing/selftests/riscv/elf/README      |  68 ++++++
+ .../selftests/riscv/elf/float-abi-cpuset.sh   |  52 +++++
+ .../selftests/riscv/elf/float-abi-helper.c    | 139 +++++++++++
+ tools/testing/selftests/riscv/elf/float-abi.c | 216 ++++++++++++++++++
+ tools/testing/selftests/riscv/elf/float-abi.h |  46 ++++
+ 8 files changed, 552 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/riscv/elf/.gitignore
+ create mode 100644 tools/testing/selftests/riscv/elf/Makefile
+ create mode 100644 tools/testing/selftests/riscv/elf/README
+ create mode 100755 tools/testing/selftests/riscv/elf/float-abi-cpuset.sh
+ create mode 100644 tools/testing/selftests/riscv/elf/float-abi-helper.c
+ create mode 100644 tools/testing/selftests/riscv/elf/float-abi.c
+ create mode 100644 tools/testing/selftests/riscv/elf/float-abi.h
 
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index d2db8f40c616..3b60b1bd5c3c 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -18,6 +18,7 @@ config RISCV
- 	select ACPI_REDUCED_HARDWARE_ONLY if ACPI
- 	select ACPI_RIMT if ACPI
- 	select ACPI_SPCR_TABLE if ACPI
-+	select ARCH_BINFMT_ELF_STATE
- 	select ARCH_DMA_DEFAULT_COHERENT
- 	select ARCH_ENABLE_HUGEPAGE_MIGRATION if HUGETLB_PAGE && MIGRATION
- 	select ARCH_ENABLE_MEMORY_HOTPLUG if SPARSEMEM_VMEMMAP
-diff --git a/arch/riscv/include/asm/elf.h b/arch/riscv/include/asm/elf.h
-index aa4961b0e208..43e4328271ae 100644
---- a/arch/riscv/include/asm/elf.h
-+++ b/arch/riscv/include/asm/elf.h
-@@ -15,6 +15,7 @@
- #include <asm/byteorder.h>
- #include <asm/cacheinfo.h>
- #include <asm/cpufeature.h>
-+#include <asm/isa_affinity.h>
+diff --git a/tools/testing/selftests/riscv/Makefile b/tools/testing/selftests/riscv/Makefile
+index 5671b4405a12..05efc1797ae1 100644
+--- a/tools/testing/selftests/riscv/Makefile
++++ b/tools/testing/selftests/riscv/Makefile
+@@ -5,7 +5,7 @@
+ ARCH ?= $(shell uname -m 2>/dev/null || echo not)
  
- /*
-  * These are used to set parameters in the core dumps.
-@@ -37,6 +38,24 @@
- #define elf_check_arch(x) (((x)->e_machine == EM_RISCV) && \
- 			   ((x)->e_ident[EI_CLASS] == ELF_CLASS))
- 
-+struct arch_elf_state {
-+	const struct cpumask *isa_cpus;
-+};
+ ifneq (,$(filter $(ARCH),riscv))
+-RISCV_SUBTARGETS ?= abi hwprobe mm sigreturn vector cfi
++RISCV_SUBTARGETS ?= abi elf hwprobe mm sigreturn vector cfi
+ else
+ RISCV_SUBTARGETS :=
+ endif
+diff --git a/tools/testing/selftests/riscv/elf/.gitignore b/tools/testing/selftests/riscv/elf/.gitignore
+new file mode 100644
+index 000000000000..f1575e2985cd
+--- /dev/null
++++ b/tools/testing/selftests/riscv/elf/.gitignore
+@@ -0,0 +1,3 @@
++float-abi
++float-abi-soft
++float-abi-hard
+diff --git a/tools/testing/selftests/riscv/elf/Makefile b/tools/testing/selftests/riscv/elf/Makefile
+new file mode 100644
+index 000000000000..30b205c5e8c3
+--- /dev/null
++++ b/tools/testing/selftests/riscv/elf/Makefile
+@@ -0,0 +1,27 @@
++# SPDX-License-Identifier: GPL-2.0
 +
-+#define INIT_ARCH_ELF_STATE {			\
-+	.isa_cpus = NULL,			\
++CFLAGS += -Wall -O2 -I$(top_srcdir)/tools/testing/selftests
++
++TEST_PROGS := float-abi-cpuset.sh
++TEST_GEN_PROGS := float-abi
++TEST_GEN_PROGS_EXTENDED := float-abi-soft float-abi-hard
++
++include ../../lib.mk
++
++XLEN := $(shell $(CC) $(CFLAGS) -dM -E -x c /dev/null | \
++	awk '/__riscv_xlen / { print $$3 }')
++ABI := $(if $(filter 32,$(XLEN)),ilp32,lp64)
++NOLIBC_FLAGS := -nostdlib -static -fno-stack-protector \
++	-include $(top_srcdir)/tools/include/nolibc/nolibc.h
++
++$(OUTPUT)/float-abi: float-abi.c float-abi.h
++	$(CC) $(CFLAGS) $(KHDR_INCLUDES) $(LDFLAGS) $(NOLIBC_FLAGS) \
++		-march=rv$(XLEN)imac -mabi=$(ABI) $< -o $@
++
++$(OUTPUT)/float-abi-soft: float-abi-helper.c float-abi.h
++	$(CC) $(CFLAGS) $(KHDR_INCLUDES) $(LDFLAGS) $(NOLIBC_FLAGS) \
++		-march=rv$(XLEN)imac -mabi=$(ABI) $< -o $@
++
++$(OUTPUT)/float-abi-hard: float-abi-helper.c float-abi.h
++	$(CC) $(CFLAGS) $(KHDR_INCLUDES) $(LDFLAGS) $(NOLIBC_FLAGS) \
++		-march=rv$(XLEN)imafdc -mabi=$(ABI)d $< -o $@
+diff --git a/tools/testing/selftests/riscv/elf/README b/tools/testing/selftests/riscv/elf/README
+new file mode 100644
+index 000000000000..825bb062bc1e
+--- /dev/null
++++ b/tools/testing/selftests/riscv/elf/README
+@@ -0,0 +1,68 @@
++RISC-V ELF floating-point affinity tests
++=======================================
++
++Cross-build with:
++
++  make -C tools/testing/selftests/riscv ARCH=riscv \
++       CROSS_COMPILE=riscv64-linux-gnu- RISCV_SUBTARGETS=elf \
++       OUTPUT=/tmp/riscv-tests
++
++Copy the complete elf output directory to the target. Mount /proc and provide
++an executable, writable /tmp. All three binaries use nolibc: the driver and
++soft helper are integer-only, so they also run without kernel FPU support.
++The hard helper uses the double-float ABI but performs only integer checks;
++FP arithmetic and register preservation require the separate stress tests.
++
++Run float-abi with stable CPU topology. On an asymmetric F+D machine booted
++with allow_mismatched_fpu, it pins a soft-float helper to a non-FPU CPU, then
++executes the hard helper. It checks the running CPU, FPU-only affinity,
++rejection of forbidden affinity without changing the existing mask, fork
++inheritance, and restoration of saved affinity by a subsequent soft-float
++exec. A second case repeats this using a generated soft-float executable
++whose sole FP requirement comes from its hard-float PT_INTERP. The interpreter
++is the static helper; no dynamic loader or soft-float libc is required.
++
++On homogeneous or disabled-policy systems the same exec/fork chains must
++preserve the original singleton affinity. HWCAP is checked against the
++system-wide contract, separately from per-CPU hwprobe discovery.
++
++Use explicit expectations for acceptance testing; a missing prerequisite
++then fails instead of silently selecting a different configuration:
++
++  ./float-abi --expect-asymmetric
++  ./float-abi --expect-disabled     # mixed F+D hardware, boot option absent
++  ./float-abi --expect-homogeneous  # F+D usable on every online CPU
++
++--expect-disabled also covers CONFIG_FPU=n. The expectation checks alone do
++not establish that hardware is heterogeneous: record the firmware/DT and
++kernel configuration with the results. CPU IDs must fit in 1024 bits.
++Run without a restrictive caller affinity or cpuset for full coverage.
++
++Cpuset fallback
++---------------
++
++Run float-abi-cpuset.sh as root, or with a writable delegated cgroup v2
++hierarchy. Its parent must already enable cpuset in cgroup.subtree_control.
++CGROUP_ROOT selects the parent (default /sys/fs/cgroup). The parent must
++include both a usable F+D CPU and a non-FPU CPU. For example, on a dedicated
++root test hierarchy:
++
++  echo +cpuset > /sys/fs/cgroup/cgroup.subtree_control
++  ./float-abi-cpuset.sh
++
++The script creates a temporary leaf containing only a non-FPU CPU. Only the
++helper children join it; the invoking process stays in its original cgroup.
++Both executable- and interpreter-selected requirements must use the ancestor
++compatibility fallback, inherit that restriction through fork, and return to
++the leaf's saved affinity on soft-float exec. The leaf is removed on exit.
++Missing cgroup support or permissions produce an explicit skip. Direct use
++with an existing non-FPU leaf is also supported:
++
++  ./float-abi --expect-asymmetric --cpuset /path/to/non-fpu-leaf
++
++The scheduler's "Overriding affinity" diagnostic is expected when an exec
++must escape an incompatible affinity/cpuset. It is not a test failure.
++
++These tests do not cover instruction-triggered migration, vector state,
++compat execution, FP register/FCSR preservation, signal handling or hotplug.
++Those require separate runs; a build or a pass here is not that evidence.
+diff --git a/tools/testing/selftests/riscv/elf/float-abi-cpuset.sh b/tools/testing/selftests/riscv/elf/float-abi-cpuset.sh
+new file mode 100755
+index 000000000000..e0bc4430a4a7
+--- /dev/null
++++ b/tools/testing/selftests/riscv/elf/float-abi-cpuset.sh
+@@ -0,0 +1,52 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0-only
++# Exercise compatibility fallback from a cpuset containing only a non-FPU CPU.
++
++ksft_skip=4
++root=${CGROUP_ROOT:-/sys/fs/cgroup}
++test_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++group=$root/riscv-float-abi-$$
++
++skip()
++{
++	echo "1..0 # SKIP $*"
++	exit "$ksft_skip"
 +}
 +
-+static inline int arch_elf_pt_proc(void *ehdr, void *phdr,
-+				   struct file *file, bool is_interp,
-+				   struct arch_elf_state *state)
++echo 'TAP version 13'
++[ -r "$root/cgroup.subtree_control" ] || skip 'cgroup v2 is unavailable'
++grep -qw cpuset "$root/cgroup.subtree_control" ||
++	skip "enable cpuset in $root/cgroup.subtree_control first"
++[ -w "$root" ] || skip 'a writable cpuset hierarchy is required'
++
++pair=$("$test_dir/float-abi" --cpu-pair)
++status=$?
++[ "$status" -eq "$ksft_skip" ] && skip 'asymmetric F+D support is unavailable'
++if [ "$status" -ne 0 ]; then
++	echo '1..1'
++	echo 'not ok 1 - discover asymmetric CPUs'
++	exit 1
++fi
++set -- $pair
++[ "$#" -eq 2 ] || exit 1
++
++mkdir "$group" || skip 'cannot create test cpuset'
++trap 'rmdir "$group"' EXIT
++trap 'exit 1' HUP INT TERM
++
++echo '1..1'
++if ! cat "$root/cpuset.mems.effective" > "$group/cpuset.mems" ||
++   ! echo "$2" > "$group/cpuset.cpus"; then
++	echo 'not ok 1 - configure non-FPU cpuset'
++	exit 1
++fi
++
++output=$("$test_dir/float-abi" --expect-asymmetric --cpuset "$group" 2>&1)
++status=$?
++printf '%s\n' "$output" | sed 's/^/# /'
++if [ "$status" -eq 0 ]; then
++	echo 'ok 1 - exec escapes incompatible cpuset and soft-float exec returns'
++else
++	echo 'not ok 1 - exec escapes incompatible cpuset and soft-float exec returns'
++fi
++exit "$status"
+diff --git a/tools/testing/selftests/riscv/elf/float-abi-helper.c b/tools/testing/selftests/riscv/elf/float-abi-helper.c
+new file mode 100644
+index 000000000000..fb7bcd138bae
+--- /dev/null
++++ b/tools/testing/selftests/riscv/elf/float-abi-helper.c
+@@ -0,0 +1,139 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Built twice with nolibc so the soft-float helper needs no hard-float libc. */
++#include "float-abi.h"
++
++static int fail(const char *step)
 +{
++	printf("# %s failed (errno %d)\n", step, errno);
++	return 1;
++}
++
++static void single_cpu(struct cpu_mask *mask, unsigned int cpu)
++{
++	memset(mask, 0, sizeof(*mask));
++	mask->bits[cpu / BITS_PER_WORD] = 1UL << (cpu % BITS_PER_WORD);
++}
++
++#ifdef __riscv_float_abi_soft
++static int start(char **argv)
++{
++	struct cpu_mask online, fpu, one, affinity;
++	char cpu_arg[16];
++	bool restricted = !strcmp(argv[1], "start");
++	char *const next[] = { argv[2], restricted ? "hard" : "unchanged",
++			     cpu_arg, argv[3], NULL };
++	unsigned int cpu;
++
++	if (get_affinity(&affinity) < 0 || query_cpus(&online, 0) ||
++	    query_cpus(&fpu, RISCV_HWPROBE_IMA_FD))
++		return fail("hwprobe in soft-float helper");
++	for (cpu = 0; cpu < TEST_CPU_BITS; cpu++) {
++		if (!cpu_isset(cpu, &online) || !cpu_isset(cpu, &affinity) ||
++		    (restricted && cpu_isset(cpu, &fpu)))
++			continue;
++		single_cpu(&one, cpu);
++		if (!syscall(__NR_sched_setaffinity, 0, sizeof(one), &one))
++			break;
++		if (errno != EINVAL)
++			return fail("initial non-FPU affinity");
++	}
++	if (cpu == TEST_CPU_BITS) {
++		puts("# No non-FPU CPU is permitted by the initial soft-float task's cpuset");
++		return HELPER_SKIP;
++	}
++	if (get_affinity(&affinity) < 0 || memcmp(&affinity, &one, sizeof(one)))
++		return fail("initial non-FPU affinity verification");
++	printf("# Executing %s from CPU %u\n", argv[2], cpu);
++	snprintf(cpu_arg, sizeof(cpu_arg), "%u", cpu);
++	execve(next[0], next, environ);
++	return fail("exec hard-float helper");
++}
++#else
++static int check_hard(unsigned int nonfpu)
++{
++	struct cpu_mask affinity, after, fpu, one;
++	unsigned int cpu;
++	int any = 0;
++
++	if (get_affinity(&affinity) < 0 || query_cpus(&fpu, RISCV_HWPROBE_IMA_FD))
++		return fail("hard-float affinity query");
++	for (unsigned int cpu = 0; cpu < TEST_CPU_BITS; cpu++) {
++		if (!cpu_isset(cpu, &affinity))
++			continue;
++		any = 1;
++		if (!cpu_isset(cpu, &fpu))
++			return fail("hard-float task allowed on non-FPU CPU");
++	}
++	if (!any)
++		return fail("empty hard-float affinity");
++	if (syscall(__NR_getcpu, &cpu, NULL, NULL) || !cpu_isset(cpu, &fpu))
++		return fail("hard-float task entered on a non-FPU CPU");
++	single_cpu(&one, nonfpu);
++	if (syscall(__NR_sched_setaffinity, 0, sizeof(one), &one) != -1 || errno != EINVAL)
++		return fail("hard-float non-FPU affinity was not rejected with EINVAL");
++	if (get_affinity(&after) < 0 || memcmp(&after, &affinity, sizeof(after)))
++		return fail("failed affinity request changed hard-float affinity");
++	return 0;
++}
++#endif
++
++static int check_unchanged(unsigned int cpu)
++{
++	struct cpu_mask affinity, original;
++	unsigned int running;
++
++	single_cpu(&original, cpu);
++	if (get_affinity(&affinity) < 0 || memcmp(&affinity, &original, sizeof(original)))
++		return fail("exec changed the saved singleton affinity");
++	if (syscall(__NR_getcpu, &running, NULL, NULL) || running != cpu)
++		return fail("exec entered on a CPU outside the saved affinity");
 +	return 0;
 +}
 +
-+int arch_check_elf(void *ehdr, bool has_interp, void *interp_ehdr,
-+		   struct arch_elf_state *state);
-+
- extern bool compat_elf_check_arch(Elf32_Ehdr *hdr);
- #define compat_elf_check_arch	compat_elf_check_arch
- 
-@@ -153,4 +172,11 @@ extern int compat_arch_setup_additional_pages(struct linux_binprm *bprm,
- 				compat_arch_setup_additional_pages
- 
- #endif /* CONFIG_COMPAT */
-+
-+#define SET_PERSONALITY2(ex, state)				\
-+do {								\
-+	SET_PERSONALITY(ex);					\
-+	riscv_set_isa_cpus((state)->isa_cpus);		\
-+} while (0)
-+
- #endif /* _ASM_RISCV_ELF_H */
-diff --git a/arch/riscv/include/asm/fpu.h b/arch/riscv/include/asm/fpu.h
-index 555b918ecd1c..525c60f1c688 100644
---- a/arch/riscv/include/asm/fpu.h
-+++ b/arch/riscv/include/asm/fpu.h
-@@ -6,6 +6,7 @@
- #ifndef _ASM_RISCV_FPU_H
- #define _ASM_RISCV_FPU_H
- 
-+#include <linux/cpumask.h>
- #include <linux/jump_label.h>
- #include <asm/cpufeature-macros.h>
- 
-@@ -22,6 +23,7 @@ DECLARE_STATIC_KEY_FALSE(riscv_mismatched_fpu);
- 
- bool riscv_cpu_has_fpu(unsigned int cpu);
- bool riscv_userspace_has_fpu(void);
-+const struct cpumask *riscv_fpu_cpu_mask(void);
- 
- static inline bool riscv_cpu_has_usable_fpu(unsigned int cpu)
- {
-@@ -56,6 +58,10 @@ static inline bool riscv_userspace_has_fpu(void)
- 	return false;
- }
- 
-+static inline const struct cpumask *riscv_fpu_cpu_mask(void)
++int main(int argc, char **argv)
 +{
-+	return NULL;
++	unsigned long cpu;
++	char *end;
++
++#ifdef __riscv_float_abi_soft
++	if (argc == 4 && (!strcmp(argv[1], "start") || !strcmp(argv[1], "baseline")))
++		return start(argv);
++	if (argc != 3 || strcmp(argv[1], "finish"))
++		return fail("soft-float helper arguments");
++#else
++	if (argc != 4 || (strcmp(argv[1], "hard") && strcmp(argv[1], "unchanged")))
++		return fail("hard-float helper arguments");
++#endif
++	cpu = strtoul(argv[2], &end, 10);
++	if (end == argv[2] || *end || cpu >= TEST_CPU_BITS)
++		return fail("non-FPU CPU argument");
++
++#ifdef __riscv_float_abi_soft
++	if (check_unchanged(cpu))
++		return 1;
++	puts("# Soft-float exec restored the original affinity");
++#else
++	char *const next[] = { argv[3], "finish", argv[2], NULL };
++	int (*check)(unsigned int) = !strcmp(argv[1], "hard") ? check_hard : check_unchanged;
++	int status;
++	pid_t child;
++
++	if (check(cpu))
++		return 1;
++	child = fork();
++	if (child < 0)
++		return fail("fork hard-float helper");
++	if (!child)
++		_exit(check(cpu));
++	while (waitpid(child, &status, 0) < 0) {
++		if (errno != EINTR)
++			return fail("wait for hard-float child");
++	}
++	if (!WIFEXITED(status) || WEXITSTATUS(status))
++		return fail("fork did not inherit hard-float restriction");
++	puts("# Hard-float exec and fork have the expected affinity");
++	execve(next[0], next, environ);
++	return fail("exec soft-float helper");
++#endif
++	return 0;
 +}
- #endif
- 
- void kernel_fpu_begin(void);
-diff --git a/arch/riscv/include/asm/isa_affinity.h b/arch/riscv/include/asm/isa_affinity.h
+diff --git a/tools/testing/selftests/riscv/elf/float-abi.c b/tools/testing/selftests/riscv/elf/float-abi.c
 new file mode 100644
-index 000000000000..fc7cd967586a
+index 000000000000..2311b0f0cc89
 --- /dev/null
-+++ b/arch/riscv/include/asm/isa_affinity.h
-@@ -0,0 +1,24 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
++++ b/tools/testing/selftests/riscv/elf/float-abi.c
+@@ -0,0 +1,216 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* The driver is integer-only so it also runs with FPU support disabled. */
++#include <linux/elf.h>
++#include <linux/limits.h>
++#include <asm/elf.h>
 +
-+#ifndef _ASM_RISCV_ISA_AFFINITY_H
-+#define _ASM_RISCV_ISA_AFFINITY_H
++#include "kselftest.h"
++#include "float-abi.h"
 +
-+#include <linux/jump_label.h>
-+
-+struct cpumask;
-+
-+DECLARE_STATIC_KEY_FALSE(riscv_isa_affinity);
-+
-+static inline bool riscv_isa_affinity_enabled(void)
-+{
-+	return static_branch_unlikely(&riscv_isa_affinity);
-+}
++#if __riscv_xlen == 64
++#define Elf_Ehdr Elf64_Ehdr
++#define Elf_Phdr Elf64_Phdr
++#define TEST_ELF_CLASS ELFCLASS64
++#else
++#define Elf_Ehdr Elf32_Ehdr
++#define Elf_Phdr Elf32_Phdr
++#define TEST_ELF_CLASS ELFCLASS32
++#endif
 +
 +/*
-+ * ISA masks are immutable and must outlive every task using them. NULL means
-+ * unrestricted. A policy must exclude domain-isolated CPUs and keep at least
-+ * one eligible CPU online before enabling affinity enforcement.
++ * The kernel enters the static hard-float helper as this soft-float ELF's
++ * interpreter. Its entry point is never used. Map it away from the helper.
 + */
-+void riscv_set_isa_cpus(const struct cpumask *cpus);
-+
-+#endif /* _ASM_RISCV_ISA_AFFINITY_H */
-diff --git a/arch/riscv/include/asm/mmu_context.h b/arch/riscv/include/asm/mmu_context.h
-index dbf27a78df6c..475a2950cc44 100644
---- a/arch/riscv/include/asm/mmu_context.h
-+++ b/arch/riscv/include/asm/mmu_context.h
-@@ -12,6 +12,8 @@
- 
- #include <linux/mm.h>
- #include <linux/sched.h>
-+#include <linux/sched/isolation.h>
-+#include <asm/isa_affinity.h>
- 
- void switch_mm(struct mm_struct *prev, struct mm_struct *next,
- 	struct task_struct *task);
-@@ -40,6 +42,35 @@ static inline int init_new_context(struct task_struct *tsk,
- 
- DECLARE_STATIC_KEY_FALSE(use_asid_allocator);
- 
-+static inline const struct cpumask *
-+riscv_task_cpu_possible_mask(const struct task_struct *task,
-+			     const struct cpumask *default_mask)
++static int make_interpreted(const char *path, const char *interpreter)
 +{
-+	const struct cpumask *mask;
++	Elf_Ehdr ehdr = {
++		.e_ident = { ELFMAG0, ELFMAG1, ELFMAG2, ELFMAG3,
++			     TEST_ELF_CLASS, ELFDATA2LSB, EV_CURRENT },
++		.e_type = ET_EXEC,
++		.e_machine = EM_RISCV,
++		.e_version = EV_CURRENT,
++		.e_entry = 0x200000,
++		.e_phoff = sizeof(Elf_Ehdr),
++		.e_flags = EF_RISCV_FLOAT_ABI_SOFT,
++		.e_ehsize = sizeof(Elf_Ehdr),
++		.e_phentsize = sizeof(Elf_Phdr),
++		.e_phnum = 2,
++	};
++	size_t len = strlen(interpreter) + 1;
++	size_t offset = sizeof(ehdr) + 2 * sizeof(Elf_Phdr);
++	Elf_Phdr phdr[] = {
++		{
++			.p_type = PT_INTERP,
++			.p_offset = offset,
++			.p_filesz = len,
++		}, {
++			.p_type = PT_LOAD,
++			.p_vaddr = 0x200000,
++			.p_filesz = offset + len,
++			.p_memsz = offset + len,
++			.p_flags = PF_R | PF_X,
++			.p_align = 4096,
++		},
++	};
++	int fd, ret = -1;
 +
-+	if (!riscv_isa_affinity_enabled())
-+		return default_mask;
-+
-+	mask = READ_ONCE(task->thread.isa_cpus);
-+	return mask ? mask : default_mask;
++	fd = open(path, O_WRONLY | O_CREAT | O_EXCL, 0700);
++	if (fd < 0)
++		return -1;
++	if (write(fd, &ehdr, sizeof(ehdr)) == sizeof(ehdr) &&
++	    write(fd, phdr, sizeof(phdr)) == sizeof(phdr) &&
++	    write(fd, interpreter, len) == len)
++		ret = 0;
++	if (close(fd))
++		ret = -1;
++	return ret;
 +}
 +
-+#define task_cpu_possible_mask task_cpu_possible_mask
-+static inline const struct cpumask *
-+task_cpu_possible_mask(struct task_struct *task)
++static int join_cpuset(const char *dir)
 +{
-+	return riscv_task_cpu_possible_mask(task, cpu_possible_mask);
++	char path[PATH_MAX], pid[32];
++	int fd, len, ret;
++
++	if ((size_t)snprintf(path, sizeof(path), "%s/cgroup.procs", dir) >= sizeof(path))
++		return -1;
++	fd = open(path, O_WRONLY);
++	if (fd < 0)
++		return -1;
++	len = snprintf(pid, sizeof(pid), "%d", getpid());
++	ret = write(fd, pid, len) == len ? 0 : -1;
++	close(fd);
++	return ret;
 +}
 +
-+#define task_cpu_fallback_mask task_cpu_fallback_mask
-+static inline const struct cpumask *
-+task_cpu_fallback_mask(struct task_struct *task)
++static void run_case(const char *name, const char *soft, const char *executable,
++		     bool restricted, bool required, const char *cpuset)
 +{
-+	const struct cpumask *mask = housekeeping_cpumask(HK_TYPE_DOMAIN);
++	char *const args[] = { (char *)soft, restricted ? "start" : "baseline",
++			       (char *)executable, (char *)soft, NULL };
++	int status;
++	pid_t child;
 +
-+	return riscv_task_cpu_possible_mask(task, mask);
++	child = fork();
++	if (child < 0) {
++		ksft_test_result_fail("%s: fork: %s\n", name, strerror(errno));
++		return;
++	}
++	if (!child) {
++		if (cpuset && join_cpuset(cpuset)) {
++			perror("join test cpuset");
++			_exit(KSFT_FAIL);
++		}
++		execve(soft, args, environ);
++		perror("exec soft-float helper");
++		_exit(KSFT_FAIL);
++	}
++	while (waitpid(child, &status, 0) < 0) {
++		if (errno != EINTR) {
++			ksft_test_result_fail("%s: waitpid: %s\n", name, strerror(errno));
++			return;
++		}
++	}
++	if (WIFSIGNALED(status))
++		ksft_print_msg("%s: helper terminated by signal %d\n", name, WTERMSIG(status));
++	if (WIFEXITED(status) && WEXITSTATUS(status) == HELPER_SKIP && !required)
++		ksft_test_result_skip("%s: no permitted non-FPU CPU\n", name);
++	else
++		ksft_test_result(WIFEXITED(status) && !WEXITSTATUS(status), "%s\n", name);
 +}
 +
- #ifdef CONFIG_RISCV_ISA_SUPM
- #define mm_untag_mask mm_untag_mask
- static inline unsigned long mm_untag_mask(struct mm_struct *mm)
-diff --git a/arch/riscv/include/asm/processor.h b/arch/riscv/include/asm/processor.h
-index e9d339bcb7e9..75e7dfb68f4b 100644
---- a/arch/riscv/include/asm/processor.h
-+++ b/arch/riscv/include/asm/processor.h
-@@ -60,6 +60,7 @@
- 
- struct task_struct;
- struct pt_regs;
-+struct cpumask;
- 
- /*
-  * We use a flag to track in-kernel Vector context. Currently the flag has the
-@@ -123,6 +124,8 @@ struct thread_struct {
- 	unsigned long sum;
- 	u32 riscv_v_flags;
- 	u32 vstate_ctrl;
-+	/* Shared, immutable ISA-compatible CPU mask; NULL if unrestricted. */
-+	const struct cpumask *isa_cpus;
- 	struct __riscv_v_ext_state vstate;
- 	unsigned long align_ctl;
- 	struct __riscv_v_ext_state kernel_vstate;
-diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/asm/thread_info.h
-index 55019fdfa9ec..35f49c686ce8 100644
---- a/arch/riscv/include/asm/thread_info.h
-+++ b/arch/riscv/include/asm/thread_info.h
-@@ -100,6 +100,8 @@ struct thread_info {
- 
- void arch_release_task_struct(struct task_struct *tsk);
- int arch_dup_task_struct(struct task_struct *dst, struct task_struct *src);
-+void arch_setup_new_exec(void);
-+#define arch_setup_new_exec arch_setup_new_exec
- 
- #endif /* !__ASSEMBLER__ */
- 
-diff --git a/arch/riscv/include/uapi/asm/elf.h b/arch/riscv/include/uapi/asm/elf.h
-index 11a71b8533d5..836c4e42ffd4 100644
---- a/arch/riscv/include/uapi/asm/elf.h
-+++ b/arch/riscv/include/uapi/asm/elf.h
-@@ -24,6 +24,12 @@ typedef __u64 elf_fpreg_t;
- typedef union __riscv_fp_state elf_fpregset_t;
- #define ELF_NFPREG (sizeof(struct __riscv_d_ext_state) / sizeof(elf_fpreg_t))
- 
-+#define EF_RISCV_FLOAT_ABI		0x0006
-+#define EF_RISCV_FLOAT_ABI_SOFT		0x0000
-+#define EF_RISCV_FLOAT_ABI_SINGLE	0x0002
-+#define EF_RISCV_FLOAT_ABI_DOUBLE	0x0004
-+#define EF_RISCV_FLOAT_ABI_QUAD		0x0006
-+
- #if __riscv_xlen == 64
- #define ELF_RISCV_R_SYM(r_info)		ELF64_R_SYM(r_info)
- #define ELF_RISCV_R_TYPE(r_info)	ELF64_R_TYPE(r_info)
-diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
-index 098565c0eaa3..bf4cb1655311 100644
---- a/arch/riscv/kernel/Makefile
-+++ b/arch/riscv/kernel/Makefile
-@@ -52,6 +52,7 @@ obj-y	+= alternative.o
- obj-y	+= cpu.o
- obj-y	+= cpufeature.o
- obj-y	+= entry.o
-+obj-y	+= elf.o
- obj-y	+= irq.o
- obj-y	+= process.o
- obj-y	+= ptrace.o
-diff --git a/arch/riscv/kernel/elf.c b/arch/riscv/kernel/elf.c
-new file mode 100644
-index 000000000000..6a45e68fb401
---- /dev/null
-+++ b/arch/riscv/kernel/elf.c
-@@ -0,0 +1,41 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* ELF ISA requirements and admission to compatible CPUs. */
-+
-+#include <linux/sched.h>
-+
-+#include <asm/elf.h>
-+#include <asm/fpu.h>
-+
-+static u32 riscv_elf_flags(const void *ehdr)
++int main(int argc, char **argv)
 +{
-+	const unsigned char *ident = ehdr;
++	struct cpu_mask online, fpu, affinity;
++	char self[PATH_MAX], soft[PATH_MAX], hard[PATH_MAX], *slash;
++	char dir[64], interpreted[80];
++	bool asymmetric, disabled = false, homogeneous = false, required = false;
++	const char *cpuset = NULL;
++	int first_fpu = -1, first_nonfpu = -1;
++	unsigned long hwcap, fd;
++	bool print_cpus = false;
++	ssize_t len;
 +
-+	if (ident[EI_CLASS] == ELFCLASS32)
-+		return ((const struct elf32_hdr *)ehdr)->e_flags;
-+
-+	return ((const struct elf64_hdr *)ehdr)->e_flags;
-+}
-+
-+int arch_check_elf(void *ehdr, bool has_interp, void *interp_ehdr,
-+		   struct arch_elf_state *state)
-+{
-+	if (riscv_fpu_is_asymmetric()) {
-+		u32 abi = riscv_elf_flags(ehdr) & EF_RISCV_FLOAT_ABI;
-+		u32 interp_abi = EF_RISCV_FLOAT_ABI_SOFT;
-+
-+		if (has_interp)
-+			interp_abi = riscv_elf_flags(interp_ehdr) & EF_RISCV_FLOAT_ABI;
-+
-+		/* The kernel saves and restores only F and D register state. */
-+		if (abi == EF_RISCV_FLOAT_ABI_QUAD || interp_abi == EF_RISCV_FLOAT_ABI_QUAD)
-+			return -ENOEXEC;
-+
-+		if (abi != EF_RISCV_FLOAT_ABI_SOFT || interp_abi != EF_RISCV_FLOAT_ABI_SOFT)
-+			state->isa_cpus = riscv_fpu_cpu_mask();
++	for (int i = 1; i < argc; i++) {
++		if (!strcmp(argv[i], "--expect-asymmetric"))
++			required = true;
++		else if (!strcmp(argv[i], "--expect-disabled"))
++			disabled = true;
++		else if (!strcmp(argv[i], "--expect-homogeneous"))
++			homogeneous = true;
++		else if (!strcmp(argv[i], "--cpu-pair"))
++			print_cpus = true;
++		else if (!strcmp(argv[i], "--cpuset") && i + 1 < argc)
++			cpuset = argv[++i];
++		else
++			ksft_exit_fail_msg("unknown or incomplete argument: %s\n", argv[i]);
++	}
++	if (required + disabled + homogeneous > 1 || (cpuset && !required))
++		ksft_exit_fail_msg("select one expectation; "
++				   "--cpuset requires --expect-asymmetric\n");
++	if (!print_cpus)
++		ksft_print_header();
++	if (get_affinity(&affinity) < 0) {
++		if (errno == EINVAL)
++			ksft_exit_skip("kernel CPU mask exceeds %d CPU IDs\n", TEST_CPU_BITS);
++		ksft_exit_fail_perror("sched_getaffinity");
++	}
++	if (query_cpus(&online, 0) || query_cpus(&fpu, RISCV_HWPROBE_IMA_FD))
++		ksft_exit_fail_perror("riscv_hwprobe");
++	for (unsigned int cpu = 0; cpu < TEST_CPU_BITS; cpu++) {
++		if (!cpu_isset(cpu, &online))
++			continue;
++		if (cpu_isset(cpu, &fpu))
++			first_fpu = cpu;
++		else
++			first_nonfpu = cpu;
++	}
++	asymmetric = first_fpu >= 0 && first_nonfpu >= 0;
++	if (print_cpus) {
++		if (!asymmetric)
++			return KSFT_SKIP;
++		printf("%d %d\n", first_fpu, first_nonfpu);
++		return KSFT_PASS;
++	}
++	if ((required && !asymmetric) || (disabled && first_fpu >= 0) ||
++	    (homogeneous && (first_fpu < 0 || first_nonfpu >= 0)))
++		ksft_exit_fail_msg("hwprobe disagrees with the requested test configuration\n");
++	/* Default runs also exercise the unchanged homogeneous/disabled paths. */
++	if (!asymmetric) {
++		homogeneous = first_fpu >= 0;
++		disabled = !homogeneous;
 +	}
 +
-+	if (state->isa_cpus && dl_task_check_affinity(current, state->isa_cpus))
-+		return -ENOEXEC;
++	len = readlink("/proc/self/exe", self, sizeof(self) - 1);
++	if (len < 0 || (size_t)len == sizeof(self) - 1)
++		ksft_exit_fail_msg("cannot resolve test executable path\n");
++	self[len] = '\0';
++	slash = strrchr(self, '/');
++	if (!slash)
++		ksft_exit_fail_msg("test executable path has no directory\n");
++	*slash = '\0';
++	if ((size_t)snprintf(soft, sizeof(soft), "%s/float-abi-soft", self) >= sizeof(soft) ||
++	    (size_t)snprintf(hard, sizeof(hard), "%s/float-abi-hard", self) >= sizeof(hard))
++		ksft_exit_fail_msg("helper executable path too long\n");
++	snprintf(dir, sizeof(dir), "/tmp/float-abi-%d", getpid());
++	snprintf(interpreted, sizeof(interpreted), "%s/interpreted", dir);
++	if (mkdir(dir, 0700))
++		ksft_exit_fail_perror("create temporary directory");
++	if (make_interpreted(interpreted, hard)) {
++		unlink(interpreted);
++		rmdir(dir);
++		ksft_exit_fail_perror("create interpreter-only ELF");
++	}
 +
++	ksft_set_plan(3);
++	hwcap = getauxval(AT_HWCAP);
++	fd = (1UL << ('F' - 'A')) | (1UL << ('D' - 'A'));
++	ksft_test_result((hwcap & fd) == (homogeneous ? fd : 0),
++			 "HWCAP retains the system-wide F+D contract\n");
++	run_case("hard-float executable: placement, affinity, fork and soft-float exec",
++		 soft, hard, asymmetric, required || disabled || homogeneous, cpuset);
++	run_case("interpreter-only requirement: placement, affinity, fork and soft-float exec",
++		 soft, interpreted, asymmetric, required || disabled || homogeneous, cpuset);
++	unlink(interpreted);
++	rmdir(dir);
++	ksft_finished();
++}
+diff --git a/tools/testing/selftests/riscv/elf/float-abi.h b/tools/testing/selftests/riscv/elf/float-abi.h
+new file mode 100644
+index 000000000000..f9cb814af856
+--- /dev/null
++++ b/tools/testing/selftests/riscv/elf/float-abi.h
+@@ -0,0 +1,46 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef SELFTEST_RISCV_FLOAT_ABI_H
++#define SELFTEST_RISCV_FLOAT_ABI_H
++
++#include <asm/hwprobe.h>
++#include <asm/unistd.h>
++
++#define TEST_CPU_BITS 1024
++#define BITS_PER_WORD (8 * sizeof(unsigned long))
++#define HELPER_SKIP 4
++
++struct cpu_mask {
++	unsigned long bits[TEST_CPU_BITS / BITS_PER_WORD];
++};
++
++static inline int cpu_isset(unsigned int cpu, const struct cpu_mask *mask)
++{
++	return !!(mask->bits[cpu / BITS_PER_WORD] &
++		  (1UL << (cpu % BITS_PER_WORD)));
++}
++
++static inline int get_affinity(struct cpu_mask *mask)
++{
++	memset(mask, 0, sizeof(*mask));
++	return syscall(__NR_sched_getaffinity, 0, sizeof(*mask), mask);
++}
++
++static inline int query_cpus(struct cpu_mask *mask, unsigned long extensions)
++{
++	struct riscv_hwprobe pair = {
++		.key = RISCV_HWPROBE_KEY_IMA_EXT_0,
++		.value = extensions,
++	};
++
++	memset(mask, 0, sizeof(*mask));
++	if (syscall(__NR_riscv_hwprobe, &pair, 1, sizeof(*mask), mask,
++		    RISCV_HWPROBE_WHICH_CPUS))
++		return -1;
++	if (pair.key != RISCV_HWPROBE_KEY_IMA_EXT_0) {
++		errno = EINVAL;
++		return -1;
++	}
 +	return 0;
 +}
-diff --git a/arch/riscv/kernel/fpu_asymmetric.c b/arch/riscv/kernel/fpu_asymmetric.c
-index c97e0238000b..737231956659 100644
---- a/arch/riscv/kernel/fpu_asymmetric.c
-+++ b/arch/riscv/kernel/fpu_asymmetric.c
-@@ -8,6 +8,8 @@
- 
- DEFINE_STATIC_KEY_FALSE(riscv_mismatched_fpu);
- 
-+static cpumask_t riscv_fpu_cpus __read_mostly;
 +
- bool riscv_cpu_has_fpu(unsigned int cpu)
- {
- 	return __riscv_isa_extension_available(hart_isa[cpu].isa,
-@@ -21,3 +23,8 @@ bool riscv_userspace_has_fpu(void)
- 	return has_fpu() ||
- 	       static_branch_unlikely(&riscv_mismatched_fpu);
- }
-+
-+const struct cpumask *riscv_fpu_cpu_mask(void)
-+{
-+	return &riscv_fpu_cpus;
-+}
-diff --git a/arch/riscv/kernel/process.c b/arch/riscv/kernel/process.c
-index c2eecc3de872..90b85a6f2caa 100644
---- a/arch/riscv/kernel/process.c
-+++ b/arch/riscv/kernel/process.c
-@@ -32,6 +32,7 @@
- #include <asm/cpufeature.h>
- #include <asm/exec.h>
- #include <asm/fpu.h>
-+#include <asm/isa_affinity.h>
- #include <asm/usercfi.h>
- 
- #if defined(CONFIG_STACKPROTECTOR) && !defined(CONFIG_STACKPROTECTOR_PER_TASK)
-@@ -43,6 +44,8 @@ EXPORT_SYMBOL(__stack_chk_guard);
- extern asmlinkage void ret_from_fork_kernel_asm(void);
- extern asmlinkage void ret_from_fork_user_asm(void);
- 
-+DEFINE_STATIC_KEY_FALSE(riscv_isa_affinity);
-+
- void noinstr arch_cpu_idle(void)
- {
- 	cpu_do_idle();
-@@ -182,6 +185,22 @@ void start_thread(struct pt_regs *regs, unsigned long pc,
- #endif
- }
- 
-+void riscv_set_isa_cpus(const struct cpumask *cpus)
-+{
-+	WRITE_ONCE(current->thread.isa_cpus, cpus);
-+}
-+
-+void arch_setup_new_exec(void)
-+{
-+	if (!riscv_isa_affinity_enabled())
-+		return;
-+
-+	if (current->thread.isa_cpus)
-+		force_compatible_cpus_allowed_ptr(current);
-+	else
-+		relax_compatible_cpus_allowed_ptr(current);
-+}
-+
- void flush_thread(void)
- {
- #ifdef CONFIG_FPU
++#endif
 -- 
 2.47.3
 
