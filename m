@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5861C60A6F78
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 00:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED43606CC58
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 00:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AVbbewAk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PJR5cG+7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RdUatJ44;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VlN37RMX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=PatBDFbBBcr3o2csIYWnUFsI2k161ZlzqWz9OU7jeRQ=; b=AVbbewAk9uWJzoxbp1vUXXejKF
-	fxwfy3K/sCEG3xm4IZsvDFz7Y74eDVrXKKepUvIv2xt8dAmJIvLWlSfKq3DqJK0JA6Y0OcixPEZ5L
-	ATtNcDFSvgqxR7EyNhJmuMqx00xfgfmIpZb0nuiq51r6lOzGqmw1C2TYfjVFZ6niyeIAb2d4Qucef
-	s3+RSzn4RrbHJtN1GzCn44uFj4eyRe8mRmVZSVxtwgKZEZzuWado9XWUSEAldclfn66Qv+rwnU7hD
-	EqinQaxrhHLKPiilkE1G7zsBSWGny+xZp00kQUCAe1XHTIl7lk4UYSqbOwEJplafVm69/70ABND4B
-	kTqN31gw==;
+	bh=nYxBjnLRUl++v5FUMgmHHfZRk0bw8+39rZmhvcilWc8=; b=RdUatJ44I4gcyIjLOC0/Oh1jPo
+	wMgylqSRoYDNGgj04FGEoqmTF26pwIJMnKKzZGGvtYN3qqMKTZojSovFX8BDjOK9x4t26IhDKg7e3
+	B1HyNueMzqYntkeNie/Sgzc7P78UtehOoU8J+iTAl1C7FhXzYE5E1mvrxVBkCu9tZZzq69DMMCLFP
+	25Ay4RCeoRmt2c7lzYUpwRi6BfpV8/BJ+V/T8mYCCGTL+kbZ6N1g9H2TGYYuSpiHIASf6eRzSMxVS
+	vHl0XEyK221r/uRGx8kdqncPGTcFtgrJjU38Z700QVp6RAWR2HRGFpQE1KGzTpLX4hsuGu4UDekD/
+	wc8QTxkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYOD-00000009luL-30fa;
-	Wed, 02 Dec 2026 00:40:05 +0000
-Received: from mail-ot1-x348.google.com ([2607:f8b0:4864:20::348])
+	id 1xYYOG-00000009lzF-3KvO;
+	Wed, 02 Dec 2026 00:40:11 +0000
+Received: from mail-oi1-x247.google.com ([2607:f8b0:4864:20::247])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYO9-00000009lqK-2eUP
+	id 1xYYOB-00000009lrq-2QL8
 	for linux-riscv@lists.infradead.org;
-	Wed, 02 Dec 2026 00:40:03 +0000
-Received: by mail-ot1-x348.google.com with SMTP id 46e09a7af769-86287b38a31so12240106a34.3
-        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 16:40:00 -0800 (PST)
+	Wed, 02 Dec 2026 00:40:05 +0000
+Received: by mail-oi1-x247.google.com with SMTP id 5614622812f47-57289376805so11195615b6e.1
+        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 16:40:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796172000; x=1796776800; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796172002; x=1796776802; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TLfC0epgAvZ1XAd3k6GES3o8rlhE+WZcaUCvPeCwQQY=;
-        b=PJR5cG+7cLAOJvYG/F6+7fYHe9BW/CcxW6GXpR+rh+OLODkv2oUo40/C2F1e4bc9PG
-         3uqRgogKRSWbCnaauzM/WzTH1n9YpiCIQBbdecNLX7q3JWyvgwZTcIoDlM+cSa2DO4rF
-         w9hHDAjDK/g+52FuHjuyHvcWSRQrFqP/walJY8fmpOFXp9YAgbXkgjs9PNUAwgMfiRW3
-         QmT8sHDz22MhvWFSNdGbej1KSHH/tNP6xYOzZ+atKJOqF6w7LES5zB/3HHvbpd2m9vLv
-         qO/oe5hyWKSWfFye5JckQfEqmbiMpFv5Fq+3mSHVS6Ri5L9Iz9RgJK3OOWkPL9/9367d
-         8X0g==
+        bh=43Iit3IWV1Iw56A/lAmfjsB6VdP5DsVPwlhQLf9aGf4=;
+        b=VlN37RMX/GMJ6gCHQ7HcBEV/qDxsigiQ9gnt5lZG9HgmLc8dub4QqibsFv+pJ+YjWy
+         OYGOmLFQZ2QvAADVBnb3k1x6cOob8s2DiYNq+yCZa+3B5BvHS5UAT3I/N8WnZPQgnCd1
+         9Ea90ou3tHIcwfjeL56LbypkIE23vcbNgE8yBVuXbMn/BdFQDOGRX3H97HMWttMnFOfQ
+         g62uz21j0rGEH8Y0wD1EynR1sduFwd+xpMHp7n1OGitCy0iNC6aEuAI6op6yhfz41spn
+         9X89ugLqK6d7d0S694sgZ+GfgA4YwJ8JawTqxyXEfUQCnbm2aNvnIZ2s33yLKpxE2Ekx
+         aPKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796172000; x=1796776800;
+        d=1e100.net; s=20260707; t=1796172002; x=1796776802;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TLfC0epgAvZ1XAd3k6GES3o8rlhE+WZcaUCvPeCwQQY=;
-        b=pv3pHRIjzE5ybfqf4Ud73ILcX+NLcwCAMuXu0ZR+WP6m0BjuAgA6uipkY7aTHinx2A
-         xLE0CHqKon7vpo1ggUqIiaATIDxc0HC0Kkxf7tUOtSNfHE+yDmG49XhHvFEPNOoVVhdB
-         EwVUKEigz/2oil8CHUhr4IyNNm9tyI2NC50iX/OWYoStty7nGJqgvpwM+GupAS+zu3p/
-         fZqglip0b0ofS+pKg8gNN6eCzXtnj7m8K2We6OEGFPDUVWpwSS/SXiyJrFuIKKCJXb8a
-         5jWQyt0xKYDVmAvudUZZdbMYjTfIEHAKgQFNrM9EKfMB5FSKT9R1m/X1PTlNAk7XeQgw
-         dgAA==
-X-Forwarded-Encrypted: i=1; AL+hErHN5adjbc63j6uw81dChzGxgjGKDu8rq3hCxjA7rZZrs0QDioF2TQU7pZJpUTaT4E+DOP+qUeQ0zxjSkw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+ZPxr3eJdJI45gQVlBy7JKB5Z67/f26yTO+P44ZmCdDljdBBKQ
-	B5xzNx9WOsTzy61mCn/79afDUm/k3L+6K44mnb0r0/NR2LR1ZgkROS7mcSsaTo1OPQzEBlQ6wFl
-	k9K3f2XIZV/pEZA==
-X-Received: from ioy27.prod.google.com ([2002:a05:6602:a11b:b0:9c8:85bd:e3c2])
+        bh=43Iit3IWV1Iw56A/lAmfjsB6VdP5DsVPwlhQLf9aGf4=;
+        b=Isk5POCTHLnn/3ljkj2H7tJ9EYK8+47BT2EsWOlb1FY5JZmI6tgiaiw/zHwEXmcdPb
+         YoPT/C+GGOO4fbRwHCcppIToZxDbimyImq6wUP9QsnbxgLtchMSDhdwoN5zoLB6BGEo+
+         ooFQmu3pzTt2fxILS+pk5LSFbJtKUcpsXJoSq/itErKjkmq8sIRlj9qUa344QO+m5ebM
+         UpiP9qFJBi01kXTAGLCZaaDfD7rsekgKYJrY9hp5xTS2tNbJwgs45UO34VEYMTMrWJDw
+         KLyZuUco5HZs0VzYzZ+xRblnP18rM8Q4E/oiGIDb93OQmIRHM0Ppk+dAt6UiBW+NMv7o
+         Yg2A==
+X-Forwarded-Encrypted: i=1; AL+hErGv0BRQig+gBOMnTbZfqgYAzajp7CJIDHkp+yMKsZmFviCxhuTQt4joVO/i9pCgtOfe7hjdJz/F8kr82Q==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Xw9MGw7qbdv+xR0DwTLmyEz5/qR36v71uJP1t5p+67xFV27+j
+	3sY17ghSA21UAPt6KRcG4HX+xelXKxBscv+/+Iv/S2qzJmv0UOzf3b5tj3TjEJx2Gzb0uTWiysp
+	53Qu9GRiIMg5tVg==
+X-Received: from ilbej4-n2.prod.google.com ([2002:a05:6e02:4e04:20b0:543:4359:a143])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:1387:b0:4f4:b62c:a3d8 with SMTP id 5614622812f47-57a0a937f43mr44240197b6e.33.1796171999554;
- Tue, 01 Dec 2026 16:39:59 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:39:38 +0000
+ 2002:a05:6808:10c1:b0:575:d57b:6f54 with SMTP id 5614622812f47-57a0771508cmr42175856b6e.5.1796172001841;
+ Tue, 01 Dec 2026 16:40:01 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:39:40 +0000
 In-Reply-To: <20261202003955.3607156-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202003955.3607156-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202003955.3607156-2-dmatlack@google.com>
-Subject: [PATCH 01/18] liveupdate: Export symbols needed by modules
+Message-ID: <20261202003955.3607156-4-dmatlack@google.com>
+Subject: [PATCH 03/18] selftests/liveupdate: Build objects in $(OUTPUT)
 From: David Matlack <dmatlack@google.com>
 To: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
@@ -85,9 +85,8 @@ Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
 	Vipin Sharma <vipinsh@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_164001_682275_47D63EEC 
-X-CRM114-Status: UNSURE (   8.98  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261201_164003_621366_358039C3 
+X-CRM114-Status: GOOD (  10.85  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,40 +108,38 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Vipin Sharma <vipinsh@google.com>
+Build the objects of the test programs in $(OUTPUT), next to the
+programs, rather than in the source directory.
 
-Export liveupdate_register_file_handler() and
-liveupdate_unregister_file_handler() so that drivers built as modules
-can register Live Update file handlers.
+The programs depend on %.o, which is relative to the source directory,
+so make builds the objects there with its implicit rule even when
+building with O= or OUTPUT=. Make the programs depend on
+$(OUTPUT)/%.o instead, and add an explicit rule for it that also
+creates the object's directory, so that programs can live in
+subdirectories.
 
-Reviewed-by: Samiullah Khawaja <skhawaja@google.com>
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
-Signed-off-by: Vipin Sharma <vipinsh@google.com>
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- kernel/liveupdate/luo_file.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/testing/selftests/liveupdate/Makefile | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
-index 9bda37b0dc4f..de6c7fe6f4fa 100644
---- a/kernel/liveupdate/luo_file.c
-+++ b/kernel/liveupdate/luo_file.c
-@@ -936,6 +936,7 @@ int liveupdate_register_file_handler(struct liveupdate_file_handler *fh)
- 	up_write(&luo_register_rwlock);
- 	return err;
- }
-+EXPORT_SYMBOL_GPL(liveupdate_register_file_handler);
+diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
+index 634211c66652..31517a07f531 100644
+--- a/tools/testing/selftests/liveupdate/Makefile
++++ b/tools/testing/selftests/liveupdate/Makefile
+@@ -23,7 +23,11 @@ TEST_DEP_FILES := $(patsubst %.o, %.d, $(LIBLIVEUPDATE_O))
+ TEST_DEP_FILES += $(patsubst %.o, %.d, $(TEST_O))
+ -include $(TEST_DEP_FILES)
  
- /**
-  * liveupdate_unregister_file_handler - Unregister a liveupdate file handler
-@@ -953,6 +954,7 @@ void liveupdate_unregister_file_handler(struct liveupdate_file_handler *fh)
- 	luo_flb_unregister_all(fh);
- 	list_del(&ACCESS_PRIVATE(fh, list));
- }
-+EXPORT_SYMBOL_GPL(liveupdate_unregister_file_handler);
+-$(TEST_GEN_PROGS) $(TEST_GEN_PROGS_EXTENDED): $(OUTPUT)/%: %.o $(LIBLIVEUPDATE_O)
++$(TEST_O): $(OUTPUT)/%.o: %.c
++	$(Q)mkdir -p $(@D)
++	$(CC) $(CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c $< -o $@
++
++$(TEST_GEN_PROGS) $(TEST_GEN_PROGS_EXTENDED): $(OUTPUT)/%: $(OUTPUT)/%.o $(LIBLIVEUPDATE_O)
+ 	$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH) $< $(LIBLIVEUPDATE_O) $(LDLIBS) -o $@
  
- /**
-  * liveupdate_get_token_outgoing - Get the token for a preserved file.
+ EXTRA_CLEAN += $(TEST_O)
 -- 
 2.56.1.911.g883d8bcb20-goog
 
