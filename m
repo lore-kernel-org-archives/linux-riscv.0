@@ -2,77 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 156B5606A322
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 13:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8646A606A31A
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 13:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mFDUqcdA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=uJ8yc+AO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XGkboLaD;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=LVi9Ugaj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=h44YYnR2pzFb4YccxAlpfBz2Vt1IzIZTRtibXusAYAM=; b=mFDUqcdABKOfcUTqx/hbzP/AWt
-	MvmXy7o6evbofCYX9thL56IO11j4iyIORbBzrQ26FyHo7A1wEgHnsbfiZISCwH5/ELAeGcjjwC6XY
-	lxGqbwYEP4JTdzPdF6rBxG/Q6w0dOkvCzyFcYJUVYHdN5SC/P7/USoTZSDhfTjYC6/mPFjREMVRTM
-	zN42wJepBmKtLY++gqcIdIF65XfHLxCOd9AyH/nwk48hz7+zcdp9ibj2rF4mz/QojFstMV2OqNTG2
-	3h0L2yLpxHPVF8BA4dU47fojrGUSsw/Ui1rVh3mEztwi71EhX6sfiOWnjAgD8QgrBOo4Zup7rQQGA
-	BbmgQzHw==;
+	List-Archive:List-Unsubscribe:List-Id:Date:Subject:Cc:From:Message-Id:
+	Mime-Version:To:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Unsubscribe-Post:List-Owner;
+	bh=prU3T3hyaML8FBb/0sXZU/iOKdEPlTBjdHZZakdQns8=; b=XGkboLaDEdryiI1JkiP1oSCvC7
+	va/Vq2PzsoJzFvvU2M9UqPd/sZ2z2gh8rN5QqM62a2O3RFf1wt5cWTjAvV1XIElnwTxROkfhM1Dxr
+	9TkF7XVBvbc6HZ231v6Raf9IBhC9ujH3WWUxmu6bPxry8DZcPYz6l9eiJBz/Ag+kRSP1mBT1sTTZT
+	jLOrVjk2SbrMcI4CDFdyfLQSaQvOfPqg+vyOexC8gLotaME+ffhYS8VTPKBRh5B+N2T1UvBd2oGv9
+	oQOzTAPKsrvfi2wLd2kIjLJK8RYf57MkbhsD2HUqStpUKDND5KbMnMJQwUZsZrLjVG2Ofz1ZxeSW4
+	cPT1pZ4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkZI-0000000BcI2-0rCX;
-	Wed, 02 Dec 2026 13:40:20 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xYkaO-0000000BcVI-1nOP;
+	Wed, 02 Dec 2026 13:41:28 +0000
+Received: from va-2-39.ptr.blmpb.com ([209.127.231.39])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkZG-0000000BcHj-0oAk;
-	Wed, 02 Dec 2026 13:40:18 +0000
+	id 1xYkaK-0000000BcUY-2r3G
+	for linux-riscv@lists.infradead.org;
+	Wed, 02 Dec 2026 13:41:27 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=hu2uArrcC4e9L+fVGu2irLdMG5RaNwKaQImtbfPZNKE=; b=uJ8yc+AOkFj2KZyfcTjCKOobSW
-	8I8BZXSe83zDdR/7+xlvhTsCTfBbpviNnpxMg+oYJB5W0qH0VKlDpnvvYT/HmF7NQTPMblzgPh/1H
-	KvV2aWMglV/MwYEZZWve5638rWBo3VRBVnwjDaYzT2ddBmaUJqHuFy4jh1HvpP1Qgk6+t3E3WKXcJ
-	sRVfmf135TxkuakMsfIezXHURbXLG/tSR3KRY7sF+zmag2+kH60H0iOIRoM+Id2YvnvwoL+8C79Dc
-	4MANQN/XZ2ef48ph4RB+iiXPO4SbSFq65pc8xx7dn4YoN9uFI0+Utk9tLULObdx8oU3gW90TirJwx
-	4ml2X/XQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkZB-0000000G6fk-2GrV;
-	Wed, 02 Dec 2026 13:40:13 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 8F0AD300428; Wed, 02 Dec 2026 14:40:12 +0100 (CET)
-Date: Wed, 2 Dec 2026 14:40:12 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org, jpoimboe@kernel.org,
-	rostedt@goodmis.org, mingo@redhat.com, tglx@kernel.org,
-	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-	linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	linux-riscv@lists.infradead.org, acme@kernel.org,
-	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
-	mhiramat@kernel.org, ast@kernel.org, daniel@iogearbox.net,
-	andrii@kernel.org, bpf@vger.kernel.org, nathan@kernel.org,
-	llvm@lists.linux.dev, nsc@kernel.org, linux-kbuild@vger.kernel.org,
-	ojeda@kernel.org, rust-for-linux@vger.kernel.org, ardb@kernel.org,
-	linux-efi@vger.kernel.org, maz@kernel.org, oupton@kernel.org,
-	kvmarm@lists.linux.dev, shuah@kernel.org,
-	linux-kselftest@vger.kernel.org, indu.bhagat@oracle.com,
-	jremus@linux.ibm.com, wnliu@google.com, dylanbhatch@google.com
-Subject: Re: [RFC PATCH v2 11/30] x86: Add DWARF CFI annotations to entry,
- ftrace, frame, and rethook
-Message-ID: <20261202134012.GK2883950@noisy.programming.kicks-ass.net>
-References: <20261125061523.1540234-1-irogers@google.com>
- <20261125061523.1540234-12-irogers@google.com>
+ s=feishu2604151535; d=picoheart.com; t=1796218879; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=L0HXHz13KrPtgg4YLjQmgGrFNzO+10n3Au0xjzw4sME=;
+ b=LVi9Ugaj6fgRUB3zKo+P/p/N2DzmD1qe5AsIK0d+GbaTOPs2TXfGokCjJkpNTHL7TBcDMq
+ F5XPeudkK/NTUK5h2aGAauCYNxZwM+EArMiZbT2JkYnvbOVs/Amtb09OsukNpxucvZBYdc
+ 6xJ94auhLmnvh8bWZLTy/beb6El4FxG9L+gKgRHJdBtvRFD7+S0EpCF9yAbo4TDR84+IDQ
+ +57zH2XknIpg/O9tOtqg1moopOsD60PArpSljc8MrvdBrEyDL3dJ8HiAvnV1XDCYHAGhW/
+ PZsIaHQDHPFY+i9lF1FSfrlzt63p6dTCw290CkYbOQG6uovbufPfHiUQsa1ZAg==
+To: <pjw@kernel.org>, <palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, 
+	<linux-riscv@lists.infradead.org>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261125061523.1540234-12-irogers@google.com>
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b101ffd+efefa1+lists.infradead.org+yang.yicong@picoheart.com>
+Received: from G9WYR9K0VW.ramaxel.com ([211.95.64.135]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 21:41:16 +0800
+Message-Id: <20261202134110.33259-1-yang.yicong@picoheart.com>
+X-Original-From: Yicong Yang <yang.yicong@picoheart.com>
+X-Mailer: git-send-email 2.54.0
+From: "Yicong Yang" <yang.yicong@picoheart.com>
+Cc: <alex@ghiti.fr>, <geshijian@picoheart.com>, <yang.yicong@picoheart.com>
+Subject: [PATCH] riscv: mm: Add a cmdline option for tlb_flush_all_threshold
+Date: Wed,  2 Dec 2026 21:41:10 +0800
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_054125_500942_100466A2 
+X-CRM114-Status: GOOD (  11.16  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,28 +68,92 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 24, 2026 at 10:15:04PM -0800, Ian Rogers wrote:
-> Prepare x86-64 hand-written and inline assembly paths for runtime
-> Minimal DWARF CFI kernel unwinding when CONFIG_UNWINDER_DWARF_CFI is
-> enabled:
->  - Emit .eh_frame alongside .debug_frame in asm/dwarf2.h and preserve
->    FRAME_BEGIN/FRAME_END frame setup for non-leaf assembly helpers in
->    asm/frame.h.
->  - Annotate THUNK (arch/x86/entry/calling.h), ftrace_caller /
->    ftrace_regs_caller / return_to_handler (arch/x86/kernel/ftrace_64.S),
->    and arch_rethook_trampoline() (arch/x86/kernel/rethook.c) with .cfi_*
->    directives.
-> 
-> Signed-off-by: Ian Rogers <irogers@google.com>
+tlb_flush_all_threshold is introduced from the point of
+performance [1] as threshold * cost of flushing a single entry
+could be more expensive than flushing the whole tlb. The cost
+depends on the TLB size and uarch implementation so the
+current default value is not optimal for all the CPUs.
+As tested on our platform, reduce the threshold to 32 will
+have a performance improvement:
+                                          base  thresh-32
+libMicro mprotect latency   32 pages    1.0000   0.9488
+libMicro mprotect latency   64 pages    1.0000   0.6465
+libMicro munmap latency     64 pages    1.0000   0.9281
+libMicro munmap throughput  64 pages    1.0000   1.0826
+UnixBench system index      1 copy      1.0000   1.0594
+UnixBench system index      31 copies   1.0000   1.0677
 
-Hard NAK on this.
+Add a cmdline option for setting the tlb_flush_all_threshold
+suitable for the platform. Avoid the insane value by a
+maximum threshold as PTRS_PER_PTE to avoid potential soft
+lockup which is borrowed from arm64.
+
+[1] commit 9d4e8d5fa7db ("riscv: Make __flush_tlb_range() loop over pte instead of flushing the whole tlb")
+Signed-off-by: Yicong Yang <yang.yicong@picoheart.com>
+---
+ .../admin-guide/kernel-parameters.txt          |  6 ++++++
+ arch/riscv/mm/tlbflush.c                       | 18 +++++++++++++++++-
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 176648941aec..36a6e3bfeb74 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -6715,6 +6715,12 @@ Kernel parameters
+ 		fcfi	Disable user forward CFI ABI to userspace even if the
+ 			landing pad extension is available.
+ 
++	riscv_tlbflush_all_threshold= [RISCV,EARLY]
++			The maximum number of TLB entries to invalidate
++			individually when invalidating a memory range. If the
++			range exceeds this threshold, an entire address space
++			TLB invalidation will be issued.
++
+ 	ro		[KNL] Mount root device read-only on boot
+ 
+ 	rodata=		[KNL,EARLY]
+diff --git a/arch/riscv/mm/tlbflush.c b/arch/riscv/mm/tlbflush.c
+index a74a7d5258aa..f601df804845 100644
+--- a/arch/riscv/mm/tlbflush.c
++++ b/arch/riscv/mm/tlbflush.c
+@@ -11,11 +11,27 @@
+ 
+ #define has_svinval()	riscv_has_extension_unlikely(RISCV_ISA_EXT_SVINVAL)
+ 
++#define	TLB_FLUSH_THRE_DEFAULT	64
++#define	TLB_FLUSH_THRE_MAX	PTRS_PER_PTE
++
+ /*
+  * Flush entire TLB if number of entries to be flushed is greater
+  * than the threshold below.
+  */
+-unsigned long tlb_flush_all_threshold __read_mostly = 64;
++unsigned long tlb_flush_all_threshold __read_mostly = TLB_FLUSH_THRE_DEFAULT;
++
++static int set_tlb_flush_all_threshold(char *str)
++{
++	unsigned long threshold;
++
++	if (str && !kstrtoul(str, 0, &threshold) && threshold <= TLB_FLUSH_THRE_MAX)
++		tlb_flush_all_threshold = threshold;
++	else
++		pr_err("skip invalid riscv_tlbflush_all_threshold cmdline option");
++
++	return 0;
++}
++early_param("riscv_tlbflush_all_threshold", set_tlb_flush_all_threshold);
+ 
+ static void local_flush_tlb_range_threshold_asid(unsigned long start,
+ 						 unsigned long size,
+-- 
+2.54.0 (Apple Git-157)
 
 _______________________________________________
 linux-riscv mailing list
