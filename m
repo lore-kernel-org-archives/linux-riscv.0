@@ -2,143 +2,150 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0CE606A322
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 18:00:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C28A7606A699
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 18:07:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t60pupnR;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=id8hIaBn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M98NDSBp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R/7s2sle
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:References
-	:In-Reply-To:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qYpUWJu5j5EBNA9W+TssEva8V+IBHLqyQEMvXSqI1Ls=; b=t60pupnRW0htMPa370w27or6aH
-	+rLFo4fuSOjtD2BN3PN5OK8c8c72kWdsZd+NsR7z93eHWvysTicCYOOp4ZG9jbJZIhqwTLj9iZktn
-	T3CMjrE7UWvbNAowgTz/BzzDR9SxVWl3kw95IS+UJfaNylggZ/5Ft2+pvNEbi9yLoKRxsr8hF32fw
-	Jx8SOeN/fGT+0GMLLmNZMJqW99ZCjxQVMBHbHtdovtsJis9+a0COCvAyhR3UW1rgh1/tuc/lJRstA
-	TywxuJS3HCNy93HENoGTC3G3aq6HZBVO2gBYwfaBCjn8eFyOLy+PLtgjxRwnmhhKBM38skLpXdiSj
-	wVR0RMkA==;
+	bh=a5s6cw1bhbfMwYTxiBrqq5aWe/pSyOuI2bnp4rMWfVo=; b=M98NDSBpjG9BJiqQpXkzG/MTFB
+	HefcC7UEPFG0YWNvivPhRiUr9HnD/lN5Jz05zKp8V9dkZ4m7gYyIhTpvL4R6wCFDH335bNAAMU+Bz
+	/T7nDn/MKs7p8Qi4+T54+X3RO6QRRyTDZD2TiZDICaGnj+fqRkcXHhLT2jaEetTX1+iFtB5aEnXjT
+	+q7Wk1s/DKmbwu53xu5AwJyxkKF1m+L280EfyNs5TGefy1nZhiN1yUcpmkT4mna2MJ96S/A2iKKET
+	2Khh43iF12y6um/wKQxFMxgkCp25VrLv8KxPybftg/kdDgtMj9XDapcBZklaD9aCF4hz0cAtrb2dG
+	Lg39zIPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYocn-0000000CSHT-3vbB;
-	Wed, 02 Dec 2026 18:00:13 +0000
-Received: from mail-westus2azlp170120002.outbound.protection.outlook.com ([2a01:111:f403:c007::2] helo=MW6PR02CU001.outbound.protection.outlook.com)
+	id 1xYojm-0000000CUP7-1sa4;
+	Wed, 02 Dec 2026 18:07:26 +0000
+Received: from mgamail.intel.com ([198.175.65.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYocl-0000000CSC0-0K1u
-	for linux-riscv@lists.infradead.org;
-	Wed, 02 Dec 2026 18:00:12 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eu1B3E50R0vkBP3M4KOc7XedN1hPMOrKm8jfbyI0rYYTACQ79FLxaY/gBnEEPg1aLkIIRJO03Sb8bok/zPBflDJtEp7XLerjTxgM431YC5XdZzOb0Cjbk3LkFWSZTZDNbRNWxChn4q8F4mp8dMsWXLLZFchD0VUmUZ46P8A0MQ3VKKdAhiR/bKTPLgsVgMGmgLln4F+uBKwlqKglACD43vVpuhm7Cq5nagj1C2kgnPyGE1Rc+s8u5B4Nax4Xpz+O0nZN6x03pmOw3bM1huK7JIZNESGMhyw2ijHDTOXpIHwTbcZaLloq5jBIRl45Zj7E8PmFtlyGGKyqHPlW3z4xGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TM5LD9FkDrC2QpjsKqmgWGCmuPflX2f5pokLVW6xTs8=;
- b=EDgFbAKXdaQNAml2KgC1OIJ+l5uM4cdClN4OuQ47GKy5RWSIV/j1wB321yRESBP28DPrSrHvmQEq+WdYsCo8SUFnsTMKGbaH7M2huxXitTDpidub2L4yHRKBhlTWQuvwP7boZSDKs9mRmaAeRwdatDXMNcnAk/K/bHZGqY+uuTB+zsOa+Y6zVbNSOy7DYwftfFPQXArfdNs5mtlSikliOwkrCxvupYT9J3rAXQvopaVx2GqdTbB2ArIxevrkyaMjTGPgu4vFsFcKJ2WfNbbCFD7lKqU1jkY3wJDP+FVQBlCRjwqwbXMSUHtZQkkmdYbiSvEMJfyqyce+2pVorm+/jQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TM5LD9FkDrC2QpjsKqmgWGCmuPflX2f5pokLVW6xTs8=;
- b=id8hIaBnk9sH8sIM2axCJE6hX8KLEEqwgS83fRzpXHIq5JiA4P5kg3VHopwHKr1k5jsXRC1OgaxuDd2zDVF71xb3KO8MhrKtFkIe78qU0VpLHtkhsHEOUxDYSXovs56ZOiWH/SRq55VdxgszbTzSLaMBR618bsrRU+iSlqUFsEV9dupvkGTWT02oBn1NHnaPFaoGjNimNBk5B5XX8SwfuuqbY06yFLUL5qEUvc7ku5SabjRWFWr+p8YcZVn66bAXGgN5C5mdt3EGE9NHn4ESyuCobkHK+8I1lCNeTJHhiGgKo3+w2Pd08WysiqV0yumqTAJRA4a6DPDb3TfBVlv2DQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by SJ2PR12MB8979.namprd12.prod.outlook.com
- (2603:10b6:a03:548::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 18:00:00 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 18:00:00 +0000
-Subject: Re: [PATCH v7 2/5] iommu/dma: Introduce
- iommu_dma_prepare_msi_list()
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Andrew Jones <andrew.jones@linux.dev>
-Cc: linux-riscv@lists.infradead.org, iommu@lists.linux.dev, 
- linux-kernel@vger.kernel.org, tomasz.jeznach@linux.dev, jgg@ziepe.ca, 
- jgg@nvidia.com, joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, 
- pjw@kernel.org, palmer@dabbelt.com, anup@brainfault.org, tglx@kernel.org, 
- kevin.tian@intel.com, fangyu.yu@linux.alibaba.com, nutty.liu@hotmail.com
-In-Reply-To: <20261022154603.1374754-3-andrew.jones@linux.dev>
-References: <20261022154603.1374754-1-andrew.jones@linux.dev>
- <20261022154603.1374754-3-andrew.jones@linux.dev>
-Date: Wed, 02 Dec 2026 13:59:56 -0400
-Message-Id: <179623439658.978469.16075300507119439938.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-ClientProxiedBy: YT4PR01CA0176.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:110::6) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	id 1xYojf-0000000CUMG-3zmP;
+	Wed, 02 Dec 2026 18:07:24 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796234841; x=1827770841;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=R287TYc8Y6gjKs4BCvi0mC/KkbSowa7HJqI3Whu3Lo4=;
+  b=R/7s2sle7VR2/sgSOtnZxSK/GiuLmi230Yl59TQnQeQ5eQIWSr9EWJy4
+   BKy6yqZq/qitD0oKZ3ru7MJrLBihrMJbseclw7JlEVre5pLUwx0gP1TxP
+   xMmSEH9eCO5i5PQd65vdF/6f/NzCCxlYljO2wTUyxNRi7vDOd/Uhyomkp
+   mI8Z9ySCtZ3Dh+VD4mPLVEhlWwsrdvkOSVv86G65qVbjbjz3kZ91bgw0a
+   ys8EmIE3BXZhxykP9PLpmb6S20wAgylnTnkZjUjrsEI+ZLTZvAzhVrWjL
+   XK09f10D0P+lcaqep2rwld7jn1XMQYJQGoOccDeOAY1k3mE+HLeV34Ou+
+   Q==;
+X-CSE-ConnectionGUID: IzmwWRrJT2uZQzfjAdiPNg==
+X-CSE-MsgGUID: kxnSY+ZJQKOiOQgW53puKw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5084795"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5084795"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:07:19 -0800
+X-CSE-ConnectionGUID: 5zjY3jUxSP+tlFqp02t/1A==
+X-CSE-MsgGUID: 4byRZC1GSP2noiDT0gxxAQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13561923"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:07:15 -0800
+Message-ID: <e4e5bc3c-0988-4164-87b4-039c451c9530@intel.com>
+Date: Wed, 2 Dec 2026 10:07:13 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SJ2PR12MB8979:EE_
-X-MS-Office365-Filtering-Correlation-Id: fab6d95e-1932-43f5-0039-08df509e153f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|4143699003|11063799006|18002099003|22082099003|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info: cVBEw1o9himDCouGIzVOOC27SnKS70cwHcD0vSYj3mFVGBz17snlnfgjdj1B2FWlA+MY5o3EXdBBrJRoX8gI8hGksCBb1FjC6I719EyElMlSEC3fsVyAR5tnaZ9GYUxIRVSmKZVsg670xpjXR/GH0bOqCOjAS8JFvFtlQpyqJ6qcnGbyhaj9uSjuGIYHperI++qroJ7ImFyWFOvEjJvc4Gucoj1QObjGc/0kIB8OZHBCmMsKS0BkXREOMkAu0Lq8XQCgjG2OeKzucqu6WYUCy9126WZjOUmTUy1U73wdWZdX9A+SZr5+Qi9TR1o3ikBveKRYeV+m3qqjB2HtwzHufcF2f8cV4MVnWBMAsVplag7sEBCmhrrWt00z2+9CD9G1NFXVUOUkj1vRbrhsEQlbWjbhcnoLrmEj8dK2/4QsnZzLFzi+1HMQ8B8Xvn8v+OSsBsDSO2u4mt0GKsY2roDO296Zj2gV9RajytQzIww816Gzr8tQP+icj/CvLTuzwM6jAu/1SI9xo3AyMlH+8hpq5+eW3Yew2YtlDoIfJOEVmsFYWp6CW8jNqJ3oVB6kgInWkZpMl4ScasIcEzgj+n0iM8X3jyIJYzg4p2akDxJwSAPpZ0yN87kpy2hfAaHh77I6YZQiZ/5v8CqKAwqd45n8vtG62HB3vMfvQXx82RjnNHI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(4143699003)(11063799006)(18002099003)(22082099003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?KzU3RjhVeTNBYXZscUtWTitPUFFkUk1Lak5POEtXd0hwU0Y4ejVRREhidXZy?=
- =?utf-8?B?VkFOaTczbnlrdEJzN1BmU3pRN1gvakdhaE5mOXJHZ01iYmRKL0NrSnNKKzgv?=
- =?utf-8?B?a3hzRnpXdFQxbkNseWVHd1JPanJZQlpnTmpGSFQvZlNOdWtXUGp0RzBiMmhi?=
- =?utf-8?B?N21wVEZJdi9sNTJqclZGeE5DUUNZUFp5V2tXLzRFOTBKSmpNNzhLcFhNSTZT?=
- =?utf-8?B?QjNzd2pYc3hCRU15akNLV2dNeEhZRlB5NFk5NFJRaDloOUlRcUdoOXVNdUR3?=
- =?utf-8?B?cEpPR3N2V0hObmIyOGlBb0dWc2pRWU1ndURld29QRXc1QkhYRlE4YnRIZHFC?=
- =?utf-8?B?MUF5Z3NCUlFoY1VHekJKV2w1TTJqSVFudUVyMGQ2cFJoL25ZbEpSZytTZ3hx?=
- =?utf-8?B?OEwvVW50WUswV1RpSWdzK2gyMVhsK0NtWGR0VTdLREMwOVY2MmlRTjMyc1Zv?=
- =?utf-8?B?ZXkwTnEyclRkajhxL3Joc3NWdm5CenludlB6MGNRcDcxWXQ4S0xRYk5KUkZq?=
- =?utf-8?B?ZlQ5a1hOMlpEaHc4NEhwdC9HbFVwLy8yTG5zUUVva0NqaEwrK3J5TFd4c3BX?=
- =?utf-8?B?UG5nMmMrTHJDdnRraHZTVm4reWNIZjhmUzRCR29Ud3d6Ujh6UzRldktXd0tP?=
- =?utf-8?B?b2I2bStsRzkrZm9FaVBXaWlucXBSNHBWNXlBL2VyeVAxcjU3bHFvOWtrc0lZ?=
- =?utf-8?B?U1FBUFA1L21SMEVCL0sxaEpJanU2WGVkRWtIOVczei9lSlF4bkdGSSs1eHMx?=
- =?utf-8?B?T0Q5RnV5aDdWZTRaUkVHT3NVVjA2MFJIZHd5L0wrUDBOWmVHSUFoRStxVDcv?=
- =?utf-8?B?MlIzek5VTmg1aE1MaDJJb0g2Tmp2dThNclpOdHJVV1lzSHZFR1dtMmZ3RFgx?=
- =?utf-8?B?VllSc3VGUFk2TEMyTlhyOEtZSFFBK3hPdzlHcFNJcXZnZ0FpbHYvaE10WS92?=
- =?utf-8?B?QXFxUjVjdU9iNGQ1OWIzNHlCbnRWWTBWUjE0VEhYNklHVElRNEo4clZMbThm?=
- =?utf-8?B?ZkpqUm1yMlJuUHczd1JveWpUUHl2NkkxWmwvU2t6T1JuRDNrZERBK3Q0bTky?=
- =?utf-8?B?YnpkQUJwcWcxTDdodDFIVzRSdzhJM2YvT05KSm5sdjYzWjRtc0FUWjRuZW9R?=
- =?utf-8?B?dEdYVjVoUWRrNlpwS2tGSk8vZGhKNXIxRERnWjhxczZ0NzZjQkJhemtqS0hJ?=
- =?utf-8?B?MjJtZndYY3k0Z2ZRNTFnSVJ0dCtITitEMHAxUHNxNnlNNFVrMXczZzk2RnFQ?=
- =?utf-8?B?MFVGV0V0aGZaOGd0VlRjWldBc0xjZG9WUEh4ME83Y2FkQkltNmFBeE5SRysw?=
- =?utf-8?B?QzJDS0hXY212TUwrSllBVVQwUjJtTjE4cTV2aml1TzU0V24wdjgrR1EzVXYx?=
- =?utf-8?B?dHladWVQV2hRUFdnWFlpcXpWLzY5eWoySW5jNTVGeUYyUmZRSjZJM1RIU0R6?=
- =?utf-8?B?RXZZTlR3SFBHNU5WdkRJTlFNdWljUmpsbnpmZ2JsamlxTGl1QmFUR25ZSW13?=
- =?utf-8?B?YkU5ZjVCblBnaUZZbFJHbTNEVmhRc2hwclEycU5RTVdSUGs2MGU4YlQ4T0Jx?=
- =?utf-8?B?QVYyWG5Wa1pCSitFbkJDbzBjLzVlUXQ0OWEvRjVrd2RQaHRmeTVBd1RmQmR1?=
- =?utf-8?B?aXB1bm9KNEJvakFURFlCKzFCd21ialFQdGZLT09iNmo5QTkxRUpqMEJCWE5G?=
- =?utf-8?B?dWdwR05haUlyVUVhMjRJS3p2TUV5VXJwK2Z0dEhSUERIQk1Ib1hjNGl3eFZ0?=
- =?utf-8?B?UGwzMVBlRUVGL3lnazRsdFZyRnE4V1VOWUxYUkEra1JpcEk2SXdWbGpJS2wx?=
- =?utf-8?B?Sm5naGhoY2NESTZLYTNIK0puOTRaUHZBR1VwZFQyb1E3ckxQY0crWjh3SXRP?=
- =?utf-8?B?TVEybXowRzNGbFdIa04zME8vV3VDTVVMeXc2TnZBNGlpRDZ5WlprK001My9h?=
- =?utf-8?B?Y2VpNmZnRm9FSGNMcHpWRjRBcXFjQ1dXUW1jK3RXWFBnNStGS2hweXpxc3ZW?=
- =?utf-8?B?QXE2SkNBaE9wVFF2Q0UvUnJYWVN1cjAzdHo5VFUzWVdxd0QrV3pIaGgrN1ZV?=
- =?utf-8?B?M0NVdWVtSnRKUlZYNms0dy9DZWQ2N25tQzFROW5DQm9UMDN5eUwwOVFSOW9M?=
- =?utf-8?B?dm54NXhuMEpha2c4MFhNVllTNFhkMTlScUM2T3ZZRlN3c0V5NFpualcxRDha?=
- =?utf-8?B?Sjc3QTlzWDE5ZXVIYXFjZGxPL0ZrZ2dYZ2xnVm5NNTBLbDB1MlVmaVd4WnBa?=
- =?utf-8?B?eHkxWGVIbkFITm44VEtRaGFPSU1ZYU5QbHBESWN0N0F6MjdMR0dpWVBlOCta?=
- =?utf-8?Q?oahIqgzjJ1pj6cisYE?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fab6d95e-1932-43f5-0039-08df509e153f
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:00:00.2476
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WCuPOroi4dMbSYtBr5VRwsr7qiYGORUsb2b+VJeu7IWknEHAqTQpgYHvThng+UoL
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8979
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+To: David Laight <david.laight.linux@gmail.com>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ James Houghton <jthoughton@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
+ Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
+ Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
+ Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
+ Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+ <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+ <20261202174146.2a41aabb@pumpkin>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261202174146.2a41aabb@pumpkin>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_100011_170256_32ED9DAE 
-X-CRM114-Status: UNSURE (   4.18  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_100722_883887_0D6FFBDC 
+X-CRM114-Status: GOOD (  11.58  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,21 +158,39 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 22 Oct 2026 17:46:00 +0200, Andrew Jones <andrew.jones@linux.dev> wrote:
-> IMSIC needs an interface to prepare all MSI targets before an IRQ
-> affinity change can select one in atomic context.
+On 12/2/26 09:41, David Laight wrote:
+> On Wed, 2 Dec 2026 07:24:13 -0800 Dave Hansen <dave.hansen@intel.com> wrote:
+>> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
+>>> Also about the masked user access path, the principle of that path is to
+>>> be branch-less, the whole purpose was the remove the test/branch from
+>>> access_ok(). With your new check it is not anymore branch-less  
+>> Branches themselves are OK.
+> Sort of - unless they get mispredicted.
 
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+My point is that misprediction alone not the problem. You have to pair
+misprediction with an attacker-influenced access. You can put all the
+branches in the world in to a path, as long as the attacker's actual
+access is neutered.
 
--- 
-Jason
+Look at _inline_copy_from_user(). It's full of branches. But, it's safe
+because all of the paths to raw_copy_from_user() (the potentially
+exploitable access) have mitigations.
+
+All of the paths that lead to "goto fail" are safe because they skip
+raw_copy_from_user().
+
+The can_do_masked_user_access() path is safe because it masks the
+address (mitigation #1). The else{} side of that check is also safe. It
+has one path leading to "goto fail" which doesn't do
+raw_copy_from_user(). The other path has a speculation barrier in it,
+which makes *that* path safe from bad speculation too (mitigation #2).
 
 _______________________________________________
 linux-riscv mailing list
