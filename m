@@ -2,89 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C856C606A322
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 13:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4A5606A335
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 13:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MhWFWLXu;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=s9+loznD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cM+Xl5RM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=e5aK2TiI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xVUl5a4je6ITchRwEdqLO6IQhwhK+M7dIchEQcz/+UQ=; b=MhWFWLXuixZnTUwO8I6tOPdZUU
-	Fo1LTeHluVTtTPmbCk8R7PWqwTWKsssI3FNHoQFFOt9rp57Ixls8WMm6Czfam8EhQ7Ovwc1+QBuHT
-	nCzRHwQ/jtQgxo8if1jBvkHWAlP9CjWZEwU1FClRnMn+nOnHlKLIjQNSuAMZdbAkizBg+/yu9qmo9
-	YsHx5Z/j9uCyRzWQR8+lKmAb5UZZBwUYmyLsaVYomuKZsBdcCp+ZdhsnZ8mNm3jNRdG52o2kOv23u
-	TGNm+QPchmPly+5tz9cnSAAB4ixBRQAAAv1UB9DOkyza+mVbtC26EF+UdsXZ1iWnVfvNbY/sJQnJq
-	yHF/YWMg==;
+	bh=+65wUofsRplHrLa4DG5w+SbTjceJ7JYKcvBfQadyU/s=; b=cM+Xl5RMTpGE41H2eHckW3Jt0F
+	4D56wcZqNrFGCHgtkSRHMndpaiinYeeELtJdYoSvFTXDJ4JoGeOca7KNIDBqBvo79DLKW80qCDYpf
+	fYwaEqDimCJBhEq9HaW+1iUSiwsPGhhzFIl7kPlOFAWcJC4ulES4e/sJVr8LYBt9fdClP4B4qH/y0
+	YrYUKrtBVd1a8NFx4Nx0cPSlScvhxlqJXYRuAC86G4H1VU0B0D3LuwVrX9cQ1Z9nRIuP884X+UN5H
+	q127jvYRBehRK9LN8WoaHiWfN0GNSme56e9mt5v0EnRr0qoahfXh5gv6g7Z+ej+Vo7iikQdbZ/z4Q
+	Gx6CwjyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkSa-0000000BbXm-0BiZ;
-	Wed, 02 Dec 2026 13:33:24 +0000
-Received: from smtprelay0013.hostedemail.com ([216.40.44.13] helo=relay.hostedemail.com)
+	id 1xYkXp-0000000Bc3W-3vnP;
+	Wed, 02 Dec 2026 13:38:49 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkSW-0000000BbXO-2HYS;
-	Wed, 02 Dec 2026 13:33:22 +0000
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0CD5D12032B;
-	Wed,  2 Dec 2026 13:33:14 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 744D620011;
-	Wed,  2 Dec 2026 13:33:00 +0000 (UTC)
-Date: Wed, 2 Dec 2026 08:32:59 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: James Houghton <jthoughton@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
- <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
- Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, David
- Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
- Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Paul Walmsley
- <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
- <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>, Chris
- Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen
- <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
- <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
- Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
- <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Arnaldo
- Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
-Message-ID: <20261202083259.6a20484c@gandalf.local.home>
-In-Reply-To: <20261202023920.595207-8-jthoughton@google.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
-	<20261202023920.595207-8-jthoughton@google.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	id 1xYkXn-0000000Bc38-247j;
+	Wed, 02 Dec 2026 13:38:48 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=CQdr3v+4g70ZZ/fTZPh5KMVibea0/TyHmcFE82SfJNE=; b=e5aK2TiIpqwl78ltauNwF9W/Ef
+	G1JI4dFGCwvhxh8pDPf7xncSyTESYjxUSK1Pc/x5szxNjpEAos+nMK/LaJ4nenbhqfAZch71BU7VU
+	yU0O4HDX+0cFZE/dV7WDZHJ5lYqWwWIC//2Nl6fCTJvO6mlMLPauoJdo0GfmGW3sZN/Ha5i6SO/ed
+	6pv45CFKNL38E+HFADbixyPHS+TDll12nPy6HSfXxZKPQ8JuYb3Ueg+OshalTcJ2HQrFvsUxPDHKO
+	ClUaCJOrDpobjP3pyI9sWa4S+HPiVGB78T/ACBViU7Lm9O5b8PfVDoXercfb3c/sNu0adA/RRXhY3
+	S2m4hl6w==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYkXd-0000000CKJw-1LNJ;
+	Wed, 02 Dec 2026 13:38:37 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 1C5D630045A; Wed, 02 Dec 2026 14:38:35 +0100 (CET)
+Date: Wed, 2 Dec 2026 14:38:35 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Ian Rogers <irogers@google.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org, jpoimboe@kernel.org,
+	rostedt@goodmis.org, mingo@redhat.com, tglx@kernel.org,
+	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+	linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	linux-riscv@lists.infradead.org, acme@kernel.org,
+	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
+	mhiramat@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org, nathan@kernel.org,
+	llvm@lists.linux.dev, nsc@kernel.org, linux-kbuild@vger.kernel.org,
+	ojeda@kernel.org, rust-for-linux@vger.kernel.org, ardb@kernel.org,
+	linux-efi@vger.kernel.org, maz@kernel.org, oupton@kernel.org,
+	kvmarm@lists.linux.dev, shuah@kernel.org,
+	linux-kselftest@vger.kernel.org, indu.bhagat@oracle.com,
+	jremus@linux.ibm.com, wnliu@google.com, dylanbhatch@google.com
+Subject: Re: [RFC PATCH v2 00/30] unwind: Minimal DWARF CFI unwinding for
+ user and kernel space
+Message-ID: <20261202133835.GJ2883950@noisy.programming.kicks-ass.net>
+References: <20261125061523.1540234-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Queue-Id: 744D620011
-X-Stat-Signature: wzugs7xuad5kfzjkauh7wfc94fk64ioe
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19MRORN6/8+1a4i4bqG8fwkcD3Xf0wZPEw=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=WeM1VafyU081F26uQua432FKgi3xVR7OO1ip5I2sLf4=; b=s9+loznDyGSJ9jaNFlatjjsk4X99OuMMP6j4/NUNAqYSoYAvLTmTbjavJu/QbqaLTmiKz5dXbyVBM+WcK1qEpOy8SYcQmdCeRwYG2CnQRGs6CknrmIzpb6VgMp2qm9NKVMKQZGPdmrNW+2/pdTlEwMF5RaEAOsB5yA13TSXSuMs=
-X-HE-Tag: 1796218380-486511
-X-HE-Meta: U2FsdGVkX1+mbVAGsuSbuB06S6ngxVQulKjCKCWIPlVBs0cDG38L9kzvXJaw12Qa5x+nqtumE00qPr35US20Xi9Fm72HsobkBMSUudPBic2t5cMrDBDDNr1X2nJb26PFtEvREJtZD5f5lYZEnRmlZ9JtVsOHNHjt2HQ9f0U9wSmHjxNhuVEqLSXMrwS1ckMYno/8VIs8JIMDk4wdL/sLx9Y8N/wdXy54q8UpAkcrtcsqR19uSJ2wEgIuu+NeJJucGMkZT1b3TFIo99qsKKE+cThxwmNJ/m8h1YFqmHbltlywUlhafVRQZz7UkMkrF+nDOZA/JeA84DOIsWAtJTFkVP2ON4YuN42y
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_053320_677857_24162167 
-X-CRM114-Status: GOOD (  18.28  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261125061523.1540234-1-irogers@google.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,42 +84,42 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed,  2 Dec 2026 02:39:14 +0000
-James Houghton <jthoughton@google.com> wrote:
+On Tue, Nov 24, 2026 at 10:14:53PM -0800, Ian Rogers wrote:
+> Overview
+> ========
+> 
+> This RFC v2 series introduces Minimal DWARF Call Frame Information (CFI)
+> stack unwinding in the Linux kernel for both user-space deferred
+> callchains (unwind_user / PERF_RECORD_CALLCHAIN_DEFERRED) and
+> kernel-space stack traces (stacktrace.h / HAVE_RELIABLE_STACKTRACE)
+> across x86-64, ARM64, and RISC-V, paired with an optional standalone C
+> build-time .eh_frame minifier (scripts/min_eh_frame.c).
+> 
+> It enables reliable stack unwinding across kernel and user-space
+> binaries compiled with or without frame pointers (-fomit-frame-pointer),
+> without introducing duplicate .sframe sections in user-space ELF files
+> or requiring new compiler, assembler, or dynamic-loader formats.
 
->  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
-> -		if ((unsigned long)str_val < TASK_SIZE)
-> -			ret = strncpy_from_user_nofault(str_field, (const void __user *)str_val, STR_VAR_LEN_MAX);
-> -		else
-> +		if ((unsigned long)str_val < TASK_SIZE) {
-> +			/*
-> +			 * Synthetic events may fire in any context, including
-> +			 * kernel threads, which have no user memory to read.
-> +			 */
-> +			if (unlikely(!current->mm))
-> +				ret = -EFAULT;
-> +			else
-> +				ret = strncpy_from_user_nofault(str_field,
-> +						(const void __user *)str_val,
-> +						STR_VAR_LEN_MAX);
-> +		} else
->  #endif
 
-Instead of adding all these crazy checks, and then we need to play
-whack-a-mole when we add a new one that triggers the warning, can't you add
-a helper function for this?
+>  - x86-64 (arch/x86/kernel/unwind_dwarf.c & stacktrace.c): Unwinds
+>    vmlinux and RCU module .eh_frame tables, recovers CFA-keyed
+>    ftrace_graph and rethook return addresses, sets state->error on any
+>    missing or invalid FDE, and rejects stacks containing in-kernel
+>    pt_regs boundaries in arch_stack_walk_reliable() (matching
+>    CONFIG_FRAME_POINTER because inline asm such as pushf; pop adjusts
+>    %rsp without .cfi_adjust_cfa_offset across preemption).
 
-	strncpy_from_user_trace_nofault()?
+I'm thinking we very much to not want .eh_frame unwinding for kernel
+space on x86_64. There is no interest in adding .cfi annotations to the
+asm files and even less interest in chasing toolchain bugs in this area.
 
-Where it can be used by places that do not care if there's an current->mm or not.
-
-If you are reading user space for tracing purposes, it may be done from a
-kernel thread too, and that's not a bug. It should simply return -EFAULT.
-
--- Steve
+ORC works and is fully under our own control.
 
 _______________________________________________
 linux-riscv mailing list
