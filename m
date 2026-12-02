@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7532F606A31A
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 00:45:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E08606A32F
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 00:46:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NVRh5puj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KgRZMRzn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AX7vL9DY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NlCYHjuW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=ml9BalDW1F9NvDy+6OWbCTYDfPQKUdGcz2Ch5xuxZg8=; b=NVRh5pujOn9jA7qZgi66asbg1A
-	c7prGah0BOKP4lT+uA+bb5Wo5+kBdBMGQ4zPrTBpiltgTYqcUeng/G6W0/MhwDiYrl8qpHbSr+/qa
-	ImcXvuKKjz9sWTebGX7XZRukC1AzHu6zwf0OSI5rhksFB3J+lXv9eKVV2OhQPuMn6wNF2jwVn7kMG
-	JQJ/hpSujZdEcLAL3QUjLwhzAEKmzUlzwFuUn+22FKKgKaIDzf816sglJQKwYqChoEg0+rOjlAMtx
-	OuQUYY0LhRW7nTurKic4jmrOacLWZNoj5y5fk03JZhTTQI1nNVtG4UpgS4U+B6ug8Ij4pKRKugAYb
-	h4wgmpDw==;
+	bh=5NJ0HrJXP8SxoEQhw3apiwBAfwq+eMH6qXMP68HQuqs=; b=AX7vL9DYF2xt3rvmHYg9SVy2LU
+	5c9msrn63bYDxm+fv1jMvUvPGDqmooqv6ahVXHkgf1v74YkUBdMtWhJB0GyQ057fd7h/MfF++bNjV
+	1u1NCg+4UA6vTT/DPhNGtprhBOyWl1WGFs6gATM/UwlZfbE6h/hvjFUoHBhj7dS5Zh28LhMejPqDl
+	8+FSfjZD/qKPBFgQo2CdM4ftR8eXXyUj5DpDwn+5ZTRyQG/zFgqmU09fpZIhI0etmNoK7F+zz8vi/
+	QiLERGtp8GiRmZoGGq9dETI9khYGr14Bzizgjto1M9PewqADjEqAQDI7ZTOja1Wi8fq/NpATfkhHq
+	thR0+JiQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYTa-00000009od9-28EC;
-	Wed, 02 Dec 2026 00:45:38 +0000
-Received: from mail-qv1-xf46.google.com ([2607:f8b0:4864:20::f46])
+	id 1xYYUU-00000009olF-3ZP4;
+	Wed, 02 Dec 2026 00:46:34 +0000
+Received: from mail-oo1-xc48.google.com ([2607:f8b0:4864:20::c48])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYTP-00000009oaB-2YI5
+	id 1xYYUR-00000009oil-1SX8
 	for linux-riscv@lists.infradead.org;
-	Wed, 02 Dec 2026 00:45:36 +0000
-Received: by mail-qv1-xf46.google.com with SMTP id 6a1803df08f44-921246186bfso241872596d6.0
-        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 16:45:26 -0800 (PST)
+	Wed, 02 Dec 2026 00:46:32 +0000
+Received: by mail-oo1-xc48.google.com with SMTP id 006d021491bc7-7150e6da54bso11795127eaf.1
+        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 16:46:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796172325; x=1796777125; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796172385; x=1796777185; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2QKx4qxrU9yMcBPcsh/FMuZsgvFum41qsAx/MDe4nd8=;
-        b=KgRZMRznrWur4shMJAiDjRF7vk845Hjd/u7e91qTR7Olx9VVB2ytCfgRdP+n9Wx/or
-         wra2tSfGsYF1Qibjm5UNU/6yimrCu5zZz6ElVSd4mCirLknVua++jy1/aJrp0g15SxCr
-         U/IwxoCleZOysVM5MPQHkO9Lm7/GxwbubhKebr8xSBXjD40aXhb+l+s0mFahhEDf3hB6
-         88gTpsHdGG/yuFGcKncdhVny54Uw8CqZA64B1rk7/DSY//JvtXKEB8riu6T4x2uHLRLb
-         GPWawAJFu88Amflj1Br+Ddr9HYbR/QoW8fqRqC6QLfPSrpqDDGtwRGNAbuDO/6vvHpQq
-         1eVw==
+        bh=6ewUa3jtiGGljmZxCR8w4agPfMhxXUOYidH9JWFsA3U=;
+        b=NlCYHjuWUwm+iFQLR0+uUM1ouw3n+JVbMnPmlsMaBAwI4YvHNNk9TM06Km5jirQGTP
+         rHD/r9jPoY9ifolavyhJxHrTjYl/ZUfrIAB3xPnM9L+t6kRJoaUkUUZ1Vjr0hdocQxBK
+         /Vocg3aWkDRHB6XchBNkvaa80+1+CIlTEpi1zIQVW9hdQEIMuENWNMDG5sYQp4s4AH1V
+         f3/9nXOEJpO7BnmgngRDFyo57sgV6o8psMavnKrYXbuthnAKq4Up+f2diprr6xcz1sZ0
+         23E7+9yLz1rBdk8Ot71H5klgue0rG0aDYwnvuIYXMPsTVgAA1DIcAp4XshYV3T/kBVij
+         1GRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796172325; x=1796777125;
+        d=1e100.net; s=20260707; t=1796172385; x=1796777185;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2QKx4qxrU9yMcBPcsh/FMuZsgvFum41qsAx/MDe4nd8=;
-        b=mhjWFoacLHwNCM6HS9YUEMNSL3SpaaRDVASLz7KqBKaesjTC/U7Qg7b0ng+xa5LCGX
-         L46LVmEMDNnCkgnxnCYrdUFKCAcvSq9I/NpngtrtyyFCWtgKHwRjSKTAhpQ1s1oAd2h+
-         vwYThXrcE0yAZkeRPVqmJiYlHp9oiSCj/XFQm7Zmf2HVDy+V9aZTaKNBFIvIUCgmmlRB
-         VTBZYDMoxoOSRZH7B2YteD8CYRfIDwQEkJcwFhjaNx2isPGBD7fKJ/3clvNeOSmEOooD
-         gGT39Le3N3y4AcZQELoxpwE/wTuN8L5muLmiAaQFP24dM2wbf2g2G+gkqN4X+Lm0mlq5
-         nv1w==
-X-Forwarded-Encrypted: i=1; AL+hErHiSakIsalRiUdQDo11MGoFqMqod86/rsELlEJRW19dRzUXQwLOowfbi3Lzw0Q0kLkqIu9Cv9s04N373w==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/TezJzp9v5ZZtNbFtI4HkuX0nhnpx4/godKUZPB7xnBcDn5r46
-	vYCWn5/uFngkgsMIp6wzYB0sa0ZkH05zUPzk11mL29t51sylwAjmVkyIvI53GHyLSB1yuYj/Dw2
-	56YFdJj9j6wGS7Q==
-X-Received: from oigs4-n1.prod.google.com ([2002:a05:6808:68c4:10b0:4e4:5217:b276])
+        bh=6ewUa3jtiGGljmZxCR8w4agPfMhxXUOYidH9JWFsA3U=;
+        b=k5JpCxuBZtLTwFzxI0MSwpRKu8yA6V4KM4kpgfytHOpOWkPIx3/rMJySCCPxCazW4W
+         sZ55vvPs/28NPfINlGqiT9JyVtMwmLz/KHIyVksjvxRvO+4gS+h9k98G/Jv1i0STfy4a
+         wYX0RL0vlmcBaz48E1qOey8HfwST0CwU1c8zIzhB2mvNJF2OAz6GSfVWKoP98gJESTMj
+         c0jNxOwb1ECHmk0+EgPR9nvQDSIfEzkR/paYvYxZQLVpwzWdvKJP2y/8+qOaUj4A/rro
+         Wkt+VD9bdSittSXlpOxwX0nv6P0cGqAlYHeC9jkB3jGyMJ5I1tmHcR7231j00hv9AdId
+         fFVQ==
+X-Forwarded-Encrypted: i=1; AL+hErHx6jzogcJ+pg2SgZ27/FzI0KrXsDqsRCzg/spnfPkdWIdMQVCC2yJV7M6ABQB5qsf9XWDqkqBGlO+1ww==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+lnsz6gMcTiFSdMnot1p1KiXpDENAcV2Kb2mTYbiGVI9v6INhQ
+	b0LQaiy0YMbBAkR8JFN165rOxVJW1e60vDo9skZK8kLqpR9uMIAGrXytLYqfw23mi2taWo3nfor
+	KbnTnTvXOa8Q/+A==
+X-Received: from iox15.prod.google.com ([2002:a05:6602:490f:b0:9e0:ddf2:d76c])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:bc9:b0:564:3fe1:2f95 with SMTP id 5614622812f47-57a0c7c26a2mr43062005b6e.56.1796172017946;
- Tue, 01 Dec 2026 16:40:17 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:39:54 +0000
+ 2002:a05:6808:1801:b0:4e8:721f:2824 with SMTP id 5614622812f47-57a0ccdfd83mr37137346b6e.60.1796172019083;
+ Tue, 01 Dec 2026 16:40:19 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:39:55 +0000
 In-Reply-To: <20261202003955.3607156-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202003955.3607156-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202003955.3607156-18-dmatlack@google.com>
-Subject: [PATCH 17/18] selftests/liveupdate: pci: Test ARI Forwarding with pci=noari
+Message-ID: <20261202003955.3607156-19-dmatlack@google.com>
+Subject: [PATCH 18/18] selftests/liveupdate: pci: Test ACS with pci=config_acs
 From: David Matlack <dmatlack@google.com>
 To: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
@@ -85,8 +85,8 @@ Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
 	Vipin Sharma <vipinsh@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_164527_677988_AC55B134 
-X-CRM114-Status: GOOD (  20.84  )
+X-CRM114-CacheID: sfid-20261201_164631_418963_26CC5663 
+X-CRM114-Status: GOOD (  15.08  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,123 +108,67 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a PCI Live Update test that boots the first kernel with pci=noari,
-so that it leaves ARI Forwarding disabled on the root ports. IGB
-implements ARI, so the next kernel would normally enable ARI Forwarding
-on the root ports above the IGB endpoints, but it must leave it alone
-on the root port above the preserved endpoint.
-
-Add a -x option to the test so that it can also check that the next
-kernel does enable ARI Forwarding on the root port above the control
-endpoint, i.e. that pci=noari took effect.
+Add a PCI Live Update test that configures different ACS controls in
+each kernel with pci=config_acs=. The next kernel must keep the ACS
+controls of the root port above the preserved endpoint, and apply its
+own to the root port above the control endpoint, which the test checks
+with -x acs.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- .../selftests/liveupdate/pci/luo_pci_test.c   | 35 ++++++++++++++++++-
- .../selftests/liveupdate/pci/noari.vmtest.sh  | 13 +++++++
- 2 files changed, 47 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/liveupdate/pci/noari.vmtest.sh
+ .../testing/selftests/liveupdate/pci/acs.vmtest.sh | 14 ++++++++++++++
+ .../selftests/liveupdate/pci/luo_pci_test.c        | 10 ++++++++--
+ 2 files changed, 22 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
 
-diff --git a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-index 177562d65e64..4ee6f3a5f307 100644
---- a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-+++ b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-@@ -10,6 +10,10 @@
-  *   -p <path>        Endpoint to preserve.
-  *   -c <path>        Optional. Endpoint to bind to the test driver but not
-  *                    preserve.
-+ *   -x <reg>[,...]   Optional. Registers that must change across the Live
-+ *                    Update on bridges above the control endpoint (and not
-+ *                    above the preserved endpoint): "ari" for ARI Forwarding
-+ *                    Enable.
-  *   -m <bdf>         Optional device whose config space is written to mark the
-  *                    phases of the test in a QEMU trace of config writes.
-  *
-@@ -95,6 +99,7 @@ static int nr_before;
- static const char *opt_preserve = "";
- static const char *opt_control = "";
- static const char *opt_marker = "";
-+static const char *opt_control_changes = "";
- 
- /* strcspn(), which nolibc lacks. */
- static size_t span_until(const char *s, const char *reject)
-@@ -112,7 +117,7 @@ static int parse_args(int argc, char *argv[])
- 	int stage = 1;
- 	int opt;
- 
--	while ((opt = getopt(argc, argv, "s:p:c:m:")) != -1) {
-+	while ((opt = getopt(argc, argv, "s:p:c:x:m:")) != -1) {
- 		switch (opt) {
- 		case 's':
- 			stage = atoi(optarg);
-@@ -123,6 +128,9 @@ static int parse_args(int argc, char *argv[])
- 		case 'c':
- 			opt_control = optarg;
- 			break;
-+		case 'x':
-+			opt_control_changes = optarg;
-+			break;
- 		case 'm':
- 			opt_marker = optarg;
- 			break;
-@@ -480,6 +488,24 @@ static uint16_t get_status(int fd, const char *bdf)
- 
- static int nr_failures;
- 
-+/* Whether @reg is listed in -x. */
-+static bool control_changes(const char *reg)
-+{
-+	const char *p = opt_control_changes;
-+	size_t len;
-+
-+	while (*p) {
-+		len = span_until(p, ",");
-+		if (len == strlen(reg) && !strncmp(p, reg, len))
-+			return true;
-+		p += len;
-+		if (*p == ',')
-+			p++;
-+	}
-+
-+	return false;
-+}
-+
- #define check(cond, fmt, ...) do {						\
- 	if (!(cond)) {								\
- 		ksft_print_msg("FAIL: " fmt "\n", ##__VA_ARGS__);		\
-@@ -520,6 +546,13 @@ static void check_devices(const char *when, const struct pci_snapshot *taken)
- 				check(!(now.command & PCI_COMMAND_MASTER),
- 				      "%s: Bus Master still enabled on control device",
- 				      dev->bdf);
-+			if (dev->bridge && control_changes("ari")) {
-+				check(dev->pcie, "%s: Not a PCIe device", dev->bdf);
-+				check(!dev->pcie ||
-+				      ((now.devctl2 ^ dev->devctl2) & PCI_EXP_DEVCTL2_ARI),
-+				      "%s: ARI Forwarding Enable did not change (DEVCTL2 0x%04x)",
-+				      dev->bdf, now.devctl2);
-+			}
- 			continue;
- 		}
- 
-diff --git a/tools/testing/selftests/liveupdate/pci/noari.vmtest.sh b/tools/testing/selftests/liveupdate/pci/noari.vmtest.sh
+diff --git a/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh b/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
 new file mode 100644
-index 000000000000..f72d8add83be
+index 000000000000..6bc7f0980cbd
 --- /dev/null
-+++ b/tools/testing/selftests/liveupdate/pci/noari.vmtest.sh
-@@ -0,0 +1,13 @@
++++ b/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
+@@ -0,0 +1,14 @@
 +# SPDX-License-Identifier: GPL-2.0
 +#
-+# Disable ARI in the first kernel only. IGB implements ARI, so the next kernel
-+# enables ARI Forwarding on the root port above the control endpoint, but must
-+# adopt it (i.e. leave it disabled) on the root port above the preserved
-+# endpoint.
++# Configure different ACS controls in each kernel. The next kernel must adopt
++# the ACS controls of bridges above a preserved endpoint, and apply its own to
++# the root port above the control endpoint.
 +
 +source "$test_dir/pci/pci_vmtest_lib.sh"
 +
 +pci_topology_root_ports
 +
-+TEST_ARGS+=(-x ari)
-+TEST_CMDLINE_STAGE1="pci=noari"
++# Bits, from most to least significant: DT EC UF CR RR TB SV
++TEST_ARGS+=(-x acs)
++TEST_CMDLINE_STAGE1="pci=config_acs=xx11101@pci:0:0"
++TEST_CMDLINE_STAGE2="pci=config_acs=xx00000@pci:0:0"
+diff --git a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
+index 4ee6f3a5f307..304f3b3ef1c9 100644
+--- a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
++++ b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
+@@ -12,8 +12,8 @@
+  *                    preserve.
+  *   -x <reg>[,...]   Optional. Registers that must change across the Live
+  *                    Update on bridges above the control endpoint (and not
+- *                    above the preserved endpoint): "ari" for ARI Forwarding
+- *                    Enable.
++ *                    above the preserved endpoint): "acs" for the ACS
++ *                    controls, "ari" for ARI Forwarding Enable.
+  *   -m <bdf>         Optional device whose config space is written to mark the
+  *                    phases of the test in a QEMU trace of config writes.
+  *
+@@ -546,6 +546,12 @@ static void check_devices(const char *when, const struct pci_snapshot *taken)
+ 				check(!(now.command & PCI_COMMAND_MASTER),
+ 				      "%s: Bus Master still enabled on control device",
+ 				      dev->bdf);
++			if (dev->bridge && control_changes("acs")) {
++				check(dev->acs, "%s: No ACS capability", dev->bdf);
++				check(!dev->acs || now.acs_ctrl != dev->acs_ctrl,
++				      "%s: ACS controls did not change (0x%04x)",
++				      dev->bdf, now.acs_ctrl);
++			}
+ 			if (dev->bridge && control_changes("ari")) {
+ 				check(dev->pcie, "%s: Not a PCIe device", dev->bdf);
+ 				check(!dev->pcie ||
 -- 
 2.56.1.911.g883d8bcb20-goog
 
