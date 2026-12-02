@@ -2,119 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16198606A332
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 17:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC462606A322
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 17:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nM7Zyy3O;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BryKaatn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kbVIEGa9;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Y3aJhY4m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2sNsyY+/V2+c4goSuy6BkTcw7TUzNe9Jx5oXdTKopus=; b=nM7Zyy3OPkQfV5ABoEnSomrNH0
-	6cEv8z+VXDSb03tjVCM34bDeIel+LYDNpKgHGlyZDeGArXQGADx5snbMQhWAUjJ+D22Ga8ciLyjLW
-	s9KPRDBsm4qyYOwoTnurH68AVqsEBMN5aAXBS0YfTrw0L3z39oDntIuBojoavJYe2GWXSCo4P1t1u
-	xko5UQDek8ffl9Kc1CDjD2pHiaS9gNkUruMNC+T0AEL64P+C8uTl19+S07lmKy3A9T47wSk8TqgBJ
-	cqBI4LUgWRsRxlQT+9ZiVDw7u9glwGdsoPjRdLFDuC3CWpxqBrePc6F6hv84RxxDm5AumraZxT35l
-	pTjMjXbw==;
+	bh=gA+p3OChGCT5UNv7Rc0jt8FBxFrUCHZTmbL2rJQlvro=; b=kbVIEGa9AbGOIC66sk0bRIJjbi
+	IWFkn8SvBjQlqpNWNUTIxBNIuyRR1wjSbdkCOZ+x5HRncpByBnG4fLCP3ZKFBMijKjxYhiOP+q6I9
+	q1K3pcJAc9x5U2olQ9NJSYCJMQot8F2fVCvvOt2bKD9dZHfKVV7PAeHHbEDVMwbbwUdNDnvAAomU/
+	OeykM0SUMniOb5PkZHryMC7iXI42wf/8gzd6y1kvkrZsYfACRyZaBkPlKQi4V93O5hu0TvtYlgV7k
+	cl1rcbEU29TIW/YIVqQeDqCxksag+Brmig01z5wGAfPKaaV5hI3bTalWzKIigCmw7WO1JNJhJU3je
+	aaXO0Ebg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYo8f-0000000CMm8-0KLC;
-	Wed, 02 Dec 2026 17:29:05 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xYoD6-0000000CNmq-1oKo;
+	Wed, 02 Dec 2026 17:33:40 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYo8a-0000000CMkX-48Kr
+	id 1xYoD2-0000000CNkh-2OWD
 	for linux-riscv@lists.infradead.org;
-	Wed, 02 Dec 2026 17:29:03 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso135947975e9.1
-        for <linux-riscv@lists.infradead.org>; Wed, 02 Dec 2026 09:29:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796232539; x=1796837339; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yZSoTVHN/Pi1Ab+vqq+A8ChSxn9Jqwmgx3qN8Pp8pZM=;
-        b=BryKaatnBdQ3iPj1k7JtT/TOgd7vl+KZzF3K/GMl+nCHD7q1jdP0VY9NBDVvcEo3As
-         fkMN9ZCaSi+zUneokASCSPTNMjFWCPZbkJ8e+WJZtNyXgv3H6cFUHAoKC8aeqFz8ZztG
-         rgZp062EVU2P71qWmgJgAZvMr4eDlgv6RSxq0HxsfW8IQ2rf9nwiabMQkeZy7BkZgeuh
-         7axRcEn/Uaw14P2nPh7eH9EILYj0EixSTRjnhP3qiJahAJtDCAEV55TlpxlC1WvWUmIp
-         S2m4968ZSBLBFmP7jMAJ5aLVwTI93bp2GPavpOmXf1qhgvt+HTEzGaSUADURRV6NXroG
-         EfCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232539; x=1796837339;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yZSoTVHN/Pi1Ab+vqq+A8ChSxn9Jqwmgx3qN8Pp8pZM=;
-        b=uBM/01zxkGovIl7FX0x5bm/1mk95D4L+t7l3pfFc5Q+UjhTxxfpt6Wq5w9a3lfdQTy
-         S1pJthlFNQyc+PjWUdFbHu+6C3D576hJaOAngtba4wzn+cIzZuPV9dBTwWSYFAjuH1wA
-         hsKDcZQWboWqcacikcyPyHtIjwvusKE+0PXsJkdbzfI84L25UUD3Db9Dnac6EAzVekmH
-         GPTnOdbwPwACeuHZOHB8K9bTQ0GKWrBFPujFTQdGl4je5gDkIxCrf2BXZXNN8qVaem5T
-         AfmobLRjV4JgKKZXxm/B5Yr1X4fW/9iZ/3FOJyEelWhFXSGqaezvvGmumkgNPK6CPCGS
-         C9lg==
-X-Forwarded-Encrypted: i=1; AL+hErHN24tv3pRm65kf31MUefU2OfixNm3pBr17oKuoLQSUOaRBwGACk/rlT7cFevrmwZyyTyC0BC5sjkrRZw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/LZdbkCeoB3vSlGjDQZsJ0JlxAAHyjfUo8OF/Qp17ZW1QWOe/7
-	Q+/tgz1fz+5iFswELQXvS4DbaClEWnOgOfhZ2bLKI5oLpnFnlpj5j0ss
-X-Gm-Gg: AZFdTZexGXI/Iz/LVGZKX9IOspPgV8qfxBHc7AGZuIpUoA84BzYT67fwDF3dWel2dNS
-	dlvzbhu9s9n2knzudWBw6ATqsIjHjY7gADMnJRoSRIrBVB0f74bchUN4uWXJy5gHWtUJZ1V+9Ww
-	eQNV8mYcDetiWy7L/tXjonsaaoS8Wrl6LFU8cSy+YZ0grgdgayxYHAWd3PJiJJgmcXABUP3AD3q
-	Pc/ooSrHituSzs41z1USc1dq/fyYQGYuUQsXDg53tT0w6WZIvF8GOlXg62OGil2xuSJCaIYjqj8
-	kZJ0j/B8plDrzIw05ngEBfVQv0yI3XF5E9HVl6XTfWSLm2TVPSCa6s/6gwCEcgNUjqZvQwOyy3e
-	UlprEN5WIoGjEeayI9m3C5MErjWsmZgLEDIJbnxLIDSVZGBGSuHZ9mvepXlBo3ZkNAGi7b3sG4L
-	3ikjEMlTKb9n0Ls/mAX8Yp7CeVyZGHiPwEpRfBSSCWvmD64D1LPwkzrYftNq2NhnCia0XnwikI4
-	pLZhUPaG3GuDpg55Jtu+4wGCVyqSCRWKQOVeWyqLrX16b3sFiVC5EREA/bBES/n+y2jddjEMizb
-	rItnuT1Ct1/BbnfmC8lkx+QxnOMf4JEaPaVoqi0rEbY4AaenOM50jyDdAnoUp+29
-X-Received: by 2002:a05:600c:1389:b0:4bb:6519:477e with SMTP id 5b1f17b1804b1-4bb88813b35mr834255755e9.17.1796232538885;
-        Wed, 02 Dec 2026 09:28:58 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm1882605e9.10.2026.12.02.09.28.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:28:58 -0800 (PST)
-Date: Wed, 2 Dec 2026 17:28:52 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: James Houghton <jthoughton@google.com>, Andrew Morton
- <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Arnd
- Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo
- Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens
- Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>, Thomas
- Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
- <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
- Ou <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh
- Nguyen <dinguyen@kernel.org>, Simon Schuster
- <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
- Zijlstra <peterz@infradead.org>, Arnaldo Carvalho de Melo
- <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
-Message-ID: <20261202172852.4b1c5227@pumpkin>
-In-Reply-To: <20261202083259.6a20484c@gandalf.local.home>
-References: <20261202023920.595207-1-jthoughton@google.com>
-	<20261202023920.595207-8-jthoughton@google.com>
-	<20261202083259.6a20484c@gandalf.local.home>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	Wed, 02 Dec 2026 17:33:39 +0000
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C0E49200EBD;
+	Wed, 02 Dec 2026 18:33:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796232809;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=21sgcIe34uabMJsrs3buhY9IFT2BlRgsdznSkcYC4JI=;
+	b=Y3aJhY4mCsMtDXB1guRsalZtZZR8cwCBb+KJnxLEO5hjgQCYESdg77K8ounVIb1zCjDrln
+	0R8MIVgJK3aXTwVhI5MSlDwe4Q4IlZNtMAgCZ1ShGMt6ylBPrroM49H1xehbzaU1VBqF31
+	gjM7m3SYKubz3P8mldIXWO9+7ySi3uYXFazGtp+DyDV3+WxDw7e3O5vDLP04EtGigsc45s
+	Yi7qLDwg0k+N7BVvyCYNhpTRtiUo4JOrcyC+VdBYGmV+nuB1Dlhl+iOzNPQQ3esdjfClR3
+	UCvjTM3c7N2p0RByBPN6cTQxynK+B32eLk6cXBX72uZ73euR34MKAA2hdVq35g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796232809;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=21sgcIe34uabMJsrs3buhY9IFT2BlRgsdznSkcYC4JI=;
+	b=c4D6/e/ln0UV8tfLToMqXXUxGyshbWnL7b/CpnCi+dIy0z1HBc7jmZxoCQ8HHMEFXQHuUT
+	7Q3fQrFZhGBOOps6NvuARl9d003dohvGeBDGUZT4zLyMEjz1TWAGsXrzSnu6Cn6jgWVwHO
+	K4cLHqlB07WjoXhZ+XSgYwNqQt8gRfu9jhCDR3lbbvhd8J36xwoHkOJx5igsdPElHTtYVa
+	NLecYj2F6Ujtn9U4NHA7Vexzxmz715BTiEJ0nN8pIIKSyTb/7semTH279i3bEXAeEo1mUb
+	1JCewkGm1sz3vkP3FrvI22ZFU8nMUsSQIREYdPYDVuZ9aPUMgORIjUyO0BKbEg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796232809; a=rsa-sha256;
+	cv=none;
+	b=dwglRVS31uCEkj25fvmY7C0JFghEfj7B9s57yfFTAfBbGZEHfZvJdaeX2/G4AH0XSeKlpC
+	WFxLr3TI9shTsQvu+RTVDjXJ204LHyDQ7qU2/6iHCq+rALC9V6SFYBm30lYQiNK6DWLn1a
+	qVWwcptHdj1JkSVuz7A7TfoqPkQnpB8zqMT9SsDQrHPETZkgbVDAhhVebzK59SaGGhnBQG
+	K9pCNtmGk6Hpy7ngEZerM0A9WoKcVPwpyjMBUR6Pn9bkAXenl2b6n7pbqTF77OSQnMuZox
+	/rLbhg0yLeH1njm4GuAFeRt+Xvu8aQPKXasgZWStaSX0kParsTQVD64mzGIiww==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+Date: Wed, 2 Dec 2026 18:33:27 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Liu Changjie <liucj1228@outlook.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, Yixun Lan <dlan@kernel.org>, 
+	=?utf-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?= <frederic.mahe@cirad.fr>
+Subject: Re: [PATCH can-next v2 4/4] can: flexcan: document SpacemiT K1
+ hardware features
+Message-ID: <20261202-hopping-alligator-of-destiny-6d8b38-mkl@pengutronix.de>
+References: <CH5PR19MB997156F41FAD95AC9CE2D38588AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
+ <CH5PR19MB997156B61660E31688E1F05772AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+In-Reply-To: <CH5PR19MB997156B61660E31688E1F05772AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_092901_045061_18324506 
-X-CRM114-Status: GOOD (  25.57  )
+X-CRM114-CacheID: sfid-20261202_093336_788761_4A88ACDF 
+X-CRM114-Status: GOOD (  15.67  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -125,75 +94,100 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============7239808856111937503=="
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-2.3 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2 autolearn=no
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2 Dec 2026 08:32:59 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
 
-> On Wed,  2 Dec 2026 02:39:14 +0000
-> James Houghton <jthoughton@google.com> wrote:
-> 
-> >  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
-> > -		if ((unsigned long)str_val < TASK_SIZE)
-> > -			ret = strncpy_from_user_nofault(str_field, (const void __user *)str_val, STR_VAR_LEN_MAX);
-> > -		else
-> > +		if ((unsigned long)str_val < TASK_SIZE) {
-> > +			/*
-> > +			 * Synthetic events may fire in any context, including
-> > +			 * kernel threads, which have no user memory to read.
-> > +			 */
-> > +			if (unlikely(!current->mm))
-> > +				ret = -EFAULT;
-> > +			else
-> > +				ret = strncpy_from_user_nofault(str_field,
-> > +						(const void __user *)str_val,
-> > +						STR_VAR_LEN_MAX);
-> > +		} else
-> >  #endif  
-> 
-> Instead of adding all these crazy checks, and then we need to play
-> whack-a-mole when we add a new one that triggers the warning, can't you add
-> a helper function for this?
-> 
-> 	strncpy_from_user_trace_nofault()?
-> 
-> Where it can be used by places that do not care if there's an current->mm or not.
-> 
-> If you are reading user space for tracing purposes, it may be done from a
-> kernel thread too, and that's not a bug. It should simply return -EFAULT.
+--===============7239808856111937503==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jyjpypy6zkwp7eg5"
+Content-Disposition: inline
 
-Is there anywhere where it is valid to call strncpy_from_user_nofault()
-when current->mm is NULL?
-So the check could be moved inside.
-Unlike access_ok() (and friends) this is a slow function and no one will
-notice the extra check.
 
-Thinks more...
+--jyjpypy6zkwp7eg5
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next v2 4/4] can: flexcan: document SpacemiT K1
+ hardware features
+MIME-Version: 1.0
 
-I'd also have thought that kernel threads won't have anything mapped for
-user addresses, so the access will fault, the fault handler will see the
-flag that 'nofault' sets (or itself check current->mm) and return -EFAULT
-instead of trying to fault-in the missing page.
-So the extra check only affects threads that have mapped user addresses but
-don't have current->mm.
+On 02.12.2026 22:57:34, Liu Changjie wrote:
+> Add K1 to the FlexCAN feature table. The K1 data sheet lists 128
+> message buffer slots with an 8-byte payload. The current driver uses
+> 64 mailboxes in Classical CAN mode. Leave the IP revision and glitch
+> filter fields unknown.
+>
+> Link: https://github.com/spacemit-com/docs-chip/blob/06f141f49e02003f18c6=
+07056233822a7b1665fc/en/key_stone/k1/k1_docs/k1_ds.md#can-fd-interface
+> Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+> ---
+>  drivers/net/can/flexcan/flexcan.h | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/net/can/flexcan/flexcan.h b/drivers/net/can/flexcan/=
+flexcan.h
+> index 16692a250..8e0edccb6 100644
+> --- a/drivers/net/can/flexcan/flexcan.h
+> +++ b/drivers/net/can/flexcan/flexcan.h
+> @@ -32,6 +32,7 @@
+>   *    VF610 FlexCAN3  ?               no       yes        no      yes   =
+    yes?          no     64
+>   *  LS1021A FlexCAN2  03.00.04.00     no       yes        no       no   =
+    yes           no     64
+>   *  LX2160A FlexCAN3  03.00.23.00     no       yes        no      yes   =
+    yes          yes     64
+> + *     K1  ?         ?                ?       yes        no      yes    =
+   yes          yes    128
 
-David
+Please align the columns, if you re-spin the series.
 
-> 
-> -- Steve
-> 
+Thanks for using b4 for patch submission. However don't use outlook to
+send your mail, it breaks tooling. There is a web endpoint to send the
+mail:
 
+https://b4.docs.kernel.org/en/latest/contributor/send.html#configuring-the-=
+web-endpoint
+
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--jyjpypy6zkwp7eg5
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxBWZAAKCRDMOmT6rpmt
+0q9eAP99loukQrbXDXvarqbDL0rXEEwYriAQqcptCw4xHZzNJgD9FnDlSUuG+KDn
+bvt6vOFRFlEGiVckYLONv3rGMeVd4QQ=
+=djLo
+-----END PGP SIGNATURE-----
+
+--jyjpypy6zkwp7eg5--
+
+
+--===============7239808856111937503==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
+
+--===============7239808856111937503==--
+
