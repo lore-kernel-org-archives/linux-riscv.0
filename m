@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72894606A687
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 00:40:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38253606A332
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 00:40:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SO6X9l3m;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lhgtjyQS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3t19Jthd;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Lk1B+7yh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TV2DMhKZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,63 +15,78 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=Cm59U8K0aUhRDccy3b0zhCWjPlp3rYkkEI5lDUwUCLE=; b=SO6X9l3m0bjqaJJS1wkJMN+ReE
-	8gnwGKo6dDWAvGIPucpdpkSLglAzJUsQef8RFuCgUWfzCZ3XJBfpCmje7H9N5mIcdeoNtk4tODpXY
-	8CWo7h8amllP2YQlcjXK9l0uhiwDmWXdepvajtKfo4kVqU1U7qxtBaKVw2v4epyqapd89jYugGmuS
-	Cg642FGYgUncZuv76IanW+G+DUyeOhyx/80vHr51SKkRDyCZ+9mLPZuEK2GbO8ZFtNH3jHx7HqdyO
-	FPnJzzV/6ERpOb+7k6dzZvLvyrbrz4g5OeoL8Pqz5Cy+qyrMj0N97gKRhepMcDda8LH6E63tTlndV
-	nGVtnU5w==;
+	bh=bAazdzPGneIyHelsW+nbqBc83r9qxkUDEf4XHjOuVLc=; b=3t19JthdPYTrIzX4+gsKUFbUpS
+	YR+K4R4heVKcs5tbUcs+slQPVodR4iTfBZV2305WZiur89+7m5EstyCX4E6aEftcekgLViBTtSwYL
+	hbMUd+P6D6RiXbgznlyAwbm5QARlhiLPFgScEEjci2lUsdsQZsLltV58ZoLnGE/0gpBKQZLV0Pw3E
+	TWuVmHBnAlbZ/xqyMDPzVlrSGmBxIjjkqQRy8cby/uVZSuZuBDokdRv88e0NspQOyxFmfpJ9O4zrd
+	4cPSTQ/Q+9OzUUKoyHqO8eNLmfRkl3BBclF73YFYlqvA1OL0BaZ00Z5sVISjyDvE5eR6PRg8mz/+X
+	PRfhdV9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYOo-00000009mw7-2EmX;
-	Wed, 02 Dec 2026 00:40:42 +0000
-Received: from mail-oi1-f200.google.com ([209.85.167.200])
+	id 1xYYOq-00000009n1r-2JDT;
+	Wed, 02 Dec 2026 00:40:44 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYOR-00000009mDi-24YH
+	id 1xYYOV-00000009mOj-33nl
+	for linux-riscv@bombadil.infradead.org;
+	Wed, 02 Dec 2026 00:40:23 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Type:Cc:To:From:Subject:
+	Message-ID:References:Mime-Version:In-Reply-To:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=gV0ErH47JMVAUoyOXW2KasbBP4XQW8ygosCm9+p87kk=; b=Lk1B+7yhmK2PtrJrVbY6baGKKf
+	3UsoV0RCVCJCkZm1mV9HS+1A/cbaSk7WheUsjFHqMho6u4HgGioiae6l+sfqMOk4zSRFpGa4s1XWd
+	DroyhPkPBVcEfqO4edQaeKoFsPYsPvaMhl+ZakIHirfZszmpbQCp6Kge7Vq+qsyI9sTCU5/qniNDw
+	y/nx0oGUTb2hJyf3y2s+b/A6r4d8snZX3qjOEktxe2wvV6zpyAGKyWtz589yhEYh6SUx92OIbisyo
+	4i62py7zKcub4j6ZnpW9/JfCbGBwxo8DowdIq/8QdqlshRnqdRxT+nL3d9HbvGRUMaaL+dNcnEpUm
+	hGu+gKcw==;
+Received: from mail-oi1-x248.google.com ([2607:f8b0:4864:20::248])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYYOQ-0000000HKjP-2cuu
 	for linux-riscv@lists.infradead.org;
-	Wed, 02 Dec 2026 00:40:21 +0000
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-5713cd0fb42so14342477b6e.0
-        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 16:40:18 -0800 (PST)
+	Wed, 02 Dec 2026 00:40:22 +0000
+Received: by mail-oi1-x248.google.com with SMTP id 5614622812f47-571bc0b66d7so10987609b6e.3
+        for <linux-riscv@lists.infradead.org>; Tue, 01 Dec 2026 16:40:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796172017; x=1796776817; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796172016; x=1796776816; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=n8r4RxoBw4kV4HZGfICQqer1Y8C7P6dL9OSLBqmRieg=;
-        b=lhgtjyQSB4KeXMg4vwSX53wmPKr1DkdN+MosGtaYyWZcw66syw/Gop60yrv5jBvaoY
-         oz4hLbt5g86VSHXkCCqKXxGn6dpKuI/oYH8KDUFglZoMwn0Bqi0+TThQQ68Q93cM/ZI5
-         GqmGIm2LOAqysxjwkra8YVkoLrPa7ujqo7LIP3VE1/yDCNGZnGtrf2xJSp+IbraNaxtW
-         ZiFFIr+5iShkO4PA2nOTk9TROL3pTDf3BojrskbLD0onKjLt6LCNaVBb1e7BRzLP0Lp0
-         x9mOtl1KOcVyFaSiJAqqj54axZGsBPPBt7deKhKoMzdg6+NgD/Qi+H1uCmKoekVmgFGE
-         lzUA==
+        bh=gV0ErH47JMVAUoyOXW2KasbBP4XQW8ygosCm9+p87kk=;
+        b=TV2DMhKZJ2LrSmlIcxnejfcR8ioAg8O/wDtpUTEYF4dyfoMUR/YA3l24Ih1RPWxrTq
+         qj+5b6Jpjn1R2FYq01Yh3h8TpiWxVIY1HmulFBFKySuApzqCMpZdNL+PLyDcGvPE3Cin
+         tn0ANSO1XKgeC/E301ZyaUhYlgmgLR1ddxVFWUFSV7TLiLBEKip/DlhWpkmYxm6iu3zP
+         fiCTZWLvhJWbO55xlcuoQ32yZ5hEKpDhopuh4e9GPaAn0rhFyY39PLFmlpsPMAaViSk9
+         Pa7lo9gL6BumOoRTyNIkaUCUjT3CI5J9j4f6KjTaLd4jyhQEL/s2xxTpDwn4NdzypX+V
+         fScg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796172017; x=1796776817;
+        d=1e100.net; s=20260707; t=1796172016; x=1796776816;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=n8r4RxoBw4kV4HZGfICQqer1Y8C7P6dL9OSLBqmRieg=;
-        b=YWZmNwGm9QQzKYsW80TTaxzaZvrhvMxwfNewVCYJrD6YBYvgXqOKWWFp+b8oKaNb4g
-         eTa3aj65koLo/O4HYpUEEs8Bzhrw1aB0Xu19mbKCvO/mq/dHCrKP3XY9/MbJvNwQkc40
-         gIpdNUe0wYU8q7WsGLE0XReLWCag5FrcQLGJ31U3uZ0XMpj8JlZPtV1dm0HivDlOHNMa
-         kATWLM9mQLdvFdF5BsPVwwoK/nfreWQS9znfvAtRCXGQDkCVm5xrIOUuQm6WQxX5g2PJ
-         WNoburNdcq+xdcW9wvA1hMnZa/uuh3GjfjMam32vpD2iAvq/BjakkmXR6p/3dWHB+b3o
-         y7UA==
-X-Forwarded-Encrypted: i=1; AL+hErEbo/i+4NAbf9UXNotk517ROyVdWiCjONDl6kXC0yopCxoc8DdIiqB5ZY72Ixkgc7BxGVA2aGil5oONCg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9ziXh74YBQrFTgRFpL4ab4VPEvsmHCsFrOQFZm+1T0qUvwPpkE
-	Q4QYNG86uxnYtcRxHEva+2zQqrOqi9rHSc7uIKPnLbnWRe3s9Efw/DYJG2cxMUuYcN0heg7Mjwo
-	ovYt1kWou42uvvQ==
-X-Received: from ila10-n1.prod.google.com ([2002:a05:6e02:520a:10b0:544:45eb:2ab])
+        bh=gV0ErH47JMVAUoyOXW2KasbBP4XQW8ygosCm9+p87kk=;
+        b=BXOjQqRAlnUKNekiBTVCAOhiHY3P0NXoqhGZX+nRr9xN3v4K9Yi5dzVyMPvvHknIaC
+         DKWpikTIsC+dtUTJvRqKlKhcChKcJJG0CZdBnC6mN7s7GJXO2DjGqMADxH67ww+ADznB
+         hRuD5FY+IZPLo+L6TwdYwy5bLDZpTCLs733jh5HY6ZyscyInICO5UZhzD688H+nEkpuo
+         /5u4XxTw3vczCGzxJXbX+HpsfTgAbrIK8vtcSkt+HTW1s6Hu6cBPqSOcAU51r/+DaDp0
+         gdUQRN7jvznWAVLDJBE6JQnaPhmcqsyA359Vtc/vMh440cpaTL0B7HdxSKvJ7GJv84g4
+         1J8g==
+X-Forwarded-Encrypted: i=1; AL+hErEVJibdpkl18gTIBLz5147IkX7MEQCWb8aYplZgSfnHSUHwB9pZCx6eUlwOUkuT8yCiqLJL0LqYcEhCYw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8nUVqUqd+/lW6VNcEGhlXjpvEjWmRph5fBcoJ9jMwgFDHto1/R
+	7LofCEE0Dl6ui3J1t4cMjRx/H9xjEUZz3XMSUtM8j3OtFXit7rqqdyoPNrR9nfjxRsE00ZAjDjp
+	Px0sasgcMniCQFA==
+X-Received: from jaaq28.prod.google.com ([2002:a05:6638:c01c:b0:61d:1a3b:cb30])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:2f1b:b0:574:4cef:ddbd with SMTP id 5614622812f47-5797dc9bd45mr31218089b6e.39.1796172016825;
- Tue, 01 Dec 2026 16:40:16 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:39:53 +0000
+ 2002:a05:6808:308a:b0:4fc:3dc7:66af with SMTP id 5614622812f47-57a0a516e96mr45097205b6e.10.1796172015663;
+ Tue, 01 Dec 2026 16:40:15 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:39:52 +0000
 In-Reply-To: <20261202003955.3607156-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202003955.3607156-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202003955.3607156-17-dmatlack@google.com>
-Subject: [PATCH 16/18] selftests/liveupdate: pci: Test bus numbers with pci=hpbussize
+Message-ID: <20261202003955.3607156-16-dmatlack@google.com>
+Subject: [PATCH 15/18] selftests/liveupdate: pci: Test bus numbers with pci=assign-busses
 From: David Matlack <dmatlack@google.com>
 To: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
@@ -85,8 +101,8 @@ Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
 	Vipin Sharma <vipinsh@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_164019_667203_E3EE72EF 
-X-CRM114-Status: GOOD (  13.80  )
+X-CRM114-CacheID: sfid-20261202_004018_708623_0ABC8963 
+X-CRM114-Status: GOOD (  11.24  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,48 +125,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Add a PCI Live Update test that boots the next kernel with
-pci=hpbussize=16, which makes it reserve extra bus numbers below
-hotplug bridges, such as QEMU's PCIe ports.
+pci=assign-busses, which makes x86 assign all bus numbers itself rather
+than keep the ones it finds. The next kernel must still keep the bus
+numbers of the bridges above a preserved endpoint, which the test
+checks with the switch topology.
 
-Reassigning bus numbers with the same settings as the first kernel
-produces the same numbers again, so only the trace check would catch a
-next kernel that fails to keep them. With hpbussize=16 the reassigned
-numbers differ, so the checks in the next kernel catch it too. The test
-uses the switch topology.
-
-On x86, also pass pci=assign-busses so that the next kernel reassigns
-bus numbers. The generic host bridge driver used on arm64 and riscv64
-always does.
+pci=assign-busses only exists on x86. On arm64 and riscv64, the generic
+host bridge driver used by QEMU's virt machine reassigns all bus numbers
+anyway, so every test there already covers this, and the test is
+skipped.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- .../liveupdate/pci/hpbussize.vmtest.sh          | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
- create mode 100644 tools/testing/selftests/liveupdate/pci/hpbussize.vmtest.sh
+ .../liveupdate/pci/assign_busses.vmtest.sh       | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+ create mode 100644 tools/testing/selftests/liveupdate/pci/assign_busses.vmtest.sh
 
-diff --git a/tools/testing/selftests/liveupdate/pci/hpbussize.vmtest.sh b/tools/testing/selftests/liveupdate/pci/hpbussize.vmtest.sh
+diff --git a/tools/testing/selftests/liveupdate/pci/assign_busses.vmtest.sh b/tools/testing/selftests/liveupdate/pci/assign_busses.vmtest.sh
 new file mode 100644
-index 000000000000..423fdbde99c1
+index 000000000000..f02b1914baf2
 --- /dev/null
-+++ b/tools/testing/selftests/liveupdate/pci/hpbussize.vmtest.sh
-@@ -0,0 +1,17 @@
++++ b/tools/testing/selftests/liveupdate/pci/assign_busses.vmtest.sh
+@@ -0,0 +1,16 @@
 +# SPDX-License-Identifier: GPL-2.0
 +#
-+# Ask the next kernel to reserve extra bus numbers below hotplug bridges, which
-+# would change the bus numbers of bridges above a preserved endpoint if they
-+# were reassigned.
++# Ask the next kernel to assign all bus numbers itself, which it must not do for
++# bridges above a preserved endpoint.
++#
++# On arm64 and riscv64, the generic host bridge driver used by QEMU's virt
++# machine reassigns all bus numbers anyway, so every test there covers this.
 +
 +source "$test_dir/pci/pci_vmtest_lib.sh"
 +
-+pci_topology_switch
-+
-+# The generic host bridge driver used on arm64 and riscv64 reassigns all bus
-+# numbers, but x86 must be asked to.
-+if [[ "$arch" == "x86" ]]; then
-+	TEST_CMDLINE_STAGE2="pci=assign-busses,hpbussize=16"
-+else
-+	TEST_CMDLINE_STAGE2="pci=hpbussize=16"
++if [[ "$arch" != "x86" ]]; then
++	skip "pci=assign-busses is only supported on x86"
 +fi
++
++pci_topology_switch
++TEST_CMDLINE_STAGE2="pci=assign-busses"
 -- 
 2.56.1.911.g883d8bcb20-goog
 
