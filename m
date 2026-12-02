@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3567606A329
-	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 16:29:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F98B606A325
+	for <linux-riscv@archiver.kernel.org>; Wed,  2 Dec 2026 16:29:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G1L8NGSX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=SEH6TyNc;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=nOJyUvLO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ExKPJHNt;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=WYJ+rd9E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -15,60 +14,46 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xsciDy3WBCFEtsktdqTIGvdNNA1shl69MIu9YngYink=; b=G1L8NGSXCWmv1uAlTyxT6kJwID
-	+n+RCWUXALe/SWCIBMktTc4ujxCG5Fkou3g1mfFuxysjqB3GGtzODmtuxi8+jlnv6sUyIIAoBimHJ
-	kduTqslDRDlqc7e0IyIthGCkG+YceNASigtxDMGhV70AgiypFvWyXOxGiMw7J4Lr/SWrVer6S7JRA
-	Ov46wl1PTO52SAMCzY4pvfzLKY5PENujzVidzgc4zXabOEv7oeAXFV0jiavLP/52/B0A+duOUCvJ2
-	lA1Cw6f8yTEua2vSFb5K24uv96X0WV6t209HuvoLCOER5x8zxPzarkTlz1ruq3oRBzr+6GLtR5etX
-	kYKbYpQQ==;
+	bh=vRoR6K4ORsvnnghnprRbkFWVkVSJ4wQ0Jsm9GMoOHrU=; b=ExKPJHNtUo+gnDoiT8SAvNizrD
+	o6Bt0jwK/zoWOIRnc9k13/+0CIdvVF5yNIs23o7Z7PMuH+jQh6Bo7QqCFLBc29XfSyyus/B2SKp31
+	MSSnWzFPCRLCI4as08gaSwjcbsYRBWsJjgpWf4CwL2wKf9wy6BCE360y1HxtHeQQf02PltaW0T/NF
+	VA22yPGwxMpR2fPhCF2skO63cdkYDclNkbFchgvHu1WTSrOOMY/yqerDvjGS4MfMdTJ4SP7h21eZj
+	F+FAs9mdrW6X2hXgwS4z3IBr5RQWTdHsgoVRryb7jfpqBCyBTFf3FBdrNBua6ewy4fKXSjPVCH8ms
+	/ABdhz4g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnCT-0000000CArH-0jBF;
-	Wed, 02 Dec 2026 16:28:57 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xYnCU-0000000CAtN-0IEF;
+	Wed, 02 Dec 2026 16:28:58 +0000
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnCK-0000000CASs-3g2e;
-	Wed, 02 Dec 2026 16:28:49 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=References:Content-Type:Cc:To:
-	In-Reply-To:Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=1VRrZuVQ+HrPTBum2JY5SowQkm1nZIt8U3jU42h2zyk=; b=SEH6TyNc7tEcLyJ4CQ6vpcy0wJ
-	sQezgQb7ZHq9i06RKxibWpEcAlkhdHuNaZvJRzRSRIhOvfAdTbw++zOS8vUlrMGFlREEOiW1W7Xpg
-	WGsDK05kNFG+ByLBZMZM02OCupDWk7juvaQz3f8IBIyu5+iN/o7NpIZ1NUtt4kEe7ea84QNsKEiXy
-	2jVArBs2w1wjIf0GK67tinJfewc+Ljrkp+Dqo+RPNTZADpXb2F+idiilvhD5yqGztF5ni8aDHDSBd
-	EmSUEOoiGyqU55v1cBj9EJtmCPevLhM8aOSZxvjDR2i6r3XBxszfFsg8OA8bqKMJ1s8uifAp0XdKT
-	GmVoNokQ==;
-Received: from mailout1.w1.samsung.com ([210.118.77.11])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnC6-00000005B8u-1ftg;
-	Wed, 02 Dec 2026 16:28:44 +0000
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162830euoutp0117d4975b25e6c2e3ea01c6b94faa8914~tfK1MRvsY0957609576euoutp01H;
-	Wed,  2 Dec 2026 16:28:30 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202162830euoutp0117d4975b25e6c2e3ea01c6b94faa8914~tfK1MRvsY0957609576euoutp01H
+	id 1xYnCF-0000000CAIc-3DxA;
+	Wed, 02 Dec 2026 16:28:50 +0000
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162841euoutp02166f4a5c27f15c7cc8fc2f0b3b8a038a~tfLAClmtB0093900939euoutp029;
+	Wed,  2 Dec 2026 16:28:41 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162841euoutp02166f4a5c27f15c7cc8fc2f0b3b8a038a~tfLAClmtB0093900939euoutp029
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796228910;
-	bh=1VRrZuVQ+HrPTBum2JY5SowQkm1nZIt8U3jU42h2zyk=;
+	s=mail20170921; t=1796228921;
+	bh=5FvUq3kScbwHi6G9A6KivtKu5UdhRZpe/dAuGVAZI1U=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=nOJyUvLOzMLaQkCesT8rr02uQFNrkrdYN9PubatTUErMJs30mqOR8oAySI/AGeEF7
-	 Buqay+DKUJbLwypXXdesG8+R95gWQg5U649LUOvDc5TELnIkZRnSBNRJx+SiVUc5pA
-	 V/U1SoLVhAClNwpkuPS0jsey8dsg3GaxaLar3hZk=
+	b=WYJ+rd9EwbkaU9NRnChLfF9I3vOatEyjTRysYd5QeJn/wCKNP5m17AH822t0xwnHr
+	 ODgaQ1CCFkO64m+Cnxpea/2URveCSyXCV99kIXBakT+D5PikSOazXWxpILAQj1/9SQ
+	 IUrcSxXcrBB40LOp0C9+gHifqj4GIOQKkbX2Gtq4=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162829eucas1p1b76a9ba759155a1e3795aefdb8e18c34~tfK0rswj71932019320eucas1p1n;
-	Wed,  2 Dec 2026 16:28:29 +0000 (GMT)
+	20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2~tfK9yPRUt1548115481eucas1p1t;
+	Wed,  2 Dec 2026 16:28:39 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162827eusmtip2f81b9432e6dd287ba707fc4440a0172e~tfKy9De6d1198611986eusmtip2s;
-	Wed,  2 Dec 2026 16:28:27 +0000 (GMT)
+	20261202162837eusmtip2f98e82b4f6294d7c5d91a1b6f9a47e9b~tfK8FtSn50662906629eusmtip2Q;
+	Wed,  2 Dec 2026 16:28:37 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:28:08 +0100
-Subject: [PATCH v9 10/16] drm/bridge: inno-hdmi: Make the register clock
- source selectable
+Date: Wed, 02 Dec 2026 17:28:13 +0100
+Subject: [PATCH v9 15/16] riscv: dts: starfive: jh7110: Update DT for
+ display subsystem
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-jh7110-clean-send-v9-10-6e546abf0ee8@samsung.com>
+Message-Id: <20261202-jh7110-clean-send-v9-15-6e546abf0ee8@samsung.com>
 In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
 	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
@@ -89,26 +74,26 @@ To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
 	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
 	Sadhasivam <mani@kernel.org>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2573;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10002;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=Lk/Ocv0ZPt+fYTba0/M3ro1x981pbIhpmQsvTzclgQo=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIvb37533/v2/ZrbAh8bW2S+bQ1a4nLlicfWq3cOV
-	DzJ+Cs6q6OUhUGMg0FWTJHl7MZoI8l/DE/Ljz/+BTOHlQlkCAMXpwBMZL4mI0NLc6XOCzPH6Bo2
-	5Y9r357Y+PifxutrNlMSS98GnTOo5pnL8JuV41ZBJ6dpbc2E4zllBusMn8+QesylIZW2fsKLv5v
-	33eQGAA==
+	bh=xM8BKF1eVbOcZCMeXvvIzX73rMS7f7/ygZTRWsjZuA4=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuEucrXDVm945X+OAhCrjilre6DxHu1pdB1nniDU+c
+	Ts8913vKGVhEONgkBVTZDm7MdpI8h/D0/Ljj3/BzGFlAhnCwMUpABO5sJiR4UmCsc6C7j6xu7dZ
+	GlrEpruvvJyQKLje7NYXe44zqTzvTzAy3OvvKTvgJPMjZEWR0Ia8D6mTuSat7LOTdD+/OuDUMub
+	nPAA=
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162829eucas1p1b76a9ba759155a1e3795aefdb8e18c34
+X-CMS-MailID: 20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2
 X-Msg-Generator: CA
-X-RootMTR: 20261202162829eucas1p1b76a9ba759155a1e3795aefdb8e18c34
+X-RootMTR: 20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202162829eucas1p1b76a9ba759155a1e3795aefdb8e18c34
+X-CMS-RootMailID: 20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2
 References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-	<CGME20261202162829eucas1p1b76a9ba759155a1e3795aefdb8e18c34@eucas1p1.samsung.com>
+	<CGME20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2@eucas1p1.samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_162835_523380_FA49EC21 
-X-CRM114-Status: GOOD (  14.65  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261202_082845_186178_77802A9C 
+X-CRM114-Status: GOOD (  17.63  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,59 +114,335 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-inno_hdmi_init_hw() drives the register interface from the system clock
-on every platform, by setting v_REG_CLK_SOURCE_SYS unconditionally in
-HDMI_SYS_CTRL.
+Activate the display subsystem by describing the video output subsystem,
+which the documentation calls dom_vout_top, as a bus node covering the
+whole 0x29400000 region, with dc8200, the HDMI block, the video output
+system controller and voutcrg as its children.
 
-That is not right everywhere. On the JH7110 a Framework 13 (fml13v01)
-panel flickers continuously with the system clock selected and behaves
-once the TMDS clock drives the register interface instead. Maud Spierings
-found this by diffing HDMI_SYS_CTRL against the StarFive vendor kernel,
-which leaves the bit clear.
+The subsystem node owns the resources its children share: the NoC display
+bus clock and reset that gate access to every register in the region, and
+the PD_VOUT power domain. Modelling it this way keeps a shared gate owned
+by the block that shares it, and lets dc8200 inherit dma-noncoherent for
+framebuffer DMA from the bus it sits on.
 
-Add a plat_data flag for it rather than changing the bit for everyone.
-The Rockchip integrations keep the system clock, so this is a no-op for
-them; only a platform that asks for it gets the TMDS clock.
+The monolithic hdmi node is in turn modelled as a container with hdmi_phy
+and hdmi_controller children, which share its register window: the PHY
+takes only xin24m and provides the pixel clock and the phy, while the
+controller takes its clocks from voutcrg.
 
-Reported-by: Maud Spierings <maud_spierings@murena.io>
-Closes: https://lore.kernel.org/all/e780ecb8-918f-4816-99c8-b69b10b25a18@murena.io/
-Tested-by: Maud Spierings <maud_spierings@murena.io>
+voutcrg consumes the pixel clock from the &hdmi_phy node instead of the
+old fixed-clock, and dc8200 gets its pixel clocks from voutcrg's MUXes.
+The old, incorrect hdmitx0-pixel-clock fixed-clock node is removed.
+
+The HDMI controller gets a phandle to the video output system controller,
+which holds the mux selecting the DC8200 output that drives the HDMI
+transmitter.
+
+dc8200 and the HDMI controller need a board's port graph and pinctrl, so
+they are disabled in jh7110.dtsi and enabled in jh7110-common.dtsi.
+
+CMA is enlarged and constrained to memory the display controller can
+address, because the default pool is too small for its framebuffers.
+
+Co-developed-by: Dominique Belhachemi <db@domibel.de>
+Signed-off-by: Dominique Belhachemi <db@domibel.de>
+Tested-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 Tested-by: Byron Stanoszek <gandalf@winds.org>
 Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- drivers/gpu/drm/bridge/inno-hdmi.c | 4 +++-
- include/drm/bridge/inno_hdmi.h     | 2 ++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ arch/riscv/boot/dts/starfive/jh7110-common.dtsi | 117 +++++++++++++++++++++++-
+ arch/riscv/boot/dts/starfive/jh7110.dtsi        | 107 +++++++++++++++++-----
+ 2 files changed, 201 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/inno-hdmi.c b/drivers/gpu/drm/bridge/inno-hdmi.c
-index 70766dff23b5e557d68dcb369ae5a469a4945e8a..b14510e5e1f00d78aa08506f252a14839be8e7cf 100644
---- a/drivers/gpu/drm/bridge/inno-hdmi.c
-+++ b/drivers/gpu/drm/bridge/inno-hdmi.c
-@@ -575,7 +575,9 @@ static void inno_hdmi_init_hw(struct inno_hdmi *hdmi)
- 	usleep_range(100, 150);
+diff --git a/arch/riscv/boot/dts/starfive/jh7110-common.dtsi b/arch/riscv/boot/dts/starfive/jh7110-common.dtsi
+index 64de468f2c31764bc5eeb91156c37c7adf296308..3eadb5732b011dc7caf2018fd07126c62a24e138 100644
+--- a/arch/riscv/boot/dts/starfive/jh7110-common.dtsi
++++ b/arch/riscv/boot/dts/starfive/jh7110-common.dtsi
+@@ -33,6 +33,27 @@ memory@40000000 {
+ 		bootph-pre-ram;
+ 	};
  
- 	msk = m_REG_CLK_INV | m_REG_CLK_SOURCE | m_POWER | m_INT_POL;
--	val = v_REG_CLK_INV | v_REG_CLK_SOURCE_SYS | v_PWR_ON | v_INT_POL_HIGH;
-+	val = v_REG_CLK_INV | v_PWR_ON | v_INT_POL_HIGH;
-+	val |= hdmi->plat_data->reg_clk_source_tmds ? v_REG_CLK_SOURCE_TMDS :
-+						      v_REG_CLK_SOURCE_SYS;
- 	hdmi_modb(hdmi, HDMI_SYS_CTRL, msk, val);
- 
- 	inno_hdmi_standby(hdmi);
-diff --git a/include/drm/bridge/inno_hdmi.h b/include/drm/bridge/inno_hdmi.h
-index 790633fcea97a6b9840da7b19a0c0b0d7271fb83..cc5099d05f641eef5de91ed5becde7337c04b013 100644
---- a/include/drm/bridge/inno_hdmi.h
-+++ b/include/drm/bridge/inno_hdmi.h
-@@ -32,6 +32,8 @@ struct inno_hdmi_plat_data {
- 	const struct inno_hdmi_plat_ops *ops;
- 	struct inno_hdmi_phy_config *phy_configs;
- 	struct inno_hdmi_phy_config *default_phy_config;
-+	/* Clock the register interface from the TMDS clock, not the system clock. */
-+	bool reg_clk_source_tmds;
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++
++		/*
++		 * The display controller allocates its framebuffers from CMA,
++		 * and the default pool is too small for them. Keep the pool
++		 * inside the range the controller can address; it fits in the
++		 * memory every VisionFive 2 variant has.
++		 */
++		linux,cma {
++			compatible = "shared-dma-pool";
++			reusable;
++			size = <0x0 0x20000000>;
++			alignment = <0x0 0x1000>;
++			alloc-ranges = <0x0 0x70000000 0x0 0x20000000>;
++			linux,cma-default;
++		};
++	};
++
+ 	gpio-restart {
+ 		compatible = "gpio-restart";
+ 		gpios = <&sysgpio 35 GPIO_ACTIVE_HIGH>;
+@@ -73,12 +94,47 @@ codec {
+ 			};
+ 		};
+ 	};
++
++	hdmi-connector {
++		compatible = "hdmi-connector";
++		type = "a";
++
++		port {
++			hdmi_con_in: endpoint {
++				remote-endpoint = <&hdmi_out_con>;
++			};
++		};
++	};
  };
  
- struct inno_hdmi *inno_hdmi_bind(struct platform_device *pdev,
+ &cpus {
+ 	timebase-frequency = <4000000>;
+ };
+ 
++&dc8200 {
++	status = "okay";
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		dpu_port0: port@0 {
++			reg = <0>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			dpu_out_dpi0: endpoint@0 {
++				reg = <0>;
++				remote-endpoint = <&hdmi_in>;
++			};
++		};
++
++		dpu_port1: port@1 {
++			reg = <1>;
++		};
++	};
++};
++
+ &dvp_clk {
+ 	clock-frequency = <74250000>;
+ };
+@@ -99,8 +155,31 @@ &gmac1_rmii_refin {
+ 	clock-frequency = <50000000>;
+ };
+ 
+-&hdmitx0_pixelclk {
+-	clock-frequency = <297000000>;
++&hdmi_controller {
++	status = "okay";
++	pinctrl-names = "default";
++	pinctrl-0 = <&hdmi_pins>;
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++
++			hdmi_in: endpoint {
++				remote-endpoint = <&dpu_out_dpi0>;
++			};
++		};
++
++		hdmi_out_port: port@1 {
++			reg = <1>;
++
++			hdmi_out_con: endpoint {
++				remote-endpoint = <&hdmi_con_in>;
++			};
++		};
++	};
+ };
+ 
+ &i2srx_bclk_ext {
+@@ -356,6 +435,40 @@ &syscrg {
+ };
+ 
+ &sysgpio {
++	hdmi_pins: hdmi-0 {
++		hdmi-cec-pins {
++			pinmux = <GPIOMUX(14, GPOUT_SYS_HDMI_CEC_SDA,
++					      GPOEN_SYS_HDMI_CEC_SDA,
++					      GPI_SYS_HDMI_CEC_SDA)>;
++			input-enable;
++			bias-pull-up;
++		};
++
++		hdmi-hpd-pins {
++			pinmux = <GPIOMUX(15, GPOUT_LOW,
++					      GPOEN_DISABLE,
++					      GPI_SYS_HDMI_HPD)>;
++			input-enable;
++			bias-disable; /* external pull-up */
++		};
++
++		hdmi-scl-pins {
++			pinmux = <GPIOMUX(0, GPOUT_SYS_HDMI_DDC_SCL,
++					     GPOEN_SYS_HDMI_DDC_SCL,
++					     GPI_SYS_HDMI_DDC_SCL)>;
++			input-enable;
++			bias-pull-up;
++		};
++
++		hdmi-sda-pins {
++			pinmux = <GPIOMUX(1, GPOUT_SYS_HDMI_DDC_SDA,
++					     GPOEN_SYS_HDMI_DDC_SDA,
++					     GPI_SYS_HDMI_DDC_SDA)>;
++			input-enable;
++			bias-pull-up;
++		};
++	};
++
+ 	i2c0_pins: i2c0-0 {
+ 		i2c-pins {
+ 			pinmux = <GPIOMUX(57, GPOUT_LOW,
+diff --git a/arch/riscv/boot/dts/starfive/jh7110.dtsi b/arch/riscv/boot/dts/starfive/jh7110.dtsi
+index 82ea63f715b0e64f33345e142eaba6ce49eaebf6..4c3ef68c16bb6c77c7cc31da3cdc006a9d8c1a16 100644
+--- a/arch/riscv/boot/dts/starfive/jh7110.dtsi
++++ b/arch/riscv/boot/dts/starfive/jh7110.dtsi
+@@ -290,12 +290,6 @@ gmac1_rmii_refin: gmac1-rmii-refin-clock {
+ 		#clock-cells = <0>;
+ 	};
+ 
+-	hdmitx0_pixelclk: hdmitx0-pixel-clock {
+-		compatible = "fixed-clock";
+-		clock-output-names = "hdmitx0_pixelclk";
+-		#clock-cells = <0>;
+-	};
+-
+ 	i2srx_bclk_ext: i2srx-bclk-ext-clock {
+ 		compatible = "fixed-clock";
+ 		clock-output-names = "i2srx_bclk_ext";
+@@ -352,6 +346,13 @@ tdm_ext: tdm-ext-clock {
+ 		#clock-cells = <0>;
+ 	};
+ 
++	xin24m: xin24m-clock {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <24000000>;
++		clock-output-names = "xin24m";
++	};
++
+ 	soc {
+ 		compatible = "simple-bus";
+ 		interrupt-parent = <&plic>;
+@@ -1262,22 +1263,86 @@ csi_phy: phy@19820000 {
+ 			#phy-cells = <0>;
+ 		};
+ 
+-		voutcrg: clock-controller@295c0000 {
+-			compatible = "starfive,jh7110-voutcrg";
+-			reg = <0x0 0x295c0000 0x0 0x10000>;
+-			clocks = <&syscrg JH7110_SYSCLK_VOUT_SRC>,
+-				 <&syscrg JH7110_SYSCLK_VOUT_TOP_AHB>,
+-				 <&syscrg JH7110_SYSCLK_VOUT_TOP_AXI>,
+-				 <&syscrg JH7110_SYSCLK_VOUT_TOP_HDMITX0_MCLK>,
+-				 <&syscrg JH7110_SYSCLK_I2STX0_BCLK>,
+-				 <&hdmitx0_pixelclk>;
+-			clock-names = "vout_src", "vout_top_ahb",
+-				      "vout_top_axi", "vout_top_hdmitx0_mclk",
+-				      "i2stx0_bclk", "hdmitx0_pixelclk";
+-			resets = <&syscrg JH7110_SYSRST_VOUT_TOP_SRC>;
+-			#clock-cells = <1>;
+-			#reset-cells = <1>;
++		vout_subsystem: display-subsystem@29400000 {
++			compatible = "starfive,jh7110-vout-subsystem";
++			reg = <0x0 0x29400000 0x0 0x200000>;
++			ranges;
++			#address-cells = <2>;
++			#size-cells = <2>;
++			clocks = <&syscrg JH7110_SYSCLK_NOC_BUS_DISP_AXI>;
++			dma-noncoherent;
+ 			power-domains = <&pwrc JH7110_PD_VOUT>;
++			resets = <&syscrg JH7110_SYSRST_NOC_BUS_DISP_AXI>;
++
++			dc8200: display@29400000 {
++				compatible = "starfive,jh7110-dc8200", "verisilicon,dc";
++				reg = <0x0 0x29400000 0x0 0x2800>;
++				clocks = <&voutcrg JH7110_VOUTCLK_DC8200_CORE>,
++					 <&voutcrg JH7110_VOUTCLK_DC8200_AXI>,
++					 <&voutcrg JH7110_VOUTCLK_DC8200_AHB>,
++					 <&voutcrg JH7110_VOUTCLK_DC8200_PIX0>,
++					 <&voutcrg JH7110_VOUTCLK_DC8200_PIX1>;
++				clock-names = "core", "axi", "ahb", "pix0", "pix1";
++				assigned-clocks = <&voutcrg JH7110_VOUTCLK_DC8200_PIX0>,
++						  <&voutcrg JH7110_VOUTCLK_DC8200_PIX1>;
++				assigned-clock-parents = <&hdmi_phy>, <&hdmi_phy>;
++				interrupts = <95>;
++				resets = <&voutcrg JH7110_VOUTRST_DC8200_CORE>,
++					 <&voutcrg JH7110_VOUTRST_DC8200_AXI>,
++					 <&voutcrg JH7110_VOUTRST_DC8200_AHB>;
++				reset-names = "core", "axi", "ahb";
++				status = "disabled";
++			};
++
++			hdmi_subsystem: hdmi@29590000 {
++				compatible = "starfive,jh7110-hdmi-subsystem";
++				reg = <0x0 0x29590000 0x0 0x4000>;
++
++				hdmi_controller: controller {
++					compatible =
++						"starfive,jh7110-inno-hdmi-controller";
++					clocks = <&voutcrg JH7110_VOUTCLK_HDMI_TX_SYS>,
++						 <&voutcrg JH7110_VOUTCLK_HDMI_TX_MCLK>,
++						 <&voutcrg JH7110_VOUTCLK_HDMI_TX_BCLK>,
++						 <&hdmi_phy>;
++					clock-names = "pclk", "mclk", "bclk", "pixel";
++					interrupts = <99>;
++					phys = <&hdmi_phy>;
++					resets = <&voutcrg JH7110_VOUTRST_HDMI_TX_HDMI>;
++					starfive,vout-syscon = <&vout_syscon>;
++					status = "disabled";
++				};
++
++				hdmi_phy: phy {
++					compatible = "starfive,jh7110-inno-hdmi-phy";
++					clocks = <&xin24m>;
++					#clock-cells = <0>;
++					#phy-cells = <0>;
++				};
++			};
++
++			vout_syscon: syscon@295b0000 {
++				compatible = "starfive,jh7110-vout-syscon", "syscon";
++				reg = <0x0 0x295b0000 0x0 0x10000>;
++			};
++
++			voutcrg: clock-controller@295c0000 {
++				compatible = "starfive,jh7110-voutcrg";
++				reg = <0x0 0x295c0000 0x0 0x10000>;
++				clocks = <&syscrg JH7110_SYSCLK_VOUT_SRC>,
++					 <&syscrg JH7110_SYSCLK_VOUT_TOP_AHB>,
++					 <&syscrg JH7110_SYSCLK_VOUT_TOP_AXI>,
++					 <&syscrg JH7110_SYSCLK_VOUT_TOP_HDMITX0_MCLK>,
++					 <&syscrg JH7110_SYSCLK_I2STX0_BCLK>,
++					 <&hdmi_phy>;
++				clock-names = "vout_src", "vout_top_ahb",
++					      "vout_top_axi", "vout_top_hdmitx0_mclk",
++					      "i2stx0_bclk", "hdmitx0_pixelclk";
++				power-domains = <&pwrc JH7110_PD_VOUT>;
++				resets = <&syscrg JH7110_SYSRST_VOUT_TOP_SRC>;
++				#clock-cells = <1>;
++				#reset-cells = <1>;
++			};
+ 		};
+ 
+ 		pcie0: pcie@940000000 {
 
 -- 
 2.34.1
