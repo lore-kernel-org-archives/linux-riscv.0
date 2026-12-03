@@ -2,121 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EAF606A688
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE8F606A680
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kspocxfN;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=eSDTH5ca
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H0PTHwth;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=MZRCUidf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pcasKxGYIF3fOhOu17ifj8TahbW/nYIVo60dbAX7OpU=; b=kspocxfNtGXj7erbtysHhe9ISG
-	QCBKyyrmUddx55fH5yB7svJXOe+OHGjwzDJWfFejpsy6tbUebTi6OBiJrMCi3E2iDd+Vi5N8V46E7
-	uFXCaewTtqg/2cur2gdnJPnLZW+JKk3hKlMNsXpkJD3YTOxev5tg1nueWr+kUqIJgCSdViUNdmwCi
-	B4DKK2Mf5vqBvhsqmLKmgw5PZ81rk6Yc9rCeRzWhb+/r5okbtjQy+V0BbtwllUJx+dJs0+sLxGeYS
-	vW+Cwl0VC63hpv6GriH2IPuTcWrMHuK8R5fxOItQrYJ8HDi+tr2uFBdd6qwUP8iAXYJK3+C3klv5c
-	JkkrM36w==;
+	bh=njG05gLGX7XpLpO6RyUOufcMdOjnmEhHz8/apQNA8a4=; b=H0PTHwthc4fiyhVyGWXfflVOKh
+	LlBRxFu0C1IXXSBtuKnV01T853DFIurFFcHG2294SXymeosgI8yUxQmOSzplBzJ2jwqY3JWqlpRjB
+	Llno/ySM3+f3jKaT1lQ+b3hwhk9XTDZcw6A5RX79PttSFubfYPKivXVHue4qpIlf+cvbyDJGup1zR
+	5fi9DybsVGOBcHKk9ynYFoeWyJC4k/xLsyB9PTbk2QN1/5TMtveon18KeMKDtbJ55lpAQDMuK6IYT
+	W6TbJP+2shIHBD4p9N8hr0muTmQ7xIx/jZGsMXkIbTADycQmaKMzeRPSXmTUnB94DGXInZ4YiQQvI
+	cY7Y3o1Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCMx-0000000FlCs-1D8F;
-	Thu, 03 Dec 2026 19:21:27 +0000
-Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
+	id 1xZCOV-0000000FmUd-1R9i;
+	Thu, 03 Dec 2026 19:23:03 +0000
+Received: from shelob.surriel.com ([96.67.55.147])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCMl-0000000FlAa-3Cks;
-	Thu, 03 Dec 2026 19:21:25 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=SHemnnCCl5iFtDCdWYLDoeb3peGnISZYStyhwpVcYTE=; t=1796325675; x=1797189675; 
-	b=eSDTH5caWmWyvdlkIZLDpNOapqEjRVfDCAYJA7kh+SVqk6+fghN9ky3rBhzqGOJSrm6FRA2E61U
-	hqbsvPUc9IDnG86XbsuT+ViQufyGKHxrc1HhiqY1iBFrUs1Zucmi9CMBibzVXsw7GGpyikp6EMOsT
-	oIC+bg9WhrRKkfBqGTa0LuAuxMhomEbFV0atRhtkV5AH+0FPAMb7W0MPmYfPaM6/shklf2PnTmu5c
-	kEb3Hu3+Op7t5BTYYcWNlE6ypX/B8na5H/UBabJyv9AfjcwZ9Oafp56R2xuqxSv+IxPZekzS1Uw+y
-	+JAxs0JUEu/S2SL8S3SoMyJ1j3ZFgKKS4Stg==;
-Received: from [49.207.236.52] (helo=[127.0.1.1])
-	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.95)
-	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCMT-0028Iw-NO;
-	Thu, 03 Dec 2026 14:20:57 -0500
-From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:45 +0530
-Subject: [PATCH 13/14] csky, cpu/hotplug: Update name & callbacks to match
- their hotplug state
+	id 1xZCOR-0000000FmL0-1yzp;
+	Thu, 03 Dec 2026 19:23:01 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=seXGPrSvBGwkN74azeoe8RhxIhrfqVDFerX6yFm2eJQ=; b=MZRCUi
+	dfowAEwmYu7Y3pbfDLTS3oWxbQzthVcgIOrMra2IyRFlXjYgczzebWwt4ipyqY7fZzOo7Dipg+3NK
+	5rtnO7JjA/dA5oh/x/DjhuNqWA7dnlCcOerXp5xGV78tS6qe2S1azdEycyHw4rLuFo8jdAzMlnfKY
+	U9PWgj1vm+FV1aePXE9iBrfKHWghG08tmaXcgwbSynfagic9G3XkYglSRRgDPfUbNtx5xvj8n3BSy
+	bJ+l55rK+pcYm3nLpE9+z+LvmMogCaVgMs6Aigw2+k46MfY/ToP/d94mDZ+TfvnCB05blP60BK7Qk
+	o/6yWjz85jAXsW4V+C4pe/dfpQVA==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xZCNO-00000002Ii3-0YJ0;
+	Thu, 03 Dec 2026 19:21:54 +0000
+Message-ID: <39fe0404c231f984a87af2608183bb2be53afdcc.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 09/54] x86/mm/pat: separate CPA request flags
+ from internal state
+From: Rik van Riel <riel@surriel.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
+Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
+ <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
+ Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
+ Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
+ Marinas <catalin.marinas@arm.com>, Dave Hansen	
+ <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
+ <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
+ Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
+ Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+Date: Thu, 03 Dec 2026 14:21:53 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-fix-cpuhp-state-names-v1-13-32e62361ce1d@csail.mit.edu>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
-To: Jassi Brar <jassisinghbrar@gmail.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
- Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
- Anup Patel <apatel@ventanamicro.com>, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Caleb James DeLisle <cjd@cjdns.fr>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Herve Codina <herve.codina@bootlin.com>, 
- Chris Packham <chris.packham@alliedtelesis.co.nz>, 
- Markus Stockhausen <markus.stockhausen@gmx.de>, 
- Sander Vanheule <sander@svanheule.net>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Christian Loehle <christian.loehle@arm.com>, 
- Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
- =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
- Sumit Garg <sumit.garg@kernel.org>, 
- Etienne Carriere <etienne.carriere@linaro.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Christian Borntraeger <borntraeger@linux.ibm.com>, 
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
- coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
- "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
- Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, 
- Thara Gopinath <tgopinath@linux.microsoft.com>
-X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_112124_532831_2FCCB78A 
-X-CRM114-Status: GOOD (  14.43  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261203_112259_629925_AFAB885A 
+X-CRM114-Status: GOOD (  10.80  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,75 +115,46 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The C-SKY PMU callbacks are registered at CPUHP_AP_PERF_CSKY_ONLINE, but
-their callback function names include "starting" and "dying". This is
-misleading because they suggest the earlier, interrupts-disabled
-STARTING section, and not the ONLINE section where these callbacks
-actually run.
+On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
+> struct cpa_data has a mixture of flags stored in the flags field and
+> in
+> several bitfields, such as .force_split and .force_flush_all.
+> 
+> The use of plain flags and bitfields for caller-requested behaviour
+> and
+> internal state management is inconsistent: .force_split is a caller
+> request, while the other bitfields are managed internally by CPA
+> functions.
+> 
+> The same is true for CPA_ flags: CPA_FLUSHTLB is set internally when
+> a TLB
+> flush is required, while the other flags express the desired
+> behaviour.
+> 
+> Keep caller requests in cpa_data.flags and move internal bookkeeping
+> to
+> cpa_data.state. Replace the bitfields with CPA_ flags.
+> 
+They could probably be a smaller data type and get
+packed into the same unsigned long, but for cpa_data
+it really doesn't matter, so ...
 
-Rename csky_pmu_starting_cpu() to csky_pmu_cpu_online() and
-csky_pmu_dying_cpu() to csky_pmu_cpu_offline(), to match the states that
-they are associated with.
+> No functional change intended.
+> 
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> 
+Reviewed-by: Rik van Riel <riel@surriel.com>
 
-Also, the state is named "AP_PERF_ONLINE", which is confusing, because
-there is another state that is actually CPUHP_AP_PERF_ONLINE, which maps
-to "perf:online". So, rename the C-SKY PMU state to "perf/csky:online"
-following the naming convention documented in
-Documentation/core-api/cpu_hotplug.rst.
-
-No functional change intended, except for the update to the name string,
-which gets reflected in sysfs output and instrumentation.
-
-Fixes: f622fbf20596 ("csky: Add pmu interrupt support")
-Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
----
- arch/csky/kernel/perf_event.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/arch/csky/kernel/perf_event.c b/arch/csky/kernel/perf_event.c
-index e0a36acd265b..1f786534832a 100644
---- a/arch/csky/kernel/perf_event.c
-+++ b/arch/csky/kernel/perf_event.c
-@@ -1277,13 +1277,13 @@ int init_hw_perf_events(void)
- 	return 0;
- }
- 
--static int csky_pmu_starting_cpu(unsigned int cpu)
-+static int csky_pmu_cpu_online(unsigned int cpu)
- {
- 	enable_percpu_irq(csky_pmu_irq, 0);
- 	return 0;
- }
- 
--static int csky_pmu_dying_cpu(unsigned int cpu)
-+static int csky_pmu_cpu_offline(unsigned int cpu)
- {
- 	disable_percpu_irq(csky_pmu_irq);
- 	return 0;
-@@ -1318,9 +1318,9 @@ int csky_pmu_device_probe(struct platform_device *pdev,
- 		pr_notice("[perf] PMU request irq fail!\n");
- 	}
- 
--	ret = cpuhp_setup_state(CPUHP_AP_PERF_CSKY_ONLINE, "AP_PERF_ONLINE",
--				csky_pmu_starting_cpu,
--				csky_pmu_dying_cpu);
-+	ret = cpuhp_setup_state(CPUHP_AP_PERF_CSKY_ONLINE, "perf/csky:online",
-+				csky_pmu_cpu_online,
-+				csky_pmu_cpu_offline);
- 	if (ret) {
- 		csky_pmu_free_irq();
- 		free_percpu(csky_pmu.hw_events);
 
 -- 
-2.43.0
-
+All Rights Reversed.
 
 _______________________________________________
 linux-riscv mailing list
