@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E38E606A6A6
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:19:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F5F606A683
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:19:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wyCqW9J6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=J3l45Xey
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q6jYcS8T;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Q6DfZTJj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=H9JOsVua
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,45 +15,59 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vKA7AKUx1+RBP1t+gImYXaf0vwd6K/gq5KWFse/Z/Ts=; b=wyCqW9J6+m7JhqAmxzmWuzibct
-	5zfYBFqdr665LdvwMtDTxJiRleFxQtoe0mff0APLdhgiY2ZNkod3HLwe04GfBR4JoSR0SuQcrOkWp
-	R4W9QA2fFoVUsLAIhv8Ml/sfHns8jlx40HWl/gZwo//z8s8GXML6ebWqmn4eeH+CR9LF8bWUhskrr
-	FL8InjGc4qj7gUbjVDvsFvHvOnPFLUj3JZiG71EpRGrffBmTJ6Ow5xfQWOufENVG3Jipf/9jXNwMj
-	ereA4K+ZcMHJtz43Xr1kLmuZ73wlR4J96awZF/KuSk7EGrBxCr2DHUAq+NZXIyw47AIKXNBr+T9QB
-	LSMdLvSw==;
+	bh=uArE/IiDIFv3SSbmYrd2YRvAhvReGlmcFtwK95db5/w=; b=q6jYcS8TnBZEmwcPPkUsNLAcUM
+	IxH5aMudKT+uP98ZvQXj/FIaK7XCXivnwHUl3JaL2D+iV3szcl0LZLhl9CuSmD/wPrKp5Ope3jC/0
+	yn1ysW44YVd+D9RJozxp7WR3EbrzGtm4hjBkfGD3RC7yuJ7shP/8HTdpTqyhJZXf1A/VPxDx8KDt0
+	6qea7kykntI+ticEmCCAnIShn0ZNX1IKKRa91ww/ExRr+HIVfQ6i+7K1edNossz4wzpakmN0hbZ8/
+	cBoSMzLIbB5UNwCQYxeIb+D32uij6lp8VdShawguJkWJq5R8fQT3vBn9EiAioD+ejZK5T9szPYTco
+	Eo0pB2wQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCKw-0000000FkLN-0JCO;
-	Thu, 03 Dec 2026 19:19:22 +0000
-Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
+	id 1xZCLD-0000000FkUI-0KRz;
+	Thu, 03 Dec 2026 19:19:39 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCKq-0000000FkHJ-0m8K;
-	Thu, 03 Dec 2026 19:19:19 +0000
+	id 1xZCLB-0000000FkSR-1RpN;
+	Thu, 03 Dec 2026 19:19:37 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=+1BaYi3pBy+bU4syX7UW0KCuBK1S1qaIE0BC0JDfSBQ=; b=Q6DfZTJjouVOlGyajd6os1fOD6
+	vAL8Tkm7fhUwEq8Fo+dbicxdQ+fUTRADp0JqG5Rf6PuBRcCIadR8A5HzyFwgnTqUPPc5w1V1bbjkO
+	eGfEJmBdfzWqrYZFqhiyul1D1ce9erJzVzsTujW4NwGkQQbw9d1PHPoOCX1O0hbXRcmDA3VxI9B/Z
+	y1TunxqizBQrxt5fhqraRw7Cv5GucClIuRzHsYpOhOsrtN4LX7Bt6sbNBQ3PpNpemjbnrRuygCKqL
+	Cj+5OpJmVKEY8q+CkXsFN2NVg61W1pHbPGbiT/VG3sMSn9PaRkbQ+yuKr6BMsPDAJxUB/yetxgdVA
+	F8RznvWg==;
+Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZCL8-0000000DbGJ-1BZM;
+	Thu, 03 Dec 2026 19:19:35 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=uytXcLn+/j5r1vuVSpxg0HYGQ2oRSq6pLH26vgwfcN4=; t=1796325556; x=1797189556; 
-	b=J3l45XeyeGsGJrH4KPOlMKdKwwQZubCbhizF4fU2wE6upQssjDHxAVIHxD+Z6409ksgLK4w04mf
-	tZsbsjAth1aRHXjtdCR5UPmTcMDlMwoCyE1DOxNddp3s4krm21CAKomLttmdi0OwOpabs285qae9g
-	j/LxsVw22PTIXvMC84LX1t0e7xuSPvbxkKMnyVDr9OylFwGkLYY3D2NGAk7Vz5u0I1aumPhIqG8GG
-	tVIIS4uMfc8qu8wQZrC535WOKGZShoPQP0I+Y7m1NvJe5YvwEOTppuqLNU0wfe3qaZ0C/EHPxL6G+
-	6P5Jn4YGIl7ZxmUsSrCdj6XMLPtJH/Yhb5jA==;
+	bh=+1BaYi3pBy+bU4syX7UW0KCuBK1S1qaIE0BC0JDfSBQ=; t=1796325574; x=1797189574; 
+	b=H9JOsVuaB8I3tGGQMiEncxJfLtxLiYdh+/LfIWqEgBHF+w+ejTdOYE9yhDYmZltatjT0GrcKXd1
+	3jdFnogJHacG4eZO0jjAalgauv2PjnZ5nS4LTTa0tSgKVuv8EHB4okAnRInsFbOVxMbTAvpqi2mMX
+	5OkFGSfVYLt72HT9D37UMdWZYEtPMG3r0aaaUvVJw9HUzO5YOsHo9LDHaexTZgMiPWEvOe43fCUTL
+	d2bf1EVJMDJgs9j52Bxa8Fh3Ldv5KEx0Lo73y0hn2kWMLnAO7VQS/7tpnos+AtJj7b41nUkZBgAKp
+	U5BJyh96UFGMT4oXlqPOCWTL4jgxF8A9L4tw==;
 Received: from [49.207.236.52] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCKi-0028Iw-OT;
-	Thu, 03 Dec 2026 14:19:09 -0500
+	id 1xZCL0-0028Iw-U9;
+	Thu, 03 Dec 2026 14:19:27 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:39 +0530
-Subject: [PATCH 07/14] coresight, cpu/hotplug: Update name & callbacks to
- match their hotplug states
+Date: Fri, 04 Dec 2026 00:46:40 +0530
+Subject: [PATCH 08/14] irqchip/riscv-aplic, hotplug: Update name &
+ callbacks to match their hotplug states
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-fix-cpuhp-state-names-v1-7-32e62361ce1d@csail.mit.edu>
+Message-Id: <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -114,9 +129,9 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_111918_703723_2CAF3805 
-X-CRM114-Status: GOOD (  13.78  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261203_191934_313197_7179C3F6 
+X-CRM114-Status: GOOD (  14.88  )
+X-Spam-Score: -0.0 (/)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -136,51 +151,60 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CPUHP_AP_ARM_CORESIGHT_ONLINE belongs to the ONLINE section, but the
-CoreSight state is named "arm/coresight-core:dying". This is misleading
-because the 'dying' suffix denotes the teardown-only states in the
-earlier, interrupts-disabled STARTING section, and not the ONLINE
-section.
+The APLIC direct-mode driver registers its CPU hotplug callbacks at
+CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
+This is misleading because the 'starting' suffix denotes the earlier,
+interrupts-disabled STARTING section, and not the ONLINE section.
 
-Rename it to "arm/coresight-core:offline" (since it only registers a
-teardown callback), following the naming convention documented in
-Documentation/core-api/cpu_hotplug.rst.
+Rename it to "irqchip/riscv/aplic:online", following the naming
+convention documented in Documentation/core-api/cpu_hotplug.rst.
 
-Also, rename the registered CPU hotplug teardown callback to match the
-state that it is associated with.
+Also, rename the registered CPU hotplug startup and teardown callbacks
+to match the states that they are associated with.
 
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
 
-Fixes: 7105d2aa76d8 ("coresight: Move CPU hotplug callbacks to core layer")
+Fixes: 2333df5ae51e ("irqchip: Add RISC-V advanced PLIC driver for direct-mode")
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/hwtracing/coresight/coresight-core.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/irqchip/irq-riscv-aplic-direct.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/hwtracing/coresight/coresight-core.c b/drivers/hwtracing/coresight/coresight-core.c
-index d2f9c1fb77d9..cfddf21e29d8 100644
---- a/drivers/hwtracing/coresight/coresight-core.c
-+++ b/drivers/hwtracing/coresight/coresight-core.c
-@@ -2014,7 +2014,7 @@ static struct notifier_block coresight_cpu_pm_nb = {
- 	.notifier_call = coresight_cpu_pm_notify,
- };
+diff --git a/drivers/irqchip/irq-riscv-aplic-direct.c b/drivers/irqchip/irq-riscv-aplic-direct.c
+index bfd11a884316..2b58db452824 100644
+--- a/drivers/irqchip/irq-riscv-aplic-direct.c
++++ b/drivers/irqchip/irq-riscv-aplic-direct.c
+@@ -181,7 +181,7 @@ void aplic_direct_restore_states(struct aplic_priv *priv)
+ 		aplic_idc_set_delivery(per_cpu_ptr(&aplic_idcs, cpu), true);
+ }
  
--static int coresight_dying_cpu(unsigned int cpu)
-+static int coresight_cpu_offline(unsigned int cpu)
+-static int aplic_direct_dying_cpu(unsigned int cpu)
++static int aplic_direct_cpu_offline(unsigned int cpu)
  {
- 	struct coresight_path *path;
+ 	if (aplic_direct_parent_irq)
+ 		disable_percpu_irq(aplic_direct_parent_irq);
+@@ -189,7 +189,7 @@ static int aplic_direct_dying_cpu(unsigned int cpu)
+ 	return 0;
+ }
  
-@@ -2039,8 +2039,8 @@ static int __init coresight_pm_setup(void)
- 		return ret;
- 
- 	ret = cpuhp_setup_state_nocalls(CPUHP_AP_ARM_CORESIGHT_ONLINE,
--					"arm/coresight-core:dying",
--					NULL, coresight_dying_cpu);
-+					"arm/coresight-core:offline",
-+					NULL, coresight_cpu_offline);
- 	if (ret)
- 		cpu_pm_unregister_notifier(&coresight_cpu_pm_nb);
+-static int aplic_direct_starting_cpu(unsigned int cpu)
++static int aplic_direct_cpu_online(unsigned int cpu)
+ {
+ 	if (aplic_direct_parent_irq) {
+ 		enable_percpu_irq(aplic_direct_parent_irq,
+@@ -314,9 +314,9 @@ int aplic_direct_setup(struct device *dev, void __iomem *regs)
+ 			 * interrupt on all CPUs
+ 			 */
+ 			cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+-					  "irqchip/riscv/aplic:starting",
+-					  aplic_direct_starting_cpu,
+-					  aplic_direct_dying_cpu);
++					  "irqchip/riscv/aplic:online",
++					  aplic_direct_cpu_online,
++					  aplic_direct_cpu_offline);
+ 		}
+ 	}
  
 
 -- 
