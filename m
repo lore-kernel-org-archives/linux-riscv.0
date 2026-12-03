@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED02606A322
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 02:14:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29590606A32C
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 02:15:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2qYK9/wS;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTWjlz7W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1CrNVfeC;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtAeMsma
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YQ1+UlXwNhyB6wBWtna3SMH52c1YHQGW7zKynoEgqkg=; b=2qYK9/wSmqOAW5/tUPev7O18+k
-	zsk0IqUQP1yICV6vpkU+/uDyC0B6Zt1pDcqj/3eX7QtlOkU+r9uyBWGDMUjBwTK5kmww9lJnYPpYe
-	awkmgH2cuMp6DmX1fhTCDc90gSZXKbszl5b688g+ZUPICYW/rHi825DFc4SknwH4qnt+koHysv5qm
-	wnhv9FFP8Ux3O4hWy1lvfgRHmNEo9g9Lp6qaSlGY7iyKFWyypTx3Gt9WW0a4uAJbXIa7UX/GhDhkI
-	BKYHCC6+M1hjvsqKRUCgwQmDgeXjLDvaOMo0BqDjJQ5XzL8iWFOKCPGoMWMiJWCDBbacOPGfqnOc7
-	wbi1FQeA==;
+	bh=cQMmysyNU0F4IMdvh/vNtJ35wSbT9FQUDEDKOQas0jQ=; b=1CrNVfeC2nrv90JYEpxy7LDh+T
+	4PFqLEpGUwf37PT0pXiKF1sqqhg3K679fAhhOlvV2IIy2j369/Sb4eIHfEFtag3QVLPs0XN1D8MV3
+	u0qTWWbAsWDevo0e9JtVNiR3jwZzcBJPsFwz6tr1hjldlx/XiJUlj8wdI/BDKPd6imHHwLtRc4KWu
+	budyY1q+WtfcREVSlIDlHoj1WktBDQ8fQxiYj/igHcEzTEQ6zGI7wlyDOaAHZz+CmublgI57flBcf
+	We/LmcQslu7hFq5wigtLr6A0QgXQdTgVQOJm6VoGiNQARKfW9bqpcs4KACA5eW75cy38zJWpf/Et1
+	QDMpzEUQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwKp-0000000DCWq-1MJA;
-	Thu, 03 Dec 2026 02:14:11 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYwMD-0000000DCiX-258J;
+	Thu, 03 Dec 2026 02:15:38 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwKo-0000000DCWk-3Ivv
+	id 1xYwMC-0000000DCiM-0ZCJ
 	for linux-riscv@lists.infradead.org;
-	Thu, 03 Dec 2026 02:14:10 +0000
+	Thu, 03 Dec 2026 02:15:36 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 426D843E89;
-	Thu,  3 Dec 2026 02:14:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D2F1F000C1;
-	Thu,  3 Dec 2026 02:14:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CCB58441B4;
+	Thu,  3 Dec 2026 02:15:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8B691F00893;
+	Thu,  3 Dec 2026 02:15:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796264050;
-	bh=8YjokoRel06DnOA8MkzsNJGgNqabKmARInfR5ZvwXPw=;
+	s=k20260515; t=1796264135;
+	bh=8IFWenM25AvTNvma22yCVKbMzZoxI3SoEh5TyOzyJJk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hTWjlz7WeTyi1vZtgSWmufyW1Zy6oWIS5bMerVx/3WYboc+fxqS5RB2p4LPQHh4Pu
-	 dkejzcLxiEQ0c0orBfraCo+xH4s4nkRnSZYl+Xi63amDEmoZ0CeRBM+HeszImKOet9
-	 cRYNcmgHJUXBVQ/Q+pUfucQrTsXfMh0GkgbuvPyfOmeVLBgoGzFXBlw4TsLKhsR1Vz
-	 ax9bsSIT50z6+RZ7hr9mg1cR40ldJDNmG6Sj1eLSCCFxagP8wX9na8O/Hh7TrYGV5S
-	 DCaj4+z73bgFVAS7a1742CZL5EunUwq0NBIB5biKPInT0fQQMVUz7HgfBQFAG4p5b1
-	 Eku3TTkhnkOKw==
+	b=PtAeMsmaM6fbWIY5SjsaAPtTMA64dAXiYGDIsY+S6eFDREYClHEH+rpt1QobSICMa
+	 W27wn/5xtEnBoakTNX1HzKdUr3fWH12/0llN8aMrqtnLEv3cEwoe1ZoQIzUh/XCwxB
+	 eigsk0q3GSJkXVZ4XdgQuleVRAjr971vxoD/QDAObTr4X7Ey+1MB7UJBBhB0psQUD9
+	 5VWiziz3aeKHLsR6JyCBvjEINWxhmIQp6EJcREis7jOpWuEJosbZzCTi33px1REJyZ
+	 hxZdScRRzkWzx+x+ljufFEmwpUqqAfR/UzhZcp4fBCFv5U5DvQVgnNKU7yA9vtxIUx
+	 tCt0h6Zxc9KAQ==
 From: Yixun Lan <dlan@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -52,18 +52,20 @@ To: Rob Herring <robh@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
 	Albert Ou <aou@eecs.berkeley.edu>,
 	Alexandre Ghiti <alex@ghiti.fr>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Yixun Lan <dlan@kernel.org>
-Cc: devicetree@vger.kernel.org,
+	Guodong Xu <docular.xu@gmail.com>,
+	Yangyu Chen <cyy@cyyself.name>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: Yixun Lan <dlan@kernel.org>,
+	devicetree@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
 	spacemit@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/4] riscv: dts: spacemit: Some minor improvements to K3
-Date: Thu,  3 Dec 2026 02:14:01 +0000
-Message-ID: <179626398284.1501460.692683073389952154.b4-ty@b4>
+Subject: Re: [PATCH v2 0/2] riscv: dts: spacemit: Add K3 CoM260 TQ support
+Date: Thu,  3 Dec 2026 02:15:27 +0000
+Message-ID: <179626410387.1502722.4012324169489042731.b4-ty@b4>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261125-09-k3-dt-minor-misc-v1-0-dd887a8eb326@kernel.org>
-References: <20261125-09-k3-dt-minor-misc-v1-0-dd887a8eb326@kernel.org>
+In-Reply-To: <20261117-k3-tq-dts-based-on-com260-v2-0-68b337bd8938@linux.spacemit.com>
+References: <20261117-k3-tq-dts-based-on-com260-v2-0-68b337bd8938@linux.spacemit.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -85,21 +87,22 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 25 Nov 2026 07:46:13 +0000, Yixun Lan wrote:
-> Some misc changes combined in this series, the first three
-> patches are quite minor and obvious, the CD pin patch fix
-> an issue in U-Boot side which request explicit bias settings.
+On Tue, 17 Nov 2026 08:48:50 +0000, Troy Mitchell wrote:
+> This series adds device tree support for the K3 CoM260 TQ board, a
+> K3 CoM260 module on the TQ carrier board.
+> 
+> The board uses the CoM260 module description for the UART console,
+> Ethernet, module EEPROM and PMIC, and describes the carrier's Ethernet
+> PHY LEDs.
+> 
+> [...]
 
 Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
 
-[1/4] riscv: dts: spacemit: k3: Rename PMIC node
-      commit 7014d2653ac9309118a71fa8002acc9f8c04d0da
-[2/4] riscv: dts: spacemit: k3: Use Pin Macro
-      commit c3e12d0df93a3b5750b2d99b10b4100ec3fd4485
-[3/4] riscv: dts: spacemit: k3: Add alias for MicroSD Card
-      commit e1b2bedbc5143380458e1945b50ce5adc1996047
-[4/4] riscv: dts: spacemit: k3: Set CD pin bias
-      commit aecfbc28a7012c0995e8d384ba17966b08fc81d4
+[1/2] dt-bindings: riscv: spacemit: Add K3 CoM260 TQ
+      commit 173312e66fc714576d5abb4b80c28e25addbbc3b
+[2/2] riscv: dts: spacemit: Add K3 CoM260 TQ support
+      commit 6c3b185d39d2fb8f59d772882e411ed0108408d5
 
 https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
 
