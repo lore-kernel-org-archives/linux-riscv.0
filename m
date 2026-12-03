@@ -2,177 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C869F606A68A
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FD31606A335
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hPpkmzd9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dyKeg9vG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tWaEI20Y;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be0CX6t1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:From:
-	References:To:Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description
-	:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+JCovLOUM1nIU8DoPXsp49Q1jk/LfA+SF14+wfabhZg=; b=hPpkmzd9E33XfVZiI+KMB0oTi7
-	u+/tsFA4WOf5mHjcKn2xNv7VAFSfKy1TbskZwyJC4Rh9i250ybRVSNChOVonMDZSsC5yhCAzmtbxd
-	Jvf/aK6KxhA0T3oKcKdGPftYPuNe580Dnx2xK8SXedejvK8PygriSCeOW21gzj1esJaZUCFukg3Nj
-	CiSVHkItrLa0M4oVIDLKkYiH4MMCcwBEuRSJkYBgaHkyCUsQ/KI0kXnsShG/okAMDl+wYgyrDYDei
-	rzDluqLDMxvuCgqWOjawFhcUXlXDmdcSlWnriHTJEmKMXWrmYE2wDuwz9o/x2tO015T+5KyxLHlRB
-	so+XRgwA==;
+	bh=b5/W8lXmORw0XLx3MkMTZU2mQK8FgRnFm2HxqJqB/N8=; b=tWaEI20YY1bPWtU1pOw1tzrVTk
+	vfboAw2+Z481gEzflOW8Eh70bLV83YXWxbkHXpDxTSrMAfCQcHRdHhx5gh/fDmeOtoOy5+xgLFHHU
+	mlCRaQFx5iWVac+9wpa9/iXuYYP8t4Fv1SY6aMcP2utvloZB+cslGZ+VvLLe9JMXC+zikbs+fTz+w
+	m7fTrhn+6v7Wlm+Pj3MeWqX09tkVS5fQOFsU74dT/srdhXtNHZ5sLPZuHlv4NGI3AT50nu4Q8PIun
+	Izd7sPaRS4J/0DFQ4O7NK0Yw5UHq646Gg58szhSuBXEso6OuE/9G/fFuxK63O8fpFI0WLfcwcE3sE
+	hZMWt4oQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCPN-0000000Fn21-2l8f;
-	Thu, 03 Dec 2026 19:23:57 +0000
-Received: from mgamail.intel.com ([192.198.163.5])
+	id 1xZCdg-0000000Fq7x-0bOB;
+	Thu, 03 Dec 2026 19:38:44 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCPH-0000000FmxA-05s0
+	id 1xZCdf-0000000Fq79-0PjE
 	for linux-riscv@lists.infradead.org;
-	Thu, 03 Dec 2026 19:23:56 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796325831; x=1827861831;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=AejfyJahvgMwdtCNS5gyaNgfvosOu7l51Imabl9ZHDc=;
-  b=dyKeg9vGnDIcKPM8edv+Y2Z8yIub0QfZTcGsxT0fbUf35yXejZRHJugQ
-   BL+oRNw4zavnIeLIWquTd6ybGEEn9gr46mOXFFRWiIBVN47sDzeALhNni
-   Gerf3FybvlnJBBSfsQ5WQmAL6noEGwBIq3j5oTvdIjlod8k7uHyQ9XFDB
-   yp3ofpy8Hp0SmbJjTpyWhLgWk3BGefj6Ec75JmI8pO4JpkIMIeaHAdnKM
-   T3MBKCccnHuoSSn46qZGlju3A+ozecD9IQ6sGmk53aV5dcnDZPJEE1ZIU
-   BNqjZnpbDha8ThvisDqPshs4SyKNpqIpyLxi8hXajJH46kuaRq0eMpqJS
-   g==;
-X-CSE-ConnectionGUID: f+WqCo5WR9axEnK07HwKRA==
-X-CSE-MsgGUID: 5KiscuFZSNmI1h4djcSJcg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="32043"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="32043"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 11:23:51 -0800
-X-CSE-ConnectionGUID: eN+MD+wLSJSGNaZqkQLePw==
-X-CSE-MsgGUID: ASQe9BD3TGG+J4pQ7F95LA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14203731"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 11:23:50 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 11:23:49 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 11:23:49 -0800
-Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.38) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 11:23:49 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MErPU9kEtxCoKp3tIbQafy3JCymmPRhbasO7jOPoDAnXo7TwMFC/WhbJYXxGjysJeh7peKzpYEBCzOAWW9qiP+3ZdjXLlQsGhdqpdM9Ulk6wOB/zHdwy/FtmKaKlU0VF4yi+rjWzrcUI99AdJ/+65ZxH1iIKCOvQ38hHr+uYvKQ28sxrmWXs0ufMed6nIa4//sxhx/An9rlFZnj7RvTMzHyH1DZVjWT3SEuCiwoooHP+saToUXpELuJnGX0dKsxxwLuQ8N49r7BzdlL1Ylj0/LcgYtB19YaLPdm0kvyTlytC3SNBDtEM6KrvIMPrtr1v1jt9rkQ6J3YESuq57wO7JA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MaO0dyFV7IiR3LM7bbcCphU/pTGydPH9+LAXxwLJhsE=;
- b=JsJHHtQIeNMJoNR+OVOPYep5B0h2yksFVdMW2NmdxdcGmGL1RmaN+FR3S8dm+qVoczmpkprL7ue1N15kHMGURZJSO0Sjg1lcbEtBkDxNDb85AIyP71Iene1yDyJ9nE5YiIp/YMupzO+RZGgloEZgsdZo3a6YNMLT8zhTJN3EfgtCIPCtyfj+BuBpLfsLoDfCpDQIyLGIUIUH773jXWqeX+OsLAOPXMKQMXXGG85GVkKaLNqDA0wSyYpzf2lvCEjQBk4FtUp7xwsyz2XuJci2sIf9vfNu0fFw0EatuiCe6N/fA4xxtDIy1FMBda1KzQdwkezCNTWsr1t2ZvqWxaCVmg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
- by SA3PR11MB131926.namprd11.prod.outlook.com (2603:10b6:806:595::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 19:23:47 +0000
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456%2]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 19:23:46 +0000
-Message-ID: <e043781e-0773-484c-acc3-69358e995f4b@intel.com>
-Date: Thu, 3 Dec 2026 21:23:40 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 8/8] mmc: sdhci-of-k1: Implement SD clock gating
- for voltage switch
-To: Yixun Lan <dlan@kernel.org>, Ulf Hansson <ulfh@kernel.org>
-References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
- <20261201-07-k3-sdhci-fix-v2-8-6645f4fe6eb1@kernel.org>
-Content-Language: en-US
-From: Adrian Hunter <adrian.hunter@intel.com>
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
- 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
- Domiciled in Helsinki
-In-Reply-To: <20261201-07-k3-sdhci-fix-v2-8-6645f4fe6eb1@kernel.org>
-X-ClientProxiedBy: DUZP191CA0026.EURP191.PROD.OUTLOOK.COM
- (2603:10a6:10:4f8::7) To IA1PR11MB7198.namprd11.prod.outlook.com
- (2603:10b6:208:419::15)
+	Thu, 03 Dec 2026 19:38:43 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 087E845524;
+	Thu,  3 Dec 2026 19:38:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C87F41F000C2;
+	Thu,  3 Dec 2026 19:38:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796326721;
+	bh=zv257IPbkYR1npbl2Me+/aomY/ltM+uewjNlpTgscQI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Be0CX6t1cLn6GcNXp1M/EmnBuRWDY1c6PnRnf5sx4zXb//r4ZEcHrrdWV5XqGF796
+	 5XWIk6exxNth+Njy8gnirzgdrlKfg6n2LmNIksgtwRFQbpellQpHS4CnoMmGlBm0Se
+	 3GGUsnzvaA8yPsPYGzqmnMYkkSRlX3PlAM6cbc/5RDMAA6iVwQ5g3iScYWLW9G0BhA
+	 f6YjL5yTpQoWDkTR/f3Yhc/q1ZQ4kC5/2u7VpsAMPDJmkIMNuEdxYgA2PNFLD6E8GS
+	 RhngwKQvUpStdgjpw1nhRDDWuqd8UWVFOGgKUHbi+bmNA/y61Elv2jCY8GL21LYvLS
+	 q3o+RaLeatjYg==
+Date: Thu, 3 Dec 2026 11:38:40 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
+Subject: Re: [PATCH v13 1/5] riscv_cbqri: Add capacity controller core
+Message-ID: <axHFQP0br3RLk8-2@thelio>
+References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
+ <20261203-dfustini-atl-sc-cbqri-dt-v13-1-eaa688b1624c@kernel.org>
+ <sashiko-outbox-247531@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|SA3PR11MB131926:EE_
-X-MS-Office365-Filtering-Correlation-Id: c5ae61fc-4d02-496a-4d7e-08df5172f380
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|56012099006|261026121527099003|261102123227099003|10067099003|261021121427099003|261021123027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: qbbK3ihtUJu+9sg8j589zcpQD3HqGRsc75qWkYc7dQDq/tdykQUJeQb4hT/1+FAKoZ7NojrEY+DCVqDjfnDvFtPVNUOfgPHxFbdrXF305FpJ7Rlr3w6rcYIaZaPEeglG7nPfopcIiriOX25xCdbtsv6mWBUMmV/2K552ymQbjwYCmC4w1RG7gDCzmNuxHGZ7Y0RjT7jB3o2lZ3Dv5hl369EMZMjOR2q2PjTO65vC5GM3xQUiEjRcfI3XoiK2ifwxv/316NS+SSG4RVrS9kgk7w+Jq4d+JGCdLO300xQ/rqzoBpQZsYEVfEfR37epLI50pRJQYupHB7mjxLzcAS7S9hw1J1syw3bvs9GSQpRTHdBkJKlQZn1z+ACMgAa0Xz4491ZIz7jm0Ih3jO7PkCG/SzA7ZJXGeuRavH3e79321F7xwPWoVMJ+CpfVReQnnTx7v40gZ7bFeTz/769AatKoxJnGfBqgQPuLT2UlwylmKxZFF3m5BRGPz+j81orouXx7svYkSDXFU3pe1DvUB644FxV2EoHaDYeruhk6514RXHBCKp4Yg71tQnquDKovhiWNQHbxKQzq2VL2JJfb53fwqFKG1EildeMSrbK7chWLUedyBtC+JciLNyO4dNydST88k/6lFQm2KmnKYU6Spl4au3wJhwoSkBS4ajw6mqGc380=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261026121527099003)(261102123227099003)(10067099003)(261021121427099003)(261021123027099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dzZKaFpndWlVcUdnb3ZJZjVUVmREeEk0YmQ0c2ZvWTA1L1BTa0NyaGVPditR?=
- =?utf-8?B?WXJQRGlFOEhvSllRMFplbm5JckVCTnI4Mi9CTElxUFRYQW9DN0FjdHVzQWcz?=
- =?utf-8?B?alFXbnZybkFJUC9NMGxGaGtBN21LdHoyZnpsd3IydjdHN0NnbXFHVSt2dGJ3?=
- =?utf-8?B?YzM1dGxYVEgxaE56WUNBYWRlV0hraXRHK1hjT0VoVER6b1hRY2svLzlHazBD?=
- =?utf-8?B?YzFOSjNNSExDdHZIY2FBc0FzVlhJb1p0V2VPbEluNjdMK2JRNkRMYXlMaEx0?=
- =?utf-8?B?Tm05TG5NQ0xzTDljWnExQXN1SnRzYTNJb3VNK1dINU9HUEkrc09scVYzR24x?=
- =?utf-8?B?Y2ZLbld4ajMrT3kwVU10K3BCZTgrMXF2bjlPWTh0SWVDZGthYUhTUDhnZ0ZK?=
- =?utf-8?B?N3dSZzZxM0JKSi9aRzRmM3ZHRnp3cVRPQXd1NEp5WWhFUjI4eExWbCtNaFFW?=
- =?utf-8?B?NlYycVBGelUrblFDOWxSc2ZZeFF3Y3VtM3IwdVpYeUZLVTMrd2NNWFJ3OGhW?=
- =?utf-8?B?SHdmZWNRdDBrbGpuRmRRYTY0ZDkvZTBzelJGdTZ6SW5jSm5NdHhUVU1QVzBH?=
- =?utf-8?B?YlBmejVyM2hEWnI3a0drMHBrNnppSy9UYXZ1RS9ZMEp6L2t6WVpycFZ5USsr?=
- =?utf-8?B?TS9lK25JZ3k0Q1FzdGNGY1IvazNzM0c4ZkU0TlgwN3NBK2ROUHdiaVBodG9w?=
- =?utf-8?B?Yk9vYUJ0RllBR1RQUk55WEFlOHhNZlY1M3I0K3RzaDM1NU92Q1FSZ3BDL3hX?=
- =?utf-8?B?VEVmWnpKUTNERWNPaDYvYnRCQ2RvS0xJZ01vUjErSW9sZ0kwV3E1WDgySlF6?=
- =?utf-8?B?bWFNa0JDckNNWWg0MnkxUVY3dHkydzUrdDA0OURDdWZRckw3UCs0NGgyZXVO?=
- =?utf-8?B?WGNwa0V0Q1J3Ui9MMkxmcklwM1RDUE9RVHd4bS90dVJNMU1uVFJra2RFdGEw?=
- =?utf-8?B?MDQ0SUFVQUwyVDl1VktlOHRMbU91STBhTjRZSWMrWHlQT1IydmEwcDF3b1RE?=
- =?utf-8?B?SUxrQUFxbE1JYkdzZmNqU3pVc1NVUEkwNGZNY002NnNZTWtRTzY1bXhLYjlN?=
- =?utf-8?B?VS85cFRoSlpCcW4xYldRT2hhbXliVk1NYWtCWkkyNHpaNi9Cdnh1d0dpck5L?=
- =?utf-8?B?VUlMT1h3YWJBZjRCdnZMZG9OUlRmajNPckNHTnV5UHp4dDBOaFVDaUF6ak0z?=
- =?utf-8?B?Y210YmhOQy9QU1hLSkkvU0h0dUJMUXphTmtnS0RMNFFXcWRhK25tZy9keXpP?=
- =?utf-8?B?c09LYW1KSGhKc1dndkMwQll3L2RLVmhsdThZckNocjRXdDVSYWVNcnl1VSs4?=
- =?utf-8?B?R0VuT3RNRUViWU5qYUgwMFhUR1c2SHNGNzdNNXNxdi8vWVZEYWNJbEVWbTRY?=
- =?utf-8?B?d2gzdnQwNWlvSVZnekpqS0laaW1xRFpYdVJYUEpUYmFXVy9MQmxOVG1ZY1RG?=
- =?utf-8?B?cGNMRytmaTFKQ2t0U3Q2aG1yRVpqZ3BoZzN3NEN3S0lNWkMrUE42SFBsUTdn?=
- =?utf-8?B?aWRna1BkMjFzMVYxTW41M1ZPc1VFenFxeWhDS3FDUFhYZUZReXFxWTVDTVhF?=
- =?utf-8?B?K1dPTzdBZ0RYT2JiQWZuemZMNFB6YVR4THI1OURtS1NQNzNLbWtuYnNuNjc3?=
- =?utf-8?B?SUgxRlFtMkxWTEtmQ1NUOGhqSE9ocjlDTWVGbERDOC9JSDFwZGsrV1lYeHA4?=
- =?utf-8?B?TUloWDg0aUFBK284cGlYeEhyeU0vY2g5MDljdzFXYzlWMHdTcHhvNTV2dEFI?=
- =?utf-8?B?dUNVTXY2MHJxYVFBVXM5UFY1YVUrRTBrVW8yZjJucy9ybS9jR2N4NnJaUWls?=
- =?utf-8?B?MzFtMWkwWi83QmErK041QUF3WHVNTkxvQm16V05Eb0xKU2pKMUd4a0FYaFV1?=
- =?utf-8?B?T1hqMjhBOEVjSlJ1Y0tjS0E5S0EzUzF6WVYrZERYbkszRjcvZlVlcGVOUFpJ?=
- =?utf-8?B?ZGpxL2JlWHZDUktHRVpEdStyNkZSa0ZMUlpPMnpxK3VheEJBbWIwNlpIMkhP?=
- =?utf-8?B?RlM2aHBwU2laUEk2azJzV296QmZLK2FpQURhN3Z5akdzTkZiNHlpTEZIb3I5?=
- =?utf-8?B?L0xvYnRsMVBhT3o3bU9OclhTM2RkYis3YUpWTUZoVVFZcGVuWS9yRGMvWGpi?=
- =?utf-8?B?dnYxRG1ZQ1poOUwyQW9PUE9KaE5nYlFldnAvMUtseFVUbVJGNXVoRTI4SXlS?=
- =?utf-8?B?VlFpY2ZocWozQW9hTzBTV3RNaUg2cEd4dmh6bGdLbm1OVWhaZkdFT3VaUFFs?=
- =?utf-8?B?VC9YaHlRSE16Q2lRa3BQemFnSk9TaXU4M1BYYXV2clJDOXQxZ3lPNjVpQUll?=
- =?utf-8?B?a3VHUnM0YWFtS25xT3JUVkloSmgwTmEvYWkxcmE4dnkrbmNUZDdQZGVNK04w?=
- =?utf-8?Q?SLNxDY8iDgtMyV0M=3D?=
-X-Exchange-RoutingPolicyChecked: exNOSFPIy4Ai9NF6M5t3hGVGgGGgfBUiZE/z9jxseBv90aQ66NYFm5mwrcZ8kth8rn2D96ZwtuiZYYl+gGHU39U85rLq4LhkMXrp0hJInLq0tEO1g3d0xMRk5EDb/JBh4uex071w+m5hevKnaMjgwerjRvPk1OFQEmVsNYkcrATxseHrM65wwqRF3gKmgde8ST67m3BPFIQqFJ5zA94roAPrlfW2xYH2BpCi+b+7jteJA5pIZ76RADSoSgEAj9OdcCTo+3pAoTh08mGWtGhXP3a3ph9T1cXcrqlIpee3vwta0Aw+OYDaAVJZ/W5FLZjWmzMAuvrYtxjObM6rN9KKcw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: c5ae61fc-4d02-496a-4d7e-08df5172f380
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 19:23:46.7886
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ++S415mQKx8NNKEx3PyYK0TS6p1HyA5DRfSFPbFjrNitHsJNMqzvTaTMtqh1qPd6AMVG43zSCsI0LhqLVrTETw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB131926
-X-OriginatorOrg: intel.com
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_112351_103600_9ED17940 
-X-CRM114-Status: GOOD (  25.83  )
-X-Spam-Score: -2.3 (--)
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-247531@kernel.org>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -182,151 +66,122 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Cc: Trevor Gamblin <tgamblin@baylibre.com>, Hung-Chun Tseng <alan.tseng.cs@gmail.com>, linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, Vincent
- Legoll <legoll@online.fr>, Long Wan <long.wan@linux.spacemit.com>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, Iker Pedrosa <ikerpedrosam@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 01/12/2026 12:54, Yixun Lan wrote:
-> From: Long Wan <long.wan@linux.spacemit.com>
+On Thu, Dec 03, 2026 at 10:14:14AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] riscv_cbqri: incomplete AT-mirror verification in
+>   cbqri_apply_cache_config()
+> --
 > 
-> reset() permanently set OVRRD_CLK_OEN and FORCE_CLK_ON for SD/SDIO hosts
-> and never cleared them, so the SD clock was forced on for the lifetime of
-> the controller and hardware auto gating never took effect.
+> commit a00d96c0d30cb11391c930e3a47a96f149912607
+> Author: Drew Fustini <fustini@kernel.org>
 > 
-> These bits are only needed during the CMD11 1.8V voltage switch, where
-> the clock has to keep running so DAT[3:0] can be sampled after the
-> switch. Add a set_clk_gate() helper, force the clock on from set_clock()
-> when CMD11 is in flight, and restore auto gating from card_busy() once
-> the switch completes.
+> riscv_cbqri: Add capacity controller core
 > 
-> card_busy() is registered for all card types since the CMD11 sequence is
-> an SD/SDIO path and the DAT[0] level check is generic.
-
-That is a bit of a misuse of ->set_clock() and ->card_busy()
-
-spacemit_sdhci_start_signal_voltage_switch() seems like a better place to
-turn off auto-clock-gating, and set a new flag in struct spacemit_sdhci_host
-so the driver knows it needs to turn it back on.
-
-I'd suggest implementing ->request_done() and re-enable it there based
-on the new flag.
-
-That way there is no need to look at SDHCI_COMMAND.
-
+> This commit adds the core driver for RISC-V CBQRI capacity controllers,
+> including capability probing and MMIO operations to program and read back
+> per-RCID capacity block masks.
 > 
-> Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
-> Signed-off-by: Yixun Lan <dlan@kernel.org>
-> ---
->  drivers/mmc/host/sdhci-of-k1.c | 49 ++++++++++++++++++++++++++++++++++++++----
->  1 file changed, 45 insertions(+), 4 deletions(-)
+> > diff --git a/drivers/resctrl/cbqri_devices.c b/drivers/resctrl/cbqri_devices.c
+> > new file mode 100644
+> > index 0000000000000..d6c2e08a5546d
+> > --- /dev/null
+> > +++ b/drivers/resctrl/cbqri_devices.c
 > 
-> diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-> index 9f15cc6a4a8c..e99e972f006b 100644
-> --- a/drivers/mmc/host/sdhci-of-k1.c
-> +++ b/drivers/mmc/host/sdhci-of-k1.c
-> @@ -12,6 +12,7 @@
->  #include <linux/mmc/card.h>
->  #include <linux/mmc/host.h>
->  #include <linux/mmc/mmc.h>
-> +#include <linux/mmc/sd.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
->  #include <linux/of_device.h>
-> @@ -163,6 +164,16 @@ static void spacemit_sdhci_prepare_tuning(struct sdhci_host *host)
->  		spacemit_sdhci_setbits(host, SDHC_HS200_USE_RFIFO, SPACEMIT_SDHC_PHY_FUNC_REG);
->  }
->  
-> +static void spacemit_sdhci_set_clk_gate(struct sdhci_host *host, unsigned int auto_gate)
-> +{
-> +	if (auto_gate)
-> +		spacemit_sdhci_clrbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
-> +				       SPACEMIT_SDHC_OP_EXT_REG);
-> +	else
-> +		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
-> +				       SPACEMIT_SDHC_OP_EXT_REG);
-> +}
-> +
->  static void spacemit_sdhci_reset(struct sdhci_host *host, u8 mask)
->  {
->  	sdhci_reset(host, mask);
-> @@ -173,9 +184,6 @@ static void spacemit_sdhci_reset(struct sdhci_host *host, u8 mask)
->  	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
->  		/* SD/SDIO: bypass PHY, use TX internal clock */
->  		spacemit_sdhci_setbits(host, SDHC_TX_INT_CLK_SEL, SPACEMIT_SDHC_TX_CFG_REG);
-> -
-> -		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
-> -				       SPACEMIT_SDHC_OP_EXT_REG);
->  	} else {
->  		/* eMMC: use PHY function mode */
->  		spacemit_sdhci_setbits(host, SDHC_PHY_FUNC_EN | SDHC_PHY_PLL_LOCK,
-> @@ -212,6 +220,20 @@ static void spacemit_sdhci_set_clock(struct sdhci_host *host, unsigned int clock
->  		spacemit_sdhci_clrbits(host, SDHC_TX_INT_CLK_SEL, SPACEMIT_SDHC_TX_CFG_REG);
->  
->  	sdhci_set_clock(host, clock);
-> +
-> +	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
-> +		/*
-> +		 * During CMD11 voltage switch to 1.8V, temporarily force the
-> +		 * clock on to ensure DAT[3:0] can be sampled correctly after
-> +		 * the switch. Auto gating is restored in card_busy() once the
-> +		 * switch completes.
-> +		 */
-> +		if ((SDHCI_GET_CMD(sdhci_readw(host, SDHCI_COMMAND)) == SD_SWITCH_VOLTAGE) &&
-> +		    host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_180) {
-> +			if (clock)
-> +				spacemit_sdhci_set_clk_gate(host, 0);
-> +		}
-> +	}
->  };
->  
->  static void spacemit_sdhci_phy_dll_init(struct sdhci_host *host)
-> @@ -497,6 +519,23 @@ static inline void spacemit_sdhci_get_pins(struct device *dev,
->  		sdhst->pinctrl_default, sdhst->pinctrl_uhs);
->  }
->  
-> +static int spacemit_sdhci_card_busy(struct mmc_host *mmc)
-> +{
-> +	struct sdhci_host *host = mmc_priv(mmc);
-> +	u32 present_state;
-> +
-> +	present_state = sdhci_readl(host, SDHCI_PRESENT_STATE);
-> +
-> +	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
-> +		if ((SDHCI_GET_CMD(sdhci_readw(host, SDHCI_COMMAND)) == SD_SWITCH_VOLTAGE) &&
-> +		    host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_180)
-> +			/* Recover auto clock after voltage switch */
-> +			spacemit_sdhci_set_clk_gate(host, 1);
-> +	}
-> +
-> +	return !(present_state & SDHCI_DATA_0_LVL_MASK);
-> +}
-> +
->  static const struct sdhci_ops spacemit_sdhci_ops = {
->  	.get_max_clock		= spacemit_sdhci_clk_get_max_clock,
->  	.reset			= spacemit_sdhci_reset,
-> @@ -561,8 +600,10 @@ static int spacemit_sdhci_probe(struct platform_device *pdev)
->  
->  	sdhci_get_of_property(pdev);
->  
-> +	mops = &host->mmc_host_ops;
-> +	mops->card_busy = spacemit_sdhci_card_busy;
-> +
->  	if (!(host->mmc->caps2 & MMC_CAP2_NO_MMC)) {
-> -		mops = &host->mmc_host_ops;
->  		mops->hs400_prepare_ddr	= spacemit_sdhci_pre_select_hs400;
->  		mops->hs400_complete	= spacemit_sdhci_post_select_hs400;
->  		mops->hs400_downgrade	= spacemit_sdhci_pre_hs400_to_hs200;
+> [ ... ]
 > 
+> > +int cbqri_apply_cache_config(struct cbqri_controller *ctrl, u32 closid,
+> > +			     const struct cbqri_cc_config *cfg)
+> > +{
+> 
+> [ ... ]
+> 
+> > +	/* Capacity config limit operation for the AT half implied by cfg->at */
+> > +	err = cbqri_cc_alloc_op(ctrl, CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
+> > +				closid, cfg->at, cfg->cbm);
+> > +	if (err < 0)
+> > +		return err;
+> > +
+> > +	/*
+> > +	 * CDP-off mirror: on AT-capable controllers, also program the
+> > +	 * other AT half with the same mask so the two halves stay in sync.
+> > +	 */
+> > +	if (need_at_mirror) {
+> > +		u32 other = (cfg->at == CBQRI_CONTROL_REGISTERS_AT_CODE) ?
+> > +			    CBQRI_CONTROL_REGISTERS_AT_DATA :
+> > +			    CBQRI_CONTROL_REGISTERS_AT_CODE;
+> > +
+> > +		err = cbqri_cc_alloc_op(ctrl,
+> > +					CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
+> > +					closid, other, cfg->cbm);
+> > +		if (err < 0) {
+> > +			int rerr;
+> > +
+> > +			/*
+> > +			 * Best-effort revert of the cfg->at half so the two
+> > +			 * halves stay in sync. A schemata read sees only one
+> > +			 * half, so silent divergence would otherwise report
+> > +			 * the new value as if the write had succeeded.
+> > +			 */
+> > +			rerr = cbqri_cc_alloc_op(ctrl,
+> > +						 CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
+> > +						 closid, cfg->at, saved_cbm);
+> > +			if (rerr < 0)
+> > +				pr_err_ratelimited("AT-mirror revert failed (err=%d), AT halves diverged\n",
+> > +						   rerr);
+> > +			return err;
+> > +		}
+> > +	}
+> > +
+> > +	/* Read the limit back to verify the block mask landed */
+> > +	err = cbqri_cc_alloc_op(ctrl, CBQRI_CC_ALLOC_CTL_OP_READ_LIMIT,
+> > +				closid, cfg->at, 0);
+> > +	if (err < 0)
+> > +		return err;
+> > +
+> > +	/*
+> > +	 * Read the capacity block mask and narrow to u32 to match resctrl's CBM
+> > +	 * width. cbqri_probe_cc() rejects ncblks > 32 so the upper bits are
+> > +	 * reserved zero.
+> > +	 */
+> > +	reg = cbqri_readq(ctrl->base + CBQRI_CC_BLOCK_MASK_OFF);
+> > +	if (lower_32_bits(reg) != cfg->cbm) {
+> > +		pr_err_ratelimited("CBM verify mismatch (reg=%llx != cbm=%llx)\n",
+> > +				   reg, cfg->cbm);
+> > +		err = -EIO;
+> > +	}
+> 
+> [Severity: Low]
+> Can the two AT halves still diverge when need_at_mirror is true?
+> 
+> The post-write CBQRI_CC_ALLOC_CTL_OP_READ_LIMIT check only reads back
+> cfg->at, so a silent failure to apply cfg->cbm on the mirrored other
+> half goes undetected and cbqri_apply_cache_config() returns 0.
+> 
+> In addition, because cfg->at is verified after other has already been
+> written, a readback error or mismatch on cfg->at returns -EIO without
+> reverting other to saved_cbm.
+> 
+> Verifying cfg->at before programming other, and then verifying other
+> while reverting cfg->at to saved_cbm on either error or mismatch, would
+> keep both halves checked and consistent.
 
+This is not a problem. Both CONFIG_LIMIT operations check the status
+that the controller reports, and a failed mirror write already puts the
+first half back. The read back only catches a controller that reports
+success without applying the mask.
+
+Drew
 
 _______________________________________________
 linux-riscv mailing list
