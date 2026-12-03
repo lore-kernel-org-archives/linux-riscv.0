@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9CFD606A6A4
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:21:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EAF606A688
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:21:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZlQEyreL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=g4Gm1EBt;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=jv/HYwNF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kspocxfN;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=eSDTH5ca
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,59 +14,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uOSHNfn+uyl6FWVurCeWlRJteEXrHMtmxk3ynbEI4mg=; b=ZlQEyreL8niVXVPAIJisAk8R0J
-	mOByg0T6UKu37s3epSRn2LpI4KHSyzwlQeX6TdujOZv8j7TqwZS8yzhrJJONpkD417T+OCFg/kGXQ
-	GSAtmzzr8YolM2yvKCwByk5QzEq4DBAumkC7FIt+o1k4pOmwohr6+hxFExMZrVkQ19PjrGX/JiSUx
-	vP2/2STCGa7tHOyNNMizAQ0z3sOp7p0/acN3H4+8mZbSDmBdNaCrzr+eO5iL7KpwoAYdtuHRDwNGc
-	XonHkwX0QbSe9uIhjrqsmjusOUIUBBXjvfxPW6uUDwHlkOMV3z5iWd+9KRo9D91Cdjm1XwWqqLC1Z
-	ucAwiyjQ==;
+	bh=pcasKxGYIF3fOhOu17ifj8TahbW/nYIVo60dbAX7OpU=; b=kspocxfNtGXj7erbtysHhe9ISG
+	QCBKyyrmUddx55fH5yB7svJXOe+OHGjwzDJWfFejpsy6tbUebTi6OBiJrMCi3E2iDd+Vi5N8V46E7
+	uFXCaewTtqg/2cur2gdnJPnLZW+JKk3hKlMNsXpkJD3YTOxev5tg1nueWr+kUqIJgCSdViUNdmwCi
+	B4DKK2Mf5vqBvhsqmLKmgw5PZ81rk6Yc9rCeRzWhb+/r5okbtjQy+V0BbtwllUJx+dJs0+sLxGeYS
+	vW+Cwl0VC63hpv6GriH2IPuTcWrMHuK8R5fxOItQrYJ8HDi+tr2uFBdd6qwUP8iAXYJK3+C3klv5c
+	JkkrM36w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCN3-0000000FlGO-1t2i;
-	Thu, 03 Dec 2026 19:21:33 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCN1-0000000FlF8-0emP;
-	Thu, 03 Dec 2026 19:21:31 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=KyfLNcBzjQXWBltiOCSaV4jaWvWtnUENkdJlFSM1kUI=; b=g4Gm1EBtZLIaXRHBqjFu12GUjh
-	xk96c0LVUvyo6XX5seZQ2znI/FWEtDtpmUOYNCI4Pxzie3mjId3uDHlwdN9GZrDpwJ7B2yhbFdN4D
-	tA6EtVGqU/AIxQc4ilv4cdGFjvPaHZTtOlYq2Jy1Ygt6KoONMWpUk3Hw0GMAmJh1WLzOaH1CYV311
-	LrJiPetPlT0w5QKIZaU4NNdVhCI6natyBIGDq0vgXjM8Jb08p/mPklVmOqMXT/P4VNi59zB3XeMV2
-	5N+WAlXNqp/JrmtDkN2qslcvc3BMtR9b71LFVUTgDwJCQ996tLnHFnAhfQFAaGWFUYfN0Zh5MKqcE
-	fh/SN9wQ==;
+	id 1xZCMx-0000000FlCs-1D8F;
+	Thu, 03 Dec 2026 19:21:27 +0000
 Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCMx-0000000DbZt-2wGC;
-	Thu, 03 Dec 2026 19:21:29 +0000
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZCMl-0000000FlAa-3Cks;
+	Thu, 03 Dec 2026 19:21:25 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=KyfLNcBzjQXWBltiOCSaV4jaWvWtnUENkdJlFSM1kUI=; t=1796325687; x=1797189687; 
-	b=jv/HYwNFp9TKW88yZj4hPT37aMry9yF6cyJy2JjhharaGqq+aNfn1l5Jt4JxJWpfGSU966JiIFr
-	+QS+gQGquMZd4BMXQVH1Z3QyiQVFKGtHS8Qg9Dllb4dRy+GLxX2lMEJI+CAqox6O7k+kuvJx7zl86
-	cHbua/+BfYxmAUYwc+a/EkytShreajJXtnj8ltY+sc6eEI/jvioytUOoTNhn+ePev2N2KQXjbICoM
-	CopD9zGL7zIJ0/Rb8/F3EiEYIWLQKoko2djfu1niODKf1nvPgHtmjbw/ld2kWXcfkEXZWGC0Cfxgo
-	PpgeEMulXnn9xd83f/kEjQzjv/I/4P4fCAzA==;
+	bh=SHemnnCCl5iFtDCdWYLDoeb3peGnISZYStyhwpVcYTE=; t=1796325675; x=1797189675; 
+	b=eSDTH5caWmWyvdlkIZLDpNOapqEjRVfDCAYJA7kh+SVqk6+fghN9ky3rBhzqGOJSrm6FRA2E61U
+	hqbsvPUc9IDnG86XbsuT+ViQufyGKHxrc1HhiqY1iBFrUs1Zucmi9CMBibzVXsw7GGpyikp6EMOsT
+	oIC+bg9WhrRKkfBqGTa0LuAuxMhomEbFV0atRhtkV5AH+0FPAMb7W0MPmYfPaM6/shklf2PnTmu5c
+	kEb3Hu3+Op7t5BTYYcWNlE6ypX/B8na5H/UBabJyv9AfjcwZ9Oafp56R2xuqxSv+IxPZekzS1Uw+y
+	+JAxs0JUEu/S2SL8S3SoMyJ1j3ZFgKKS4Stg==;
 Received: from [49.207.236.52] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCMl-0028Iw-SZ;
-	Thu, 03 Dec 2026 14:21:16 -0500
+	id 1xZCMT-0028Iw-NO;
+	Thu, 03 Dec 2026 14:20:57 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:46 +0530
-Subject: [PATCH 14/14] cpuidle/s390, cpu/hotplug: Update teardown callback
- to match its hotplug state
+Date: Fri, 04 Dec 2026 00:46:45 +0530
+Subject: [PATCH 13/14] csky, cpu/hotplug: Update name & callbacks to match
+ their hotplug state
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-fix-cpuhp-state-names-v1-14-32e62361ce1d@csail.mit.edu>
+Message-Id: <20261204-fix-cpuhp-state-names-v1-13-32e62361ce1d@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -129,9 +114,9 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_192127_908867_2B68FC9E 
-X-CRM114-Status: GOOD (  14.22  )
-X-Spam-Score: -0.0 (/)
+X-CRM114-CacheID: sfid-20261203_112124_532831_2FCCB78A 
+X-CRM114-Status: GOOD (  14.43  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,44 +136,64 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The s390 cpuidle teardown callback is registered at CPUHP_AP_ONLINE_DYN,
-which belongs to the ONLINE section. However, its dead suffix suggests
-that it runs in the PREPARE section on a control CPU, rather than in the
-ONLINE section on the hotplugged CPU.
+The C-SKY PMU callbacks are registered at CPUHP_AP_PERF_CSKY_ONLINE, but
+their callback function names include "starting" and "dying". This is
+misleading because they suggest the earlier, interrupts-disabled
+STARTING section, and not the ONLINE section where these callbacks
+actually run.
 
-Rename s390_cpuidle_cpu_dead() to s390_cpuidle_cpu_offline() to match
-the section where it runs.
+Rename csky_pmu_starting_cpu() to csky_pmu_cpu_online() and
+csky_pmu_dying_cpu() to csky_pmu_cpu_offline(), to match the states that
+they are associated with.
 
-No functional change intended.
+Also, the state is named "AP_PERF_ONLINE", which is confusing, because
+there is another state that is actually CPUHP_AP_PERF_ONLINE, which maps
+to "perf:online". So, rename the C-SKY PMU state to "perf/csky:online"
+following the naming convention documented in
+Documentation/core-api/cpu_hotplug.rst.
 
-Fixes: 01c162e27a05 ("s390/idle: Introduce cpuidle for s390")
+No functional change intended, except for the update to the name string,
+which gets reflected in sysfs output and instrumentation.
+
+Fixes: f622fbf20596 ("csky: Add pmu interrupt support")
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/cpuidle/cpuidle-s390.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/csky/kernel/perf_event.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/cpuidle/cpuidle-s390.c b/drivers/cpuidle/cpuidle-s390.c
-index 1d02a77ebce0..c07a42a7362d 100644
---- a/drivers/cpuidle/cpuidle-s390.c
-+++ b/drivers/cpuidle/cpuidle-s390.c
-@@ -55,7 +55,7 @@ static int s390_cpuidle_cpu_online(unsigned int cpu)
- 	return rc;
+diff --git a/arch/csky/kernel/perf_event.c b/arch/csky/kernel/perf_event.c
+index e0a36acd265b..1f786534832a 100644
+--- a/arch/csky/kernel/perf_event.c
++++ b/arch/csky/kernel/perf_event.c
+@@ -1277,13 +1277,13 @@ int init_hw_perf_events(void)
+ 	return 0;
  }
  
--static int s390_cpuidle_cpu_dead(unsigned int cpu)
-+static int s390_cpuidle_cpu_offline(unsigned int cpu)
+-static int csky_pmu_starting_cpu(unsigned int cpu)
++static int csky_pmu_cpu_online(unsigned int cpu)
  {
- 	struct cpuidle_device *dev = &per_cpu(cpuidle_dev, cpu);
+ 	enable_percpu_irq(csky_pmu_irq, 0);
+ 	return 0;
+ }
  
-@@ -104,7 +104,7 @@ static int __init s390_cpuidle_init(void)
- 	rc = cpuhp_setup_state_nocalls(CPUHP_AP_ONLINE_DYN,
- 				       "cpuidle/s390:online",
- 				       s390_cpuidle_cpu_online,
--				       s390_cpuidle_cpu_dead);
-+				       s390_cpuidle_cpu_offline);
- 	if (rc < 0) {
- 		cpuidle_unregister(&s390_cpuidle_driver);
- 		pr_err("Failed to allocate hotplug state: cpuidle/s390:online\n");
+-static int csky_pmu_dying_cpu(unsigned int cpu)
++static int csky_pmu_cpu_offline(unsigned int cpu)
+ {
+ 	disable_percpu_irq(csky_pmu_irq);
+ 	return 0;
+@@ -1318,9 +1318,9 @@ int csky_pmu_device_probe(struct platform_device *pdev,
+ 		pr_notice("[perf] PMU request irq fail!\n");
+ 	}
+ 
+-	ret = cpuhp_setup_state(CPUHP_AP_PERF_CSKY_ONLINE, "AP_PERF_ONLINE",
+-				csky_pmu_starting_cpu,
+-				csky_pmu_dying_cpu);
++	ret = cpuhp_setup_state(CPUHP_AP_PERF_CSKY_ONLINE, "perf/csky:online",
++				csky_pmu_cpu_online,
++				csky_pmu_cpu_offline);
+ 	if (ret) {
+ 		csky_pmu_free_irq();
+ 		free_percpu(csky_pmu.hw_events);
 
 -- 
 2.43.0
