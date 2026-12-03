@@ -2,61 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FD31606A335
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D87606A32C
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 21:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tWaEI20Y;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be0CX6t1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rApkmq5y;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q3xlPRvM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=b5/W8lXmORw0XLx3MkMTZU2mQK8FgRnFm2HxqJqB/N8=; b=tWaEI20YY1bPWtU1pOw1tzrVTk
-	vfboAw2+Z481gEzflOW8Eh70bLV83YXWxbkHXpDxTSrMAfCQcHRdHhx5gh/fDmeOtoOy5+xgLFHHU
-	mlCRaQFx5iWVac+9wpa9/iXuYYP8t4Fv1SY6aMcP2utvloZB+cslGZ+VvLLe9JMXC+zikbs+fTz+w
-	m7fTrhn+6v7Wlm+Pj3MeWqX09tkVS5fQOFsU74dT/srdhXtNHZ5sLPZuHlv4NGI3AT50nu4Q8PIun
-	Izd7sPaRS4J/0DFQ4O7NK0Yw5UHq646Gg58szhSuBXEso6OuE/9G/fFuxK63O8fpFI0WLfcwcE3sE
-	hZMWt4oQ==;
+	bh=bA4oFjEt7E42vt276PiQaq78GDkWyD0jdW5wxCesjBU=; b=rApkmq5yABxvMCX+DzL2gKi7Ag
+	5SmzgVr53YXUkSpvlqX8VqfFE7ApTuzHcNBrSh6cXuPT4HpSWPN1RwaL3cOwvs+QXyxTj5XsbJRmg
+	wuPqHj5TQWNlfmORKjmke3nwbBboDhHP4XLBs181R5epTQ1EBdCUfMFwlo8PODnNO7+n5Gu2W/Det
+	rnoxB8lxQJNZkwmUzJFYMh2ryGB51JUSq5itep6vjFI4dxFcEaDZEUGNk5K2aLl84kcTjpJHonKMS
+	xUyYxbHDQ7VP+diKDXp9qCGZayhsMHklnx6Fy5bchRqdr9ycyQgTpVYt3umac9LLxkGWioN+YrD84
+	bFHOrxRw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCdg-0000000Fq7x-0bOB;
-	Thu, 03 Dec 2026 19:38:44 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZEF2-0000000G08y-2cSR;
+	Thu, 03 Dec 2026 21:21:24 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCdf-0000000Fq79-0PjE
+	id 1xZEEx-0000000G07d-3dXQ
 	for linux-riscv@lists.infradead.org;
-	Thu, 03 Dec 2026 19:38:43 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 087E845524;
-	Thu,  3 Dec 2026 19:38:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C87F41F000C2;
-	Thu,  3 Dec 2026 19:38:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796326721;
-	bh=zv257IPbkYR1npbl2Me+/aomY/ltM+uewjNlpTgscQI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Be0CX6t1cLn6GcNXp1M/EmnBuRWDY1c6PnRnf5sx4zXb//r4ZEcHrrdWV5XqGF796
-	 5XWIk6exxNth+Njy8gnirzgdrlKfg6n2LmNIksgtwRFQbpellQpHS4CnoMmGlBm0Se
-	 3GGUsnzvaA8yPsPYGzqmnMYkkSRlX3PlAM6cbc/5RDMAA6iVwQ5g3iScYWLW9G0BhA
-	 f6YjL5yTpQoWDkTR/f3Yhc/q1ZQ4kC5/2u7VpsAMPDJmkIMNuEdxYgA2PNFLD6E8GS
-	 RhngwKQvUpStdgjpw1nhRDDWuqd8UWVFOGgKUHbi+bmNA/y61Elv2jCY8GL21LYvLS
-	 q3o+RaLeatjYg==
-Date: Thu, 3 Dec 2026 11:38:40 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH v13 1/5] riscv_cbqri: Add capacity controller core
-Message-ID: <axHFQP0br3RLk8-2@thelio>
-References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
- <20261203-dfustini-atl-sc-cbqri-dt-v13-1-eaa688b1624c@kernel.org>
- <sashiko-outbox-247531@kernel.org>
+	Thu, 03 Dec 2026 21:21:21 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 787271A1926;
+	Thu,  3 Dec 2026 21:21:15 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2FAAA60767;
+	Thu,  3 Dec 2026 21:21:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 045DE11EA18E7;
+	Thu, 03 Dec 2026 22:20:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796332866; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=qN4tCiJahs4KDw4yaCEmaU7ocjCmQGQZ4KORP0ohgfM=;
+	b=q3xlPRvM4Fz2wVO9C7Mcvu7oJF9ymjNjHsy4qMEBJkM8NSvOM7a+nrv0tz+IaB+8rqiv2C
+	sjsdMrfd3RQxxMqESG01pstraqlac7IzufUURLioevwM6tjTsjtZkYFd5G//dCsLb54IQQ
+	zEVSuNgelKsQRpG4plIQw+fUjr0kFv+zFCuogk3e896ka4PNDtscUc3Oy3QjOfQJdk8Zzb
+	0wn6YePEm3BilLlnKq80hdiRc/0QZS+BS9+7ilKU0K5GOaA6je18ekBtQpFgHY+JBlKS8P
+	+02ko48axBbPVzsVE56BW3kKdnA+xihnrz4Zj41OK51nPrUSdPWN1qGiGl9CUg==
+Date: Thu, 3 Dec 2026 22:20:27 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek
+ <michal.simek@amd.com>, Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay
+ Shah <tanmay.shah@amd.com>, Tejas Patel <tejas.patel@xilinx.com>, Rajan
+ Vaja <rajan.vaja@xilinx.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Abhyuday Godhasara
+ <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, Heinrich Schuchardt
+ <heinrich.schuchardt@canonical.com>, Anup Patel <apatel@ventanamicro.com>,
+ Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
+ <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre
+ Torgue <alexandre.torgue@foss.st.com>, Chris Packham
+ <chris.packham@alliedtelesis.co.nz>, Markus Stockhausen
+ <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla
+ <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, "Rafael J.
+ Wysocki" <rafael@kernel.org>, Christian Loehle <christian.loehle@arm.com>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, Suzuki
+ K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, James
+ Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, Alexander
+ Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun
+ <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJu?=
+ =?UTF-8?B?IFTDtnBlbA==?= <bjorn@rivosinc.com>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
+ Sumit Garg <sumit.garg@kernel.org>, Etienne Carriere
+ <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian
+ Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han
+ <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger
+ <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer
+ Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, Prasanna Kumar T S
+ M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>,
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+Subject: Re: [PATCH 04/14] clocksource/drivers, hotplug: Update name &
+ callbacks to match their hotplug states
+Message-ID: <20261203222027.2f964fe6@bootlin.com>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+	<20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-247531@kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_132120_202203_51EEA2C6 
+X-CRM114-Status: GOOD (  15.72  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,124 +119,50 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 10:14:14AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] riscv_cbqri: incomplete AT-mirror verification in
->   cbqri_apply_cache_config()
-> --
-> 
-> commit a00d96c0d30cb11391c930e3a47a96f149912607
-> Author: Drew Fustini <fustini@kernel.org>
-> 
-> riscv_cbqri: Add capacity controller core
-> 
-> This commit adds the core driver for RISC-V CBQRI capacity controllers,
-> including capability probing and MMIO operations to program and read back
-> per-RCID capacity block masks.
-> 
-> > diff --git a/drivers/resctrl/cbqri_devices.c b/drivers/resctrl/cbqri_devices.c
-> > new file mode 100644
-> > index 0000000000000..d6c2e08a5546d
-> > --- /dev/null
-> > +++ b/drivers/resctrl/cbqri_devices.c
-> 
-> [ ... ]
-> 
-> > +int cbqri_apply_cache_config(struct cbqri_controller *ctrl, u32 closid,
-> > +			     const struct cbqri_cc_config *cfg)
-> > +{
-> 
-> [ ... ]
-> 
-> > +	/* Capacity config limit operation for the AT half implied by cfg->at */
-> > +	err = cbqri_cc_alloc_op(ctrl, CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
-> > +				closid, cfg->at, cfg->cbm);
-> > +	if (err < 0)
-> > +		return err;
-> > +
-> > +	/*
-> > +	 * CDP-off mirror: on AT-capable controllers, also program the
-> > +	 * other AT half with the same mask so the two halves stay in sync.
-> > +	 */
-> > +	if (need_at_mirror) {
-> > +		u32 other = (cfg->at == CBQRI_CONTROL_REGISTERS_AT_CODE) ?
-> > +			    CBQRI_CONTROL_REGISTERS_AT_DATA :
-> > +			    CBQRI_CONTROL_REGISTERS_AT_CODE;
-> > +
-> > +		err = cbqri_cc_alloc_op(ctrl,
-> > +					CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
-> > +					closid, other, cfg->cbm);
-> > +		if (err < 0) {
-> > +			int rerr;
-> > +
-> > +			/*
-> > +			 * Best-effort revert of the cfg->at half so the two
-> > +			 * halves stay in sync. A schemata read sees only one
-> > +			 * half, so silent divergence would otherwise report
-> > +			 * the new value as if the write had succeeded.
-> > +			 */
-> > +			rerr = cbqri_cc_alloc_op(ctrl,
-> > +						 CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
-> > +						 closid, cfg->at, saved_cbm);
-> > +			if (rerr < 0)
-> > +				pr_err_ratelimited("AT-mirror revert failed (err=%d), AT halves diverged\n",
-> > +						   rerr);
-> > +			return err;
-> > +		}
-> > +	}
-> > +
-> > +	/* Read the limit back to verify the block mask landed */
-> > +	err = cbqri_cc_alloc_op(ctrl, CBQRI_CC_ALLOC_CTL_OP_READ_LIMIT,
-> > +				closid, cfg->at, 0);
-> > +	if (err < 0)
-> > +		return err;
-> > +
-> > +	/*
-> > +	 * Read the capacity block mask and narrow to u32 to match resctrl's CBM
-> > +	 * width. cbqri_probe_cc() rejects ncblks > 32 so the upper bits are
-> > +	 * reserved zero.
-> > +	 */
-> > +	reg = cbqri_readq(ctrl->base + CBQRI_CC_BLOCK_MASK_OFF);
-> > +	if (lower_32_bits(reg) != cfg->cbm) {
-> > +		pr_err_ratelimited("CBM verify mismatch (reg=%llx != cbm=%llx)\n",
-> > +				   reg, cfg->cbm);
-> > +		err = -EIO;
-> > +	}
-> 
-> [Severity: Low]
-> Can the two AT halves still diverge when need_at_mirror is true?
-> 
-> The post-write CBQRI_CC_ALLOC_CTL_OP_READ_LIMIT check only reads back
-> cfg->at, so a silent failure to apply cfg->cbm on the mirrored other
-> half goes undetected and cbqri_apply_cache_config() returns 0.
-> 
-> In addition, because cfg->at is verified after other has already been
-> written, a readback error or mismatch on cfg->at returns -EIO without
-> reverting other to saved_cbm.
-> 
-> Verifying cfg->at before programming other, and then verifying other
-> while reverting cfg->at to saved_cbm on either error or mismatch, would
-> keep both halves checked and consistent.
-
-This is not a problem. Both CONFIG_LIMIT operations check the status
-that the controller reports, and a failed mirror write already puts the
-first half back. The read back only catches a controller that reports
-success without applying the mask.
-
-Drew
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+SGkgU3JpdmF0c2EsCgpPbiBGcmksIDA0IERlYyAyMDI2IDAwOjQ2OjM2ICswNTMwCiJTcml2YXRz
+YSBTLiBCaGF0IChNaWNyb3NvZnQpIiA8c3JpdmF0c2FAY3NhaWwubWl0LmVkdT4gd3JvdGU6Cgo+
+IFRoZSBFY29OZXQsIE5YUCBQSVQsIE5YUCBTVE0gYW5kIFJlbmVzYXMgUlovTjEgdGltZXIgZHJp
+dmVycyByZWdpc3Rlcgo+IENQVUhQX0FQX09OTElORV9EWU4gc3RhdGVzIGJ1dCBuYW1lIHRoZW0g
+dXNpbmcgdGhlICc6c3RhcnRpbmcnIHN1ZmZpeC4KPiBDb252ZXJzZWx5LCB0aGUgUmVhbHRlayBP
+dHRvIHRpbWVyIGxhYmVscwo+IENQVUhQX0FQX1JFQUxURUtfVElNRVJfU1RBUlRJTkcgd2l0aCBh
+biAnOm9ubGluZScgc3VmZml4Lgo+IAo+IFVzZSAnOm9ubGluZScgZm9yIHRoZSBPTkxJTkUgc3Rh
+dGVzIGFuZCAnOnN0YXJ0aW5nJyBmb3IgdGhlIFNUQVJUSU5HCj4gc3RhdGUsIGFzIGRvY3VtZW50
+ZWQgaW4gRG9jdW1lbnRhdGlvbi9jb3JlLWFwaS9jcHVfaG90cGx1Zy5yc3QuIFRoaXMKPiBtYWtl
+cyB0aGUgaG90cGx1ZyBzdGF0ZSBuYW1lcyBkZXNjcmliZSB0aGUgYWN0dWFsIGNhbGxiYWNrIGV4
+ZWN1dGlvbgo+IHNlY3Rpb25zLgo+IAo+IEFsc28sIHJlbmFtZSB0aGUgcmVnaXN0ZXJlZCBDUFUg
+aG90cGx1ZyBzdGFydHVwIGFuZCB0ZWFyZG93biBjYWxsYmFja3MKPiB0byBtYXRjaCB0aGUgc3Rh
+dGVzIHRoYXQgdGhleSBhcmUgYXNzb2NpYXRlZCB3aXRoLgo+IAo+IE5vIGZ1bmN0aW9uYWwgY2hh
+bmdlIGludGVuZGVkLCBleGNlcHQgZm9yIHRoZSB1cGRhdGUgdG8gdGhlIG5hbWUgc3RyaW5nLAo+
+IHdoaWNoIGdldHMgcmVmbGVjdGVkIGluIHN5c2ZzIG91dHB1dCBhbmQgaW5zdHJ1bWVudGF0aW9u
+Lgo+IAo+IEZpeGVzOiAzYjRjMzNhYzg3ZDAgKCJjbG9ja3NvdXJjZS9kcml2ZXJzOiBBZGQgRWNv
+TmV0IFRpbWVyIEhQVCBkcml2ZXIiKQo+IEZpeGVzOiBiZWUzM2YyMmQ3YzMgKCJjbG9ja3NvdXJj
+ZS9kcml2ZXJzL254cC1waXQ6IEFkZCBOWFAgQXV0b21vdGl2ZSBzMzJnMiAvIHMzMmczIHN1cHBv
+cnQiKQo+IEZpeGVzOiBjZWMzMmFjNzU4MjcgKCJjbG9ja3NvdXJjZS9kcml2ZXJzL254cC10aW1l
+cjogQWRkIHRoZSBTeXN0ZW0gVGltZXIgTW9kdWxlIGZvciB0aGUgczMyZ3ggcGxhdGZvcm1zIikK
+PiBGaXhlczogNGJkYzNlYWExMDJiICgiY2xvY2tzb3VyY2UvZHJpdmVycy9yZWFsdGVrOiBBZGQg
+dGltZXIgZHJpdmVyIGZvciBydGwtb3R0byBwbGF0Zm9ybXMiKQo+IEZpeGVzOiA0MzUxNjdiNGYz
+MDEgKCJjbG9ja3NvdXJjZS9kcml2ZXJzOiBBZGQgc3VwcG9ydCBmb3IgdGhlIFJlbmVzYXMgUlov
+TjEgdGltZXJzIikKPiBTaWduZWQtb2ZmLWJ5OiBTcml2YXRzYSBTLiBCaGF0IChNaWNyb3NvZnQp
+IDxzcml2YXRzYUBjc2FpbC5taXQuZWR1Pgo+IC0tLQo+ICBkcml2ZXJzL2Nsb2Nrc291cmNlL3Rp
+bWVyLWVjb25ldC1lbjc1MTIyMS5jIHwgIDYgKysrLS0tCj4gIGRyaXZlcnMvY2xvY2tzb3VyY2Uv
+dGltZXItbnhwLXBpdC5jICAgICAgICAgfCAgNiArKystLS0KPiAgZHJpdmVycy9jbG9ja3NvdXJj
+ZS90aW1lci1ueHAtc3RtLmMgICAgICAgICB8ICA2ICsrKy0tLQo+ICBkcml2ZXJzL2Nsb2Nrc291
+cmNlL3RpbWVyLXJ0bC1vdHRvLmMgICAgICAgIHwgIDIgKy0KPiAgZHJpdmVycy9jbG9ja3NvdXJj
+ZS90aW1lci1yem4xLmMgICAgICAgICAgICB8IDEwICsrKysrLS0tLS0KPiAgNSBmaWxlcyBjaGFu
+Z2VkLCAxNSBpbnNlcnRpb25zKCspLCAxNSBkZWxldGlvbnMoLSkKPiAKCk1haW5seSBmb3IgdGlt
+ZXItcnoxIGJ1dCBhbHNvIGZvciBvdGhlcnM6CgpSZXZpZXdlZC1ieTogSGVydmUgQ29kaW5hIDxo
+ZXJ2ZS5jb2RpbmFAYm9vdGxpbi5jb20+CgpCZXN0IHJlZ2FyZHMsCkhlcnbDqQoKX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtcmlzY3YgbWFpbGlu
+ZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJh
+ZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yaXNjdgo=
