@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A0D606A322
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 01:59:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4969E606A322
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 02:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TAxt/m2O;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrwNxUwt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RqEjWbAp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+u96osi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,52 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=roaYdBAtfJhzzzBVZRCSe1/+A7tZj1YJyK/+QPhiEO4=; b=TAxt/m2Op5emyxJFX5r1wQ1N3z
-	BxAoqJDbGm4ANv6LoT90H39KU8VxkY944b4GY7fuMTmDss6zB1utkDDtVsH/vkncogdrySh/q24KG
-	19Z66YrKELU6Oc8wWuQTLVedI6BTcys3YNyhZhbKflKhLiKCmlqT/cTdvRf4MrIxgWvPlPAH96pQO
-	I1qpaSMDllRcc5ChzH1Cckobp772YWMATU5UqQQthjNXrfz02Ap68Fejj23Cwj9VJdJtFislc1+fE
-	ParJWOZVuLHZ8GZxqlsuBtSKO3ic2kNQyf7MGoZUvKJGZ00EMATvEq0tq+u7C4Oon0bjKy+BaGiPo
-	Jd2yJSkw==;
+	bh=nnXGDnfCYBr67DX4Stt26wL084AKgg+nlla/srgzW8w=; b=RqEjWbApu196jntuKUAkongT/l
+	dENqeTwPimvZWzAA2/JuFXRlHdNzCcIIR6e1UDgEY0Dg7TLvSA+WxWhUVtNSD1PgCQELT8ep4/7Bd
+	0G+O9ler8c6IT6cIQ6xDmdlvq9UbOIYEDQx4urjuCT/XWFLNSsAF4fyJCYxigku0REcTrav5jDY1C
+	6qHMYNAglYBIL99y6jr8R6x+GyTRN/lCVu5PM0c4twRd4ZkcOzTtfjxk4mO7EqDozUa0QSFJnV1IQ
+	k8SgxZ3gNnkkdgO6zKXbtwGvrQbOHSgXy0JB19bEPEfKvsRA5ukolqE4WlvEOrbwBUAdugKj0awre
+	VYZYXSvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYw6d-0000000DB3n-3QCr;
-	Thu, 03 Dec 2026 01:59:31 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYwE2-0000000DBso-3ELM;
+	Thu, 03 Dec 2026 02:07:10 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYw6c-0000000DB3B-28Ja
+	id 1xYwE1-0000000DBsi-2lzI
 	for linux-riscv@lists.infradead.org;
-	Thu, 03 Dec 2026 01:59:30 +0000
+	Thu, 03 Dec 2026 02:07:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0F9DA41664;
-	Thu,  3 Dec 2026 01:59:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 131F01F000C1;
-	Thu,  3 Dec 2026 01:59:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1F11661220;
+	Thu,  3 Dec 2026 02:07:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A7011F00896;
+	Thu,  3 Dec 2026 02:07:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796263169;
-	bh=Os/Ph165i9WvetBlj4xaxXrGtLfVouk9r8I8Z7KKRbo=;
+	s=k20260515; t=1796263628;
+	bh=DpUZIRCVb57f0CPrKccHz0Go7ycSgcHUqObm51WBnHs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LrwNxUwtp1LjO+YVbTgisNT0XX6LLn1XWrcSinEHZRF0Hn5AwrjIcdgAERucm4CDr
-	 1IPHcbYqdqy2hdqYy4vVzH1MS7h3DkeNg8s1UJ864GM5rjA9OFk7gG3qvfdkCSTfO5
-	 zRLNrQ+4o55UTVIC0keTyRh7jpiSezkRk3oyTNIsp8POff/ksYdCygudeTfb5taomk
-	 UGo42tzaPnK6OiEdp15o5+SnyW32SS8w84SyYZuL4kDjjcecikmTm0RNSAuDLXL7so
-	 fPJpkgIMqwOJQeHfbY3sVkuyMjLBu//6PtmDR2yBZbVz4UIBH1xkOI3xUh1xpL+C9c
-	 mls1kQO1qSB4g==
+	b=O+u96osiPLgb0tSrFcrPOFnswRQMide1sO8rLbxiQzo+QaWYMh8QUfvd3spmF9V/x
+	 5vEicbrmdYvLmlpSoqaZktHEN9aziP9oj3xi3varKc7d6PkO+ekD1W8FpK+DPDvQhZ
+	 9vb2clb113SuRwBM/L7IjyO7yWpX0H9WQXUqpC2KM4tIPq5R06UV4VL26gRTX+U9gj
+	 ENpkNfwPI+3wYSerBL5WwDqqajGs8MMtRZA4jrg+svYzixMhYQ5HWU1nBK6BUges8n
+	 fQzTLvci6flq+a0uB3ye/azwlV8nN2aFj7DN6LFeRjA0yFqmtbbs7tn+O8tcOvWfsG
+	 EgjBY5guH04gw==
 From: Yixun Lan <dlan@kernel.org>
-To: Paul Walmsley <pjw@kernel.org>,
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
 	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	E Shattow <e@freeshell.de>
+	Sandie Cao <sandie.cao@deepcomputing.io>
 Cc: Yixun Lan <dlan@kernel.org>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	devicetree@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev
-Subject: Re: [PATCH 0/2] SpacemiT K3 use 8gb memory size on CoM260 and Pico-ITX
-Date: Thu,  3 Dec 2026 01:59:25 +0000
-Message-ID: <179626306151.1491709.2726071524822410220.b4-ty@b4>
+	spacemit@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 0/3] Enable USB and SD for Deepcomputing FML13V05 board
+Date: Thu,  3 Dec 2026 02:07:02 +0000
+Message-ID: <179626343260.1495621.4156333199166387085.b4-ty@b4>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261115195112.32120-1-e@freeshell.de>
-References: <20261115195112.32120-1-e@freeshell.de>
+In-Reply-To: <20261117054324.1048767-1-sandie.cao@deepcomputing.io>
+References: <20261117054324.1048767-1-sandie.cao@deepcomputing.io>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -81,23 +86,20 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 15 Nov 2026 11:50:58 -0800, E Shattow wrote:
-> Adjust from 16GiB to 8GiB memory size configuration on CoM260
-> and Pico-ITX for compatibility with 8GiB/16GiB/32GiB configurations.
+On Tue, 17 Nov 2026 13:43:24 +0800, Sandie Cao wrote:
+> This series updates Deepcomputing FML13V05 Device Tree: Add P1 PMIC
+> regulator tree, add USB controller and USB phy, Enable SD card.
 > 
-> It is expected that the bootloader will read EEPROM TLV value for
-> ID of the EEPROM part and adjust the device tree node accordingly.
-> In the simple case where adjustment is not performed however, then
-> the previous 16GiB range may overflow a 8GiB DRAM optioned board.
-> 
-> [...]
+> This series is rebased on next-20261116.
 
 Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
 
-[1/2] riscv: dts: spacemit: k3: use com260 8gb memory configuration
-      commit: 620188e57e867ccc3da82454fadd3d2075c829cd
-[2/2] riscv: dts: spacemit: k3: use pico-itx 8gb memory configuration
-      commit: 2fd3e011589d0a340c31884d59d1df3403ce4526
+[1/3] riscv: dts: spacemit: k3-deepcomputing-fml13v05: add P1 PMIC regulator tree
+      commit eefefe2fbae8f84f023f77e69026894f08a5b6b9
+[2/3] riscv: dts: spacemit: k3-deepcomputing-fml13v05: add USB controller and USB phy support
+      commit 019be69ebeb5e52f2a98522b7941ae281710721d
+[3/3] riscv: dts: spacemit: k3-deepcomputing-fml13v05: Enable SD card support
+      commit 7b981cdebdf658387f03632b343b78702b606167
 
 https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
 
