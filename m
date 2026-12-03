@@ -2,141 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B4B2606A322
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 14:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC517606A322
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 14:58:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=toyUcc3R;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UDZC6RcK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NX81T8bU;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0sd1Nvw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iyXI4mq8/EE1jneSVvp26lmwWeFgNc0XdTapWUDP5do=; b=toyUcc3Rev5u9IXa8iixrsdyyT
-	TwV7qP1a/Icp6hLrOwvINPrQL5g/mx7et/VQLzY8rHzL9EKvEZ0xDwFDltMjeXhKCD3jOK1oPtqTC
-	mIjEF2Ukw0NMFJr0T2Ahs8w5kx3h1nHSFJpQQmbojEmhtkA1Q0kOJ4DgvCNDwa36YiAci5/IONsR5
-	shwNMM9J/ko4LjswS53J/qfxVLFl9LCi8UkYhIy915Y3jriqpQUowt83KMtDqRIn16sQT9Y5URcfU
-	REpYdUv4jkdKh5biFDoBMgN6x2uCj6PnZN5NwBBrZzViBKooXsl/dOYhk7ZJ/fA47rqCI0I7h+a69
-	BdqLVuSg==;
+	bh=Es/rL0PHM5L+L16FVSfXAI03f1uzHn0blBVqQeB4mxo=; b=NX81T8bUMuRIqR8jIvejcPJtBi
+	i+pMvdrD1aFqsUv6zkkrJWsQkK3V6KkzJajxR5l7ee2n3BPmZSjTj7SfkVOhSGNy9geQ/vq1nn3dO
+	tycxuLQov1z6eUQKSPIQGyScezrG//2/DGtZkh6R1Gx0mV9IqVDgvelILMcvsJFApy1ARVEH7sKwj
+	9HneFgzfuOhQ2EvpgpJ848IHU2oZhtkjO1BNGtiVHnnWujU8t2jiju4TpbCXYEEmdcTGUGxv4MmbD
+	u4TcN7uGZU+3tnEWgYnKUiBJsumh4+dzg70eXeeYoHp3HY7W99mVXdvnwpq14hc46RqQ2f7vzN1TH
+	c0W9YFzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8GC-0000000F2Sz-3QFd;
-	Thu, 03 Dec 2026 14:58:12 +0000
-Received: from mgamail.intel.com ([198.175.65.9])
+	id 1xZ8Ga-0000000F2Z3-3tMz;
+	Thu, 03 Dec 2026 14:58:36 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8G9-0000000F2Rs-1pWr;
-	Thu, 03 Dec 2026 14:58:10 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796309890; x=1827845890;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=JH9749cpHAS8Bnr4HWDXJbRn5hzSeCJJ8KYKCtp3n4U=;
-  b=UDZC6RcKpTs6QaUUQqKj1hKjs4sW4Ezs9tasq922Dus+XxLDLUE/BhN/
-   zidtwOdxsPEBsc9WJ61OTP635A9B1coEDqnC6gtNfe0wOob7qMy+AeE/9
-   dUsx4GSNx56/lIVmMvHw0DZPCwsNJPp/kx2ljh6aq9aG0BXZy6+t1LqfT
-   TMTHQdzlp+d6Baky4tqk+4avh8O2dH+rWpkAkZmyPyrPVO86Jk5YwUF+n
-   oHAhCpwoLy6rvdZuLVOtZDzYnfSK31ybxwg98K/XWPQjjm2iw2EVJpDoL
-   5tDZEhFNrRPo6szHwaDpGRKPz8Hn64vnJVeOdSuuj8sh8ZhShGHjzIywg
-   w==;
-X-CSE-ConnectionGUID: iS0xYuSGSuawes62ldkKhg==
-X-CSE-MsgGUID: FL2aVqbrQlK5UapDhNxq1A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5183826"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5183826"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:58:08 -0800
-X-CSE-ConnectionGUID: eNuzMy//T0u/FWVDcDuBnA==
-X-CSE-MsgGUID: els48+0WQJu8AhemXSuIIw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13662914"
-Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.108.39]) ([10.125.108.39])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:58:06 -0800
-Message-ID: <803076cd-edbf-4690-bac0-8e4cf2a51ae5@intel.com>
-Date: Thu, 3 Dec 2026 06:58:04 -0800
+	id 1xZ8Ga-0000000F2Yn-0coV
+	for linux-riscv@lists.infradead.org;
+	Thu, 03 Dec 2026 14:58:36 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4CB86629DD;
+	Thu,  3 Dec 2026 14:58:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F1871F00924;
+	Thu,  3 Dec 2026 14:58:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796309914;
+	bh=FXtWgb3e35/SLLgckQwz9HTipW3RqGXCZIAfa3R9IUo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=D0sd1Nvwh0XsKztdjBItdwA8SXhmQuJ14U2hfuUECuY69bNzB7cDbxFvROMVCy+Yu
+	 KKqYZGde0zj1zgT0K6AIa5zh0i7hRge1jvSOjbO/a+ywZJE7QPrRek+RGSLCsIz2si
+	 Aw+gVG8crZ2R7d/E7Ydy7rniuhl7TqyHyUX2cLYz4pIQx8Y5ypIHkcM5KjOg6Y+R81
+	 RrbmZ5qSE8V9/+eaRoMtVvHVLIM8x5RaFEwk/OUJDutou8CcTScYM7cx70sfn4dpeo
+	 SZmdupZ04mv63xzcbKE9yTP+skiiq04J6ZXQD+BvLqoxWrlbXTJQr/kfay4j8EBgzx
+	 9IsKipZxqlkaw==
+Date: Thu, 3 Dec 2026 08:58:32 -0600
+From: Rob Herring <robh@kernel.org>
+To: Drew Fustini <fustini@kernel.org>
+Cc: Adrien Ricciardi <aricciardi@baylibre.com>,
+	Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
+	Atish Patra <atish.patra@linux.dev>,
+	Babu Moger <babu.moger@amd.com>, Ben Horgan <ben.horgan@arm.com>,
+	Borislav Petkov <bp@alien8.de>, Chen Pei <cp0613@linux.alibaba.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Dave Martin <Dave.Martin@arm.com>, Fenghua Yu <fenghuay@nvidia.com>,
+	Gong Shuai <gong.shuai@sanechips.com.cn>,
+	Gong Shuai <gsh517@gmail.com>, guo.wenjia23@zte.com.cn,
+	James Morse <james.morse@arm.com>,
+	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, liu.qingtao2@zte.com.cn,
+	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+	Peter Newman <peternewman@google.com>,
+	Radim =?utf-8?B?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Sunil V L <sunilvl@oss.qualcomm.com>,
+	Tony Luck <tony.luck@intel.com>, Weiwei Li <liwei1518@gmail.com>,
+	yunhui cui <cuiyunhui@bytedance.com>,
+	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+	Zeng Heng <zengheng@picoheart.com>, linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org, x86@kernel.org,
+	devicetree@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v13 4/5] dt-bindings: riscv: Add binding for CBQRI
+ controllers
+Message-ID: <20261203145832.GA2762559-robh@kernel.org>
+References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
+ <20261203-dfustini-atl-sc-cbqri-dt-v13-4-eaa688b1624c@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
- set_memory/change_page_attr core
-To: Mike Rapoport <rppt@kernel.org>, Heiko Carstens <hca@linux.ibm.com>
-Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
- <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- David Hildenbrand <david@kernel.org>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
- Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett"
- <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261203111354.77590C3c-hca@linux.ibm.com> <axF6cBIo90Xpdbqr@kernel.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- xsFNBE6HMP0BEADIMA3XYkQfF3dwHlj58Yjsc4E5y5G67cfbt8dvaUq2fx1lR0K9h1bOI6fC
- oAiUXvGAOxPDsB/P6UEOISPpLl5IuYsSwAeZGkdQ5g6m1xq7AlDJQZddhr/1DC/nMVa/2BoY
- 2UnKuZuSBu7lgOE193+7Uks3416N2hTkyKUSNkduyoZ9F5twiBhxPJwPtn/wnch6n5RsoXsb
- ygOEDxLEsSk/7eyFycjE+btUtAWZtx+HseyaGfqkZK0Z9bT1lsaHecmB203xShwCPT49Blxz
- VOab8668QpaEOdLGhtvrVYVK7x4skyT3nGWcgDCl5/Vp3TWA4K+IofwvXzX2ON/Mj7aQwf5W
- iC+3nWC7q0uxKwwsddJ0Nu+dpA/UORQWa1NiAftEoSpk5+nUUi0WE+5DRm0H+TXKBWMGNCFn
- c6+EKg5zQaa8KqymHcOrSXNPmzJuXvDQ8uj2J8XuzCZfK4uy1+YdIr0yyEMI7mdh4KX50LO1
- pmowEqDh7dLShTOif/7UtQYrzYq9cPnjU2ZW4qd5Qz2joSGTG9eCXLz5PRe5SqHxv6ljk8mb
- ApNuY7bOXO/A7T2j5RwXIlcmssqIjBcxsRRoIbpCwWWGjkYjzYCjgsNFL6rt4OL11OUF37wL
- QcTl7fbCGv53KfKPdYD5hcbguLKi/aCccJK18ZwNjFhqr4MliQARAQABzUVEYXZpZCBDaHJp
- c3RvcGhlciBIYW5zZW4gKEludGVsIFdvcmsgQWRkcmVzcykgPGRhdmUuaGFuc2VuQGludGVs
- LmNvbT7CwXgEEwECACIFAlQ+9J0CGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJEGg1
- lTBwyZKwLZUP/0dnbhDc229u2u6WtK1s1cSd9WsflGXGagkR6liJ4um3XCfYWDHvIdkHYC1t
- MNcVHFBwmQkawxsYvgO8kXT3SaFZe4ISfB4K4CL2qp4JO+nJdlFUbZI7cz/Td9z8nHjMcWYF
- IQuTsWOLs/LBMTs+ANumibtw6UkiGVD3dfHJAOPNApjVr+M0P/lVmTeP8w0uVcd2syiaU5jB
- aht9CYATn+ytFGWZnBEEQFnqcibIaOrmoBLu2b3fKJEd8Jp7NHDSIdrvrMjYynmc6sZKUqH2
- I1qOevaa8jUg7wlLJAWGfIqnu85kkqrVOkbNbk4TPub7VOqA6qG5GCNEIv6ZY7HLYd/vAkVY
- E8Plzq/NwLAuOWxvGrOl7OPuwVeR4hBDfcrNb990MFPpjGgACzAZyjdmYoMu8j3/MAEW4P0z
- F5+EYJAOZ+z212y1pchNNauehORXgjrNKsZwxwKpPY9qb84E3O9KYpwfATsqOoQ6tTgr+1BR
- CCwP712H+E9U5HJ0iibN/CDZFVPL1bRerHziuwuQuvE0qWg0+0SChFe9oq0KAwEkVs6ZDMB2
- P16MieEEQ6StQRlvy2YBv80L1TMl3T90Bo1UUn6ARXEpcbFE0/aORH/jEXcRteb+vuik5UGY
- 5TsyLYdPur3TXm7XDBdmmyQVJjnJKYK9AQxj95KlXLVO38lczsFNBFRjzmoBEACyAxbvUEhd
- GDGNg0JhDdezyTdN8C9BFsdxyTLnSH31NRiyp1QtuxvcqGZjb2trDVuCbIzRrgMZLVgo3upr
- MIOx1CXEgmn23Zhh0EpdVHM8IKx9Z7V0r+rrpRWFE8/wQZngKYVi49PGoZj50ZEifEJ5qn/H
- Nsp2+Y+bTUjDdgWMATg9DiFMyv8fvoqgNsNyrrZTnSgoLzdxr89FGHZCoSoAK8gfgFHuO54B
- lI8QOfPDG9WDPJ66HCodjTlBEr/Cwq6GruxS5i2Y33YVqxvFvDa1tUtl+iJ2SWKS9kCai2DR
- 3BwVONJEYSDQaven/EHMlY1q8Vln3lGPsS11vSUK3QcNJjmrgYxH5KsVsf6PNRj9mp8Z1kIG
- qjRx08+nnyStWC0gZH6NrYyS9rpqH3j+hA2WcI7De51L4Rv9pFwzp161mvtc6eC/GxaiUGuH
- BNAVP0PY0fqvIC68p3rLIAW3f97uv4ce2RSQ7LbsPsimOeCo/5vgS6YQsj83E+AipPr09Caj
- 0hloj+hFoqiticNpmsxdWKoOsV0PftcQvBCCYuhKbZV9s5hjt9qn8CE86A5g5KqDf83Fxqm/
- vXKgHNFHE5zgXGZnrmaf6resQzbvJHO0Fb0CcIohzrpPaL3YepcLDoCCgElGMGQjdCcSQ+Ci
- FCRl0Bvyj1YZUql+ZkptgGjikQARAQABwsFfBBgBAgAJBQJUY85qAhsMAAoJEGg1lTBwyZKw
- l4IQAIKHs/9po4spZDFyfDjunimEhVHqlUt7ggR1Hsl/tkvTSze8pI1P6dGp2XW6AnH1iayn
- yRcoyT0ZJ+Zmm4xAH1zqKjWplzqdb/dO28qk0bPso8+1oPO8oDhLm1+tY+cOvufXkBTm+whm
- +AyNTjaCRt6aSMnA/QHVGSJ8grrTJCoACVNhnXg/R0g90g8iV8Q+IBZyDkG0tBThaDdw1B2l
- asInUTeb9EiVfL/Zjdg5VWiF9LL7iS+9hTeVdR09vThQ/DhVbCNxVk+DtyBHsjOKifrVsYep
- WpRGBIAu3bK8eXtyvrw1igWTNs2wazJ71+0z2jMzbclKAyRHKU9JdN6Hkkgr2nPb561yjcB8
- sIq1pFXKyO+nKy6SZYxOvHxCcjk2fkw6UmPU6/j/nQlj2lfOAgNVKuDLothIxzi8pndB8Jju
- KktE5HJqUUMXePkAYIxEQ0mMc8Po7tuXdejgPMwgP7x65xtfEqI0RuzbUioFltsp1jUaRwQZ
- MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
- hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
- vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
-In-Reply-To: <axF6cBIo90Xpdbqr@kernel.org>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_065809_560609_DC6C88AC 
-X-CRM114-Status: UNSURE (   6.88  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.6 (----)
+Content-Disposition: inline
+In-Reply-To: <20261203-dfustini-atl-sc-cbqri-dt-v13-4-eaa688b1624c@kernel.org>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -149,23 +98,138 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 06:19, Mike Rapoport wrote:
-> I'm waiting to (hopefully) hear from more people, but, yeah, I'm leaning
-> towards starting with a fresh core and moving architectures to it one by
-> one. 
+On Thu, Dec 03, 2026 at 01:57:05AM -0800, Drew Fustini wrote:
+> Document the device tree binding for RISC-V CBQRI capacity and bandwidth
+> controllers. Each controller is named by a device-specific compatible
+> followed by the generic compatible. The binding also describes the
+> common riscv,cbqri-rcid and riscv,cbqri-mcid properties, and the
+> riscv,cbqri-cache phandle, required for capacity controllers, that
+> links a capacity controller to the cache whose capacity it allocates.
+> 
+> Reviewed-by: Conor Dooley <conor.dooley@microchip.com>
+> Reviewed-by: Zeng Heng <zengheng@picoheart.com>
+> Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
+> Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
+> Signed-off-by: Drew Fustini <fustini@kernel.org>
+> ---
+>  .../devicetree/bindings/riscv/riscv,cbqri.yaml     | 98 ++++++++++++++++++++++
+>  MAINTAINERS                                        |  1 +
+>  2 files changed, 99 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
+> new file mode 100644
+> index 000000000000..160b0bc797b1
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
+> @@ -0,0 +1,98 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/riscv/riscv,cbqri.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: RISC-V Capacity and Bandwidth QoS Register Interface (CBQRI) controller
+> +
+> +description: |
+> +  The RISC-V CBQRI specification defines capacity-controller and
+> +  bandwidth-controller register blocks that allocate cache capacity and memory
+> +  bandwidth to resource-control IDs (RCIDs) and monitor usage per
+> +  monitoring-counter ID (MCID):
+> +  https://github.com/riscv-non-isa/riscv-cbqri/blob/main/riscv-cbqri.pdf
+> +
+> +  Allocation and monitoring share one register block, and a controller may
+> +  implement either or both. A driver discovers which at runtime from the
+> +  capabilities register, so the compatible names only the controller type. It
+> +  does not distinguish allocation-only, monitoring-only or combined
+> +  controllers, and no property declares monitoring support.
+> +
+> +maintainers:
+> +  - Drew Fustini <fustini@kernel.org>
+> +
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - items:
+> +          - enum:
+> +              - tenstorrent,ascalon-shared-cache-controller
+> +          - const: riscv,cbqri-capacity-controller
+> +      - items:
+> +          - not: {}
+> +            description: Needs a vendor-specific compatible
+> +          - const: riscv,cbqri-bandwidth-controller
+> +
+> +  reg:
+> +    maxItems: 1
+> +    description:
+> +      The CBQRI controller register block.
+> +
+> +  riscv,cbqri-rcid:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    description:
+> +      The maximum number of RCIDs the controller supports. RCIDs are the
+> +      resource-control IDs that allocation operations target.
+> +
+> +  riscv,cbqri-mcid:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    description:
+> +      The maximum number of MCIDs the controller supports. MCIDs are the
+> +      monitoring-counter IDs that usage-monitoring operations target. Present
+> +      on controllers that implement monitoring.
+> +
+> +  riscv,cbqri-cache:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Phandle to the cache node whose capacity this controller allocates.
+> +      Applies to capacity controllers that back a CPU cache. The cache level
+> +      and the harts sharing it are taken from that node's cache topology.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: riscv,cbqri-capacity-controller
+> +    then:
+> +      required:
+> +        - riscv,cbqri-rcid
+> +        - riscv,cbqri-cache
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    l2_cache: l2-cache {
+> +        compatible = "cache";
+> +        cache-level = <2>;
+> +        cache-unified;
+> +        cache-size = <0xc00000>;
+> +        cache-sets = <8192>;
+> +        cache-block-size = <64>;
+> +    };
+> +
+> +    qos-controller@a21a00c0 {
+> +        compatible = "tenstorrent,ascalon-shared-cache-controller",
+> +                     "riscv,cbqri-capacity-controller";
+> +        reg = <0xa21a00c0 0xf40>;
+> +        riscv,cbqri-rcid = <16>;
+> +        riscv,cbqri-cache = <&l2_cache>;
 
-I know people <cough>Linus<cough> hate flag days where everything gets
-moved over at once. That's my main hesitation about doing something fresh.
+Is there any reason why this node can't be the L2 cache? Is this really 
+a separate block?
 
-But, maybe a nice set of unit tests *and* the x86 code as a reference
-implementation will make that viable.
+Rob
 
 _______________________________________________
 linux-riscv mailing list
