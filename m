@@ -2,61 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD93606A33F
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 07:53:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2811606A336
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 08:28:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5FE0exnq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YctPJZUE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGS+0tQF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+TTtYJFC0h0Eh3iVC5JiHGDpuWJ/Gi2L+DmkQe/E4Os=; b=5FE0exnq3O8VJU9GN81igJCP6p
-	JfBRaSbOaGT6FP34AhGdnINo8TdgWj2oBbWpVSPyamvdslxltvqJcOpEbJsmOBnh7Dzhx8HELfur8
-	Tic/eDIZtceu/NJ7KVLPWVUXlXsSitjAIIgLP4uxtK6rQJGx+alPyid2rxHMa8FsmTdzV8hISd2Xq
-	hExcDfEDnqhzyHlbidUQVS5GTMkdWys3cE3Eb6hfO/YB8LFmcIexrtG9pPEAv+X7DWRFUQqRA7fz+
-	m8cgL7gD05H0O1i1max2PHZb9HHPBLDpvfkn2sC1MY8KO60CYxgCfaq9tyqbpvNVh5vGH6mO5tQwA
-	h0xdcLRQ==;
+	bh=RqWLULWY86PUhkwTlcwnXYyq5sJxGUdqVaZFQX/evx8=; b=YctPJZUEHXQ3OfcYpNzd1OMEyI
+	RRsCpsHAeOWwgZy2uuaYqk9Y8pJdCjMdGequ29ykrVRyR8N72c3hXz3l/K5c4u6XnqPTpERYXBrkA
+	n+qU6DUNiCBivm7+YGEU/T1hRxwmKAhKToSQwtSsRAd3Q+pdz4GRKZ5gYaw912uXiyPbih6XBURpb
+	/HE8h/D88FsOdAfu7fdvdCH1XRtDB2nCX/sm3NoF6QoYQ1wB7XmlcRPzfLlJh2+HFSblHgfCSwMyD
+	WiErULWJoJhGB1qq4IOqye16Zqm1ci/hk3AD8XHMWwstjcsVzUR+zuKFwwi+OXrP2Xy+D9w2DeRa3
+	BlbT3eIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ1dO-0000000DmVZ-1nXF;
-	Thu, 03 Dec 2026 07:53:42 +0000
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ1dK-0000000DmUr-2a6P;
-	Thu, 03 Dec 2026 07:53:38 +0000
-Date: Wed, 2 Dec 2026 23:53:38 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: David Matlack <dmatlack@google.com>
-Cc: Christoph Hellwig <hch@infradead.org>, kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Josh Hilke <jrhilke@google.com>,
-	Lukas Wunner <lukas@wunner.de>, Mike Rapoport <rppt@kernel.org>,
+	id 1xZ2Az-0000000DqyC-18kI;
+	Thu, 03 Dec 2026 08:28:25 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ2Ay-0000000Dqx1-1UmD
+	for linux-riscv@lists.infradead.org;
+	Thu, 03 Dec 2026 08:28:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1E70942223;
+	Thu,  3 Dec 2026 08:28:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B0DD1F0089A;
+	Thu,  3 Dec 2026 08:28:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796286504;
+	bh=GYE6u5ncNadgpt4setYPx7NVb0fD67ZSwkrEk65gOVw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EGS+0tQFpZEmUFlFsHAwO5cjKGheVixtCWDEsnSJexIkcdeQNDqTd03vDp/iyg66V
+	 BFV81GBYGaClibBa/CjYivj0FM7dYaCPUg/xjTCMf/Bz9TkG+Hm/0QThQhNyjdC4wg
+	 SQ0JWzRqReov4wKGvBq3Rdxa+dqBDyCFmZjP3wloAplsiaxSxXl84RBleqhxCj94Td
+	 aOVF5prE4mLGVIPH37Tq4/pA4icBbDd5idjucEhqNF1ujbUtuS2uohhrTxVu6vALGv
+	 9BdAoSlcWRbD3wy74zYZ6Jm1+6Ch2PjeEp+odvzDdV8oD1sGbOqHqhAT2m6yqR04mX
+	 1xE3wDIMCYyEw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Anup Patel <apatel@ventanamicro.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	linux-riscv@lists.infradead.org,
 	Palmer Dabbelt <palmer@dabbelt.com>,
-	Parav Pandit <parav@nvidia.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
 	Paul Walmsley <pjw@kernel.org>,
-	Pranjal Shrivastava <praan@google.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>,
-	kexec <kexec-bounces@lists.infradead.org>
-Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
-Message-ID: <axEgAvVcYmO606II@infradead.org>
-References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-2-dmatlack@google.com>
- <aw_GRSQ9qoLhShG4@infradead.org>
- <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
+	Rahul Pathak <rahul@summations.net>
+Subject: [PATCH 04/10] mailbox: riscv-sbi-mpxy: Validate shmem bounds in message send helpers
+Date: Thu,  3 Dec 2026 08:28:04 +0000
+Message-ID: <96236f960c12610380ce44ada543508670a99b0f.1796286447.git.lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+In-Reply-To: <cover.1796286447.git.lee@kernel.org>
+References: <cover.1796286447.git.lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,59 +76,77 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 09:22:05AM -0800, David Matlack wrote:
-> On Tue Dec 1, 2026 at 11:18 PM PST, Christoph Hellwig wrote:
-> > On Wed, Dec 02, 2026 at 12:39:38AM +0000, David Matlack wrote:
-> >> From: Vipin Sharma <vipinsh@google.com>
-> >> 
-> >> Export liveupdate_register_file_handler() and
-> >> liveupdate_unregister_file_handler() so that drivers built as modules
-> >> can register Live Update file handlers.
-> >
-> > I don't see any such driver in this series.  And the diea of allowing
-> > reandom drivers to register this information feels wrong.
-> 
-> The user in this series is the test driver added in patch 10
-> (tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c),
+Neither mpxy_send_message_with_resp() nor
+mpxy_send_message_without_resp() verifies that tx_len fits within
+mpxy_shmem_size before copying into mpxy->shmem.  In addition,
+mpxy_send_message_with_resp() checks rx_bytes against max_rx_len but
+never verifies that firmware's returned sret.value is non-negative and
+within mpxy_shmem_size before copying out of mpxy->shmem.
 
-Which of course does not count as a user.  It's just code you make up,
-not real code.
+Reject tx_len > mpxy_shmem_size with -EINVAL in both send helpers, and
+reject negative or out-of-bounds sret.value with -EOVERFLOW in
+mpxy_send_message_with_resp().
 
-> which the selftests build as a module and load in the kernel. The other
-> user will be vfio-pci, from the VFIO Live Update series, which is where
-> this patch comes from:
-> 
->   https://lore.kernel.org/kvm/20260714151505.3466855-1-vipinsh@google.com/
-> 
-> To address the concern about random drivers, I see two options:
-> 
->  A. Restrict these exports to the modules that need them, i.e.
->     EXPORT_SYMBOL_FOR_MODULES(..., "vfio-pci,luo_pci_test_driver").
-> 
->  B. Make the test driver built-in, behind a Kconfig option like the
->     existing CONFIG_LIVEUPDATE_TEST, and drop this patch from this
->     series. vfio-pci would still need exports though.
-> 
-> Can you say more about what your concern is?
+Fixes: bf3022a4eb11 ("mailbox: Add RISC-V SBI message proxy (MPXY) based mailbox driver")
+Closes: https://sashiko.dev/#/bug/linux-3c3c0397-a448-41ba-bb19-e7f98ccf265a
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
-The concern is to add dangerous exports without in-tree actual users.
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Anup Patel <apatel@ventanamicro.com>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: linux-riscv@lists.infradead.org
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Rahul Pathak <rahul@summations.net>
 
-> Is it mainly about which
-> modules can call these functions, or about drivers registering Live
-> Update file handlers at all? If it's the latter, I'd like to understand
-> it, since that's how drivers like vfio-pci are expected to preserve
+ drivers/mailbox/riscv-sbi-mpxy-mbox.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-The main concert is adding it without a real user, which is a complete
-no-go.  But even with a user like vfio-pci (which should have been part
-of the series) this looks dangerous enough to not be exported globally.
+diff --git a/drivers/mailbox/riscv-sbi-mpxy-mbox.c b/drivers/mailbox/riscv-sbi-mpxy-mbox.c
+index 90b1972a42ea..8f0af2e3eb94 100644
+--- a/drivers/mailbox/riscv-sbi-mpxy-mbox.c
++++ b/drivers/mailbox/riscv-sbi-mpxy-mbox.c
+@@ -249,7 +249,7 @@ static int mpxy_send_message_with_resp(u32 channel_id, u32 msg_id,
+ 	unsigned long rx_bytes;
+ 	struct sbiret sret;
+ 
+-	if (!tx && tx_len)
++	if ((!tx && tx_len) || tx_len > mpxy_shmem_size)
+ 		return -EINVAL;
+ 
+ 	guard(irqsave)();
+@@ -265,6 +265,9 @@ static int mpxy_send_message_with_resp(u32 channel_id, u32 msg_id,
+ 	sret = sbi_ecall(SBI_EXT_MPXY, SBI_EXT_MPXY_SEND_MSG_WITH_RESP,
+ 			 channel_id, msg_id, tx_len, 0, 0, 0);
+ 	if (rx && !sret.error) {
++		if (sret.value < 0 || (unsigned long)sret.value > mpxy_shmem_size)
++			return -EOVERFLOW;
++
+ 		rx_bytes = sret.value;
+ 		if (rx_bytes > max_rx_len)
+ 			return -ENOSPC;
+@@ -283,7 +286,7 @@ static int mpxy_send_message_without_resp(u32 channel_id, u32 msg_id,
+ 	struct mpxy_local *mpxy;
+ 	struct sbiret sret;
+ 
+-	if (!tx && tx_len)
++	if ((!tx && tx_len) || tx_len > mpxy_shmem_size)
+ 		return -EINVAL;
+ 
+ 	guard(irqsave)();
+-- 
+2.56.1.911.g883d8bcb20-goog
 
----end quoted text---
 
 _______________________________________________
 linux-riscv mailing list
