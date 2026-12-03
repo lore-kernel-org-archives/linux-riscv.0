@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C77A606A322
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 05:30:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F50606A32D
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 05:33:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nnriPXfM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=nFEdqKq/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bb8zTK23;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=Wo/hTVR1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,38 +14,39 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fy/H2k1LqdAoZ3/H9xVULFy3DYwAhxreov4egiSj3QU=; b=nnriPXfMtwwX6OKNRmphf9yVhd
-	X7u9u4hiGJ+2LTIRo5ozZMwhioC7ZaWivwFXd3Y0nOfaXX2mXcDEuTyyjVFRyHTB+iwRoDgyepwrF
-	XldJGmuDRki8EpzMPH2eJbbLdIac5rYJ0mTaixViI6cJt9LNZdnj3w8O2EHv5AusQlsnS4VsIMzXG
-	SanMUqcx4JP7uDYskT8BNROoDnrSbCsc4ySAjN/0qNyfAwWRzg/BLz2peC4QqavsVoPWFiFwMdXaW
-	zSMAxm6QW0JC64gbX09aG1+Qe99c/dU1O7o17VMka3w01t86XXxjUQjAbb1ABM8IEbZQthuDqL6Q9
-	v+yXKI8g==;
+	bh=NfwRkEA08HC492QH6sp4Z0nxlZBCcJrydz/0k1MFj1A=; b=bb8zTK23r0BVJhH/6bNZaaqKpF
+	YauLSbhZRQoHWQ7mTCBnUwgFItP/mxCd1eC8ykruvxTxclggrHrDbr0XgxU5BlSihty2YZuWKtQEA
+	n1+TejRwHFvTiB+Bt09p8rAl9z/4f+nHeDnk8mflCV0hOdAu0MACAQ9pshvBCVzfCFIBJj1J7VzDS
+	DB+l5f76XaJ+4u+rr5lXXYar7XZr/5OWmNLG00LOeL3ZWa8awk0nQ1BRqXAmU+BJWRMgP9l2Kjv7y
+	GpTevMRJ7tqmMMRD18pCv6csJcDCbjlaDAfi46MEHJBZd7eh6AdGjqEV0yVUdtuzyUQoI7vF6gA6N
+	xFqEw3fA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzOm-0000000DavW-1uEj;
-	Thu, 03 Dec 2026 05:30:28 +0000
+	id 1xYzRd-0000000DbBE-3sly;
+	Thu, 03 Dec 2026 05:33:25 +0000
 Received: from shelob.surriel.com ([96.67.55.147])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzOj-0000000Daum-0YdJ;
-	Thu, 03 Dec 2026 05:30:26 +0000
+	id 1xYzRa-0000000DbA9-3BRi;
+	Thu, 03 Dec 2026 05:33:23 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=; b=nFEdqK
-	q/uS8/sYETDDN2ezngW7e7QkXhl6aBHWgCAuHDUN0Ptm8/iCfubd1lo8xvIDIqyuDK0VRlp+rqXXK
-	K1WS3Qhwi3Zr/c1yDOyo0Qu9sigi5AdYWiVZ1QHFvFeO6H00QFvnx0T2M0glwXWQ0EGOm4RTncvb+
-	keHqkPSVol9fwhbfMjZ7ZBA+V9JcjGsukRmQo53tWiRT60uFbd3Gve223wXzmJFv+u28xaR659rhf
-	hs5Kwdxv8EmUqVD0ylzaX/jPhJxMiit0a6ebLQRHrHZ/XGNMZ0wFZxU2+JeRXy6RhJFzP3xQZ8b5n
-	TPu7Tg5mtQwWtGxA5OkcrHjZYKxg==;
+	:Resent-Message-ID; bh=BIVJy+hG/ILxeIOcFSAReKXmt3egbWPhupkM88jDVR4=; b=Wo/hTV
+	R1fVNIorBWYOVQiPrVLjBEyrAfFrpISHwbCOwKSZ8LhooJtbSpU76iBR8piDW14nZWSlrAui5IsCo
+	hEry4n8YTWts1HJImGb6PZtw6TnfT2BqrLjLD6FaSmMefdH5PQDQ8Az0U32GTunnx5oC0NyzjkUV0
+	ZxTAIne8pXGJiKNmE00SMCEjQbOjuklHeRrDB4Yi75M1mO6fktz1sqfmCLY7QPNfCdlIXEVxI7UQj
+	Fi8kmBcRfTZlkTL+jwMy89Ul2bhEbqZ4cm15HyHHIUzDn6GUUMDlV7cVZtPEfcxj9e/abr+tsBRF7
+	2OwiCvHxv1UUR1arf+C1mSBcP7Bg==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xYzO7-000000022Cg-0ckN;
-	Thu, 03 Dec 2026 05:29:47 +0000
-Message-ID: <07ae47c3edf6e76e9adad8316ec36e36fb587686.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 02/54] riscv: test for Svnapot in pte_napot()
+	id 1xYzR1-000000022Er-0lan;
+	Thu, 03 Dec 2026 05:32:47 +0000
+Message-ID: <c3c18ce909cc9c16101c073650a7a1c5b779bb79.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 03/54] s390/boot: parse boolean parameters like
+ the kernel
 From: Rik van Riel <riel@surriel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
 Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
@@ -67,10 +68,10 @@ Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 00:29:46 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+Date: Thu, 03 Dec 2026 00:32:47 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-3-723f1e33c3d8@kernel.org>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-3-723f1e33c3d8@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -99,8 +100,8 @@ User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_213025_640641_DEC08963 
-X-CRM114-Status: GOOD (  12.12  )
+X-CRM114-CacheID: sfid-20261202_213322_824717_DF9B2421 
+X-CRM114-Status: GOOD (  11.70  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,40 +115,35 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> pte_napot() tests only bit 63 and relies on its callers to check that
-> the
-> CPU supports Svnapot.
-> 
-> On T-Head CPUs bit 63 is not the NAPOT bit: it is set in the non-
-> cached I/O
-> mappings (_PAGE_IO_THEAD).
-> 
-> pte_pfn() checks has_svnapot() before pte_napot(), but
-> pte_leaf_size() does
-> not. With CONFIG_RISCV_ISA_SVNAPOT=y on T-Head, a page of an I/O
-> mapping
-> looks like a NAPOT block and pte_leaf_size() derives its size from
-> the
-> alignment of its PFN. perf then reports a bogus page size for
-> addresses in
-> I/O mappings.
-> 
-> Check has_svnapot() in pte_napot() so that its callers don't have to,
+> The decompressor has a copy of kstrtobool() that takes only y/n, 1/0
 > and
-> drop the check that became redundant in pte_pfn().
+> on/off. The kernel's kstrtobool() also takes true/false since
+> 0d6ea3ac94ca
+> ("lib/kstrtox.c: add "false"/"true" support to kstrtobool()") and
+> enabled/disabled since ae5b3500856f ("kstrtox: add support for
+> enabled and
+> disabled in kstrtobool()").
 > 
-> Fixes: e0fe5ab4192c ("riscv: Fix pte_leaf_size() for NAPOT")
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> The decompressor ignores these values, so "cmma=false" leaves CMMA
+> enabled
+> and "prot_virt=true" does not enable it.
+> 
+> Copy kstrtobool() from lib/kstrtox.c.
 
-Acked-by: Rik van Riel <riel@surriel.com>
+Wait, why does this need a copy?
+
+Is there some reason it cannot use the one
+in lib/kstrtox.c?
+
+If so, that reason should probably be documented.
 
 -- 
 All Rights Reversed.
