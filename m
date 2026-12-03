@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FE5606A322
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 05:40:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20125606A32F
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 05:42:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L33RM4Gk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=BB9+143C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RpBPE7p4;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=OpHWrpPS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,39 +14,39 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Moq6R7GtBChuwv7yyMro+xFMZQCmqNFx+GJ36eBwqeI=; b=L33RM4GkadT/6txCkuoH9k9xaD
-	AbUooyYB9FKmM6THn1fvRLlumEIGJ9ZOKM9fucsdY+K4sED3BItcadnm7GwwYSO/Xbx0z8hu/Lk7U
-	Ke22yqc06w4Pf03395+FLoq8P74enWCOhipEZU11y/OFvAYQkSm9N6drYP9Rj7A2SdlATk0m8H3Dn
-	/JtmUVMXYjR1o3S9ai2io+dWHY+jAEdVygrrlclb/7NW74tv6DbGrA24Jkjaw2x5cjrSZd4Eg4Ykz
-	qOcoiwDvZuRHyAgWTTVBnU30AoZmZxTYttia/NAnb5qDu5SCk1qOQN9fky6EJ0iYJnUHPD2abJfya
-	MHRE0qrA==;
+	bh=8HWRKqETDxlgChTLWBXyNCSFgbOGeRL6g3bfRXmx3ok=; b=RpBPE7p4leWQ7kPAXX4qHUz9wJ
+	CAm9j5EiIpJCXlQkmdjLKkGfjEWMbxlxruUT/jO0Ez555RfkZb20J06wci+HTqylxoz5MWu0DqZ6n
+	/DIqVURiTfDDGEcCQJRpCRfI3nQ9cmI9cpTWktNfdclxWPPwfWRdWrKRtMm8I39KlpOtoC/Q5raT1
+	z0HN16OEEzaIPvf+rouF85AJ1tEBLB6MZOzWeA0FuzYiIa7kR92KKdWfe9nk6P9Mmk5ff+/Wi7xHW
+	8t5wSf9WwXF6Rxk3Tl8unym8jOt5t2/E4BfBqB1f2JmfPQxqCwOcz6avPTSVEPvXDxSxuQO/dDYDm
+	ygHLyhqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzYe-0000000DcDM-1V2g;
-	Thu, 03 Dec 2026 05:40:40 +0000
+	id 1xYza0-0000000Dclk-0aDQ;
+	Thu, 03 Dec 2026 05:42:04 +0000
 Received: from shelob.surriel.com ([96.67.55.147])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzYa-0000000DcBZ-3owT;
-	Thu, 03 Dec 2026 05:40:38 +0000
+	id 1xYzZw-0000000Dckd-2oH7;
+	Thu, 03 Dec 2026 05:42:02 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=Peau5pSNSO9y38UJOfBmFpoPEfMDOeSdgl93A/8JYB8=; b=BB9+14
-	3C45IdWsvr6GZes93rAR0+rc+fyx7qyKMGRpcdv59YQZ65x1cczrnLxNAG9BOQg214rcNqBF+KRIG
-	zALsRWXwIKI0WL12GSsUhjQFf6C3o7j8NW8UZvHxzxoCJzAkFEiuHYtnDemL6nKCXSyraF6tLHanp
-	ebh4t9pt+2Y7WA7qICBeo6r98H8pyh8McO+1FCb2sgUj1sqCTWbNH0kNePKQi6eeG0FsQwDZKfFcr
-	KEe7mOHi1NrBnYiVf6UwBV1Tt0h/4FWBuWWPJRdXJGSUuJcSFKUNVFXFEGi9k8Fn5XAMyE55vELle
-	dKrQrugzUesJAneYvtsuX6pp46wg==;
+	:Resent-Message-ID; bh=oUDBfcopy5BfOQko2Vrn6RSGvZFOgLb7NzXNptUu57U=; b=OpHWrp
+	PS0QvBUeiXGwHmXG4CHCvTHO6RZNkqONcD23HHnIvGEKbCMoe3D9kJz0XvFOVPUW6a1Zsf0Ifp3N4
+	EDftJrvFxKCcAEV1Zk2tJWRUOG/5w8GdFhrjdrPTSAgZI2zCKQnJk4V1PxPY3xpknQQ2exsChTyOR
+	mlqO2hMqhxoAmf45Iobqrp2kel96lyjTHdh92IMp8rpE4JeL/S957kEZu5uKvFHPmJPCeD6X2VLQs
+	93z8ooXlMI5W5ZY2Pj+WcmmlnQfZNzR7EE+9QCYCzRKtNHXC4kg3N6X4v31ObwjhpaV8rtLLm1z7M
+	zAxf0Rm8zJlo/xw/tsIc9mUtRoGg==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xYzY2-000000022Jf-40kS;
-	Thu, 03 Dec 2026 05:40:02 +0000
-Message-ID: <4f31b91cd948c6af321cfafc6d51793585aa665d.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 04/54] s390/boot: stop parsing the command line
- at "--"
+	id 1xYzZS-000000022Ld-0rvX;
+	Thu, 03 Dec 2026 05:41:30 +0000
+Message-ID: <90ec67f853ebf4424c9c76b4c05cebec748ad845.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 05/54] s390/boot: treat dashes and underscores
+ alike in parameter names
 From: Rik van Riel <riel@surriel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
 Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
@@ -68,10 +68,10 @@ Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 00:40:02 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-4-723f1e33c3d8@kernel.org>
+Date: Thu, 03 Dec 2026 00:41:30 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-5-723f1e33c3d8@kernel.org>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-4-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-5-723f1e33c3d8@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -100,8 +100,8 @@ User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_214037_537717_7B08211F 
-X-CRM114-Status: UNSURE (   9.55  )
+X-CRM114-CacheID: sfid-20261202_214200_715886_D8779FFD 
+X-CRM114-Status: UNSURE (   7.64  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -124,15 +124,13 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> The kernel parses its parameters up to "--" and passes everything
-> after it
-> to init. The decompressor parses the whole command line, so an
-> argument
-> meant for init still takes effect in the decompressor if it has the
-> name of
-> a parameter the decompressor knows, like "mem=".
+> Dashes and underscores are equivalent in the names of kernel
+> parameters,
+> and the kernel compares the names with parameq(). The decompressor
+> uses
+> strcmp(), so it ignores "relocate-lowcore" or "prot-virt=1".
 > 
-> Stop at "--", like parse_args() does.
+> Compare the names like parameq() does.
 > 
 > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 > 
