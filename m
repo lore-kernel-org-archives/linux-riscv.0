@@ -2,113 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81299606A32C
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 18:59:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BC4606A322
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:01:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y/u/Nba9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=cQEHugag
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qabx6vYa;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoL9W28F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Z0xM2lItRJ78Me9ZPBVngWo5A2vpFldRyLq8P+0pbNg=; b=Y/u/Nba9ymp+ONxHXLoyoNlOmN
-	B7olwO6bHh+G29EXLXjZd09fKH0XhjAgT+qsoSlB02OLguuEsaa04R1K9azhfODStPZgQ9Y5pXjPX
-	7rqSJ8EGsWD/+ti5ger1WbsCpfcRlCgTWOuLLRKvo3b5No5zM6TpsxE65Ch5VrzljME6Tpye8oZkv
-	UyT1ckUdO8Whu03b75R9C0Khgmv0KYeHAQV6Ky/Sfe0q73ARIjSzbBBI5qh3pouFXDSQXZR55hRy1
-	XK0rJkhsxAr30IInG+CrBkzG9CmGgNN8n2t6XZy4H+87e1I3qvs04yMAaBh4a8Bp1wz4hGT1rRWu0
-	1kNNRFSA==;
+	bh=Eu6g6jQijyencETs9ualNTK4eidMsGActkQWz1f/mXk=; b=qabx6vYa8C0WF3DaozVHhhoqnP
+	nwXFhy/r2XQI4lC5LeT36At055B4osUZ6VCXiI/P/FTx3ppu//KF85GBwzGQp08oqBAaSrQrKRrxu
+	mxnkxa+rs2uPedVyrnb6ePA3miUr0gAookC5KHxMMWwyspTZRGAqbvpnl17JB75l8Zl+jAalTVqlJ
+	+EdrxD0AqAeRRhU9uUWJizzMP4LyPCBdCLEO7QIE4k06bl8h1gN56AgdvHrfXrGgj5pStXVSEihvl
+	/MCWAF9HncNe5CLLANvjM1l1+/boN71/P8rMY4/nZA80lr/wBDKo8W5k6xyj0zQTu+ZGHrvNq7/Al
+	frepaQXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZC1G-0000000Ffss-3dQk;
-	Thu, 03 Dec 2026 18:59:02 +0000
-Received: from mail-yw1-x112f.google.com ([2607:f8b0:4864:20::112f])
+	id 1xZC3r-0000000FgTd-2lQJ;
+	Thu, 03 Dec 2026 19:01:43 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZC19-0000000FfpZ-0Gbm
+	id 1xZC3p-0000000FgTF-33mj
 	for linux-riscv@lists.infradead.org;
-	Thu, 03 Dec 2026 18:59:01 +0000
-Received: by mail-yw1-x112f.google.com with SMTP id 00721157ae682-8b360828905so1096117b3.2
-        for <linux-riscv@lists.infradead.org>; Thu, 03 Dec 2026 10:58:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796324334; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IPUnKCsfUtdQ6cujrQXMU666OIvne9yWIizPyX5DncMc0H+VOEHO8Wp4HUG0y3B/LM
-         ixgiM2dbz27Zh7XnrmnPasDpkoWdMv2qCD03NstQfhDvEzmRTFhFQW74u2nEtXVNV/HF
-         89RPAK4p+PuzFyt2Wg05q1CrnK0HGc4S3Gw9UDSlyYlUG06d7Xzo37ApnpyXQp812ko3
-         VZ0V+9VdjE6198nmCeW+GVJXJ6lek4/9iMmWapy9JjQXhONuEjVPx7AOzMFxqt2kOoO6
-         3+BqRVZD0o1dAHTmF8ftkteQ8mxfgl4C6GyhTRoM47i6R/YOJrAmvYKmu6crtA6rPcfL
-         xKJQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=i7uabZ4vhgual2wzlkKU5EvJwZchIINBUMZlI2olfqA=;
-        fh=FhcYrsfONqa91E6SbT98YgTCYkBVII3z8Z8gLeNb6IQ=;
-        b=q9kxY9XLl3nnok/USAb+swgyGaxZCUrYywSEkGp2BOXDaaNrIxDFWnOMcxH8DtRUVv
-         5NKpJr/CvpOtvdkTjU/Xc8TYEwgKJQQhzdiW1Hna9x6j84olKg51QYzWEAU0F6VwwUa0
-         GxK88neJQg1QTOdLmTQia99c51inbcb1bENHjsy1XzeLNn33nu7hUP9BDIhu/ZBckr0F
-         75Alk4TElXjzbtrRGaNZcbxGbN5+i9+pt0fn14JgX+2cC9kUgiCN1pexUkadRPDJa/LE
-         XeNjDxBD2r6vyPG7XygMSJpepRXjuoTQCeCe5RZJoNji+V1lx3gFka/njgsohYLlDiH2
-         QyRw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tenstorrent.com; s=google; t=1796324334; x=1796929134; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=i7uabZ4vhgual2wzlkKU5EvJwZchIINBUMZlI2olfqA=;
-        b=cQEHugagGXtQnCpjAnq8P9qbPRO0NC43RNlw2UeMe9dPeFPaHRJ/aak2BrcoPYgUuo
-         GqokqUOoOg6sPh39CYcb2NuUymqN9C3msDBm0k2t0+h7XZ47ekfrVnKPpJSBi6bTPigU
-         og0bzd6mFiGj7EDMoc+hIIt6oHDvrJzWrJg+0iDMkhl/MJuUZnLD3m7zopa4sjYWRAnl
-         kjPhzY0pgtu8YS1V6ygjR5PK6r/ZpB/FblSJGLOP4reEga/bwiEs6UAnouNgzBOdebzR
-         MdCrvr0ssdsUJnIke2EL12AYf8nutK9IU1D2rnwl96E72acuvT3cOxTMsMhzw7wr4QYP
-         kWhw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796324334; x=1796929134;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i7uabZ4vhgual2wzlkKU5EvJwZchIINBUMZlI2olfqA=;
-        b=GH5LsQB3O2bRINxC5o1I38d5XwgsyQfWbBSXR9KincK2Fx2YMENJ+Emh0cHW9yODsS
-         0UNBkO35ZKTTOJFhx3/+4S2o9gxiE431hLap8sg+hW2cbfrv7ICOKlWiM55btI46q6o0
-         8hs9WraWFIWD0FWmplJl023DGbdRAAyPElbKfeMAzed087l7LZzPF+FNFC0ty10Juyu+
-         Uu1hziWRQKjYAoxxMshdryOngm7sfiK7MnzSueAzxm9boTLGhpVS4W64gS7mH4Nvy4BQ
-         PNjCTqkiIN5zKuwbF8mx5fU5XgQ6dJsBhM2ZfietqQlpIeiZB5PweNauUREO8TpqoaZM
-         pxIw==
-X-Forwarded-Encrypted: i=1; AL+hErH51+T5VMiNe+gZYuWth7iBO0eSFaRNyqU7x+DDz2t06lbYdxaBfRXyXy8U8LleKJF5Mn7rqu34mCwDGQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z++J5bOkezg/j/AlatAFN08reY7+YKXglfVh1qOTC3ounHACs6R
-	YzamrKZ6rSNckXblgnMOugVzvV7/c+UajhF+9/GTPu9tYnpsKMqWosO79b+Gg48VDhpRfHTEBbv
-	H23rmF7evhYCDvKLPMpITcxoQc+4AGDSeY/fXTx4ZPA==
-X-Gm-Gg: AZFdTZdqrSJ2XKEiUAjugM02nkTXCfYncGhzAT95ZPT7OlyuQ61eiWWMLPjz/qblil7
-	ihxs0tStTZ6fOZrix/dq0Oy7B3ktF3IyGbSvCXAxpszwTuDlZp0bgmHqLlvkHileCo2ybhFKU/I
-	dkbBEaEfNTkG4Fw7KFFggVbgefYYdFEKi/Yjv3g5cKFm7Lw4mzVcOfpdZQgjOHp7IeKBdX4lOpZ
-	w5vgdZNlSPk1/nKaPJ7CGIFW2IvTvX5xUNqKrT0W7fwFHR4mHL+chy5hTeIWf2JoO8tBYp1YBGK
-	RlO8rhHo0GECHoG+5qDjp9zA7+uNWbVtJ+qDFqdsSbTPY+Wa96bRGgGycbQbPSAGoa5OfVQx6Cz
-	X4D9Nbe1PKkzhNmgMH/xFxk/ds9HvN5yQKMs=
-X-Received: by 2002:a05:690c:b19:b0:8b4:c1ef:a252 with SMTP id
- 00721157ae682-8b5204dad73mr165041417b3.77.1796324333655; Thu, 03 Dec 2026
- 10:58:53 -0800 (PST)
+	Thu, 03 Dec 2026 19:01:42 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 072876224C;
+	Thu,  3 Dec 2026 19:01:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7CC1F00937;
+	Thu,  3 Dec 2026 19:01:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796324500;
+	bh=phIPulS8TFtJsCwtTY4RQVVL9zA9TIR9usrVeVdYQUs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NoL9W28FlQtL62X1/GhDnR+0BLRGrpjDNelCt2ymjGHbnorm+YWHnMOB+sMuL6qk+
+	 LLCUOlxQz3bfscs2GH92qRWT0eY88JXEO3G7TOCDVuMG5bXXJdVtae1nuQJdxP8WoW
+	 HkgGOMun+n5wxwfBzSMgGDvxIBIpiaYAA6s8/LzXwgih5dgvwePXGwuhskkgVfe647
+	 V4d9kBApQ8aO/tcuZKtha+pMr5JOJKJUCXxkeeRtnOTmqjy+XM7TP/GOqBtDAfoDeJ
+	 sg0k3QhUouhp5Qtrz5o1Fd51okzktw5kEwsdJYTL6V2v+mGNJwo+U++hdFYYUHH0Uk
+	 Rxc+K/ujVFXGQ==
+Date: Thu, 3 Dec 2026 19:01:31 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Rik van Riel <riel@surriel.com>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, stable@vger.kernel.org, Kirk Swidowski <swidowski@google.com>, 
+	Huang Ying <ying.huang@linux.alibaba.com>
+Subject: Re: [PATCH v2] mm/rmap: avoid reusing batched TLB flush generations
+Message-ID: <axG4WPrPkjfIl8-7@pazuzu>
+References: <20261125-rmap-v2-1-0ba817662eac@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261110200800.1073859-1-tchiu@tenstorrent.com>
- <avSGMnFGCw-oKdsP@xhacker> <avdBp6PzfgEAUJs0@Tao-Chiu's-Mac> <avfUJs0wNYzbISai@xhacker>
-In-Reply-To: <avfUJs0wNYzbISai@xhacker>
-From: Andy Chiu <tchiu@tenstorrent.com>
-Date: Thu, 3 Dec 2026 12:58:42 -0600
-X-Gm-Features: Aa3M54qRaze_QsA29JnVbV5sMkFWk3S7oauibwOMv2DoWVNLwnbA8K7W0EVyh2A
-Message-ID: <CAP14cnKsQBqLJyamnmZQVxVRCSJzyhv3WgShm8d=B-2PjW47rA@mail.gmail.com>
-Subject: Re: [EXT] Re: riscv: kconfig: enable -mtune built kernel
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Samuel Holland <samuel.holland@sifive.com>, linux-riscv@lists.infradead.org, 
-	andybnac@gmail.com, dfustini@oss.tenstorrent.com, greentime.hu@sifive.com
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_105855_156934_D85CCB70 
-X-CRM114-Status: GOOD (  55.71  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261125-rmap-v2-1-0ba817662eac@kernel.org>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,8 +74,8 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -128,223 +84,257 @@ X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gRnJpLCBOb3YgMTMsIDIwMjYgYXQgOTo0M+KAr1BNIEppc2hlbmcgWmhhbmcgPGpzemhhbmdA
-a2VybmVsLm9yZz4gd3JvdGU6Cj4KPiBPbiBGcmksIE5vdiAxMywgMjAyNiBhdCAxMDo1ODoxNUFN
-IC0wNjAwLCBBbmR5IENoaXUgd3JvdGU6Cj4gPiBPbiBXZWQsIE5vdiAxMSwgMjAyNiBhdCAxMTox
-Mzo1NFBNICswODAwLCBKaXNoZW5nIFpoYW5nIHdyb3RlOgo+ID4gPiBPbiBUdWUsIE5vdiAxMCwg
-MjAyNiBhdCAwMjowNzo1OVBNIC0wNjAwLCBBbmR5IENoaXUgd3JvdGU6Cj4gPiA+ID4gT24gYSBt
-YWNoaW5lIHRoYXQgc3VwcG9ydHMgbmF0aXZlIHVuYWxpZ25lZCBhY2Nlc3MsIGVuYWJsaW5nIHVu
-YWxpZ25lZAo+ID4gPiA+IGFjY2VzcyBjb2RlLWdlbiBjYW4gcmVzdWx0IGluIGEgc2lnbmlmaWNh
-bnQgc3BlZWR1cCBvbiBjZXJ0YWluIHdvcmtsb2Fkcy4KPiA+ID4gPiBBcyB0aGUgYWRvcHRpb24g
-b2YgYXBwbGljYXRpb24tbGV2ZWwgY29yZSBpbmNyZWFzZXMsIGl0IGhhcyBiZWNvbWUKPiA+ID4g
-PiBlc3NlbnRpYWwgdG8gYnVpbGQgYSBrZXJuZWwgdXRpbGl6aW5nIHdoYXQncyBhdmFpbGFibGUg
-b24gdGhlIHBsYXRmb3JtLgo+ID4gPiA+Cj4gPiA+ID4gSGVyZSBhcmUgdGhlIGV4YW1wbGVzIG9m
-IHRocm91Z2hwdXQgaW1wcm92ZW1lbnQgd2hlbiB0aGUgYnVpbGQgaXMKPiA+ID4gPiBjb25maWd1
-cmVkIHRvIHV0aWxpemUgbWlzYWxpZ25lZCBhY2Nlc3MgY29kZS1nZW46Cj4gPiA+ID4KPiA+ID4g
-PiBMWjQgY29tcHJlc3M6ICs5MC42JSAoQXNjYWxvbi1YKSwgKzM1LjElIChLMy1YMTAwKQo+ID4g
-PiA+IExaNCBkZWNvbXByZXNzOiArOS44JSAoQXNjYWxvbi1YKSwgKzc2LjYlIChLMy1YMTAwKQo+
-ID4gPiA+IFpTVEQgY29tcHJlc3M6ICszNS40JSAoQXNjYWxvb24tWCksICsxOS40JSAoSzMtWDEw
-MCkKPiA+ID4gPiBaU1REIGRlY29tcHJlc3M6ICsyNi4wJSAoQXNjYWxvbi1YKSwgKzcuNSUgKEsz
-LVgxMDApCj4gPiA+ID4KPiA+ID4gPiBidHJmcyBjcmVhdGU6ICs3LjQlIChBc2NhbG9uLVgpLCAr
-NC41JSAoSzMtWDEwMCkKPiA+ID4gPiBidHJmcyB1bmxpbms6ICs3LjIlIChBc2NhbG9uLVgpLCAr
-Mi42JSAoSzMtWDEwMCkKPiA+ID4KPiA+ID4gaG93IG11Y2ggaW1wcm92ZW1lbnQgaXMgZnJvbSB1
-bmFsaWFnbmVkIGFjY2VzcywgYW5kIGhvdyBtdWNoIGlzIGZyb20KPiA+ID4gLW10dW5lLiBTbyB0
-aGVzZSBudW1iZXJzIGRvbid0IGV4cGxhaW4gd2h5IC1tdHVuZSBpcyBuZWNlZXNhcnkuCj4gPgo+
-ID4gTmF0aXZlIHVuYWxpZ25lZCBhY2Nlc3MgaXMgZW5hYmxlZCBvbmx5IGJ5IHNlbGVjdGluZyB0
-aGUgLW10dW5lIHRoYXQKPiA+IGFzc3VtZXMgZmFzdCBtaXNhbGlnZWQgYWNjZXNzLiBFLmcuIHRo
-ZXJlIGlzIG5vIHNpbmdsZSBmbGFnIHRoYXQgdHVybnMKPiA+IG9uIG5hdGl2ZSB1bmFsaWduZWQg
-YWNjZXNzIGNvZGUtZ2VuIGFsb25lLiBUaGUgZGV0YWlsZWQgb3B0aW9ucyBhcmUgY29kZWQKPiA+
-IGluIHRoZSBjb21waWxlcidzIHNvdWNlIGNvZGUgdW5kZXIgZ2NjL2NvbmZpZy9yaXNjdi9yaXNj
-di5jYwo+Cj4gYnkgInVuYWxpYWduZWQgYWNjZXNzIiBJIG1lYW4gZW5hYmxlIFJJU0NWX0VGRklD
-SUVOVF9VTkFMSUdORURfQUNDRVNTLgo+IFNvIGNhbiB5b3UgcGx6IHNob3cgcGVyZm9ybWFuY2Ug
-Z2FpbiBvZgo+IFJJU0NWX0VGRklDSUVOVF9VTkFMSUdORURfQUNDRVNTIHZzLiBSSVNDVl9FRkZJ
-Q0lFTlRfVU5BTElHTkVEX0FDQ0VTUyArIG10dW5lCgpBcyBleHBsYWluZWQgYmVmb3JlLCB0aGUg
-Km9ubHkqIHdheSBvZiBlbmFibGluZyBuYXRpdmUgbWlzYWxpZ25lZApjb2RlLWdlbiBpcyB0byBz
-ZWxlY3QgUklTQ1ZfRUZGSUNJRU5UX1VOQUxJR05FRF9BQ0NFU1MgKHdoaWNoIGRvZXMgbm90CnNl
-dCAtbXN0cmljdC1hbGlnbikgYW5kICphbnkqIC1tdHVuZSB0aGF0IHNldCBzbG93X3VuYWxpZ25l
-ZF9hY2Nlc3MgYXMKZmFsc2UsIHdoaWNoIGdlbmVyaWMtb29vIGRvZXMuCgpJZiB5b3Ugd2FudCB0
-byBjb21wYXJlIHRoZSBleGFjdCBkaWZmZXJlbmNlLCBwbGVhc2UgbG9vayBhdCB0aGUKY29tcGls
-ZXIgc291cmNlIGNvZGUuIEkgYWxzbyBkbyBub3QgYmVsaWV2ZSB3ZSBzaG91bGQgdXNlCiItbXR1
-bmU9Z2VuZXJpYyIsIHdoaWNoIHRhcmdldHMgc2luZ2xlLWlzc3VlIGluLW9yZGVyIGNvcmVzLCBm
-b3IgYW55CnJpc2N2IHBsYXRmb3JtIGRlc2lnbmVkIGZvciBhIHVzYWJsZSBzeXN0ZW0uCgo+Cj4g
-Pgo+ID4gPiA+Cj4gPiA+ID4gVG8gZW5hYmxlIHN1Y2ggY29kZS1nZW4sIHRoZSBidWlsZCBzeXN0
-ZW0gbm90IG9ubHkgaGFzIHRvIHJlbW92ZQo+ID4gPiA+IC1tc3RyaWN0LWFsaWduIHJlc3RyaWN0
-aW9uLCBidXQgYWxzbyBuZWVkcyB0byBzZXQgdGhlIHByb3BlciAtbXR1bmUgY29zdAo+ID4gPiA+
-IG1vZGVsIHRvIGVtaXQgc3VjaCBhY2Nlc3Nlcy4gLW1zdHJpY3QtYWxpZ24gaXMgZ2F0ZWQgYnkg
-Tk9OUE9SVEFCTEUgYW5kCj4gPiA+ID4gUklTQ1ZfRUZGSUNJRU5UX1VOQUxJR05FRF9BQ0NFU1Ms
-IGFuZCAtbXR1bmU9Z2VuZXJpYy1vb28gZW5hYmxlcyB0aGUKPiA+ID4KPiA+ID4KPiA+ID4gRm9s
-bG93aW5nIHRoZSBzYW1lIHJlYXNvbiBhcyBhcm02NCwgSSBkb24ndCB0aGluayB3ZSBzaG91bGQg
-aW50cm9kdWNlCj4gPiA+IHBlci1jcHUgLW10dW5lIG9wdGlvbnMgaW50byBhcmNoL3Jpc2N2L0tj
-b25maWcuCj4gPgo+ID4gVW5mb3J0dW5hdGVseSB3ZSBhcmUgbm90IGxpa2UgYXJtNjQgd2hlcmUg
-aXQgaGFzIHRoZSBlY29zeWV0ZW0gYXV0aG9yaXR5Cj4gPiB0byBtYW5kYXRlIGFsbCBwbGF0Zm9y
-bSB0byBzdXBwb3J0IGZhc3QgbWlzYWxpZ25lZCBhY2Nlc3MuIEZyYWdtZW50YXRpb24KPiA+IGlz
-IGRlc3RpbmVkIGluIHJpc2N2IGFuZCwgdGhvdWdoIG5vdCBwZXJzb25hbGx5IGNvbnZpbmNlZCwg
-cGVvcGxlCj4gPiBjZWxlYnJhdGUgaXQuCj4gPgo+ID4gPgo+ID4gPiBJSVJDLCBhcm02NCBpbnRl
-bnRpb25hbGx5IGF2b2lkZWQgYWRkaW5nIC1tdHVuZSBvcHRpb25zIHRvIEtjb25maWcgdG8KPiA+
-ID4gcHJldmVudCBlbmRsZXNzIHBlci12ZW5kb3Igb3IgZXZlbiBwZXItY3B1IG9wdGlvbiBibG9h
-dCwgdG9vbGNoYWluCj4gPiA+IGZsYWcgY2h1cm4sIGFuZCBmcmFnbWVudGlvbiBhd2F5IGZyb20g
-YSBzaWdsZSBJbWFnZS4KPiA+ID4KPiA+Cj4gPiBTb2Z0d2FyZSB0aGF0IHJ1bnMgb24gZW1iZWRk
-ZWQgY29yZSBjYW4gcGVyZm9ybSBwb29ybHkgb24gYSBtb3JlCj4gPiBhZHZhbmNlZCBoYXJkd2Fy
-ZS4gVGhhdCBpcyB0aGUgbmF0dXJlIG9mIGhvdyBvcHRpbWl6YXRpb24gd29ya3MuCj4gPgo+ID4g
-V2l0aCB0aGUgYXZhaWxhYmlsaXR5IG9mIFJWQTIzIGhhcmR3YXJlIGFuZCB0aGUgaW5jcmVhc2lu
-ZyBzdXBwb3J0cyBmcm9tCj4gPiBkaXN0cm8gdmVuZG9ycywgSSBkb24ndCBzZWUgYSByZWFzb24g
-d2h5IHdlIHNob3VsZCBob2xkIGJhY2sgdGhlCj4gPiBlY29zeXN0ZW0gcHJvZ3Jlc3Npb24gdW5k
-ZXIgdGhlIGlsbHVzaW9uIG9mIGhhcm1vbnkuCj4gPgo+ID4gPiA+RnJvbSBhbm90aGVyIHNpZGUs
-IHdoZW4gc29tZW9uZSBuZWVkcyBhIGN1c3RvbSAtbXR1bmUgZm9yIGEgZml4ZWQKPiA+ID4gdGFy
-Z2V0LCB0aGV5IGNhbiBwYXNzIHRoZSBhbHJlYWR5IHdlbGwgc3VwcG9ydGVkIEtDRkxBR1M9Ii1t
-dHVuZSAuLi4iCj4gPiA+IGF0IGJ1aWxkIHRpbWUgd2l0aG91dCBuZWVkaW5nIGRlZGljYXRlZCBL
-Y29uZmlnIHN5bWJvbHMgZm9yIGV2ZXJ5Cj4gPiA+IGNvcmUuCj4gPiA+Cj4gPiA+IEZ1cnRoZXJt
-b3JlLCBoYXZpbmcgYW4gLW10dW5lIG9wdGlvbiBzaWxlbnRseSBzZWxlY3QgTk9OUE9SVEFCTEUg
-YW5kCj4gPiA+IFJJU0NWX0VGRklDSUVOVF9VTkFMSUdORURfQUNDRVNTIGJyZWFrcyB1c2VyIGV4
-cGVjdGF0aW9ucy4gTk9OUE9SVEFCTEUKPiA+ID4gYnJlYWtzIGNyb3NzIHBsYXRmb3JtIGNvbXBh
-dGliaWxpdHksIHdoaWxlIC1tdHVuZSBpcyBqdXN0IGEgY29tcGlsZXIKPiA+ID4gc2NoZWR1bGlu
-ZyBoaW50Cj4gPiA+Cj4gPgo+ID4gQWdhaW4gZm9sbG93aW5nIHRoZSBhZG9wdGlvbiBvZiBSVkEy
-MyBwcm9maWxlLCB3ZSBmb3Jlc2VlIHRoYXQgaXQgaXMKPiA+IGdvaW5nIHRvIGhhdmUgYSBjbGVh
-ciBzcGxpdCBvZiB0aGUgc29mdHdhcmUgZWNvc3lzdGVtIGFuZCBpdCBpcyBub3QKPiA+ICpwb3J0
-YWJsZSogYnkgZGVzaWduLiBPbiB0aGUgZGlzdHJvIGVuZCBvZiB0aGUgd29ybGQsIHRoZXJlIGlz
-IGEgbmVlZAo+ID4gZm9yIG5hdGl2ZSBtaXNhbGlnbmVkIGFjY2VzcyBzdXBwb3J0LCB3aGljaCB0
-dXJucyBvZmYgLW1zdHJpY3QtYWxpZ24gYW5kCj4gPiBraWNrcyBpbiBnZW5lcmljLW9vbyBtdHVu
-ZSwgd2hldGhlciBpdCBpcyBkZWZpbmVkIGluIEtDRkxBR1Mgb3Igc2V0IGFzCj4gPiB0aGUgdG9v
-bGNoYWluIGRlZmF1bHQuCj4KPiBUaGVyZSdzIG1pc3VuZGVyc3RhbmRpbmcgaGVyZS4gSSBkaWRu
-J3Qgc2F5ICItbXR1bmUiIGRvZXNuJ3QgaGVscCwgbXkgbWFpbgo+IHBvaW50IGlzIEkgZGlkbid0
-IHNlZSB0aGUgbmVjZXNzaXR5IG9mIGRlZGljYXRlZCBSSVNDVl9NVFVORSBLY29uZmlnCj4gb3B0
-aW9uIGdpdmVuIHRoZSB3ZWxsIHN1cHBvcnRlZCBLQ0ZMQUdTICsKPiBSSVNDVl9FRkZJQ0lFTlRf
-VU5BTElHTkVEX0FDQ0VTUyBjYW4gYWNjaGlldmUgdGhlIHNhbWUgZWZmZWN0LCB3aGlsZQo+IFJJ
-U0NWX01UVU5FIGFkZHMgZW5kbGVzcyBwZXItdmVuZG9yIG9yIGV2ZW4gcGVyLWNwdSBvcHRpb24g
-YmxvYXQuCgpJbiBmYWN0IHdlIG9wcG9zZSB1c2luZyBLQ0ZMQUdTIHRvIGFjaGlldmUgdGhlIGdv
-YWwuIEdpdmVuIHRoYXQgdGhlCm1ham9yaXR5IG9mIGRpc3Ryby1sZXZlbCBjb3JlcyB3aWxsIHN1
-cHBvcnQgbmF0aXZlIG1pc2FsaWduZWQgYWNjZXNzLApidWlsZGluZyB0aGUga2VybmVsIHdpdGgg
-c3VjaCBhIGhhY2t5IG1ldGhvZCBjYW4gYmUgZnJhZ2lsZSBhbmQKdW5kb2N1bWVudGVkLgoKSSBk
-byBub3Qgc2VlIGFkZGRpbmcgUklTQ1ZfTVRVTkUgY2FuIGJlIGEgcHJvYmxlbS4gV2UgbGFjayB0
-aGUKYXV0aG9yaXR5IHRvIGNvbnRyb2wgbWljcm9hcmNoaXRlY3R1cmUgY2hvaWNlIGFzIGFybSBk
-b2VzLCBzbyB3ZQpzaG91bGQgcHJvdmlkZSBhIHdheSBmb3IgdmVuZG9ycyB0byBidWlsZCBzb2Z0
-d2FyZSBpbiBpdHMgb3B0aW1hbApmb3JtLgoKVG8gbW92ZSB0aGluZ3MgZm9yd2FyZCwgSSByZWNv
-bW1lbmQ6CgoxLiAgUmVtb3ZlIHRoZSBkZXBlbmRlbmN5IGZyb20gTk9OUE9SVEFCTEUgZm9yClJJ
-U0NWX0VGRklDSUVOVF9VTkFMSUdORURfQUNDRVNTLCBhcyBzb2Z0d2FyZSBidWlsdCBmb3IgYSB1
-c2FibGUKc3lzdGVtIHNob3VsZCBhc3N1bWUgbWlzc2FsaWduZWQgYWNjZXNzIGlzIHN1cHBvcnRl
-ZC4KCjIuIEFkZCBhIEtjb25maWcgZW50cnkgZm9yIE9pbHNtIHRvIHNlbGVjdApSSVNDVl9FRkZJ
-Q0lFTlRfVU5BTElHTkVEX0FDQ0VTUyAqYW5kKiBzZXQgLW10dW5lPWdlbmVyaWMtb29vIHRvCnBy
-b3Blcmx5IGVuYWJsZSB0aGUgbWlzYWxpZ25lZCBhY2Nlc3MgY29kZS1nZW4uCgozLiBVcGRhdGUg
-dGhlIGtlcm5lbCBkb2N1bWVudGF0aW9uIGFuZCBjb21tZW50cyB0byByZWZsZWN0IHRoZXNlIHNl
-bWFudGljcy4KClRoaXMgd2F5IHdlIGNhbiBsZWF2ZSBjdXN0b20gLW10dW5lIGZvciBmdXR1cmUg
-ZGlzY3Vzc2lvbnMgYW5kIG1ha2UKb3VyIGJ1aWxkIHN5c3RlbSBtb3JlIGRlc2NyaXB0aXZlIG9m
-IGEgbW9kZXJuIGVjb3N5c3RlbS4KCi0gQW5keQoKPgo+ID4KPiA+IFdlIGRvIG5vdCBmb3JiaWQg
-cGVvcGxlIGZyb20gYnVpbGRpbmcgc29mdHdhcmUgdGhhdCBydW5zIGV4dHJlbWVseSBzbG93IGlu
-Cj4gPiBvcmRlciB0byBzdXBwb3J0ICphbGwqIGhhcmR3YXJlLCBhbmQgd2UgZG9uJ3Qgc2VlIGVu
-YWJsaW5nIG5hdGl2ZQo+ID4gbWlzYWxpZ25lZCBhY2Nlc3Mgd291bGQgYnJlYWsgYW55IGhhcmR3
-YXJlIHRoYXQgaXMgc3VwcG9zZWQgdG8gcnVuCj4gPiBkaXN0cm8tbGV2ZWwgYXBwbGljYXRpb25z
-Lgo+ID4KPiA+IENoZWVycywKPiA+IEFuZHkKPiA+Cj4gPiA+IHRoYW5rcwo+ID4gPgo+ID4gPiA+
-IGNvZGUtZ2VuIHRvIGVtaXQgbWlzYWxpZ25lZCBhY2Nlc3Nlcy4KPiA+ID4gPgo+ID4gPiA+IEFk
-ZCBhbiBlbnRyeSBpbiBLY29uZmlnIHNvIGl0IGFsbG93cyB0aGUgYnVpbGQgc3lzdGVtIHRvIHNl
-bGVjdCBkaWZmZXJlbnQKPiA+ID4gPiBtdHVuZSBvcHRpb25zLiBBbHNvLCBzZWxlY3QgTk9OUE9S
-VEFCTEUgYW5kCj4gPiA+ID4gUklTQ1ZfRUZGSUNJRU5UX1VOQUxJR05FRF9BQ0NFU1Mgd2hlbiBi
-dWlsZGluZyB3aXRoICJnZW5lcmljLW9vbyIsIGFuZAo+ID4gPiA+ICJ0dC1hc2NhbG9uLWQ4Ii4K
-PiA+ID4gPgo+ID4gPiA+IFNpZ25lZC1vZmYtYnk6IEFuZHkgQ2hpdSA8dGNoaXVAdGVuc3RvcnJl
-bnQuY29tPgo+ID4gPiA+IC0tLQo+ID4gPiA+ICBhcmNoL3Jpc2N2L0tjb25maWcgIHwgNjIgKysr
-KysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrCj4gPiA+ID4gIGFyY2gv
-cmlzY3YvTWFrZWZpbGUgfCAxNCArKysrKysrKysrCj4gPiA+ID4gIDIgZmlsZXMgY2hhbmdlZCwg
-NzYgaW5zZXJ0aW9ucygrKQo+ID4gPiA+PiA+ID4KPiA+ID4gPiBkaWZmIC0tZ2l0IGEvYXJjaC9y
-aXNjdi9LY29uZmlnIGIvYXJjaC9yaXNjdi9LY29uZmlnCj4gPiA+ID4gaW5kZXggZTc4OTFhMmE4
-OWRhLi5kNTMyMjVmZWFkNGEgMTAwNjQ0Cj4gPiA+ID4gLS0tIGEvYXJjaC9yaXNjdi9LY29uZmln
-Cj4gPiA+ID4gKysrIGIvYXJjaC9yaXNjdi9LY29uZmlnCj4gPiA+ID4gQEAgLTk4MCw4ICs5ODAs
-NjcgQEAgY29uZmlnIFJJU0NWX1NCSV9GV0ZUX0RFTEVHQVRFX01JU0FMSUdORUQKPiA+ID4gPgo+
-ID4gPiA+ICAgICBJZiB5b3UgZG9uJ3Qga25vdyB3aGF0IHRvIGRvIGhlcmUsIHNheSBOLgo+ID4g
-PiA+Cj4gPiA+ID4gK2NvbmZpZyBUT09MQ0hBSU5fSEFTX01UVU5FX1RUX0FTQ0FMT05fRDgKPiA+
-ID4gPiArIGRlZl9ib29sICQoY2Mtb3B0aW9uLC1tdHVuZT10dC1hc2NhbG9uLWQ4KQo+ID4gPiA+
-ICsKPiA+ID4gPiArY2hvaWNlCj4gPiA+ID4gKyBwcm9tcHQgIkNQVSB0dW5pbmcgKC1tdHVuZSki
-Cj4gPiA+ID4gKyBkZWZhdWx0IFJJU0NWX01UVU5FX1RPT0xDSEFJTl9ERUZBVUxUCj4gPiA+ID4g
-KyBoZWxwCj4gPiA+ID4gKyAgIFNlbGVjdCB0aGUgbWljcm9hcmNoaXRlY3R1cmUgdGhlIGNvbXBp
-bGVyIHNob3VsZCB0dW5lIHRoZSBrZXJuZWwKPiA+ID4gPiArICAgZm9yLiBUaGlzIG9ubHkgYWZm
-ZWN0cyBpbnN0cnVjdGlvbiBzY2hlZHVsaW5nIGFuZCBjb3N0IG1vZGVscywgbm90Cj4gPiA+ID4g
-KyAgIHRoZSBJU0EsIGJ1dCBzb21lIGNob2ljZXMgYWxzbyBhc3N1bWUgZmFzdCB1bmFsaWduZWQg
-YWNjZXNzZXMgYW5kCj4gPiA+ID4gKyAgIHRoZXJlZm9yZSByZXN1bHQgaW4gYSBub24tcG9ydGFi
-bGUga2VybmVsLgo+ID4gPiA+ICsKPiA+ID4gPiArY29uZmlnIFJJU0NWX01UVU5FX1RPT0xDSEFJ
-Tl9ERUZBVUxUCj4gPiA+ID4gKyBib29sICJUb29sY2hhaW4gZGVmYXVsdCIKPiA+ID4gPiArIGhl
-bHAKPiA+ID4gPiArICAgRG8gbm90IHBhc3MgLW10dW5lOyB1c2Ugd2hhdGV2ZXIgdGhlIHRvb2xj
-aGFpbiB3YXMgY29uZmlndXJlZCB3aXRoLgo+ID4gPiA+ICsKPiA+ID4gPiArY29uZmlnIFJJU0NW
-X01UVU5FX0dFTkVSSUNfT09PCj4gPiA+ID4gKyBib29sICJnZW5lcmljLW9vbyIKPiA+ID4gPiAr
-IGRlcGVuZHMgb24gJChjYy1vcHRpb24sLW10dW5lPWdlbmVyaWMtb29vKQo+ID4gPiA+ICsgc2Vs
-ZWN0IE5PTlBPUlRBQkxFCj4gPiA+ID4gKyBzZWxlY3QgUklTQ1ZfTVRVTkVfRkFTVF9VTkFMSUdO
-RUQKPiA+ID4gPiArIGhlbHAKPiA+ID4gPiArICAgVHVuZSBmb3IgYSBnZW5lcmljIG91dC1vZi1v
-cmRlciBjb3JlICgtbXR1bmU9Z2VuZXJpYy1vb28pLiBUaGlzCj4gPiA+ID4gKyAgIGFsc28gYXNz
-dW1lcyBmYXN0IHVuYWxpZ25lZCBzY2FsYXIgYWNjZXNzZXMuCj4gPiA+ID4gKwo+ID4gPiA+ICtj
-b25maWcgUklTQ1ZfTVRVTkVfVFRfQVNDQUxPTgo+ID4gPiA+ICsgYm9vbCAiVGVuc3RvcnJlbnQg
-QXNjYWxvbiIKPiA+ID4gPiArIGRlcGVuZHMgb24gVE9PTENIQUlOX0hBU19NVFVORV9UVF9BU0NB
-TE9OX0Q4Cj4gPiA+ID4gKyBzZWxlY3QgTk9OUE9SVEFCTEUKPiA+ID4gPiArIHNlbGVjdCBSSVND
-Vl9NVFVORV9GQVNUX1VOQUxJR05FRAo+ID4gPiA+ICsgaGVscAo+ID4gPiA+ICsgICBUdW5lIGZv
-ciB0aGUgVGVuc3RvcnJlbnQgQXNjYWxvbiBjb3JlICgtbXR1bmU9dHQtYXNjYWxvbi1kOCkuIFRo
-aXMKPiA+ID4gPiArICAgYWxzbyBhc3N1bWVzIGZhc3QgdW5hbGlnbmVkIHNjYWxhciBhY2Nlc3Nl
-cy4KPiA+ID4gPiArCj4gPiA+ID4gK2NvbmZpZyBSSVNDVl9NVFVORV9DVVNUT00KPiA+ID4gPiAr
-IGJvb2wgIkN1c3RvbSIKPiA+ID4gPiArIGhlbHAKPiA+ID4gPiArICAgUGFzcyAtbXR1bmU9PFJJ
-U0NWX01UVU5FPiB0byB0aGUgY29tcGlsZXIuCj4gPiA+ID4gKwo+ID4gPiA+ICtlbmRjaG9pY2UK
-PiA+ID4gPiArCj4gPiA+ID4gK2NvbmZpZyBSSVNDVl9NVFVORQo+ID4gPiA+ICsgc3RyaW5nICJD
-dXN0b20gLW10dW5lIHZhbHVlIiBpZiBSSVNDVl9NVFVORV9DVVNUT00KPiA+ID4gPiArIGRlZmF1
-bHQgImdlbmVyaWMtb29vIiBpZiBSSVNDVl9NVFVORV9HRU5FUklDX09PTwo+ID4gPiA+ICsgZGVm
-YXVsdCAidHQtYXNjYWxvbi1kOCIgaWYgUklTQ1ZfTVRVTkVfVFRfQVNDQUxPTgo+ID4gPiA+ICsg
-ZGVmYXVsdCAiIgo+ID4gPiA+ICsgaGVscAo+ID4gPiA+ICsgICBUaGUgdmFsdWUgcGFzc2VkIHRv
-IC1tdHVuZT0sIGUuZy4gInNpZml2ZS03LXNlcmllcyIuIE9ubHkKPiA+ID4gPiArICAgZWRpdGFi
-bGUgd2hlbiB0aGUgIkN1c3RvbSIgQ1BVIHR1bmluZyBpcyBzZWxlY3RlZCwgaW4gd2hpY2ggY2Fz
-ZQo+ID4gPiA+ICsgICBpdCBtdXN0IG5vdCBiZSBlbXB0eSBvciB0aGUgYnVpbGQgd2lsbCBmYWls
-Lgo+ID4gPiA+ICsKPiA+ID4gPiArY29uZmlnIFJJU0NWX01UVU5FX0ZBU1RfVU5BTElHTkVECj4g
-PiA+ID4gKyBib29sCj4gPiA+ID4gKyBoZWxwCj4gPiA+ID4gKyAgIFNlbGVjdGVkIGJ5IC1tdHVu
-ZSBjaG9pY2VzIHRoYXQgaW1wbHkgZmFzdCB1bmFsaWduZWQgc2NhbGFyCj4gPiA+ID4gKyAgIGFj
-Y2Vzc2VzLiBGb3JjZXMgUklTQ1ZfRUZGSUNJRU5UX1VOQUxJR05FRF9BQ0NFU1MuCj4gPiA+ID4g
-Kwo+ID4gPiA+ICBjaG9pY2UKPiA+ID4gPiAgIHByb21wdCAiVW5hbGlnbmVkIEFjY2Vzc2VzIFN1
-cHBvcnQiCj4gPiA+ID4gKyBkZWZhdWx0IFJJU0NWX0VGRklDSUVOVF9VTkFMSUdORURfQUNDRVNT
-IGlmIFJJU0NWX01UVU5FX0ZBU1RfVU5BTElHTkVECj4gPiA+ID4gICBkZWZhdWx0IFJJU0NWX1BS
-T0JFX1VOQUxJR05FRF9BQ0NFU1MKPiA+ID4gPiAgIGhlbHAKPiA+ID4gPiAgICAgVGhpcyBkZXRl
-cm1pbmVzIHRoZSBsZXZlbCBvZiBzdXBwb3J0IGZvciB1bmFsaWduZWQgYWNjZXNzZXMuIFRoaXMK
-PiA+ID4gPiBAQCAtOTkxLDYgKzEwNTAsNyBAQCBjaG9pY2UKPiA+ID4gPgo+ID4gPiA+ICBjb25m
-aWcgUklTQ1ZfUFJPQkVfVU5BTElHTkVEX0FDQ0VTUwo+ID4gPiA+ICAgYm9vbCAiUHJvYmUgZm9y
-IGhhcmR3YXJlIHVuYWxpZ25lZCBhY2Nlc3Mgc3VwcG9ydCIKPiA+ID4gPiArIGRlcGVuZHMgb24g
-IVJJU0NWX01UVU5FX0ZBU1RfVU5BTElHTkVECj4gPiA+ID4gICBzZWxlY3QgUklTQ1ZfU0NBTEFS
-X01JU0FMSUdORUQKPiA+ID4gPiAgIGhlbHAKPiA+ID4gPiAgICAgRHVyaW5nIGJvb3QsIHRoZSBr
-ZXJuZWwgd2lsbCBydW4gYSBzZXJpZXMgb2YgdGVzdHMgdG8gZGV0ZXJtaW5lIHRoZQo+ID4gPiA+
-IEBAIC0xMDAyLDYgKzEwNjIsNyBAQCBjb25maWcgUklTQ1ZfUFJPQkVfVU5BTElHTkVEX0FDQ0VT
-Uwo+ID4gPiA+Cj4gPiA+ID4gIGNvbmZpZyBSSVNDVl9FTVVMQVRFRF9VTkFMSUdORURfQUNDRVNT
-Cj4gPiA+ID4gICBib29sICJFbXVsYXRlIHVuYWxpZ25lZCBhY2Nlc3Mgd2hlcmUgc3lzdGVtIHN1
-cHBvcnQgaXMgbWlzc2luZyIKPiA+ID4gPiArIGRlcGVuZHMgb24gIVJJU0NWX01UVU5FX0ZBU1Rf
-VU5BTElHTkVECj4gPiA+ID4gICBzZWxlY3QgUklTQ1ZfU0NBTEFSX01JU0FMSUdORUQKPiA+ID4g
-PiAgIGhlbHAKPiA+ID4gPiAgICAgSWYgdW5hbGlnbmVkIG1lbW9yeSBhY2Nlc3NlcyB0cmFwIGlu
-dG8gdGhlIGtlcm5lbCBhcyB0aGV5IGFyZSBub3QKPiA+ID4gPiBAQCAtMTAxMiw2ICsxMDczLDcg
-QEAgY29uZmlnIFJJU0NWX0VNVUxBVEVEX1VOQUxJR05FRF9BQ0NFU1MKPiA+ID4gPiAgY29uZmln
-IFJJU0NWX1NMT1dfVU5BTElHTkVEX0FDQ0VTUwo+ID4gPiA+ICAgYm9vbCAiQXNzdW1lIHRoZSBz
-eXN0ZW0gc3VwcG9ydHMgc2xvdyB1bmFsaWduZWQgbWVtb3J5IGFjY2Vzc2VzIgo+ID4gPiA+ICAg
-ZGVwZW5kcyBvbiBOT05QT1JUQUJMRQo+ID4gPiA+ICsgZGVwZW5kcyBvbiAhUklTQ1ZfTVRVTkVf
-RkFTVF9VTkFMSUdORUQKPiA+ID4gPiAgIGhlbHAKPiA+ID4gPiAgICAgQXNzdW1lIHRoYXQgdGhl
-IHN5c3RlbSBzdXBwb3J0cyBzbG93IHVuYWxpZ25lZCBtZW1vcnkgYWNjZXNzZXMuIFRoZQo+ID4g
-PiA+ICAgICBrZXJuZWwgYW5kIHVzZXJzcGFjZSBwcm9ncmFtcyBtYXkgbm90IGJlIGFibGUgdG8g
-cnVuIGF0IGFsbCBvbiBzeXN0ZW1zCj4gPiA+ID4gZGlmZiAtLWdpdCBhL2FyY2gvcmlzY3YvTWFr
-ZWZpbGUgYi9hcmNoL3Jpc2N2L01ha2VmaWxlCj4gPiA+ID4gaW5kZXggNDRmNWE0Mzk3NDFhLi4w
-OGYxYTMyMjI4ZWYgMTAwNjQ0Cj4gPiA+ID4gLS0tIGEvYXJjaC9yaXNjdi9NYWtlZmlsZQo+ID4g
-PiA+ICsrKyBiL2FyY2gvcmlzY3YvTWFrZWZpbGUKPiA+ID4gPiBAQCAtODksNiArODksMTEgQEAg
-Q0NfRkxBR1NfRlBVICA6PSAtbWFyY2g9JChzaGVsbCBlY2hvICQocmlzY3YtbWFyY2gteSkgfCBz
-ZWQgLUUgJ3MvKHJ2MzJpbWF8cnY2NGkKPiA+ID4gPgo+ID4gPiA+ICBLQlVJTERfQ0ZMQUdTICs9
-IC1tbm8tc2F2ZS1yZXN0b3JlCj4gPiA+ID4KPiA+ID4gPiArcmlzY3YtbXR1bmUgOj0gJChDT05G
-SUdfUklTQ1ZfTVRVTkU6IiUiPSUpCj4gPiA+ID4gK2lmbmVxICgkKHJpc2N2LW10dW5lKSwpCj4g
-PiA+ID4gK0tCVUlMRF9DRkxBR1MgKz0gLW10dW5lPSQocmlzY3YtbXR1bmUpCj4gPiA+ID4gK2Vu
-ZGlmCj4gPiA+ID4gKwo+ID4gPiA+ICBpZmVxICgkKENPTkZJR19DTU9ERUxfTUVETE9XKSx5KQo+
-ID4gPiA+ICAgS0JVSUxEX0NGTEFHUyArPSAtbWNtb2RlbD1tZWRsb3cKPiA+ID4gPiAgZW5kaWYK
-PiA+ID4gPiBAQCAtMTQ5LDYgKzE1NCwxNSBAQCBLQlVJTERfSU1BR0UgICAgICAgICAgICAgICAg
-ICAgICAgICAgOj0gJChib290KS8kKGJvb3QtaW1hZ2UteSkKPiA+ID4gPiAgbGlicy15ICs9IGFy
-Y2gvcmlzY3YvbGliLwo+ID4gPiA+ICBsaWJzLSQoQ09ORklHX0VGSV9TVFVCKSArPSAkKG9ianRy
-ZWUpL2RyaXZlcnMvZmlybXdhcmUvZWZpL2xpYnN0dWIvbGliLmEKPiA+ID4gPgo+ID4gPiA+ICth
-cmNocHJlcGFyZTogY2hlY2ttdHVuZQo+ID4gPiA+ICtQSE9OWSArPSBjaGVja210dW5lCj4gPiA+
-ID4gK2NoZWNrbXR1bmU6Cj4gPiA+ID4gK2lmZXEgKCQoQ09ORklHX1JJU0NWX01UVU5FX0NVU1RP
-TSkkKHJpc2N2LW10dW5lKSx5KQo+ID4gPiA+ICsgQGVjaG8gJyoqKiBDT05GSUdfUklTQ1ZfTVRV
-TkVfQ1VTVE9NIGlzIHNldCBidXQgQ09ORklHX1JJU0NWX01UVU5FIGlzIGVtcHR5LicgPiYyCj4g
-PiA+ID4gKyBAZWNobyAnKioqIFNldCB0aGUgY3VzdG9tIC1tdHVuZSB2YWx1ZSBvciBwaWNrIGFu
-b3RoZXIgQ1BVIHR1bmluZy4nID4mMgo+ID4gPiA+ICsgQGZhbHNlCj4gPiA+ID4gK2VuZGlmCj4g
-PiA+ID4gKwo+ID4gPiA+ICBpZmVxICgkKEtCVUlMRF9FWFRNT0QpLCkKPiA+ID4gPiAgaWZlcSAo
-JChDT05GSUdfTU1VKSx5KQo+ID4gPiA+ICBwcmVwYXJlOiB2ZHNvX3ByZXBhcmUKPiA+ID4gPiAt
-LQo+ID4gPiA+IDIuNDMuMAo+ID4gPiA+Cj4gPiA+ID4KPiA+ID4gPiBfX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwo+ID4gPiA+IGxpbnV4LXJpc2N2IG1haWxp
-bmcgbGlzdAo+ID4gPiA+IGxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKPiA+ID4gPiBo
-dHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJpc2N2Cj4g
-PiA+Cj4gPiA+IF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-Cj4gPiA+IGxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdAo+ID4gPiBsaW51eC1yaXNjdkBsaXN0cy5p
-bmZyYWRlYWQub3JnCj4gPiA+IGh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlz
-dGluZm8vbGludXgtcmlzY3YKPiA+ID4KCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdApsaW51eC1yaXNjdkBsaXN0
-cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGlu
-Zm8vbGludXgtcmlzY3YK
+On Wed, Nov 25, 2026 at 10:34:46AM +0100, David Hildenbrand (Arm) wrote:
+> mm->tlb_flush_batched packs a 15-bit pending and a 15-bit flushed
+> counter into one atomic_t, and resets both once pending gets large.
+> flush_tlb_batched_pending() updates flushed with a cmpxchg() against the
+> value it read before flushing.
+>
+> If the counters get reset and reach that same value again while
+> flush_tlb_mm() is running, the cmpxchg() succeeds and unmaps that
+> happened in the meantime are considered flushed. A later zap can then
+> skip the flush and leave stale writable TLB entries behind.
+>
+> Use two separate counters, never reset pending, and let the flusher
+> simply store the pending value it read before flushing. To keep pending
+> from wrapping around to flushed, pull flushed to pending - 1 once
+> pending is more than INT_MAX ahead.
+>
+> Preventing the wrapping is primarily required because
+> try_to_unmap_flush() as called from migration and reclaim code does
+> *not* go through flush_tlb_batched_pending(), as it does not iterate
+> MMs. So if nothing in the MM triggers flush_tlb_batched_pending(), there
+> would be a problem.
+>
+> As the separate counters are no longer read atomically together, we must
+> read "flushed" before "pending" (acquire/release), so a reader can never
+> pair a just moved-forward "flushed" value with an older "pending" value.
+>
+> We'll leave the barrier() between clearing the PTE and incrementing
+> "pending" alone for now: it should be a smp_mb__before_atomic(), but
+> existing arch code (x86: inc_mm_tlb_gen(), arm64: dsb(ishst) before the
+> TLBI, riscv: fully-ordered xchg() in ptep_get_and_clear()) implies a
+> barrier. This should be cleaned up or documented separately.
+>
+> As dup_mm() copies the counters using memcpy() while they can get
+> updated concurrently, a newly forked child could end up with "flushed"
+> being "pending + 1" and we could skip a later flush in the child. In
+> theory, this might have been possible before (load tearing), but two
+> separate counters make that easier to trigger. So let's just reset them to
+> 0 during fork(). Put it into the existing init_tlb_flush_pending() and
+> rename the function to make the name better match the wider scope.
+>
+> Note: if a flusher stalls between reading "pending" and storing it,
+> while "pending" advances by an exact multiple of 2^32, the counters
+> could compare equal and we could miss a flush. The same applies to a
+> writer that stalls while moving "flushed" forward.
+>
+> That is irrelevant in practice: both hold the PTL, so without PREEMPT_RT
+> they cannot get preempted, and wrapping within the ~20s soft lockup and
+> RCU stall timeouts would require more than 200 million batched unmaps
+> per second on a single mm, which is impossible in practice. Even with
+> PREEMPT_RT or long vCPU preemption, we would need minutes of unmap and
+> refault churn while the stalled task stays off the CPU, which is highly
+> unlikely and not a realistic attack vector.
+>
+> This effectively adds 4 bytes to mm_struct. However, on common 64-bit
+> configs it fits into the existing padding, leaving the size unchanged.
+>
+> [ david: use atomic_t instead of atomic64_t, reset counters during fork(),
+>          adjust description ]
+>
+> Fixes: 5ee2fa2f0636 ("mm/rmap: fix potential batched TLB flush race")
+> Cc: stable@vger.kernel.org
+> Reported-by: Kirk Swidowski <swidowski@google.com>
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Reviewed-by: Huang Ying <ying.huang@linux.alibaba.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+Looks sensible so:
+
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
+> ---
+> Changes in v2:
+> - Reset counters during fork()
+> - Adjust description
+> - Pick up tags (thanks!)
+> - Link to v1: https://patch.msgid.link/20261124-rmap-v1-1-e3dc48a4b527@kernel.org
+> ---
+>  include/linux/mm_inline.h |  6 +++-
+>  include/linux/mm_types.h  |  3 +-
+>  kernel/fork.c             |  2 +-
+>  mm/rmap.c                 | 70 +++++++++++++++++++++--------------------------
+>  4 files changed, 39 insertions(+), 42 deletions(-)
+>
+> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> index ab69b9930893f..71fa0596ff6f7 100644
+> --- a/include/linux/mm_inline.h
+> +++ b/include/linux/mm_inline.h
+> @@ -551,9 +551,13 @@ static inline bool anon_vma_name_eq(struct anon_vma_name *anon_name1,
+>
+>  void pfnmap_track_ctx_release(struct kref *ref);
+>
+> -static inline void init_tlb_flush_pending(struct mm_struct *mm)
+> +static inline void mm_init_tlb_flush(struct mm_struct *mm)
+>  {
+>  	atomic_set(&mm->tlb_flush_pending, 0);
+> +#ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
+> +	atomic_set(&mm->tlb_flush_batch_pending, 0);
+> +	atomic_set(&mm->tlb_flush_batch_flushed, 0);
+> +#endif
+>  }
+>
+>  static inline void inc_tlb_flush_pending(struct mm_struct *mm)
+> diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+> index 1ed35d258d2e3..9f51a0ec67451 100644
+> --- a/include/linux/mm_types.h
+> +++ b/include/linux/mm_types.h
+> @@ -1407,7 +1407,8 @@ struct mm_struct {
+>  		atomic_t tlb_flush_pending;
+>  #ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
+>  		/* See flush_tlb_batched_pending() */
+> -		atomic_t tlb_flush_batched;
+> +		atomic_t tlb_flush_batch_pending;
+> +		atomic_t tlb_flush_batch_flushed;
+>  #endif
+>  		struct uprobes_state uprobes_state;
+>  #ifdef CONFIG_PREEMPT_RT
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index 77d6c8fc38c66..63014f5fef42f 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+> @@ -1109,7 +1109,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
+>  	mm_pasid_init(mm);
+>  	RCU_INIT_POINTER(mm->exe_file, NULL);
+>  	mmu_notifier_subscriptions_init(mm);
+> -	init_tlb_flush_pending(mm);
+> +	mm_init_tlb_flush(mm);
+>  #if defined(CONFIG_TRANSPARENT_HUGEPAGE) && !defined(CONFIG_SPLIT_PMD_PTLOCKS)
+>  	mm->pmd_huge_pte = NULL;
+>  #endif
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index 65646ed6fc453..038435994b99a 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+> @@ -731,22 +731,12 @@ void try_to_unmap_flush_dirty(void)
+>  		try_to_unmap_flush();
+>  }
+>
+> -/*
+> - * Bits 0-14 of mm->tlb_flush_batched record pending generations.
+> - * Bits 16-30 of mm->tlb_flush_batched bit record flushed generations.
+> - */
+> -#define TLB_FLUSH_BATCH_FLUSHED_SHIFT	16
+> -#define TLB_FLUSH_BATCH_PENDING_MASK			\
+> -	((1 << (TLB_FLUSH_BATCH_FLUSHED_SHIFT - 1)) - 1)
+> -#define TLB_FLUSH_BATCH_PENDING_LARGE			\
+> -	(TLB_FLUSH_BATCH_PENDING_MASK / 2)
+> -
+>  static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
+>  		unsigned long start, unsigned long end)
+>  {
+>  	struct tlbflush_unmap_batch *tlb_ubc = &current->tlb_ubc;
+> -	int batch;
+>  	bool writable = pte_dirty(pteval);
+> +	unsigned int pending, flushed;
+>
+>  	if (!pte_accessible(mm, pteval))
+>  		return;
+> @@ -755,23 +745,21 @@ static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
+>  	tlb_ubc->flush_required = true;
+>
+>  	/*
+> -	 * Ensure compiler does not re-order the setting of tlb_flush_batched
+> +	 * Ensure compiler does not re-order the pending count update
+>  	 * before the PTE is cleared.
+>  	 */
+>  	barrier();
+> -	batch = atomic_read(&mm->tlb_flush_batched);
+> -retry:
+> -	if ((batch & TLB_FLUSH_BATCH_PENDING_MASK) > TLB_FLUSH_BATCH_PENDING_LARGE) {
+> -		/*
+> -		 * Prevent `pending' from catching up with `flushed' because of
+> -		 * overflow.  Reset `pending' and `flushed' to be 1 and 0 if
+> -		 * `pending' becomes large.
+> -		 */
+> -		if (!atomic_try_cmpxchg(&mm->tlb_flush_batched, &batch, 1))
+> -			goto retry;
+> -	} else {
+> -		atomic_inc(&mm->tlb_flush_batched);
+> -	}
+> +	atomic_inc(&mm->tlb_flush_batch_pending);
+> +
+> +	/*
+> +	 * If no flusher ran for a long time, "pending" could wrap around and
+> +	 * catch up with "flushed". Move "flushed" forward to prevent that.
+> +	 */
+> +	pending = atomic_read(&mm->tlb_flush_batch_pending);
+> +	flushed = atomic_read(&mm->tlb_flush_batch_flushed);
+> +	if (unlikely(pending - flushed > INT_MAX))
+> +		/* Pairs with atomic_read_acquire() in flush_tlb_batched_pending() */
+> +		atomic_set_release(&mm->tlb_flush_batch_flushed, pending - 1);
+>
+>  	/*
+>  	 * If the PTE was dirty then it's best to assume it's writable. The
+> @@ -805,25 +793,29 @@ static bool should_defer_flush(struct mm_struct *mm, enum ttu_flags flags)
+>   * if required. This will cost one additional flush per reclaim cycle paid
+>   * by the first operation at risk such as mprotect and mumap.
+>   *
+> - * This must be called under the PTL so that an access to tlb_flush_batched
+> - * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronise
+> + * This must be called under the PTL so that an access to the batch counters
+> + * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronize
+>   * via the PTL.
+>   */
+>  void flush_tlb_batched_pending(struct mm_struct *mm)
+>  {
+> -	int batch = atomic_read(&mm->tlb_flush_batched);
+> -	int pending = batch & TLB_FLUSH_BATCH_PENDING_MASK;
+> -	int flushed = batch >> TLB_FLUSH_BATCH_FLUSHED_SHIFT;
+> +	/*
+> +	 * Read flushed before pending. Pairs with atomic_set_release() in
+> +	 * set_tlb_ubc_flush_pending(), which updates flushed without a flush.
+> +	 */
+> +	const int flushed = atomic_read_acquire(&mm->tlb_flush_batch_flushed);
+> +	const int pending = atomic_read(&mm->tlb_flush_batch_pending);
+>
+> -	if (pending != flushed) {
+> -		flush_tlb_mm(mm);
+> -		/*
+> -		 * If the new TLB flushing is pending during flushing, leave
+> -		 * mm->tlb_flush_batched as is, to avoid losing flushing.
+> -		 */
+> -		atomic_cmpxchg(&mm->tlb_flush_batched, batch,
+> -			       pending | (pending << TLB_FLUSH_BATCH_FLUSHED_SHIFT));
+> -	}
+> +	if (pending == flushed)
+> +		return;
+> +
+> +	flush_tlb_mm(mm);
+> +	/*
+> +	 * Only set "flushed" equal to "pending" after flushing the TLB.
+> +	 * Racing flushers that store an older value can only cause an extra
+> +	 * flush.
+> +	 */
+> +	atomic_set(&mm->tlb_flush_batch_flushed, pending);
+>  }
+>  #else
+>  static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
+>
+> ---
+> base-commit: 1c1815d259fc11f14cfd80f8cc37fc067bf6c69e
+> change-id: 20261123-rmap-9b4b4cd2f886
+>
+> Best regards,
+> --
+> David Hildenbrand (Arm) <david@kernel.org>
+>
+
+--
+Cheers, Lorenzo
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
