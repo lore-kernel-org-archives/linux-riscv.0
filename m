@@ -2,95 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A7F5606A337
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 09:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D08C6606A322
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 10:43:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=29KgCBTE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TV2Exj0O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qfonkI1c;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8AJvMyL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Subject:To:From
+	:Date:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=j+Dc938qdazkLZ20v5kROGN15ydcHq1G8vuEhh8CrZA=; b=29KgCBTEbA/jVFxikU3BuCCy3f
-	Rh6TPjucpbQ3sDDIpEWjYVL4xNaYZsJBnkFB8Wm72Ki8xNCovY/DQ30cq6N0e9kWaBKSJ5YOJBsuF
-	CjtJAG8f32AE8TFES3E43rEv4tF1R0N5YyWWL15StB8jes6FYhMjIn2sKZOxsNpaRcxO5evOIi0jJ
-	nNZ+MKlGoHTdCAA8HvnWUxOUm0gLA0UhkGzNi/BX3RIiAzQRxxLAijO8RHDP6OAouBK4829f4EtLE
-	x37so0JhYUV5ttBRdiABQDVIwkovbQdmwFdExDLjX+G2nYMUGY3ZH1LkRSD0RWTdOXinGvLNwKG9z
-	llBtgErA==;
+	bh=o3ClZUf+orCVFavyDM20TbyzPlDc+KQrJNPL9t1/e2o=; b=qfonkI1crp9uScV4Oyacbx/IpE
+	LsH9Wb+9i7w0y5vw8vu4MIzVxjF0gDq4uDicpA8hyYpgdSDDJOsLk7GVir+o6LBWv5n7PuBFQKVij
+	cX09s13YQOGlpJvf4goDSgNRnlBGb2NfPDk/lLUNiIvylTrCf9D9sF/I8VAtTzE+2c+qRwd4iVwjv
+	zgujiCa/tKh8UARq/cLWvNosK95HcGGE2jyrIhdHKMCiMAXjM6gNbltPpUwqvP6KrgamnUVj7+yx4
+	OAF0cB7Xk/FPto9a6y5OByt9ifHgZR9W/E3tQIe33MIoeoK5lHF6Th6qVRaHbJ36J+8MqMx2fIDlL
+	DHXqR4Zw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ3Zy-0000000E5de-0YLT;
-	Thu, 03 Dec 2026 09:58:18 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZ4HU-0000000ECJ9-3joO;
+	Thu, 03 Dec 2026 10:43:16 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ3Zv-0000000E5aD-1SFu
+	id 1xZ4HT-0000000ECIe-3dth
 	for linux-riscv@lists.infradead.org;
-	Thu, 03 Dec 2026 09:58:16 +0000
+	Thu, 03 Dec 2026 10:43:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E55CA43E65;
-	Thu,  3 Dec 2026 09:58:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B62E1F00925;
-	Thu,  3 Dec 2026 09:58:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E794D623ED;
+	Thu,  3 Dec 2026 10:43:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CED1F00896;
+	Thu,  3 Dec 2026 10:43:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291894;
-	bh=GwKej1T3BOoQPomvPN4YWkh5UASqK9UKMcPoRc5lP9Q=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=TV2Exj0OWycWEcTRWZMOVZXtvl1uz4RYb2Fz84girIe0aw4V1uX4QYfZug15jKLjZ
-	 y3xunmaqha+m6vcMpOPSwJFqVnyF7e+StLvCZAu03nFy+MxOQuoaMVSyqlfDEOYsAZ
-	 mG8DipiyAHzRT7GbISghUq41hCKyKa4GPXm1H9OIt0/hzRIsv9wh+6aVRQXd1X3r31
-	 XVlH+dWdTXWUo5b+zH6idcB0l9VN4YSf8yvga1x7z8Duxf3MCfFQj8nUTr/boXGdpP
-	 hGV4ErMuajByVSWWAR1beo2DiF7FIFxXPR5U7hOy86RXxqYVJlC0ONO2fcHQuwf2XJ
-	 OY2ok5KiHtO+Q==
+	s=k20260515; t=1796294594;
+	bh=6T46157/RCboi+rpkHCijDHiA/zWKmzJnsG0JBdB8JU=;
+	h=Date:From:To:Subject;
+	b=Z8AJvMyL8wXyn3Y1HxTz3t7sYp+QOQyprraaK0BYgJP8ptoUQxEGZHUP6n0LLLLUX
+	 3GZKRAA0H1o+JVKFp8SFtFFtcve7xheU+Kq4VUVaR6fDlHrGg4VgPV22IMCyuspYLh
+	 ziYEBYCQSXWWap5Yqfev6DPkvHVeLWMzHA31lQNOYGY4taYEXouyySK+BMQeFiPFCw
+	 0PBwEzByL+MRkMteTDToCRznQ7UcTjury+S/KfSJAZ6usVd6hmYjuHNxqbtoo1VNXD
+	 3FBxXSoO+v8gcACrXi1KmGWt7rZqOBUNydcSfNnnGQoRwOdb0AIXYFL+X0o/AUqaUy
+	 U/YdeK4zMCGwg==
+Date: Thu, 3 Dec 2026 02:43:13 -0800
 From: Drew Fustini <fustini@kernel.org>
-Date: Thu, 03 Dec 2026 01:57:05 -0800
-Subject: [PATCH v13 4/5] dt-bindings: riscv: Add binding for CBQRI
- controllers
+To: soc@kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Joel Stanley <joel@jms.id.au>,
+	Joel Stanley <jms@oss.tenstorrent.com>,
+	Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+	Drew Fustini <dfustini@oss.tenstorrent.com>,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org
+Subject: [GIT PULL] RISC-V Tenstorrent devicetree changes for v7.5
+Message-ID: <axFHwSsA1y9iZ_Dy@thelio>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261203-dfustini-atl-sc-cbqri-dt-v13-4-eaa688b1624c@kernel.org>
-References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
-In-Reply-To: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
-To: Adrien Ricciardi <aricciardi@baylibre.com>, 
- Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>, 
- Atish Patra <atish.patra@linux.dev>, Babu Moger <babu.moger@amd.com>, 
- Ben Horgan <ben.horgan@arm.com>, Borislav Petkov <bp@alien8.de>, 
- Chen Pei <cp0613@linux.alibaba.com>, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Dave Hansen <dave.hansen@linux.intel.com>, 
- Dave Martin <Dave.Martin@arm.com>, Fenghua Yu <fenghuay@nvidia.com>, 
- Gong Shuai <gong.shuai@sanechips.com.cn>, Gong Shuai <gsh517@gmail.com>, 
- guo.wenjia23@zte.com.cn, James Morse <james.morse@arm.com>, 
- =?utf-8?q?Kornel_Dul=C4=99ba?= <mindal@semihalf.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, liu.qingtao2@zte.com.cn, 
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
- Peter Newman <peternewman@google.com>, 
- =?utf-8?q?Radim_Kr=C4=8Dm=C3=A1=C5=99?= <radim.krcmar@oss.qualcomm.com>, 
- Reinette Chatre <reinette.chatre@intel.com>, Rob Herring <robh@kernel.org>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Sunil V L <sunilvl@oss.qualcomm.com>, Tony Luck <tony.luck@intel.com>, 
- Weiwei Li <liwei1518@gmail.com>, yunhui cui <cuiyunhui@bytedance.com>, 
- Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, 
- Drew Fustini <fustini@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, 
- Jonathan Cameron <jic23@kernel.org>, 
- Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, 
- Zeng Heng <zengheng@picoheart.com>, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, x86@kernel.org, devicetree@vger.kernel.org, 
- linux-doc@vger.kernel.org
-X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4819; i=fustini@kernel.org;
- h=from:subject:message-id; bh=sKXr4EexR1L1i1sCn1FNTJvR16635O+nA1JRFhfXrew=;
- b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWQL2hprnlDdMm1r56tWo8tcIosCF75+s2gJg8y33kdZQ
- k62uTv/dZSyMIhxMciKKbJs+pB3YYlX6NcF819sg5nDygQyhIGLUwAmcjie4X/SrlV27z6JMloV
- OpWwnbAUNV0amBB98mX5oV0cOwMSLNsZ/llYqYSXzfD5H1tVXXTWnMHtz+/GgxapVzpfV/xZslT
- 4Ih8A
-X-Developer-Key: i=fustini@kernel.org; a=openpgp;
- fpr=1B6F948213EA489734F3997035D5CD577C1E6010
+Content-Disposition: inline
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,151 +74,59 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the device tree binding for RISC-V CBQRI capacity and bandwidth
-controllers. Each controller is named by a device-specific compatible
-followed by the generic compatible. The binding also describes the
-common riscv,cbqri-rcid and riscv,cbqri-mcid properties, and the
-riscv,cbqri-cache phandle, required for capacity controllers, that
-links a capacity controller to the cache whose capacity it allocates.
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Reviewed-by: Conor Dooley <conor.dooley@microchip.com>
-Reviewed-by: Zeng Heng <zengheng@picoheart.com>
-Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
-Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
-Signed-off-by: Drew Fustini <fustini@kernel.org>
----
- .../devicetree/bindings/riscv/riscv,cbqri.yaml     | 98 ++++++++++++++++++++++
- MAINTAINERS                                        |  1 +
- 2 files changed, 99 insertions(+)
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-diff --git a/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
-new file mode 100644
-index 000000000000..160b0bc797b1
---- /dev/null
-+++ b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
-@@ -0,0 +1,98 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/riscv/riscv,cbqri.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: RISC-V Capacity and Bandwidth QoS Register Interface (CBQRI) controller
-+
-+description: |
-+  The RISC-V CBQRI specification defines capacity-controller and
-+  bandwidth-controller register blocks that allocate cache capacity and memory
-+  bandwidth to resource-control IDs (RCIDs) and monitor usage per
-+  monitoring-counter ID (MCID):
-+  https://github.com/riscv-non-isa/riscv-cbqri/blob/main/riscv-cbqri.pdf
-+
-+  Allocation and monitoring share one register block, and a controller may
-+  implement either or both. A driver discovers which at runtime from the
-+  capabilities register, so the compatible names only the controller type. It
-+  does not distinguish allocation-only, monitoring-only or combined
-+  controllers, and no property declares monitoring support.
-+
-+maintainers:
-+  - Drew Fustini <fustini@kernel.org>
-+
-+properties:
-+  compatible:
-+    oneOf:
-+      - items:
-+          - enum:
-+              - tenstorrent,ascalon-shared-cache-controller
-+          - const: riscv,cbqri-capacity-controller
-+      - items:
-+          - not: {}
-+            description: Needs a vendor-specific compatible
-+          - const: riscv,cbqri-bandwidth-controller
-+
-+  reg:
-+    maxItems: 1
-+    description:
-+      The CBQRI controller register block.
-+
-+  riscv,cbqri-rcid:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description:
-+      The maximum number of RCIDs the controller supports. RCIDs are the
-+      resource-control IDs that allocation operations target.
-+
-+  riscv,cbqri-mcid:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    description:
-+      The maximum number of MCIDs the controller supports. MCIDs are the
-+      monitoring-counter IDs that usage-monitoring operations target. Present
-+      on controllers that implement monitoring.
-+
-+  riscv,cbqri-cache:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      Phandle to the cache node whose capacity this controller allocates.
-+      Applies to capacity controllers that back a CPU cache. The cache level
-+      and the harts sharing it are taken from that node's cache topology.
-+
-+required:
-+  - compatible
-+  - reg
-+
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: riscv,cbqri-capacity-controller
-+    then:
-+      required:
-+        - riscv,cbqri-rcid
-+        - riscv,cbqri-cache
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    l2_cache: l2-cache {
-+        compatible = "cache";
-+        cache-level = <2>;
-+        cache-unified;
-+        cache-size = <0xc00000>;
-+        cache-sets = <8192>;
-+        cache-block-size = <64>;
-+    };
-+
-+    qos-controller@a21a00c0 {
-+        compatible = "tenstorrent,ascalon-shared-cache-controller",
-+                     "riscv,cbqri-capacity-controller";
-+        reg = <0xa21a00c0 0xf40>;
-+        riscv,cbqri-rcid = <16>;
-+        riscv,cbqri-cache = <&l2_cache>;
-+    };
-+
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 1ba75a57c77b..636835e313ee 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -24137,6 +24137,7 @@ M:	Drew Fustini <fustini@kernel.org>
- R:	yunhui cui <cuiyunhui@bytedance.com>
- L:	linux-riscv@lists.infradead.org
- S:	Supported
-+F:	Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
- F:	arch/riscv/include/asm/qos.h
- F:	arch/riscv/include/asm/resctrl.h
- F:	arch/riscv/kernel/qos.c
+are available in the Git repository at:
 
--- 
-2.43.0
+  https://git.kernel.org/pub/scm/linux/kernel/git/tenstorrent/linux.git tags/tenstorrent-dt-for-v7.5
 
+for you to fetch changes up to 77d9e5c06412cd8ce25bd350f86e50d83e3ca2b5:
+
+  riscv: dts: tenstorrent: Add Atlantis platform (2026-11-29 22:00:38 -0800)
+
+----------------------------------------------------------------
+Tenstorrent device tree changes for v7.5
+
+Add the Atlantis platform, based on the Atlantis SoC with eight
+RVA23-compliant Ascalon-XG cores:
+- Document the Atlantis and Ascalon-XG compatibles and the Smrnmi
+  extension
+- Add the SoC device tree with the cores, APLIC, IMSIC, the PRCM clock
+  controller and the UARTs
+- Add the EVB, an internal bring-up board with UART1 as the console
+
+----------------------------------------------------------------
+Drew Fustini (Tenstorrent) (1):
+      dt-bindings: riscv: add Smrnmi extension description
+
+Joel Stanley (5):
+      dt-bindings: aplic: Add Tenstorrent Atlantis compatible
+      dt-bindings: imsics: Add Tenstorrent Atlantis compatible
+      dt-bindings: riscv: cpus: Add Tenstorrent Ascalon
+      dt-bindings: riscv: Add Tenstorrent Atlantis platform
+      riscv: dts: tenstorrent: Add Atlantis platform
+
+ .../bindings/interrupt-controller/riscv,aplic.yaml |   1 +
+ .../interrupt-controller/riscv,imsics.yaml         |   1 +
+ Documentation/devicetree/bindings/riscv/cpus.yaml  |   5 +
+ .../devicetree/bindings/riscv/extensions.yaml      |   6 +
+ .../devicetree/bindings/riscv/tenstorrent.yaml     |   4 +
+ arch/riscv/boot/dts/tenstorrent/Makefile           |   1 +
+ arch/riscv/boot/dts/tenstorrent/atlantis-evb.dts   |  29 ++
+ arch/riscv/boot/dts/tenstorrent/atlantis-soc.dtsi  | 467 +++++++++++++++++++++
+ 8 files changed, 514 insertions(+)
+ create mode 100644 arch/riscv/boot/dts/tenstorrent/atlantis-evb.dts
+ create mode 100644 arch/riscv/boot/dts/tenstorrent/atlantis-soc.dtsi
 
 _______________________________________________
 linux-riscv mailing list
