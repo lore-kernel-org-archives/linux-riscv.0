@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A85606A322
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 15:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE23F606A322
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 15:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iDq5U7Fk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=fQ0oMTkE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zizNIXem;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,39 +14,39 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XD9HcoSY4Gob5/ujuIZo3GdBx/G+hekUXGtSbjfcW/Y=; b=iDq5U7FkdIcTtz7WpT/UONPiw8
-	7CWIlQ5Wj2Am4NhkNOxHCYei2Fs/zi68UWEBEo9lvqGp90NljU2UDU9nh7UMJlzA1Qphq24Llklat
-	DxdzDRls7kLVBrW0ANve80v9T/wStt9pvf0RbOXN6uEt+D6BTGGaDVBZFjDQ2GS4E6s5MW59Kdm/u
-	eoHCo0pAA6OSVn22c/ZdHsST4RV+8rC2g89vcUjAiqCDxIV0QKHa/fitxJm+3M/hDynGHw6bJlxb9
-	SduOvEPbY2RhOhm5yfXG80n23UFA8Jxd/1M1mPwGB53dYAnl0uWcAZ20llShWtznFkGrGD3R0YZRD
-	1xqv0uDg==;
+	bh=kMHjPSpXAQ1lLGHhYJwOaecROtqxD3HLXZdEYHpv9JA=; b=zizNIXemM0uUZIFPsjIRkv0bMb
+	Fyr2Qjd/JRk9WF0Nrdj54a6S6bTiHxr91ennqUuclhPDF/OPV3iq7tKik++XviZ4XViC1fHpetUk1
+	K+rY5uwwctHNRKm1+4boWZV53OgGMS1iMmEB3NF7uLluUrehxhYh5SS5BBU6FhMpUQJHltdZG+Tgq
+	iwCaZwho4dLQNbWsoZnwPEDnQx61NZI53+eUqz+4d4HTJDqnLw4s47wHeb59oV6bYWEU20rueyZ8v
+	kQHfm+ndHpItjiqOA5c981fd9YJiT1lGb4QhFc30OysQ2ypGCIjFr++mNtLxn+9/emp6A81gweLd1
+	Gk2gROPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8y2-0000000FBSb-1wAs;
-	Thu, 03 Dec 2026 15:43:30 +0000
+	id 1xZ8yI-0000000FBWn-2q03;
+	Thu, 03 Dec 2026 15:43:46 +0000
 Received: from shelob.surriel.com ([96.67.55.147])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8xx-0000000FBQu-38VB;
-	Thu, 03 Dec 2026 15:43:28 +0000
+	id 1xZ8yF-0000000FBV3-0hdu;
+	Thu, 03 Dec 2026 15:43:45 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
 	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=4NDGpWVlQuYBs+NkBYV2ysM1OJOQuerFR5/EC/jd2Fw=; b=fQ0oMT
-	kEwNgHoZONOkTxWdE4z85khDs0Y+af50ShgNO8Le5s3RJ5HMZY/WaNItm6ftoAleigu/e7XpHY0Mr
-	ER5y7xOlAZVcYnNLEuZGtw+2vwRISWEXtPWqwg+lPTmBGgfKEQBbNpPkWEk8B1YDtZ+Qe4vF968yC
-	AfwCrX2RkDzSlrebLjTGsyikZd2HEnAxOoMMWLRhCT7GxeUPxS9EPeekAQ/f3b+aLfxZsq83HOS14
-	rUXLTjdq85tmiN8ySqI9nq/tvZ6zBIveZPhJfiTabr/rRS1pOf+i0AhZ3yN9q0tBQ7L9QJ/JLpjHT
-	IsY193OcDogP/+YJ3agyvRrf/dGA==;
+	:Resent-Message-ID; bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=; b=FZ0LYV
+	1C/UlC7xW9lzorYcI77FY/aBLKLFG1mzsVJmL9moJUVvA0iIofX8/MH4EtGOOnH6oh7KD4sZYDpZ1
+	Ls0hkn4T4+JC/MzA6ahnClkmYkshnmXyx+GuB/z0HsdzkOr2bvNqLZNuMGpzOg/0xn9kGt494uQVn
+	5c9JOCUnVGOcR0m/neKbVpcRlygyjw0PEKXY09Jd9IAo+o8n3w2TmJu1fk32Ht9n2BN1iTCli2hsJ
+	UiSf/88SnqmCJeVMumuVPrigb89pv44hF2EnEUHazGScTc8B84XGWwaWGSLiUQvu5agqbaaCjmKtr
+	QTesidG6+gp0pWSC0ALVd3E1OIGw==;
 Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
 	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.99.5)
 	(envelope-from <riel@surriel.com>)
-	id 1xZ8x6-00000002DV5-42cz;
-	Thu, 03 Dec 2026 15:42:32 +0000
-Message-ID: <6f3d0bcde741d73ae63dcb5eda432185ec91dff6.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 06/54] x86/mm/pat: don't count kernel image
- splits as direct map splits
+	id 1xZ8xd-00000002DVm-3LRG;
+	Thu, 03 Dec 2026 15:43:05 +0000
+Message-ID: <0f26316256ec704b910c0d31983b5bc02b314211.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 07/54] x86/mm/pat: drop KERN_WARNING from the
+ WARN() in __cpa_process_fault()
 From: Rik van Riel <riel@surriel.com>
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
 Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
@@ -68,10 +68,10 @@ Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
 	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 10:42:32 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-6-723f1e33c3d8@kernel.org>
+Date: Thu, 03 Dec 2026 10:43:05 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
 References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-6-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
 Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
  keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
  eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
@@ -100,8 +100,9 @@ User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_074326_692553_C9DC592A 
-X-CRM114-Status: GOOD (  11.19  )
+X-CRM114-CacheID: sfid-20261203_074344_026332_7FB27AC0 
+X-CRM114-Status: UNSURE (   7.03  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,28 +124,12 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> The DirectMap lines of /proc/meminfo count only the direct map. The
-> kernel
-> image mapping is never added to them.
+> WARN() prints its message at the warning level, so the KERN_WARNING
+> in the
+> format string is redundant.
 > 
-> CPA counts a split if virt_addr_valid() accepts the address and its
-> pfn is
-> mapped in the direct map. On 64-bit virt_addr_valid() accepts the
-> kernel
-> image mapping too, and its pfns are in the direct map, so the splits
-> of the
-> kernel image mapping are counted as well.
+> Drop it.
 > 
-> Such splits can happen when mark_rodata_ro() updates the protections
-> of the
-> kernel image.
-> 
-> Each split of the kernel image mapping moves 2M from DirectMap2M to
-> DirectMap4k, although the direct map does not change.
-> 
-> Count splits and collapses only for addresses in the direct map.
-> 
-> Fixes: 8eb5779f6b9c ("x86, mm: use pfn_range_is_mapped() with CPA")
 > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
 Reviewed-by: Rik van Riel <riel@surriel.com>
