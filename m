@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8529E606A6A4
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:20:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53B0606A6AE
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:20:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jSBHIbWK;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=T3i4SA46;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=Vu4h4kLK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DXGWH/Ms;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=Uegv/gsc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,59 +14,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xF8wPa1rmQ1tH4/0XLsgWY97tBKw0wMnZDjeEr/UVBE=; b=jSBHIbWKtR0ISLBWoBmBliI++A
-	v+9tjLFexhBS30Dw2UX4XRKJRMPJXb2Mq2LaTOq07VCgq+RBZVL/Gl6dmzfNdXufLC/Ej3dI/KpiZ
-	NOxA38dLS21xSDdfWOMIXW8l4anGS3WqkexAsuyuQwvEgkp8DGFiF1o5uPPXOjnPN9PIBgLh0sEZH
-	pZ+2vYTdmVsFSxVH29rXLNrtWkedc6Yg+jHVDyuVudPH/ewcvEVpx7Uz7jEZ/Sy8pXaPlte2EHc2J
-	PjbFjenxOrs73y3wqkCV3nhxJUzf3R2PFMpYWb6GQaEMJgFrTX6Oh6VgLF4iC/VHCgrkA500/rkwx
-	N+SHJ1qw==;
+	bh=+JrvThnfnh85m2OcZHqhKf5cnKiU/L7/ng7ZE92iNJw=; b=DXGWH/Ms3upl0MfWk/r1XOlgsA
+	otJ2pNHAbimqg2NWAZQ+MQ5KJKwkeQXd8BpzD8Z7Urb1QyK8q6RAEeIsnLWYs60VnaA6um1XHuRq6
+	D7xTVNuHXMDFdfCj9mjmdlWwVFcN4VqNf3bAqpxHnZpM88ADH+JMylb0zs7sPw0b4RVh1PxIMyMTT
+	BhyrlCGgRGcdhQWDxZ/wRUmfQyqQK/MjZxX8AKUMS6stko3dtFTWRQwOvmbEw7RiLuayLTFmO4IW4
+	ZvWcpDfWTF9GT4ZXKwakMlWRckkNLc5AJ/TMPaU1rkkxsv1s+tf63z0shKJ9qsjY4bEBy7u5HFYT8
+	QAZgHVgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCLt-0000000FkmO-3k9w;
-	Thu, 03 Dec 2026 19:20:21 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCLq-0000000FkkY-2tJ7;
-	Thu, 03 Dec 2026 19:20:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=JJf9cnutr3m7lOMNWNEPVHgWV5IBiOeVHYafdl7odkE=; b=T3i4SA46fbcKWZ6+u1RyDlya89
-	R6bMLwehYkp3jexUyp1Lee8jLQogiSF3Y+0MHLWxXoRswdrJ/4YPpUDKZVcQSdbogUisnWP14o2qQ
-	WTH0y6sNOkDwos2Y875xjXtr+7IGQFHwuiHE92/NH+l98vNcEL7mNTJ02mj3dGpQQnZ5mQ17/ZmpN
-	6p6SLDEe9OnujVGyW3CTFKwZ3VYFisg13FyEzOMZq7qcVxA/ew2sAsg36ZYCFCUy0PcKW/632t1V3
-	FVyHcIge0nmfxd46BjXbWznb0GaBSGxwk47nE2Nd9GeuS3L8jmIoaQJS5UvbxMOhPSs1p+JLQUfVX
-	zHgQ8iXQ==;
+	id 1xZCM9-0000000Fkuv-0ID8;
+	Thu, 03 Dec 2026 19:20:37 +0000
 Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCLn-0000000DbNj-2Dxw;
-	Thu, 03 Dec 2026 19:20:17 +0000
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZCM4-0000000Fks6-0R8u;
+	Thu, 03 Dec 2026 19:20:33 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=JJf9cnutr3m7lOMNWNEPVHgWV5IBiOeVHYafdl7odkE=; t=1796325615; x=1797189615; 
-	b=Vu4h4kLKALxlI3WBAXURHtR73dk84bNUYnaU78eOxiz0VGhADtSrnL/bvoFw+xrZ7aXU6gMMSJU
-	9odX21ifKgZmPC+5KyhSUKbhtU01SPyFc04UEyhloRMvTrriRGW/EGJOjI6v7QBDkH+5+lg6qoDIZ
-	ym2/ZVK3YPf16Mmf11z+nZPiq6ZNT3YgeCtrgdhydroTDIOzehzOjQWnrnNclgN7GTZ1Hbk0c+Abg
-	sa4kYDlZNXvU9B20lqXFSirB26D6nbzd1TseKCfiMUfWDqr+I0wfpw1wWDxh3nICd35sMBoZbHMun
-	VxIBSJzaKAxuPXgrGs5s0SghY1ekIA7LVD7g==;
+	bh=+X7e58GjEzFZFi0SXdPjfyBg89tTdbKIsAwTACFfP8s=; t=1796325632; x=1797189632; 
+	b=Uegv/gscJnQWR4WsaOLJv+sls1L8FMZSfRP4sI7z8IVflmBAuXOA1nInffDymXtVfXNf6i++lcD
+	wLRuKAamyGlcfM/nKTwkevvxt3RFGRPsLXSVDcbnV9KrTsnDg/E2EVNZbnjfYzdd21tbnpTLM2oOd
+	DHDr1Vu6htkQjXzg5W5SLho/qcDrrMcl42pWcH4n9mhkMOhqPku5kl7aTrrZvUXTvFmjAAyqpyN5Y
+	TJfLsSAuL/axXrUQsQYixAuZIMji2i4Rm8UND+T2GJh1mhQQ8Xf2atYhnWeG4p4hVWr5zu4ASs3uI
+	PiwrT65n3tIyG1Po9/Lq/ZISEp9FwJxuGKsQ==;
 Received: from [49.207.236.52] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCLb-0028Iw-8d;
-	Thu, 03 Dec 2026 14:20:03 -0500
+	id 1xZCLt-0028Iw-Dp;
+	Thu, 03 Dec 2026 14:20:21 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:42 +0530
-Subject: [PATCH 10/14] powercap/dtpm_cpu, hotplug: Update name & callback
- to match the hotplug state
+Date: Fri, 04 Dec 2026 00:46:43 +0530
+Subject: [PATCH 11/14] optee, cpu/hotplug: Update name to match the CPU
+ hotplug state
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
+Message-Id: <20261204-fix-cpuhp-state-names-v1-11-32e62361ce1d@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -129,9 +114,9 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_192015_721523_48001DF7 
-X-CRM114-Status: GOOD (  15.48  )
-X-Spam-Score: -0.0 (/)
+X-CRM114-CacheID: sfid-20261203_112032_149964_E46D79F3 
+X-CRM114-Status: GOOD (  13.15  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,51 +136,37 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The powercap dtpm_cpu driver registers a CPU hotplug teardown callback
-at CPUHP_AP_DTPM_CPU_DEAD, but names the state "dtpm_cpu:offline". This
-is misleading because the 'offline' suffix denotes the (teardown-only
-state within the) ONLINE section, and not the PREPARE section where this
-callback actually runs.
+The per-CPU notification IRQ callbacks are registered at
+CPUHP_AP_ONLINE_DYN, but their state name is
+"optee/pcpu-notif:starting". This is misleading because the 'starting'
+suffix denotes the earlier, interrupts-disabled STARTING section, and
+not the ONLINE section.
 
-Rename it to "dtpm_cpu:dead", following the naming convention documented
-in Documentation/core-api/cpu_hotplug.rst.
-
-Also, rename the registered CPU hotplug teardown callback to match the
-state that it is associated with.
+Rename it to "optee/pcpu-notif:online", following the naming convention
+documented in Documentation/core-api/cpu_hotplug.rst.
 
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
 
-Fixes: 4570ddda4338 ("powercap/drivers/dtpm: Encapsulate even more the code")
+Fixes: b3b4ced12c1b ("optee: add per cpu asynchronous notification")
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/powercap/dtpm_cpu.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/tee/optee/smc_abi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
-index 21355db6419d..39dd07bf0380 100644
---- a/drivers/powercap/dtpm_cpu.c
-+++ b/drivers/powercap/dtpm_cpu.c
-@@ -167,7 +167,7 @@ static struct dtpm_ops dtpm_ops = {
- 	.release	 = pd_release,
- };
+diff --git a/drivers/tee/optee/smc_abi.c b/drivers/tee/optee/smc_abi.c
+index 51624443359b..152f51b526e6 100644
+--- a/drivers/tee/optee/smc_abi.c
++++ b/drivers/tee/optee/smc_abi.c
+@@ -1153,7 +1153,7 @@ static int init_pcpu_irq(struct optee *optee, u_int irq)
+ 	optee->smc.notif_irq = irq;
  
--static int cpuhp_dtpm_cpu_offline(unsigned int cpu)
-+static int cpuhp_dtpm_cpu_dead(unsigned int cpu)
- {
- 	struct dtpm_cpu *dtpm_cpu;
- 
-@@ -292,8 +292,8 @@ static int dtpm_cpu_init(void)
- 	 * callbacks at different moments when the CPU online mask is
- 	 * consistent with the power numbers we want to update.
- 	 */
--	ret = cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:offline",
--				NULL, cpuhp_dtpm_cpu_offline);
-+	ret = cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:dead",
-+				NULL, cpuhp_dtpm_cpu_dead);
- 	if (ret < 0)
- 		return ret;
- 
+ 	pcpu_irq_num = irq;
+-	rc = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "optee/pcpu-notif:starting",
++	rc = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "optee/pcpu-notif:online",
+ 			       optee_cpuhp_enable_pcpu_irq,
+ 			       optee_cpuhp_disable_pcpu_irq);
+ 	if (!rc)
 
 -- 
 2.43.0
