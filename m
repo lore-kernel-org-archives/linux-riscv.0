@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7BEA606A322
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 01:57:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A0D606A322
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 01:59:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OhxyH2L4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjcSSLjk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TAxt/m2O;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrwNxUwt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,60 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mmkqDRCcHmh1YsCfvqZAvR55ykfSPXf5iPlEgkYdsxc=; b=OhxyH2L45b/YmYFMtzpi1li3K7
-	igGP+dqDFZhqxHkqAkhlF0QD1ZBbsZbuEzr9Ke9HcrfI0oiovZD2irYflUkBaYUFgeNP2HWnkjraD
-	CWu5URAtIunDcbVGhG8bPj7oZ1Bjxmuynus/J+dTVmvfG2SPukBSVpJA8StvIaBOxRJmCdY4TpbEE
-	CWblS/0xBogXprnXmFLplrb4hdhHQQWLQIzq7Szhg5NUVJtcinZXO0FS+w9Wf2ENccYuUB71Ja+sI
-	5N/puBB8Ua2VRyCTCvexKgoO7ZVWY52DsHbiJSCNZNofSmPjwl5ksS83DXvMopk7gcwos2LUIzEp1
-	nwhT/gPQ==;
+	bh=roaYdBAtfJhzzzBVZRCSe1/+A7tZj1YJyK/+QPhiEO4=; b=TAxt/m2Op5emyxJFX5r1wQ1N3z
+	BxAoqJDbGm4ANv6LoT90H39KU8VxkY944b4GY7fuMTmDss6zB1utkDDtVsH/vkncogdrySh/q24KG
+	19Z66YrKELU6Oc8wWuQTLVedI6BTcys3YNyhZhbKflKhLiKCmlqT/cTdvRf4MrIxgWvPlPAH96pQO
+	I1qpaSMDllRcc5ChzH1Cckobp772YWMATU5UqQQthjNXrfz02Ap68Fejj23Cwj9VJdJtFislc1+fE
+	ParJWOZVuLHZ8GZxqlsuBtSKO3ic2kNQyf7MGoZUvKJGZ00EMATvEq0tq+u7C4Oon0bjKy+BaGiPo
+	Jd2yJSkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYw4B-0000000DAoB-1fbG;
-	Thu, 03 Dec 2026 01:56:59 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYw6d-0000000DB3n-3QCr;
+	Thu, 03 Dec 2026 01:59:31 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYw4A-0000000DAo5-2ATn
+	id 1xYw6c-0000000DB3B-28Ja
 	for linux-riscv@lists.infradead.org;
-	Thu, 03 Dec 2026 01:56:58 +0000
+	Thu, 03 Dec 2026 01:59:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D358343CDE;
-	Thu,  3 Dec 2026 01:56:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2C51F00893;
-	Thu,  3 Dec 2026 01:56:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0F9DA41664;
+	Thu,  3 Dec 2026 01:59:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 131F01F000C1;
+	Thu,  3 Dec 2026 01:59:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796263017;
-	bh=67CmDDKDaHSn28PhT2q0mJzmUfhwmLDhCDmhlbEEgI4=;
+	s=k20260515; t=1796263169;
+	bh=Os/Ph165i9WvetBlj4xaxXrGtLfVouk9r8I8Z7KKRbo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gjcSSLjk7theHIeReDnKARYkftY9glGjzVmB4dSrV52c5WU0fu1JHMNBlKeKrDBHi
-	 ayvZpJy3tC8GEzd/r9Ro+2dzuEX0uH0XnTfCK24V7LOVgo/Tmj8UfEV4ic95rHshMz
-	 FKHhMoIN0ICd+1nQNVU1fdgJ9SS3G1aEnNYR0YDTbINrTlPpsALTpmAPx0EFjyaUv4
-	 Ra5jHflta5GWAlDbb169rOX/QHFL2LXr4WQkKIOeaSG4aOXgoF9Sjk7aAsyvp8ZkNX
-	 6meeiOPqi5+lhRcDmOnoUS7hLu1iBNbnn6Rd1FmjXbyFWCHXHSrukU8IXb1T3JqGSx
-	 FWIb4uyigl9mw==
+	b=LrwNxUwtp1LjO+YVbTgisNT0XX6LLn1XWrcSinEHZRF0Hn5AwrjIcdgAERucm4CDr
+	 1IPHcbYqdqy2hdqYy4vVzH1MS7h3DkeNg8s1UJ864GM5rjA9OFk7gG3qvfdkCSTfO5
+	 zRLNrQ+4o55UTVIC0keTyRh7jpiSezkRk3oyTNIsp8POff/ksYdCygudeTfb5taomk
+	 UGo42tzaPnK6OiEdp15o5+SnyW32SS8w84SyYZuL4kDjjcecikmTm0RNSAuDLXL7so
+	 fPJpkgIMqwOJQeHfbY3sVkuyMjLBu//6PtmDR2yBZbVz4UIBH1xkOI3xUh1xpL+C9c
+	 mls1kQO1qSB4g==
 From: Yixun Lan <dlan@kernel.org>
-To: Vlad Banea <montrealtango@gmail.com>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	E Shattow <e@freeshell.de>
 Cc: Yixun Lan <dlan@kernel.org>,
-	troy.mitchell@linux.spacemit.com,
-	wangruikang@iscas.ac.cn,
-	guodong.xu@oss.qualcomm.com,
-	jyc0019@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	devicetree@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k1: give each PCIe port its own DMA window
-Date: Thu,  3 Dec 2026 01:56:48 +0000
-Message-ID: <179626257418.1486840.13614782804229175990.b4-ty@b4>
+	spacemit@lists.linux.dev
+Subject: Re: [PATCH 0/2] SpacemiT K3 use 8gb memory size on CoM260 and Pico-ITX
+Date: Thu,  3 Dec 2026 01:59:25 +0000
+Message-ID: <179626306151.1491709.2726071524822410220.b4-ty@b4>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261113023158.2872492-1-montrealtango@gmail.com>
-References: <20261113023158.2872492-1-montrealtango@gmail.com>
+In-Reply-To: <20261115195112.32120-1-e@freeshell.de>
+References: <20261115195112.32120-1-e@freeshell.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -89,29 +81,25 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 12 Nov 2026 21:31:58 -0500, Vlad Banea wrote:
-> On K1 a PCIe master only sees DDR: bus addresses 0-2 GB map to CPU
-> 0-2 GB and bus 2-16 GB to CPU 4-18 GB. A root port does not forward
-> upstream an inbound access that falls inside its own memory window, so
-> dma-ranges must skip each port's own outbound window; the other ports'
-> windows reach memory.
+On Sun, 15 Nov 2026 11:50:58 -0800, E Shattow wrote:
+> Adjust from 16GiB to 8GiB memory size configuration on CoM260
+> and Pico-ITX for compatibility with 8GiB/16GiB/32GiB configurations.
 > 
-> The shared pcie-bus skips all three windows, bus 0x8000_0000-0xb7ff_ffff,
-> which leaves CPU addresses 0x1_0000_0000-0x1_37ff_ffff unreachable from
-> every port. Give each port its own bus that skips only its own window.
-> On boards with more than 2 GB of RAM, each port can then reach another
-> 512-640 MB without SWIOTLB bouncing.
+> It is expected that the bootloader will read EEPROM TLV value for
+> ID of the EEPROM part and adjust the device tree node accordingly.
+> In the simple case where adjustment is not performed however, then
+> the previous 16GiB range may overflow a 8GiB DRAM optioned board.
 > 
 > [...]
 
 Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
 
-[1/1] riscv: dts: spacemit: k1: Assign PCIe port its own DMA window
-      commit: 35ecd04bc97e15cdad049cfcdee43418e68fd280
+[1/2] riscv: dts: spacemit: k3: use com260 8gb memory configuration
+      commit: 620188e57e867ccc3da82454fadd3d2075c829cd
+[2/2] riscv: dts: spacemit: k3: use pico-itx 8gb memory configuration
+      commit: 2fd3e011589d0a340c31884d59d1df3403ce4526
 
 https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
-
-(With slightly ajdust the commit message)
 
 Best regards,
 -- 
