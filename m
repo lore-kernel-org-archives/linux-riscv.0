@@ -2,91 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3880F606A31F
-	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 23:36:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EF2F606A335
+	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 23:36:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0xa/W1xi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0l0GmhKb;
-	dkim=fail reason="signature verification failed" header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6h6KGHfm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EQyxT9Lc;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=EUKIA4b5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Subject:Cc:To:From:Mime-Version:Date:
+	References:In-Reply-To:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FLxxgmwr4zeHCe3/DOhNkkpgooKHAfFsChLH5yC1fLI=; b=0xa/W1xiDgyBn51e9BCPvqBqxR
-	pCbr52FLcJ0s7xSacz5tjNnuO1o5OnkL3Gj4oHQim1knFZnf4ufaaCLAgZqjt2oYgmB2MUZvxVW+k
-	4NBE/4kZsCHIFGB2XxczY4XlJEDJ14PXqrufR1Nnh5TbUkq/j2/twUWjM8KYxfLni6GofmebND7Sp
-	GfxfpIh5OyFiNf9UpEY8sQsd3+lkOsKCB1xu0Pf2jOz+a4nzp6aVb7dnalEUVQxwIXxLIwaspnkUY
-	cW2tw0pz7J9dmi+jA7r8LSct5tFihUOYogYDlk40hT9MY23o/9UmOn/xd/cnew3rKH1tWvNInaCeZ
-	0wOf4VUg==;
+	bh=XAQ55xzQ75dQxgZKTMDE7kM/CO5e8VXyQUwMKIU47Rg=; b=EQyxT9LcreAg+TCaJHxeGB72Pn
+	7R3ncGubg80coEW1UZ6TQ7cP3WjZcoa7lLMtX2hb9IUd00UYhTlnLoGzd0r0k6fad7pLtGJOM+cxc
+	y3xcBVGsu1NE8mAwXH7xcmxQrZ0XiYxcP5Ujr6SabEWkMPFKXzwui/pjNVwEKf5us7y9zc4VS+teQ
+	/zyNwaYbfYwQT2S1wNrH4hSgQ+4oe9tHKB+76GRXig/DLLuGmExT7xM5Py+yO8i2ecuYCfdBXEOUl
+	B6tUoMW0298F5dojeFLE5rXl9/7syb659BTlzlYwo8Pl7RjHWqrm+AoP3RfBefuPrM8koI5zUEbhG
+	g08Tzl/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xigjH-00000004mLY-40z8;
+	id 1xigjH-00000004mLU-3fiA;
 	Tue, 29 Dec 2026 23:35:43 +0000
-Received: from galois.linutronix.de ([193.142.43.55])
+Received: from mxhk.zte.com.cn ([160.30.148.34])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVWz-00000005B45-0epm;
-	Mon, 07 Dec 2026 10:01:14 +0000
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796637668;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=TACbaRMTMES0xsx0ijgXKwKF0ZmaJy1l+LLPXq7BlEM=;
-	b=0l0GmhKbzBMbvGMBl+eROkLjElcQj7raerPMl4sx+yaO5hE1Tv7KDUxitfFnX824KMdHH5
-	eAtHLxtzlxs3coHfloLw7stiC4lhlLyBoC6rjUw06Gk8ZYOU+sztktbxpTTpMNXv+TM4et
-	mbi8yo/T8EImjDTwzCxQyHvhs9SOvVURwxFTioyalWnzamIlXjHsl+hyekP9TuGwjxerDI
-	r0Ci/YiWQ9vAtNBPzkuFlRx0ywpsu1IhnqvKAQ025KupRMu3xrxItRaNia0gnAS5Tgwap8
-	GhrY65EkMrC5v7ptyKpia9b2PlDUNJryEJCcohr6WXk1UD0FeitoEw0Z/AIo2A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796637668;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=TACbaRMTMES0xsx0ijgXKwKF0ZmaJy1l+LLPXq7BlEM=;
-	b=6h6KGHfmcPgQv4ZdSAxEXE6L7LDOVmZwh8DAGJtLQh0c1YBUktxQFOPxmh2OseryiT5AkX
-	MqoE4TFNFPUKPwCw==
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Justinien Bouron <jbouron@amazon.com>,
-	Nam Cao <namcao@linutronix.de>
-Subject: [PATCH 0/2] Clean up pagefault perf sw event & tracepoints
-Date: Mon,  7 Dec 2026 11:00:58 +0100
-Message-ID: <cover.1796634200.git.namcao@linutronix.de>
+	id 1xZ2za-0000000Dy7c-1Noq
+	for linux-riscv@lists.infradead.org;
+	Thu, 03 Dec 2026 09:20:54 +0000
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jg8H65Ky9z4yjjK;
+	Thu, 03 Dec 2026 17:20:18 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796289618;
+	bh=fwb4YMASGoSuEZdRNPSzwY+CV/FSfcTcx8txF5J+vP4=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=EUKIA4b5x4EJ1OQsMYXoekRJBJi04eZa9I4PuHQTvi6RF3TxmrGwlCv76kTqjc40l
+	 BNFebt0rUCO1mO004e+Ejdco+YbBBjZM6ZHU55dpluH1AccWp/8ZnNPKXwPv++pYfs
+	 1JmzciZFFpWxyR54HIvtmaCr4YG6YVhS7bLR6E4R1iQX7tdA8j3RTUC3ghu5evZl3C
+	 nTvBjQzAQ4RQGXhqTQpLuJQFmqIqB/RGG2JcR4Wu/9kWssiFsOLON9ak73qh82KkdR
+	 evAstfL6vY/592KxuNGrRmoN4kRi9xwLzxXAaXnHoXwHwu9UKo7A/D0Y1wTDqyGB01
+	 cJwswHqUgyyYQ==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl1.zte.com.cn with SMTP id 6B39K7MS018842;
+	Thu, 3 Dec 2026 17:20:07 +0800 (+08)
+	(envelope-from hu.shengming@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Thu, 3 Dec 2026 17:20:09 +0800 (CST)
+X-Zmail-TransId: 2afa6b113449d60-07aa7
+X-Mailer: Zmail v1.0
+Message-ID: <20261203172009974SZYL_qqDfq0vzeDR-Wz7g@zte.com.cn>
+In-Reply-To: <avWqRtXhDwSDqlgs@xhacker>
+References: 20261112110525378dgDlKhA-G74_y3b6ZeZkz@zte.com.cn,avWqRtXhDwSDqlgs@xhacker
+Date: Thu, 3 Dec 2026 17:20:09 +0800 (CST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+From: <hu.shengming@zte.com.cn>
+To: <jszhang@kernel.org>, <yang.yicong@picoheart.com>
+Cc: <pjw@kernel.org>, <palmer@dabbelt.com>, <aou@eecs.berkeley.edu>,
+        <alex@ghiti.fr>, <akpm@linux-foundation.org>,
+        <baolin.wang@linux.alibaba.com>, <wangruikang@iscas.ac.cn>,
+        <linux-riscv@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+        <zhang.run@zte.com.cn>, <luo.haiyang@zte.com.cn>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSF0gcmlzY3Y6IG1tOiBMaW1pdCBwZXItcGFnZSBUTEIgZmx1c2hlcyBmb3IgbGFyZ2UgUFRFIGJhdGNoZXM=?=
+X-MAIL: mse-fl1.zte.com.cn 6B39K7MS018842
+X-TLS: YES
+X-ENVELOPE-SENDER: hu.shengming@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Thu, 03 Dec 2026 17:20:18 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B113452.000/4jg8H65Ky9z4yjjK
+X-Bad-Reply: References and In-Reply-To but no 'Re:' in Subject.
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_020113_347041_3E5F3F58 
-X-CRM114-Status: UNSURE (   5.77  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261203_012050_543431_78E0C6FC 
+X-CRM114-Status: GOOD (  15.27  )
+X-Spam-Score: -2.1 (--)
 X-Mailman-Approved-At: Tue, 29 Dec 2026 15:35:42 -0800
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,62 +93,63 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+> On Thu, Nov 12, 2026 at 11:05:25AM +0800, hu.shengming@zte.com.cn wrote:
+> > From: Shengming Hu <hu.shengming@zte.com.cn>
+> > 
+> > On systems without Svvptc, update_mmu_cache_range() performs one local
+> > TLB invalidation per PTE. With 4 KiB pages, installing a PTE-mapped
+> > 1 MiB anonymous folio requires 256 SFENCE.VMA instructions, or 256
+> > SINVAL.VMA instructions bracketed by SFENCE.W.INVAL and
+> > SFENCE.INVAL.IR.
+> > 
+> > Apply the existing local TLB range-flush policy to PTE batch updates.
+> > When nr exceeds tlb_flush_all_threshold, use local_flush_tlb_all_asid()
+> > to replace per-page invalidations with a single ASID-wide SFENCE.VMA.
+> > This orders the PTE writes before subsequent implicit page-table
+> > accesses and invalidates translations for the entire batch. As with
+> > range flushes, this may also evict unrelated translations for the same
+> > ASID.
+> > 
+> > Benchmark results from will-it-scale's page_fault1_processes under
+> > QEMU 9.1.93 (qemu-9.2.0-0.3.rc3.fc40), with svvptc=false and
+> > CONFIG_TRANSPARENT_HUGEPAGE=y (higher is better):> 
 
-This series is motivated by multiple rejected attempts in the past to
-add the page fault tracepoints for arm64, on the ground that each
-architectures should not have to call multiple different tracers (perf
-sw event, tracepoint) consistently with each other:
+> Can you test on real hw rather than on qemu to get the performance numbers?
 
-https://lore.kernel.org/lkml/554038c996662282df8a9d0482ef06f8d44fccc5.1745999587.git.namcao@linutronix.de/
-https://lore.kernel.org/lkml/20260520045524.75670-1-jbouron@amazon.com/
-https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
+> > 
+> > Folio size      Before       After     Change
+> > =============================================
+> > 4 KiB           116537      113503      -2.6%
+> > 512 KiB        1431962     1977519     +38.1%
+> > 1 MiB          1528457     2208209     +44.5%> 
 
-A common helper was suggested which would call all the tracers. That
-common helper already exists: mm_account_fault().
+> Since one page is the most case, if we really regressed about 2.6%, then I
+> think we need to evaluate whether the gain deserves the pay.
 
-This series move the perf pagefault sw event and pagefault tracepoint
-into that. This simplifies things, and also make the tracepoint
-available for arm64 and other architectures.
+Thanks both for your feedback, and sorry for the late response.
 
-Nam Cao (2):
-  mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
-  mm: Generalize page fault trace points
+I tested this patch on an 8-core RISC-V machine.
+Unfortunately, the results on real hardware are not as
+promising as those on QEMU.   :(
 
- arch/alpha/mm/fault.c      |  2 --
- arch/arc/mm/fault.c        |  2 --
- arch/arm/mm/fault.c        |  3 ---
- arch/arm64/mm/fault.c      |  3 ---
- arch/csky/mm/fault.c       |  3 ---
- arch/hexagon/mm/vm_fault.c |  2 --
- arch/loongarch/mm/fault.c  |  3 ---
- arch/m68k/mm/fault.c       |  2 --
- arch/microblaze/mm/fault.c |  3 ---
- arch/mips/mm/fault.c       |  2 -
- arch/nios2/mm/fault.c      |  3 ---
- arch/openrisc/mm/fault.c   |  3 ---
- arch/parisc/mm/fault.c     |  2 --
- arch/powerpc/mm/fault.c    |  3 ---
- arch/riscv/mm/fault.c      | 11 -----------
- arch/s390/mm/fault.c       |  2 --
- arch/sh/mm/fault.c         |  3 ---
- arch/sparc/mm/fault_32.c   |  3 ---
- arch/sparc/mm/fault_64.c   |  3 ---
- arch/x86/mm/fault.c        | 18 ------------------
- arch/xtensa/mm/fault.c     |  3 ---
- mm/memory.c                | 14 ++++++++++++--
- 22 files changed, 12 insertions(+), 81 deletions(-)
+The 4 KiB page case shows only a 0.x% performance
+regression, while the improvements for larger folios
+(512 KiB and 1 MiB) are also marginal, at only 0.x%.
 
--- 
-2.47.3
+Given that 4 KiB pages are by far the most common case,
+this optimization does not seem to provide significant
+benefits on real hardware.
 
+--
+With Best Regards,
+Shengming
 
 _______________________________________________
 linux-riscv mailing list
