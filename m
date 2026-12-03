@@ -2,108 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE23F606A322
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 15:43:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3E6606A322
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 16:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zizNIXem;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=FZ0LYV1C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kVhfqrU1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRal+juJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:To:Cc:
+	Subject:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kMHjPSpXAQ1lLGHhYJwOaecROtqxD3HLXZdEYHpv9JA=; b=zizNIXemM0uUZIFPsjIRkv0bMb
-	Fyr2Qjd/JRk9WF0Nrdj54a6S6bTiHxr91ennqUuclhPDF/OPV3iq7tKik++XviZ4XViC1fHpetUk1
-	K+rY5uwwctHNRKm1+4boWZV53OgGMS1iMmEB3NF7uLluUrehxhYh5SS5BBU6FhMpUQJHltdZG+Tgq
-	iwCaZwho4dLQNbWsoZnwPEDnQx61NZI53+eUqz+4d4HTJDqnLw4s47wHeb59oV6bYWEU20rueyZ8v
-	kQHfm+ndHpItjiqOA5c981fd9YJiT1lGb4QhFc30OysQ2ypGCIjFr++mNtLxn+9/emp6A81gweLd1
-	Gk2gROPQ==;
+	bh=y8JFmALxodZh5ZHzwaEzrPFgvGry6w4ZB9OSvqyStno=; b=kVhfqrU1nV1RYHDLsACQJJaQON
+	hgTcvzEoMEn0UkoKzbIItIZNBDxbLHqYmY358OX3/QzYXkgGT6yvoVK9moIEdfSwTrkWi7kf8aN2w
+	B1Nw+ieozmaR1DYHHoYv/uOOFtesGrN+PLZ6EwrbStR75O1mZzGgBxagxzPg4XWeRGInzx0qocFqH
+	zxIVelKcVGsR/sxdtakIpDKzBHa/XEmIqHW90jFrOR4fADnYA+oHrolgFvf59USPZULq28Qj4hfZH
+	gP96WETvkXhgfDc7uCACcaam+XvjqUamWyK8cUkYU+IBR3ViOrqGxkMewdE6gfR2eQeVsPbDgoZo6
+	wRYObHEQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8yI-0000000FBWn-2q03;
-	Thu, 03 Dec 2026 15:43:46 +0000
-Received: from shelob.surriel.com ([96.67.55.147])
+	id 1xZ9Q5-0000000FEyv-0Fjl;
+	Thu, 03 Dec 2026 16:12:29 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8yF-0000000FBV3-0hdu;
-	Thu, 03 Dec 2026 15:43:45 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=UXWqfh+LHl45lUPLvB88viG/CJuSMLLUtzbR4ORRvDw=; b=FZ0LYV
-	1C/UlC7xW9lzorYcI77FY/aBLKLFG1mzsVJmL9moJUVvA0iIofX8/MH4EtGOOnH6oh7KD4sZYDpZ1
-	Ls0hkn4T4+JC/MzA6ahnClkmYkshnmXyx+GuB/z0HsdzkOr2bvNqLZNuMGpzOg/0xn9kGt494uQVn
-	5c9JOCUnVGOcR0m/neKbVpcRlygyjw0PEKXY09Jd9IAo+o8n3w2TmJu1fk32Ht9n2BN1iTCli2hsJ
-	UiSf/88SnqmCJeVMumuVPrigb89pv44hF2EnEUHazGScTc8B84XGWwaWGSLiUQvu5agqbaaCjmKtr
-	QTesidG6+gp0pWSC0ALVd3E1OIGw==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZ8xd-00000002DVm-3LRG;
-	Thu, 03 Dec 2026 15:43:05 +0000
-Message-ID: <0f26316256ec704b910c0d31983b5bc02b314211.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 07/54] x86/mm/pat: drop KERN_WARNING from the
- WARN() in __cpa_process_fault()
-From: Rik van Riel <riel@surriel.com>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
- <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
- Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
- Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
- Marinas <catalin.marinas@arm.com>, Dave Hansen	
- <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
- <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
- Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
- Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
- Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 10:43:05 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-7-723f1e33c3d8@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	id 1xZ9Q2-0000000FEyk-45QI
+	for linux-riscv@lists.infradead.org;
+	Thu, 03 Dec 2026 16:12:27 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 1938D614A7;
+	Thu,  3 Dec 2026 16:12:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BC91F000C1;
+	Thu,  3 Dec 2026 16:12:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796314345;
+	bh=oOl+oMlNEQI4bJwl35hjPGEPuFQj5cQWV9MMW6SL5Es=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=NRal+juJ82ux4s3f3Njad4ZeaLbYDqbLWIv+x9JOy31h4sAoU7KMRUg5Od8Db7sKm
+	 LHPcEJ7s9byr90FRuIbsot33oyURGK1bLGcH5fTyBBS/OgyqFM64AXBm38LrYLqYK6
+	 PTDjH5SNecma19E7a97HAZiv+wlFuJDZy7AAa0d7NKgRwCVJYVQxzLTJ53HyZzTibk
+	 U3wn0l2gAPrttvNPtn6MK0KmkY4P/+91Xtc2D3x5Nb0GnX36C0QOmXm6238pDQ4aUP
+	 RcN97AVEITIf5s4gWFq/hZe6fAgnvw021fMoN5und44nS4CteDL/tr5QQ8L1+iu1ol
+	 z7d47Av5IIskQ==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_074344_026332_7FB27AC0 
-X-CRM114-Status: UNSURE (   7.03  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Mime-Version: 1.0
+Date: Thu, 03 Dec 2026 17:12:17 +0100
+Message-Id: <DNB8AEF8FZAL.2BM2TS3G55AMO@kernel.org>
+Subject: Re: [PATCH v6 5/7] rust: clk: add devres-managed clks
+Cc: "Jerome Brunet" <jbrunet@baylibre.com>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ "Viresh Kumar" <viresh.kumar@linaro.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Drew
+ Fustini" <fustini@kernel.org>, "Guo Ren" <guoren@kernel.org>, "Fu Wei"
+ <wefu@redhat.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
+ Gross" <tmgross@umich.edu>, "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>, <linux-pm@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-riscv@lists.infradead.org>, <linux-pwm@vger.kernel.org>,
+ <linux-clk@vger.kernel.org>, <rust-for-linux@vger.kernel.org>, "Boris
+ Brezillon" <boris.brezillon@collabora.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, "Maurice Hieronymus" <mhi@mailbox.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261013-clk-type-state-v6-0-a5e9977b3509@collabora.com>
+ <20261013-clk-type-state-v6-5-a5e9977b3509@collabora.com>
+ <DMYELN5M09W3.1SYPKW7DZ70E1@garyguo.net>
+ <189F36A9-D1C1-478A-A195-F94D037E4376@collabora.com>
+ <179580269373.2809466.3866997464599192193.b4-reply@b4>
+ <DN686PEEVSKX.2U3UDJGLRJCQZ@garyguo.net>
+In-Reply-To: <DN686PEEVSKX.2U3UDJGLRJCQZ@garyguo.net>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,8 +86,8 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -123,21 +96,52 @@ X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> WARN() prints its message at the warning level, so the KERN_WARNING
-> in the
-> format string is redundant.
-> 
-> Drop it.
-> 
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-
-Reviewed-by: Rik van Riel <riel@surriel.com>
-
--- 
-All Rights Reversed.
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+T24gRnJpIE5vdiAyNywgMjAyNiBhdCA4OjA0IFBNIENFVCwgR2FyeSBHdW8gd3JvdGU6Cj4gT24g
+RnJpIE5vdiAyNywgMjAyNiBhdCA2OjA0IFBNIEdNVCwgSmVyb21lIEJydW5ldCB3cm90ZToKPj4g
+T24gMjAyNi0xMS0xOCAxMTo0NyAtMDMwMCwgRGFuaWVsIEFsbWVpZGEgd3JvdGU6Cj4+PiAKPj4+
+IAo+Pj4gPiBPbiAxOCBOb3YgMjAyNiwgYXQgMTE6MjQsIEdhcnkgR3VvIDxnYXJ5QGdhcnlndW8u
+bmV0PiB3cm90ZToKPj4+ID4gCj4+PiA+IE9uIFR1ZSBPY3QgMTMsIDIwMjYgYXQgNjowNyBQTSBC
+U1QsIERhbmllbCBBbG1laWRhIHdyb3RlOgo+Pj4gPj4gTWFueSBkcml2ZXJzIG9ubHkgbmVlZCBh
+IGNsb2NrIHJ1bm5pbmcgZm9yIGFzIGxvbmcgYXMgdGhlIGRldmljZSBpcwo+Pj4gPj4gYm91bmQg
+YW5kIG5ldmVyIHRvdWNoIGl0IGFmdGVyd2FyZHMuIEluIEMsIGRldm1fY2xrX2dldF9lbmFibGVk
+KCkgYW5kCj4+PiA+PiBkZXZtX2Nsa19nZXRfb3B0aW9uYWxfZW5hYmxlZCgpIGNvdmVyIHRoaXMg
+Y2FzZS4KPj4+ID4+IAo+Pj4gPj4gQWRkIGRldm1fZW5hYmxlKCksIGRldm1fZW5hYmxlX29wdGlv
+bmFsKCkgYW5kCj4+PiA+PiBkZXZtX2VuYWJsZV9vcHRpb25hbF93aXRoX3JhdGUoKSwgd2hpY2gg
+d3JhcCB0aGUgQyBoZWxwZXJzLiBUaGV5IHJldHVybgo+Pj4gPj4gbm8gaGFuZGxlLCBzbyB0aGUg
+ZHJpdmVyIGtlZXBzIG5vdGhpbmcgaW4gaXRzIGRhdGEgYW5kIGNhbm5vdCBjaGFuZ2UgdGhlCj4+
+PiA+PiBzdGF0ZSBvZiB0aGUgY2xvY2suIFRoZSBjbG9jayBpcyBkaXNhYmxlZCwgdW5wcmVwYXJl
+ZCBhbmQgcHV0IHdoZW4gdGhlCj4+PiA+PiBkZXZpY2UgaXMgdW5ib3VuZC4KPj4+ID4+IAo+Pj4g
+Pj4gVGhpcyBtaXJyb3JzIHJlZ3VsYXRvcjo6ZGV2bV9lbmFibGUoKSBhbmQgZGV2bV9lbmFibGVf
+b3B0aW9uYWwoKS4KPj4+ID4+IAo+Pj4gPj4gUmV2aWV3ZWQtYnk6IEFsZXhhbmRyZSBDb3VyYm90
+IDxhY291cmJvdEBudmlkaWEuY29tPgo+Pj4gPj4gU2lnbmVkLW9mZi1ieTogRGFuaWVsIEFsbWVp
+ZGEgPGRhbmllbC5hbG1laWRhQGNvbGxhYm9yYS5jb20+Cj4+PiA+IAo+Pj4gPiBHaXZlbiBhbGwg
+dGhlIGRldmljZSByZXNvdXJjZSBsaWZldGltZSBjaGFuZ2VzLCBkbyB3ZSBzdGlsbCBuZWVkIHRo
+aXMgbm93LCBvcgo+Pj4gPiB3b3VsZCBwdXR0aW5nIGEgZ3VhcmQgaW4gZHJpdmVyIHByaXZhdGUg
+ZGF0YSB0byBiZSBkcm9wcGVkIGF1dG9tYXRpY2FsbHkgdXBvbgo+Pj4gPiB1bmJpbmQgYmUgc3Vm
+ZmljaWVudD8KPj4+IAo+Pj4gSSB0aGluayB3ZSBzaG91bGQgc3RpbGwgcHJvdmlkZSB0aGlzLiBN
+YW55IGRyaXZlcnMgb25seSBjYXJlIHRoYXQgdGhlIGNsb2NrIGJlCj4+PiBlbmFibGVkIGF0IGEg
+Z2l2ZW4gcmF0ZSwgYW5kIGRvIG5vdCBjYXJlIGFib3V0IHRoZSBoYW5kbGUuIEkgdGhpbmsgdGhp
+cyBoYXMKPj4+IGxpdHRsZSB0byBkbyB3aXRoIEMgb3IgUnVzdCBhbmQgc2hvdWxkIGJlIHN1cHBv
+cnRlZCBpbiBSdXN0IHRvby4KPj4+IAo+Pj4g4oCUIERhbmllbAo+Pgo+PiBHYXJ5LCBpcyB0aGlz
+IE9LIHdpdGggeW91ID8gaWYgaXQgaXMsIEkgY2FuIHRha2UgYXMgaXQgaXMuCj4KPiBJdCdzIGEg
+Yml0IGFnYWluc3QgdGhlIHRyZW5kIHRoYXQgd2UncmUgZG9pbmcgZWxzZXdoZXJlIHdoZXJlIHRo
+aW5ncyB0aGF0IGFyZQo+IG1hbmFnZWQgQVBJcyBhcmUgY2hhbmdlZCB0byBiZWNvbWUgZ3VhcmRz
+IHRoYXQgZ2V0cyBlbWJlZGRlZCBpbiBkcml2ZXJzIChzbyB0aGUKPiBsaWZldGltZSByZWxhdGlv
+bnNoaXAgaXMgdHJhY2tlZCBieSB0aGUgdHlwZSBzeXN0ZW0pLiBUaGF0IHNhaWQsIGNsay9yZWd1
+bGF0b3JzCj4gdXN1YWxseSBkb24ndCBpbnRlcmFjdCB3aXRoIG90aGVyIGRldmljZSByZXNvdXJj
+ZXMsIHNvIHByb2JhYmx5IGtlZXBpbmcgZGV2bSBpcwo+IGZpbmUsIHNvIG5vdCBhIGJsb2NraW5n
+IGNvbmNlcm4gZnJvbSBtZS4KPgo+IFRoYXQgc2FpZCwgSSdkIGxpa2UgdG8gaGVhciBEYW5pbG8n
+cyB0aG91Z2h0IG9uIHRoaXMgb25lLgoKRm9yIGNsayBhbmQgcmVndWxhdG9ycyBzcGVjaWZpY2Fs
+bHkgaXQgaXMgbm90IGEgaHVnZSBjb25jZXJuIGZvciBtZSB0byBoYXZlCmRldm1fKiBoZWxwZXJz
+LCBidXQgaW4gZ2VuZXJhbCBJIGRvbid0IHdhbnQgdG8gYWRkIG1vcmUgb2YgdGhlbS4KCkknZCBy
+YXRoZXIgd2FudCB0byBnZXQgcmlkIG9mIGRldnJlcyBpbiBSdXN0LCBhcyBpdCBjYW4gbGVhZCB0
+byBzdWJ0bGUgb3JkZXJpbmcKaXNzdWVzIHdpdGggdGhlIGxpZmV0aW1lIGRlc2lnbiB3ZSBoYXZl
+IGZvciBkZXZpY2UgcmVzb3VyY2VzLgoKU28sIGlmIHdlIGRvbid0IHRoaW5rIHRoZXkgYWRkIGEg
+bG90IG9mIGJlbmVmaXQsIGxldCdzIGp1c3QgYXZvaWQgdGhlbSBzbyB3ZQpkb24ndCBnaXZlIHBl
+b3BsZSBpZGVhcy4gOikKCkluZGVwZW5kZW50IGZyb20gdGhhdCwgYm90aCB0aGUgY2xrIGFuZCBy
+ZWd1bGF0b3IgQVBJcyBzaG91bGQgYmUgY29uc3RyYWluZWQgYnkKdGhlIGxpZmV0aW1lIG9mIHRo
+ZWlyIGNvcnJlc3BvbmRpbmcgRGV2aWNlPEJvdW5kPiB0aGV5IGFyZSBhc3NvY2lhdGVkIHdpdGgu
+CgpJJ20gZmluZSBpZiB0aGlzIGlzIGRvbmUgYXMgYSBmb2xsb3cgdXAgdGhvdWdoLgoKVGhhbmtz
+LApEYW5pbG8KCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+CmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdApsaW51eC1yaXNjdkBsaXN0cy5pbmZyYWRlYWQub3Jn
+Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcmlzY3YK
