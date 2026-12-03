@@ -2,69 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BC4606A322
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC06606A332
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 19:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qabx6vYa;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoL9W28F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i3bJu+bg;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=KaUSOTvL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Eu6g6jQijyencETs9ualNTK4eidMsGActkQWz1f/mXk=; b=qabx6vYa8C0WF3DaozVHhhoqnP
-	nwXFhy/r2XQI4lC5LeT36At055B4osUZ6VCXiI/P/FTx3ppu//KF85GBwzGQp08oqBAaSrQrKRrxu
-	mxnkxa+rs2uPedVyrnb6ePA3miUr0gAookC5KHxMMWwyspTZRGAqbvpnl17JB75l8Zl+jAalTVqlJ
-	+EdrxD0AqAeRRhU9uUWJizzMP4LyPCBdCLEO7QIE4k06bl8h1gN56AgdvHrfXrGgj5pStXVSEihvl
-	/MCWAF9HncNe5CLLANvjM1l1+/boN71/P8rMY4/nZA80lr/wBDKo8W5k6xyj0zQTu+ZGHrvNq7/Al
-	frepaQXA==;
+	bh=nE2M5ymLkxXPIgNCvSBq25k4aNP7FMRmIZUyn1/TefQ=; b=i3bJu+bgFOZV6//gZ/u18wOGGC
+	EsBC7Q+yGbdLmT1QwJIaQBoYcpL68bbyQtA5mQMGfzsRdQVTQsJ4yCJuBMgEC6f1tPDdeSdQDF+pc
+	kxHfRaZy6miRD3C8y8OVsizVUQ6cxGpHjx/4OaC+2mpdlQ8WdP+29bU3JfeE3PBmDtLZyWz8iras4
+	xn5mZgABtF14gV5O/MyviealbUItHc3lzcFRXVpGHqvII0LaykEOaoFn6M5LDMe3jfI/ToHl1YQWo
+	xpzExuVRRsaKDTX1nvDuuDmXS1CF444uBAdErmvRfunzcygH5pfbJ9S9k9KVC9czWEa3Mwim6f831
+	p1BQr3jw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZC3r-0000000FgTd-2lQJ;
-	Thu, 03 Dec 2026 19:01:43 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZCJC-0000000FjL9-1VkJ;
+	Thu, 03 Dec 2026 19:17:34 +0000
+Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZC3p-0000000FgTF-33mj
-	for linux-riscv@lists.infradead.org;
-	Thu, 03 Dec 2026 19:01:42 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 072876224C;
-	Thu,  3 Dec 2026 19:01:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7CC1F00937;
-	Thu,  3 Dec 2026 19:01:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324500;
-	bh=phIPulS8TFtJsCwtTY4RQVVL9zA9TIR9usrVeVdYQUs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NoL9W28FlQtL62X1/GhDnR+0BLRGrpjDNelCt2ymjGHbnorm+YWHnMOB+sMuL6qk+
-	 LLCUOlxQz3bfscs2GH92qRWT0eY88JXEO3G7TOCDVuMG5bXXJdVtae1nuQJdxP8WoW
-	 HkgGOMun+n5wxwfBzSMgGDvxIBIpiaYAA6s8/LzXwgih5dgvwePXGwuhskkgVfe647
-	 V4d9kBApQ8aO/tcuZKtha+pMr5JOJKJUCXxkeeRtnOTmqjy+XM7TP/GOqBtDAfoDeJ
-	 sg0k3QhUouhp5Qtrz5o1Fd51okzktw5kEwsdJYTL6V2v+mGNJwo+U++hdFYYUHH0Uk
-	 Rxc+K/ujVFXGQ==
-Date: Thu, 3 Dec 2026 19:01:31 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Rik van Riel <riel@surriel.com>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, stable@vger.kernel.org, Kirk Swidowski <swidowski@google.com>, 
-	Huang Ying <ying.huang@linux.alibaba.com>
-Subject: Re: [PATCH v2] mm/rmap: avoid reusing batched TLB flush generations
-Message-ID: <axG4WPrPkjfIl8-7@pazuzu>
-References: <20261125-rmap-v2-1-0ba817662eac@kernel.org>
+	id 1xZCJ6-0000000FjFe-0K0k;
+	Thu, 03 Dec 2026 19:17:32 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=pq+xZMBo4Xc9fk/NNHbBkbvHhGZFZ96z7icBjy/qc/4=; t=1796325448; x=1797189448; 
+	b=KaUSOTvLqFv0lgBwAYa9+hw7l1Fg7OGhpqAqJZOvaHtTT3t+3oSTO7t3qdaZqYiQnoA9zEIB+9u
+	TTNj6PjvLyccHpM/ZhDFKbdmY0xujZj1RYwSGZ7yCkxZ9qhg2J+h0aKSR15mJBtFdM51YyesppC7k
+	JcbIg1OTxlKqxDafAxwvGU8c4Iyl9bg6ZpV1FOkxJjCF1TXb54nAKnEnKtLHDVTGZGQApX70qq+ew
+	efwQan225WhVKIgRaAkVg5IHE+Q/SGWiDcxkbfec49bBGKWnn0MiuTWlGJ6VSd7I3eeO1TULgVjvR
+	eaP2IICHwDaS2D5jWRx8oGtnmgCf0wI8zldA==;
+Received: from [49.207.236.52] (helo=[127.0.1.1])
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xZCIx-0028Iw-Kk;
+	Thu, 03 Dec 2026 14:17:19 -0500
+From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Date: Fri, 04 Dec 2026 00:46:33 +0530
+Subject: [PATCH 01/14] mailbox/zynqmp, cpu/hotplug: Update name & callbacks
+ to match their hotplug states
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261125-rmap-v2-1-0ba817662eac@kernel.org>
+Message-Id: <20261204-fix-cpuhp-state-names-v1-1-32e62361ce1d@csail.mit.edu>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+To: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Etienne Carriere <etienne.carriere@linaro.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+ "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
+ Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+X-Mailer: b4 0.13.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_111728_305955_80AAC808 
+X-CRM114-Status: GOOD (  13.03  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,262 +129,70 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 25, 2026 at 10:34:46AM +0100, David Hildenbrand (Arm) wrote:
-> mm->tlb_flush_batched packs a 15-bit pending and a 15-bit flushed
-> counter into one atomic_t, and resets both once pending gets large.
-> flush_tlb_batched_pending() updates flushed with a cmpxchg() against the
-> value it read before flushing.
->
-> If the counters get reset and reach that same value again while
-> flush_tlb_mm() is running, the cmpxchg() succeeds and unmaps that
-> happened in the meantime are considered flushed. A later zap can then
-> skip the flush and leave stale writable TLB entries behind.
->
-> Use two separate counters, never reset pending, and let the flusher
-> simply store the pending value it read before flushing. To keep pending
-> from wrapping around to flushed, pull flushed to pending - 1 once
-> pending is more than INT_MAX ahead.
->
-> Preventing the wrapping is primarily required because
-> try_to_unmap_flush() as called from migration and reclaim code does
-> *not* go through flush_tlb_batched_pending(), as it does not iterate
-> MMs. So if nothing in the MM triggers flush_tlb_batched_pending(), there
-> would be a problem.
->
-> As the separate counters are no longer read atomically together, we must
-> read "flushed" before "pending" (acquire/release), so a reader can never
-> pair a just moved-forward "flushed" value with an older "pending" value.
->
-> We'll leave the barrier() between clearing the PTE and incrementing
-> "pending" alone for now: it should be a smp_mb__before_atomic(), but
-> existing arch code (x86: inc_mm_tlb_gen(), arm64: dsb(ishst) before the
-> TLBI, riscv: fully-ordered xchg() in ptep_get_and_clear()) implies a
-> barrier. This should be cleaned up or documented separately.
->
-> As dup_mm() copies the counters using memcpy() while they can get
-> updated concurrently, a newly forked child could end up with "flushed"
-> being "pending + 1" and we could skip a later flush in the child. In
-> theory, this might have been possible before (load tearing), but two
-> separate counters make that easier to trigger. So let's just reset them to
-> 0 during fork(). Put it into the existing init_tlb_flush_pending() and
-> rename the function to make the name better match the wider scope.
->
-> Note: if a flusher stalls between reading "pending" and storing it,
-> while "pending" advances by an exact multiple of 2^32, the counters
-> could compare equal and we could miss a flush. The same applies to a
-> writer that stalls while moving "flushed" forward.
->
-> That is irrelevant in practice: both hold the PTL, so without PREEMPT_RT
-> they cannot get preempted, and wrapping within the ~20s soft lockup and
-> RCU stall timeouts would require more than 200 million batched unmaps
-> per second on a single mm, which is impossible in practice. Even with
-> PREEMPT_RT or long vCPU preemption, we would need minutes of unmap and
-> refault churn while the stalled task stays off the CPU, which is highly
-> unlikely and not a realistic attack vector.
->
-> This effectively adds 4 bytes to mm_struct. However, on common 64-bit
-> configs it fits into the existing padding, leaving the size unchanged.
->
-> [ david: use atomic_t instead of atomic64_t, reset counters during fork(),
->          adjust description ]
->
-> Fixes: 5ee2fa2f0636 ("mm/rmap: fix potential batched TLB flush race")
-> Cc: stable@vger.kernel.org
-> Reported-by: Kirk Swidowski <swidowski@google.com>
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Reviewed-by: Huang Ying <ying.huang@linux.alibaba.com>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+The SGI setup registers its CPU hotplug callbacks at
+CPUHP_AP_ONLINE_DYN, but names the state "mailbox/sgi:starting".
+This is misleading because the 'starting' suffix denotes the earlier,
+interrupts-disabled STARTING section, and not the ONLINE section.
 
-Looks sensible so:
+Rename it to "mailbox/sgi:online", following the naming convention
+documented in Documentation/core-api/cpu_hotplug.rst.
 
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Also, rename the registered CPU hotplug startup and teardown callbacks
+to match the states that they are associated with.
 
-> ---
-> Changes in v2:
-> - Reset counters during fork()
-> - Adjust description
-> - Pick up tags (thanks!)
-> - Link to v1: https://patch.msgid.link/20261124-rmap-v1-1-e3dc48a4b527@kernel.org
-> ---
->  include/linux/mm_inline.h |  6 +++-
->  include/linux/mm_types.h  |  3 +-
->  kernel/fork.c             |  2 +-
->  mm/rmap.c                 | 70 +++++++++++++++++++++--------------------------
->  4 files changed, 39 insertions(+), 42 deletions(-)
->
-> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> index ab69b9930893f..71fa0596ff6f7 100644
-> --- a/include/linux/mm_inline.h
-> +++ b/include/linux/mm_inline.h
-> @@ -551,9 +551,13 @@ static inline bool anon_vma_name_eq(struct anon_vma_name *anon_name1,
->
->  void pfnmap_track_ctx_release(struct kref *ref);
->
-> -static inline void init_tlb_flush_pending(struct mm_struct *mm)
-> +static inline void mm_init_tlb_flush(struct mm_struct *mm)
->  {
->  	atomic_set(&mm->tlb_flush_pending, 0);
-> +#ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
-> +	atomic_set(&mm->tlb_flush_batch_pending, 0);
-> +	atomic_set(&mm->tlb_flush_batch_flushed, 0);
-> +#endif
->  }
->
->  static inline void inc_tlb_flush_pending(struct mm_struct *mm)
-> diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-> index 1ed35d258d2e3..9f51a0ec67451 100644
-> --- a/include/linux/mm_types.h
-> +++ b/include/linux/mm_types.h
-> @@ -1407,7 +1407,8 @@ struct mm_struct {
->  		atomic_t tlb_flush_pending;
->  #ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
->  		/* See flush_tlb_batched_pending() */
-> -		atomic_t tlb_flush_batched;
-> +		atomic_t tlb_flush_batch_pending;
-> +		atomic_t tlb_flush_batch_flushed;
->  #endif
->  		struct uprobes_state uprobes_state;
->  #ifdef CONFIG_PREEMPT_RT
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index 77d6c8fc38c66..63014f5fef42f 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -1109,7 +1109,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
->  	mm_pasid_init(mm);
->  	RCU_INIT_POINTER(mm->exe_file, NULL);
->  	mmu_notifier_subscriptions_init(mm);
-> -	init_tlb_flush_pending(mm);
-> +	mm_init_tlb_flush(mm);
->  #if defined(CONFIG_TRANSPARENT_HUGEPAGE) && !defined(CONFIG_SPLIT_PMD_PTLOCKS)
->  	mm->pmd_huge_pte = NULL;
->  #endif
-> diff --git a/mm/rmap.c b/mm/rmap.c
-> index 65646ed6fc453..038435994b99a 100644
-> --- a/mm/rmap.c
-> +++ b/mm/rmap.c
-> @@ -731,22 +731,12 @@ void try_to_unmap_flush_dirty(void)
->  		try_to_unmap_flush();
->  }
->
-> -/*
-> - * Bits 0-14 of mm->tlb_flush_batched record pending generations.
-> - * Bits 16-30 of mm->tlb_flush_batched bit record flushed generations.
-> - */
-> -#define TLB_FLUSH_BATCH_FLUSHED_SHIFT	16
-> -#define TLB_FLUSH_BATCH_PENDING_MASK			\
-> -	((1 << (TLB_FLUSH_BATCH_FLUSHED_SHIFT - 1)) - 1)
-> -#define TLB_FLUSH_BATCH_PENDING_LARGE			\
-> -	(TLB_FLUSH_BATCH_PENDING_MASK / 2)
-> -
->  static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
->  		unsigned long start, unsigned long end)
->  {
->  	struct tlbflush_unmap_batch *tlb_ubc = &current->tlb_ubc;
-> -	int batch;
->  	bool writable = pte_dirty(pteval);
-> +	unsigned int pending, flushed;
->
->  	if (!pte_accessible(mm, pteval))
->  		return;
-> @@ -755,23 +745,21 @@ static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
->  	tlb_ubc->flush_required = true;
->
->  	/*
-> -	 * Ensure compiler does not re-order the setting of tlb_flush_batched
-> +	 * Ensure compiler does not re-order the pending count update
->  	 * before the PTE is cleared.
->  	 */
->  	barrier();
-> -	batch = atomic_read(&mm->tlb_flush_batched);
-> -retry:
-> -	if ((batch & TLB_FLUSH_BATCH_PENDING_MASK) > TLB_FLUSH_BATCH_PENDING_LARGE) {
-> -		/*
-> -		 * Prevent `pending' from catching up with `flushed' because of
-> -		 * overflow.  Reset `pending' and `flushed' to be 1 and 0 if
-> -		 * `pending' becomes large.
-> -		 */
-> -		if (!atomic_try_cmpxchg(&mm->tlb_flush_batched, &batch, 1))
-> -			goto retry;
-> -	} else {
-> -		atomic_inc(&mm->tlb_flush_batched);
-> -	}
-> +	atomic_inc(&mm->tlb_flush_batch_pending);
-> +
-> +	/*
-> +	 * If no flusher ran for a long time, "pending" could wrap around and
-> +	 * catch up with "flushed". Move "flushed" forward to prevent that.
-> +	 */
-> +	pending = atomic_read(&mm->tlb_flush_batch_pending);
-> +	flushed = atomic_read(&mm->tlb_flush_batch_flushed);
-> +	if (unlikely(pending - flushed > INT_MAX))
-> +		/* Pairs with atomic_read_acquire() in flush_tlb_batched_pending() */
-> +		atomic_set_release(&mm->tlb_flush_batch_flushed, pending - 1);
->
->  	/*
->  	 * If the PTE was dirty then it's best to assume it's writable. The
-> @@ -805,25 +793,29 @@ static bool should_defer_flush(struct mm_struct *mm, enum ttu_flags flags)
->   * if required. This will cost one additional flush per reclaim cycle paid
->   * by the first operation at risk such as mprotect and mumap.
->   *
-> - * This must be called under the PTL so that an access to tlb_flush_batched
-> - * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronise
-> + * This must be called under the PTL so that an access to the batch counters
-> + * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronize
->   * via the PTL.
->   */
->  void flush_tlb_batched_pending(struct mm_struct *mm)
->  {
-> -	int batch = atomic_read(&mm->tlb_flush_batched);
-> -	int pending = batch & TLB_FLUSH_BATCH_PENDING_MASK;
-> -	int flushed = batch >> TLB_FLUSH_BATCH_FLUSHED_SHIFT;
-> +	/*
-> +	 * Read flushed before pending. Pairs with atomic_set_release() in
-> +	 * set_tlb_ubc_flush_pending(), which updates flushed without a flush.
-> +	 */
-> +	const int flushed = atomic_read_acquire(&mm->tlb_flush_batch_flushed);
-> +	const int pending = atomic_read(&mm->tlb_flush_batch_pending);
->
-> -	if (pending != flushed) {
-> -		flush_tlb_mm(mm);
-> -		/*
-> -		 * If the new TLB flushing is pending during flushing, leave
-> -		 * mm->tlb_flush_batched as is, to avoid losing flushing.
-> -		 */
-> -		atomic_cmpxchg(&mm->tlb_flush_batched, batch,
-> -			       pending | (pending << TLB_FLUSH_BATCH_FLUSHED_SHIFT));
-> -	}
-> +	if (pending == flushed)
-> +		return;
-> +
-> +	flush_tlb_mm(mm);
-> +	/*
-> +	 * Only set "flushed" equal to "pending" after flushing the TLB.
-> +	 * Racing flushers that store an older value can only cause an extra
-> +	 * flush.
-> +	 */
-> +	atomic_set(&mm->tlb_flush_batch_flushed, pending);
->  }
->  #else
->  static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
->
-> ---
-> base-commit: 1c1815d259fc11f14cfd80f8cc37fc067bf6c69e
-> change-id: 20261123-rmap-9b4b4cd2f886
->
-> Best regards,
-> --
-> David Hildenbrand (Arm) <david@kernel.org>
->
+No functional change intended, except for the update to the name string,
+which gets reflected in sysfs output and instrumentation.
 
---
-Cheers, Lorenzo
+Fixes: 6ffb1635341b ("mailbox: zynqmp: handle SGI for shared IPI")
+Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+---
+ drivers/mailbox/zynqmp-ipi-mailbox.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/mailbox/zynqmp-ipi-mailbox.c b/drivers/mailbox/zynqmp-ipi-mailbox.c
+index 2b81bedf0653..5492c2e49f6d 100644
+--- a/drivers/mailbox/zynqmp-ipi-mailbox.c
++++ b/drivers/mailbox/zynqmp-ipi-mailbox.c
+@@ -775,7 +775,7 @@ static int versal_ipi_setup(struct zynqmp_ipi_mbox *ipi_mbox,
+ 	return 0;
+ }
+ 
+-static int xlnx_mbox_cpuhp_start(unsigned int cpu)
++static int xlnx_mbox_cpu_online(unsigned int cpu)
+ {
+ 	struct zynqmp_ipi_pdata *pdata;
+ 
+@@ -786,7 +786,7 @@ static int xlnx_mbox_cpuhp_start(unsigned int cpu)
+ 	return 0;
+ }
+ 
+-static int xlnx_mbox_cpuhp_down(unsigned int cpu)
++static int xlnx_mbox_cpu_offline(unsigned int cpu)
+ {
+ 	struct zynqmp_ipi_pdata *pdata;
+ 
+@@ -863,8 +863,8 @@ static int xlnx_mbox_init_sgi(struct platform_device *pdev,
+ 	irq_set_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
+ 
+ 	/* Setup function for the CPU hot-plug cases */
+-	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "mailbox/sgi:starting",
+-			  xlnx_mbox_cpuhp_start, xlnx_mbox_cpuhp_down);
++	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "mailbox/sgi:online",
++			  xlnx_mbox_cpu_online, xlnx_mbox_cpu_offline);
+ 
+ 	return ret;
+ }
+
+-- 
+2.43.0
+
 
 _______________________________________________
 linux-riscv mailing list
