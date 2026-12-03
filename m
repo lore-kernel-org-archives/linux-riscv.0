@@ -2,76 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649AB606A322
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 12:26:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F098606A33A
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 12:32:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r9hBspf6;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YZ8vjyoA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Drlo2aEZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=EjhzK4Kl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:References:Message-Id:Cc:Date:
-	In-Reply-To:From:Subject:Mime-Version:Reply-To:Content-ID:Content-Description
-	:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nGxYyAI+vkCP1hx5tCoRXl6oDWp4KUgLKEDaWSEn1Uo=; b=r9hBspf6laHMSgVEn/jEicNquH
-	g96boPyPJcazjBOoOhpm9DZYSgCkhlLDx0e8X0IVoHr432dQPdYasig6kBs5JzwEijA0tbpijUJsm
-	0223RWyWWssNmIdAOnbw2yri3skyZkKLEnh8e1KodOqLG+LFdjQzEUErmOsEDiCHC+lr+2ZgJvT/L
-	xOG3+cRfpMK9AAnehkzYL2j9YsangUILD8/lSWwzkMJcVQ54ktD/Svx8G4++HJxEAuchgLxO2kDgk
-	aiqnNNDPVIV41fsoOXzckGA0uYHQwCwqDDSC4rvtp3oV9xe1pRL+4KfGuz8sSXXjKoqttkH5gZ+sf
-	SmdWSm7A==;
+	bh=EKx4mxCuugkp4N8kJ66UWci31V7xmAvvcJudRZ6y578=; b=Drlo2aEZjdruC//pqjXQMF62QK
+	g6nBwyrNiw3Ep3qwsaLC0nivHga09uTpE2WBFR7bWE3EfLxPwMUfcF5ba5rUZIobhxj8piJD5QQAR
+	h8QbahS9IT6bxVU3dXCHtSmxMQdOl/clnrCAsne/Tebz7Fc9NSYvR7CyvDk7O8HA63QoUb1TrOHDF
+	h5eUvYI5n6IfRXfaMl8WhJchg4qCY3bdNe2aJY3kugt+n5cgAt9IxspU0+5NDUcJXKkJqklhBV9xl
+	i92OsYT0Rwign+cdL4MSaGdKIj+6AUqZTS/qBqbvemaZbbDpxvFZqDlIlDYz2rZGlzDovU2sSZ+YZ
+	R0zn2QYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5t6-0000000EaBK-1Dt9;
-	Thu, 03 Dec 2026 12:26:12 +0000
-Received: from out-22.mta1.migadu.com ([2001:41d0:203:375::16] helo=mta1.migadu.com)
+	id 1xZ5yo-0000000Eb9l-1Vqu;
+	Thu, 03 Dec 2026 12:32:06 +0000
+Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5sq-0000000Ea7e-0Yec
+	id 1xZ5yi-0000000Eb8L-4Asw
 	for linux-riscv@lists.infradead.org;
-	Thu, 03 Dec 2026 12:26:03 +0000
-X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=fkxPei9A7NPrylLzX5O3L2N6/e3f1U+QzeMmNnR33c0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796300752; v=1; x=1796905552;
- b=YZ8vjyoApLjQjpGYaU+Noljk+ITCjJHuPPlUurh5FZPDbnUN0BDDsQVD7KUsBvBGG2KziEzl
- hUsCVeMDIT4S+LklvtvV4vkClr6eC0fT378x7NWw0IMFsdyi5hUXNiNVQ6bHEaAvQQG4zZ6vT0p
- /vbdP7+Z0iEo0Ix6MU2dLFug=
-X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id a57da26596af38d8;
-	Thu, 03 Dec 2026 12:25:51 +0000
-X-Mizu-Trace-ID: a57da26596af38d8
-X-Migadu-Flow: FLOW_OUT
+	Thu, 03 Dec 2026 12:32:04 +0000
+Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f037bc348dso111814355ad.0
+        for <linux-riscv@lists.infradead.org>; Thu, 03 Dec 2026 04:31:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796301117; x=1796905917; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hmoOKwMWYJ4YZcbgJsSxkJeFkBLT7uTVPfP/xcqs4Ro=;
+        b=EjhzK4KlSY0wQwblWIF4S3BmWOMISfMnsD9vhBVl4y1zTK1n3bt3B+eMG2tBOaqvWo
+         ICvj2CPOL04QXBkbQzqQatq103UssWeoINxzB6HdX0/v4AKw1LHP4R9uQYhbx2iTazP8
+         TSGUrcxYEWOr7Pp10aOCia07AcIi3MALwzbbqUMQ2kSZFUn8XxzgpDRXjUDzGzwnU0zd
+         tndD8sa4xx+9BRTU/16i0IU0oMxGStWV6eE4YDCbrb/nFlob6jMLbJuzv5A3BgnvjKv/
+         xvbuUYX1prMbdls099lez9p7e5ervTh93azeAAY7sGtNq4beIIzpPOtMjt1vi6s1tLd7
+         LMXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796301117; x=1796905917;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hmoOKwMWYJ4YZcbgJsSxkJeFkBLT7uTVPfP/xcqs4Ro=;
+        b=dr5zpxe9HGJ0te/dkKDQdGd8zviTmWTi1XnYgxMtBuAAjShx1ctrjrRBBXCI13jiNy
+         goZTB05x98G7L6hteYDw53lwy6Ev65Vz2LVgMXhCN0o1TC338lKITTMdX1Byu3MPN0YD
+         rRdk+2EsmCr8bmPAFjO7ei8xpv8ZPhKBujRg6wIEGbPbFlHON9WfMs4PUMUuCU/lGNO5
+         cWIt/q9gnwhVXhy3QbwPKnMLLsieooTAAw1HLJueX8ubXKNDd9lf2dWCu4HbI3UCwlwJ
+         NRbA/srOQc1kaQeVfDeUj+FfsnIHiiaCD/l4dOWa7j4W4f4D/o1QDAWqkIgo5GSKcJtY
+         geGw==
+X-Forwarded-Encrypted: i=1; AL+hErF5r7YXzMf1lfxHkHDStbCVEw2qWnl8qn82pJICjaiX352zSBZ8bBZFN/BapWP38GWUNDj/nINSa6ZPeQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8AU+OrLGAVnoQEXLeHF1Np4QM/JC1LP5G2ReQjPlJUlsRH8Llk
+	8Snm3ftPHHhKiX1XWey1WcsPgU2CoJl4Tv6haPpjei6IRIYi+Jpi3qD/RlRQs6aap5hmM+4iHD7
+	efBsZ
+X-Gm-Gg: AZFdTZdr617U+Md34TE1qUwcp38tydr2S9bsT+DWRLftRiKaT2Gquln0QQ5fLJ453uV
+	2zy3BY1zMc8wZ9LtJ77HCNxMg4iHgIAikeUYHFR1nbawqHLCVNs0aGjqUAqAw07u5s3VFAmCFT1
+	IsNyU7Al5zYI0/1wzbqPkFJtaU6jUmoLtr1QLaWX65pb8YiiqxuQK2mEgAjzWsBX63yMizN6yX6
+	O/Q0CC2xG/KCM1iKCXiU0NEsqi1ZfsDpD0uTwGpA/HgJKXAwhWsQK8fsHfJE1ZgNRGO8/cRpvFp
+	K99J7wY0LFCHTmcn2R4EXId54NX0uAX2Fcq4rM5xX/JcatYn6n8reCqgoYy8OtVjiTaxthTOXox
+	0kOTCzLdV/XWgQ2tKG3yF4kisiL8+IPi2k1NULcsXP1F2ae9SWLY5THhQGpuxbBt/OTPW3EEiXR
+	fpD0bwnf7AKmIQ2IJVnGVQoQmvdLBx71TiLK9hCOd9hqyWZNEwNl0Yc5yeRpI34exlMg0UDmEiT
+	wRGRXmN9k/BdN+nn9ugUYNTFo0vGKoTNxrFqkrcT99u6T0Y0+qJv1a5TtZl5mytCHd7s89aqtpo
+	0ZzsIWrI1AObjztoGGm2O/5bKkBN0gaBfgADf5LpYLGpjFbJjYe24lzztei6lYCeQYpHX55LQCJ
+	vsjxR1g==
+X-Received: by 2002:a17:903:1ae8:b0:2f0:b56f:d865 with SMTP id d9443c01a7336-2f0b56fd90emr369885355ad.31.1796301117061;
+        Thu, 03 Dec 2026 04:31:57 -0800 (PST)
+Received: from FJ7FR2JRQ3.bytedance.net ([63.216.146.179])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f138ca45a6sm81745605ad.30.2026.12.03.04.31.52
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 04:31:56 -0800 (PST)
+From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+To: anup@brainfault.org,
+	tglx@kernel.org
+Cc: radu@rendec.net,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+Subject: [PATCH v2 0/5] irqchip/riscv-imsic: Fix vector lifetime during IRQ migration
+Date: Thu,  3 Dec 2026 20:31:42 +0800
+Message-ID: <20261203123147.32183-1-zhangzhanpeng.jasper@bytedance.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] riscv: mm: Disable GCOV instrumentation in
- set_satp_mode()
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261119050049.174124-1-evers_chen@163.com>
-Date: Thu, 3 Dec 2026 20:25:33 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Palmer Dabbelt <palmer@dabbelt.com>,
- Alexandre Ghiti <alex@ghiti.fr>,
- Xionggui Chen <chenxionggui@lanxincomputing.com>,
- Paul Walmsley <pjw@kernel.org>,
- Albert Ou <aou@eecs.berkeley.edu>,
- "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Jisheng Zhang <jszhang@kernel.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>,
- Vivian Wang <wangruikang@iscas.ac.cn>,
- "Guo Ren (Alibaba DAMO Academy)" <guoren@kernel.org>,
- Troy Mitchell <troy.mitchell@linux.dev>,
- Nam Cao <namcao@linutronix.de>,
- linux-riscv@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Message-Id: <A60524D7-BBFE-4E14-8EA4-A53B974135B3@linux.dev>
-References: <20261119050049.174124-1-evers_chen@163.com>
-To: Xionggui Chen <evers_chen@163.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_042556_610270_5B9E50D3 
-X-CRM114-Status: GOOD (  10.29  )
+X-CRM114-CacheID: sfid-20261203_043201_045647_3622EA84 
+X-CRM114-Status: GOOD (  10.86  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,46 +107,76 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+An IRQ move in the RISC-V IMSIC leaves a source vector on the old CPU
+and a destination on the new CPU. The old CPU finishes the move from
+its local sync path, which can run after the affinity change returns.
+
+The host panicked on Linux 6.18 while a guest was running fio against
+a VFIO passthrough device:
+
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010
+  irq_can_move_in_process_context+0x10/0x38
+  __imsic_local_sync+0x170/0x298
+  imsic_local_sync_all+0x7a/0xc8
+  imsic_handle_irq+0x2a/0x118
+
+At the fault, a0 (the irq_data argument) was NULL. Commit 896f8e436f99
+("irqchip/riscv-imsic: Special handling for non-atomic device MSI update")
+introduced the failing lookup in v6.15. One teardown sequence
+consistent with this trace is:
+
+1. An IRQ moves from CPU A to CPU B. CPU A still has the move pending.
+2. IRQ teardown returns CPU B's destination ID to the vector matrix
+   and the IRQ core releases the descriptor.
+3. CPU A runs local sync and follows the old move link. The IRQ data
+   lookup can return NULL, and pending MSI forwarding can target an
+   ID that is already available for reuse.
+
+CPU offlining has a separate path to a stale move. Forced completion
+can return the source ID without clearing its forward link or dirty
+bit. The outgoing CPU later runs local sync with the source IRQ
+number already cleared.
+
+There is also a window between reading the Linux IRQ number in the
+IMSIC chained handler and looking up its descriptor. IRQ teardown
+must wait for that reader before the core can reuse the IRQ number.
+
+This series cancels the move during teardown and finishes pending
+moves during CPU offlining. It then fixes completion tracking,
+drains IMSIC dispatch before IRQ reuse, and uses the temporary MSI
+ID recorded at affinity change to handle pending MSIs.
+
+Changes since v1:
+- Split the teardown, CPU offline, move tracking, dispatch lifetime
+  and temporary MSI changes into reviewable steps.
+- Skip cleared IRQ mappings from the first teardown change and keep a
+  disabled ID reserved while another live move uses it temporarily.
+- Describe the failure paths and why each change is needed.
+
+v1: https://lore.kernel.org/r/20261202114905.1357-2-zhangzhanpeng.jasper@bytedance.com
+
+Zhanpeng Zhang (5):
+  irqchip/riscv-imsic: Cancel pending vector moves on IRQ teardown
+  irqchip/riscv-imsic: Complete pending vector moves on the outgoing CPU
+  irqchip/riscv-imsic: Wait for the matching vector move
+  irqchip/riscv-imsic: Finish vector retirement before IRQ reuse
+  irqchip/riscv-imsic: Use the recorded temporary MSI ID at completion
+
+ drivers/irqchip/irq-riscv-imsic-early.c    |   5 +-
+ drivers/irqchip/irq-riscv-imsic-platform.c |   5 +-
+ drivers/irqchip/irq-riscv-imsic-state.c    | 224 ++++++++++++++++++++++++-----
+ drivers/irqchip/irq-riscv-imsic-state.h    |   6 +-
+ 4 files changed, 204 insertions(+), 36 deletions(-)
 
 
-> On Nov 19, 2026, at 13:00, Xionggui Chen <evers_chen@163.com> wrote:
-> 
-> From: Xionggui Chen <chenxionggui@lanxincomputing.com>
-> 
-> When CONFIG_GCOV_PROFILE_ALL is enabled, GCC instruments
-> set_satp_mode() with GCOV counter updates.
-> 
-> The function temporarily enables an identity mapping to probe
-> supported SATP modes. GCOV instrumentation may access counters
-> outside this temporary mapping while SATP is enabled, causing
-> a Store/AMO page fault during early boot.
-> 
-> On QEMU virt with Linux 7.4.0-rc1, the fault occurs immediately
-> after writing satp. The faulting instruction is an amoadd.d
-> updating a GCOV counter in set_satp_mode().
-> 
-> Mark set_satp_mode() with __no_profile to prevent GCOV counter
-> accesses during SATP probing, while preserving GCOV coverage
-> for the other functions in init.c.
-> 
-> Without this change, QEMU fails during early boot. With this
-> change, the kernel reaches root filesystem mounting.
-> 
-> The fix was also verified on RISC-V hardware with Linux 7.2.0.
-> 
-> Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
-
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
-Thanks.
-
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
 
 _______________________________________________
 linux-riscv mailing list
