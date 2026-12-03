@@ -2,80 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E731C606A322
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 06:49:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407F5606A32C
+	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 07:36:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YJRUY1FI;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zl4LxSjM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C2i0HOnk;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=feEI1KqF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xoWBc+cQPcp9dZlPXWjCjhw+7GqmvgxChFzw9B5e8HY=; b=YJRUY1FIAEbqVAdjx7t/zjr8L8
-	uWUvTtisufvaAZ974PiKNi69AkPOJqsqdHl6GCnd9XOTqqj3d21mtfoN0UdEZ9VXpKLec6xhnFG/I
-	fl3JkAxPMpBOylmc0qHwi2DQ3fRfMYr1DC0Q0XVA6NY8zfFe6OZ351rkHZE27pLSBL1s9bvL7KkK6
-	RUhJYw18fzRxR3FFgW3X+AlO/3tYOYHdWcF09pJnKj4XuKDmnEENvynyCRxGKSwH/MMzKiKbzdKKD
-	l/JcFc5rCPA0XThB5GcloD2v9MB2vErssYdYACgMgaEDhkb885Bdzv6bxWzoK5DetpSBGbJEx2tmk
-	QcIp5Nhw==;
+	bh=4jO3UkTSqdm9ekdfD+bxoHJcalfl5HJ6qlkDGo4Nebs=; b=C2i0HOnkOfXW47poC7dcBW+Yrq
+	q2wZlH0IPVu1/J39+TuCdMk5pdtLaLaBJ5JAaxwY/cduPDRwCzHPX7AWR1B8nb7qyf9TFp0+3YUPv
+	j64/MXfb7yXRQVmQsKpfnLGsUldNycvoOFV4o8pAIGn5aO+k7IAMWEF6DLKZP9zgO1cnitZhMyebJ
+	1Hvsgs6ki/JWx8FLTWNLpaemDHjeM+YeN4PiemRajK+YYfVs2PEkgkDYi33hFHOQ1pjio5jNnSxsm
+	o2XUTomVOsUHCwPt7ESyEJQryvwzxl+CU/OvYOiVxnZtRW8tYTlwmkn+eJvxK+vjvhZfADDYBsd1N
+	2B6opacg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0dZ-0000000Dhih-1zHe;
-	Thu, 03 Dec 2026 06:49:49 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZ1MU-0000000DlIB-1MDQ;
+	Thu, 03 Dec 2026 07:36:14 +0000
+Received: from m16.mail.163.com ([220.197.31.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0dX-0000000Dhhe-3129
-	for linux-riscv@lists.infradead.org;
-	Thu, 03 Dec 2026 06:49:47 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3442E455BD
-	for <linux-riscv@lists.infradead.org>; Thu,  3 Dec 2026 06:49:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A3B91F00925
-	for <linux-riscv@lists.infradead.org>; Thu,  3 Dec 2026 06:49:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796280587;
-	bh=2jzuaE1bWX/6j5HY/Qd80Mpre3xGAo8PM/oLCqQdDpc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Zl4LxSjM+sqt7uBGElj38ej6U4fbhItNp0ExhK/agkd9ceqHddUtdcYCjwcTrs10N
-	 6zPcEBETEycoh2SnaFXknsip6bg251q1lzHoTT/6+xDQqHiXFDLrYT7Ia7FPAHhEq+
-	 cWU9unAgcHiFVqVcxVnH82NvZsBfIRzjARHsk49q6YcRyL1Yuc9KwwDXKDFMKCqXYh
-	 yrJ4VTRjW7RqX4S22N01MMYzOGAapoZuE9YRTfmru1LHzX//mKrZh7AuVUnWOSVmg7
-	 ZH75rnveoeS4p8bIMKM6e6KPH+NVAp/I5Sgp8HrCy5SJn6OvQztzU3ArRcgnsvIIt9
-	 YEpIHsBirfvBA==
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-9214032a2fdso117139596d6.0
-        for <linux-riscv@lists.infradead.org>; Wed, 02 Dec 2026 22:49:46 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHEswBvdcYBg0gtIUAcGYJ81pxqX3FMcDjOD1S6WT7QgGlOXnlZEjsgQo/0KNxGROLLrHzg4mtLqZtQrw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+EFJtJKXqYSP+1HU+9qMUde0qA0e3SWE1dy9IJ/ru+ntSreymX
-	/t4nSs4mJagMPlghhwEja48Vij66cq+E1yoIHfRrpz7WtLB4QzGJ6cwmeV4pjL1obOJeQJrzXwc
-	v/1kmMsg2ZowJ2iJegKjIWPlpKbQymiw=
-X-Received: by 2002:a05:6214:495:b0:921:230d:4aeb with SMTP id
- 6a1803df08f44-9213497c411mr830253406d6.3.1796280586255; Wed, 02 Dec 2026
- 22:49:46 -0800 (PST)
+	id 1xZ1MO-0000000DlHC-3XSU;
+	Thu, 03 Dec 2026 07:36:11 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=GQ
+	qvcIeL8vQbca2GqCSkgXaf2vI1NL8c/dJN65EsD2w=; b=feEI1KqFJK6hrRi6ik
+	eA18CTV0KlgtaVDw2MnjBH1J6IUfl9OV2NYlDvGTG5d+LSxGzU2/ady+FU7RvcCX
+	JlSsOo5dAyL4D7WCIWA0mxicuub+PlFyoj2I0EcGVtw7YjxZ5sRQUkww2BbjpsDH
+	RTjGWMD1sXm5eYYADNdiOYIfY=
+Received: from ubuntu (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3P26mGxFrIyIxLQ--.27014S2;
+	Thu, 03 Dec 2026 15:35:13 +0800 (CST)
+From: Can Qi <qican5708@163.com>
+To: kvm-riscv@lists.infradead.org
+Cc: Can Qi <qican5708@163.com>,
+	Quan Zhou <zhouquan@iscas.ac.cn>,
+	Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	kvm@vger.kernel.org (open list:KERNEL VIRTUAL MACHINE FOR RISC-V (KVM/riscv)),
+	linux-riscv@lists.infradead.org (open list:KERNEL VIRTUAL MACHINE FOR RISC-V (KVM/riscv)),
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH v6] KVM: riscv: Allow rescheduling during G-stage unmap and teardown
+Date: Thu,  3 Dec 2026 15:35:00 +0800
+Message-ID: <20261203073501.17161-1-qican5708@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
- <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
-In-Reply-To: <undine-1796261589185057774-8ff3144da289638c@undined.local>
-From: Song Liu <song@kernel.org>
-Date: Wed, 2 Dec 2026 22:49:34 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
-X-Gm-Features: Aa3M54q6jR9x-lACfgwhVAjFNHY_u_nV6eO9coevV2Uavf09HAZDX2CQkuA5pPc
-Message-ID: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
-	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
-	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
-	kernel-team@meta.com
+X-CM-TRANSID: _____wD3P26mGxFrIyIxLQ--.27014S2
+X-Coremail-Antispam: 1Uf129KBjvAXoW3Cr1UAF4xXF43ZF45JF1kKrg_yoW8JF1xWo
+	W0qr4ruF409ry0kryUAw1xtFyjqayv9rZrWr15XFWagFy2q34UurWUK398Ka47Wr1UuFyf
+	ZFWSqrW7WF18G3Wfn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvj4RPWrXUUUUU
+X-CM-SenderInfo: ptlft0avxqmqqrwthudrp/xtbCzhISz2sRG7IRGgAA3Z
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_233609_359687_A8415A02 
+X-CRM114-Status: GOOD (  21.69  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,43 +75,383 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gV2VkLCBEZWMgMiwgMjAyNiBhdCA2OjMz4oCvUE0gTWFzYW1pIEhpcmFtYXRzdSAoR29vZ2xl
-KQo8bWhpcmFtYXRAa2VybmVsLm9yZz4gd3JvdGU6Cj4KPiBPbiBXZWQsIDIgRGVjIDIwMjYgMTI6
-MTE6NTAgLTA1MDAsIFN0ZXZlbiBSb3N0ZWR0IDxyb3N0ZWR0QGdvb2RtaXMub3JnPiB3cm90ZToK
-PiA+IE9uIFdlZCwgMDIgRGVjIDIwMjYgMjI6NDk6NDEgKzA5MDAKPiA+ICJNYXNhbWkgSGlyYW1h
-dHN1IChHb29nbGUpIiA8bWhpcmFtYXRAa2VybmVsLm9yZz4gd3JvdGU6Cj4gPgo+ID4gPiBNb3Jl
-IGltcG9ydGFudGx5LCB0aGVyZSBpcyBhIHN0cnVjdHVyYWwgbWFpbnRhaW5hYmlsaXR5IHByb2Js
-ZW0uCj4gPiA+IEl0IGlzIGltcG9zc2libGUgdG8ga25vdyBpbiBhZHZhbmNlIHdoZXRoZXIgYSBg
-c3RhdGljIGlubGluZWAgaGVscGVyCj4gPiA+IGZ1bmN0aW9uIHdpbGwgYWN0dWFsbHkgYmUgaW5s
-aW5lZCBvciBnZW5lcmF0ZWQgYXMgc3RhbmRhbG9uZSBjb2RlLgo+ID4gPiBVbmxpa2UgYG5vaW5z
-dHJgIG9uIHg4NiwgdGhlcmUgaXMgbm8gY29tcGlsZS10aW1lIGNoZWNrIHRvb2wKPiA+ID4gKHN1
-Y2ggYXMgb2JqdG9vbCkgZGV0ZWN0aW5nIC0gYWNyb3NzIGRpZmZlcmVudCBhcmNoaXRlY3R1cmVz
-IC0KPiA+ID4gY2FsbHMgZnJvbSBhIGZ1bmN0aW9uIG1hcmtlZCBgbm90cmFjZWAgdG8gYSBmdW5j
-dGlvbiB0aGF0IGlzCj4gPiA+IHRyYWNlYWJsZS4KPiA+ID4KPiA+ID4gU28sIEkgYW0gb3Bwb3Nl
-ZCB0byBtYWtpbmcgZ2xvYmFsIHNlbWFudGljIGNoYW5nZXMgYmVmb3JlIHN1Y2ggdG9vbHMKPiA+
-ID4gYXJlIGluIHBsYWNlLgo+ID4KPiA+IENvdWxkIHNpbXBseSBhZGQgYSBjb25maWcgdG8gbWFr
-ZSBhbGwgaW5saW5lIG5vcHMuIElmIHlvdSByZWFsbHkgbmVlZAo+ID4gc29tZXRoaW5nIGlubGlu
-ZWQsIHlvdSB1c2UgX19hbHdheXNfaW5saW5lLgo+Cj4gQXMgRGF2aWQgbWVudGlvbmVkLCBkZXBl
-bmRzIG9uIHRoZSBvcHRpbWl6YXRpb24gbGV2ZWwsIG5vcm1hbAo+ICJzdGF0aWMiIGZ1bmN0aW9u
-cyBjYW4gYmUgaW5saW5lZCBzaWxlbnRseS4gTWF5YmUgd2hhdCBTb25nIG5lZWQgaXMKPiBhIGNv
-bmZpZyBvcHRpb24gdG8gc2V0ICItZm5vLWlubGluZSIuIDooCgpTdGF0aWMgZnVuY3Rpb25zIGJl
-aW5nIGlubGluZWQgc2lsZW50bHkgaXMgbm90IGFuIGlzc3VlIGZvciBsaXZlcGF0Y2guClRoZSBi
-aW5hcnkgZGlmZiBhbGdvcml0aG0gd2lsbCBmaWd1cmUgb3V0IHdoaWNoIGZ1bmN0aW9uKHMpIHJl
-YWxseSBuZWVkCmxpdmVwYXRjaGluZy4KClRoZSBpc3N1ZSBpcyAiaW5saW5lIGFubm90YXRpb24i
-IHBsdXMgIm5vdCBpbmxpbmVkIiAoY29tcGlsZXIgZGVjaXNpb24pCm1lYW5zIG5vdCBsaXZlcGF0
-Y2gtYWJsZS4gVGhlIHByb3Bvc2VkIGZpeCBpcyB0byBtYWtlIGlubGluZQphbm5vdGF0aW9uIGRv
-ZXMgTk9UIGF1dG9tYXRpY2FsbHkgaW5jbHVkZSAibm90cmFjZSIuCgpEb2VzIHRoaXMgbWFrZSBz
-ZW5zZT8KClRoYW5rcywKU29uZwoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX18KbGludXgtcmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmlu
-ZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9s
-aW51eC1yaXNjdgo=
+Removing a populated memslot or destroying a VM can walk a large
+G-stage range while holding mmu_lock. Limit the time spent holding the
+lock continuously and let other tasks run while tearing down a VM.
+
+Process sleepable memslot and MMU notifier unmaps in PMD-sized chunks.
+Advance past holes and fully covered block mappings, even when they
+extend past a chunk. Finish any pending remote TLB invalidations before
+yielding the lock, and read the current root under the lock before
+walking the next chunk. Flush the remaining batch before returning.
+
+Detach the root and request the full VM TLB flush under mmu_lock
+before starting teardown. The VM is being rolled back during setup,
+its owner mm is exiting, or the last KVM reference has been dropped.
+No vCPU can still run with the detached root in these cases.
+
+Recursively clear the old tree outside mmu_lock and check for
+rescheduling as page tables are removed. Keep RCU-delayed freeing for
+the root and its descendants so lockless aging walkers can finish.
+
+Codex assisted with implementation and QEMU validation. Sashiko
+identified the redundant final range flush during review.
+
+Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Can Qi <qican5708@163.com>
+---
+
+Changes in v6
+
+- Add the co-developer credit and sign-off trailers.
+
+Changes in v5
+
+- Rebase on the RISC-V KVM queue at ffdc855900a8.
+- Keep the existing G-stage initializer and lockless aging path.
+- Use an outer PMD-sized walk for memslot and notifier unmaps. Batch
+  invalidations until a possible lock drop or the end of the walk.
+- Detach the G-stage root before the recursive VM teardown and allow
+  rescheduling while reclaiming the old page tables.
+
+v4: https://lore.kernel.org/r/20261130102644.928941-1-qican5708@163.com
+
+ arch/riscv/include/asm/kvm_gstage.h |   6 +-
+ arch/riscv/kvm/gstage.c             |  77 ++++++++++----------
+ arch/riscv/kvm/mmu.c                | 106 +++++++++++++++++-----------
+ 3 files changed, 106 insertions(+), 83 deletions(-)
+
+diff --git a/arch/riscv/include/asm/kvm_gstage.h b/arch/riscv/include/asm/kvm_gstage.h
+index bff1c3812..9913f6c5f 100644
+--- a/arch/riscv/include/asm/kvm_gstage.h
++++ b/arch/riscv/include/asm/kvm_gstage.h
+@@ -80,10 +80,10 @@ enum kvm_riscv_gstage_op {
+ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
+ 			     pte_t *ptep, u32 ptep_level, enum kvm_riscv_gstage_op op);
+ 
+-bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+-				  gpa_t start, gpa_t size, bool may_block);
++s64 kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
++				 gpa_t addr, gpa_t end, gpa_t chunk_end, bool *flush);
+ 
+-bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage);
++void kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage);
+ 
+ bool kvm_riscv_gstage_wp_range(struct kvm_gstage *gstage, gpa_t start, gpa_t end);
+ bool kvm_riscv_gstage_age_range(struct kvm_gstage *gstage, gpa_t start,
+diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+index 241f4c19c..7c3d4bc86 100644
+--- a/arch/riscv/kvm/gstage.c
++++ b/arch/riscv/kvm/gstage.c
+@@ -396,8 +396,9 @@ bool kvm_riscv_gstage_split_huge(struct kvm_gstage *gstage,
+ 	return need_flush;
+ }
+ 
+-bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
+-			     pte_t *ptep, u32 ptep_level, enum kvm_riscv_gstage_op op)
++static bool gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
++			  pte_t *ptep, u32 ptep_level, enum kvm_riscv_gstage_op op,
++			  bool resched)
+ {
+ 	int i, ret;
+ 	pte_t pte, *next_ptep;
+@@ -425,10 +426,12 @@ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
+ 		if (op == GSTAGE_OP_CLEAR)
+ 			set_pte(ptep, __pte(0));
+ 		for (i = 0; i < PTRS_PER_PTE; i++)
+-			flush |= kvm_riscv_gstage_op_pte(gstage, addr + i * next_page_size,
+-							 &next_ptep[i], next_ptep_level, op);
++			flush |= gstage_op_pte(gstage, addr + i * next_page_size,
++					       &next_ptep[i], next_ptep_level, op, resched);
+ 		if (op == GSTAGE_OP_CLEAR)
+ 			gstage_free_page_table(next_ptep);
++		if (resched)
++			cond_resched();
+ 	} else {
+ 		if (op == GSTAGE_OP_CLEAR) {
+ 			set_pte(ptep, __pte(0));
+@@ -445,68 +448,68 @@ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
+ 	return flush;
+ }
+ 
+-bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+-				  gpa_t start, gpa_t size, bool may_block)
++bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
++			     pte_t *ptep, u32 ptep_level, enum kvm_riscv_gstage_op op)
++{
++	return gstage_op_pte(gstage, addr, ptep, ptep_level, op, false);
++}
++
++/*
++ * Walk one chunk of the range ending at @end and report the next GPA.
++ * A hole or a fully covered block mapping can extend past @chunk_end.
++ * The caller must flush any cleared mappings before releasing its lock.
++ */
++s64 kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
++				 gpa_t addr, gpa_t end, gpa_t chunk_end, bool *flush)
+ {
+ 	int ret;
+ 	pte_t *ptep;
+ 	u32 ptep_level;
+ 	bool found_leaf;
+ 	unsigned long page_size;
+-	gpa_t addr = start, end = start + size;
+-	bool flush = false;
+ 
+-	while (addr < end) {
++	while (addr < chunk_end) {
+ 		found_leaf = kvm_riscv_gstage_get_leaf(gstage, addr, &ptep, &ptep_level);
+ 		ret = gstage_level_to_page_size(gstage, ptep_level, &page_size);
+ 		if (ret)
+-			break;
++			return ret;
+ 
+-		if (!found_leaf) {
+-			addr = ALIGN(addr + 1, page_size);
+-		} else {
+-			if (!(addr & (page_size - 1)) && ((end - addr) >= page_size))
+-				flush |= kvm_riscv_gstage_op_pte(gstage, addr, ptep,
++		if (found_leaf) {
++			if (IS_ALIGNED(addr, page_size) && end - addr >= page_size)
++				*flush |= kvm_riscv_gstage_op_pte(gstage, addr, ptep,
+ 								 ptep_level, GSTAGE_OP_CLEAR);
+-			else {
++			else
+ 				WARN_ONCE(1, "Skip unmap range addr: %#llx, end: %#llx, page_size: %#lx\n",
+ 						addr, end, page_size);
+-			}
+-
+-			addr += page_size;
+ 		}
+ 
+-		/*
+-		 * If the range is too large, release the kvm->mmu_lock
+-		 * to prevent starvation and lockup detector warnings.
+-		 */
+-		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end)
+-			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
++		addr = ALIGN(addr + 1, page_size);
+ 	}
+ 
+-	return flush;
++	return min(addr, end);
+ }
+ 
+ /*
+- * Clear every G-stage mapping and free all page tables below the PGD.
+- * kvm_riscv_gstage_unmap_range() only clears leaf PTEs and leaves the
+- * page tables in place, so it cannot be used to tear down a G-stage.
++ * Clear the mappings and reclaim the page tables below a detached PGD.
++ * The caller must exclude hardware walkers and release mmu_lock first.
+  */
+-bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage)
++void kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage)
+ {
+ 	u32 level = gstage->pgd_levels - 1;
+ 	pte_t *pgd = (pte_t *)gstage->pgd;
+ 	unsigned long i, page_size;
+-	bool flush = false;
+ 
+-	if (gstage_level_to_page_size(gstage, level, &page_size))
+-		return false;
++	might_sleep();
+ 
+-	for (i = 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++)
+-		flush |= kvm_riscv_gstage_op_pte(gstage, i * page_size, &pgd[i],
+-						 level, GSTAGE_OP_CLEAR);
++	if (gstage_level_to_page_size(gstage, level, &page_size))
++		return;
+ 
+-	return flush;
++	for (i = 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++) {
++		gstage_op_pte(gstage, i * page_size, &pgd[i], level,
++			      GSTAGE_OP_CLEAR, true);
++		if (IS_ALIGNED(i + 1, PTRS_PER_PTE))
++			cond_resched();
++	}
+ }
+ 
+ bool kvm_riscv_gstage_wp_range(struct kvm_gstage *gstage, gpa_t start, gpa_t end)
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index e92d564f9..29f5de42f 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -85,20 +85,56 @@ int kvm_riscv_mmu_ioremap(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
+ 	return ret;
+ }
+ 
+-void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
++/*
++ * Process one PMD-sized span at a time, so base-page mappings cannot
++ * hold mmu_lock for an entire large memslot when rescheduling is needed.
++ * Keep one batch of invalidations for as long as the write lock is held.
++ */
++static void mmu_unmap_range(struct kvm *kvm, gpa_t addr, gpa_t end, bool may_block)
+ {
+-	struct kvm_gstage gstage;
+-	bool flush;
++	gfn_t batch_start = addr >> PAGE_SHIFT;
++	bool flush = false;
+ 
+-	kvm_riscv_gstage_init(&gstage, kvm);
++	lockdep_assert_held_write(&kvm->mmu_lock);
+ 
+-	write_lock(&kvm->mmu_lock);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+-	write_unlock(&kvm->mmu_lock);
++	while (addr < end) {
++		gpa_t chunk_end = may_block ? min(end, ALIGN(addr + 1, PMD_SIZE)) : end;
++		struct kvm_gstage gstage;
++		gfn_t next_gfn;
++		s64 next;
++
++		/* Teardown can detach the root while the lock is dropped. */
++		kvm_riscv_gstage_init(&gstage, kvm);
++		if (!gstage.pgd)
++			break;
++
++		next = kvm_riscv_gstage_unmap_range(&gstage, addr, end, chunk_end, &flush);
++		if (WARN_ON_ONCE(next < 0))
++			break;
++
++		addr = next;
++		if (!may_block || addr == end ||
++		    !(need_resched() || rwlock_needbreak(&kvm->mmu_lock)))
++			continue;
++
++		/* A concurrent invalidator must not miss PTEs we have cleared. */
++		next_gfn = addr >> PAGE_SHIFT;
++		if (flush)
++			kvm_flush_remote_tlbs_range(kvm, batch_start, next_gfn - batch_start);
++		flush = false;
++		batch_start = next_gfn;
++		cond_resched_rwlock_write(&kvm->mmu_lock);
++	}
+ 
+ 	if (flush)
+-		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+-					    size >> PAGE_SHIFT);
++		kvm_flush_remote_tlbs_range(kvm, batch_start, (end >> PAGE_SHIFT) - batch_start);
++}
++
++void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
++{
++	write_lock(&kvm->mmu_lock);
++	mmu_unmap_range(kvm, gpa, gpa + size, false);
++	write_unlock(&kvm->mmu_lock);
+ }
+ 
+ static bool need_topup_split_caches_or_resched(struct kvm *kvm, int count)
+@@ -203,18 +239,11 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
+ 				   struct kvm_memory_slot *slot)
+ {
+ 	gpa_t gpa = slot->base_gfn << PAGE_SHIFT;
+-	phys_addr_t size = slot->npages << PAGE_SHIFT;
+-	struct kvm_gstage gstage;
+-	bool flush;
+-
+-	kvm_riscv_gstage_init(&gstage, kvm);
++	gpa_t end = (slot->base_gfn + slot->npages) << PAGE_SHIFT;
+ 
+ 	write_lock(&kvm->mmu_lock);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
++	mmu_unmap_range(kvm, gpa, end, true);
+ 	write_unlock(&kvm->mmu_lock);
+-	if (flush)
+-		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+-					    size >> PAGE_SHIFT);
+ }
+ 
+ static void mmu_split_memory_region(struct kvm *kvm, int slot)
+@@ -331,21 +360,8 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+ 
+ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ {
+-	struct kvm_gstage gstage;
+-	bool flush;
+-
+-	if (!kvm->arch.pgd)
+-		return false;
+-
+-	lockdep_assert_held_write(&kvm->mmu_lock);
+-
+-	kvm_riscv_gstage_init(&gstage, kvm);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHIFT,
+-					     (range->end - range->start) << PAGE_SHIFT,
+-					     range->may_block);
+-	if (flush)
+-		kvm_flush_remote_tlbs_range(kvm, range->start,
+-					    range->end - range->start);
++	mmu_unmap_range(kvm, range->start << PAGE_SHIFT, range->end << PAGE_SHIFT,
++			range->may_block);
+ 	return false;
+ }
+ 
+@@ -830,31 +846,35 @@ static void kvm_riscv_mmu_free_pgd_rcu(struct rcu_head *head)
+ 	__free_pages(page, order);
+ }
+ 
++/*
++ * This runs on VM creation rollback, after the last KVM reference is
++ * dropped, or on teardown of the owner mm. No vCPU can still run with
++ * the old G-stage root.
++ */
+ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
+ {
+ 	struct kvm_gstage gstage;
+-	void *pgd = NULL;
+-	bool flush = false;
+ 
+ 	write_lock(&kvm->mmu_lock);
+-	if (kvm->arch.pgd) {
+-		kvm_riscv_gstage_init(&gstage, kvm);
+-		flush = kvm_riscv_gstage_unmap_all(&gstage);
+-		pgd = READ_ONCE(kvm->arch.pgd);
++	kvm_riscv_gstage_init(&gstage, kvm);
++	if (gstage.pgd) {
+ 		/*
+ 		 * Keep pgd_levels unchanged for lockless walkers that already
+ 		 * observed the old root.
+ 		 */
+ 		WRITE_ONCE(kvm->arch.pgd, NULL);
+ 		kvm->arch.pgd_phys = 0;
++
++		/* Flush before another invalidator can observe the detached root. */
++		kvm_flush_remote_tlbs(kvm);
+ 	}
+ 	write_unlock(&kvm->mmu_lock);
+ 
+-	if (flush)
+-		kvm_flush_remote_tlbs(kvm);
++	if (!gstage.pgd)
++		return;
+ 
+-	if (pgd)
+-		call_rcu(&virt_to_page(pgd)->rcu_head, kvm_riscv_mmu_free_pgd_rcu);
++	kvm_riscv_gstage_unmap_all(&gstage);
++	call_rcu(&virt_to_page(gstage.pgd)->rcu_head, kvm_riscv_mmu_free_pgd_rcu);
+ }
+ 
+ void kvm_riscv_mmu_update_hgatp(struct kvm_vcpu *vcpu)
+
+base-commit: ffdc855900a894034a63a46d699e0326dea3c991
+-- 
+2.56.1
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
