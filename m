@@ -2,62 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E61B606A32C
-	for <linux-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 22:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C95C2606A33E
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 00:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=281JA1tM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CW/ywfIG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CrW9FwiL;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=iRHV5LRT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:MIME-Version:Cc:To:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DV1K6hJTTecAiQk/ZAKOQiY9/zUcI2pC5OiAf16njz0=; b=281JA1tMr3DYqzxg93s7imkfWn
-	P23OmJPB1kcfFSNiE6TtySppYAzWYiAva2IOC/cBHGqMPPzlrK/5LeiYvI60Zs+nN50PXvfJD8fHA
-	ny6ZZXC772hB82oJSsVTEetIum4/OdY+Kbk7gAXVUj9t4Mgcu9URcrZooxE7NeA/Y2qwcxr2TWrK0
-	4trFemrksVrj17/hMOB9oDUQjzGFdLlt5+bjTTdyY4s+ut2TtfKabWwQ4ZTYOx+zJh2YVgJn4BhBu
-	huHs6zhfaag5PFSkuRdBGqAEBxLyY/C9aSEtFNZBb1NLZyaCKcV0U58JTGwIVrDaDsXIn/cB7tvqA
-	qtNQNuJQ==;
+	bh=PpxsHRr/X5h9CuTf3i0RCqUUsEQxMqKjaM8yrK0isSM=; b=CrW9FwiLPqcsXgJFXZuvYHtLct
+	DJ8F4AZvPiGBqn6Sf6NlEzAzPk3sAaLUDl27lmdHvimXqvbEf6hRpeHe8S7bKa3aTe4x31tkN3FCt
+	Q8H1l0ExpCbtDrrL4jvQsC69IbVMiUgjgZLzk4V/Y3EJfVWJ1CFvc17DASOzGC+cE+/T2+0O5mcVh
+	QgM+Qamn2o9IGluvaY1hxl9KzregfeKIM05A+2Wew/nKihmu+7ZvJeWDb015UnVJNXXGVo+1U6ucr
+	PgxKE7L42ygyiWpzarMRm6dnzC817q7xGbe8r5x+mKKO5v1ZRDBTcLj3ioexlbPAoQHqSV1M6RS+7
+	DTkcCgkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZEy6-0000000G5sY-2jQx;
-	Thu, 03 Dec 2026 22:07:58 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZGyz-0000000GDmy-1L6b;
+	Fri, 04 Dec 2026 00:17:01 +0000
+Received: from out-1.mta1.migadu.com ([2001:41d0:203:375::1] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZEy4-0000000G5sP-43Os
+	id 1xZGys-0000000GDlP-15y6
 	for linux-riscv@lists.infradead.org;
-	Thu, 03 Dec 2026 22:07:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 36B2F60E3F;
-	Thu,  3 Dec 2026 22:07:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4B481F000C2;
-	Thu,  3 Dec 2026 22:07:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796335675;
-	bh=mkBdGcWw3sJrI/F+x+RGtxJVqfXbnrG8zb83QMSQBu0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CW/ywfIGPtnek7rPq/a+KV4SZsFFR6PmDe0pEmGAOyz7tErC7UvMVYIJ9xCgmtg5L
-	 6aIAcf+ykXWkorlflvmyxPvF+2MwcCTU4U7R+Pth8n+WA5MVXF3Th2FBHPRgu0yBxX
-	 ayetPJDWVtqn+RJCdI85fmXuN8cvH/3qFJ/zCgnfZvYn5awAIISjeFCZhoeQDEoJPU
-	 Eq1+2VU5eM9M4/Vc7LlHFeBHTPdAmthRPaC3Ao4nIZ94s2Ymh45xccWqhHi9rs9KAn
-	 6jTCE9caV3+mzw5adDeSQxLhfs3fgKrygJ9sxDYdK6m7DQf2y7uOxcVpa0rgbQws8X
-	 lxWaD+lSPa6dQ==
-Date: Thu, 3 Dec 2026 14:07:54 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH v13 5/5] riscv_cbqri: Add CBQRI capacity allocation
- platform driver
-Message-ID: <axHoOowxGkJ-NYUN@thelio>
-References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
- <20261203-dfustini-atl-sc-cbqri-dt-v13-5-eaa688b1624c@kernel.org>
- <sashiko-outbox-247562@kernel.org>
+	Fri, 04 Dec 2026 00:16:55 +0000
+X-Envelope-To: linux-riscv@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=gVHTuLfgoFmhXozEK79udTl5a49FGpx00ZidggXDYSw=;
+ c=simple/simple; d=cressey.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796343411; v=1; x=1796948211;
+ b=iRHV5LRT8Gfr2z7Du3PPOqB12WGrMFHXErmbVN39w95ZR2Bw5h8GVHRgBkyz2MX57w7IPXvF
+ EwZ3wj5gIF/AND9BHEiZZ32mZIoCASFVx1kSI/ZigvhKI0TlfeUTx0q9zJIram2rhKCzTLG8S2G
+ yGsWkqF0uCbXW0yBvXf+8wZrm6wRsidkX59SpngcTlrwYHbXWDQva4y+ilZUMckMCxMsmpPw5Fk
+ HyBvMXierK4LK+Dmhsl/6ezA2cJTlqRIeYutNMFKibTAigky5LywmRPAwA+YaZ9Tl4plljTZTB0
+ SO9h3XAZ/8VhqYD39c+Eps19g+NydXyG5hXbOOput7Ibw==
+X-Envelope-To: linux-riscv@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 083ba1c7ab71828d;
+	Fri, 04 Dec 2026 00:16:51 +0000
+X-Mizu-Trace-ID: 083ba1c7ab71828d
+X-Migadu-Flow: FLOW_OUT
+From: Ben Cressey <ben@cressey.dev>
+Subject: [PATCH 00/11] clk: Set __counted_by counts before filling the
+ arrays
+X-Change-ID: 20261203-clk-onecell-count-order-90a91cb82afb
+To: Junhui Liu <junhui.liu@pigmoral.tech>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
+ Michal Simek <michal.simek@amd.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Emil Renner Berthing <kernel@esmil.dk>, 
+ Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
+ Kees Cook <kees@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
+ linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
+ Changhuang Liang <changhuang.liang@starfivetech.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-247562@kernel.org>
+Date: Thu, 03 Dec 2026 16:15:38 -0800
+Message-Id: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_161654_451993_CA7F1E62 
+X-CRM114-Status: UNSURE (   7.43  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,129 +88,66 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 10:18:44AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] riscv_cbqri: async probe in cbqri_capacity_driver can race
->   late_initcall
-> - [Medium] riscv_cbqri: cbqri_capacity_of_cache() misses offline
->   clusters at boot
-> --
-> 
-> commit f9a576951d9d7e095fba9697627996ee2c9c8612
-> Author: Drew Fustini <fustini@kernel.org>
-> 
-> riscv_cbqri: Add CBQRI capacity allocation platform driver
-> 
-> This commit adds a platform driver for RISC-V CBQRI capacity controllers
-> described in device tree.  It maps the controller's register block, resolves
-> its cache level and id from cacheinfo via the riscv,cbqri-cache phandle, and
-> registers it with the CBQRI core.
-> 
-> > diff --git a/drivers/resctrl/cbqri_capacity.c b/drivers/resctrl/cbqri_capacity.c
-> > new file mode 100644
-> > index 0000000000000..9e3920b97d6c3
-> > --- /dev/null
-> > +++ b/drivers/resctrl/cbqri_capacity.c
-> > @@ -0,0 +1,148 @@
-> 
-> [ ... ]
-> 
-> > +	cpus_read_lock();
-> > +	for_each_online_cpu(cpu) {
-> > +		struct cacheinfo *ci = get_cpu_cacheinfo_level(cpu, *cache_level);
-> > +
-> > +		if (ci && ci->fw_token == cache_np) {
-> > +			*cache_id = ci->id;
-> > +			found = true;
-> > +			break;
-> > +		}
-> > +	}
-> > +	cpus_read_unlock();
-> > +
-> > +	if (!found)
-> > +		return dev_err_probe(dev, -ENODEV,
-> > +				     "%pOF: no online hart reports an L%u cache with a cache id for this node\n",
-> > +				     cache_np, *cache_level);
-> 
-> [Severity: Medium]
-> Can this permanently miss capacity controllers for caches whose harts are
-> offline at boot?
-> 
-> If a multi-cluster system boots with secondary clusters offline (such as
-> with maxcpus=1), for_each_online_cpu() skips them and probe fails with
-> -ENODEV.
-> 
-> When those harts are later brought online via CPU hotplug,
-> cbqri_attach_cpu_to_all_ctrls() finds no registered controller for their
-> cache id and leaves them permanently outside resctrl control.
-> 
-> Since cache_of_set_id() in drivers/base/cacheinfo.c derives DT cache IDs
-> directly from CPU device-tree nodes, sharing an OF cache-id helper would
-> avoid depending on online harts at probe time.
+Ten clk drivers access an array annotated with __counted_by while its
+count is still zero. CONFIG_UBSAN_BOUNDS reports those accesses, and
+CONFIG_UBSAN_TRAP can stop the boot or the probe on them. In v7.4-rc5,
+this affects Clang 20 and 21, where CONFIG_CC_HAS_BROKEN_COUNTED_BY_REF
+keeps the flex allocators from setting the count. Nine of the drivers
+are also affected in older releases.
 
-This is a known limit of the initial support. A cache that has no online
-hart when the driver probes does not get a resctrl domain
+The bm1880 driver needs two patches, because its array is also one
+element short. Patch 9 fixes the size, and patch 10 sets the count
+earlier.
 
-> > +static struct platform_driver cbqri_capacity_driver = {
-> > +	.probe	= cbqri_capacity_probe,
-> > +	.driver = {
-> > +		.name		= "cbqri-capacity",
-> > +		.of_match_table	= cbqri_capacity_of_match,
-> > +		/*
-> > +		 * The controller is registered permanently into the
-> > +		 * CBQRI core for the life of the system. Block unbind
-> > +		 * so userspace cannot leave a dangling controller.
-> > +		 */
-> > +		.suppress_bind_attrs = true,
-> > +	},
-> > +};
-> > +
-> > +/*
-> > + * Register at device_initcall so probe runs before the resctrl glue's
-> > + * late_initcall, which copies the cbqri_controllers list.
-> > + */
-> > +builtin_platform_driver(cbqri_capacity_driver);
-> 
-> [Severity: Medium]
-> Can asynchronous probing cause cbqri_capacity_probe() to race with
-> cbqri_arch_late_init()?
-> 
-> Because .probe_type is left unset (PROBE_DEFAULT_STRATEGY), booting with
-> driver_async_probe=* makes __driver_attach() schedule cbqri_capacity_probe()
-> asynchronously and return immediately.  do_initcalls() then advances to
-> late_initcall without waiting for async probes:
-> 
-> init thread                       async kworker
-> do_initcalls() (device_initcall)
->   __driver_attach()
->     async_schedule_dev(...)
->                                   __driver_attach_async_helper()
->                                     cbqri_capacity_probe()
-> do_initcalls() (late_initcall)
->   cbqri_arch_late_init()
->     cbqri_resctrl_pick_caches()   <-- misses unregistered controller
->                                       riscv_cbqri_register_cc()
-> 
-> Any controller that finishes probing after cbqri_resctrl_pick_caches() is
-> permanently ignored by resctrl, causing resctrl setup to either fail with
-> -ENODEV or come up missing cache domains while leaving the late controller
-> and its MMIO mapping unused.
-> 
-> Setting .probe_type = PROBE_FORCE_SYNCHRONOUS on cbqri_capacity_driver.driver
-> would prevent this race.
+The Cadence Sierra PHY driver has the same late count, and its fix goes
+to linux-phy. On next-20261202, patch 3 needs a three-way merge.
 
-I don' think cmdline with driver_async_probe= is very likely, but I will
-set probe_type to PROBE_FORCE_SYNCHRONOUS in the next revision.
+Functional tests ran under QEMU TCG on arm64, with RAM-backed registers
+and with stubs for the lmk04832 SPI bus and the zynqmp firmware.
+Mainline with Clang 20 and 21 drew reports before the series and none
+after it. So did backports to v7.3 (GCC 15, Clang 22) and 6.18.y (GCC
+15). The clps711x, mmp, sifive and jh7100 drivers ran outside their
+platforms, and were also built for their own architectures. The sifive
+driver also ran on QEMU's sifive_u. Not tested on hardware.
 
-Drew
+Code and text developed with LLM assistance.
+
+---
+Ben Cressey (11):
+      clk: anlogic: Assign .num before accessing .hws
+      clk: lmk04832: Assign .num before accessing .hws
+      clk: mmp: audio: Assign .num before accessing .hws
+      clk: sifive: prci: Assign .num before accessing .hws
+      clk: visconti: Assign .num before accessing .hws
+      clk: clocking-wizard: Assign .num before accessing .hws
+      clk: clps711x: Assign .num before accessing .hws
+      clk: starfive: jh7100: Assign .num_reg before accessing .reg
+      clk: bm1880: Size .hws by the highest clock id
+      clk: bm1880: Assign .num before accessing .hws
+      clk: zynqmp: Assign .num before accessing .hws
+
+ drivers/clk/anlogic/cru_dr1.c              |  4 ++--
+ drivers/clk/clk-bm1880.c                   | 11 ++++-------
+ drivers/clk/clk-clps711x.c                 |  2 +-
+ drivers/clk/clk-lmk04832.c                 |  3 ++-
+ drivers/clk/mmp/clk-audio.c                |  2 +-
+ drivers/clk/sifive/sifive-prci.c           |  4 ++--
+ drivers/clk/starfive/clk-starfive-jh7100.c |  1 +
+ drivers/clk/visconti/clkc.c                |  2 +-
+ drivers/clk/xilinx/clk-xlnx-clock-wizard.c |  2 +-
+ drivers/clk/zynqmp/clkc.c                  |  2 +-
+ 10 files changed, 16 insertions(+), 17 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-clk-onecell-count-order-90a91cb82afb
+
 
 _______________________________________________
 linux-riscv mailing list
