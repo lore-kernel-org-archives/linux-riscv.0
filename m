@@ -2,162 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D7AB606A330
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 09:02:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C33606A32F
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 09:02:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D3OyQ4+4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=gqkjWpfa;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Df5p2cDJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IYnpTo6I;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=IByLZ+Cr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zp44sObhRr7mD+aXUfFwTeosInN0sLcUIuIwS9PYFeY=; b=D3OyQ4+4BDi5p0/rFMOC3bY0ce
-	mUfwR4jvI6d6VQ13aOdi9zkkGIExNn3DW1zGHHye0/XpmABmabkREp+9CET+QQniMNs0ZNkHjaaRX
-	jNytj2pZsFNIk/bjo5gznefmPokS8TKOzSrXHrJrefX23HAhGZOsb4h0DCr6i6rUuTDARZ0WdmJwi
-	puVp/ifuuI8375+udYUEoiRPeDRiP5E025F2BYqKY4eRoyF70TczkECi4bKU1+/AuTskfz22Wjq1b
-	tBXSAb2qfftmrWzLDkaUFHSROitnD7P/11FjYaThbpnR1/w81rh0Hr11EY/qwR11SwqxS+/S51KPV
-	gJSd3Dag==;
+	bh=+atA5wlaeiYsCHGsau8sNj3ZdrYnxDmgb5uCtkBcI/I=; b=IYnpTo6IXQx3/iu9d/xex0JTa+
+	uX8lZKaBqMK2tQT4o1SBxky12ap5/QqXorIAIN2SqgQmM7WxC/0qYqapFZFoeCUbNDiS/Ikp5EZ7R
+	1uTa3yWVhpvju59DcOUzDDjndp0ybKT4c9Yo0Sl0tyHV2+b1JzUMkkbzFEW4IqX/nGTXe23nsvdU0
+	qJLivW8cnRZdwhixzt3ib25HNyxf8AJnKqbx04yZtxznXhv7nDoXIpIdNSYI7qzRFt8mMUzjZ3MB/
+	dai1SRC4xk7XaCddjFZ5Q6r77pKeBhqGrWqblL71mMLTysda9rSE5wN2h3Ixq5nEq4FoBfAIZkXej
+	KjbOuP1w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPBM-0000000HGjl-0ybB;
-	Fri, 04 Dec 2026 09:02:20 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xZPBe-0000000HGzF-488b;
+	Fri, 04 Dec 2026 09:02:38 +0000
+Received: from mail-dl1-x122f.google.com ([2607:f8b0:4864:20::122f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPBL-0000000HGia-1g39
-	for linux-riscv@bombadil.infradead.org;
-	Fri, 04 Dec 2026 09:02:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-Id:Date:Subject:To:From:Sender:Reply-To:Cc:
-	Content-Type:Content-ID:Content-Description;
-	bh=AGnFcAlh9NsUIdOblwNB9OUSuflwueILo+1xHfkU8Kc=; b=gqkjWpfamimOAHRuqsXJJk5oIg
-	QU1S0CTjNWOxCDXsy5GqtPnKZN7GIvYTqTeJUKlI6Bo1uDTpcJzrvMQsCMpE7ymwN7ixbWr1U790o
-	5DIC+XD1TBf+xFsPFIWkrdbPcuF8zCc6OPj5W9z+lH/pkTkxALbfCUc2tk2roJacbSYTGJ5TkDhdX
-	M00aYt+LJnPlfexfr83n4L421poATKA0UaaSHJv7TaWpdN2jVmRe4v8QNhK2zwQpAiy/JY4f0S7p2
-	fUkk7BjOcAwjv2z89Gy1Ul4zPa8Jkj3quVQkaKf9YuKyWWWomsa/YPC590OPaOHTDoFD4Jjyzk7pE
-	wdGCz9xg==;
-Received: from mail-pg1-x52c.google.com ([2607:f8b0:4864:20::52c])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPBI-0000000EC0O-2za9
+	id 1xZPBZ-0000000HGta-0EiW
 	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 09:02:18 +0000
-Received: by mail-pg1-x52c.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so424469a12.0
-        for <linux-riscv@lists.infradead.org>; Fri, 04 Dec 2026 01:02:15 -0800 (PST)
+	Fri, 04 Dec 2026 09:02:37 +0000
+Received: by mail-dl1-x122f.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso1298286c88.1
+        for <linux-riscv@lists.infradead.org>; Fri, 04 Dec 2026 01:02:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796374934; x=1796979734; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=AGnFcAlh9NsUIdOblwNB9OUSuflwueILo+1xHfkU8Kc=;
-        b=Df5p2cDJ0d4neyxooDlsA/MqnKUnxYYLBEewrre5kQPBwLdVZdcder4BTb1KxjvXkw
-         RYX2TbyZFaaYLYnG2tTsF43l8SkGCSSxe3UEYEeEDLjNW1nCfKGfvQuh7R0DMPUZqRbV
-         KyHAEHj/C7dE+StQNwgEwwAnT22d73b8SB8DQZQgWA3KzTugpFwyTP4WsGvHLUmG7UP4
-         Mdyo8INyylRWGZiQcWsfMxQPxU49VVr6YgjAKL4A/tILk1rUDY6tBN2UGC+jrOlBw2zJ
-         tM/ddSbFQk8dVqBQtOrXDbz2AxTJxgpbR04Wq2okIspNWpaOiKmdeyiSyi0xHRC6EBI9
-         3TnA==
+        d=sifive.com; s=google; t=1796374952; x=1796979752; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Vu6gz41pRouiwvtRErlUk3fP9B9/TpaXhnvcimi5Yz8=;
+        b=IByLZ+Cr8MDSNLH8aKdgOjtJMOAeBjEqdg1wpWdkVPNH+1RFforfh9RRfilbPyCHD2
+         +A/+0X6e4Wy0Dk7dBAWSsdcvSWND2rYL3R30UnkxrASuckiMQ618hZ5/12pvONqTx63Y
+         +kXb0LCenU2ZaUYQYMm0cphIrNUT3MNUiG3Y8DQOhXXXtOlK5ju18wwbW6+4qyjIVTaX
+         ihSbuqoVbTE6gR1kO2k7mgjopZFMYW5gPk0FZ2Kl8mjLHYyDyqcy8jAtfB8c+SugNLfA
+         yOLngQ1oReooFVrXiG6vWNxK6NDfmfotCK6qlBeLrz8tKVAx0NjlDEMZPIaZnL6VRxA+
+         Uq6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374934; x=1796979734;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=AGnFcAlh9NsUIdOblwNB9OUSuflwueILo+1xHfkU8Kc=;
-        b=2DK9AJVf8wCkaUS1xge50ZIv3j4i0NgivZtbHYVuS3BJnTzD8Xc+TvDsvcWGIXZRrN
-         I1hYlJIvM4kXmWtFpQOlS1a5nDUbhiAweZDyzJx00c6V1z4WH2fGCnQq00oWLMOFzSJz
-         iiJzCC5dnpE3XPLGA24FsqzyzhQTEZK+0fhXiNRjKspUt3Xbw2GXPS27Ahco1BC20Eno
-         Cl18EP9s0ynipYHiQ4ZzkBZTkVPmJDaJaqcBc1grlAP8Lu0XkRQrqVqXdFE4VvJWqV9d
-         tg/1Ic0nYnc3bS1oDkPBQepuLn4v7zBYnYbOWDmQf8ghb0hzvi4f6tKPcSHvvvEY32xU
-         hKxg==
-X-Forwarded-Encrypted: i=1; AL+hErELELZV4+7oqcOyqF4B4Zk8eP97/mdJNXvF0HdTbCA6RPTUePSs5r1kQtJhxNZtj21KnKh9yHrDIlToKw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+tTqo5IZ+l0R7CbMF/727WuWOzEadZMH7sFMmx2N+5i3Xz8Wau
-	d1ZKbGpxMwkZhfMyBVSwKK5+k/Cm5giIiB6YJej2WACBqMVX2syMS9ZCSpOdibIAg8I=
-X-Gm-Gg: AZFdTZf1UsqyC+bjN2O9Uez3lwUaq4VMJSgn31SAtD/+6k2GkUVaQ1mfu2k/jUjlwpu
-	dU4fT0gKAqRMxOv1lcPdJMmiBwLkEC6sKX3Z4Me3O3H7gbSqOSTbYNRJi46OU43+blqtxeVo6hC
-	m+7I6P9bl0gdYOS0FQF/TROSetuwGZzFTToltDCBAWlgMxT4Cz+e/mn0vUjNhfP+0uZVO1yJgs+
-	OWBg4VPptCARIf20VAblAnffP59M4BmTXL5sFa9kVugxsb/Rv2BrxPPVGRYb01zh65LPrScJclL
-	+EH20LXBnoCQzT4qWh7+uJKunwJIUxwfpG8txdnMk0biIJkjyRxTB2uKl/madXoX8DTv7lrkDyp
-	yIsi88KZHknLbfUVcpJ2kK7t1YzycJycm9Gj+4WgKz4oNN2Yp57juyELZzFGk/oQmE4hhI60C4a
-	+XrvTfuWVmPTKHSuQvgYtf2uRKhmpSM4/KXIjAIOabYHdwamv+krPbeJMIKVBq+W6gd2ilo4sgr
-	HGr5CaUf09pFBoL2DFNr/Groc6KkEnRJr+uTie3f/YDyWUkUhtX7jKXkbh6IPTh+mLYx/tWN0Vv
-	BFAOzNJmVXkfhUmQNxu8aNQ9i7wRj5UuTCsQxoC5Y1Xr7SHwjxDrcTyHh3rCYyXk8Wwc
-X-Received: by 2002:a17:90b:3c06:b0:3a4:ba6e:65c9 with SMTP id 98e67ed59e1d1-3b5e066b1femr964006a91.59.1796374934174;
-        Fri, 04 Dec 2026 01:02:14 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.244])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7843862sm8255173a91.2.2026.12.04.01.01.58
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 01:02:13 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
+        d=1e100.net; s=20260707; t=1796374952; x=1796979752;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Vu6gz41pRouiwvtRErlUk3fP9B9/TpaXhnvcimi5Yz8=;
+        b=gz8ril8qVObYz1CY+zl/HS9rBZNNy3LIBxOD918qOa7nzrhFf5PP9y1TN+2cpvRtBi
+         1q8rvLrn1FrohoGuP3UGdXEFauu1xl/ngFT8d4eeLn8tGRzzusD9+Zp81wzln72ve68t
+         Fzu+tQ0b+hfhtoaiq2JyaGPyBeD62Sx1w7ZOwUVRI2jymurh3wYAt1VTQ9yC0AuVR8uI
+         c6VrL597TJS+xBq2F0t3ytGym0Ly2OlEBMDQZqGIGkGi3sBN4i62ygBWigoAbm9B9/Rm
+         aCgSf+1Y26nSrTC5DefV+doa0eoIfNeK8pDjJqhqa3JkFJzz2x0w6LPFgetwIURVWWSZ
+         TcLQ==
+X-Forwarded-Encrypted: i=1; AL+hErHK0+Ry3ron9NvU0erNHs1lk0kPr5vlYL7L7T8Y1qCc+FHJLE74/oK0ZEynydzwnUTQ0XoIeDrxIhqvUQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/DT/jwkoudaXSz3TiylIz0inXZ4PaAWnJrxrByP5gUfAa+GxwP
+	EfcS/rJzPXgG50AungXifSc5gELcAi5zK77T9q+rm6azPzXjZcVT7RckdtTJ1tSbydk=
+X-Gm-Gg: AZFdTZeTtPqBOsoE8fhmpFsTpvbCQUDo8CxZycPX7BIMnGpnQYgn6G+ysYXLrpt6oQ0
+	juCB3hBKjzASSmYY8bMzurfKaUjzUre49mwA+LHcCHtvV8vsCnok+uQ6reGdOlCkKlpBJdy9fja
+	zbFQQm8qZAi6mWm4OPWAZqETGwIO7LeGbRAruz6LSpd7BIPIpzk29EJvwDm7zMgOU3vgWpzCgbg
+	qq83eYw594nWfjVExEDMR1QuwFvxEx+6vMFE9qj2hRdky6tT3UEq35VUujYFZ9HgSp/cG/KWjmk
+	6+0cY6b1AqgOFcbahi6S2wnZDrw/J87io2d+PogW4+SRfTxaWspZh4LWhTUXEpJlFA2Di1lGUB+
+	LuaonheC6FRwq5wJOc/xBNuBvy7a5wQRVMksrxr7RaJ9AayKvjNkgPUA+RiCRUYih80kSL+xnlx
+	3a1Z1x9VnqQLvZoqXMZ86eWNXha5oTb0LTZcU9UATN1510WRMAwJGFvO7S/ehxvRwnBX8oE0++N
+	/7XRMLNgwvXjHfqklW3ohjUHaBXER+9JE/XWNoPcQdSyvA2WwbE5N4TUrJ977PrsV/eASGIfv0G
+	4NOIis//bVlB0yNQY6DfiKhY3nGRIyYWgJrETXg/nQ==
+X-Received: by 2002:a05:7022:1504:b0:1b2:6d5b:36bc with SMTP id a92af1059eb24-1b5d70e90ddmr1955533c88.23.1796374951449;
+        Fri, 04 Dec 2026 01:02:31 -0800 (PST)
+Received: from sw04.internal.sifive.com ([4.53.31.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm6104734c88.8.2026.12.04.01.02.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:02:30 -0800 (PST)
+From: Zong Li <zong.li@sifive.com>
+To: shuah@kernel.org,
+	pjw@kernel.org,
 	palmer@dabbelt.com,
 	aou@eecs.berkeley.edu,
 	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH v12 09/10] riscv: implement preemptible this_cpu cmpxchg128
-Date: Fri,  4 Dec 2026 16:58:57 +0800
-Message-Id: <20261204085859.42277-10-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261204085859.42277-1-cuiyunhui@bytedance.com>
-References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
+	linux-kselftest@vger.kernel.org,
+	linux-riscv@lists.infradead.org
+Cc: Zong Li <zong.li@sifive.com>
+Subject: [PATCH] selftests/riscv: cfi: fix $(OUTPUT)/cfitests build rule ordering
+Date: Fri,  4 Dec 2026 01:02:28 -0800
+Message-ID: <20261204090228.3304832-1-zong.li@sifive.com>
+X-Mailer: git-send-email @GIT_VERSION@
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_090216_726640_7983B4E9 
-X-CRM114-Status: UNSURE (   8.34  )
+X-CRM114-CacheID: sfid-20261204_010233_121762_73B5F588 
+X-CRM114-Status: UNSURE (   9.08  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.2 (/)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -170,91 +104,60 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Apply the recoverable per-CPU address handling to native 128-bit
-compare-and-exchange. Use AMOCAS.Q to provide an atomic 128-bit update,
-with a local-IRQ-protected fallback where native support is unavailable.
+The cfitests build rule referenced $(OUTPUT) before lib.mk (which
+defines it) was included, so $(OUTPUT) expanded to empty and the
+target literally became "/cfitests". Linking then failed with
+"ld: cannot open output file /cfitests: Permission denied" since a
+non-root user can't write to the filesystem root.
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+Move the build rule to after "include ../../lib.mk", matching the
+convention used by other kselftest Makefiles, and capture the
+toolchain CFI-support check into CFI_SUPPORTED so it only needs to
+run once across both sides of the include.
+
+Signed-off-by: Zong Li <zong.li@sifive.com>
 ---
- arch/riscv/include/asm/percpu.h | 49 +++++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
+ tools/testing/selftests/riscv/cfi/Makefile | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
-index d669adf3530d2..f8d174a5cafe1 100644
---- a/arch/riscv/include/asm/percpu.h
-+++ b/arch/riscv/include/asm/percpu.h
-@@ -415,6 +415,38 @@ __percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
- __PERCPU_8_16_CMPXCHG_CASE(8, .b)
- __PERCPU_8_16_CMPXCHG_CASE(16, .h)
+diff --git a/tools/testing/selftests/riscv/cfi/Makefile b/tools/testing/selftests/riscv/cfi/Makefile
+index 418b4b5325a5..9d84ed24a73b 100644
+--- a/tools/testing/selftests/riscv/cfi/Makefile
++++ b/tools/testing/selftests/riscv/cfi/Makefile
+@@ -12,14 +12,19 @@ CC := $(CROSS_COMPILE)gcc
+ endif
  
-+#ifdef system_has_cmpxchg128
-+static __always_inline u128
-+__percpu_cmpxchg128_case(void __percpu *pcp, u128 old, u128 new)
-+{
-+	__PCPU_OP_CONTEXT();
-+	union __u128_halves old_halves = { .full = old };
-+	union __u128_halves new_halves = { .full = new };
-+
-+	register unsigned long new_lo asm("t1") = new_halves.low;
-+	register unsigned long new_hi asm("t2") = new_halves.high;
-+	register unsigned long old_lo asm("t3") = old_halves.low;
-+	register unsigned long old_hi asm("t4") = old_halves.high;
-+
-+	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)
-+		".option push\n"
-+		".option arch, +zacas\n"
-+		"amocas.q %[old_lo], %[new_lo], 0(%[addr])\n"
-+		".option pop\n"
-+		__PCPU_GPRS_END(gprs)
-+		: [gprs] "=m" (__ti->pcpu_gprs),
-+		  [off] "=&r" (__off), [addr] "=&r" (__addr),
-+		  [old_lo] "+&r" (old_lo), [old_hi] "+&r" (old_hi)
-+		: [pcpu_offset] "m" (__ti->pcpu_offset),
-+		  [pcp] "r" (pcp), [new_lo] "r" (new_lo),
-+		  [new_hi] "r" (new_hi)
-+		: "memory");
-+
-+	return ((u128)old_hi << 64) | old_lo;
-+}
-+
-+#endif
-+
- #define this_cpu_read_1(pcp)	_pcp_wrap_return(__percpu_read_8, pcp)
- #define this_cpu_read_2(pcp)	_pcp_wrap_return(__percpu_read_16, pcp)
- #define this_cpu_read_4(pcp)	_pcp_wrap_return(__percpu_read_32, pcp)
-@@ -494,6 +526,23 @@ __PERCPU_8_16_CMPXCHG_CASE(16, .h)
- #define this_cpu_cmpxchg64(pcp, o, n)	this_cpu_cmpxchg_8(pcp, o, n)
- #endif
  
-+#ifdef system_has_cmpxchg128
-+#define this_cpu_cmpxchg128(pcp, o, n)					\
-+({									\
-+	__auto_type __pcpu_cmpxchg128_ptr = &(pcp);			\
-+	u128 __pcpu_cmpxchg128_old = (u128)(o);				\
-+	u128 __pcpu_cmpxchg128_new = (u128)(n);				\
-+									\
-+	system_has_cmpxchg128() ?					\
-+		__percpu_cmpxchg128_case(__pcpu_cmpxchg128_ptr,		\
-+					 __pcpu_cmpxchg128_old,		\
-+					 __pcpu_cmpxchg128_new) :		\
-+		this_cpu_generic_cmpxchg(*__pcpu_cmpxchg128_ptr,		\
-+					 __pcpu_cmpxchg128_old,		\
-+					 __pcpu_cmpxchg128_new);		\
-+})
-+#endif
+-ifeq ($(shell $(CC) $(CFLAGS) -nostdlib -xc /dev/null -o /dev/null > /dev/null 2>&1; echo $$?),0)
+-TEST_GEN_PROGS := cfitests
++CFI_SUPPORTED := $(shell $(CC) $(CFLAGS) -nostdlib -xc /dev/null -o /dev/null > /dev/null 2>&1; echo $$?)
+ 
+-$(OUTPUT)/cfitests: cfitests.c shadowstack.c
+-	$(CC) -o $@ $(CFLAGS) $(LDFLAGS) $^
++ifeq ($(CFI_SUPPORTED),0)
++TEST_GEN_PROGS := cfitests
+ else
+-
+ $(shell echo "Toolchain doesn't support CFI, skipping CFI kselftest." >&2)
+ endif
+ 
++# $(OUTPUT) is only defined once lib.mk is included, so the build rule
++# below must come after the include, not before.
+ include ../../lib.mk
 +
- #undef __PERCPU_AMO
- #undef PERCPU_RW_OPS
- #undef __PERCPU_AMO_OP_CASE
++ifeq ($(CFI_SUPPORTED),0)
++$(OUTPUT)/cfitests: cfitests.c shadowstack.c
++	$(CC) -o $@ $(CFLAGS) $(LDFLAGS) $^
++endif
 -- 
-2.39.5
+2.43.7
 
 
 _______________________________________________
