@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B33F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70327606A32D
 	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 00:17:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x8daO5wN;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=S661rHdX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H18MTyz7;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=G9xTRM7u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Cc:To:Subject:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ytKMszSyz+9b5CPtbnrHPEvgjN3fhEjriMo84GDaLf8=; b=x8daO5wNCMOVX1rDhUDdWlIDB9
-	FcWUZhn8VhuHhg0Iv2BSYBaOPB8slhrotdI/YII7gk/efeF0qZkJAOKTJMbkc8rrqEvZm70g5mgIH
-	dFGBVgJG+taDxEIbwkKh5+m/umED61TNQd+BaFgNKnNylQaMCG0SRQvD5tcBntQLBtnz3DN5PL1Vk
-	k8ZhYd7yOYWwJ7rOMJdK3tJW/+YeT5R1Hd9L6WeTdI6wrXCbR4YObwV8m24G64A2DajiMpQRsULEb
-	lS9n4pPK0c9Tjo4M1fgREWeb+ZoBCTTv92xpkxs5cmYJ3udmO9/KApl5kIwSYHyKVcfVnHKiMgBiq
-	P8VU+95A==;
+	bh=HD6BBUmoeQIciA+Gr5VB0d4AniqDxrFk+VhHEIqb4eQ=; b=H18MTyz7jwW3P7r4O4KgeYB6S0
+	reFLC/OcAOyXYZkJQ82jQ3cQbYrkZtdAKfG4709vwnr6Al3QOD/+OZiIhJTLA97efppTWtawB717U
+	ZtcuMS5izDZM1VzLuRSf9jng32mLCA8TFrix+VeGuTKjny2ClD2Kqd9pcQXTzrjdMaQR/xtDEvY6B
+	8rvUI1WkIWpRVxDas5u5YJNJIjaXGB7dgFREui/u47lDcCoJdR7fQG8UQ3wfNVZybsIJP99415TSP
+	nkl2NHQKx+6DaN1mPWBQ2ITb7zQQ+uIEgZ1lZVgt6TQmJc4SWsdqM3B/XKWUjE/4A9UzIooaRq1O3
+	5qEuZL0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGzE-0000000GDsm-3YYt;
-	Fri, 04 Dec 2026 00:17:20 +0000
-Received: from out-15.mta1.migadu.com ([2001:41d0:203:375::f] helo=mta1.migadu.com)
+	id 1xZGz3-0000000GDnq-2qrx;
+	Fri, 04 Dec 2026 00:17:09 +0000
+Received: from out-100.mta0.migadu.com ([2001:41d0:1004:224b::64] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGzB-0000000GDpX-11Mv
+	id 1xZGyx-0000000GDm4-0NPy
 	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 00:17:15 +0000
+	Fri, 04 Dec 2026 00:17:03 +0000
 X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=plaSZPz4gmfUf5+sIpO5/g5EKaqwuJUcuCcgMHUkzKI=;
+DKIM-Signature: a=rsa-sha256; bh=n8fAEwU/+V0+M4oOQiC6AP5vWDMrNoYiY/0fH+eOEuY=;
  c=simple/simple; d=cressey.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796343431; v=1; x=1796948231;
- b=S661rHdXe25e8z+g24ZkVZ9vbZGCWvtjpiM+wH9Swf+vimU8FS7cY6xHjt18t5z33qdVr+s8
- kGxyXfrJUGl/hcBEtycGgJWQ+RTKoUgmiOCT5RKWi+7ECDJEgTZyTXvj8b5rkpt6kXurGd2cV1a
- rDmBA/QVVgmzHKGR1cs8MSg14j7+0eUEd3wrQGqYqhCygafirbhIIwmKiYx4x7FNO3vLNVJppY2
- ilbIwSVzKIEctAMwA9JrfCvYIvcjX/v8vd5GT0eanypgd3Np1JFV5uEGn5L55nDIggCNY26dYwP
- hiJgxTsVjkGVAEmMjUlqoeKFzqXoyce9mm3jeSR1iLY2Q==
+ t=1796343416; v=1; x=1796948216;
+ b=G9xTRM7uTDUn/AISk2qpP1cgSaoSPjqnnC99hB8hi8F6xQHwaLLbFdpBTeRRCHcpo0W0bZwe
+ QADVyo5VGc+JPwQAoycRL8CZq8dK3E610qakPK8nlv1I8Fti5bWMQBNxoBJsPqyFMg4LVxT7WPu
+ kl46MbPSLhOHM7tAn1/YsxaNYV5FCKI1GJgwDwAKGxN4lUy9ir0Z6+n2wxh0NTINLiIOLjdgLMw
+ B4O7awbUgmbBiFQESFSCUx+Njjl9VD1QFh+Ixj+spnhW9bwCn7CLfE2V6W+KE3aLfomfz2YSBm7
+ yo+rKKszRDjP1gkalce6D2QGOh0p6tbkxph87tuYh9fsQ==
 X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 12d2d10f5d005853;
-	Fri, 04 Dec 2026 00:17:11 +0000
-X-Mizu-Trace-ID: 12d2d10f5d005853
+Received: by smtp.migadu.com with ESMTPS id 1b67959b15b3f755;
+	Fri, 04 Dec 2026 00:16:56 +0000
+X-Mizu-Trace-ID: 1b67959b15b3f755
 X-Migadu-Flow: FLOW_OUT
 From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH 03/11] clk: mmp: audio: Assign .num before accessing .hws
+Subject: [PATCH 01/11] clk: anlogic: Assign .num before accessing .hws
 To: Junhui Liu <junhui.liu@pigmoral.tech>, 
  Manivannan Sadhasivam <mani@kernel.org>, 
  Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
@@ -62,19 +62,17 @@ Cc: Nick Desaulniers <ndesaulniers@google.com>,
  linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
  linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
  linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
- Changhuang Liang <changhuang.liang@starfivetech.com>, 
- stable@vger.kernel.org
+ Changhuang Liang <changhuang.liang@starfivetech.com>
 X-Mailer: b4 0.15.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 03 Dec 2026 16:15:41 -0800
-Message-Id: <20261203-clk-onecell-count-order-v1-3-2b0e4e8d9ea6@cressey.dev>
+Date: Thu, 03 Dec 2026 16:15:39 -0800
+Message-Id: <20261203-clk-onecell-count-order-v1-1-2b0e4e8d9ea6@cressey.dev>
 In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_161714_409514_729DB528 
-X-CRM114-Status: UNSURE (   9.98  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261203_161701_213645_09870650 
+X-CRM114-Status: GOOD (  10.17  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,44 +93,43 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hws[] is annotated with __counted_by(num), but register_clocks() fills
-it before it sets num. The count is still zero with Clang 20 and 21,
-where devm_kzalloc_flex() does not set it, and on v6.6 to v7.3, which
-use devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS
-reports the accesses and CONFIG_UBSAN_TRAP makes the first one trap
-during probe.
+hws[] is annotated with __counted_by(num), but dr1_cru_clk_register()
+fills it before it sets num. With Clang 20 and 21, devm_kzalloc_flex()
+leaves num at zero. CONFIG_UBSAN_BOUNDS then reports the accesses and
+CONFIG_UBSAN_TRAP makes the first one trap during probe.
 
 Set num right after the allocation.
 
 Found by an LLM-assisted check of __counted_by users.
 
-Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
-Cc: stable@vger.kernel.org
+Fixes: c4e2f5e69ba4 ("clk: anlogic: add cru support for Anlogic DR1V90 SoC")
 Signed-off-by: Ben Cressey <ben@cressey.dev>
 ---
- drivers/clk/mmp/clk-audio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/clk/anlogic/cru_dr1.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/mmp/clk-audio.c b/drivers/clk/mmp/clk-audio.c
-index 19233684fbf9b..6b74aaed64b41 100644
---- a/drivers/clk/mmp/clk-audio.c
-+++ b/drivers/clk/mmp/clk-audio.c
-@@ -340,7 +340,6 @@ static int register_clocks(struct mmp2_audio_clk *priv, struct device *dev)
- 	priv->clk_data.hws[MMP2_CLK_AUDIO_SYSCLK] = &priv->sysclk_gate.hw;
- 	priv->clk_data.hws[MMP2_CLK_AUDIO_SSPA0] = &priv->sspa0_gate.hw;
- 	priv->clk_data.hws[MMP2_CLK_AUDIO_SSPA1] = &priv->sspa1_gate.hw;
--	priv->clk_data.num = CLK_AUDIO_NR_CLKS;
- 
- 	return of_clk_add_hw_provider(dev->of_node, of_clk_hw_onecell_get,
- 				      &priv->clk_data);
-@@ -356,6 +355,7 @@ static int mmp2_audio_clk_probe(struct platform_device *pdev)
+diff --git a/drivers/clk/anlogic/cru_dr1.c b/drivers/clk/anlogic/cru_dr1.c
+index 478a52d5fa36c..b4ab385455e8b 100644
+--- a/drivers/clk/anlogic/cru_dr1.c
++++ b/drivers/clk/anlogic/cru_dr1.c
+@@ -187,6 +187,8 @@ int dr1_cru_clk_register(struct device *dev, void __iomem *base,
  	if (!priv)
  		return -ENOMEM;
  
-+	priv->clk_data.num = CLK_AUDIO_NR_CLKS;
- 	spin_lock_init(&priv->lock);
- 	platform_set_drvdata(pdev, priv);
++	priv->num = nr_clks;
++
+ 	for (i = 0; i < nr_clks; i++) {
+ 		const struct cru_clk *clk = &clks[i];
  
+@@ -200,8 +202,6 @@ int dr1_cru_clk_register(struct device *dev, void __iomem *base,
+ 		priv->hws[i] = clk->hw;
+ 	}
+ 
+-	priv->num = nr_clks;
+-
+ 	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, priv);
+ 	if (ret)
+ 		dev_err(dev, "failed to add clock hardware provider\n");
 
 -- 
 2.56.0
