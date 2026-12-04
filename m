@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95343606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43D4606A32D
 	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 06:02:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m4HqZ+nu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=TUzqrw3p;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Rek9BZtc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HpDxuGfO;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Tie2z83G;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=wJWb3iNC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -15,58 +15,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sgenYq0jYDKj48miNaRhQ6BCgvJy8d3g8kA71YVJw6c=; b=m4HqZ+nu6zynVm7rftoq/3eQwD
-	/eIhHibLWzjaHA+6OFPsXQqc3I78pw1kuQdkXBGQLPtjRVorxlW9gCrp/AzufTZGBlUOi5csVyo3G
-	uiVJ+axdk0sA5TrCCIZlwzuGlu/ku5o+spFnFiV6zL0ggpibE/vMA+0OS7Y7HlBoVSq7hRg6IwaVi
-	cwOMN4sDiBQiowq2kfksfWtjacrTbsEPtBJHbxk7MTwooPLS1irkU30BnSF/ndanAs9d+yBqNKmiQ
-	EFz0b1cRlkrnFfH2twLcTr9mrlOzh+K84d3xxma6eJFRQoAA6vKAQ2padBfPzV330hIeGq6ytRSJd
-	Pt93x+VA==;
+	bh=m0ZV76lqMm/Gt/jCikX7HCEmDh5tayusFNHVXGVBkJM=; b=HpDxuGfOHmDyHo/3aculZePFPL
+	n7RYqaUVQvZK9vLcZRMBSshUUdQ0TTwdI3uGiMCioZIplhioRxRTJaL4MF95TbI+AeM0MbYN61PLS
+	OLPTbxdnj8hrMgcPEvmTEXqYJgCrX5HK8m3BgXZIrpR42b9xRe2Www1QMxX0VeO5iiFPQyaUyMki9
+	LH++30QEvhM5FmYLCNY4rOWNZGouw0ZK7mielAqrirRtGWnZ6iHZWYSjk/4tYh05jMpRp1S3I99nD
+	MF0MXvxtncoU8CmuytSZXkeYiod83na2y2zVvhScQFxVn0Sc5qYkLb5prEGs7v60zdZfEEIylJ9KL
+	KvKQK3ZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMNS-0000000Gk1G-38Vv;
-	Fri, 04 Dec 2026 06:02:38 +0000
+	id 1xZMNY-0000000Gk4L-05wi;
+	Fri, 04 Dec 2026 06:02:44 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMNR-0000000Gk0K-2Zmg
+	id 1xZMNX-0000000Gk3h-21my
 	for linux-riscv@bombadil.infradead.org;
-	Fri, 04 Dec 2026 06:02:37 +0000
+	Fri, 04 Dec 2026 06:02:43 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=DFofFTmucjTJVOkDi0rs2OaFF93pPM6OPumy36OrhBA=; b=TUzqrw3pyJ3bdcgte+DXK+tELx
-	vjUuaVG/b4EY4U8LN/h8oUejGruQkT4h9gdGRSpiSs13NzLIhLmeXtM4DxwsVY9SfMgJnbfcPBzPz
-	le7TUwit8cJ0CTD06j7QPiXNdTpEilZH/GhaPIt/ktkvIo03hCwosIL0SRkMQA8KtoRpVsuhMg8Rk
-	x+QF8bxM9V1AKl4j6q1HTd3ons42HFFV+z1PR/B2vrujnMeCu7atyqAxkeE1uIQ7l0Hh0XrztGh1Y
-	XsmUvsx+Mi8emG+kEqW1c+AlURyy+1rD9GD4EDwrLcbwP+Yxzq+xR4YTcZQT0D5lv6QBc9VH4zpve
-	mo2xEgug==;
-Received: from smtpbgbr2.qq.com ([54.207.22.56])
+	bh=WX/rGPcAgudMwxFn96We2ERFqu6dTG3OI0+0qZDt+Tg=; b=Tie2z83GFowMODz9jlVL95L4Um
+	QQQzH5htk8W63E/QKiog3xwMEeIo+8aGaH5wEXYW6WOCC6TZnZXsqiIP5GPq/VtwGrqbXXf+kYRI+
+	SuNAHhCQrQR4IIghzW2BQmDk3FYRQq9IBZKBLVzCOITM/glntUJC9AbqQZEbNSPdKR7zcOgQERnRo
+	WLkikTY2+cdIughAqSi/Ja0OCL4CWMtaSRZCO18tqXeGTlTEPv1kWsQ2X2CvH2/Yy0M8qufxzlQVT
+	tA0aILN9bSeoPgzfEhjWL4g/HI7iI678/cwfWEkiQBMkGh5G3oiiHY8itKrLx4KfBwEiWTS98VmsM
+	qaRUNdCA==;
+Received: from smtpbgeu2.qq.com ([18.194.254.142])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMNK-0000000E1cg-03yX
+	id 1xZMNQ-0000000E1df-3p8v
 	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 06:02:32 +0000
+	Fri, 04 Dec 2026 06:02:42 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796364118;
-	bh=DFofFTmucjTJVOkDi0rs2OaFF93pPM6OPumy36OrhBA=;
+	s=mxsw2412; t=1796364123;
+	bh=WX/rGPcAgudMwxFn96We2ERFqu6dTG3OI0+0qZDt+Tg=;
 	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=Rek9BZtc62/xqEAQ3WUhS9oe4HhJ+nCUr+v7jJPhvY6iufueNpjgGh/LV+OXFna0P
-	 1RrhIpDXuoC/8djkc63IQV9TSCCcOuCRgT9D220gWjzDoRCWYnq58vqluIfw562o6A
-	 siHEqsNpOjQR7TTDyzUxwCUuh5KuEKU4cBJF0sBg=
-X-QQ-mid: zesmtpgz1t1796364111t987dfe78
-X-QQ-Originating-IP: Kz3BdylHeL19k0WTCoE4XugjiYe3B7kVoiQLYUANEl8=
+	b=wJWb3iNCViPVI3sHLR/7da1bQ7AaGMZDdxcoIOaK/UYIZjj2US1Z+adh/56jlgmoa
+	 6lYXRNtz44uAuhczQISHIXkPUSunS9yVy+Rie33rnfx05Zdd4uK9u0xbIsrMpoJ8tD
+	 S+FkhnzROJRXWJxrGliCMlqydNN3WtN3LIJwMxsQ=
+X-QQ-mid: esmtpgz13t1796364122t3982262e
+X-QQ-Originating-IP: ZdXTIupR8NHKSMIZgnDJz8BsevDgeLeh59MFzZlhkQU=
 Received: from = ( [183.48.244.222])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 04 Dec 2026 14:01:48 +0800 (CST)
+	id ; Fri, 04 Dec 2026 14:01:59 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 10885879211429674945
-EX-QQ-RecipientCnt: 19
+X-BIZMAIL-ID: 5743493020452660379
+EX-QQ-RecipientCnt: 18
 From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Date: Fri, 04 Dec 2026 06:01:33 +0000
-Subject: [PATCH v5 3/5] riscv: dts: spacemit: Add the K1 APB timer
+Date: Fri, 04 Dec 2026 06:01:35 +0000
+Subject: [PATCH v5 5/5] MAINTAINERS: Add entry for SpacemiT timer
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-spacemit-soc-timer-v5-3-c863b6ffc645@linux.spacemit.com>
+Message-Id: <20261204-spacemit-soc-timer-v5-5-c863b6ffc645@linux.spacemit.com>
 References: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
 In-Reply-To: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
 To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
@@ -78,39 +78,39 @@ To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
  Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
  Alexandre Ghiti <alex@ghiti.fr>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1463;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=896;
  i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
- bh=dju2cjwL+dklb+gY4s3VaBV/GJM199usGcRTbx/+4PU=;
- b=owGbwMvMwCU2g/N9w09jE33G02pJDNlC4bZL5ZbNnOubFHfleIbtjVqbyHdmP7Zu378sgqEuQ
- /pm7+HEjlIWBjEuBlkxRZbuBzzbCnyibAsECn1h5rAygQxh4OIUgIlcEWH4XzZzV/jCqisH0s13
- PVAz5OqO3PSzfmV4wuw03lfKbk/0ljP8FfApCdp29MWb94ayzzPKP7206Sq1fNZ14Nz66f+m6J+
- azgIA
+ bh=JFB+ADNoy1EOzitKWB71dWZr9eVlaWb5pgrLhSxP8c0=;
+ b=owGbwMvMwCU2g/N9w09jE33G02pJDNlC4bY3y7LCrIWUSx/2SOyt3L6/6MtBcxf3B9N4u93Zc
+ m3eMCV2lLIwiHExyIopsnQ/4NlW4BNlWyBQ6Aszh5UJZAgDF6cATEStlpHhXmm6yYVNSp7vVr8u
+ 32NRnPo7kvPmy73P7Ry3L5lzstf+BiPDjq+GXz91BG1akK1+KDngX8MfB6kZ7gs7IlLyNm2+lsT
+ ICgA=
 X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
  fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
 X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: NoB8wbfua8uQA34GYSG36SbHH8VsU8vJmXHmHdppXzi1eJDAMe9E8R1s
-	6+ZLGVXfg627zR7WaW4unHbmJ0D5Z4QrDnGjU3OUuCz+VdQjqCWb1YPuVLnlvetwPO2w64H
-	N2F+MQI3W9ZU0WrD2JhlRb7GM+J1JT5TKd/CXkmjnlKfQzNRji597HV/k7o4nr/Re36yk9d
-	AjqvzFTrXoUT+V294nIIARAzD/T2kvqXCZIz2NI7UjKnclsuhREh8zenhxsxrgmwKCNH/Gf
-	YEJswXOUyjU2M2s57ARDspEUf6Hu31jFIQi4Q/bQ/9KhfMu1yqjVPpCk3wkSsbys1wIB5OB
-	QqAZvKveL1NXxL1wDvXluc9n/8vEpMvhf50IFGA0U5DyHMVf/IxTRxjgIeP0VtTMnXRk+Qe
-	oKTkWj2L+LbrERIgD7xr/S9uFBbuZAS1BSpnyjJU2JVERQljgy7zr80fx0tt5foJtWIZvI2
-	/+Pi1z3cqfd94RGIjP8ixbULjmaFWRaD3Rw7de7FMT87fUZ4nkGsScpklzhUUT4UrWTxsOa
-	BgUNqbacfzbzAlbPG1UTgAVsGrwYkwpAYTqRuvnCWFoKQwqjNKJ5io5fdINU/4FzJigti0c
-	u8gHTGMXNZpnD2nJ3liPpdiRofYRs7pWuTqOP3VF6FHaRAjHiu+0she/w1vYT61FOyVNBU8
-	gN7r65Qj5FGv5PSNb6/LEkBj2J1A3+r2E2bgwHKGRLEnFvyTvBoJbwoAHRn7ifQjPodNiPg
-	xpu3+4zIR02Df8krSYFvFxDLB8AI/Ja8QqgHNsa8UuZ8tikdUAn7eQj74kFFGsJRGIO8HFS
-	RqVLUZNiDDxYIzHBhL7rSjbDjhZDkCyZrnH8Eg4juu8XcKWMNDVridSZWK1P6llHe3i7yps
-	QvqKmRqz/8xol/0yaRUlmmECHWPbanNL0kvj4iB6gzPFuVQdj+r4JQtU6fDyMdhHCqZZT10
-	W+O0BIYtEu8+2mhjpijNz0COOveU+p5zou2MNUfonk3dfAYaxSORFTNwaJ3DJ58Okl90n+s
-	CcXV8ePN1IvaKSfqSkAbZNPTNT8siztzc/iRxvFMsfNHO3XhOQ+//WbIdRb3ilXsuZ+E4Lg
-	jyYxgfmorIA1t2JD824p6DRMurH59qw9A==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+Feedback-ID: esmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: NyTsQ4JOu2J2Ac6lHAqFDOgMxFwf8Kg5bed7F5M7Vq+oBsZHDXZ3pbgw
+	41hGEYebPcMcta7ovDItckVEAq23YqUGQP6wczRipdZ530Qni/BiN36zMXororqGLtZakY3
+	Tr8fMBpxwJN819df52rsaoI2v92gasjX+oCj8eFT8YX4zsaxtp3REOuweMKJ95zQFV/V1/6
+	NOqK2b82wCpmZ/VuM1blZ5XhmcZ2P2/vFjvEd4fnEmksI2ivXWzAKxfwliyhWwQoP6gzEXG
+	khGrpTH1kfHJDL9RAgkhzQIPmtA9ZX4CssJf8UGWV9xK2LzPvHR36Dz0SW4rq8W4nNVtK7K
+	EheCqBFiWR5jp4/2a0fSsWjFEkZhNW0zuN19ppipbnpOO9SGFOvZKxvswubwBsiWj4JMEy2
+	fuQjiWKvZ5HTXoybeTfxbk2MWYRBHeRn6BSSJBePxPWvW6p/rzbR0/cGdXjWjKZUY2Bb4O9
+	rz+NAAUEK2UGMrf32+BsPJx3HL6OJv2P2KD+VpK5x6suHgVR4blchY/jP77yQ7Pvk8qfvpF
+	3AGMXrddPjdDnMqAlxohAxMkJ1Tfgf0/Bv0GLm7NDJFfhxDYTaMpcJvoqAlHgOPyKzC/0iw
+	X/XvluntFL3gl5pfxGANlBIlzw7GmN1YdI+oLumxOFKiCBeIfXb1kx4mr4ehll7AdorbDtL
+	rwyUrFXKPIEjuYvXV9C/T10dErN6otRsPMIiJ860K3ZOEqh+jJlPHmlDGplxGdIq+mRCRQ0
+	KagR86Xpwkrr+/3h99VWymn8CsQPD3j/4NwD3GEFlmGdSNbSbdmdt4VP8FqAM22kPt3YPip
+	vfsYWxRFcRTad6Zv2YRZ/mXJeJmq96isIun7ha7t2x31CMXg2FoCgUJSqbvaGURir2TN/P6
+	+1o8C1TMtH6/WZ7Ttkg8djHI9jteZymwjSgortDotjxyt5daZQn4PiTS39iqvHzuKPuH7WZ
+	yOsRat9WC9vTQUg2X4Ayjxb7YBPXMVBnbxMua8fpa8wQGf2fKl9mCuhlp2b9uZh8P39XMa+
+	kNCWtdJPl1EGDMTZDZge6xwzoZ9IBAhN/n8N1YmvIRUBqFq044B0/kOOQ7VCJahiLStFkKI
+	eB6I6+B9xcrUpCNBAd57WYpffUBklx+yOqLBpX72urC2WgXtrB6wdU=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 X-QQ-RECHKSPAM: 0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_060230_886894_A0CB7191 
-X-CRM114-Status: UNSURE (   9.03  )
+X-CRM114-CacheID: sfid-20261204_060237_676078_537FE252 
+X-CRM114-Status: UNSURE (   8.72  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -122,9 +122,9 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Cc: devicetree@vger.kernel.org, =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, Iker Pedrosa <ikerpedrosam@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, Iker Pedrosa <ikerpedrosam@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -133,31 +133,39 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-RGVzY3JpYmUgdGhlIGZpcnN0IEFQQiB0aW1lciBibG9jayBhbmQgaXRzIGNvdW50ZXIgMCBpbnRl
-cnJ1cHQgc28gaXQgY2FuCnByb3ZpZGUgYSBzaGFyZWQgY2xvY2tldmVudC4gQ29ubmVjdCBpdHMg
-ZnVuY3Rpb25hbCBhbmQgYnVzIGNsb2NrcyBhbmQKcmVzZXQsIGFuZCBzZWxlY3QgdGhlIG9zY2ls
-bGF0b3ItZGVyaXZlZCAxIE1IeiBpbnB1dCBmb3IgYSBzdGFibGUgY291bnRlcgpyYXRlIGluZGVw
-ZW5kZW50IG9mIHRoZSBQTExzLgoKVGVzdGVkLWJ5OiBGcsOpZMOpcmljIE1haMOpIDxmcmVkZXJp
-Yy5tYWhlQGNpcmFkLmZyPiAjIEJQSS1GMwpSZXZpZXdlZC1ieTogSWtlciBQZWRyb3NhIDxpa2Vy
-cGVkcm9zYW1AZ21haWwuY29tPgpSZXZpZXdlZC1ieTogQW5hbmQgTW9vbiA8bGludXguYW1vb25A
-Z21haWwuY29tPgpUZXN0ZWQtYnk6IEFuYW5kIE1vb24gPGxpbnV4LmFtb29uQGdtYWlsLmNvbT4K
-U2lnbmVkLW9mZi1ieTogVHJveSBNaXRjaGVsbCA8dHJveS5taXRjaGVsbEBsaW51eC5zcGFjZW1p
-dC5jb20+Ci0tLQogYXJjaC9yaXNjdi9ib290L2R0cy9zcGFjZW1pdC9rMS5kdHNpIHwgMTIgKysr
-KysrKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgMTIgaW5zZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBh
-L2FyY2gvcmlzY3YvYm9vdC9kdHMvc3BhY2VtaXQvazEuZHRzaSBiL2FyY2gvcmlzY3YvYm9vdC9k
-dHMvc3BhY2VtaXQvazEuZHRzaQppbmRleCA1NDJiZmMwZDE5ZjUuLmNhYTZhZjM4YjU1NSAxMDA2
-NDQKLS0tIGEvYXJjaC9yaXNjdi9ib290L2R0cy9zcGFjZW1pdC9rMS5kdHNpCisrKyBiL2FyY2gv
-cmlzY3YvYm9vdC9kdHMvc3BhY2VtaXQvazEuZHRzaQpAQCAtNTgzLDYgKzU4MywxOCBAQCBpMmM1
-OiBpMmNAZDQwMTM4MDAgewogCQkJc3RhdHVzID0gImRpc2FibGVkIjsKIAkJfTsKIAorCQl0aW1l
-cjA6IHRpbWVyQGQ0MDE0MDAwIHsKKwkJCWNvbXBhdGlibGUgPSAic3BhY2VtaXQsazEtdGltZXIi
-OworCQkJcmVnID0gPDB4MCAweGQ0MDE0MDAwIDB4MCAweDEwMD47CisJCQljbG9ja3MgPSA8JnN5
-c2Nvbl9hcGJjIENMS19USU1FUlMxPiwKKwkJCQkgPCZzeXNjb25fYXBiYyBDTEtfVElNRVJTMV9C
-VVM+OworCQkJY2xvY2stbmFtZXMgPSAiZnVuYyIsICJidXMiOworCQkJYXNzaWduZWQtY2xvY2tz
-ID0gPCZzeXNjb25fYXBiYyBDTEtfVElNRVJTMT47CisJCQlhc3NpZ25lZC1jbG9jay1yYXRlcyA9
-IDwxMDAwMDAwPjsKKwkJCWludGVycnVwdHMgPSA8MjM+OworCQkJcmVzZXRzID0gPCZzeXNjb25f
-YXBiYyBSRVNFVF9USU1FUlMxPjsKKwkJfTsKKwogCQlzeXNjb25fYXBiYzogc3lzdGVtLWNvbnRy
-b2xsZXJAZDQwMTUwMDAgewogCQkJY29tcGF0aWJsZSA9ICJzcGFjZW1pdCxrMS1zeXNjb24tYXBi
-YyI7CiAJCQlyZWcgPSA8MHgwIDB4ZDQwMTUwMDAgMHgwIDB4MTAwMD47CgotLSAKMi41Ni4wCgoK
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtcmlz
-Y3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xp
-c3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yaXNjdgo=
+Add a maintainer entry for the SpacemiT K1/K3 timer binding and
+clocksource driver.
+
+Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+Reviewed-by: Anand Moon <linux.amoon@gmail.com>
+Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+---
+ MAINTAINERS | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065..e607e9cb07a0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -26372,6 +26372,12 @@ S:	Maintained
+ F:	drivers/reset/spacemit/
+ F:	include/dt-bindings/reset/spacemit,k3-resets.h
+ 
++SPACEMIT TIMER DRIVER
++M:	Troy Mitchell <troy.mitchell@linux.spacemit.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
++F:	drivers/clocksource/timer-spacemit.c
++
+ SPANISH DOCUMENTATION
+ M:	Carlos Bilbao <carlos.bilbao@kernel.org>
+ R:	Avadhut Naik <avadhut.naik@amd.com>
+
+-- 
+2.56.0
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
