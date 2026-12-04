@@ -2,69 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BCB0606A322
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 02:33:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C26E6606A684
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 03:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Eyas2wv/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnAQOalI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GVgewyd9;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=oc60WW3Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:Cc:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:References:To:From:Subject:Cc:Message-Id:Date:Mime-Version:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:From:Subject:To:Message-Id:Date:Mime-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YnJuzWmQtJi3o2dmu10C8e1JcRfLHVJ05Fc3YbLIpcE=; b=Eyas2wv/4MpeN/EStVGjKVb2wx
-	PaXmKnGcHceCGV5AhFwJC1//YVg6mrj28wDL+gzeAX94SJUfOaI+0Gub0OwGrI/I0fRoPS1PpsLUx
-	8NXG2TLLTXdCgpyYDHYSDf14DEINuFp/lGSy0QelDJN5WW+TNKHHE2Fw/5sF/b0/BSalHdAWmv9Of
-	lfDQxfgpiWt71EzqjE2v9nGXzEnDtLk8MxEdFn8w+/CNS5dIVfic/YRtZC8aG2ydJGPUChmpd61+D
-	dmdVhw/jMwNjFntlPvIWME2PfFILWE++daJe7ex41OchfhR56BS9cpke07j6hl2S2e5OKy9vuMKyv
-	o6/JS9Qw==;
+	bh=EqdeP/9T1TK2YQ6hx7up+tmQCRZ2l3TFr/q8Esm8ZXM=; b=GVgewyd9lf4LpQWGVIojpuIM8o
+	8QJU9DakNWv6eHmDJY/zgWvdJEdXlF/pAjVrDTzAA8GgWliK1jALRLAIhx9yr8EM3BpIdyJTbcSS7
+	FmrM2qoJuC4m1OyR78JJriSXm6O+Kv+kEnVlmBLryFn8nhf67V0DA1Mpgl4miSjZuffaK8KJ1pQVA
+	b5VV6lvg6Isj+ZviqllEfWdQmOr1MhAFYNzT/HClYyCAvlngy4fCyKrKWSQI1ZFpjbPTIBkCD/erz
+	7GvinMOcOH/hE5xl0Q+cb7ynuMbIKECZ4riIgoVUV3INOfC+osNgm8NY0BYYnUJS/gBIeBkx5rCiW
+	wy0nR9Wg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJ6C-0000000GQuV-3Zmu;
-	Fri, 04 Dec 2026 02:32:37 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZK4u-0000000GXfg-3n2h;
+	Fri, 04 Dec 2026 03:35:20 +0000
+Received: from smtpbgsg1.qq.com ([54.254.200.92])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJ5d-0000000GQrj-1Z8A
+	id 1xZK4q-0000000GXcJ-1H7C
 	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 02:32:03 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B1E354542A;
-	Fri,  4 Dec 2026 02:32:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B38E1F000C2;
-	Fri,  4 Dec 2026 02:32:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796351520;
-	bh=iKdOKKOKPx7d1UmTjuIuCvJIQoESHj5QRlRNPwfNu2M=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To;
-	b=MnAQOalIBe2aQzC4WFYHvzTCwZfPsuqOtXqZ7Z1glgqWk9sE1hC4grd2VxOu+DUzA
-	 fnL81zfHvqHxgYwX3DjQqwL1UdU2lCviZp2St9dn6+OYPwnum7vG6uLA1we5QDUeIn
-	 f6d/sdeRFx2WMXk/KLuuZoEHVBqeAceqU/olbkEC5RmMpgma7EejAzQJeweaMXqbi9
-	 5Ra0Mn1nBbaadItDFsIRBjp0+2xYeq2fG5jSNPcWJD+XQ5tYBRJQ7ugg2ExMJ9MXoG
-	 R4tC1hYY9pDDlFPS1rEMD9SAT5Bxz0RNSjLNvuoHLB2H4JOG7kE228zemhhTCtNm4c
-	 /8yZFC+buu6Gw==
+	Fri, 04 Dec 2026 03:35:19 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796355294;
+	bh=7btlTHEvxSIaINcedsse8aYuOpMelHg1vm3/6BK6Q/4=;
+	h=Mime-Version:Date:Message-Id:To:Subject:From;
+	b=oc60WW3ZxTU77ckZBbDuA2NVEJcUiTv2p2u89aeaRzLyXktH1T8QMuPCuuWY9+Tkr
+	 90RuKUELl1Fj03qtPf5fM4cAitELVodON1TEG9frqPTCY6LILvQRYmd/OTRJ2YcJvW
+	 r91iDCNgGglAclJUhh/KlbOUrsCPnJXp1lj0qI9U=
+X-QQ-mid: zesmtpsz8t1796355287tc1c5fcd9
+X-QQ-Originating-IP: sZrMZKAyMyC6p06yo4b2IFDAAwDVXuSWWiV43etwP/U=
+Received: from = ( [183.48.244.222])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 04 Dec 2026 11:34:45 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 2147504190371659535
+EX-QQ-RecipientCnt: 20
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-Date: Fri, 04 Dec 2026 02:31:56 +0000
-Message-Id: <DNBLGUDSBXWY.3V6UK9J98CUVV@kernel.org>
-Cc: "Xionggui Chen" <chenxionggui@lanxincomputing.com>, "Paul Walmsley"
- <pjw@kernel.org>, "Albert Ou" <aou@eecs.berkeley.edu>, "Mike Rapoport
- (Microsoft)" <rppt@kernel.org>, "Andrew Morton"
- <akpm@linux-foundation.org>, "Jisheng Zhang" <jszhang@kernel.org>, "David
- Hildenbrand (Arm)" <david@kernel.org>, "Vivian Wang"
- <wangruikang@iscas.ac.cn>, "Muchun Song" <muchun.song@linux.dev>, "Guo Ren
- (Alibaba DAMO Academy)" <guoren@kernel.org>, "Troy Mitchell"
- <troy.mitchell@linux.dev>, "Nam Cao" <namcao@linutronix.de>,
- <linux-riscv@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] riscv: mm: Disable GCOV instrumentation in
- set_satp_mode()
-From: "Troy Mitchell" <troy@kernel.org>
-To: "Xionggui Chen" <evers_chen@163.com>, "Palmer Dabbelt"
- <palmer@dabbelt.com>, "Alexandre Ghiti" <alex@ghiti.fr>
+Date: Fri, 04 Dec 2026 03:34:44 +0000
+Message-Id: <DNBMSX1298IG.189SASQWTB5M0@linux.spacemit.com>
+To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Troy Mitchell"
+ <troy.mitchell@linux.spacemit.com>
+Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
 X-Mailer: aerc 0.21.0-reader-ipc6
-References: <20261119050049.174124-1-evers_chen@163.com>
-In-Reply-To: <20261119050049.174124-1-evers_chen@163.com>
+References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com> <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com> <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org> <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com> <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
+In-Reply-To: <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MMnP0fEUKo/hGfH3U42gIzlower6mBUXvlRrY2ayz66F+GS3H0ruhsKM
+	OMOE+iQSUpgtHdQwpHt8znGUyDvN3ihR16XFCtTvvL+KDoGUkqrCrmfkx5Nu8XiUslt2RWK
+	iUVuTW+QaCMpAt/LBjHHBhbkAedDVEtXvWxSM1AUinHIlW0sN+QEm8trzRGptkO82FE5I3G
+	gll7mN62tHcGCrst3rHC/QEner9p1Ke4nzx4yfBj1rgw4lSxYnZo2BRG5t2dPWa3XJOaaCV
+	NbgaTuZ2ZmoTL5Zz1ZcP+m96KFsCyNT1LBnI5DuLSIyYiIOH0wboLBcZzBRjFQeBMQybptV
+	pX3PtAtXN4+lpopfPM7xz0GJv6FRCTd2sVzST/SXoKULalp7hLe07EPrGCuHxQv9nPA4ele
+	MEweFHnYl3dcNKRMWc9ZKWoTAhpCyn8qVebySWLny7Bh5KlGe8QrxjBeE93eVAp2DJAk8hg
+	EIoEIYWlVB0L+1ogMsYHN+sEbLhTtODQSnEKm5Ow7NI9RE39WCq8x5OpP91+TpvJ3Moqmkl
+	QN2C3MjOQqjsq32xG0yxuFv0E3a4f2/anFOKG6yhmTzfuWeouM9SHysBDMZmxBGgvQJOAoz
+	0HdFq3pHrAjP+iARQmIhASNExyQs3046ZaPJ+8PXINgUr9yRII2agv0ZBSlnV17OApebI8A
+	yytUyfopIN40r6FcGHcm2J6IJRiJeXLap+5P1btNjRr8qFRdNOBnNnl+V770hj+qKHgO5m3
+	eXjoR/eB9jrNqXoChphsONPjbrgE2S24tigFUjNvG0A3UQT5lTNgaAA6Q6Lv2qhgklxJwtR
+	M6bHb91wnMrAEp01XaInhWgyWaC0Bam0ICmd5fqmPKjoAFwhlrt8vHMOBtmXHpRGiJmuAeR
+	QCPqPQHsinTrpt3i4RIf/tFLt1avkS6UUQ30xcbfLNT0jK1OihltqxjX7jhzkzSCtpWviLf
+	ZEyxcOIx22kD5npYZF87esVj4PfnW3KRkA0zXqVoaPp4tzV0QE+iwx5BEIwaFMtaCy7UXW+
+	Vyw57GtQ0hZYgLVgeZ/zWLu82zW6GpxN9JHM3oxnMwewNrkbVYKna7aIS/5vW4+g6Anu79h
+	DEDomPvx9EH
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_193517_042583_A05AF0F0 
+X-CRM114-Status: GOOD (  12.58  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,7 +90,11 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============8338418572264902023=="
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Albert
+ Ou <aou@eecs.berkeley.edu>, =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, Alexandre Ghiti <alex@ghiti.fr>, devicetree@vger.kernel.org, Daniel Lezcano <daniel.lezcano@kernel.org>, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, Palmer Dabbelt <palmer@dabbelt.com>, Thomas Gleixner <tglx@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Yixun Lan <dlan@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, spacemit@lists.linux.dev, Paul
+ Walmsley <pjw@kernel.org>, Iker
+ Pedrosa <ikerpedrosam@gmail.com>
+Content-Type: multipart/mixed; boundary="===============2968942731368062378=="
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -83,46 +103,64 @@ X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8338418572264902023==
+--===============2968942731368062378==
 Content-Type: multipart/signed;
- boundary=5210272c13666a90e07dc102c08fe3eede2bceefd9dcbed96e107f5d8bb4;
+ boundary=35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b;
  micalg=pgp-sha512; protocol="application/pgp-signature"
 
---5210272c13666a90e07dc102c08fe3eede2bceefd9dcbed96e107f5d8bb4
+--35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
 
-On Thu, 19 Nov 2026 05:00:41 +0000, Xionggui Chen wrote:
-[...]
-> Without this change, QEMU fails during early boot. With this
-> change, the kernel reaches root filesystem mounting.
+Hi Krzysztof,
 
-The temporary identity mapping dates back to e8a62cc26ddf, so please add:
+On Wed Dec 2, 2026 at 10:48 AM GMT, Krzysztof Kozlowski wrote:
+> On 02/12/2026 07:07, Troy Mitchell wrote:
+>> On Tue, 1 Dec 2026 10:50:16 +0100, Krzysztof Kozlowski wrote:
+>>> On 01/12/2026 07:01, Troy Mitchell wrote:
+>>>> Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI=
+-F3
+>>>> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+>>>> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
+>>>> Tested-by: Anand Moon <linux.amoon@gmail.com>
+>>>
+>>> Drop Tested-by tags, not applicable.
+>>>
+>>> Please do not add them blindly, when they make no sense.
+>>=20
+>> Sorry, will do. I'll drop them from the binding, the K3 DTS and the
+>> MAINTAINERS patches, and keep them only on the driver and the K1 DTS,
+>> which is what was tested on the BPI-F3.
+>
+> For the DTS they should stay - the are valid. Only the bindings and
+> maintainers file are non-testable on hardware.
 
-Fixes: e8a62cc26ddf ("riscv: Implement sv48 support")
+Both Tested-by tags are from testing on the BPI-F3, which is a K1 board.
+Since the K3 DTS patch only gets compiled into the K3 DTBs, that code
+was never actually executed on hardware, so I'll drop the tags from
+the K3 patch as well.
 
-With this change:
-
-Reviewed-by: Troy Mitchell <troy@kernel.org>
 
 --=20
 Troy Mitchell
 
---5210272c13666a90e07dc102c08fe3eede2bceefd9dcbed96e107f5d8bb4
+
+--35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iIYEABYKAC4WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaxImHBAcdHJveUBrZXJu
-ZWwub3JnAAoJEJgJ74D5MzQvZM8BAJs0/mRkU3Mani7W6s9lGHGeXT6iD9aVO/TX
-B6nUx9NfAP9O82wUE7nhuVLpqkhJgTmT+VrMFrIC+VfpvNMapZR8DQ==
-=yBm9
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaxI01CEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC/+twD/RmRBoW4fSG+1
+/GScJnQNXsbTRNqLrO8orm9Mia3V/04A/iDlC1JHZ4BJ96UokGCzfIwIc4plmCRP
+QEt4QcdVq1AJ
+=lwhP
 -----END PGP SIGNATURE-----
 
---5210272c13666a90e07dc102c08fe3eede2bceefd9dcbed96e107f5d8bb4--
+--35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b--
 
 
---===============8338418572264902023==
+--===============2968942731368062378==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -133,5 +171,5 @@ linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
 
---===============8338418572264902023==--
+--===============2968942731368062378==--
 
