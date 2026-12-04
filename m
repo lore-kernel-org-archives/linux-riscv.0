@@ -2,81 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C411F606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76B6606A337
 	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 07:29:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vcsVYJGm;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QoSJeivI;
-	dkim=fail reason="signature verification failed" header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=vjsuZY0r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H/UJWCqA;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=cyVzLKTL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ay0fd4CPDE6RE32R7pw8Uk0i/jKrvwhRN1M3TbwMhdo=; b=vcsVYJGmYfPNwdJz9sFYVSxQUB
-	91sfXpD+zCb5HTpiENrD/3a9r5EAsdCNvqIJtlt04tcRQmekcMMLc3ioAJ8gQBsPCC5FM8ZbBZU95
-	Cz9rGmB8MPB/4bSGSgrVQpdfUfjLr8Jgtqv1Pk3C2Y4vSh6t3ws1/6WUja/190xsdvPkSyFDibFpd
-	o4UG0cFqNhPiJ/sU4laH42s6wM2bJBKvO9UYnUyvUM2MsrrEd0sFjL/v7pfniT+ifK9YY2zMYtKKh
-	eZecpNlFmy8xUqD2N+n3RNZS+vXgOdUBKBniiL3+14aX+4+wAX2x7HHMpYnfGDpAY5HVXHM9aPcfI
-	R0JSd5bg==;
+	bh=OxbIPqRXy/dLw2vy2IRAfIovN2W6pFJ0ykh3okGY8Gs=; b=H/UJWCqAmVe0iZlrGoXWcp8QET
+	vzOEC2EZ7zSquogMtordO57zXoJfC48d6lpO79YZnDIeYaDca/5LF/Sg8pRizPdv/vfWCS4jEFXFn
+	wsT5txtcAloYZan77eXcXIVrLZ/A7aEDQPgttiJs1vXGnZYw5Vi1K7KKuJLisHfriFJOhHU+jpp2G
+	8v/nR3SXk8vKqZ4P1i0I1wSH3GWiv1ZuJCtLKtbxG4PQracOPxxU5adH/hpb7XBa2i4Ujjhf5aacN
+	0HeBtMfGWkKMITCNC7cZyacmQs1fNqYRxS/i5jtnyb62v/O03YkY08Ws11LMv0WQuCxCzQmWNs9Yo
+	oqbVE1HQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNie-0000000Gw1Z-2ybN;
-	Fri, 04 Dec 2026 07:28:36 +0000
-Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNhF-0000000Gvc3-2hXF;
+	id 1xZNif-0000000Gw24-0Y1C;
+	Fri, 04 Dec 2026 07:28:37 +0000
+Received: from linux.microsoft.com ([13.77.154.182])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZNhM-0000000GviS-3Eol;
 	Fri, 04 Dec 2026 07:27:35 +0000
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796369186;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zg61dJI/9NLP00XQgDbfmZf4Sarvf0DeCwznJnxfxKg=;
-	b=QoSJeivI06aDQFFyEES/TgrLfvTmQuuauepsMqsRjgEMdTvKDUs3i5eHGgQVZB7dVpvFY/
-	nLvbC7tOscVIagR19WEywHN6jZi7Tc4HX1jGZylfZTSZslDSKmFbtYg8AfjShruBJfnBFB
-	flqr9sbIFIDMcmEyVo/jjCP4iN9CuCseFsk4DCAp74AQ1ejhhRsejmeJ67HHjGtjB0+6Vp
-	YnYpCE4biAOa/3rNTaC2glnrjIegWX0xkyxlahPf8N9cB8b8JjoC9IkIDvtI2zcies4sCr
-	NevTMUgt5MuuBrqeBehLg3T79Qoa8wnpUpYakW3LSORgIQLy2eiLgqLM6sov1Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796369186;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zg61dJI/9NLP00XQgDbfmZf4Sarvf0DeCwznJnxfxKg=;
-	b=vjsuZY0rfrFVPnvCt1ipFh/wFKeJg92H16owHvHt9CiIGDMfQ3rhxYc+fopDJphNRvNb/j
-	ktnlrfZtc4SkI5AQ==
-Date: Fri, 04 Dec 2026 08:26:09 +0100
-Subject: [PATCH 3/3] clocksource: Drop the inclusion of asm/clocksource.h
+Received: from [10.94.176.68] (unknown [52.172.102.222])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 00E3F20B7170;
+	Thu,  3 Dec 2026 23:26:54 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 00E3F20B7170
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796369235;
+	bh=8HsgHqRTZ5R7tgyO1UswN9jA22EJSd4ZbAf5FBSshu4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=cyVzLKTLaPQBth449LYCeUS0bNj4klGxGExsY4pngxBmZ5j7rODazTfrf1+saoBd8
+	 YzUplIcKV9OvscX5JzdD4tQwvrTnHr+fkWufOCmPyt367lXVITTq5i1lBFWUXYfgol
+	 XGi137FeN/QP8iyctfBamOFx8cJKVH4VbSChRX5k=
+Message-ID: <decba29c-3934-4e50-926b-568c0de937fb@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 12:56:52 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-vdso-asm-clocksource-v1-3-6fae836f286b@linutronix.de>
-References: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
-In-Reply-To: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
-To: Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
- sparclinux@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369181; l=5390;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=nvhyinRqqGNV77bwPrvZ65o6S9N7lg0KIZ/pCejeLZA=;
- b=joPvNA1FhKjlSdzOap/s/8B50htxFlFpQ1wm/ERvUvPe1IhOGuVYGtg35cnPlHpatNuIqElwW
- RXdxMe9DQ+RD+8kH6OLkSHBukSHo7hKkVEORsHo3rGu0f7Hl+POkU7Y
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 12/14] debugobjects, cpu/hotplug: Update name & callback
+ to match the hotplug state
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
+ Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ Anup Patel <apatel@ventanamicro.com>,
+ Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
+ <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Chris Packham <chris.packham@alliedtelesis.co.nz>,
+ Markus Stockhausen <markus.stockhausen@gmx.de>,
+ Sander Vanheule <sander@svanheule.net>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Christian Loehle <christian.loehle@arm.com>, Anup Patel
+ <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+ =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
+ Sumit Garg <sumit.garg@kernel.org>,
+ Etienne Carriere <etienne.carriere@linaro.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Zqiang
+ <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+ Saurabh Sengar <ssengar@linux.microsoft.com>,
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-12-32e62361ce1d@csail.mit.edu>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-12-32e62361ce1d@csail.mit.edu>
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_232711_876768_719B3DBB 
-X-CRM114-Status: UNSURE (   8.67  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261203_232734_425657_996F34A8 
+X-CRM114-Status: GOOD (  20.28  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,108 +125,64 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
 
-T25seSB4ODYgcmVxdWlyZXMgYXNtL2Nsb2Nrc291cmNlLmguIEFzIHRoZSBnZW5lcmljIHZEU08g
-aW5mcmFzdHJ1Y3R1cmUKaW5jbHVkZXMgdGhpcyBoZWFkZXIgYWxsIG90aGVyIGFyY2hpdGVjdHVy
-ZXMgYXJlIGZvcmNlIHRvIHByb3ZpZGUgaXQuCkJ1dCBvbiB4ODYgYWxsIHVzZXJzIG9mIHRoZSBo
-ZWFkZXIgYWxyZWFkeSBpbmNsdWRlIGl0IGV4cGxpY2l0bHksCm1ha2luZyB0aGUgaW5jbHVzaW9u
-IGZyb20gbGludXgvY2xvY2tzb3VyY2UuaCB1bm5lY2Vzc2FyeS4KCkRyb3AgdGhlIGluY2x1c2lv
-biBvZiBhc20vY2xvY2tzb3VyY2UuaCBmcm9tIGxpbnV4L2Nsb2Nrc291cmNlLmguCgpBbHNvIHJl
-bW92ZSBhbGwgdGhlIG5vdyB1bnVzZWQgYXJjaGl0ZWN0dXJlLXNwZWNpZmljIGZpbGVzLgoKU2ln
-bmVkLW9mZi1ieTogVGhvbWFzIFdlacOfc2NodWggPHRob21hcy53ZWlzc3NjaHVoQGxpbnV0cm9u
-aXguZGU+Ci0tLQogYXJjaC9hcm0vaW5jbHVkZS9hc20vY2xvY2tzb3VyY2UuaCAgICAgICB8ICA3
-IC0tLS0tLS0KIGFyY2gvYXJtNjQvaW5jbHVkZS9hc20vY2xvY2tzb3VyY2UuaCAgICAgfCAgNyAt
-LS0tLS0tCiBhcmNoL2Nza3kvaW5jbHVkZS9hc20vY2xvY2tzb3VyY2UuaCAgICAgIHwgIDggLS0t
-LS0tLS0KIGFyY2gvbG9vbmdhcmNoL2luY2x1ZGUvYXNtL2Nsb2Nrc291cmNlLmggfCAxMiAtLS0t
-LS0tLS0tLS0KIGFyY2gvbWlwcy9pbmNsdWRlL2FzbS9jbG9ja3NvdXJjZS5oICAgICAgfCAxMSAt
-LS0tLS0tLS0tLQogYXJjaC9wb3dlcnBjL2luY2x1ZGUvYXNtL2Nsb2Nrc291cmNlLmggICB8ICA3
-IC0tLS0tLS0KIGFyY2gvcmlzY3YvaW5jbHVkZS9hc20vY2xvY2tzb3VyY2UuaCAgICAgfCAgNyAt
-LS0tLS0tCiBhcmNoL3MzOTAvaW5jbHVkZS9hc20vY2xvY2tzb3VyY2UuaCAgICAgIHwgIDcgLS0t
-LS0tLQogYXJjaC9zcGFyYy9pbmNsdWRlL2FzbS9jbG9ja3NvdXJjZS5oICAgICB8ICA4IC0tLS0t
-LS0tCiBpbmNsdWRlL2xpbnV4L2Nsb2Nrc291cmNlLmggICAgICAgICAgICAgIHwgIDQgLS0tLQog
-MTAgZmlsZXMgY2hhbmdlZCwgNzggZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvYXJjaC9hcm0v
-aW5jbHVkZS9hc20vY2xvY2tzb3VyY2UuaCBiL2FyY2gvYXJtL2luY2x1ZGUvYXNtL2Nsb2Nrc291
-cmNlLmgKZGVsZXRlZCBmaWxlIG1vZGUgMTAwNjQ0CmluZGV4IDEzNjUxYzczMWE4MS4uMDAwMDAw
-MDAwMDAwCi0tLSBhL2FyY2gvYXJtL2luY2x1ZGUvYXNtL2Nsb2Nrc291cmNlLmgKKysrIC9kZXYv
-bnVsbApAQCAtMSw3ICswLDAgQEAKLS8qIFNQRFgtTGljZW5zZS1JZGVudGlmaWVyOiBHUEwtMi4w
-ICovCi0jaWZuZGVmIF9BU01fQ0xPQ0tTT1VSQ0VfSAotI2RlZmluZSBfQVNNX0NMT0NLU09VUkNF
-X0gKLQotI2luY2x1ZGUgPGFzbS92ZHNvL2Nsb2Nrc291cmNlLmg+Ci0KLSNlbmRpZiAvKiBfQVNN
-X0NMT0NLU09VUkNFX0ggKi8KZGlmZiAtLWdpdCBhL2FyY2gvYXJtNjQvaW5jbHVkZS9hc20vY2xv
-Y2tzb3VyY2UuaCBiL2FyY2gvYXJtNjQvaW5jbHVkZS9hc20vY2xvY2tzb3VyY2UuaApkZWxldGVk
-IGZpbGUgbW9kZSAxMDA2NDQKaW5kZXggNDgyMTg1NTY2YjBjLi4wMDAwMDAwMDAwMDAKLS0tIGEv
-YXJjaC9hcm02NC9pbmNsdWRlL2FzbS9jbG9ja3NvdXJjZS5oCisrKyAvZGV2L251bGwKQEAgLTEs
-NyArMCwwIEBACi0vKiBTUERYLUxpY2Vuc2UtSWRlbnRpZmllcjogR1BMLTIuMCAqLwotI2lmbmRl
-ZiBfQVNNX0NMT0NLU09VUkNFX0gKLSNkZWZpbmUgX0FTTV9DTE9DS1NPVVJDRV9ICi0KLSNpbmNs
-dWRlIDxhc20vdmRzby9jbG9ja3NvdXJjZS5oPgotCi0jZW5kaWYKZGlmZiAtLWdpdCBhL2FyY2gv
-Y3NreS9pbmNsdWRlL2FzbS9jbG9ja3NvdXJjZS5oIGIvYXJjaC9jc2t5L2luY2x1ZGUvYXNtL2Ns
-b2Nrc291cmNlLmgKZGVsZXRlZCBmaWxlIG1vZGUgMTAwNjQ0CmluZGV4IDU0ZGEwZTQ5ZWZhMS4u
-MDAwMDAwMDAwMDAwCi0tLSBhL2FyY2gvY3NreS9pbmNsdWRlL2FzbS9jbG9ja3NvdXJjZS5oCisr
-KyAvZGV2L251bGwKQEAgLTEsOCArMCwwIEBACi0vKiBTUERYLUxpY2Vuc2UtSWRlbnRpZmllcjog
-R1BMLTIuMCAqLwotCi0jaWZuZGVmIF9fQVNNX1ZEU09fQ1NLWV9DTE9DS1NPVVJDRV9ICi0jZGVm
-aW5lIF9fQVNNX1ZEU09fQ1NLWV9DTE9DS1NPVVJDRV9ICi0KLSNpbmNsdWRlIDxhc20vdmRzby9j
-bG9ja3NvdXJjZS5oPgotCi0jZW5kaWYKZGlmZiAtLWdpdCBhL2FyY2gvbG9vbmdhcmNoL2luY2x1
-ZGUvYXNtL2Nsb2Nrc291cmNlLmggYi9hcmNoL2xvb25nYXJjaC9pbmNsdWRlL2FzbS9jbG9ja3Nv
-dXJjZS5oCmRlbGV0ZWQgZmlsZSBtb2RlIDEwMDY0NAppbmRleCA1OGU2NGFhMDVkMjYuLjAwMDAw
-MDAwMDAwMAotLS0gYS9hcmNoL2xvb25nYXJjaC9pbmNsdWRlL2FzbS9jbG9ja3NvdXJjZS5oCisr
-KyAvZGV2L251bGwKQEAgLTEsMTIgKzAsMCBAQAotLyogU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6
-IEdQTC0yLjAgKi8KLS8qCi0gKiBBdXRob3I6IEh1YWNhaSBDaGVuIDxjaGVuaHVhY2FpQGxvb25n
-c29uLmNuPgotICogQ29weXJpZ2h0IChDKSAyMDIwLTIwMjIgTG9vbmdzb24gVGVjaG5vbG9neSBD
-b3Jwb3JhdGlvbiBMaW1pdGVkCi0gKi8KLQotI2lmbmRlZiBfX0FTTV9DTE9DS1NPVVJDRV9ICi0j
-ZGVmaW5lIF9fQVNNX0NMT0NLU09VUkNFX0gKLQotI2luY2x1ZGUgPGFzbS92ZHNvL2Nsb2Nrc291
-cmNlLmg+Ci0KLSNlbmRpZiAvKiBfX0FTTV9DTE9DS1NPVVJDRV9IICovCmRpZmYgLS1naXQgYS9h
-cmNoL21pcHMvaW5jbHVkZS9hc20vY2xvY2tzb3VyY2UuaCBiL2FyY2gvbWlwcy9pbmNsdWRlL2Fz
-bS9jbG9ja3NvdXJjZS5oCmRlbGV0ZWQgZmlsZSBtb2RlIDEwMDY0NAppbmRleCAyZjFlYmJlYTNk
-NzIuLjAwMDAwMDAwMDAwMAotLS0gYS9hcmNoL21pcHMvaW5jbHVkZS9hc20vY2xvY2tzb3VyY2Uu
-aAorKysgL2Rldi9udWxsCkBAIC0xLDExICswLDAgQEAKLS8qIFNQRFgtTGljZW5zZS1JZGVudGlm
-aWVyOiBHUEwtMi4wLW9yLWxhdGVyICovCi0vKgotICogQ29weXJpZ2h0IChDKSAyMDE1IEltYWdp
-bmF0aW9uIFRlY2hub2xvZ2llcwotICogQXV0aG9yOiBBbGV4IFNtaXRoIDxhbGV4LnNtaXRoQGlt
-Z3RlYy5jb20+Ci0gKi8KLSNpZm5kZWYgX19BU01fQ0xPQ0tTT1VSQ0VfSAotI2RlZmluZSBfX0FT
-TV9DTE9DS1NPVVJDRV9ICi0KLSNpbmNsdWRlIDxhc20vdmRzby9jbG9ja3NvdXJjZS5oPgotCi0j
-ZW5kaWYgLyogX19BU01fQ0xPQ0tTT1VSQ0VfSCAqLwpkaWZmIC0tZ2l0IGEvYXJjaC9wb3dlcnBj
-L2luY2x1ZGUvYXNtL2Nsb2Nrc291cmNlLmggYi9hcmNoL3Bvd2VycGMvaW5jbHVkZS9hc20vY2xv
-Y2tzb3VyY2UuaApkZWxldGVkIGZpbGUgbW9kZSAxMDA2NDQKaW5kZXggMGEyNmVmMTNhMzRhLi4w
-MDAwMDAwMDAwMDAKLS0tIGEvYXJjaC9wb3dlcnBjL2luY2x1ZGUvYXNtL2Nsb2Nrc291cmNlLmgK
-KysrIC9kZXYvbnVsbApAQCAtMSw3ICswLDAgQEAKLS8qIFNQRFgtTGljZW5zZS1JZGVudGlmaWVy
-OiBHUEwtMi4wICovCi0jaWZuZGVmIF9BU01fUE9XRVJQQ19DTE9DS1NPVVJDRV9ICi0jZGVmaW5l
-IF9BU01fUE9XRVJQQ19DTE9DS1NPVVJDRV9ICi0KLSNpbmNsdWRlIDxhc20vdmRzby9jbG9ja3Nv
-dXJjZS5oPgotCi0jZW5kaWYgLyogX0FTTV9QT1dFUlBDX0NMT0NLU09VUkNFX0ggKi8KZGlmZiAt
-LWdpdCBhL2FyY2gvcmlzY3YvaW5jbHVkZS9hc20vY2xvY2tzb3VyY2UuaCBiL2FyY2gvcmlzY3Yv
-aW5jbHVkZS9hc20vY2xvY2tzb3VyY2UuaApkZWxldGVkIGZpbGUgbW9kZSAxMDA2NDQKaW5kZXgg
-NDgyMTg1NTY2YjBjLi4wMDAwMDAwMDAwMDAKLS0tIGEvYXJjaC9yaXNjdi9pbmNsdWRlL2FzbS9j
-bG9ja3NvdXJjZS5oCisrKyAvZGV2L251bGwKQEAgLTEsNyArMCwwIEBACi0vKiBTUERYLUxpY2Vu
-c2UtSWRlbnRpZmllcjogR1BMLTIuMCAqLwotI2lmbmRlZiBfQVNNX0NMT0NLU09VUkNFX0gKLSNk
-ZWZpbmUgX0FTTV9DTE9DS1NPVVJDRV9ICi0KLSNpbmNsdWRlIDxhc20vdmRzby9jbG9ja3NvdXJj
-ZS5oPgotCi0jZW5kaWYKZGlmZiAtLWdpdCBhL2FyY2gvczM5MC9pbmNsdWRlL2FzbS9jbG9ja3Nv
-dXJjZS5oIGIvYXJjaC9zMzkwL2luY2x1ZGUvYXNtL2Nsb2Nrc291cmNlLmgKZGVsZXRlZCBmaWxl
-IG1vZGUgMTAwNjQ0CmluZGV4IDAzNDM0MzY5ZmNlNC4uMDAwMDAwMDAwMDAwCi0tLSBhL2FyY2gv
-czM5MC9pbmNsdWRlL2FzbS9jbG9ja3NvdXJjZS5oCisrKyAvZGV2L251bGwKQEAgLTEsNyArMCww
-IEBACi0vKiBTUERYLUxpY2Vuc2UtSWRlbnRpZmllcjogR1BMLTIuMCAqLwotLyogczM5MC1zcGVj
-aWZpYyBjbG9ja3NvdXJjZSBhZGRpdGlvbnMgKi8KLQotI2lmbmRlZiBfQVNNX1MzOTBfQ0xPQ0tT
-T1VSQ0VfSAotI2RlZmluZSBfQVNNX1MzOTBfQ0xPQ0tTT1VSQ0VfSAotCi0jZW5kaWYgLyogX0FT
-TV9TMzkwX0NMT0NLU09VUkNFX0ggKi8KZGlmZiAtLWdpdCBhL2FyY2gvc3BhcmMvaW5jbHVkZS9h
-c20vY2xvY2tzb3VyY2UuaCBiL2FyY2gvc3BhcmMvaW5jbHVkZS9hc20vY2xvY2tzb3VyY2UuaApk
-ZWxldGVkIGZpbGUgbW9kZSAxMDA2NDQKaW5kZXggNjgzMDNhZDI2ZWIyLi4wMDAwMDAwMDAwMDAK
-LS0tIGEvYXJjaC9zcGFyYy9pbmNsdWRlL2FzbS9jbG9ja3NvdXJjZS5oCisrKyAvZGV2L251bGwK
-QEAgLTEsOCArMCwwIEBACi0vKgotICogQ29weXJpZ2h0IChjKSAyMDE3IE9yYWNsZSBhbmQvb3Ig
-aXRzIGFmZmlsaWF0ZXMuIEFsbCByaWdodHMgcmVzZXJ2ZWQuCi0gKi8KLQotI2lmbmRlZiBfQVNN
-X1NQQVJDX0NMT0NLU09VUkNFX0gKLSNkZWZpbmUgX0FTTV9TUEFSQ19DTE9DS1NPVVJDRV9ICi0K
-LSNlbmRpZiAvKiBfQVNNX1NQQVJDX0NMT0NLU09VUkNFX0ggKi8KZGlmZiAtLWdpdCBhL2luY2x1
-ZGUvbGludXgvY2xvY2tzb3VyY2UuaCBiL2luY2x1ZGUvbGludXgvY2xvY2tzb3VyY2UuaAppbmRl
-eCAyODNkNzI5N2FhNzkuLmY1OTM5MjI5Njk3YyAxMDA2NDQKLS0tIGEvaW5jbHVkZS9saW51eC9j
-bG9ja3NvdXJjZS5oCisrKyBiL2luY2x1ZGUvbGludXgvY2xvY2tzb3VyY2UuaApAQCAtMjUsMTAg
-KzI1LDYgQEAgc3RydWN0IGNsb2Nrc291cmNlX2Jhc2U7CiBzdHJ1Y3QgY2xvY2tzb3VyY2U7CiBz
-dHJ1Y3QgbW9kdWxlOwogCi0jaWYgZGVmaW5lZChDT05GSUdfR0VORVJJQ19HRVRUSU1FT0ZEQVkp
-Ci0jaW5jbHVkZSA8YXNtL2Nsb2Nrc291cmNlLmg+Ci0jZW5kaWYKLQogI2luY2x1ZGUgPHZkc28v
-Y2xvY2tzb3VyY2UuaD4KIAogLyoqCgotLSAKMi41Ni4xCgoKX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtcmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4
-LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFp
-bG1hbi9saXN0aW5mby9saW51eC1yaXNjdgo=
+
+
+On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
+> The debugobjects teardown callback is registered at CPUHP_DEBUG_OBJ_DEAD,
+> but its state name is "object:offline". This is misleading because the
+> 'offline' suffix denotes a teardown-only state in the ONLINE section,
+> and not the PREPARE section where this callback actually runs.
+> 
+> Rename it to "object:dead", following the naming convention documented
+> in Documentation/core-api/cpu_hotplug.rst.
+> 
+> Also, rename the registered CPU hotplug teardown callback to match the
+> state that it is associated with.
+> 
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Fixes: 88451f2cd3ce ("debugobjects: Free per CPU pool after CPU unplug")
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>   lib/debugobjects.c | 6 +++---
+>   1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/lib/debugobjects.c b/lib/debugobjects.c
+> index 877f7675ba26..723fe9e42b31 100644
+> --- a/lib/debugobjects.c
+> +++ b/lib/debugobjects.c
+> @@ -569,7 +569,7 @@ static void put_objects(struct hlist_head *list)
+>   }
+>   
+>   #ifdef CONFIG_HOTPLUG_CPU
+> -static int object_cpu_offline(unsigned int cpu)
+> +static int object_cpu_dead(unsigned int cpu)
+>   {
+>   	/* Remote access is safe as the CPU is dead already */
+>   	struct obj_pool *pcp = per_cpu_ptr(&pool_pcpu, cpu);
+> @@ -1578,8 +1578,8 @@ void __init debug_objects_mem_init(void)
+>   	static_branch_enable(&obj_cache_enabled);
+>   
+>   #ifdef CONFIG_HOTPLUG_CPU
+> -	cpuhp_setup_state_nocalls(CPUHP_DEBUG_OBJ_DEAD, "object:offline", NULL,
+> -				  object_cpu_offline);
+> +	cpuhp_setup_state_nocalls(CPUHP_DEBUG_OBJ_DEAD, "object:dead", NULL,
+> +				  object_cpu_dead);
+>   #endif
+>   	return;
+>   }
+> 
+
+Looks good to me.
+
+Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
