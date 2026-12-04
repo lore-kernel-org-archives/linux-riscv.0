@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9CC606A322
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 19:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01C0F606A322
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 19:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nwqMZVpy;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jBF7ZuS2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AVMs6A/0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lgHaBQ/6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,62 +14,62 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=SZHAAqo0eosS/+T8ZvAavk1nv1MENvkR+LPo+QqHdYA=; b=nwqMZVpyf2cIRn/u/C+ZShwMDb
-	PU5WuWWP9KJjpSEx5egmqJVqjqldCrTLxNk8Vo68x3f2V/VSdvSAgpk+ngRqmuqZWi+oE/gX2Fc4X
-	2GIg2rZlkHKmiDY6siDq8oOjeIG024LlLYYVr1ppo4tIATsTFoGApoX4fAe2RXqnVAPV89PurjCnC
-	c81Z9A3TU0r80ZcPJbi3NTh4q2k8GDN66PTK8yusIXVBmRlw34TTYxyqRwjSVf4VgffLV7OIIN4yo
-	0nkudTQRigwiR8ilaKi54D8/PeiOvXQDuruwo0i6UZdAhyxQXk6oWdfVjh5gUyPJ+FfdvTfFMEUd3
-	ixLBtvLQ==;
+	bh=0nVQYMkn5YfdV43YGWNf48IPhVRdqq4JDfJrQz8J+7U=; b=AVMs6A/0+EZUEvTXgXAKhbVVwm
+	BpD27oUuFhKH+oRCXJg1upgbuVm0Dv1SOAtW8/ez6xxkQYy2FLJhjEOc6Ql+NRZcPtz6vDiCB5mC6
+	/DQP/GVylvoacS15uHvWIAzMTGTdlpjFAp2hvm5KaMGsSLQ5jgFAOsi5hIzG9NQj4+acNfCCKR3/L
+	7/gnp/2BiqRpiBdhd6r/cKIqMmXJoy2/4h0b6EGFiv4ueiYsy28k0Jt2syB6QNz3U/iyWDfknTIgJ
+	1EAFzIrv65cB1dB11d6dTuyqq3AkExpBK+s8flEk+9VAVY+AGOG4gCla2G/peOeT9REbDZUHhxwCq
+	WSruZtAg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZYw8-00000001HfA-2ID1;
-	Fri, 04 Dec 2026 19:27:16 +0000
+	id 1xZYyF-00000001I2T-0qWT;
+	Fri, 04 Dec 2026 19:29:31 +0000
 Received: from mail-oo1-xc47.google.com ([2607:f8b0:4864:20::c47])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZYvj-00000001HZ4-0aFJ
+	id 1xZYy0-00000001I0D-2OeG
 	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 19:27:11 +0000
-Received: by mail-oo1-xc47.google.com with SMTP id 006d021491bc7-71be386bb06so1652525eaf.1
-        for <linux-riscv@lists.infradead.org>; Fri, 04 Dec 2026 11:26:04 -0800 (PST)
+	Fri, 04 Dec 2026 19:29:14 +0000
+Received: by mail-oo1-xc47.google.com with SMTP id 006d021491bc7-6e1fc036608so893893eaf.0
+        for <linux-riscv@lists.infradead.org>; Fri, 04 Dec 2026 11:29:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796412364; x=1797017164; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796412551; x=1797017351; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HPPGpH/5fw6fnkXxGqM02iFTobIJXO9Xf4bRphmCi/8=;
-        b=jBF7ZuS290PY65psF5Y1HIx8Cp9ipaFHEDL1Xw5gx8ki76g3vSn9nzmZFoWRT1um07
-         2G4gpE+JqljKVZZjPWI6IzywM7MpasfkgeezNru/RFJkl8xn6eEfvUn2q2XKxJRQzGbe
-         e4T5qJI4HGeR9Q3TVhHzkBD3iCSNbgTtdJsnE4PHYAtGvoEDVWgtktqpbkE9/p7IfbUe
-         y1meMR5R8bsQfVb5rQAV/wU85Uz1ud2Wagv89sQHbRitH2pSfW+8mip1u0b08yAbD5/i
-         hfsKW6R0y0Q6XWmfX0U//PaY3p5TwuR/Tz8WH1kvHTFnbWww1FFg3MA/rbDJNuX3cfD/
-         yVCw==
+        bh=i0p0p2uCeHnJCZP1bF4nsgy1JMncUB/5KkPcrMOQQlk=;
+        b=lgHaBQ/6PrasTWyBQEqlv5u+h8aKGLSHwNuU+K09NgiMJ2kk13wzNQ71455ArWPUB0
+         dO4Cx1go5XdPhLwQidyy7uDKkgXIuhX/xa8NHy+1iBWg9ic+s0J6tiyO2dlvLIWDExEL
+         JP7Db4n1XXz1iwqwADbVa8yfbQsGNJPOtI6ne/ZVGetxEscmh19JenCUmiJcnMZfGUxG
+         AJPW8orfOu0IFtk80z4sqs3OtBmJKdEkI3uVBM+WjvruVDIev3thFjAvzZgYR1VFONxr
+         IJvIqDo6p8OAwLLVRGElo8AB5IV6lEYpQI27iArfiU3tDaIrWULWMI+V3hgjy4SdM2CO
+         aYzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796412364; x=1797017164;
+        d=1e100.net; s=20260707; t=1796412551; x=1797017351;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HPPGpH/5fw6fnkXxGqM02iFTobIJXO9Xf4bRphmCi/8=;
-        b=A0F2P4C5xfff0WJRQ9NmPJIherxAVM9Y46pnwauJS8Xhni/wNpUD3e2cG0xMn1j3IO
-         x0VVuu9Zq4Mr7TLFscfCiZrWgQBZJBbP8ghK9DB9/rmzzJNHzu0EXvdi5x6nYZlQ6m9d
-         SJJ0Psd4bKgUGFujdHK0zPoym2dvy3CuTXg3nJOmHNUHe8V7XOgHcHClwYFpYGbyprbK
-         0GeabWA9qX/mVasnQvWIHmtndlnlk2xKNDTjDj/a4Ljk4u/mJTRe7SM6ZLk4Bd5bXxde
-         vx17LdvYFicvRbv1CC5wGD39L59RtU60PicO42+IWEj+4MB5qSJgwUqRQb7YfG0lYyn+
-         Q7sg==
-X-Forwarded-Encrypted: i=1; AL+hErFjEfPdoC+gIDi84PrNNYNNB8R5+wZB0bmP7WabItFfOG/hBWWUISB0A+5wVTi5PwLmNpw8SB5JJal32w==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+MYNSbq0xA6GSWIKaCx5GLGOlubV5H5zkh+220Db/5/sYZe4lC
-	VBSQ/soSzqhMhjbKp0sZZa4iULfpuigPJ+5KiWOhERtAqF53oCy2JOV/n+yJjvtMc0RJnrtzNXn
-	RSVR7xKrhOPgNNrdJOx6wWkNcbA==
-X-Received: from iobhd10.prod.google.com ([2002:a05:6602:680a:b0:9ea:3fb0:262])
+        bh=i0p0p2uCeHnJCZP1bF4nsgy1JMncUB/5KkPcrMOQQlk=;
+        b=jsmtpwEDWgNtQXbh4QzHoYXHbIoFbKb2HGyELEt+7rxRuDnQIIfh7h/8Ev8SPCDrbq
+         Ui77OU1EcK6sB/RC1URDskf/6tUpiidU9QaAC/gS/DQeWHPCi+DSZ41pr8TIkNzgZVgb
+         0SB1QpCv51Ha1Lz5esscKkpDNHk6F0lN5mcQ9PvPbygPSzxzmAHtKeHKuCwDgksO3UE7
+         lzK8ovPC3aF7Z/EBDtrwLK1SOw8AfgYmsbCPFBFpzvWhsX2mjITyF8L6q7z+9vMtwWnM
+         TnCjUGUnbD7X90l+6jPhyXZGjd6oS05rp4DgXO427gzUQRw5HL1aevqNGRF5493XnO65
+         DWfg==
+X-Forwarded-Encrypted: i=1; AL+hErE5VDtDPgX3bCaJbdjR1GE3U0ThN5brpti5Kc+qOs64OJZNjEF0VI+oXg7Nkc1oETT+6BphhLv+Sj92fw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8WtO50EkqIR5lJku9G9ZGhnUmqGCgXbFsA5obZdMjNBP+wnZ35
+	13p1JUpKhjhR3wytzb3Oy/a3xkMG/rTzBHX0SXxtZ1VZSZ4dnBssGWKKgA6u3auWwcZyUrBlpqC
+	4J0Kj8jCjpSYPxeY1VAA6BOanUw==
+X-Received: from jabge8.prod.google.com ([2002:a05:6638:6808:b0:621:d390:8d01])
  (user=justinstitt job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:c446:10b0:71a:e74b:f97e with SMTP id 006d021491bc7-71bf203aa78mr1896235eaf.23.1796412363659;
- Fri, 04 Dec 2026 11:26:03 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:26:03 -0800
-In-Reply-To: <20261203-clk-onecell-count-order-v1-4-2b0e4e8d9ea6@cressey.dev>
+ 2002:a05:6820:1692:b0:71b:7bd3:8a77 with SMTP id 006d021491bc7-71bf1ad52aemr2665572eaf.6.1796412550766;
+ Fri, 04 Dec 2026 11:29:10 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:29:10 -0800
+In-Reply-To: <20261203-clk-onecell-count-order-v1-5-2b0e4e8d9ea6@cressey.dev>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-4-2b0e4e8d9ea6@cressey.dev>
-Message-ID: <axMTwh59WGgZs4wo@google.com>
-Subject: Re: [PATCH 04/11] clk: sifive: prci: Assign .num before accessing .hws
+References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-5-2b0e4e8d9ea6@cressey.dev>
+Message-ID: <axMUfFaVWhrzzann@google.com>
+Subject: Re: [PATCH 05/11] clk: visconti: Assign .num before accessing .hws
 From: Justin Stitt <justinstitt@google.com>
 To: Ben Cressey <ben@cressey.dev>
 Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.org>, 
@@ -85,8 +85,8 @@ Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.or
 	linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
 	Changhuang Liang <changhuang.liang@starfivetech.com>, stable@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_112651_338018_F8E992F1 
-X-CRM114-Status: GOOD (  18.66  )
+X-CRM114-CacheID: sfid-20261204_112913_273372_43E458F5 
+X-CRM114-Status: GOOD (  17.92  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,11 +110,11 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-On Thu, Dec 03, 2026 at 04:15:42PM -0800, Ben Cressey wrote:
-> hws[] is annotated with __counted_by(num), but __prci_register_clocks()
-> fills it before it sets num. The count is still zero with Clang 20 and
-> 21, where devm_kzalloc_flex() does not set it, and on v6.6 to v7.3,
-> which use devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS
+On Thu, Dec 03, 2026 at 04:15:43PM -0800, Ben Cressey wrote:
+> hws[] is annotated with __counted_by(num), but visconti_init_clk() fills
+> it before it sets num. The count is still zero with Clang 20 and 21,
+> where devm_kzalloc_flex() does not set it, and on v6.6 to v7.3, which
+> use devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS
 > reports the accesses and CONFIG_UBSAN_TRAP makes the first one trap
 > during probe.
 > 
@@ -126,31 +126,24 @@ On Thu, Dec 03, 2026 at 04:15:42PM -0800, Ben Cressey wrote:
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Ben Cressey <ben@cressey.dev>
 > ---
->  drivers/clk/sifive/sifive-prci.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/clk/visconti/clkc.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/drivers/clk/sifive/sifive-prci.c b/drivers/clk/sifive/sifive-prci.c
-> index 402b905d010ed..b4544d024dd88 100644
-> --- a/drivers/clk/sifive/sifive-prci.c
-> +++ b/drivers/clk/sifive/sifive-prci.c
-> @@ -540,8 +540,6 @@ static int __prci_register_clocks(struct device *dev, struct __prci_data *pd,
->  		pd->hw_clks.hws[i] = &pic->hw;
->  	}
+> diff --git a/drivers/clk/visconti/clkc.c b/drivers/clk/visconti/clkc.c
+> index a75163b69751e..f8bb93d7027bc 100644
+> --- a/drivers/clk/visconti/clkc.c
+> +++ b/drivers/clk/visconti/clkc.c
+> @@ -195,9 +195,9 @@ struct visconti_clk_provider *visconti_init_clk(struct device *dev,
+>  	if (!ctx)
+>  		return ERR_PTR(-ENOMEM);
 >  
-> -	pd->hw_clks.num = i;
-> -
->  	r = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
->  					&pd->hw_clks);
->  	if (r) {
-> @@ -571,6 +569,8 @@ static int sifive_prci_probe(struct platform_device *pdev)
->  	if (!pd)
->  		return -ENOMEM;
+> +	ctx->clk_data.num = nr_clks;
+>  	for (i = 0; i < nr_clks; ++i)
+>  		ctx->clk_data.hws[i] = ERR_PTR(-ENOENT);
+> -	ctx->clk_data.num = nr_clks;
 >  
-> +	pd->hw_clks.num = desc->num_clks;
-> +
->  	pd->va = devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(pd->va))
->  		return PTR_ERR(pd->va);
+>  	ctx->dev = dev;
+>  	ctx->regmap = regmap;
 > 
 > -- 
 > 2.56.0
