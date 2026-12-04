@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD33606A322
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 05:55:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FA1606A322
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 05:59:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bfuCYIVC;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NONTJ/CJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bgv+PJqz;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=L1gatg11
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Bo0tO9aTFTad+rgZCWoeDeyiikhXB/WB6ysrXME6KBc=; b=bfuCYIVCNuhq7h3uHtYVVysj7e
-	NFEWZnex/INatxC4Y4NN5F/FTYKLcykrGgm9rAcv1WHODL3Lvb5o6V2dnLKHETiOxgwrw5naCsqZ5
-	vemPjvl9KU92sP/ABtqU5fG2zQGrgdV2kaK+x+uLCuNs4UiMtmVXlAJg+E9nbMSVsxHcJcNDgtPhM
-	kX3S1bQdIDUCrYDmHZkCfxZkjObjHnquCZ61IyWV+v5UdrmbJQ1a5d+bNN7OwNob9Ad54whZGFzau
-	uA8VeA8Yd1SNWd3VOVGb5re21o5vJQ+/rceN1uGe7IsoyWbaQwv3GOfclo27IeZR/VzwP3+e7ZglY
-	Cf4Oty9w==;
+	bh=GhQoddZJLhcN1STrTKMqkSqCLd57pB3fRdvdlChdXo0=; b=Bgv+PJqzbVNL2b6RWc9r3SjhY5
+	4SAVa+XAUxlBK7iI7JRxwAUvw7pIUrDVNGlfCGX3cMZ2rJePUhDcwYia6MurYA9yRwwr+ekL5exqA
+	mf4oXn/HrHSQ+xmwaATpjQGaNn4EJSX45Esk51V+Ki0OhRewAPGFb0TqraXhcjt4Snz4n3Mbg0+VI
+	hd80Pmw9lUTHK4FwnHDTHV00++gfwpMYWi1NMAm7BbqxMwaPsAOX1sZsGp9/wmk0f2lewfbtIdKdX
+	Nwkdma9jK0f+v/BIR/FqwDLAENDdXSQ8mEFe4KlMhXiuDlTTQFr7IdNlbzzOepUN5N+OuN/SnROB0
+	5MqtGKfg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMGR-0000000GjZS-2sL8;
-	Fri, 04 Dec 2026 05:55:28 +0000
+	id 1xZMKS-0000000Gjj3-2opA;
+	Fri, 04 Dec 2026 05:59:32 +0000
 Received: from linux.microsoft.com ([13.77.154.182])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMGE-0000000GjY8-31Ls;
-	Fri, 04 Dec 2026 05:55:21 +0000
+	id 1xZMKO-0000000GjiZ-25ZA;
+	Fri, 04 Dec 2026 05:59:30 +0000
 Received: from [10.94.176.68] (unknown [52.172.102.222])
-	by linux.microsoft.com (Postfix) with ESMTPSA id AAE1220B7166;
-	Thu,  3 Dec 2026 21:54:47 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AAE1220B7166
+	by linux.microsoft.com (Postfix) with ESMTPSA id 65D1720B7167;
+	Thu,  3 Dec 2026 21:59:06 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 65D1720B7167
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796363707;
-	bh=WB2wAHPEHuhaQhi738tTfXBoK+ZZ+wJmkze1WRWO6T0=;
+	s=default; t=1796363966;
+	bh=s8azYgSaUEoDxoqBxPaRZyisapO4bKxMrsKo4mR3SSs=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=NONTJ/CJHDRxjy5NNjdQpDDib4Ec2i7gBAmilysEO+17ZjD6qNJm+4VNfAeceAXYV
-	 ztc8ZzIeIE8+yFwBZsYvuZ29K3WwA8DKir7FJGaHOE0BCd+jHZmmBGDj28ANJZHagI
-	 /py57qnr1XqyIIFBFtGVeOtYzuz1J08eyf6VJg18=
-Message-ID: <8e395964-db20-464e-92e9-6e350a702202@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 11:24:45 +0530
+	b=L1gatg11vXYNNb5vXkK+Eun3uTkKy6p1bPPGlV5v3xuGEJ2Btwawwb0idin/jhIAR
+	 PlCcwQYkZb+G68kUaiWf8PgUcpUX3+5c3+5S/TUvtH1qkak3EHevPww02hTKvk7MEx
+	 vW7eYy65dvzITIUh9ygEUxUCeNtH2HreBTiIK1k8=
+Message-ID: <b17d3252-ce8e-4d5b-8b7a-ede04be10e69@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 11:29:02 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/14] mailbox/zynqmp, cpu/hotplug: Update name &
- callbacks to match their hotplug states
+Subject: Re: [PATCH 02/14] soc/xilinx, cpu/hotplug: Update name & callbacks to
+ match their hotplug states
 To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
  Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
  Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
@@ -101,10 +101,10 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Saurabh Sengar <ssengar@linux.microsoft.com>,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-1-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-2-32e62361ce1d@csail.mit.edu>
 Content-Language: en-US
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-1-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-2-32e62361ce1d@csail.mit.edu>
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
@@ -113,8 +113,8 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_215517_094673_B5495409 
-X-CRM114-Status: GOOD (  21.06  )
+X-CRM114-CacheID: sfid-20261203_215928_595104_7C3378FD 
+X-CRM114-Status: GOOD (  20.45  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -132,12 +132,12 @@ Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 
 
 On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The SGI setup registers its CPU hotplug callbacks at
-> CPUHP_AP_ONLINE_DYN, but names the state "mailbox/sgi:starting".
-> This is misleading because the 'starting' suffix denotes the earlier,
-> interrupts-disabled STARTING section, and not the ONLINE section.
+> The event manager registers its SGI callbacks at CPUHP_AP_ONLINE_DYN,
+> but names the state "soc/event:starting". This is misleading because the
+> 'starting' suffix denotes the earlier, interrupts-disabled STARTING
+> section, and not the ONLINE section.
 > 
-> Rename it to "mailbox/sgi:online", following the naming convention
+> Rename it to "soc/event:online", following the naming convention
 > documented in Documentation/core-api/cpu_hotplug.rst.
 > 
 > Also, rename the registered CPU hotplug startup and teardown callbacks
@@ -146,53 +146,47 @@ On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
 > No functional change intended, except for the update to the name string,
 > which gets reflected in sysfs output and instrumentation.
 > 
-> Fixes: 6ffb1635341b ("mailbox: zynqmp: handle SGI for shared IPI")
-
-This change doesn't introduce any functional change and doesn't fix a 
-bug. Why "Fixes: " is added here, is it intentional? I have same 
-question for all changes in this series.
-
+> Fixes: c7fdb2404f66 ("drivers: soc: xilinx: add xilinx event management driver")
 > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 > ---
->   drivers/mailbox/zynqmp-ipi-mailbox.c | 8 ++++----
+>   drivers/soc/xilinx/xlnx_event_manager.c | 8 ++++----
 >   1 file changed, 4 insertions(+), 4 deletions(-)
 > 
-> diff --git a/drivers/mailbox/zynqmp-ipi-mailbox.c b/drivers/mailbox/zynqmp-ipi-mailbox.c
-> index 2b81bedf0653..5492c2e49f6d 100644
-> --- a/drivers/mailbox/zynqmp-ipi-mailbox.c
-> +++ b/drivers/mailbox/zynqmp-ipi-mailbox.c
-> @@ -775,7 +775,7 @@ static int versal_ipi_setup(struct zynqmp_ipi_mbox *ipi_mbox,
+> diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
+> index f733dc42b3b1..41ea6774a851 100644
+> --- a/drivers/soc/xilinx/xlnx_event_manager.c
+> +++ b/drivers/soc/xilinx/xlnx_event_manager.c
+> @@ -550,14 +550,14 @@ static irqreturn_t xlnx_event_handler(int irq, void *dev_id)
+>   	return IRQ_HANDLED;
+>   }
+>   
+> -static int xlnx_event_cpuhp_start(unsigned int cpu)
+> +static int xlnx_event_cpu_online(unsigned int cpu)
+>   {
+>   	enable_percpu_irq(virq_sgi, IRQ_TYPE_NONE);
+>   
 >   	return 0;
 >   }
 >   
-> -static int xlnx_mbox_cpuhp_start(unsigned int cpu)
-> +static int xlnx_mbox_cpu_online(unsigned int cpu)
+> -static int xlnx_event_cpuhp_down(unsigned int cpu)
+> +static int xlnx_event_cpu_offline(unsigned int cpu)
 >   {
->   	struct zynqmp_ipi_pdata *pdata;
+>   	disable_percpu_irq(virq_sgi);
 >   
-> @@ -786,7 +786,7 @@ static int xlnx_mbox_cpuhp_start(unsigned int cpu)
->   	return 0;
->   }
->   
-> -static int xlnx_mbox_cpuhp_down(unsigned int cpu)
-> +static int xlnx_mbox_cpu_offline(unsigned int cpu)
->   {
->   	struct zynqmp_ipi_pdata *pdata;
->   
-> @@ -863,8 +863,8 @@ static int xlnx_mbox_init_sgi(struct platform_device *pdev,
->   	irq_set_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
+> @@ -660,8 +660,8 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
+>   	}
 >   
 >   	/* Setup function for the CPU hot-plug cases */
-> -	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "mailbox/sgi:starting",
-> -			  xlnx_mbox_cpuhp_start, xlnx_mbox_cpuhp_down);
-> +	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "mailbox/sgi:online",
-> +			  xlnx_mbox_cpu_online, xlnx_mbox_cpu_offline);
+> -	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:starting",
+> -			  xlnx_event_cpuhp_start, xlnx_event_cpuhp_down);
+> +	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:online",
+> +			  xlnx_event_cpu_online, xlnx_event_cpu_offline);
 >   
->   	return ret;
->   }
+>   	ret = zynqmp_pm_register_sgi(sgi_num, 0);
+>   	if (ret) {
 > 
 
-The change looks good to me.
+Looks good to me.
 
 Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 
