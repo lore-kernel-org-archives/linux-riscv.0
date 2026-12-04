@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86808606A322
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 19:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4D0606A33A
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 19:39:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lx5qoNUU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z3kKZyO1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eTSGbLhI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pHURWFN/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,63 +14,62 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=DbDgf3owOVJait0c49rxDqi1DaGeSutl+j/ugATDBCE=; b=lx5qoNUU2X7hYMAjnHuWtx+dYk
-	3Cyu9Rq3dEm8XK3hl48v6HaUBtHnRcGq7FGQ71EslqDLjA0jHK3xp8rqzMtvuM5p+LPQe0w7dY5x0
-	ncUtKz1AsvuFDycc4j2CL4a0DSgAJEYgdOkid+/PFxWl1E4wWDiKvaQnvRp7SoG9p3jVAadAw1KM2
-	ge1y97rzApPjTAiioAYE2aj41RR4aELLViv2944QY+Q6oKGtxYf5916KOw26NP/Drsbt54xJzTbgp
-	qs9kVk1TIM76YQnPyx4jOZdcr+dPXRYC7vASDRrkBOPd051Tnpfzucu0rIdEJWblhgGca8+kEan7P
-	wriu2+eA==;
+	bh=/omr0XnlxU8Dg8mKZ2L8e6k//8490msAgWcPtZyEHaA=; b=eTSGbLhI2FYA12UNKRqLWZ+ZX1
+	I9iA1fSipNs11/zGqStwaOc8tzUdK5CO8ydprCxQK1Rrsq8QUhd4d35s6CAZWGn4YOVVZqykvBl2/
+	qEnbvwHYXkEy3lJRay8dtWhpWEBa8PpHTVX+B+2Tuk4JcT9oeG4mmDVJ2AnWXkTQh+5o0D7T3gZnY
+	kaGwds32NZtYAd2smqZeA2wjROy/qcJSpMy/v4A4Eu4+dvQ8/sEgz8sRIhD1V19uEBexZQ2KtM5Qf
+	wJXnmV3rXa/IG9hRuKWZ2VoWfsVqCdY0aT2BuF6Msxwd52dI3yrFC6alYaW+9tcXHwHcVpYEm/jHp
+	cw0roHzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZZ0c-00000001Ism-00c7;
-	Fri, 04 Dec 2026 19:31:54 +0000
-Received: from mail-oa1-x48.google.com ([2001:4860:4864:20::48])
+	id 1xZZ7O-00000001JjP-0iwC;
+	Fri, 04 Dec 2026 19:38:54 +0000
+Received: from mail-oo1-xc48.google.com ([2607:f8b0:4864:20::c48])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZZ0X-00000001Ior-1EKV
+	id 1xZZ6o-00000001Jgg-1qpB
 	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 19:31:51 +0000
-Received: by mail-oa1-x48.google.com with SMTP id 586e51a60fabf-45eb9967696so1381613fac.1
-        for <linux-riscv@lists.infradead.org>; Fri, 04 Dec 2026 11:31:45 -0800 (PST)
+	Fri, 04 Dec 2026 19:38:53 +0000
+Received: by mail-oo1-xc48.google.com with SMTP id 006d021491bc7-71be386bb06so1670581eaf.1
+        for <linux-riscv@lists.infradead.org>; Fri, 04 Dec 2026 11:38:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796412704; x=1797017504; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796413094; x=1797017894; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0estKMx2AAuxWFWVx6B6FzVkrRA5KNRUcDUls7b/WuY=;
-        b=Z3kKZyO15CtuhWMHQA1lLa50dGZtW7RIUSBc6eAP90pnBGoYarR0wn/84yKOJ0V3DE
-         ofNJvcX5qtjjYrDXkJLYqWH2MaPLIpkCb05R56Wl6PTd+4CkWbn/bSW+vRyzO/uyTcgQ
-         IyJC/1QahCoS1CbEWgZvqeb0FUXyd/Pr33UmBlTyCmF2ezX7pIwZ9IHuzK4YaugWxi38
-         AWpLRjkcm5FujV2WruWJei1x6LOUnXggc3fNfZ3dbpZf9s3ctMml41SAhKhpR2mMdimS
-         WA7F0GGaLTbTqUVJwBngW3Wt8uitziqbVP8LapiQx7cVH9Xqe91vuMtY33q0PApPhGi9
-         SPSQ==
+        bh=OOX0KKXnEd5i6gOeEnOeIrpGhn1IrMdmC2gcu8tKbcE=;
+        b=pHURWFN/+XH+QrSXKlu8VPchbIvX+f6f+0U2962pI6N9JYu5hIRcCviSTLilV3jBwL
+         5ID2mqzYFtbghAuQyjRvTdap65fshYS/i3x0Dt6zf6RhYtYKQy3s20vBO0k1+387kLrr
+         PbBwkQnUpx7kT0M2m8pZafsPEdXhLhSMSTCsWcFOQYGcAsZxryCfz2By2fiN8L7ikPXP
+         SFtTGAnGrrSND40WMITjviA6vHcInngKhmQzVrzIISyyzaF0r0oD1NkWRIh2MBuL8qeC
+         QSLACQL20kQgNONSjSepLwOHQSUaliqLFyPlnfJC+Cw54SGolUgNfmKoXb9/PU0mgbRQ
+         CRRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796412704; x=1797017504;
+        d=1e100.net; s=20260707; t=1796413094; x=1797017894;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0estKMx2AAuxWFWVx6B6FzVkrRA5KNRUcDUls7b/WuY=;
-        b=sd4e0OKZ668qT/YfhKDRuC9jZyXEeO4J0G1Naz9idrnleESO7YkMyV0mcSqoYDUVlP
-         aEX+Q6XO7nKutuO4j/v9k/0nTaqCzopzjjm9ya5GHjqv5NZbLTO/JEiJ42Lw3d3vFL6h
-         gc6R3jG5y3z0ZXN3Hosn15oH3DibyfUq9+s3GCWYE5/Wwib18CEgceEdBr/WTVEPvyg+
-         1Go2abXmSjyXn1EVyI5H4t2+OjvL5o5zrsi13F+lE3UR36w1ZgonFYCVM6EsCEW+a7QG
-         GUoMj9BhNhBd10ht72LlUvISxfuFjsaMKBqYebVx4gsrEOD4LIiKdxjMmk6z4Jk96v1w
-         COZg==
-X-Forwarded-Encrypted: i=1; AL+hErEJPyjzos03WlvsNw2OhMicGw9J1y+uWdvVZumE90Ck9mgYPlTNjAVGmxtblSVXoVAp5qx4bew/a8NavQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFx3N0mCOTBs2SSu5MS08aFTBx87+wpr19DlIbwn5aLd4L3CJCM
-	mHzFPf+gnMGQlWZi8kcwJzqn+A0TvztKx3UkC+K8gK2yM4NUrvgOJraNLIJHV1voUKnch3oKg4U
-	8y6yADHJMucovoTVtWTgBo3AkoA==
-X-Received: from oabgw10-n1.prod.google.com ([2002:a05:6870:a14a:10b0:4a7:1cc1:e72])
+        bh=OOX0KKXnEd5i6gOeEnOeIrpGhn1IrMdmC2gcu8tKbcE=;
+        b=OaldaMdiMkygmZB0DM4JRzM0dZssQ1Ol6GP2VVrLuR/4qqgbvSrXBPRrnpBOvl5yYt
+         SY3aLkowF5gBD3+yb45aK/yA8/n0E0dNGb56PAhYS3bgNB7oMIcrOeIEPZF0pTsHMKFX
+         Zk+p0wJk8NSFpwVVg6IUtdCCMW9bNqCGbvjYhL97ILJU7LpRSbWWiBk78Fi6+HVAJp+P
+         kQn8DWukzZQv8pi3hvvibwd3WaRTPKEQOb9RgWUuR7LjU+NDz+Fbdaf6ReIYCcrGYavL
+         ul4AXcOanTp7AukXOW+JRtfghUJgbuwMuERA8TkvIlKjvA8VTcre32cOxoRSl5/hun5t
+         qqAQ==
+X-Forwarded-Encrypted: i=1; AL+hErECUCTtMZf4BeesziR3j8jOhcTzgO3dlQfw6fgpwn3ZvqJXbbti8oTktxz8eg9fLWszI9R2q4MleuOk5g==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+Qr7r3kGwbqsR///lIWqNRyAnkSvXF6poYBKhb3EWy0GfuZvmc
+	edS/ZuczWcrwfRYgHrqjVJs+eaUZzzG7gyfCOUdXUB+XDSZgzz3vQMXh0jTkwhb135ddjM96Dfo
+	ebaED+rZrtezEvNec93anYvIIUA==
+X-Received: from iojj9.prod.google.com ([2002:a05:6602:8209:b0:9ea:3f2b:3781])
  (user=justinstitt job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6870:8a14:b0:493:c06d:7700 with SMTP id 586e51a60fabf-4e0e13d190cmr4537313fac.25.1796412704101;
- Fri, 04 Dec 2026 11:31:44 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:31:43 -0800
-In-Reply-To: <20261203-clk-onecell-count-order-v1-8-2b0e4e8d9ea6@cressey.dev>
+ 2002:a05:6820:c74b:b0:71a:ee17:febc with SMTP id 006d021491bc7-71bf20a00b1mr2060632eaf.76.1796413093818;
+ Fri, 04 Dec 2026 11:38:13 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:38:13 -0800
+In-Reply-To: <20261203-clk-onecell-count-order-v1-9-2b0e4e8d9ea6@cressey.dev>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-8-2b0e4e8d9ea6@cressey.dev>
-Message-ID: <axMVCnfs3ENooGm8@google.com>
-Subject: Re: [PATCH 08/11] clk: starfive: jh7100: Assign .num_reg before
- accessing .reg
+References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-9-2b0e4e8d9ea6@cressey.dev>
+Message-ID: <axMWnAbOaOtzf1YE@google.com>
+Subject: Re: [PATCH 09/11] clk: bm1880: Size .hws by the highest clock id
 From: Justin Stitt <justinstitt@google.com>
 To: Ben Cressey <ben@cressey.dev>
 Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.org>, 
@@ -86,8 +85,8 @@ Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.or
 	linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
 	Changhuang Liang <changhuang.liang@starfivetech.com>, stable@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_113149_398577_8583F137 
-X-CRM114-Status: GOOD (  16.46  )
+X-CRM114-CacheID: sfid-20261204_113852_362068_222BB458 
+X-CRM114-Status: GOOD (  18.90  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,37 +110,53 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-On Thu, Dec 03, 2026 at 04:15:46PM -0800, Ben Cressey wrote:
-> reg[] is annotated with __counted_by(num_reg), but
-> clk_starfive_jh7100_probe() does not set num_reg. The count stays zero
-> with Clang 20 and 21, where devm_kzalloc_flex() does not set it, and on
-> v6.14 to v7.3, which use devm_kzalloc(). With __counted_by enabled,
-> CONFIG_UBSAN_BOUNDS reports the accesses and CONFIG_UBSAN_TRAP makes the
-> probe trap.
+On Thu, Dec 03, 2026 at 04:15:47PM -0800, Ben Cressey wrote:
+> bm1880_clk_probe() sizes hws[] by the sum of the five clock tables, but
+> the array is indexed by clock id. The sum is 68 while the ids in the
+> tables run from 1 to 68. BM1880_CLK_AXI6 is stored one element past the
+> end of hws[], which CONFIG_UBSAN_BOUNDS can report, and
+> of_clk_hw_onecell_get() rejects its index.
 > 
-> Set num_reg as the other jh71x0 drivers do.
+> Size hws[] by the highest clock id plus one. Keep that count in the
+> driver rather than use BM1880_NR_CLKS from the binding header, as in
+> commit 26ec588063d9 ("clk: nuvoton: ma35d1: Keep the clock count in the
+> driver").
 > 
-> Found by an LLM-assisted check of __counted_by users.
+> Found by an LLM-assisted review of __counted_by users.
 > 
-> Fixes: 838c0a41d7ed ("clk: starfive: Make _clk_get become a common helper function")
-> Cc: <stable@vger.kernel.org> # 6.14.x
+> Fixes: 1ab4601da55b ("clk: Add common clock driver for BM1880 SoC")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Ben Cressey <ben@cressey.dev>
 > ---
->  drivers/clk/starfive/clk-starfive-jh7100.c | 1 +
->  1 file changed, 1 insertion(+)
+>  drivers/clk/clk-bm1880.c | 8 +++-----
+>  1 file changed, 3 insertions(+), 5 deletions(-)
 > 
-> diff --git a/drivers/clk/starfive/clk-starfive-jh7100.c b/drivers/clk/starfive/clk-starfive-jh7100.c
-> index 079da88ec66cf..c16343a41b21c 100644
-> --- a/drivers/clk/starfive/clk-starfive-jh7100.c
-> +++ b/drivers/clk/starfive/clk-starfive-jh7100.c
-> @@ -291,6 +291,7 @@ static int __init clk_starfive_jh7100_probe(struct platform_device *pdev)
->  		return -ENOMEM;
+> diff --git a/drivers/clk/clk-bm1880.c b/drivers/clk/clk-bm1880.c
+> index da8ff672ee0f9..dc13d90bdd919 100644
+> --- a/drivers/clk/clk-bm1880.c
+> +++ b/drivers/clk/clk-bm1880.c
+> @@ -53,6 +53,8 @@
+>  #define BM1880_CLK_DIV27	0xac
+>  #define BM1880_CLK_DIV28	0xb0
 >  
->  	spin_lock_init(&priv->rmw_lock);
-> +	priv->num_reg = JH7100_CLK_PLL0_OUT;
->  	priv->dev = &pdev->dev;
->  	priv->base = devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(priv->base))
+> +#define BM1880_CLK_COUNT	(BM1880_CLK_AXI6 + 1)
+> +
+>  #define to_bm1880_pll_clk(_hw) container_of(_hw, struct bm1880_pll_hw_clock, hw)
+>  #define to_bm1880_div_clk(_hw) container_of(_hw, struct bm1880_div_hw_clock, hw)
+>  
+> @@ -883,11 +885,7 @@ static int bm1880_clk_probe(struct platform_device *pdev)
+>  	if (IS_ERR(sys_base))
+>  		return PTR_ERR(sys_base);
+>  
+> -	num_clks = ARRAY_SIZE(bm1880_pll_clks) +
+> -		   ARRAY_SIZE(bm1880_div_clks) +
+> -		   ARRAY_SIZE(bm1880_mux_clks) +
+> -		   ARRAY_SIZE(bm1880_composite_clks) +
+> -		   ARRAY_SIZE(bm1880_gate_clks);
+> +	num_clks = BM1880_CLK_COUNT;
+>  
+>  	clk_data = devm_kzalloc_flex(dev, *clk_data, hw_data.hws, num_clks);
+>  	if (!clk_data)
 > 
 > -- 
 > 2.56.0
