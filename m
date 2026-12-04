@@ -2,110 +2,129 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59670606A32C
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 11:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A44606A335
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 12:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rwTBQgzK;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iAFvcwlQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gO/d2rJU;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=C+aNoRQW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:References:In-Reply-To:
+	To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=X1sm6uKOqeUEA1VLsppR4TyqcSG8uAyteUMjh9w/KwQ=; b=rwTBQgzKaRSkIPl9dHS70NNe9e
-	/nHBvdPUbu+C2gyw9pCTMV98oBhd6Vn13QQhuOMLU7r269S7q4JSZYRBjlg5j3s2iQIpIqe18orWs
-	bfHysYgYn962sWiCXPnh3XiwYEQUy/pDX6KV4qyQzdwBYLKufkXiJxs72Llltl4s8Qjzk8KJk05Ny
-	H/TCNAjny7SyI7v7uRymYjXLSn/pkEX7/IZeO21hfHU85ZtrRMnFtusA4JPStXvEjSlS0puX26FSQ
-	lxCwk++xRNWWa1DgMlkxmJdh5DV0kdWAObI2RW1rKo411RWyaW8P5whBcpgsUZp0snnkBjFYLAC0x
-	rsVCRxvQ==;
+	bh=EkyaLjsOHgHv9a12bkjp+WpHFp7pvFTnjn+dTiCboWY=; b=gO/d2rJU4TPpkuDaIrT81tm9sn
+	011kCFJTELwKlKLEpshHrXWrTADc5qV4+kXdf8BxA3b+e7K04jDrFICeMnMNvPeIHIHmAUSMppD1s
+	n4iBx5CyUupZ5x7NwLTyRTY2xV4L8coG5M9tJABAj71wBmmnhDENuhDID3/wzWYvC4txjG2qh2LBk
+	idPKvBWtwkLwsYx6I98lg7VEhkGlROYNnp7w3zPU4Vupo6zh4cKOkC6vK4Q3z3uVlhrwS+u4UqdGw
+	LlCr8//V5/SrP4h5gX4VHLz7GWSStREYaZqEpKCZ8CvpRvtN7xgFapNehJXJwtpV3rSM0Ww4+nmFv
+	dqlPnxKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRwT-00000000D3P-48BW;
-	Fri, 04 Dec 2026 11:59:09 +0000
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+	id 1xZRxB-00000000DMv-1L2O;
+	Fri, 04 Dec 2026 11:59:53 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRvz-00000000Ckg-0IYo
+	id 1xZRwk-00000000DC5-3X3L
 	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 11:58:41 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796385517;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UotlfwNXyvkiWoLmq2h9VyLz9Jp1JsH+paai3/WNlNs=;
-	b=iAFvcwlQq7pbrsYeGXHqNW2+//PBQ1OG3RiS0kxJj4ZWQ9xi83FVyLzhich72q/LdmQTbX
-	xRfTfeN0axQsyqAmitSrHhekzQW+Z8d9UUUMgf8GPTCPs98qL6G6Fd7v5LPY8E89V32EsN
-	8mAoHRRXeiyRw+0XAN3LQ/rA2v/rTNI=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-321-ZYjGS1dMMUGTxMoBGrJYCg-1; Fri, 4 Dec 2026 11:57:07 +0000
-X-MC-Unique: ZYjGS1dMMUGTxMoBGrJYCg-1
-X-Mimecast-MFC-AGG-ID: ZYjGS1dMMUGTxMoBGrJYCg_1796385426
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48fcb657f32so624339f8f.2
-        for <linux-riscv@lists.infradead.org>; Fri, 04 Dec 2026 03:57:06 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796385426; x=1796990226;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UotlfwNXyvkiWoLmq2h9VyLz9Jp1JsH+paai3/WNlNs=;
-        b=MPxZGGR+StLmok9BW7o6xR/nNp/h+u3obA8ZskdgBuwO67/araA6DHir4EbF3GZKOy
-         IG/JvvOOU3MxU2p+QoUatAViXXoJUQ+2ZeSuo4aDd7Wwt/xrNNqhy4EZPeRm4R00kvRR
-         vB1xlpLvBgXLkE+Xr8CtZejpOMfO4juUMxB9uoiWIGXZpnGvkGvogRALf+sjhVbi36+G
-         HfnQ8VkFBC7FzUI8dVr/O6RulrNggZW2e7u7xgJ2kK/K/1Y3WStXWZrbIjrBsDk/fZDg
-         j5+4jCWJZZimKYjTVvXxNVHBwjJHMZHQoL9r3TStHuUVsiQUpS2rsfQKWvrJ3HpMUEpM
-         FwhQ==
-X-Forwarded-Encrypted: i=1; AL+hErELC5+DPsOwBRDes4DebNFyRZls9AZKxi/lgDkfK7Q+IW7Pj+rFt3RgoTSw00yKGESdQtsGShbrENhCnQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+Qw9/pdSpghbfOJfYMOtgeg8N4/vtBDU1xiT7yOv0y4CGTPDii
-	4CpY0H7mCY5c3jfnMrdKdjU8NHhjh0z2yuQVi5IDtiCgyLqnj7wQopbXgMaPy5WFBoKdKdz8L36
-	YJVnKcddI/Z9Xe3ICHT+nhOT7fpsCgbcTBphqSgoyMSRCDE401fIYeoyC9erkxUKdIRLhN9EDM6
-	DT3Ao6
-X-Gm-Gg: AZFdTZevKyuRMlyx0NYNUvAQn/TOtt9pQDtBooHPYeY23IZGU4O7hahkCyl5+B748Ta
-	HtkTfbp7V/3LPBGgiqZNNVDbb41T6tGpc8S5T1uGB/1rk4o29AhPwVi3tSjuc+pRtNtxLbMZ6So
-	LrVPfJzw1FsUGzqntCMFJQ0+dXoTeKdU5ZWRquvZbpDY8zbNhsYMyx/yzMJ7LHPmb/1rh2iNmv8
-	Tjo5cDpfUE8N9hRUGsi8JCkAfJvnY/hbvpq4jXr0/N/uTbE6xuBQUyvljmF6f+lr6ni2SNJ/id3
-	QhODWWaawJymI+jNGDYbdyT0G5NjffCZX6UjH4n/3AqkCDsmdG13NPgACDf3RYYDfzfg455gZXz
-	ky+++rZ4seAWPQmCt6qIxbFxvQyxoMKIa+MgPAQY4wzcj1I+ly+3SRYSJMOismMZLNqX7QXv307
-	90U/NDxQuRUI0/06KlWiC5tWbAdd8zZUq0cXCTZ7HX+6zNStl7B8x6ocmybjcekec2gXkQEodZo
-	QuKfD0hZqY/raFlY1no1nXV9va45DwNeirx+Dibs6C/w9+7H1IZGZM=
-X-Received: by 2002:a05:600c:4fc3:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bbeb913aadmr33515315e9.34.1796385425835;
-        Fri, 04 Dec 2026 03:57:05 -0800 (PST)
-X-Received: by 2002:a05:600c:4fc3:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bbeb913aadmr33514865e9.34.1796385425471;
-        Fri, 04 Dec 2026 03:57:05 -0800 (PST)
-Received: from [192.168.1.99] ([67.218.237.198])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe008d0c8sm161108385e9.6.2026.12.04.03.57.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 03:57:05 -0800 (PST)
-Message-ID: <619edf4b-b708-4f11-b5e9-03668e3a0c54@redhat.com>
-Date: Fri, 4 Dec 2026 12:57:02 +0100
+	Fri, 04 Dec 2026 11:59:51 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jjE5ZJHeRuFtLjdyA15aIOrKN86/CeQJpKIS8pcm+AlpLOuX03aIn6JkArOlogrZR/vkgJwdVdd/1SoU8nlZcpaAZXfGTdk6fgf6ttE5DP0kqgUUnM5tdklisbA1GTaMiw03Qg2xlZ2EUe9GFKoCFVvy2J2YHMTD39cJ49xZNX4ZRevOi5SVAnztkbbKaETlVihsEeGZXVkTS1GF1rx0IOtpgIr7J/cDohY9opvXLg1fI0y9NRCqRsPukXyrzAwDNk3A2Y/lr7oOtCas0HMN8mojOE3AxZg39mQw+sq4SEly49IvTKwhcjAJYfjzoWvW1I3thWTgIM/QZwCBeRCzzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4IuvqV5S0e5Tei2w3j2Lf3LOE7VXGZb5+H19aZhAMZI=;
+ b=xOc2zysNge8Wy+/+EOfOxE4NG/tgFyeW+4muh37HQ/5K02HdFs+fxeUmFkgnkoIJhni2DfDlZWq0nOCfVfCzorSMxZGMmcgrnPDOUqVjX+CwsPu8to8wdbFcBetxvP7skVCUAXTz71VhOTWFWqY/BkV6AVCHJSeKbkJMIzK+wd1rqqvpTYeIcA4J0d30auWDYAYrfhWsicFXu6YrObW9slNlkv6lrnY3ebwdenGdDA9inbpIvIUnZhcQLdfiO3Qysy+hyi9SUz2U3tzyozuYrnaAM7b1Ygv0eWGZWTwXoAeAYUFM8GSsglh/pz78OjbSF4BfWpRLuReIJpRKiZYEaQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 195.60.68.100) smtp.rcpttodomain=gmail.com smtp.mailfrom=axis.com; dmarc=pass
+ (p=none sp=none pct=100) action=none header.from=axis.com; dkim=none (message
+ not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4IuvqV5S0e5Tei2w3j2Lf3LOE7VXGZb5+H19aZhAMZI=;
+ b=C+aNoRQWdFSruBIPXTzG2X1vYjc2I7E5QIjkCACCn5apZlTQLXM/bbwhZnYJMCV1Yc5kh8rlw7PbMcqaaJ94BmGWrsPGBwWhnF7MuOy070YOyHyjl2zS9e6M1PvefyFZCp1gXhwet0SUpM8ld4aSF2ErpagsIlcL8pzEZKYMzCQ=
+Received: from DU2PR04CA0181.eurprd04.prod.outlook.com (2603:10a6:10:28d::6)
+ by VI0PR02MB10572.eurprd02.prod.outlook.com (2603:10a6:800:203::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 11:59:07 +0000
+Received: from MAD0EPF000008AC.eurprd04.prod.outlook.com
+ (2603:10a6:10:28d:cafe::53) by DU2PR04CA0181.outlook.office365.com
+ (2603:10a6:10:28d::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 11:59:04 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=axis.com;
+Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
+ 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
+ client-ip=195.60.68.100; helo=mail.axis.com; pr=C
+Received: from mail.axis.com (195.60.68.100) by
+ MAD0EPF000008AC.mail.protection.outlook.com (10.167.241.185) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Fri, 4 Dec 2026 11:59:04 +0000
+Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail11w.axis.com
+ (10.20.40.11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Fri, 4 Dec
+ 2026 12:59:04 +0100
+Received: from se-mail10w.axis.com (10.20.40.10) by SE-MAILARCH01W.axis.com
+ (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Fri, 4 Dec
+ 2026 12:59:03 +0100
+Received: from se-intmail02x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Fri, 4 Dec 2026 12:59:03 +0100
+Received: from pc66231-2602.sto.se.axis.com (pc66231-2602.sto.se.axis.com [10.133.4.42])
+	by se-intmail02x.se.axis.com (Postfix) with ESMTP id E99C2158C;
+	Fri,  4 Dec 2026 12:59:03 +0100 (CET)
+Received: by pc66231-2602.sto.se.axis.com (Postfix, from userid 21940)
+	id D7C35305D587; Fri,  4 Dec 2026 12:59:03 +0100 (CET)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/3] Add read-only SpacemiT K3 eFuse support
-To: Jiayu Du <duge1256@gmail.com>, srini@kernel.org
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- dlan@kernel.org, troy.mitchell@linux.spacemit.com, me@ziyao.cc,
- aurelien@aurel32.net, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de,
- devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261129144250.3212056-1-duge1256@gmail.com>
-From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <20261129144250.3212056-1-duge1256@gmail.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: t8hRJS_9fZJbkshsCveu4VGRNam4Bktp3LGeIPA8NVc_1796385426
-X-Mimecast-Originator: redhat.com
-Content-Language: en-GB
+Subject: Re: [PATCH] dt-bindings: mailbox: th1520: add compatibles for
+ other mboxes
+From: Kanak Shilledar <kanak.shilledar@axis.com>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+In-Reply-To: <20261204-th1520-mbox-binding-other-mboxes-v1-1-4781f2658f52@iscas.ac.cn>
+References: <20261204-th1520-mbox-binding-other-mboxes-v1-1-4781f2658f52@iscas.ac.cn>
+Date: Fri, 4 Dec 2026 12:59:01 +0100
+Message-ID: <179638554165.2008714.5002067533963413739.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=770;
+ i=kanak.shilledar@axis.com; h=from:subject:message-id;
+ bh=KV4qgjppzjpamQe6ejy2fDogheGdny5L6HtV+FrrWMs=;
+ b=owGbwMvMwCV2JPnG7+2HZqUznlZLYsgWWs3+12j2zR1eXxnrH0y+UXk8IWIWn67NrOC7fLVtb
+ AdNfW/87ihlYRDjYpAVU2Q5Z7Q9en/yP9050k6XYOawMoEMYeDiFICJTChiZLhzY9+rRS41J2a5
+ +e420Zqzvm7CTzGZrITd+9s/vmLwZu5i+Ct0L61KWHr1SUsrV+Nqicu2iRZLDntc9wrO21SbcL7
+ rCy8A
+X-Developer-Key: i=kanak.shilledar@axis.com; a=openpgp;
+ fpr=CDB0F1C8EAD5B522C7B3A77928221FF065DB55F9
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MAD0EPF000008AC:EE_|VI0PR02MB10572:EE_
+X-MS-Office365-Filtering-Correlation-Id: c3dc08db-977a-4908-de8f-08df51fdfe6a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|7416014|376014|1800799024|23010399003|82310400026|10067099003|56012099006|11063799006|261026140227099003|18002099003|22082099003|261022075727099003|261022105027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: dUa2iR6x3s0F1pFyBMleIBFcqg6o44yC3MA+C/9N/reTMrhoveQZBnOas+pbD5ZhOUDN3ultZ83crVFf/PShPEDQGe/QTBJ9Ux8XPZJwBCYU5uP/0DrsiKW9jHZ1CXk0UuEGFSWcqtZRUsg/Ce2DhwV0vkmPH76gIbcpOYukWPV6snl39c87ht6b3x2bakhXOZnpi129zlxaWQ4MqzcWUBr0TsCTnNccpKPg+lPKRRZFZZLMQrKEXRhtHiIkiZve1KW8J2n9kQL28pK4HQ0ATnDbYhf73JznYSflZMSa2d+x87xlvYu9ImXGWFVGsWF/ZxtczcDi0XAsU9iehbdOwsUnRwK+cF4XVy5Lr2GmZZzpt+QtbVcwgzzgOcdH+mHSDA9XdsiGQNKN+sv+OHBNdt68NtrpPP+Yn2ZJHCGFoXSS/bNOy8K2eTuQh6eIJvf1cMG/Nk8O6rhPBLnoHAkXpMmCTDK1gkNPHCWtD881xVNYRXMAddxUDCY/HeTziyYFmEBzOdv/v05F+B6fvYHY5FI+AC+xqHYoiPfwatqQpU0NYB+kKHLdz5uDh5dGqOWSF2sLE4htSF1GP+JoT3rd7bIPQYWf1CLbEVS0zRJJ9mMVTr2RBUd7dEJuBpVI47NYLyxAsBUjAXZkKg1alpqzvCfm//ug+ZH7nRMBYz6wH+fF4eEKkh4Ni77z6+yPXWaBktAFxfWmARsCXwg0xZXuYw==
+X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(7416014)(376014)(1800799024)(23010399003)(82310400026)(10067099003)(56012099006)(11063799006)(261026140227099003)(18002099003)(22082099003)(261022075727099003)(261022105027099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: gE0mqCL9bfSSMOQb+9cr8vPggfmtBfmD8qzJTcTwR5Zfdu2kdsNXeshcJElzS/qD0ViqXwe4ijUkTtcmrHtGwV5vPBzPh06mcbmvNz0ozTjYeJlPRXZampXCq/+hwvhsJ6n9GjrqCbBDo/gSbVbDPB5ktCU87/0SGQ7jJPqfOMvaFv2GzMQalK9loBnAIuLIigWl4IYAZ0yo6r7QAa71k/heU+3f/4DGW6A7FSgPWGMQCu3UQ9jA3td5l8Mdm54vNe908JE24n6JDJucyiu7KrU5S10C/emOVLjJwfZ5aZPK8lN2qUYgbOLg6iIa7qMXIREiGOzX55tlG50A5tiZzod7QXCK0MGCKGHUlxzo6FPSjE6r/axioKYYYaz0jQlpUoNf/5lCe/iTbrsb6EZYfIgCZ7VTQzo/iH3ZaRlAAbhM9mEzWyQh8j6VVbN4To6P
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:59:04.6013
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c3dc08db-977a-4908-de8f-08df51fdfe6a
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
+X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008AC.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR02MB10572
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_035839_333902_8EFF0173 
-X-CRM114-Status: GOOD (  10.35  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261204_035926_922036_144C1702 
+X-CRM114-Status: GOOD (  10.54  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,38 +134,39 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Cc: Drew Fustini <fustini@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Rob Herring <robh@kernel.org>, Han Gao <gaohan@iscas.ac.cn>, Jassi Brar <jassisinghbrar@gmail.com>, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, Guo Ren <guoren@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-riscv@lists.infradead.org, Fu Wei <wefu@redhat.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jiayu,
+Hi,
+Thanks for the patch!
 
-On 11/29/26 15:42, Jiayu Du wrote:
-> Tested on a SpacemiT K3 COM260 Kit. Both banks returned the same data
-> across repeated reads and five unbind/rebind cycles. Reads from the other
-> banks returned zeros. With the separate K3 thermal series applied, all
-> seven temperature channels resumed reporting after each rebind.
+> The TH1520 mailbox has a weird design: for the Nth mailbox, the overall
+> interrupt control registers is in the Nth 4K page, and the other 4K
+> pages are 3 individual channels, so mailboxes with different ID behave
+> differently.
+> 
+> As the user manual assigned names for all individual mailboxes, add
+> compatible strings for the previously unsupported mailbox with their
+> name at the end of the compatible string. The currently supported first
+> mailbox, called C910T, has its compatible string kept unchanged for
+> compatibility.
 
-I'm working on SpacemiT K3 enablement on the K3 Pico-ITX and looking into
-the SoC thermal sensor support. Your cover letter mentions testing
-against "the separate K3 thermal series". I checked the archive, but didn't
-find it, so I wanted to ask if it is going to be posted upstream soon?
+I think it will be a good idea to provide a link to the user manual if
+it is publicly accessible.
 
-If there is a public branch or an earlier posting I missed, I'd be happy
-to test it on the K3 Pico-ITX alongside this series and provide a
-Tested-by. Otherwise, if nobody is actively upstreaming the K3 tsensor
-driver yet, I'd like to pick it up and coordinate so we don't duplicate
-work.
+Thanks and Regards,
+Kanak Shilledar
 
-Thanks,
-Iker Pedrosa
-
+-- 
+Kanak Shilledar <kanak.shilledar@axis.com>
 
 _______________________________________________
 linux-riscv mailing list
