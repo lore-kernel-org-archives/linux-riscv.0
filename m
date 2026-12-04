@@ -2,120 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EF8606A322
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 06:36:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E2E606A335
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 06:45:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gsaef8D6;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=TKFsOZ4f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qAg1YUnq;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oV/FDrI0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gWCgRXftDTr7QCYzzJahz3YwcFA2EjLQwEkkh6Taidw=; b=Gsaef8D6NijlCGbVLD4myaPl5F
-	kPWRDdMzUtRTJNvD/nNhnB5A5LiidU5OiZLQp3J5mjY50D9H14+qUOX9YtLB9SNqxwR0mto+V1QoC
-	q2D/KLkVEomG2USOCzLz4ND6V3TmFHYmN2SfRMATyTUdEcuVvDCuduMbRK8838oU0diQcvHMkD2Vc
-	PSk38ce9bhymXLH1F85HRovpFpakANJCYpNbdp3lJqWMKD7I1/ZmeGcu8+IQ1r01QlREDyz4AgnH+
-	OH2ckk4HUMs+kP6yoroxxvY8lSLPpq39++n0r9/jdaYAhcQvgp1xSQF8I9vupYA6C7aHBZjI5k+nD
-	DL+LUvgw==;
+	bh=YZl9eh11/rw+LR23ShSVZNrJEC1dLqu0UwIw7OaY2os=; b=qAg1YUnqzjaE/eMs+6v26S0ORt
+	C4bVkPmlcFMLTLv6KuigVK//gF2WImQGIjMORTOsf2DjsBSI8GGbyGir4ezj40u1fDNHxf+xOsRaY
+	LZx7PzyJPLllTejjZwALMPNXK48Y+oNesGVdcxbbLaTLo/z8NTfqGpQwstwd+qKKok4UT0hi6tTQm
+	+OZ72lu2tjHRz+eEwkOcnzbBjhiCbntPjdGZmmTU7e8A2bf0V6ihjqr4hiKNbuc6rIL0cFB5bcbVi
+	+ynF799m93VSHZs7KagqeLo4gqi9J/WxSIhSGGrIVn6ZvGCl6cnBK8KNlOi8Jpbmo3S+qWO0I8wW3
+	uhU4xgug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMuZ-0000000Gp4J-1UB1;
-	Fri, 04 Dec 2026 06:36:51 +0000
-Received: from linux.microsoft.com ([13.77.154.182])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMuS-0000000Gp0m-0f8b;
-	Fri, 04 Dec 2026 06:36:49 +0000
-Received: from [10.94.176.68] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 12A4C20B7169;
-	Thu,  3 Dec 2026 22:36:21 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 12A4C20B7169
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796366202;
-	bh=AdwAbrXu9k8IxzuC37lLJZp5RHtFlX0YXxDFBjwSgPQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=TKFsOZ4fWnDBkGog0upPkKS4bjMjGib1uJNTtkBjtxWB6Q26mBhbkiCZ9AVukSGix
-	 QHPg5T+Utw87Fq55f/1HOiY10rJpSL40ULuDvNamAIYjPBZyvnd86wemY4BUy+VCTm
-	 U/wlFdcr363G2dm5k6J/CmmrUeFNZw1qW9Cr8I3w=
-Message-ID: <ac7f8117-fcf8-486f-be6e-2bb52128c7ff@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 12:06:19 +0530
+	id 1xZN2M-0000000GpsF-37yZ;
+	Fri, 04 Dec 2026 06:44:54 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZN1y-0000000Gppd-1ssS
+	for linux-riscv@lists.infradead.org;
+	Fri, 04 Dec 2026 06:44:53 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D166145900
+	for <linux-riscv@lists.infradead.org>; Fri,  4 Dec 2026 06:44:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7D691F00897
+	for <linux-riscv@lists.infradead.org>; Fri,  4 Dec 2026 06:44:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796366669;
+	bh=fQHShunakhpSuRWnsxGHgdKDQNOHDHx59QQ67KCXaEE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=oV/FDrI0M5NrOeUZrdl4jKvh1z7WBGUAMX4CM6sYzw54s24joTDX9RVeQxXDs4vfH
+	 esFo0Iik3o2TNnAmfyYBwA618uNTV4amhqnY3Kb5L6HzI9XYPnxbgIz71XJkbzDmbe
+	 pgoH9PmSGeT0m3rGxUn4IaFo1jIBz5LW1DMROXiw8xf0nYF2y37uMn9quoY7XNA9MO
+	 aYdQEfUkl4cbaBSckJZiezlOkK7MTIhLTWbmHMFWfhYSfEc0fML78mKhSy+dNgB5Au
+	 8iiHEMn4XgRziMkXzh5AWrGOixG65IQbl7Ee4woDmQxBaq8MPotiDq+q30/h+Us8Qe
+	 GUd82HCeZ/BMQ==
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso856394a12.0
+        for <linux-riscv@lists.infradead.org>; Thu, 03 Dec 2026 22:44:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHOnGpjlTA3Ts4RTLiU8arQRTrfF7VSQcHp2rYOfZkl0tGXBTsgWRCcvbgxoSbvXLPqLBb93VyLdsxV9A==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/9F8YBiYCeUpBsZbu2Xikl8GLyICRb+UMQTalMrhbnq3SLfHyo
+	Axt8lYnJjZ3j2YACnN/EQxPlBh0lYLzXtu0PE6LshjWI4gJsvBZRkp5Lik/AwljYjl3TSJqFl42
+	8YFJrOMH4qyQw0xRNs9V8wInZ4N5oMXU=
+X-Received: by 2002:a05:6402:ea9:b0:6ba:b1fd:6e6e with SMTP id
+ 4fb4d7f45d1cf-6bcc125d7e5mr678132a12.31.1796366668130; Thu, 03 Dec 2026
+ 22:44:28 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/14] clocksource/drivers, hotplug: Update name &
- callbacks to match their hotplug states
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
- Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
- Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
- <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Herve Codina <herve.codina@bootlin.com>,
- Chris Packham <chris.packham@alliedtelesis.co.nz>,
- Markus Stockhausen <markus.stockhausen@gmx.de>,
- Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Christian Loehle <christian.loehle@arm.com>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
- =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>,
- Etienne Carriere <etienne.carriere@linaro.org>,
- Andrew Morton <akpm@linux-foundation.org>, Zqiang
- <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
- Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_223646_538095_7D3F0C8D 
-X-CRM114-Status: GOOD (  24.67  )
-X-Spam-Score: -4.4 (----)
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org> <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 4 Dec 2026 14:44:16 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
+X-Gm-Features: Aa3M54pf2O-3uzoF9Wjy-wDBfdA0cNtFZtyGUb1z5Q0z6-5Ym2GHGbaQyAe5d1Q
+Message-ID: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 34/54] LoongArch: stop pretending LoongArch
+ supports set_direct_map APIs
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav Petkov <bp@alien8.de>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, 
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
+	Ingo Molnar <mingo@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>, 
+	Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,170 +90,115 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
-> CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
-> Conversely, the Realtek Otto timer labels
-> CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
-> 
-> Use ':online' for the ONLINE states and ':starting' for the STARTING
-> state, as documented in Documentation/core-api/cpu_hotplug.rst. This
-> makes the hotplug state names describe the actual callback execution
-> sections.
-> 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
-> 
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
-> 
-> Fixes: 3b4c33ac87d0 ("clocksource/drivers: Add EcoNet Timer HPT driver")
-> Fixes: bee33f22d7c3 ("clocksource/drivers/nxp-pit: Add NXP Automotive s32g2 / s32g3 support")
-> Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System Timer Module for the s32gx platforms")
-> Fixes: 4bdc3eaa102b ("clocksource/drivers/realtek: Add timer driver for rtl-otto platforms")
-> Fixes: 435167b4f301 ("clocksource/drivers: Add support for the Renesas RZ/N1 timers")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->   drivers/clocksource/timer-econet-en751221.c |  6 +++---
->   drivers/clocksource/timer-nxp-pit.c         |  6 +++---
->   drivers/clocksource/timer-nxp-stm.c         |  6 +++---
->   drivers/clocksource/timer-rtl-otto.c        |  2 +-
->   drivers/clocksource/timer-rzn1.c            | 10 +++++-----
->   5 files changed, 15 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocksource/timer-econet-en751221.c
-> index 1859335345b5..9faa54becba2 100644
-> --- a/drivers/clocksource/timer-econet-en751221.c
-> +++ b/drivers/clocksource/timer-econet-en751221.c
-> @@ -93,7 +93,7 @@ static int cevt_set_next_event(ulong delta, struct clock_event_device *dev)
->   	return 0;
->   }
->   
-> -static int cevt_init_cpu(uint cpu)
-> +static int cevt_cpu_online(uint cpu)
->   {
->   	struct clock_event_device *cd = &per_cpu(econet_timer_pcpu, cpu);
->   	u32 reg;
-> @@ -159,8 +159,8 @@ static int __init cevt_init(struct device_node *np)
->   	}
->   
->   	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> -			  "clockevents/econet/timer:starting",
-> -			  cevt_init_cpu, NULL);
-> +			  "clockevents/econet/timer:online",
-> +			  cevt_cpu_online, NULL);
->   	return 0;
->   
->   err_unmap_irq:
-> diff --git a/drivers/clocksource/timer-nxp-pit.c b/drivers/clocksource/timer-nxp-pit.c
-> index 2f70d1d5e21b..e446f5fe691e 100644
-> --- a/drivers/clocksource/timer-nxp-pit.c
-> +++ b/drivers/clocksource/timer-nxp-pit.c
-> @@ -240,7 +240,7 @@ static void pit_clockevent_per_cpu_exit(struct pit_timer *pit, unsigned int cpu)
->   	per_cpu(pit_timers, cpu) = NULL;
->   }
->   
-> -static int pit_clockevent_starting_cpu(unsigned int cpu)
-> +static int pit_clockevent_cpu_online(unsigned int cpu)
->   {
->   	struct pit_timer *pit = per_cpu(pit_timers, cpu);
->   	int ret;
-> @@ -326,8 +326,8 @@ static int pit_timer_init(struct device_node *np)
->   	pit_instances++;
->   
->   	if (pit_instances == max_pit_instances) {
-> -		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "PIT timer:starting",
-> -					pit_clockevent_starting_cpu, NULL);
-> +		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "PIT timer:online",
-> +					pit_clockevent_cpu_online, NULL);
->   		if (ret < 0) {
->   			pit_clockevent_per_cpu_exit(pit, pit_instances);
->   			goto out_pit_clocksource_unregister;
-> diff --git a/drivers/clocksource/timer-nxp-stm.c b/drivers/clocksource/timer-nxp-stm.c
-> index ca6c0df0e548..043c0dfec021 100644
-> --- a/drivers/clocksource/timer-nxp-stm.c
-> +++ b/drivers/clocksource/timer-nxp-stm.c
-> @@ -324,7 +324,7 @@ static int nxp_stm_clockevent_per_cpu_init(struct device *dev, struct stm_timer
->   	return 0;
->   }
->   
-> -static int nxp_stm_clockevent_starting_cpu(unsigned int cpu)
-> +static int nxp_stm_clockevent_cpu_online(unsigned int cpu)
->   {
->   	struct stm_timer *stm_timer = per_cpu(stm_timers, cpu);
->   	int ret;
-> @@ -467,8 +467,8 @@ static int nxp_stm_timer_probe(struct platform_device *pdev)
->   	 * initialization by registering the clockevents
->   	 */
->   	if (stm_instances == num_possible_cpus()) {
-> -		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "STM timer:starting",
-> -					nxp_stm_clockevent_starting_cpu, NULL);
-> +		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "STM timer:online",
-> +					nxp_stm_clockevent_cpu_online, NULL);
->   		if (ret < 0)
->   			return ret;
->   	}
-> diff --git a/drivers/clocksource/timer-rtl-otto.c b/drivers/clocksource/timer-rtl-otto.c
-> index 0d1b9a01a94c..6522f548de07 100644
-> --- a/drivers/clocksource/timer-rtl-otto.c
-> +++ b/drivers/clocksource/timer-rtl-otto.c
-> @@ -286,7 +286,7 @@ static int __init rttm_probe(struct device_node *np)
->   		pr_err(" setup of timer %d as clocksource failed", clkidx);
->   
->   	return cpuhp_setup_state(CPUHP_AP_REALTEK_TIMER_STARTING,
-> -				"timer/realtek:online",
-> +				"timer/realtek:starting",
->   				rttm_cpu_starting, NULL);
->   rollback:
->   	pr_err("timer registration failed\n");
-> diff --git a/drivers/clocksource/timer-rzn1.c b/drivers/clocksource/timer-rzn1.c
-> index 918e80ce5c62..1f6ad647c7aa 100644
-> --- a/drivers/clocksource/timer-rzn1.c
-> +++ b/drivers/clocksource/timer-rzn1.c
-> @@ -176,7 +176,7 @@ static struct clocksource rzn1_clocksource = {
->   /* Timers table where 16-bit timers will be assigned per-cpu */
->   static struct rzn1_timer *rzn1_tab_timers;
->   
-> -static int rzn1_local_timer_starting_cpu(unsigned int cpu)
-> +static int rzn1_local_timer_cpu_online(unsigned int cpu)
->   {
->   	struct rzn1_timer *timer;
->   
-> @@ -200,7 +200,7 @@ static int rzn1_local_timer_starting_cpu(unsigned int cpu)
->   	return 0;
->   }
->   
-> -static int rzn1_local_timer_dying_cpu(unsigned int cpu)
-> +static int rzn1_local_timer_cpu_offline(unsigned int cpu)
->   {
->   	struct rzn1_timer *timer;
->   
-> @@ -366,9 +366,9 @@ static int rzn1_timer_probe_first(struct platform_device *pdev,
->   	 */
->   	rzn1_tab_timers = tab_timers;
->   	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> -				"clockevents/rzn1/global_timer:starting",
-> -				rzn1_local_timer_starting_cpu,
-> -				rzn1_local_timer_dying_cpu);
-> +				"clockevents/rzn1/global_timer:online",
-> +				rzn1_local_timer_cpu_online,
-> +				rzn1_local_timer_cpu_offline);
->   	if (ret < 0)
->   		return dev_err_probe(dev, ret, "Setup CPU hotplug state failed\n");
->   
-> 
-
-Looks good to me.
-
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+SGksIE1pa2UsCgpPbiBUaHUsIE5vdiAyNiwgMjAyNiBhdCA3OjE54oCvUE0gTWlrZSBSYXBvcG9y
+dCAoTWljcm9zb2Z0KQo8cnBwdEBrZXJuZWwub3JnPiB3cm90ZToKPgo+IExvb25nQXJjaCBzZWxl
+Y3RzIEFSQ0hfSEFTX1NFVF9ESVJFQ1RfTUFQIGFuZCBpbXBsZW1lbnRzIHNldF9kaXJlY3RfbWFw
+KigpCj4gQVBJcyB0byBhbGxvdyBjb2V4aXN0ZW5jZSBvZiBoaWJlcm5hdGlvbiB3aXRoIEtGRU5D
+RSwgc2VlCj4gY29tbWl0IGYwNGRlNmQ4ZjI1MiAoIkxvb25nQXJjaDogQWRkIEFSQ0hfSEFTX1NF
+VF9ESVJFQ1RfTUFQIHN1cHBvcnQiKS4KPgo+IEhvd2V2ZXIsIExvb25nQXJjaCBkb2VzIG5vdCBo
+YXZlIHBhZ2UgdGFibGVzIGZvciBpdHMgZGlyZWN0IG1hcCB0byBiZWdpbgo+IHdpdGguIEl0IG1h
+cHMgdGhlIHBoeXNpY2FsIG1lbW9yeSB3aXRoIGEgaGFyZHdhcmUgd2luZG93LCBzbyB0aGVyZSBp
+cyBubwo+IHdheSB0byBjaGFuZ2UgdGhlIHBlcm1pc3Npb25zIG9mIGFuIGluZGl2aWR1YWwgcGFn
+ZSB0aGVyZS4KPgo+IFByb3RlY3Rpb24gb2YgS0ZFTkNFIHBhZ2VzIGlzIGhhbmRsZWQgb3V0c2lk
+ZSB0aGUgZGlyZWN0IG1hcDogdGhleSBhcmUKPiBtYXBwZWQgaW4gdGhlIGRlZGljYXRlZCBhZGRy
+ZXNzIHNwYWNlIGFyZWEgYW5kIHRoZWlyIHZpcnR1YWwgYWRkcmVzcyBpcwo+IGV4cGxpY2l0bHkg
+c2V0IHdpdGggc2V0X3BhZ2VfYWRkcmVzcygpIHRvIGtlZXAgcGFnZV9hZGRyZXNzKCkgd29ya2lu
+ZyBmb3IKPiB0aG9zZSBwYWdlcy4KPgo+IFNlbGVjdGluZyBBUkNIX0hBU19TRVRfRElSRUNUX01B
+UCBlbmFibGVzIHNlY3JldG1lbSBvbiBMb29uZ0FyY2gsIGFsdGhvdWdoCj4gd2l0aG91dCB0aGUg
+YWN0dWFsIGFiaWxpdHkgdG8gbW9kaWZ5IHRoZSBkaXJlY3QgbWFwLCBzZWNyZXRtZW0gYmVjb21l
+cyBhCj4gbGltaXRlZCBtZW1mZCBhbmQgZG9lcyBub3QgcHJvdmlkZSB0aGUgc2VjdXJpdHkgaXQg
+cHJvbWlzZXMuCj4KPiBBZnRlciB0aGUgcmV3b3JrIG9mIHRoZSB0ZW1wb3JhcnkgbWFwcGluZ3Mg
+aW4gdGhlIGhpYmVybmF0aW9uIGNvZGUgWzFdLAo+IHRoZXJlIGlzIG5vIG5lZWQgZm9yIExvb25n
+QXJjaCB0byBwcmV0ZW5kIGl0IHN1cHBvcnRzIGRpcmVjdCBtYXAKPiBvcGVyYXRpb25zLgo+Cj4g
+UmVtb3ZlIHRoZSBzZXRfZGlyZWN0X21hcCooKSBpbXBsZW1lbnRhdGlvbiBhbmQgc3RvcCBlbmFi
+bGluZwo+IEFSQ0hfSEFTX1NFVF9ESVJFQ1RfTUFQLgpJIHdhbnQgdG8ga2VlcCBpdC4KClllcywg
+Zm9yIG5vdyBMb29uZ0FyY2ggZG9lcyBub3QgaGF2ZSBwYWdlIHRhYmxlcyBmb3IgaXRzIGRpcmVj
+dCBtYXAuClRoZSBtYWpvciByZWFzb24gaXMgUEFMRU4gYW5kIFZBTEVOIGFyZSBib3RoIDQ4LCB3
+aGljaCBtZWFucyB0aGUKdmlydHVhbCBhZGRyZXNzIHNwYWNlIGNhbm5vdCBjb3ZlciBhbGwgcGh5
+c2ljYWwgbWVtb3J5IGluIGl0cyBkaXJlY3QKbWFwIGFuZCBoYXZlIGEgdm1hbGxvYyBzcGFjZSBh
+dCB0aGUgc2FtZSB0aW1lICh1bmxlc3MgZW5hYmxlIEhJR0hNRU0KZm9yIDY0Yml0LCBidXQgdGhh
+dCBpcyBhIGRpc2FzdGVyKS4KClRoaW5ncyB3aWxsIGNoYW5nZSwgbmV3IGdlbmVyYXRpb25zIG9m
+IG91ciBwcm9jZXNzb3Igd2lsbCBzdXBwb3J0IFZBNTIKb3IgVkE1NiwgdGhlbiB3ZSBjYW4gbW92
+ZSB0aGUgZGlyZWN0IG1hcCB0byB0aGUgcGFnZSB0YWJsZSBtYXBwZWQKYXJlYS4KCkN1cnJlbnQg
+c2V0X2RpcmVjdF9tYXBfKiBBUEkgbmVlZG4ndCBjaGFuZ2UsIGluIGZ1dHVyZSB0aGUgZGlyZWN0
+IG1hcAp3aWxsIGJlIGFib3ZlIHZtX21hcF9iYXNlLgoKCkh1YWNhaQoKPgo+IFJlbW92aW5nIHN1
+cHBvcnQgZm9yIEFSQ0hfSEFTX1NFVF9ESVJFQ1RfTUFQIGVmZmVjdGl2ZWx5IGRpc2FibGVzCj4g
+c2VjcmV0bWVtLCBhbmQgbWVtZmRfc2VjcmV0KCkgcmV0dXJucyAtRU5PU1lTIG9uIExvb25nQXJj
+aC4KPgo+IFsxXSBodHRwczovL2xvcmUua2VybmVsLm9yZy9hbGwvMjAyNjA5MTctaGliZXJuYXRp
+b24tdjEtNC03ZjdkZmFlM2RiZTBAa2VybmVsLm9yZwo+Cj4gU2lnbmVkLW9mZi1ieTogTWlrZSBS
+YXBvcG9ydCAoTWljcm9zb2Z0KSA8cnBwdEBrZXJuZWwub3JnPgo+IC0tLQo+ICBhcmNoL2xvb25n
+YXJjaC9LY29uZmlnICAgICAgICAgICAgICAgICAgfCAgMSAtCj4gIGFyY2gvbG9vbmdhcmNoL2lu
+Y2x1ZGUvYXNtL3NldF9tZW1vcnkuaCB8ICA0IC0tLQo+ICBhcmNoL2xvb25nYXJjaC9tbS9wYWdl
+YXR0ci5jICAgICAgICAgICAgfCA2MCAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0K
+PiAgMyBmaWxlcyBjaGFuZ2VkLCA2NSBkZWxldGlvbnMoLSkKPgo+IGRpZmYgLS1naXQgYS9hcmNo
+L2xvb25nYXJjaC9LY29uZmlnIGIvYXJjaC9sb29uZ2FyY2gvS2NvbmZpZwo+IGluZGV4IGI1ZWQ0
+ODgxZDNjMC4uYmFkNjk5ZTI4NDdmIDEwMDY0NAo+IC0tLSBhL2FyY2gvbG9vbmdhcmNoL0tjb25m
+aWcKPiArKysgYi9hcmNoL2xvb25nYXJjaC9LY29uZmlnCj4gQEAgLTI3LDcgKzI3LDYgQEAgY29u
+ZmlnIExPT05HQVJDSAo+ICAgICAgICAgc2VsZWN0IEFSQ0hfSEFTX1BSRUVNUFRfTEFaWQo+ICAg
+ICAgICAgc2VsZWN0IEFSQ0hfSEFTX1BURV9TUEVDSUFMIGlmIDY0QklUCj4gICAgICAgICBzZWxl
+Y3QgQVJDSF9IQVNfU0VUX01FTU9SWQo+IC0gICAgICAgc2VsZWN0IEFSQ0hfSEFTX1NFVF9ESVJF
+Q1RfTUFQCj4gICAgICAgICBzZWxlY3QgQVJDSF9IQVNfVElDS19CUk9BRENBU1QgaWYgR0VORVJJ
+Q19DTE9DS0VWRU5UU19CUk9BRENBU1QKPiAgICAgICAgIHNlbGVjdCBBUkNIX0hBU19VQlNBTgo+
+ICAgICAgICAgc2VsZWN0IEFSQ0hfSEFTX1ZEU09fQVJDSF9EQVRBCj4gZGlmZiAtLWdpdCBhL2Fy
+Y2gvbG9vbmdhcmNoL2luY2x1ZGUvYXNtL3NldF9tZW1vcnkuaCBiL2FyY2gvbG9vbmdhcmNoL2lu
+Y2x1ZGUvYXNtL3NldF9tZW1vcnkuaAo+IGluZGV4IDRiYjAxMTcyZmJjMi4uNjRjN2Y5NDJlOGVj
+IDEwMDY0NAo+IC0tLSBhL2FyY2gvbG9vbmdhcmNoL2luY2x1ZGUvYXNtL3NldF9tZW1vcnkuaAo+
+ICsrKyBiL2FyY2gvbG9vbmdhcmNoL2luY2x1ZGUvYXNtL3NldF9tZW1vcnkuaAo+IEBAIC0xNCw4
+ICsxNCw0IEBAIGludCBzZXRfbWVtb3J5X254KHVuc2lnbmVkIGxvbmcgYWRkciwgaW50IG51bXBh
+Z2VzKTsKPiAgaW50IHNldF9tZW1vcnlfcm8odW5zaWduZWQgbG9uZyBhZGRyLCBpbnQgbnVtcGFn
+ZXMpOwo+ICBpbnQgc2V0X21lbW9yeV9ydyh1bnNpZ25lZCBsb25nIGFkZHIsIGludCBudW1wYWdl
+cyk7Cj4KPiAtYm9vbCBrZXJuZWxfcGFnZV9wcmVzZW50KHN0cnVjdCBwYWdlICpwYWdlKTsKPiAt
+aW50IHNldF9kaXJlY3RfbWFwX2RlZmF1bHRfbm9mbHVzaChzdHJ1Y3QgcGFnZSAqcGFnZSwgdW5z
+aWduZWQgaW50IG5yKTsKPiAtaW50IHNldF9kaXJlY3RfbWFwX2ludmFsaWRfbm9mbHVzaChzdHJ1
+Y3QgcGFnZSAqcGFnZSwgdW5zaWduZWQgaW50IG5yKTsKPiAtCj4gICNlbmRpZiAvKiBfQVNNX0xP
+T05HQVJDSF9TRVRfTUVNT1JZX0ggKi8KPiBkaWZmIC0tZ2l0IGEvYXJjaC9sb29uZ2FyY2gvbW0v
+cGFnZWF0dHIuYyBiL2FyY2gvbG9vbmdhcmNoL21tL3BhZ2VhdHRyLmMKPiBpbmRleCBhNzI4ZGI0
+MGY5ZTAuLjcyODMwNTlkNmUxZiAxMDA2NDQKPiAtLS0gYS9hcmNoL2xvb25nYXJjaC9tbS9wYWdl
+YXR0ci5jCj4gKysrIGIvYXJjaC9sb29uZ2FyY2gvbW0vcGFnZWF0dHIuYwo+IEBAIC0xNTYsNjMg
+KzE1NiwzIEBAIGludCBzZXRfbWVtb3J5X3J3KHVuc2lnbmVkIGxvbmcgYWRkciwgaW50IG51bXBh
+Z2VzKQo+Cj4gICAgICAgICByZXR1cm4gX19zZXRfbWVtb3J5KGFkZHIsIG51bXBhZ2VzLCBfX3Bn
+cHJvdChfUEFHRV9XUklURSB8IF9QQUdFX0RJUlRZKSwgX19wZ3Byb3QoMCkpOwo+ICB9Cj4gLQo+
+IC1ib29sIGtlcm5lbF9wYWdlX3ByZXNlbnQoc3RydWN0IHBhZ2UgKnBhZ2UpCj4gLXsKPiAtICAg
+ICAgIHBnZF90ICpwZ2Q7Cj4gLSAgICAgICBwNGRfdCAqcDRkOwo+IC0gICAgICAgcHVkX3QgKnB1
+ZDsKPiAtICAgICAgIHBtZF90ICpwbWQ7Cj4gLSAgICAgICBwdGVfdCAqcHRlOwo+IC0gICAgICAg
+dW5zaWduZWQgbG9uZyBhZGRyID0gKHVuc2lnbmVkIGxvbmcpcGFnZV9hZGRyZXNzKHBhZ2UpOwo+
+IC0KPiAtICAgICAgIGlmIChhZGRyIDwgdm1fbWFwX2Jhc2UpCj4gLSAgICAgICAgICAgICAgIHJl
+dHVybiB0cnVlOwo+IC0KPiAtICAgICAgIHBnZCA9IHBnZF9vZmZzZXRfayhhZGRyKTsKPiAtICAg
+ICAgIGlmIChwZ2Rfbm9uZShwZ2RwX2dldChwZ2QpKSkKPiAtICAgICAgICAgICAgICAgcmV0dXJu
+IGZhbHNlOwo+IC0gICAgICAgaWYgKHBnZF9sZWFmKHBnZHBfZ2V0KHBnZCkpKQo+IC0gICAgICAg
+ICAgICAgICByZXR1cm4gdHJ1ZTsKPiAtCj4gLSAgICAgICBwNGQgPSBwNGRfb2Zmc2V0KHBnZCwg
+YWRkcik7Cj4gLSAgICAgICBpZiAocDRkX25vbmUocDRkcF9nZXQocDRkKSkpCj4gLSAgICAgICAg
+ICAgICAgIHJldHVybiBmYWxzZTsKPiAtICAgICAgIGlmIChwNGRfbGVhZihwNGRwX2dldChwNGQp
+KSkKPiAtICAgICAgICAgICAgICAgcmV0dXJuIHRydWU7Cj4gLQo+IC0gICAgICAgcHVkID0gcHVk
+X29mZnNldChwNGQsIGFkZHIpOwo+IC0gICAgICAgaWYgKHB1ZF9ub25lKHB1ZHBfZ2V0KHB1ZCkp
+KQo+IC0gICAgICAgICAgICAgICByZXR1cm4gZmFsc2U7Cj4gLSAgICAgICBpZiAocHVkX2xlYWYo
+cHVkcF9nZXQocHVkKSkpCj4gLSAgICAgICAgICAgICAgIHJldHVybiB0cnVlOwo+IC0KPiAtICAg
+ICAgIHBtZCA9IHBtZF9vZmZzZXQocHVkLCBhZGRyKTsKPiAtICAgICAgIGlmIChwbWRfbm9uZShw
+bWRwX2dldChwbWQpKSkKPiAtICAgICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwo+IC0gICAgICAg
+aWYgKHBtZF9sZWFmKHBtZHBfZ2V0KHBtZCkpKQo+IC0gICAgICAgICAgICAgICByZXR1cm4gdHJ1
+ZTsKPiAtCj4gLSAgICAgICBwdGUgPSBwdGVfb2Zmc2V0X2tlcm5lbChwbWQsIGFkZHIpOwo+IC0g
+ICAgICAgcmV0dXJuIHB0ZV9wcmVzZW50KHB0ZXBfZ2V0KHB0ZSkpOwo+IC19Cj4gLQo+IC1pbnQg
+c2V0X2RpcmVjdF9tYXBfZGVmYXVsdF9ub2ZsdXNoKHN0cnVjdCBwYWdlICpwYWdlLCB1bnNpZ25l
+ZCBpbnQgbnIpCj4gLXsKPiAtICAgICAgIHVuc2lnbmVkIGxvbmcgYWRkciA9ICh1bnNpZ25lZCBs
+b25nKXBhZ2VfYWRkcmVzcyhwYWdlKTsKPiAtCj4gLSAgICAgICBpZiAoYWRkciA8IHZtX21hcF9i
+YXNlKQo+IC0gICAgICAgICAgICAgICByZXR1cm4gMDsKPiAtCj4gLSAgICAgICByZXR1cm4gX19z
+ZXRfbWVtb3J5KGFkZHIsIG5yLCBQQUdFX0tFUk5FTCwgX19wZ3Byb3QoMCkpOwo+IC19Cj4gLQo+
+IC1pbnQgc2V0X2RpcmVjdF9tYXBfaW52YWxpZF9ub2ZsdXNoKHN0cnVjdCBwYWdlICpwYWdlLCB1
+bnNpZ25lZCBpbnQgbnIpCj4gLXsKPiAtICAgICAgIHVuc2lnbmVkIGxvbmcgYWRkciA9ICh1bnNp
+Z25lZCBsb25nKXBhZ2VfYWRkcmVzcyhwYWdlKTsKPiAtCj4gLSAgICAgICBpZiAoYWRkciA8IHZt
+X21hcF9iYXNlKQo+IC0gICAgICAgICAgICAgICByZXR1cm4gMDsKPiAtCj4gLSAgICAgICByZXR1
+cm4gX19zZXRfbWVtb3J5KGFkZHIsIG5yLCBfX3BncHJvdCgwKSwgX19wZ3Byb3QoX1BBR0VfUFJF
+U0VOVCB8IF9QQUdFX1ZBTElEKSk7Cj4gLX0KPgo+IC0tCj4gMi41My4wCj4KCl9fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcg
+bGlzdApsaW51eC1yaXNjdkBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRl
+YWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcmlzY3YK
