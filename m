@@ -2,112 +2,133 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A267606A689
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 11:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A99606A322
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 11:53:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yv3sinEu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BlR9e/8h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ONtUIuGc;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=W5WRcp+R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:References:In-Reply-To:
+	CC:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w4p0jWP0FMCnAq10XQ8bd+dc2R1FFbr6iMnozHRP2pg=; b=yv3sinEugzWyMIrpDQoTxP6Dzf
-	dTju9cTrqZmbhDlau1ZsV+ZbcBfi0fr/wYfJ0aB4DQmnrBJp5FhAHHGOHtQ7PBnROibLDEvurjIA8
-	EN9wwCLWVyH5RW6a1/34GQyCuB6CQS04vDMtOeQAwJSw7AWzA159DD286xM0Vthge6T7IbPzJoMby
-	LiS/VWyWltFVEAfnTb7um4qfgU4YG2erQIG8r1XpcKTAL58kMx4Im3uQVQz/MPDOnFTHLR5IH5L3E
-	X7ejy5lWDPF35rjO/6Ov/Z++LfmLKhWVwgd9QzUaPNFVCn/0wG9dcW2ESUPwznfI0JcjfXmKAkRqA
-	rg+NhOnQ==;
+	bh=4Js4+I3USPGsh0k3gF4bCI9yNIioqZmJ4CQQ+Xbveas=; b=ONtUIuGcZVl1Cjp8Zt1d2cF/Md
+	K//8UsxwHvC9Y8W9RfHP8ujZ+awkvjH52L/9mTszHhXh/VAwkvOOJ6jDF7ESkLQJLQFvCmkMFtRuI
+	Wlt0rRbg4W6Qu0yVZLWPwM+QGkNtHD2nCksFLpiuMGMKi7aOrAdjGlcuVFH5/zw5loMlUyno9eTNl
+	ao1YftQEV2gf2fJQ2b1dRsMu4AWh1z3xGKrdVRHAppAgvzcsZyCvTHr0E+WLyfUIKGrcpgmTtzA7o
+	aUKlAWAm2JMdv7Sx1m/vn+so6EQ1h7nCf7JKJvXS9gZdjMi0f9PuMVe2QnhD03sYq7fcO94HoB1Ek
+	iGK1BB9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRJR-00000000845-2ukU;
-	Fri, 04 Dec 2026 11:18:49 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xZRqs-00000000BEy-3RDr;
+	Fri, 04 Dec 2026 11:53:24 +0000
+Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRJP-0000000083N-05NF
+	id 1xZRnM-00000000AlR-0L1H
 	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 11:18:48 +0000
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BI7R73557193;
-	Fri, 4 Dec 2026 11:18:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=4ZqH9NU5ewX
-	gKuHOznZRxWUpur4LGRDeC64ltPOv9ds=; b=BlR9e/8hheAUxj9xsRsHg2n/wfu
-	8kP8edApZ/me7aTSK80fHDaKLh6XgNUW2OPwSWZWazxDzlzMQT5nFFIvB/MuZ3ms
-	J6z+YIGGICYFvvji7CYYnciuo7J/hcbbEW2tezf3SzYDKJ8C3W+K/s4DxL1Q0ouW
-	+b+37rxfRkSxzPO8CudR5+gHlsPjOnxV/LPx44D/139rhiox66yoXhYCzeJXm8iI
-	XOkyklEAgfy33w0UBB6c0e/gKyemmz5g7rj+BE6BUxxr73n57Z2+LLyu1YJLfq44
-	x5ab8R+VQPRU+0fpjazPjncXY+aJ/LNjuaC8C+8AWVx+dvrHWV/cJO1mgzA==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7s132c-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:18:30 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BFGu01939407;
-	Fri, 4 Dec 2026 11:15:16 GMT
-Received: from hu-devc-blr-u24-a.qualcomm.com (hu-anuppate-blr.qualcomm.com [10.131.36.165])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B4BFG9P1939385
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:15:16 +0000 (GMT)
-Received: by hu-devc-blr-u24-a.qualcomm.com (Postfix, from userid 486687)
-	id 4F197249E2; Fri,  4 Dec 2026 16:45:16 +0530 (+0530)
-From: Anup Patel <anup.patel@oss.qualcomm.com>
-To: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
-        Rahul Pathak <rahul@summations.net>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-        Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Sunil V L <sunilvl@oss.qualcomm.com>,
-        Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>,
-        Atish Patra <atish.patra@linux.dev>, Anup Patel <anup@brainfault.org>,
-        Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
-        linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-        linux-clk@vger.kernel.org, Anup Patel <anup.patel@oss.qualcomm.com>
-Subject: [PATCH v3 4/5] mailbox: document direct synchronous transmit
-Date: Fri,  4 Dec 2026 16:45:03 +0530
-Message-ID: <20261204111504.3362889-5-anup.patel@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com>
-References: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com>
+	Fri, 04 Dec 2026 11:50:04 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=srOLKD7OWi2tdCWmh+ZXBOpwtcQLrNyhsUJfxjF+n1r9TOqG7myyNffPc+PMbxGM1lfpGlWVJejy8dbbiChwxc3OcK77V41HwcQpwA4Tt+hdBkWqdBYndw5EhQs2LwOS4tuHxoVfvsLgJa6Jc7f4qWTTQ40nHHpNVKBgEVPkwkGJGwbbcrw8vlQAma5IaczlWW2N3sh4op/mB0QLgbWNekNIXTk6txtsUcSK1w1o/SiNKfFHaL5LTJv24fCgxxZVK5IawDp09SwTF+pv0ngu6ORKGwmtWs/pCOZUrgpDYrZA58GgSxwLHR3+kVXwKhsB1wvbi3S1BqF49D9O4nzqOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/uXFojO+u5UbMhs3WIsN08PtVOig9jbKfzmPRMQqk0E=;
+ b=rfMRyUWnJN8T47I+WCRA4Wb4sMQrrwkFe6yg5ga/8Ge4Ttyc33t73jZVcLvcIZcosMkL6jn+ZCGH2lmb4yKwm01hwKG1bZg8MbU1qtayBCwuCFQSbBoaNvkNwfXde65fce4OtSb5FULYCCPWX/SKmfBgJA7c4ZiSErNhEQcEo7QfopvY1Zb3jek0iTVDW9+93TbH4SLiWi4a6L1NmIsdk3bnE2VmdrNyK0YOSdo71TQjD6W9kzryIbdYtLprUgaNcMGXvOuTobfsMPgshbDqW15VH7ZOk4SUnreepx+L7U5ipv91PDYzoozu7Nap4D4498DglJy4Pc8yvI/QkTDkLw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 195.60.68.100) smtp.rcpttodomain=dabbelt.com smtp.mailfrom=axis.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/uXFojO+u5UbMhs3WIsN08PtVOig9jbKfzmPRMQqk0E=;
+ b=W5WRcp+RwhdIPHQ+iOZvIYyH4UPlfn/7w8swc4fEri7G5HLfsteDSAgeEF+M2PErw5Au6XKBnlH8T7MW8QVNTzJRqmRavuRcVX6QYtmTyP2gocV2qQQoIB9uqShm6etR9fK/0UEDQfoa4RrR8JheUpdUjtjisp5Ubd7NWQe/lWo=
+Received: from MI2PEPF0000169F.ITAP293.PROD.OUTLOOK.COM (2603:10a6:298:1::4f3)
+ by PA4PR02MB10355.eurprd02.prod.outlook.com (2603:10a6:102:270::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 11:48:36 +0000
+Received: from MI3PEPF0000847D.eurprd02.prod.outlook.com (2603:10a6:298:1::64)
+ by MI2PEPF0000169F.outlook.office365.com (2603:10a6:298:1::4f3) with
+ Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id
+ 15.21.688.13 via Frontend Transport; Fri, 4 Dec 2026 11:48:35 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=axis.com;
+Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
+ 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
+ client-ip=195.60.68.100; helo=mail.axis.com; pr=C
+Received: from mail.axis.com (195.60.68.100) by
+ MI3PEPF0000847D.mail.protection.outlook.com (10.167.240.164) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 11:48:35 +0000
+Received: from se-mail11w.axis.com (10.20.40.11) by se-mail11w.axis.com
+ (10.20.40.11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Fri, 4 Dec
+ 2026 12:48:35 +0100
+Received: from se-intmail02x.se.axis.com (10.4.0.28) by se-mail11w.axis.com
+ (10.20.40.11) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Fri, 4 Dec 2026 12:48:35 +0100
+Received: from pc66231-2602.sto.se.axis.com (pc66231-2602.sto.se.axis.com [10.133.4.42])
+	by se-intmail02x.se.axis.com (Postfix) with ESMTP id 31198CB5;
+	Fri,  4 Dec 2026 12:48:35 +0100 (CET)
+Received: by pc66231-2602.sto.se.axis.com (Postfix, from userid 21940)
+	id 20309305D587; Fri,  4 Dec 2026 12:48:35 +0100 (CET)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfXyVotnaObj997
- t7iW7HY58Nh+fxH/WI/ck5GN57CvRKLC/l8Dz3EuUHZ2XsqtVnI34i7GGCfEUoxojo7hnh5Ds4G
- 6zDFtsPf5mH1CXnTTjj1HIv/qOUwAxmXBkHuLq2SNFo29hZGZcJWvOqKYrWqBlmCNHs/CDGag/0
- MVHMJ4AZPXi2ZeGmKF3pL1Mawd0UuSmzvKiuJiZBOVOGZX0o501a0SRvH7wFQEH/InGu98FdNM4
- Raw7qg2n+p4XOXc1p7f4rk3ftzbpqWPDeGR0qDyhdHUyefMyR7b2IImK9OeThbw/C61jrE9cusx
- jEYW624TJUBE8Pqu7/Y0EjAQ/9EG/SDPZBcVT6HWMAfw8iDClwp8RoMkrR/OnP6P6Gwo6hFHaoX
- J5Jj529LHu3c+iBR+oUcfAMZwsjJzuEjFx+6ApzdXfFpdJha9nMKd+WK6E1Hav2nJjA+kSPdhqa
- tRoY5guhXdox12Th5fA==
-X-Proofpoint-ORIG-GUID: eT0ZFOQNpvkW0dwb8actrmbOxLVMXzRd
-X-Proofpoint-GUID: eT0ZFOQNpvkW0dwb8actrmbOxLVMXzRd
-X-Authority-Analysis: v=2.4 cv=AOKPfg2Y c=1 sm=1 tr=0 ts=6b12a186 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8
- a=ptEufTgBBeyebgs3zHwA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX7/sdICPbDABm
- ha5faVL90UGqhndJDiUcLtjPBpSlOPXU5Sp5rNFmiLyXPHMJRjHTc68XUZZ73x+5TfwaepUqH5x
- T/6L71qrbt5fo+r809h8C8pLy/ooUcY=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 malwarescore=0 phishscore=0 bulkscore=0
- suspectscore=0 priorityscore=1501 spamscore=0 adultscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040044
+Subject: Re: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
+From: Kanak Shilledar <kanak.shilledar@axis.com>
+To: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz
+	<luiz.dentz@gmail.com>, Drew Fustini <fustini@kernel.org>, Guo Ren
+	<guoren@kernel.org>, Fu Wei <wefu@redhat.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+CC: Thomas Gerner <thomas.gerner@muenchen-mail.de>, Conor Dooley
+	<conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
+	<palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
+	<alex@ghiti.fr>, Kanak Shilledar <kanak@shilledar.org>,
+	<linux-bluetooth@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-riscv@lists.infradead.org>, <devicetree@vger.kernel.org>
+In-Reply-To: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
+References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
+Date: Fri, 4 Dec 2026 12:48:31 +0100
+Message-ID: <179638491107.2002479.10656875846310974361.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=594;
+ i=kanak.shilledar@axis.com; h=from:subject:message-id;
+ bh=Vb9UMvqCr9KjbGpYRPTOVF5Ldoo+etF2xT9KZOp8Ggw=;
+ b=owGbwMvMwCV2JPnG7+2HZqUznlZLYsgWWjFp9v47DD3TWjsnPO6777fwQOeNg73OK74fa3uUw
+ +rExKDT11HKwiDGxSArpshyzmh79P7kf7pzpJ0uwcxhZQIZwsDFKQAT8VrKyLDtnmFaf+a33U9s
+ /x9TOm3wac/nRR4LZLJOqwnG3LwwtcOX4X+NV/Jfp6s6Fy/ozrpvIsDc+NniReGFi3pie9v7LXf
+ 6rmIAAA==
+X-Developer-Key: i=kanak.shilledar@axis.com; a=openpgp;
+ fpr=CDB0F1C8EAD5B522C7B3A77928221FF065DB55F9
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PEPF0000847D:EE_|PA4PR02MB10355:EE_
+X-MS-Office365-Filtering-Correlation-Id: a08b5455-15bf-4e63-f947-08df51fc877f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|36860700016|23010399003|376014|1800799024|82310400026|261028144727099003|56012099006|261022105027099003|10067099003|261026140227099003|261022075727099003|22082099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info: 9Cq1Xpp/fDUtSVmEih8HJtQVJd54K5bSM58YoqL9OR3AAasoQfF0tbXBKPOHS2oTk4NcWzgT04u+FfN/mZgYubEb+8LCpbl1IRkKw1XKc0j369GTD+8Jk/Gn6yC1HXqZkbHzsZzKtUmDw+E224zXBzs7tztCs0yZ1ORtj0vgWPvq1UDnWzjZHKc0e7PSU3YeKbbD4TWpUSRk6XBF6LeYEgXZ7gIxm2RlFIT+q2ukDNrk4qK1bC5xM1cdWmkEN4IloDmc0/Bg8UAjhakj1R14bmpyK5BsYz90G6nTyAtggcCYiVb/bEwRMhmF4+VfxbJUEYF2HP/85Nm7BWNdrgYWrlIGHiz7hjlqnzAyiXZO5NfYZBk7kIQetL5cH4GJ06cziGvUDCLM7/C2KtzyOYnxCiGhNLeGeoOJPKmpe5PRk1L0gpp/hPa2+UEhcKNVqhyyOdGPPljXcOtcA6Ca1jasFnkpfHjjjYn0LM3w33gQWMEMK8sk9SgLBJDM4DTpo3Fwn4SQKo+eFWlK38Z+nhfcwvyTgT+AsRpTUlprIlr+gInOqlEboCgX6u3hR1YlJ0okN6PLY+d26cTp9rbDkz5FaVVDhGnEMc2flOlije4GpRm/VIY+LKySFYe9pq7Blw0vx0cfl2rHHhmD8tL6HV7ljxSERKVceOHTFJHp8q8eV6XP9hwvV4CZyLraAPRrvl/zLfunAzaJwa+1XLAx88x3vA==
+X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(36860700016)(23010399003)(376014)(1800799024)(82310400026)(261028144727099003)(56012099006)(261022105027099003)(10067099003)(261026140227099003)(261022075727099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: ijkkFDrbf7TWZVMnGSq71/R48jY1soNoFzNlSJHvVVUge4np7YDLZdYpCmJrc8VT0G94Xq0zrMVtdmLhfxqepfAZhYwf59kORiGmXPasYMfcj19c87DqPQprIOLBLItlK13KMM60xMk4PWAV+0DK/SI3MV9kuwawmX4eTjfYF3xyYDSwJYOK62L/C8i6ExG9nv4HOP0HVPyWFHB/4JysoHqLF38lQS2qHdwsQ6OL9e3SXheCRTOhLEws7KlzKccmEmj8GMMoR3VcWdHrJXDTr5uzeqjJztkh/07WWiLlkjwVYCkBlWQAB/1b2nD9lr0O472eJwZJtP/8oGyTQ4PMcIhcqz4q3KTLskdRjzVEYX/8hQ0JMDQgkooG2Rdf7rnX+fgq5/sM4l2/kdpqFk/s3ezJkwfMe6JeHAdYyf09WnvBU2cFTjF7Qc4WJjyRucw7
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:48:35.6182
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a08b5455-15bf-4e63-f947-08df51fc877f
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
+X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF0000847D.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR02MB10355
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_031847_216976_53EEC34D 
-X-CRM114-Status: GOOD (  29.27  )
-X-Spam-Score: -2.7 (--)
+X-CRM114-CacheID: sfid-20261204_034954_849282_A2C8EB30 
+X-CRM114-Status: UNSURE (   9.41  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,438 +141,28 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jassi Brar <jassisinghbrar@gmail.com>
+On Mon, 30 Nov 2026 16:20:49 +0100, Thomas Gerner <thomas.gerner@muenchen-mail.de> wrote:
+> Enable bluetooth on BeagleV-Ahead
+> 
+> The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
+> and bluetooth. Wifi is already enabled for this board. The bluetooth
+> module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
+> interface is currently not used because of missing I2S drivers for the
+> SOC and may be added with a later patch.
+> 
+> [...]
 
-Document the three transmit models supported by the mailbox
-framework: non-blocking queued, blocking queued, and direct
-synchronous.
+Tested-by: Kanak Shilledar <kanak.shilledar@axis.com>
 
-Describe the controller-side capability advertisement and
-operation contracts, including atomic versus sleepable
-operations, per-CPU and controller-wide resource protection,
-registration validation, and the client-side context,
-lifetime, and free/unbind rules.  Add the normative interaction
-table for the queued APIs on a direct channel and examples for
-atomic-safe and per-CPU controllers.
-
-Co-developed-by: Anup Patel <anup.patel@oss.qualcomm.com>
-Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
-Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>
----
- Documentation/driver-api/mailbox.rst | 346 +++++++++++++++++++++++++--
- 1 file changed, 325 insertions(+), 21 deletions(-)
-
-diff --git a/Documentation/driver-api/mailbox.rst b/Documentation/driver-api/mailbox.rst
-index d46c60bd5df6..bbb800d88428 100644
---- a/Documentation/driver-api/mailbox.rst
-+++ b/Documentation/driver-api/mailbox.rst
-@@ -20,14 +20,28 @@ ever deal at client's protocol level.
- Some of the choices made during implementation are the result of this
- peculiarity of this "common" framework.
- 
-+The framework supports three transmit models:
-+
-+* non-blocking queued: ``mbox_send_message()`` returns a queue token and
-+  completion is reported later through ``tx_done``;
-+* blocking queued: ``tx_block`` is set and the caller waits on the
-+  channel completion;
-+* direct synchronous: the controller completes the transfer in the
-+  caller's context and the client receives the per-call result directly.
-+
-+The first two models share the per-channel queue and TX-done state
-+machine.  The direct model is opt-in per channel and bypasses that state
-+machine entirely.
- 
- 
- Controller Driver (See include/linux/mailbox_controller.h)
- ==========================================================
- 
--
- Allocate mbox_controller and the array of mbox_chan.
--Populate mbox_chan_ops, except flush() and peek_data() all are mandatory.
-+Populate mbox_chan_ops.  ``send_data`` is mandatory for queued channels;
-+``flush``, ``startup``, ``shutdown``, ``last_tx_done``, and ``peek_data``
-+are optional depending on the controller's capabilities and the selected
-+TX-done method.
- The controller driver might know a message has been consumed
- by the remote by getting an IRQ or polling some hardware flag
- or it can never know (the client knows by way of the protocol).
-@@ -35,14 +49,197 @@ The method in order of preference is IRQ -> Poll -> None, which
- the controller driver should set via 'txdone_irq' or 'txdone_poll'
- or neither.
- 
-+Queued transmit
-+---------------
-+
-+``send_data()`` is called by ``msg_submit()`` with ``chan->lock`` held and
-+local IRQs disabled.  It must not sleep.  It should return 0 if the message
-+was accepted, or a negative errno (for example ``-EBUSY``) if it could not
-+be accepted.  Completion is reported later with ``mbox_chan_txdone()``
-+(IRQ mode) or by the polling timer calling ``last_tx_done()``.  A client
-+using the ``knows_txdone`` retrofit calls ``mbox_client_txdone()`` itself.
-+
-+The queue and TX-done state machine assume a single outstanding request
-+per channel.  All senders on a queued channel are therefore serialized by
-+the framework, and ``tx_block`` callers must serialize themselves.
-+
-+Direct synchronous transmit
-+---------------------------
-+
-+Some controllers complete a transfer synchronously in the calling context
-+and can return the result immediately.  Such a controller may advertise a
-+direct channel by setting ``struct mbox_chan.sync_caps`` before calling
-+``mbox_controller_register()``:
-+
-+.. code-block:: c
-+
-+    #define MBOX_CHAN_CAP_SYNC_ATOMIC	BIT(0)
-+    #define MBOX_CHAN_CAP_SYNC_SLEEPABLE	BIT(1)
-+
-+A channel with either bit set is a *direct channel*.  ``sync_caps`` is
-+immutable after registration; zero means the channel keeps the existing
-+queued behavior.  Controllers must therefore initialize it to zero for
-+queued channels; ``kzalloc()`` and static storage already do so.
-+
-+The controller implements one or both of these operations:
-+
-+.. code-block:: c
-+
-+    int (*send_data_sync)(struct mbox_chan *chan, void *data);
-+    int (*send_data_sync_sleepable)(struct mbox_chan *chan, void *data);
-+
-+``send_data_sync()``
-+    Atomic-safe direct transmit.  It must not sleep, must complete the
-+    transfer (or return a per-call error) before returning, and must not
-+    use a later TX-done interrupt, polling timer, or ``mbox_chan_txdone()``.
-+    It must not call the txdone APIs or any client callback recursively.
-+    It must not retain ``data`` after returning.
-+
-+``send_data_sync_sleepable()``
-+    Sleepable direct transmit.  It has the same per-call, no-retained-buffer
-+    contract but may use mutexes, completions, sleeping bus access, and other
-+    sleepable primitives.  It must only be called from sleepable context.
-+
-+Both operations are called in the client's context with no framework lock
-+held and with the caller's IRQ and preemption state.  The framework calls
-+the operation exactly once per client call and returns its result to that
-+same caller.
-+
-+A controller that implements a direct operation but does not set the
-+matching capability bit is valid; the operation is then simply unused.
-+Registration rejects unknown capability bits, a capability bit without the
-+matching operation, and a queued channel without ``send_data``.
-+
-+Concurrency and resource ownership
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+The framework does not serialize direct callers.  Multiple CPUs may call
-+the direct API on the same channel concurrently.  This is deliberate: a
-+per-channel framework lock would violate the concurrency contract and would
-+still not protect controller-wide or per-CPU resources.
-+
-+The controller owns protection of everything its direct operation touches:
-+
-+* controller-wide registers and shared FIFOs;
-+* per-channel state, which may live in ``chan->con_priv``;
-+* per-CPU scratch memory and other per-CPU state;
-+* resources shared with non-mailbox users of the same controller helpers.
-+
-+The controller may take its own lock to serialize, or may return ``-EBUSY``
-+to a caller it cannot serve concurrently.  It must not assume that the
-+framework disabled IRQs for it.
-+
-+If the operation uses per-CPU state, it must also prevent same-CPU IRQ
-+re-entry.  ``local_irq_save()`` is the portable hardirq-safe choice.
-+``local_lock_irqsave()`` gives lockdep coverage on non-RT kernels, but on
-+PREEMPT_RT it maps to a per-CPU sleeping spinlock and must not be used from
-+hardirq context.  A per-CPU ``raw_spinlock_t`` taken with IRQs disabled is
-+another option.  A plain ``get_cpu()``/``put_cpu()`` pair only disables
-+preemption and does not stop an IRQ on the same CPU from re-entering.
-+
-+Example: atomic-safe controller
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+.. code-block:: c
-+
-+    struct my_chan {
-+        void __iomem *tx_reg;
-+        spinlock_t lock;	/* protects this controller's registers */
-+        bool busy;
-+    };
-+
-+    static int my_send_data_sync(struct mbox_chan *chan, void *data)
-+    {
-+        struct my_chan *c = chan->con_priv;
-+        unsigned long flags;
-+        u32 status;
-+        int ret = 0;
-+
-+        /*
-+         * The framework does not serialize direct callers and does not
-+         * disable IRQs.  This controller shares one register block across
-+         * all CPUs, so it uses its own IRQ-safe lock.
-+         */
-+        spin_lock_irqsave(&c->lock, flags);
-+        if (c->busy) {
-+            ret = -EBUSY;
-+            goto out;
-+        }
-+
-+        c->busy = true;
-+        writel(*(u32 *)data, c->tx_reg);
-+        if (readl_poll_timeout_atomic(c->tx_reg + MY_STATUS, status,
-+                                      status & MY_DONE, 1, 1000))
-+            ret = -ETIMEDOUT;
-+        c->busy = false;
-+    out:
-+        spin_unlock_irqrestore(&c->lock, flags);
-+        return ret;
-+    }
-+
-+    static const struct mbox_chan_ops my_ops = {
-+        .send_data_sync = my_send_data_sync,
-+        /* .send_data may be NULL if every channel is direct-only. */
-+    };
-+
-+    static int my_probe(struct platform_device *pdev)
-+    {
-+        ...
-+        for (i = 0; i < MY_NUM_CHANS; i++)
-+            mbox->chans[i].sync_caps = MBOX_CHAN_CAP_SYNC_ATOMIC;
-+        ...
-+        return devm_mbox_controller_register(dev, &mbox->controller);
-+    }
-+
-+Example: per-CPU shared-memory controller
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+A controller that hands a per-CPU buffer to firmware must guard the whole
-+copy/firmware-call/copy sequence, not just the copy:
-+
-+.. code-block:: c
-+
-+    static int my_send_data_sync(struct mbox_chan *chan, void *data)
-+    {
-+        struct my_msg *msg = data;
-+        int ret;
-+
-+        /*
-+         * The firmware uses per-CPU scratch memory.  A hardirq on this CPU
-+         * could otherwise re-enter and clobber it between the copy and the
-+         * firmware call.
-+         */
-+        guard(irqsave)();
-+        memcpy(this_cpu_ptr(&my_buf)->data, msg->tx, msg->len);
-+        ret = my_firmware_call(this_cpu_ptr(&my_buf)->phys, msg->len);
-+        if (!ret)
-+            memcpy(msg->rx, this_cpu_ptr(&my_buf)->data, msg->rx_len);
-+        return ret;
-+    }
-+
-+Every user of the per-CPU buffer must take the same guard.  Attribute
-+queries, notification fetches, MSI programming, and non-mailbox users that
-+share the buffer are all part of the same critical section.  Delivering RX
-+through ``mbox_chan_received_data()`` while holding that guard can deadlock
-+if the client sends from ``rx_callback``; release the guard first or use a
-+separate RX lock.
-+
- 
- Client Driver (See include/linux/mailbox_client.h)
- ==================================================
- 
-+The client might want to operate in one of three modes:
-+
-+* non-blocking queued: submit a message and a callback, return immediately;
-+* blocking queued: wait until the queued transfer completes or times out;
-+* direct synchronous: call the controller operation and receive its result.
- 
--The client might want to operate in blocking mode (synchronously
--send a message through before returning) or non-blocking/async mode (submit
--a message and a callback function to the API and return immediately).
-+The first two use ``mbox_send_message()`` and the queued state machine.
-+The third uses ``mbox_send_message_sync()`` or
-+``mbox_send_message_sync_sleepable()`` and must be used on a direct channel.
-+
-+Blocking and non-blocking queued modes
-+--------------------------------------
- 
- ::
- 
-@@ -82,12 +279,12 @@ a message and a callback function to the API and return immediately).
- 
- 	static void client_demo(struct platform_device *pdev)
- 	{
--		struct demo_client *dc_sync, *dc_async;
--		/* The controller already knows async_pkt and sync_pkt */
-+		struct demo_client *dc_blocking, *dc_async;
-+		/* The controller already knows async_pkt and blocking_pkt */
- 		struct async_pkt ap;
--		struct sync_pkt sp;
-+		struct blocking_pkt bp;
- 
--		dc_sync = kzalloc_obj(*dc_sync);
-+		dc_blocking = kzalloc_obj(*dc_blocking);
- 		dc_async = kzalloc_obj(*dc_async);
- 
- 		/* Populate non-blocking mode client */
-@@ -101,13 +298,13 @@ a message and a callback function to the API and return immediately).
- 		init_completion(&dc_async->c);
- 
- 		/* Populate blocking mode client */
--		dc_sync->cl.dev = &pdev->dev;
--		dc_sync->cl.rx_callback = message_from_remote;
--		dc_sync->cl.tx_done = NULL; /* operate in blocking mode */
--		dc_sync->cl.tx_block = true;
--		dc_sync->cl.tx_tout = 500; /* by half a second */
--		dc_sync->cl.knows_txdone = false; /* depending upon protocol */
--		dc_sync->async = false;
-+		dc_blocking->cl.dev = &pdev->dev;
-+		dc_blocking->cl.rx_callback = message_from_remote;
-+		dc_blocking->cl.tx_done = NULL; /* operate in blocking mode */
-+		dc_blocking->cl.tx_block = true;
-+		dc_blocking->cl.tx_tout = 500; /* by half a second */
-+		dc_blocking->cl.knows_txdone = false; /* depending upon protocol */
-+		dc_blocking->async = false;
- 
- 		/* ASync mailbox is listed second in 'mboxes' property */
- 		dc_async->mbox = mbox_request_channel(&dc_async->cl, 1);
-@@ -116,14 +313,121 @@ a message and a callback function to the API and return immediately).
- 		/* Send async message to remote */
- 		mbox_send_message(dc_async->mbox, &ap);
- 
--		/* Sync mailbox is listed first in 'mboxes' property */
--		dc_sync->mbox = mbox_request_channel(&dc_sync->cl, 0);
-+		/* Blocking mailbox is listed first in 'mboxes' property */
-+		dc_blocking->mbox = mbox_request_channel(&dc_blocking->cl, 0);
- 		/* Populate data packet */
--		/* sp.abc = 123; etc */
-+		/* bp.abc = 123; etc */
- 		/* Send message to remote in blocking mode */
--		mbox_send_message(dc_sync->mbox, &sp);
--		/* At this point 'sp' has been sent */
-+		mbox_send_message(dc_blocking->mbox, &bp);
-+		/* At this point 'bp' has been sent */
- 
- 		/* Now wait for async chan to be done */
- 		wait_for_completion(&dc_async->c);
- 	}
-+
-+The documentation uses "blocking queued" rather than "sync" for
-+``tx_block=true`` so that it is not confused with direct synchronous
-+transmit.  ``tx_block`` callers must serialize themselves on a channel.
-+
-+Direct synchronous mode
-+-----------------------
-+
-+.. code-block:: c
-+
-+    int __must_check mbox_send_message_sync(struct mbox_chan *chan,
-+                                            void *mssg);
-+    int __must_check mbox_send_message_sync_sleepable(struct mbox_chan *chan,
-+                                                      void *mssg);
-+
-+``mbox_send_message_sync()``
-+    Calls ``send_data_sync()``.  It never sleeps and may be called from any
-+    context in which the controller operation is safe, including hardirq.
-+    It does not fall back to a sleepable operation.
-+
-+``mbox_send_message_sync_sleepable()``
-+    Calls ``send_data_sync_sleepable()`` when the channel advertises it.
-+    If only ``MBOX_CHAN_CAP_SYNC_ATOMIC`` is advertised, it calls the
-+    stronger ``send_data_sync()`` instead.  It calls ``might_sleep()`` and
-+    may therefore be used only from sleepable context.
-+
-+Both functions return 0 on success, ``-EINVAL`` for invalid arguments,
-+``-EOPNOTSUPP`` when the channel does not support the requested direct
-+mode, or another negative errno from the controller.  Positive values are
-+not used by the direct API; controllers must return 0 or a negative errno.
-+The declarations are ``__must_check`` because the per-call result is the
-+whole point of the API.
-+
-+The caller must keep the message buffer valid until the call returns.  The
-+controller must not retain the pointer afterwards.  The caller is also
-+responsible for serializing the call against ``mbox_free_channel()`` and
-+driver removal; the framework does not wait for or refcount in-flight direct
-+calls.  The ``chan->cl`` check in the wrapper is only a best-effort sanity
-+check.
-+
-+The capability probe is the call itself: a client may attempt the direct
-+API and handle ``-EOPNOTSUPP``.  There is no capability query helper in the
-+minimal API.
-+
-+Example:
-+
-+.. code-block:: c
-+
-+    ret = mbox_send_message_sync(client->chan, msg);
-+    if (ret)
-+        /* Handle the per-call error. */
-+
-+The direct path calls neither ``tx_prepare`` nor ``tx_done``.  The client
-+prepares its buffer before the call, and the return value is the completion
-+notification.  ``tx_block``, ``tx_tout``, and ``knows_txdone`` are ignored
-+on a direct channel because ``mbox_send_message()`` and
-+``mbox_client_txdone()`` are rejected there.
-+
-+Interaction with the existing API
-+=================================
-+
-+The following table is normative for a direct channel
-+(``sync_caps != 0``):
-+
-+.. list-table:: Interaction with the existing API on a direct channel
-+   :header-rows: 1
-+   :widths: 30 70
-+
-+   * - API / callback
-+     - Behavior on a direct channel
-+   * - ``mbox_send_message()``
-+     - Returns ``-EOPNOTSUPP``.  Mixing queued and direct paths would
-+       reintroduce the single-request state machine.
-+   * - ``mbox_flush()``
-+     - Returns ``-EOPNOTSUPP``.  There is no framework transmission to
-+       flush.
-+   * - ``tx_prepare``
-+     - Never called.  The client prepares its own buffer.
-+   * - ``tx_done``
-+     - Never called.  The direct return value is the notification.
-+   * - ``mbox_chan_txdone()``
-+     - ``WARN_ON_ONCE()`` and no-op.  The controller must return the result
-+       from the direct operation.
-+   * - ``mbox_client_txdone()``
-+     - ``WARN_ON_ONCE()`` and no-op.  Same reason.
-+   * - ``mbox_chan_tx_slots_available()``
-+     - Returns 0.  A direct channel has no queue.
-+   * - ``tx_block`` / ``tx_tout``
-+     - Ignored.  ``mbox_send_message()`` is rejected.
-+   * - ``knows_txdone``
-+     - Ignored.  ``mbox_client_txdone()`` is rejected.
-+   * - ``startup`` / ``shutdown``
-+     - Unchanged.  Called on bind/unbind and may sleep.
-+   * - ``rx_callback`` / ``peek_data`` / ``mbox_chan_received_data()``
-+     - Unchanged.  Receive delivery is independent of the transmit mode.
-+   * - ``mbox_free_channel()``
-+     - Unchanged.  The client must serialize it against in-flight direct
-+       calls.
-+   * - debugfs mailbox summary
-+     - Unchanged; it only reports channel ownership.
-+
-+Debugging aids provided by the framework are
-+``lockdep_assert_not_held(&chan->lock)`` in both direct wrappers,
-+``might_sleep()`` in the sleepable wrapper, txdone misuse warnings, and
-+registration-time capability validation.  ``CONFIG_DEBUG_ATOMIC_SLEEP`` and
-+``CONFIG_PROVE_LOCKING`` catch controller bugs that the framework cannot
-+detect statically.
 -- 
-2.43.0
-
+Kanak Shilledar <kanak.shilledar@axis.com>
 
 _______________________________________________
 linux-riscv mailing list
