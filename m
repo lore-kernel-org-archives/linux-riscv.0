@@ -2,119 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB8C606A322
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 10:58:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54791606A68E
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 11:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jiHhbIEH;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=WBZdPVsA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eJhKsfNv;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cjrpgczM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xfaN+qTyQOgR5bVvIveeRLjZxuDnEFxAHmrCoeaJR34=; b=jiHhbIEHMwQusrC4bckREdTMBb
-	QGXOBqM2QPtFS5Ye1H0MQFFadybrTg73QrgdEWF5in1Cmye5tE6Oo7EtBoroqeo2yWHNlxJcpm0Je
-	/kBHccql4QbhhtQPtgTEiqs+3C7yFXXiZ0ftVWe4gYta6o7+KpSBJqmPkKKs6Sm8iSESKLDwOdtFE
-	+zP1ByUBDofOhVodFkR9gImX1hGJMJy2jSIGzq1jZSwXXLqpNmBDX445CyCp1AaGHcAobpWqeQ2Ze
-	S9p7LeNIjHhCwhsrXtIGhOq1MLc5FkNg8Fe1bkm11KTShvqa7kMP6Ri8tvIFlUpUTn+JTYa2rjXoC
-	xdVgva5Q==;
+	bh=vbfP9XboeBb7dhT/Fb9NmuGGmnG/ooZzUFoprr3/JIM=; b=eJhKsfNvViBdZ5eAE7X3aZ57a0
+	tIYUciS+Y6L6i27ONysIH/gjYdcHKAuK/+G8te/48AWgma70A18fqNBgTaF47LvFhqEFakpn3oBF7
+	nK3G0vxUnucrBZl84EA8awxMtJgVZVNPOR44IcrvgpZ5ith9Q7E3tH1ndHvZL6Z70l5DMxLGZdlUb
+	8/H/8vBGD9N5tgyjwiIDSVL/BhriWm0fHRrWr1uZZBF4T1fIS6j56b/4LeYkhh4JgxtgpboockpcF
+	LTCjyrn6wwXdybCWwVBSvrzvEDKKlOTkcNxEMKAifyAJz6Mvkgc/NfDV4vgUvzuiSxpukK1VqiLBg
+	oRUlmWMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQzv-000000003gN-0bpN;
-	Fri, 04 Dec 2026 10:58:39 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xZRGU-000000007EK-0sMP;
+	Fri, 04 Dec 2026 11:15:46 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQzq-000000003eF-2beV
+	id 1xZRGN-000000007AT-31LQ
 	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 10:58:35 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-48e3b22e971so402801f8f.0
-        for <linux-riscv@lists.infradead.org>; Fri, 04 Dec 2026 02:58:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796381912; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YhQbmigmbfqkHw8TgSkIurDnT9ZiiOMqGPrKH/FTZYcTOo7ZZr9z8r8sxNISBSauFk
-         uGE3HJelSbv8dl4u2dATKD6hOQOgCA/QcXl18u6Kg68KFn+UBeOi02uImNPjilUdeIvY
-         Gq4nUDFw+6kOjUFDA32SqyCpSDUisKuKawR3qXmfGfHKq6E8fWCNjWijjSGCWbOB65bK
-         7+bbWgrgH3PAUTReePisX4IjyYSclX2reXlcO7ytOBGUxpax2cbEcpWS3QcsUywUjjX/
-         reN9AkuSRvqfw3o/YWXSSAeABhEBO4WRoMDNdDmUuMkUQx6hgjvLyQUYt/4yuEo2iLvu
-         syig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=44eCyfvXO0C1Vob9pYAwxeubSkKR0LvfxGxSMtriSUA=;
-        fh=Dhv1juEY3dS0kPh0S9TIKgIaNRd5lJH1rEXEVFUHm5U=;
-        b=hsPQh5XyFSO9QqKN51Kv8XVK5Nb2R9ASP9xy33WDtexYx9s2FdjY8dEn5hiihJhGWF
-         4D5aNAnwtcOKP7/aII2cPdF82Ospi4l2mAiB+3jGNWZxuvGm/7pgxXE8+qEy8FVmJg0C
-         VIVOJRt8y0kYVatUqlk3qAuZZ4qQOQpgCXzVQyMWib1tyr6DLuQ9Qro4uTsB4vD0AhU6
-         gyicKL8LeX7+JH0aoHjmaMKvEI0dO2ZdfLRkGHNYCaDz4GkR8hlqDWgidHNqBLqoWhn7
-         ARv7ltNhXpTpuh45PPpO+PS/U0xXDApcdf5NjdImrGbAJ2mJxgAJOf0A2xikd3oCUTMy
-         zjxw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1796381912; x=1796986712; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=44eCyfvXO0C1Vob9pYAwxeubSkKR0LvfxGxSMtriSUA=;
-        b=WBZdPVsA3DhlEqSEyu4njUkKljtjOf+UTefABqsjHXlaPVNpE8+bkR3OpXlsKbHw5+
-         1eFFPDta8+/250LUWhx0s6qOnLzgZGv/oDEysRSp2kwTUv7tjf+AHoND/x1zpRy9FNr+
-         yxKW0t1WGufVIIcsQsEmERZYwhHWQARPdPpXywe212YO0KoJvOa8e2m/GxAq+4c9bDym
-         XoBAWlvs5LdWl7uCUMHdiDnDF627iyQTsYy9LdDwpdY/0y4oPlTdNw+X6CGXz8h2h56a
-         AKVZBqkBdW5XCf+U7DC2zKHrni99bQxaX7vfUgayY/MyYOUCsDYlEYwkli2rbPyg3k4k
-         07iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381912; x=1796986712;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=44eCyfvXO0C1Vob9pYAwxeubSkKR0LvfxGxSMtriSUA=;
-        b=TH6lsAGrF6Af24UYW+oVY267intctAM0Spmp0XhkjbJLHlYga82sSwVkpcF4U9Keu6
-         C5SoumTTndHe67JMhg8vc1nWID1KcbpSVElaWHodYwq9Jsv7QbWPKqYLl3ryIUlnK4n/
-         Av86dFVP0RRwY/T/+2eYeX+L9zKLAV2ops64x7a7DONLD+3siZb5jMFPGNJ82Q8zRBPH
-         XoBEmb7G9OinHPSyGIWiThlbp3NApLzn6iFVXoZn3MCRD/DiPNh1KFlU4D0956MTgwNB
-         CQMFYX6RD1aUcXn0xHYP8VfQ5GEkPBwPZph6qVNFCr50zasXR4Lsmjjwu4V7VracTi7j
-         zcUw==
-X-Forwarded-Encrypted: i=1; AL+hErHiVJB9ei6XaWQhJK7sKHrMRXRoVoGA0fWwAgi0LpeHC1xx/iG1ebyXgC3yGQBtSoU0IPMIdPwKC0AiGw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z93ioVM4fUoWzO7vq7C+1rMeN0ebSMkENCZHzArTZOfk5yszKxk
-	hBXIOzzTtqQVefjV6wPpC+Pzy3goEr5/29yEEdiQcA4S0h+BUExdvHmwUwj2cli3kBzF+uv2nci
-	d/43H8QFCdg9NsL7eUpQ9YyH8lHWazodmaHeONAewmw==
-X-Gm-Gg: AZFdTZfJu2TMlfIoVBuj3EmcZy5xrB9laHxIihd8p+/GPLjtRR0kFKIuTc0aaZ6jr11
-	a1hihLqc+0QosTIeV54535yFPpK1TvGcYw9MLW0FvVm0drVRpGFzwx9Vppvkt/2M12XqhuKB+iN
-	Y7tuCan/iXpzlqlLo7+NCqwQUlw+o8tvjPa4SLBQ74k3k1y8Ri5YmxzDLcUBt4QdReR65nvpmnG
-	xjLeDO96RwqNEORWSK4l3vfrkXrNTXXs3HNeCjbLzTEdpWMlvT7BK3x4NtRMx5OaEwAiGufg7BJ
-	TPfeB29oOgsmYGvbL04sfrFavhkggO2VCL6uK9tLvkRAdusweXcdYVOtcBTd0cLP3r4EuDQ8uzn
-	wkqNPkOTurChgNexV++e9ETMSINhjCncgWAOoOqCpchm4GzHYpAdNiW046lkG6X1AYrpoSNLiAN
-	dy4eFpR9uZk59+0NDK+qB5tR+enTxdumpeFnU++9R6UgSrKMWcun90szKsRNzFHg9AsTzHmJiWr
-	Jno
-X-Received: by 2002:a05:6000:2012:b0:4af:e519:ccd1 with SMTP id
- ffacd0b85a97d-4d1eae45707mr3357678f8f.49.1796381911249; Fri, 04 Dec 2026
- 02:58:31 -0800 (PST)
+	Fri, 04 Dec 2026 11:15:44 +0000
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GGmL053022;
+	Fri, 4 Dec 2026 11:15:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=nqF8fhAvkgw
+	5qALSAVq4bxQvqnAtJ33PwNTLZRaihww=; b=cjrpgczMysC8ojLMLXAXE1O06zj
+	3MwwrjUjz4iH317lFqBdivtlluKvlV2RDC3BBCXcUibEU5kAoarvPDzuH+7OKc1w
+	Rl8x+9i+Z1wkFOq7Qa/KyDXhE8yxJa4BHhdUpMf0iMpHLCfhZmxLlnYMDKIbvPEb
+	lKhOxh2RUTVZJnVYdjBOp1zbR7gZd4NxbF4rphorLyBc2MgsczV1htZu1fLI9N9m
+	qaDzf8ICjqKSwEgUj7jT0BXEV5XM3G0zP7hnRuxhPE8XVQHkwvWTMo6zC7+HBAK5
+	LcfQ+tfTmPcBptIc1C/sdwjVM7SJGsq26kZD+4SctOmaUxlwcyCNpi0p+tA==
+Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7ps2mt-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 11:15:19 +0000 (GMT)
+Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BFGaM3383392;
+	Fri, 4 Dec 2026 11:15:16 GMT
+Received: from hu-devc-blr-u24-a.qualcomm.com (hu-anuppate-blr.qualcomm.com [10.131.36.165])
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B4BFG1h3383389
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 11:15:16 +0000 (GMT)
+Received: by hu-devc-blr-u24-a.qualcomm.com (Postfix, from userid 486687)
+	id 52E49249F6; Fri,  4 Dec 2026 16:45:16 +0530 (+0530)
+From: Anup Patel <anup.patel@oss.qualcomm.com>
+To: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+        Rahul Pathak <rahul@summations.net>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+        Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Sunil V L <sunilvl@oss.qualcomm.com>,
+        Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>,
+        Atish Patra <atish.patra@linux.dev>, Anup Patel <anup@brainfault.org>,
+        Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
+        linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+        linux-clk@vger.kernel.org, Anup Patel <anup.patel@oss.qualcomm.com>,
+        Rahul Pathak <rahul.pathak@oss.qualcomm.com>
+Subject: [PATCH v3 5/5] mailbox: convert RISC-V SBI MPXY to direct transmit
+Date: Fri,  4 Dec 2026 16:45:04 +0530
+Message-ID: <20261204111504.3362889-6-anup.patel@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com>
+References: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261116040049.1795610-1-anup.patel@oss.qualcomm.com>
- <20261116040049.1795610-2-anup.patel@oss.qualcomm.com> <a6ed6fbe-8248-4e91-a321-2ef629aa11db@oss.qualcomm.com>
-In-Reply-To: <a6ed6fbe-8248-4e91-a321-2ef629aa11db@oss.qualcomm.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Fri, 4 Dec 2026 16:28:19 +0530
-X-Gm-Features: Aa3M54rXgUk0Yl6jBsyPAT2fZy1gPuxeqnpB0FdDUzKQEnGcOYsBn6O3M5sWXLI
-Message-ID: <CAAhSdy3sKA2RE=4i0TQWUvK6iqQBizUmTVE3YF30RvbW9skmgg@mail.gmail.com>
-Subject: Re: [PATCH v2 1/5] RISC-V: Move common MPXY helper routines to arch/riscv
-To: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
-Cc: Anup Patel <anup.patel@oss.qualcomm.com>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Paul Walmsley <pjw@kernel.org>, Rahul Pathak <rahul@summations.net>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	Sunil V L <sunilvl@oss.qualcomm.com>, 
-	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>, Atish Patra <atish.patra@linux.dev>, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-clk@vger.kernel.org
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX/W6+2N+SjkDs
+ Z7FH84JhmQQIGUF0tL/NxKqLAdba5RbXL3VlOwk79K7h7Vd3YFDXT6s7NACJmTnTG4KbJyEnNws
+ 3NgHj7fbOcGXq5hLarrS2XM4GNO9kW6OGrZOPgZg2EUplNLJPqiKCHb3kDjUsYheRCvdUZHUrAx
+ C5OiD9P8J3Fv0+5I7rj4z6QmesDMA7bk3/wHtn25vQCnvfRVtFyrsZzyHrwfaYU/d/GYlyMhZJV
+ Yr11rtR2Qx7VRBSjeTent/K6l9vKoz5a4QhbRsJkNu+oQmUApfXlYqSW/N9aDOQeh5qmL7ys7de
+ rmTpnseMEptE2As/jgzYQCH/JYi5wu5cWCYraENttYvBwueLSDAakTYH9NCXa+tHKnqP62SDXAw
+ isp+oMHbBRjnxE7WAbc9JK4wq4rjYiFLR/N+ugk1hTSq/Q53Q/FNIL4sI0DoK09I5SUtYkkmtbE
+ iwYkhUiVX0Be1wuWx4w==
+X-Authority-Analysis: v=2.4 cv=DMUacCNb c=1 sm=1 tr=0 ts=6b12a0c7 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=rJkE3RaqiGZ5pbrm-msn:22 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8
+ a=z8VkCD2X2rSe2i7w94AA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX1IYwc9aZYRxa
+ kd2OH6QzRF6jhDqGcjIgOHhuJZKfjKKMOAAsZFVGnD6QX3AWQADdHs+JF5HYuZUPHNo8mecyS8C
+ 8GSxOr/WA3R2tqHQOwjTPs32t0E6bxY=
+X-Proofpoint-ORIG-GUID: 0tC2oXmIieMF9fsC7eprtSfmJj1Tyl_j
+X-Proofpoint-GUID: 0tC2oXmIieMF9fsC7eprtSfmJj1Tyl_j
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 impostorscore=0 suspectscore=0 phishscore=0 bulkscore=0
+ clxscore=1011 malwarescore=0 adultscore=0 lowpriorityscore=0
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040044
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_025834_681277_3E231F11 
-X-CRM114-Status: GOOD (  13.29  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261204_031539_892740_54266DCC 
+X-CRM114-Status: GOOD (  20.82  )
+X-Spam-Score: -2.7 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,43 +119,171 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gTW9uLCBOb3YgMzAsIDIwMjYgYXQgNToxN+KAr0FNIEFtaXJyZXphIFphcnJhYmkKPGFtaXJy
-ZXphLnphcnJhYmlAb3NzLnF1YWxjb21tLmNvbT4gd3JvdGU6Cj4KPiBIaSBBbnVwLAo+Cj4gT24g
-MTEvMTYvMjAyNiAzOjAwIFBNLCBBbnVwIFBhdGVsIHdyb3RlOgo+ID4gK2ludCBzYmlfbXB4eV9z
-ZW5kX21lc3NhZ2Vfd2l0aF9yZXNwKHUzMiBjaGFubmVsX2lkLCB1MzIgbXNnX2lkLAo+ID4gKyAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHZvaWQgKnR4LCB1bnNpZ25lZCBsb25nIHR4
-X2xlbiwKPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB2b2lkICpyeCwgdW5z
-aWduZWQgbG9uZyBtYXhfcnhfbGVuLAo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIHVuc2lnbmVkIGxvbmcgKnJ4X2xlbikKPiA+ICt7Cj4gPiArICAgICBzdHJ1Y3QgbXB4eV9s
-b2NhbCAqbXB4eSA9IHRoaXNfY3B1X3B0cigmbXB4eV9sb2NhbCk7Cj4gPiArICAgICB1bnNpZ25l
-ZCBsb25nIHJ4X2J5dGVzOwo+ID4gKyAgICAgc3RydWN0IHNiaXJldCBzcmV0Owo+ID4gKwo+ID4g
-KyAgICAgaWYgKCFtcHh5LT5zaG1lbV9hY3RpdmUpCj4gPiArICAgICAgICAgICAgIHJldHVybiAt
-RU5PREVWOwo+ID4gKyAgICAgaWYgKCF0eCAmJiB0eF9sZW4pCj4gPiArICAgICAgICAgICAgIHJl
-dHVybiAtRUlOVkFMOwo+ID4gKwo+ID4gKyAgICAgZ2V0X2NwdSgpOwo+ID4gKwo+ID4gKyAgICAg
-LyogTWVzc2FnZSBwcm90b2NvbHMgYWxsb3dlZCB0byBoYXZlIG5vIGRhdGEgaW4gbWVzc2FnZXMg
-Ki8KPiA+ICsgICAgIGlmICh0eF9sZW4pCj4gPiArICAgICAgICAgICAgIG1lbWNweShtcHh5LT5z
-aG1lbSwgdHgsIHR4X2xlbik7Cj4KPiBCZWZvcmUgdGhpcyBwYXRjaCwgYm90aCBzZW5kIGhlbHBl
-cnMgd2VyZSBwcml2YXRlIHRvIHRoZSBtYWlsYm94IGRyaXZlci4KPiBUaGVpciBjYWxsZXIsIG1w
-eHlfbWJveF9zZW5kX3JwbWlfZGF0YSgpLCBjaGVja3MgcmVxdWVzdF9sZW4gYWdhaW5zdAo+IG1j
-aGFuLT5tYXhfeGZlcl9sZW4uIFRoYXQgbGltaXQgaXMgdGhlIHNtYWxsZXIgb2YgdGhlIE1QWFkg
-c2hhcmVkLW1lbW9yeQo+IHNpemUgYW5kIHRoZSBjaGFubmVsJ3MgbWF4aW11bSBtZXNzYWdlIGxl
-bmd0aC4KPgo+IE5vdyB0aGF0IGNhbGxlcnMgY2FuIHVzZSB0aGVzZSBoZWxwZXJzIGRpcmVjdGx5
-LCBzaG91bGQgbm90IGJvdGggaGVscGVycwo+IGNoZWNrIHR4X2xlbiBhZ2FpbnN0IG1weHlfc2ht
-ZW1fc2l6ZSBiZWZvcmUgdGhlIG1lbWNweSgpPwoKSSBhZ3JlZS4gU2luY2UsIGJvdGggc2JpX21w
-eHlfc2VuZF9tZXNzYWdlX3dpdGhfcmVzcCgpIGFuZApzYmlfbXB4eV9zZW5kX21lc3NhZ2Vfd2l0
-aG91dF9yZXNwKCkgYXJlIGNvcHlpbmcgVHggZGF0YSB0bwpNUFhZIHNoYXJlZCBtZW1vcnksIHdl
-IHNob3VsZCBjaGVjayB0eF9sZXggYWdhaW5zdCB0aGUgTVBYWQpzaGFyZWQgbWVtb3J5IHNpemUu
-CgpJIHdpbGwgdXBkYXRlIGluIHRoZSBuZXh0IHJldmlzaW9uLgoKUmVnYXJkcywKQW51cAoKX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtcmlzY3Yg
-bWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3Rz
-LmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yaXNjdgo=
+From: Jassi Brar <jassisinghbrar@gmail.com>
+
+The MPXY controller completes RPMI requests synchronously in
+the caller's context, and the RPMI clients currently use the
+tx_block=false plus knows_txdone retrofit.  That retrofit is
+tied to the single active_req slot and reports the wrong result
+when two CPUs send on the same channel.
+
+Advertise MBOX_CHAN_CAP_SYNC_ATOMIC for RPMI MPXY channels,
+implement send_data_sync() returning msg->error. Switch
+rpmi_mbox_send_message() to mbox_send_message_sync() and
+drop the mbox_client_txdone() side channel and the obsolete
+client flags.
+
+Co-developed-by: Anup Patel <anup.patel@oss.qualcomm.com>
+Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
+Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>
+Reviewed-by: Rahul Pathak <rahul.pathak@oss.qualcomm.com>
+---
+ drivers/clk/clk-rpmi.c                        |  3 --
+ drivers/irqchip/irq-riscv-rpmi-sysmsi.c       |  3 --
+ drivers/mailbox/riscv-sbi-mpxy-mbox.c         | 29 +++++++++++++++++--
+ .../pmdomain/riscv/riscv-rpmi-device-power.c  |  3 --
+ include/linux/mailbox/riscv-rpmi-message.h    | 17 ++++-------
+ 5 files changed, 33 insertions(+), 22 deletions(-)
+
+diff --git a/drivers/clk/clk-rpmi.c b/drivers/clk/clk-rpmi.c
+index 40c11c373556..32af5b4e4dea 100644
+--- a/drivers/clk/clk-rpmi.c
++++ b/drivers/clk/clk-rpmi.c
+@@ -526,9 +526,6 @@ static int rpmi_clk_probe(struct platform_device *pdev)
+ 
+ 	context->client.dev		= context->dev;
+ 	context->client.rx_callback	= NULL;
+-	context->client.tx_block	= false;
+-	context->client.knows_txdone	= true;
+-	context->client.tx_tout		= 0;
+ 
+ 	context->chan = mbox_request_channel(&context->client, 0);
+ 	if (IS_ERR(context->chan))
+diff --git a/drivers/irqchip/irq-riscv-rpmi-sysmsi.c b/drivers/irqchip/irq-riscv-rpmi-sysmsi.c
+index 7461d5339ddf..4e76303bd786 100644
+--- a/drivers/irqchip/irq-riscv-rpmi-sysmsi.c
++++ b/drivers/irqchip/irq-riscv-rpmi-sysmsi.c
+@@ -223,9 +223,6 @@ static int rpmi_sysmsi_probe(struct platform_device *pdev)
+ 	/* Setup mailbox client */
+ 	priv->client.dev		= priv->dev;
+ 	priv->client.rx_callback	= NULL;
+-	priv->client.tx_block		= false;
+-	priv->client.knows_txdone	= true;
+-	priv->client.tx_tout		= 0;
+ 
+ 	/* Request mailbox channel */
+ 	priv->chan = mbox_request_channel(&priv->client, 0);
+diff --git a/drivers/mailbox/riscv-sbi-mpxy-mbox.c b/drivers/mailbox/riscv-sbi-mpxy-mbox.c
+index 432972195e46..5134a88fa984 100644
+--- a/drivers/mailbox/riscv-sbi-mpxy-mbox.c
++++ b/drivers/mailbox/riscv-sbi-mpxy-mbox.c
+@@ -234,6 +234,24 @@ static int mpxy_mbox_send_data(struct mbox_chan *chan, void *data)
+ 	return -EOPNOTSUPP;
+ }
+ 
++static int mpxy_mbox_send_data_sync(struct mbox_chan *chan, void *data)
++{
++	struct mpxy_mbox_channel *mchan = chan->con_priv;
++	struct rpmi_mbox_message *msg = data;
++
++	if (mchan->attrs.msg_proto_id != SBI_MPXY_MSGPROTO_RPMI_ID)
++		return -EOPNOTSUPP;
++	if (!msg)
++		return -EINVAL;
++
++	/*
++	 * The MPXY helpers take the per-CPU shared-memory guard and complete
++	 * the SBI call synchronously, so msg->error is this call's result.
++	 */
++	mpxy_mbox_send_rpmi_data(mchan, msg);
++	return msg->error;
++}
++
+ static bool mpxy_mbox_peek_data(struct mbox_chan *chan)
+ {
+ 	struct mpxy_mbox_channel *mchan = chan->con_priv;
+@@ -424,6 +442,7 @@ static void mpxy_mbox_shutdown(struct mbox_chan *chan)
+ 
+ static const struct mbox_chan_ops mpxy_mbox_ops = {
+ 	.send_data = mpxy_mbox_send_data,
++	.send_data_sync = mpxy_mbox_send_data_sync,
+ 	.peek_data = mpxy_mbox_peek_data,
+ 	.startup = mpxy_mbox_startup,
+ 	.shutdown = mpxy_mbox_shutdown,
+@@ -586,8 +605,14 @@ static int mpxy_mbox_probe(struct platform_device *pdev)
+ 						   mbox->channel_count);
+ 	if (!mbox->controller.chans)
+ 		return -ENOMEM;
+-	for (i = 0; i < mbox->channel_count; i++)
+-		mbox->controller.chans[i].con_priv = &mbox->channels[i];
++	for (i = 0; i < mbox->channel_count; i++) {
++		struct mbox_chan *chan = &mbox->controller.chans[i];
++		struct mpxy_mbox_channel *mchan = &mbox->channels[i];
++
++		chan->con_priv = mchan;
++		if (mchan->attrs.msg_proto_id == SBI_MPXY_MSGPROTO_RPMI_ID)
++			chan->sync_caps = MBOX_CHAN_CAP_SYNC_ATOMIC;
++	}
+ 
+ 	/* Setup MSIs for mailbox (if required) */
+ 	if (mbox->msi_count) {
+diff --git a/drivers/pmdomain/riscv/riscv-rpmi-device-power.c b/drivers/pmdomain/riscv/riscv-rpmi-device-power.c
+index 86b58ab29ca5..558e3dc0ef5e 100644
+--- a/drivers/pmdomain/riscv/riscv-rpmi-device-power.c
++++ b/drivers/pmdomain/riscv/riscv-rpmi-device-power.c
+@@ -347,9 +347,6 @@ static int rpmi_pm_domain_probe(struct platform_device *pdev)
+ 	/* Setup mailbox client */
+ 	mpxy_ctx->client.dev		= dev;
+ 	mpxy_ctx->client.rx_callback	= NULL;
+-	mpxy_ctx->client.tx_block	= false;
+-	mpxy_ctx->client.knows_txdone	= true;
+-	mpxy_ctx->client.tx_tout	= 0;
+ 
+ 	/* Request mailbox channel */
+ 	mpxy_ctx->chan = mbox_request_channel(&mpxy_ctx->client, 0);
+diff --git a/include/linux/mailbox/riscv-rpmi-message.h b/include/linux/mailbox/riscv-rpmi-message.h
+index d5362b5821f9..be7c803292f2 100644
+--- a/include/linux/mailbox/riscv-rpmi-message.h
++++ b/include/linux/mailbox/riscv-rpmi-message.h
+@@ -238,17 +238,12 @@ static inline void *rpmi_mbox_get_msg_response(struct rpmi_mbox_message *msg)
+ static inline int rpmi_mbox_send_message(struct mbox_chan *chan,
+ 					 struct rpmi_mbox_message *msg)
+ {
+-	int ret;
+-
+-	/* Send message for the underlying mailbox channel */
+-	ret = mbox_send_message(chan, msg);
+-	if (ret < 0)
+-		return ret;
+-
+-	/* Explicitly signal txdone for mailbox channel */
+-	ret = msg->error;
+-	mbox_client_txdone(chan, ret);
+-	return ret;
++	/*
++	 * RPMI mailbox channels complete the request synchronously and return
++	 * the per-call protocol result.  Do not use the queued mailbox state
++	 * machine or its txdone side channel.
++	 */
++	return mbox_send_message_sync(chan, msg);
+ }
+ 
+ #endif /* _LINUX_RISCV_RPMI_MESSAGE_H_ */
+-- 
+2.43.0
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
