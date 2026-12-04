@@ -2,107 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50ACB606A32C
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 13:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08CA606A33E
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 13:28:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hCdf4RVg;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MXzQb45C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=31nmp7Az;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NwO7qZdW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Subject:To:From:
+	MIME-Version:Date:Message-ID:Reply-To:Cc:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3keCz6RWAbIdre1C7EhViwt9kf4ijSYgXzhjupfPcio=; b=hCdf4RVg89eFoEXxTY3WFIKuOe
-	zBXxU10ritJQF94ExdCJPmTde0ex7lLn66Fk6qgP71qf6Qmki59yCWV9h6NAet0FUnNzETx20twkK
-	N4w6mDldVpf4PJX++bgyW7bD4hE9GK+vtiiIkfrQx+PnuS0fcyVYzi+xbJODTm6CrpHKYqClrXC1i
-	g/3QpviUKGK0SglHA3vhJwOR4VtnD0nAfbgzZdli7J4dW25XcJac23Uj8w5K0vvsMqell2/Pa0IBK
-	9blPqSeLNONjToMeRcA+V8M3Zui85N5H/cVPFhCOwtjTM0dthvhBupqNCDcmIb3IA8kP7nZ97jpe3
-	ag8JN0jQ==;
+	bh=otOequE4JvrvW7CxC89SYRXLDjwR5VZUxdaG3oQwQIU=; b=31nmp7Az1aUSBX0/yQvlydDEtD
+	ufb/z7Lf5uezZjlD5FXACeAAfEm32cMv9mz4Uj/fAd/1uk9MCA6be57nVm2LYnrZlthit2WA6ak/s
+	VcTywswq2MPzyblYRIbEs58kTGZu0bJxQmnHKAHMDzuKM1alaSN4mmLsJPhT5hQKxWg/STn+5OwvD
+	guy+UQLSQFxlrwLv7BeAJ6+pFSpONGi4lyFWBpA7h9wdptwxaNtPkWuzxSo6yqKmRvPJNmIQtEj8U
+	IFAnEmdWchcCTvVNXNvohB6GvT0mK4aHTqNj0KTmVQ56JE/FQh8TWui0ufvqpHY2HPRuNqLkawO41
+	Hr8rqTqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTK4-00000000ON9-3dHF;
-	Fri, 04 Dec 2026 13:27:36 +0000
-Received: from mail-pj2-x09.google.com ([2607:f8b0:4864:39::9])
+	id 1xZTKA-00000000ORx-0Vax;
+	Fri, 04 Dec 2026 13:27:42 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTK1-00000000OK2-1yIF
+	id 1xZTK5-00000000OMt-2Tdc
 	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 13:27:35 +0000
-Received: by mail-pj2-x09.google.com with SMTP id 98e67ed59e1d1-3b3fa8df5c4so423968a91.0
-        for <linux-riscv@lists.infradead.org>; Fri, 04 Dec 2026 05:27:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390852; x=1796995652; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ThgcogoUie5TwNZa/dvXJP0+V2Z3PNHKmbdUKdg3Xxg=;
-        b=MXzQb45CVOJs7exPwTYgfYhgQLKksYAW7Wlb1WhJBxIkthLEy30rIWN3GxvY2dzr56
-         wZ5r+KCbKdoY8mwDwzGk788ajdJ++VP96vGIlr8QKuNGgVP+aTtx4tiF0HQPP8y9P1KF
-         v1f5hqCw9CSjm/uZQe+5qNDaozjRFBWACL7DrAQjx8uGUWlVaqDJJ92sa0NizcHz1CWG
-         +LZ/M07tL8lMm2i3r4vAdipmR7VOOAkdplEg9EOMO/0dCvdE7vpHAZ+sAabWx5jD1zgy
-         ltnFNmtcSncVyFVqXuHh3DftBtq8ejSW0WuSXTdds/8eDk5rlemkqedzlC+fD+G1lXN1
-         8Dug==
+	Fri, 04 Dec 2026 13:27:41 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796390856;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ba8ezA97EsuuLbKsX+LdZ37dl9OwbWKfDbggl9fPm+c=;
+	b=NwO7qZdWiwD0QBo2TDA41HOyBqQJcZTBhVl89dBxDsubH20VInE4RC8s6uzVK9opGBPu2g
+	zC6/m1NT7g6g0iMouBw8nPr66tPGhrCKCwakYnVYuFRX0R0JZwTF4OuYxPtxVes012sTKT
+	lbCH5uPDtPL+uc8DLhDJPz1McUDKhFY=
+X-MC-Rep: binary re single
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-390-vKP_TmyTM8W9pZdM-FG0zg-1; Fri, 4 Dec 2026 13:27:31 +0000
+X-MC-Unique: vKP_TmyTM8W9pZdM-FG0zg-1
+X-Mimecast-MFC-AGG-ID: vKP_TmyTM8W9pZdM-FG0zg_1796390850
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb6bbc025aso9312815e9.3
+        for <linux-riscv@lists.infradead.org>; Fri, 04 Dec 2026 05:27:31 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390852; x=1796995652;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ThgcogoUie5TwNZa/dvXJP0+V2Z3PNHKmbdUKdg3Xxg=;
-        b=gWaaZdLrCkaL5CSwdnjomiLpR94lk91Kr22WyMgwrtlkp7ZqNUVgh0A/88aaJMnTb7
-         4B3dkRtgQtOUFNgGcEEwBPUfcEx4rE8oFmPtEfADd9BvKPnyq1N3krms2YahkbqE3wwz
-         gZnJJwHD4/sV9+6zYYLGvmqMuWcTEvVDV9Fzj2Ipg+9Dq+y/dKhDuojVk2TKTGW5fqUU
-         VKlPKCXOqnvAwgDqc7zIIdN+yTyxlCl0dwPUXY9+uxUlzfl1RkEGIm79Y6UJ8XgeSK1e
-         d3N81rYuUBsgCr/JWKYiKPWSMWmYNiL2rcNh39PCtywDUnhAxaaKBG6zsk8K/xSSietj
-         KVEA==
-X-Forwarded-Encrypted: i=1; AL+hErFoJqoqedpVltPsYBrDdqONMOKNCk2RVPiuPj5mjUKuAQpMA+4MO3pvZ0g5VN6NrkmuDis++oCl6k7row==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFFn1XhGo4SW5iLVoBbdWyZZ5tE+YlHsTNIEVitPtR+ffvh0DGe
-	GPnm0/PeaM0RJSrzxnW7qqogXT52qbsVY516+Kl9kH6T1X0ovfIfK/ux
-X-Gm-Gg: AZFdTZfvqhbDlFxcQPb9xnBbKcEzDb3alDfrP7p/abb/MGRlqLmuqOa57cIHQRrCmYB
-	/4ou7wJghA9i7rKpflsUyjWNqtMcK0wjg8wFUwra+9UBDLxOMFY4T55dzVSlOw2FvUBlY7NLYi2
-	mCBmC25+Kbtcx6W4cLhKuvzW3cmQYKmM4Hg302llPfxLKkLQKMlZf/eTZsjZ9AuhiXxtBIBSsOE
-	Curz3bGobiTFHOqC948TPYa4Jy6tycFuS66QJU/9XpkHA0A3bMe+Fx1x/D2/EGzRts1pYlpbyTP
-	Y21sBLsSo87nit7fdP5tSwyNnS+eBW2QWGf0qx+Djl0PdaBcTlDcWeeZhr0NaIY1qgIV0xm3ith
-	Xkgj7dUWUfVD4553BMtHkOT9RJ7pqIWzkqzhAhxd88lx7b9dKiTRpWNN+3xZLvj5bAOnAig0tV+
-	zgGv/arWeJG6THKby+OQqv/ais33MAeUFkAmdlKQPdtZYnjH30IdnvWZjRkldDD3OYhE5P6PD+k
-	hqs241s964KPtk0BmBSlQ2YvWlBU1WLoEzgIzJPoRqGMGjMxYI2u9cFSG6npZ1HIKaxIrVXloPG
-	5/a+UXE4OS5CH9FI6VOka6IWQ4aPAoiu
-X-Received: by 2002:a17:90b:4b8f:b0:3b4:1714:5bfc with SMTP id 98e67ed59e1d1-3b5e06aae54mr1786361a91.61.1796390852382;
-        Fri, 04 Dec 2026 05:27:32 -0800 (PST)
-Received: from [127.0.1.1] ([2401:c080:1400:1cd5:5400:7ff:fe1a:9a4c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc35aecsm4016860a91.9.2026.12.04.05.27.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:27:32 -0800 (PST)
-From: "Bingyu.Xian" <shanbeeyoo@gmail.com>
-To: Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>
-Cc: Andrew Jones <andrew.jones@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Shuah Khan <shuah@kernel.org>,
-	Quan Zhou <zhouquan@iscas.ac.cn>,
-	"Bingyu . Xian" <shanbeeyoo@gmail.com>,
-	kvm-riscv@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] RISC-V: KVM: Expose G-stage page table and mapping stats
-Date: Fri,  4 Dec 2026 21:26:50 +0800
-Message-Id: <20261204132651.413976-2-shanbeeyoo@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204132651.413976-1-shanbeeyoo@gmail.com>
-References: <20261204132651.413976-1-shanbeeyoo@gmail.com>
+        d=1e100.net; s=20260707; t=1796390850; x=1796995650;
+        h=content-transfer-encoding:content-type:in-reply-to:references
+         :subject:to:from:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ba8ezA97EsuuLbKsX+LdZ37dl9OwbWKfDbggl9fPm+c=;
+        b=Ud8+P1YfhTKwDPb3Qhv9j2pKp7r7EvXO7Bn0w8GIJ/lB3hbZ65QxTf0dfRIOQdedl/
+         NCQc1OWcncnFcWG8bAS+rvCBqBRStT8muT4H9FtXrfJdVehq4bkLHO4HpMDRFtNGX0B2
+         f05AsZ2EWHuxHFQWCUEHFY1x7CmDVRXVmyEY/2ylf+WiP7nhE74d4Gm+Fq+Yva+Uj0Dr
+         oLEIUcywkQ34RrjfhJeY2wRQPDl7oBemBuzmLpQYSrUtniDTVemZlMF1Kvi5fov4fqHW
+         oUO0j3CkxRjs3XjWAUTVgGS6rXrG3YuTHPqTTPdJk55zVXYEu+VD7dFa153dQnDh//EE
+         vKQQ==
+X-Forwarded-Encrypted: i=1; AL+hErE3okw/sWlIAH01p9VHq7D5ugccE8/a3U8piqmSiQWS92Z+2fQnTTvFYk4hEEyvb57usJxfq/3kOU/zbg==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/2qH7sSTey9s8aYB0/1otwZ+WuOGRH9wRlJ82ViG2YXeiA5aND
+	1A+yIAdW+tE/pBK/Thzoakdg9SAV4CH6n/kcU4t9NBmKX1l1KZlA3vRWvy5snTDYKphAa0BLOhP
+	d2F0h4Z7wZpQvOpRwzL90hBEj+XDWUIygyMt81b4IOPOcIV+V+NMItdwl9WNKjX/IS9tpwg==
+X-Gm-Gg: AZFdTZfI1Jiqf2TM+/IpOlIk7n/EagJru+22JzgfyxSemTuMLXyL0fdMVztbNSSSoHC
+	xXEm8l7JEmv8o2a2k+mDrqRhwn2gOF9fLra0+NTVuJ7OfwY37WB4bLva56UBEU/0f9HQQQ80bha
+	t66ThAoa5C7lLUsg9Py4FcLMjS6veYQeS2/b8nv5A/Iy3fnnOUJCjvXcvwPc9Ky4j/cqt+vMKn9
+	TGpzOb0mrpztBkyvt50XCgrVywA4YWZj7Oa2c2rzmXvaCHtPfZBW4u8F7JzyMitoLU8L4kJ50dZ
+	KTedKj+qOmq1dNSIdikkG6JQ8EKjD+WrLoTtWFNvsCm+WWdikm8Z3O5+rYXWl6sfgyTE7JpVhr0
+	lbM84lzpesDaIrd0m1ehc9JlvN7AvPaNTypsYbeBsrLRR1yQ82fkvWLx4ccdmib1Lg+o4XUOhrL
+	AvARjizevW5Zllk8nNAPBDS0J8mMIKzceXYePmFrlD44iXRb4ytQyLuMCvnxL5SD89twruivbCU
+	SSLKBXEpMsUdzzVJljea69zMNwlf8dUDqb/aPcpuCPimIzk2RLQtg==
+X-Received: by 2002:a05:600d:1c:b0:4bb:e561:dda2 with SMTP id 5b1f17b1804b1-4bbeb8dda5emr30318325e9.23.1796390850533;
+        Fri, 04 Dec 2026 05:27:30 -0800 (PST)
+X-Received: by 2002:a05:600d:1c:b0:4bb:e561:dda2 with SMTP id 5b1f17b1804b1-4bbeb8dda5emr30317965e9.23.1796390850155;
+        Fri, 04 Dec 2026 05:27:30 -0800 (PST)
+Received: from [192.168.1.99] ([67.218.237.198])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0d4sm5617290f8f.29.2026.12.04.05.27.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 05:27:29 -0800 (PST)
+Message-ID: <2d47882e-8139-4b4e-a0a1-cec3ea949b3b@redhat.com>
+Date: Fri, 4 Dec 2026 14:27:28 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: ipedrosa@redhat.com
+To: Jiayu Du <duge1256@gmail.com>, srini@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, dlan@kernel.org,
+ troy.mitchell@linux.spacemit.com, me@ziyao.cc, aurelien@aurel32.net,
+ pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+ p.zabel@pengutronix.de, devicetree@vger.kernel.org,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/3] Add read-only SpacemiT K3 eFuse support
+References: <20261129144250.3212056-1-duge1256@gmail.com>
+ <619edf4b-b708-4f11-b5e9-03668e3a0c54@redhat.com>
+ <5mpfpf72pgxpouinr2y77npdkudok3tdpdwtrsnq73fdi4hlg2@j5esbwqralqb>
+In-Reply-To: <5mpfpf72pgxpouinr2y77npdkudok3tdpdwtrsnq73fdi4hlg2@j5esbwqralqb>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 6Y49eXk9u5BWNE9L8thDkBm7UIbBYCCzq3lPeKwy2nI_1796390850
+X-Mimecast-Originator: redhat.com
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_052733_561547_81190DCC 
-X-CRM114-Status: GOOD (  17.37  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261204_052738_569687_0ABAE355 
+X-CRM114-Status: GOOD (  10.10  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,221 +118,26 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	HK_RANDOM_FROM,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-RISC-V KVM currently exposes only KVM_GENERIC_VM_STATS() in
-kvm_vm_stats_desc[], leaving userspace VMMs without per-VM visibility
-into G-stage page table consumption or leaf mapping granularity.
+Hi Jiayu,
 
-Add per-VM instantaneous counters to struct kvm_vm_stat:
-  - pgtable_pages: total 4K pages allocated for the root PGD and
-    lower-level G-stage page tables of the VM.
-  - pages_4k, pages_2m, pages_1g (RV64) / pages_4k, pages_4m (RV32):
-    number of active G-stage leaf mappings at each supported page size.
+On 12/4/26 1:38 PM, Jiayu Du <duge1256@gmail.com> wrote:
+> In the meantime, I'd be happy to send the current patches as an RFC,
+> with that open question noted, so you can test them alongside the
+> eFuse series. It would be great to work on this together.
 
-All counter updates happen under write_lock(&kvm->mmu_lock) (or during
-VM initialization) and are skipped for KVM_GSTAGE_FLAGS_LOCAL contexts.
-Page table pages are accounted synchronously when linked or unlinked
-rather than inside RCU free callbacks, avoiding lifetime issues while
-complementing global/cgroup SecPageTables accounting in commit
-a92e6041c5e5 ("RISC-V: KVM: Account G-stage page table memory").
+Sounds great! An RFC works well for me, and please CC me when you post
+it. I'll test it on the K3 Pico-ITX alongside the eFuse series and
+share the results on the thread.
 
-Matching the x86 pages_4k/pages_2m/pages_1g stat names also prepares
-RISC-V for KVM selftests such as dirty_log_page_splitting_test.
-
-Assisted-by: YuanSheng: deepseek-v4-pro
-Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Bingyu.Xian <shanbeeyoo@gmail.com>
----
- arch/riscv/include/asm/kvm_host.h |  8 +++++
- arch/riscv/kvm/gstage.c           | 60 ++++++++++++++++++++++++++++---
- arch/riscv/kvm/mmu.c              |  2 ++
- arch/riscv/kvm/vm.c               | 10 +++++-
- 4 files changed, 75 insertions(+), 5 deletions(-)
-
-diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/kvm_host.h
-index bdce08ca4..fd159ba05 100644
---- a/arch/riscv/include/asm/kvm_host.h
-+++ b/arch/riscv/include/asm/kvm_host.h
-@@ -58,6 +58,14 @@
- 
- struct kvm_vm_stat {
- 	struct kvm_vm_stat_generic generic;
-+	u64 pgtable_pages;
-+	u64 pages_4k;
-+#ifdef CONFIG_64BIT
-+	u64 pages_2m;
-+	u64 pages_1g;
-+#else
-+	u64 pages_4m;
-+#endif
- };
- 
- struct kvm_vcpu_stat {
-diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
-index 241f4c19c..dc311b77a 100644
---- a/arch/riscv/kvm/gstage.c
-+++ b/arch/riscv/kvm/gstage.c
-@@ -39,6 +39,41 @@ static void gstage_free_page_table(pte_t *table)
- 	call_rcu(&virt_to_page(table)->rcu_head, gstage_free_page_table_rcu);
- }
- 
-+static void gstage_update_pgtable_stats(struct kvm_gstage *gstage, s64 delta)
-+{
-+	if ((gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) || !gstage->kvm)
-+		return;
-+
-+	gstage->kvm->stat.pgtable_pages += delta;
-+}
-+
-+static void gstage_update_leaf_stats(struct kvm_gstage *gstage, u32 level, s64 delta)
-+{
-+	if ((gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) || !gstage->kvm)
-+		return;
-+
-+	switch (level) {
-+	case 0:
-+		gstage->kvm->stat.pages_4k += delta;
-+		break;
-+#ifdef CONFIG_64BIT
-+	case 1:
-+		gstage->kvm->stat.pages_2m += delta;
-+		break;
-+	case 2:
-+		gstage->kvm->stat.pages_1g += delta;
-+		break;
-+#else
-+	case 1:
-+		gstage->kvm->stat.pages_4m += delta;
-+		break;
-+#endif
-+	default:
-+		WARN_ON_ONCE(1);
-+		break;
-+	}
-+}
-+
- static inline unsigned long gstage_pte_index(struct kvm_gstage *gstage,
- 					     gpa_t addr, u32 level)
- {
-@@ -167,6 +202,7 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstage,
- 	u32 current_level = gstage->pgd_levels - 1;
- 	pte_t *next_ptep = (pte_t *)gstage->pgd;
- 	pte_t *ptep = &next_ptep[gstage_pte_index(gstage, map->addr, current_level)];
-+	pte_t old_pte;
- 
- 	if (current_level < map->level)
- 		return -EINVAL;
-@@ -186,6 +222,7 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstage,
- 			set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
- 					      __pgprot(_PAGE_TABLE)));
- 			kvm_account_pgtable_pages(next_ptep, 1);
-+			gstage_update_pgtable_stats(gstage, 1);
- 		} else {
- 			next_ptep = (pte_t *)gstage_pte_page_vaddr(pte);
- 		}
-@@ -194,10 +231,18 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstage,
- 		ptep = &next_ptep[gstage_pte_index(gstage, map->addr, current_level)];
- 	}
- 
--	if (pte_val(*ptep) != pte_val(map->pte)) {
--		bool was_invalid = !pte_val(*ptep);
-+	old_pte = ptep_get(ptep);
-+	if (pte_val(old_pte) != pte_val(map->pte)) {
-+		bool was_invalid = !pte_val(old_pte);
-+		bool was_leaf = gstage_pte_leaf(old_pte);
-+		bool is_leaf = gstage_pte_leaf(map->pte);
-+
- 		set_pte(ptep, map->pte);
--		if (gstage_pte_leaf(map->pte) &&
-+		if (!was_leaf && is_leaf)
-+			gstage_update_leaf_stats(gstage, current_level, 1);
-+		else if (was_leaf && !is_leaf)
-+			gstage_update_leaf_stats(gstage, current_level, -1);
-+		if (is_leaf &&
- 		    !(was_invalid && riscv_has_extension_unlikely(RISCV_ISA_EXT_SVVPTC)))
- 			gstage_tlb_flush(gstage, current_level, map->addr);
- 	}
-@@ -384,6 +429,9 @@ bool kvm_riscv_gstage_split_huge(struct kvm_gstage *gstage,
- 		set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
- 				__pgprot(_PAGE_TABLE)));
- 		kvm_account_pgtable_pages(next_ptep, 1);
-+		gstage_update_pgtable_stats(gstage, 1);
-+		gstage_update_leaf_stats(gstage, current_level, -1);
-+		gstage_update_leaf_stats(gstage, current_level - 1, PTRS_PER_PTE);
- 
- 		if (flush)
- 			gstage_tlb_flush(gstage, current_level, addr);
-@@ -427,11 +475,15 @@ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
- 		for (i = 0; i < PTRS_PER_PTE; i++)
- 			flush |= kvm_riscv_gstage_op_pte(gstage, addr + i * next_page_size,
- 							 &next_ptep[i], next_ptep_level, op);
--		if (op == GSTAGE_OP_CLEAR)
-+		if (op == GSTAGE_OP_CLEAR) {
-+			gstage_update_pgtable_stats(gstage, -1);
- 			gstage_free_page_table(next_ptep);
-+		}
- 	} else {
- 		if (op == GSTAGE_OP_CLEAR) {
- 			set_pte(ptep, __pte(0));
-+			if (gstage_pte_leaf(pte))
-+				gstage_update_leaf_stats(gstage, ptep_level, -1);
- 			flush = true;
- 		} else if (op == GSTAGE_OP_WP) {
- 			/*
-diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-index e92d564f9..7b2344f59 100644
---- a/arch/riscv/kvm/mmu.c
-+++ b/arch/riscv/kvm/mmu.c
-@@ -814,6 +814,7 @@ int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
- 		return -ENOMEM;
- 	kvm->arch.pgd = page_to_virt(pgd_page);
- 	kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
-+	kvm->stat.pgtable_pages += 1 << order;
- 	kvm->arch.pgd_phys = page_to_phys(pgd_page);
- 	kvm->arch.pgd_levels = kvm_riscv_gstage_max_pgd_levels;
- 	kvm->arch.pgd_split_page_cache.gfp_zero = __GFP_ZERO;
-@@ -847,6 +848,7 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
- 		 */
- 		WRITE_ONCE(kvm->arch.pgd, NULL);
- 		kvm->arch.pgd_phys = 0;
-+		kvm->stat.pgtable_pages -= 1 << get_order(kvm_riscv_gstage_pgd_size);
- 	}
- 	write_unlock(&kvm->mmu_lock);
- 
-diff --git a/arch/riscv/kvm/vm.c b/arch/riscv/kvm/vm.c
-index e52498354..1678fa391 100644
---- a/arch/riscv/kvm/vm.c
-+++ b/arch/riscv/kvm/vm.c
-@@ -14,7 +14,15 @@
- #include <asm/kvm_mmu.h>
- 
- const struct kvm_stats_desc kvm_vm_stats_desc[] = {
--	KVM_GENERIC_VM_STATS()
-+	KVM_GENERIC_VM_STATS(),
-+	STATS_DESC_ICOUNTER(VM, pgtable_pages),
-+	STATS_DESC_ICOUNTER(VM, pages_4k),
-+#ifdef CONFIG_64BIT
-+	STATS_DESC_ICOUNTER(VM, pages_2m),
-+	STATS_DESC_ICOUNTER(VM, pages_1g),
-+#else
-+	STATS_DESC_ICOUNTER(VM, pages_4m),
-+#endif
- };
- static_assert(ARRAY_SIZE(kvm_vm_stats_desc) ==
- 		sizeof(struct kvm_vm_stat) / sizeof(u64));
--- 
-2.34.1
-
-
+Thanks for the pointer to the downstream driver and the CFG bits
+question as well. I'll take a look at that in the meantime.
 
 _______________________________________________
 linux-riscv mailing list
