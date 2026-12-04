@@ -2,113 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A79D9606A322
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 12:21:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85491606A322
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 12:39:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4APld44T;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdifTza2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qmTy1gjZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nxV73cAE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+6q7qY7x293b2zJLEr+M+dXcRU1gsN73WXxF1nrVAAE=; b=4APld44TpvjbHc2nhmBF3ighyo
-	gVBdemuAY/FxcFGRElw/+cIERIEY8rPWTxgBvG9SU/+3XV9hrN4fZF+jlGDJNfvichuTWzfQMuVi+
-	Lpb7H9r5sgIny6Vi11gCpsHjxfNn6EEFs64IQCjVraXpr/V+Nd2MHwnghGrAa3118s5xYht8Uxbzl
-	SyEmc88si0eOf8FPxUi3Y0FERpJNubO9NQ9vpP+cUnlOEOjs3cup25yGzaV+R5CJphEWUik8rM8ij
-	FViW63XevntxGKwN6HgMvxOvWPV/NEOndeJCpLimQxmRKNjHCqbNEDTMXSLxoVmGmiRedJd2Q+m/e
-	F/w9KBqg==;
+	bh=/AT4NqNUobA+6l9Eq+UYdJ4eziv/CLVjQr9j9SUD6pk=; b=qmTy1gjZ850KTYkdqOs4K6OqO9
+	Fl1sFxvscz03EVwvNPEwJimvsmB2c2act1KrnpGmiYIMTMS3QkUZH3ApKq8DW9edgfqFz8h3AeU42
+	WdoVhGK5tH15ijRYOoLCMxfG6wHfaRYiPgrhD375lzerLrzEo+NtU9pUyHK6QwaFLc0HUXaRRg7Zy
+	yodRD2Xn3NJtO6Qi1FjbyFbfmxolhaqh/2QCaKP7TMf4hwLOl3NAtY32GuNfLfr1qo50WB2hrr4RL
+	hTnx44VeEdENpb7S7ETjLnBoLfVd3jf1NYJBhU1EBDsujU0dOpHob3vxSwH68Kgdk3d6ebTZUyox2
+	4+lXbsHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSHl-00000000GI8-1Wnp;
-	Fri, 04 Dec 2026 12:21:25 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZSZG-00000000JGy-2YuP;
+	Fri, 04 Dec 2026 12:39:14 +0000
+Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSHJ-00000000GCd-0oJt;
-	Fri, 04 Dec 2026 12:20:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9E6BB45F29;
-	Fri,  4 Dec 2026 12:20:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B63A1F00897;
-	Fri,  4 Dec 2026 12:20:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386840;
-	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UdifTza262FmGXtgshj5eQdROe2aQlwCzmb9ddCmcl8KDx3k1pfszFRssr5MDbWBz
-	 W7PYzg4iekSaBH0wuXPecQ1gyeDNvakIHyZSbxUSrmUAY1KdzClpocTXr1i8Zz0VA/
-	 Oje6QznRn9EU0cido0ilaY3km6kl7dKsQJaDGPFEluF680QwYA1QA46VwkLgPt1TYJ
-	 nevX05TVjc5YOobF2t7DveeXRZLZq9lWInj9pP2lWEaoiObtc/4EhmxktNj9QnSO/l
-	 LlY17Ov4E750nUTdxIYuOuyX3TFGhZFYD71ENPk/g1uupHae1k4YiYvMOqehO8CVnx
-	 /tgAEtzq7gJew==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>,
-	Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org,
-	stable@vger.kernel.org,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
-	Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v4 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
-Date: Fri,  4 Dec 2026 13:20:24 +0100
-Message-ID: <179638673541.10322.9211891217991517574.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+	id 1xZSZ1-00000000JBS-3pve
+	for linux-riscv@lists.infradead.org;
+	Fri, 04 Dec 2026 12:39:05 +0000
+Received: by mail-pg1-x52f.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so520165a12.0
+        for <linux-riscv@lists.infradead.org>; Fri, 04 Dec 2026 04:38:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796387938; x=1796992738; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KYMFnnYqi7QdTiD9BQcDYSe+jh+1yfPApAhtxyK/fTQ=;
+        b=nxV73cAE1Tm0T5ML1Gum7+Gd3UmVkXoVds9Ds76P/SsUrTtDKl94VjejQfyGUKtbef
+         h5Nqv5L/pbJUgPbidG6qidgnAK31C5syt6EJvJ2uFoFv0mhvKiqZLhFe3t83pq9J4V4+
+         mb287ceDRwm49lnwgH3+e/Bhl6oFcZCgVJshXKzbOgegRYGjF9k3+Z3DRbYm5LrZjEMz
+         X2jtNaYuNpi47eyNyYlqELVyWny4WNk+YQdDodgDM+O3g4I0nzb3tIEDX9LeOJrJBS2P
+         YtW73JwOpJ6KCIrBTB21ZuZDRBW8HEkFgCz/DUwC6Sh7LA+ZIJrc1nT1zPKsWQJ+tZWe
+         4B4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796387938; x=1796992738;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KYMFnnYqi7QdTiD9BQcDYSe+jh+1yfPApAhtxyK/fTQ=;
+        b=XAZFmu9YpoVwNDrXAUONysEwxPw9u1odpnUPRdaeIhdsf1stJW69+QHTIBtlR6Hqnf
+         H3oUKg9sGn2/tCXfrmYLzgzpM3IkKZi0fQSkHLL/zvdyGerCFY4icCMQ4jCaYCijvnWC
+         89/es3Zi/trWXdo+y+hNdk/0BTZULPiosCj6lq8CUbQlAUM/gDRjY/RfnmvWOtuRf+7o
+         SAJ/ojPDwvx+hcnTDQDLOsz/M9Xonef5+S7PuD+ibdeyM1nf4PpzNvEb89lJVlrmpTYV
+         adeow+E+ruQxVSrKW71G1F8zs32Mo8ivjq046n6yf8T7yVqgJmFEOm36KJQ5bJDvyUCA
+         lKtw==
+X-Forwarded-Encrypted: i=1; AL+hErGkIdq5CaNp0xoIPn5Iq3rY7E5L3iqt7a6OEJviGw1yjlqDNbi4o1AFFSCkKhNHjoP3Vd2ag3n+4b0KKA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEJqxEQF2eIWwotNJGc9TjBVsF9sEIHKTXOx+D8voIRDuwQ1Ev8
+	zlHwMCjXWDvFuS9Omr9WH2x6ndBYCo6qLpX4YXFEvfD+UAudzjcSrH+t
+X-Gm-Gg: AZFdTZfmhs4kQC/cu3iMSqEvwfnyF6E1gZcZdRk3VgsJkj8OiofMC9ZoaxlW95feNSg
+	gLUFCY8ese7CSGQ3C3tu4hqVnixpEGkf5nTDblhBVnTm2LEtxkp5dAmOU1As3/JVTIVSS4behP2
+	jO2KQ73/P0Wyr0Mwz2rJWQ8eZCqeg/ytgRcvzkryjVZlPCj/f5wkk/owd0DKJ8asVmg7DvEeMkU
+	dteLrzkaGlLIfypS6bFBjNSK92Kr/1uSNJEKebxyVeTchb/NAk4InjrBeCTXD8F8dGEI9fhOc5U
+	9cb/S2HtWQ0fKXNM0HFWjNaWgurAaPHyVvyNiT1ocFkGUUwvbAt100z6uUSaAlyxG6+rqtYUkc0
+	vI7Z4dQeOwVptP9RGKeRMk+VWNgHGbx4ppwSv4T6NIJAchJ2NG4Q8H/j+wP+kxlGGOLw4WqJiQb
+	eKuc0lhHAVuNLtJTxIsTeBxvL5PtHdDKApMBVrzx+DD1Q2Iv7Xih3mn+HxM1UjGNsJ5vQXlfNin
+	h/q2pPod8c9YN2LIXPVOOtZEYGJL8lDAKEiz3m4QmA4QbG7o6bXG6gDDDsWwq8LZ+tLSDVT55qj
+	o0/QEso38L1O4805VE/itcgm
+X-Received: by 2002:a17:90b:2749:b0:3b4:c66d:262e with SMTP id 98e67ed59e1d1-3b5e06723a4mr1343302a91.64.1796387938510;
+        Fri, 04 Dec 2026 04:38:58 -0800 (PST)
+Received: from duge-G3-3500 ([138.199.21.246])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9893asm9183919a91.16.2026.12.04.04.38.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 04:38:58 -0800 (PST)
+Date: Fri, 4 Dec 2026 20:38:29 +0800
+From: Jiayu Du <duge1256@gmail.com>
+To: Iker Pedrosa <ipedrosa@redhat.com>
+Cc: srini@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, dlan@kernel.org, troy.mitchell@linux.spacemit.com, me@ziyao.cc, 
+	aurelien@aurel32.net, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
+	alex@ghiti.fr, p.zabel@pengutronix.de, devicetree@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/3] Add read-only SpacemiT K3 eFuse support
+Message-ID: <5mpfpf72pgxpouinr2y77npdkudok3tdpdwtrsnq73fdi4hlg2@j5esbwqralqb>
+References: <20261129144250.3212056-1-duge1256@gmail.com>
+ <619edf4b-b708-4f11-b5e9-03668e3a0c54@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <619edf4b-b708-4f11-b5e9-03668e3a0c54@redhat.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_043900_375461_1B7453CE 
+X-CRM114-Status: GOOD (  20.48  )
+X-Spam-Score: 1.5 (+)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,104 +106,54 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026 17:07:02 +0000, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expand to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
+Hi Iker,
+
+On Fri, Dec 04, 2026 at 12:57:02PM +0100, Iker Pedrosa wrote:
+> Hi Jiayu,
 > 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing further code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
+> On 11/29/26 15:42, Jiayu Du wrote:
+> > Tested on a SpacemiT K3 COM260 Kit. Both banks returned the same data
+> > across repeated reads and five unbind/rebind cycles. Reads from the other
+> > banks returned zeros. With the separate K3 thermal series applied, all
+> > seven temperature channels resumed reporting after each rebind.
 > 
-> [...]
+> I'm working on SpacemiT K3 enablement on the K3 Pico-ITX and looking into
+> the SoC thermal sensor support. Your cover letter mentions testing
+> against "the separate K3 thermal series". I checked the archive, but didn't
+> find it, so I wanted to ask if it is going to be posted upstream soon?
+> 
+> If there is a public branch or an earlier posting I missed, I'd be happy
+> to test it on the K3 Pico-ITX alongside this series and provide a
+> Tested-by. Otherwise, if nobody is actively upstreaming the K3 tsensor
+> driver yet, I'd like to pick it up and coordinate so we don't duplicate
+> work.
 
-Applied, thanks!
+Thanks for offering to test this on the Pico-ITX!
 
-I fixed up some more patch descriptions:
+I'm working on K3 thermal support, but haven't posted the
+series yet. I've tested all seven temperature channels and
+unbind/rebind on a COM260 Kit.
 
-- * #1: fixed the subject (p4d|pud|pmd) and the Fixes: tag
-- * #10: fixed a typo in the subject
-- * #12: fixed two typos
-- * #16: minor wording tweaks
-- * #17: fixed the example (pmd_offset()) and a typo
-- * Only kept the link to Christophe's report in #16
+The downstream driver is at [1]. I've asked SpacemiT about the CFG
+bits 25/26 sequence at [2] and am waiting for their reply.
 
-@Levi, your SoB was missing on the patches from Dave and me that you sent
-(#1-#7, #12, #15-#17, #20), so I added it.
+In the meantime, I'd be happy to send the current patches as an RFC,
+with that open question noted, so you can test them alongside the
+eFuse series. It would be great to work on this together.
 
-Please shout if you disagree.
+[1] https://github.com/spacemit-com/linux-6.18/blob/k3-br-v1.0.y/drivers/thermal/k3-thermal.c
+[2] https://github.com/spacemit-com/linux-6.18/blob/k3-br-v1.0.y/drivers/thermal/k3-thermal.c#L242-L251
 
-
-tree: mm/core.git
-branch: core-7.5.folded
-
-Applied patches will appear soon in mm-next, followed by linux-next.
-
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
-
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
-        https://git.kernel.org/mm/core/c/76a63570
-[02/20] ARM: mm: make nommu pgd_t a scalar
-        https://git.kernel.org/mm/core/c/de21e5a2
-[03/20] ARM: mm: make 2-level pgd_t a scalar
-        https://git.kernel.org/mm/core/c/88243a1d
-[04/20] ARM: mm: remove custom pgdp_get()
-        https://git.kernel.org/mm/core/c/871f447e
-[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/28d67fd4
-[06/20] MIPS: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/c6d9c3be
-[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
-        https://git.kernel.org/mm/core/c/e051d1ab
-[08/20] LoongArch: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/fcb4277a
-[09/20] RISC-V: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/9e6637be
-[10/20] RISC-V: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
-        https://git.kernel.org/mm/core/c/f78ab32f
-[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascending order from PGD
-        https://git.kernel.org/mm/core/c/d12f330b
-[12/20] x86/mm: Introduce helper for checking direct map 1G page support
-        https://git.kernel.org/mm/core/c/30c870af
-[13/20] x86/mm: Use pgtable_level enum in effective_prot_pXd()
-        https://git.kernel.org/mm/core/c/88b129b3
-[14/20] x86/mm: Carve out the generic compile-time folded pgtable case in effective_prot()
-        https://git.kernel.org/mm/core/c/eabd8260
-[15/20] openrisc: mm: drop __pmd_offset()
-        https://git.kernel.org/mm/core/c/356d139f
-[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
-        https://git.kernel.org/mm/core/c/5a5dc605
-[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
-        https://git.kernel.org/mm/core/c/60d391ea
-[18/20] mm/pgtable: disallow pXd_page() and friends with folded dummy values
-        https://git.kernel.org/mm/core/c/88b2b135
-[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
-        https://git.kernel.org/mm/core/c/7f1e5a45
-[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
-        https://git.kernel.org/mm/core/c/7bd327d2
-
--- 
-Cheers,
-
-David
+Best regards,
+Jiayu Du
 
 _______________________________________________
 linux-riscv mailing list
