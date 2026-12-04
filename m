@@ -2,69 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF41606A338
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 13:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 492C4606A684
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 13:50:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dUBPvqWx;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cSD3JsiY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=seMGvIRI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP77ZnhT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Message-ID:Subject:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Jn3BliPjomdaanB2BLYS83m9qls+8S7uKpAgXqAjG1k=; b=dUBPvqWxWzg61q2LMr8OEdcQK2
-	7WDbC67+AzYODWQVq0HW6H8WlVv5BkFd9j6esBVTO5EuBXVlFdDAB4qP+dU1OIcjkTLAjqtf+yOxA
-	XUWsNh8XSzWYRQ7qnkyyaG9Rv57VvCGFu0ebi/kFQZ/5lmmPhB+65l0jNeoWolLPzTVv6knNH329l
-	baKOqrGKJEH/K0BIn/WvUd21UsKEAGnvhQRoro5Hn4+Ho799kkiPd+o+UdUyUnPiUhJ8R11V/M9Bw
-	0kDdyQSSrSVVEW7OhBtMjxyKVHNPBrleIGS5Mh0FxbzG21hv4fn0CcMehY5ayIh7o25l7LABCsbF4
-	FRMhtEMQ==;
+	bh=OQRpKqRVrnpwIgSYjgv0WqgLBDX4K4j31OjL5sxBlzM=; b=seMGvIRICJ2rp6VvUIu0rVg345
+	8efwATXH978vRai00eObRkQngx+I7f6FJDhObtvLcMnuYNLz+ZrVhkDVogLo1JSOV3sf3AM3lsBaQ
+	0oNQTuFvrn0eRF+DNplKNUC1A87gpgca71sJVR6t+3rdIPIjxxo2JfndpDHv6tqXVEwis3ybRh8CP
+	N5r5TQkQsTtZ7Q7/u0iFUiQJfbO/TSNg+uYawwkWw0cMjEPhMEOiRfliorvN3TAYkDaDQ3e1V3HXo
+	PjtlfQrslQS9Ubg+XN2pV655yGwZCpGMv02wHUd6D0IIitGMjTQ4ohyiFRqJodxJmTY+RL9eRaVdp
+	gDa6BDbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTfM-00000000TOe-00I2;
-	Fri, 04 Dec 2026 13:49:36 +0000
-Received: from out-152.mta1.migadu.com ([2001:41d0:203:375::98] helo=mta1.migadu.com)
+	id 1xZTfq-00000000TXF-0zxs;
+	Fri, 04 Dec 2026 13:50:07 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTfJ-00000000TM6-0csp
-	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 13:49:34 +0000
-X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=yWY+0CrSkAY+o+8cilpBAdw2SD+6rnwKdkFurg7dWDY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796392171; v=1; x=1796996971;
- b=cSD3JsiY40ZupVQo4I8aimhajNmokxA9pnArd6+lXi+0NID/in/WUH3FXfn9AXOwWR7XaG5G
- gL1/XBmHvi/lYXW1y/qAUv4nquwvZAFeNeFMOgzzDG9R1Hx/NMJISsfbaxHwkPtrTOuN0kXcx0y
- ZQTL+c0H5BoUcTxK3bSS3iuQ=
-X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 4d7f2c89061c5ac6;
-	Fri, 04 Dec 2026 13:49:31 +0000
-X-Mizu-Trace-ID: 4d7f2c89061c5ac6
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 4 Dec 2026 14:48:44 +0100
-From: Andrew Jones <andrew.jones@linux.dev>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: =?utf-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>, 
-	linux-riscv@lists.infradead.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	tomasz.jeznach@linux.dev, jgg@ziepe.ca, jgg@nvidia.com, will@kernel.org, pjw@kernel.org, 
-	palmer@dabbelt.com, anup@brainfault.org, tglx@kernel.org, kevin.tian@intel.com, 
-	fangyu.yu@linux.alibaba.com, nutty.liu@hotmail.com
-Subject: Re: [PATCH v7 0/5] iommu/riscv: Enable MSI remapping and IOMMU_DMA
-Message-ID: <axLEJdkqCXlPkGvD@orel>
-References: <20261022154603.1374754-1-andrew.jones@linux.dev>
- <awQC8jVJC1mQYUTQ@8bytes.org>
- <8e957984-0a63-4a3f-991e-836c911ff166@arm.com>
- <axGbeEXVZvpck_La@orel>
- <2e9c194a-7bf7-4ccd-b558-5aea8de5afe5@arm.com>
+	id 1xZTfl-00000000TUO-14kX;
+	Fri, 04 Dec 2026 13:50:02 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id ACFFD43896;
+	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9421F00897;
+	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796392200;
+	bh=ImN0TcX6i/lzeOPz2ki6W0L23IqXCCwSdQDiCoKh8/w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OP77ZnhTbuRnkrxZAt3945B6E0w1+LbnILaaKhLJFkVt2/im+ep0Fb5e6ss5BWIa5
+	 wA0K0/KXWC0kfIC61tA79x9UAl02FHfl4stEScCawz/lzdOWyDUgFlLDXT2UyzyM9t
+	 BzlpyVV740e8rwgeml/4Mbc3/EPHvQgJ9Nk7qncCKRN3OB7QEE2OsLiEOZdmFDvvBR
+	 Lx27m9ukma5RVeOFd9yZ3Y4+vXDR8P9EH1TraaCvkefEo+wIY5htZ2xefx3B5i6VFf
+	 pAKuie23G2QYykBSnf8QdSEhNUAx+MSVgRHQeIF2qPK7hn9AAHXZiHqF56t7AUt9sB
+	 SHewZIjlR2WHQ==
+Date: Fri, 4 Dec 2026 07:49:58 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Subject: Re: [PATCH v3 1/2] dt-bindings: display: bridge: document TH1520
+ MIPI DSI controller
+Message-ID: <179639219814.2771467.17084084710525058323.robh@kernel.org>
+References: <20261124-th1520-dw-mipi-dsi-v3-0-ffcf2d87971b@iscas.ac.cn>
+ <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <2e9c194a-7bf7-4ccd-b558-5aea8de5afe5@arm.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_054933_479861_FBC26438 
-X-CRM114-Status: GOOD (  14.08  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,51 +64,32 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Cc: Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>, dri-devel@lists.freedesktop.org, Sandy Huang <hjc@rock-chips.com>, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Andrzej Hajda <andrzej.hajda@intel.com>, linux-riscv@lists.infradead.org, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Robert Foss <rfoss@kernel.org>, Andy Yan <andyshrk@163.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, linux-rockchip@lists.infradead.org, Luca Ceresoli <luca.ceresoli@bootlin.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Jonas Karlman <jonas@kwiboo.se>, Han Gao <gaohan@iscas.ac.cn>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org, Neil Armstrong <neil.armstrong@linaro.org>, linux-kernel@vger.kernel.org, Thomas Zimmermann <tzimmermann@suse.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 05:27:28PM +0000, Robin Murphy wrote:
-> On 2026-12-03 4:42 pm, Andrew Jones wrote:
-> > On Thu, Dec 03, 2026 at 04:27:42PM +0000, Robin Murphy wrote:
-> > > On 2026-11-23 9:11 am, J=F6rg R=F6del wrote:
-> > > > Robin, can you please have a look at the iommu/dma changes?
-> > > =
 
-> > > I'm still convinced the internals could be even simpler - or rather, =
-at
-> > > least more aligned into the current mechanism so that VFIO MSI cookie=
-s can
-> > > work too - but that's sent me down a rabbit hole of refactoring the e=
-xisting
-> > > code more than I planned time for... So if the rest is ready, I'm OK =
-with
-> > > landing this version for 7.5, and sending a follow-up proposal later.
-> > > =
+On Tue, 24 Nov 2026 15:56:02 +0800, Icenowy Zheng wrote:
+> T-Head TH1520 SoC contains two DesignWare MIPI DSI host controllers.
+> 
+> Add a binding document for them, referencing the common dw-mipi-dsi
+> binding file.
+> 
+> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> ---
+>  .../display/bridge/thead,th1520-dw-mipi-dsi.yaml   | 103 +++++++++++++++++++++
+>  1 file changed, 103 insertions(+)
+> 
 
-> > =
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-> > I'll quickly address Jason's comments with a v8.
-> =
-
-> Cool, feel free to take an
-> =
-
-> Acked-by: Robin Murphy <robin.murphy@arm.com>
-> =
-
-> for these iommu-dma patches for now.
-
-Thanks for the a-b's, Robin. Unfortunately I forgot to pick them up when
-posting v8. Please reply to the v8 thread to get them on there.
-
-drew
 
 _______________________________________________
 linux-riscv mailing list
