@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CF6606A6A5
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 17:59:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3AD0606A334
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 18:00:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yJzB/fdl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=lszxTHyN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Y51J3Q6;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=mK491PNP;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=x+glBL6L
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,41 +15,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DDWBoYKSKS4My005WAi8Y40ERZtskLXPeNinDexHQ6U=; b=yJzB/fdlVJNDhy9kMNwoudEVbT
-	W6jKX69ZM1Wmr54voBDAYtBywKGilU+pBRh6TR0tWqXBUqW0iIY3F59eJ/NJvExWPx5t1btuE2qcW
-	C3ojgZubeE6Swq+CRrc32JqHxjThgACz4/AeOWITnCK9iNpwtd7QntrD5eoKBxq3RSFpEdfk0mf1g
-	TGUBa9BAQhp0QRPxOegc3hTdQpv2/sKQpyswzVYMJqdZEymy4VojwW+zWWxPUDvU7rngDB2s0ETrB
-	mL/uxqvwDrOEOkypzVzgEmHQ5Gwl23hXYFR0aycN6TB/buyGK47v4OTT48DNUR7joneoWP4uEkzRG
-	Tem3fung==;
+	bh=vvr2buJ5WE8ERKBM30JUxRxtAaNDQPAi3cC2c5Cic0s=; b=0Y51J3Q6RigTN9ZMDdUr6N1lOk
+	6s2kpjKH7HSqXEJSdzGbxjxDoghAVq6XXLpxIiZzYhPv5quu7evUwZYWaWoSxeTbvL7EF58uVZhZH
+	EmAdMQTMfCLAiutq6y2DXTreiceKuiF2TnWVToA/LJFNWxayPd5Sn4E21Fk5ibNA0bDavRdNE49Og
+	lGozch50oEI4nWoo2JsShW8vq1MxtlVtHciNZHtKCW4IBXt7rUOw7WTjnaxmVKMYl68TJFOoLrwFz
+	hO158SfpIwlaRa02gaDozxVfGK+R38CVEaWwgGdZ4Pz3RkYgE+XbNYKFG+JU+VrMT2NzBiiOsGY+D
+	VAPwQkSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXYe-000000017i4-27GJ;
-	Fri, 04 Dec 2026 17:58:56 +0000
-Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
+	id 1xZXZZ-000000017oZ-3HL9;
+	Fri, 04 Dec 2026 17:59:53 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXY9-000000017cn-2Vxm;
-	Fri, 04 Dec 2026 17:58:39 +0000
+	id 1xZXZT-000000017jq-0Obt;
+	Fri, 04 Dec 2026 17:59:49 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=WEz6He6c4SyGFIIfTT3qkPHMIz7ujBfr9oYtu1usKUI=; t=1796407105; x=1797271105; 
-	b=lszxTHyNrkLzNHU/QveFl41uEJrt7ffPzjxrlvrnJxlIhjio/EfO58DA4p/6nc+fvsLhNu6IBU4
-	gRDLFZMq1iMO4oPgeoXK4nGviwPOChedKiTLd8BOIO8ziyju7eQPTPZWm+WzI4HqehT2J/JhHR3AO
-	eYgUvyKI+YMmJW8vOsfVdhJ+/QQsh34HJjl8oFcz9ab65jwC0HlLRQ+ceRY+06RoMyrYHGPA+6zxb
-	Nxj/uLNvv5TZu6j5Fm3rVyQgtdPfIXwxoI8v19zq510OEqugX5qkdfp/aaqVlLzz7b7e7YoHpyty6
-	g96qGNH0s8cNpfxfvssNuq7LI1HDTzxcf8vA==;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=g7fyY6dBsU1D4XLjXhb9UGuM1jJhlLR6h/xxXIcYCwA=; b=mK491PNPMijp1VuUKdWXiJsOi3
+	i2PCLXyGHgh0QtvvHu/6pPcSJOGoTRPnIVEU5fjwm4KhNa7Hn3BgfxshiYfNo+tiR0+ElIp5H57wP
+	HCdtiRUagrpWcOUVlPZGJZP12BZb5jB77/Woc9ct/2LB2ESJEPgdZIJatpFvq9L8zAOeo/egrjWKm
+	RN4lKktSJ8J92NSisjM8ds1T/Zfery1SEbe+8UUBK/1uwobJFA1uRZB7sKac4URWcN7twoolY7MZJ
+	CjXF6ZNSKKKGu/xdRAPabp5NQexSEJEclI+BmDlJHqrKYwa8pWnJJFU05U8y78WTZycjV/FAtqo1N
+	pUh1F1wg==;
+Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZXZQ-0000000EeXs-2nZb;
+	Fri, 04 Dec 2026 17:59:46 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=g7fyY6dBsU1D4XLjXhb9UGuM1jJhlLR6h/xxXIcYCwA=; t=1796407184;
+	x=1797271184; b=x+glBL6LTqVW5ksAciYFxd4BGSlodSDxrN2ZvgL0YS4umaNFIvfoQI9Ya+ae3
+	8riHZ6ThVh685OYfhCXnvaSDqRQGXOXGJn+RGzFvsSRll4D4Cv031WqAnV5pQJopPAWVEgIdZNgqP
+	xFwJdz41wk72mA4YpqrDarCyyqHUpr3ug9SHr/H6q/f54LCbR9F3oN0FWW63ibktMBTSXnSWPR9zv
+	wumKYxDm5C+fg6qBYXEgic5wfa3gn1xECqD/Z2gfX7b80VF9sZu4EZAc2aGN/zyQKr2uw+S8025v8
+	G5e9y/P3wA8RfuiIk0NoZpZQvzDyWAzRW6INCJXCbSzctYoXLQ==;
 Received: from [49.207.236.45] (helo=csail.mit.edu)
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZXXP-006cvL-Jc;
-	Fri, 04 Dec 2026 12:57:40 -0500
-Date: Fri, 4 Dec 2026 23:27:18 +0530
+	id 1xZXYt-006czi-R5;
+	Fri, 04 Dec 2026 12:59:12 -0500
+Date: Fri, 4 Dec 2026 23:28:50 +0530
 From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
-To: Thomas Gleixner <tglx@kernel.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>,
 	Michal Simek <michal.simek@amd.com>,
 	Saeed Nowshadi <saeed.nowshadi@amd.com>,
@@ -64,6 +79,7 @@ Cc: Jassi Brar <jassisinghbrar@gmail.com>,
 	Conor Dooley <conor.dooley@microchip.com>,
 	Caleb James DeLisle <cjd@cjdns.fr>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
 	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
 	Alexandre Torgue <alexandre.torgue@foss.st.com>,
 	Herve Codina <herve.codina@bootlin.com>,
@@ -73,7 +89,6 @@ Cc: Jassi Brar <jassisinghbrar@gmail.com>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Sudeep Holla <sudeep.holla@kernel.org>,
 	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Christian Loehle <christian.loehle@arm.com>,
 	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
@@ -115,20 +130,20 @@ Cc: Jassi Brar <jassisinghbrar@gmail.com>,
 	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
 	Saurabh Sengar <ssengar@linux.microsoft.com>,
 	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH 08/14] irqchip/riscv-aplic, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <axL-_nMyh8DfiOTG@csail.mit.edu>
+Subject: Re: [PATCH 10/14] powercap/dtpm_cpu, hotplug: Update name & callback
+ to match the hotplug state
+Message-ID: <axL_WkYPXoJCgg6e@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
- <87ik19m1rp.ffs@fw13>
+ <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
+ <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <87ik19m1rp.ffs@fw13>
+In-Reply-To: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_095826_645031_CA58FFF3 
-X-CRM114-Status: GOOD (  18.10  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261204_175944_591387_8111597A 
+X-CRM114-Status: GOOD (  17.47  )
+X-Spam-Score: -0.0 (/)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -138,49 +153,37 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Thomas,
-
-On Fri, Dec 04, 2026 at 05:47:06PM +0100, Thomas Gleixner wrote:
-> On Fri, Dec 04 2026 at 00:46, Srivatsa S. Bhat wrote:
-> > The APLIC direct-mode driver registers its CPU hotplug callbacks at
-> > CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
-> > This is misleading because the 'starting' suffix denotes the earlier,
-> > interrupts-disabled STARTING section, and not the ONLINE section.
-> >
-> > Rename it to "irqchip/riscv/aplic:online", following the naming
-> > convention documented in Documentation/core-api/cpu_hotplug.rst.
-> >
-> > Also, rename the registered CPU hotplug startup and teardown callbacks
-> > to match the states that they are associated with.
-> >
-> > No functional change intended, except for the update to the name string,
-> > which gets reflected in sysfs output and instrumentation.
-> >
-> > Fixes: 2333df5ae51e ("irqchip: Add RISC-V advanced PLIC driver for direct-mode")
-> 
-> That's a function name change. What is this actually fixing?
-
-Agreed, this change doesn't need a Fixes tag. I got the same feedback from
-Prasanna and Rafael as well for a few other patches in this series. I'm planning
-to drop all the Fixes tags from this series in v2 (I'll wait a few days before
-posting v2 to see if there is any other feedback to incorporate).
-
-Thank you!
-
-Regards,
-Srivatsa
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+T24gRnJpLCBEZWMgMDQsIDIwMjYgYXQgMDE6NDA6NTRQTSArMDEwMCwgUmFmYWVsIEouIFd5c29j
+a2kgKEludGVsKSB3cm90ZToKPiBPbiBUaHUsIERlYyAzLCAyMDI2IGF0IDg6MjDigK9QTSBTcml2
+YXRzYSBTLiBCaGF0IChNaWNyb3NvZnQpCj4gPHNyaXZhdHNhQGNzYWlsLm1pdC5lZHU+IHdyb3Rl
+Ogo+ID4KPiA+IFRoZSBwb3dlcmNhcCBkdHBtX2NwdSBkcml2ZXIgcmVnaXN0ZXJzIGEgQ1BVIGhv
+dHBsdWcgdGVhcmRvd24gY2FsbGJhY2sKPiA+IGF0IENQVUhQX0FQX0RUUE1fQ1BVX0RFQUQsIGJ1
+dCBuYW1lcyB0aGUgc3RhdGUgImR0cG1fY3B1Om9mZmxpbmUiLiBUaGlzCj4gPiBpcyBtaXNsZWFk
+aW5nIGJlY2F1c2UgdGhlICdvZmZsaW5lJyBzdWZmaXggZGVub3RlcyB0aGUgKHRlYXJkb3duLW9u
+bHkKPiA+IHN0YXRlIHdpdGhpbiB0aGUpIE9OTElORSBzZWN0aW9uLCBhbmQgbm90IHRoZSBQUkVQ
+QVJFIHNlY3Rpb24gd2hlcmUgdGhpcwo+ID4gY2FsbGJhY2sgYWN0dWFsbHkgcnVucy4KPiA+Cj4g
+PiBSZW5hbWUgaXQgdG8gImR0cG1fY3B1OmRlYWQiLCBmb2xsb3dpbmcgdGhlIG5hbWluZyBjb252
+ZW50aW9uIGRvY3VtZW50ZWQKPiA+IGluIERvY3VtZW50YXRpb24vY29yZS1hcGkvY3B1X2hvdHBs
+dWcucnN0Lgo+ID4KPiA+IEFsc28sIHJlbmFtZSB0aGUgcmVnaXN0ZXJlZCBDUFUgaG90cGx1ZyB0
+ZWFyZG93biBjYWxsYmFjayB0byBtYXRjaCB0aGUKPiA+IHN0YXRlIHRoYXQgaXQgaXMgYXNzb2Np
+YXRlZCB3aXRoLgo+ID4KPiA+IE5vIGZ1bmN0aW9uYWwgY2hhbmdlIGludGVuZGVkLAo+IAo+IFNv
+IEZpeGVzOiBpcyBub3QgYXBwbGljYWJsZSBBRkFJQ1MuCj4gCgpHb3QgaXQsIHRoYW5rIHlvdSEg
+SSdsbCBkcm9wIHRoZSBmaXhlcyB0YWcgdGhyb3VnaG91dCB0aGlzIHNlcmllcyBpbiB2Mi4KCj4g
+PiBleGNlcHQgZm9yIHRoZSB1cGRhdGUgdG8gdGhlIG5hbWUgc3RyaW5nLAo+ID4gd2hpY2ggZ2V0
+cyByZWZsZWN0ZWQgaW4gc3lzZnMgb3V0cHV0IGFuZCBpbnN0cnVtZW50YXRpb24uCj4gPgo+ID4g
+Rml4ZXM6IDQ1NzBkZGRhNDMzOCAoInBvd2VyY2FwL2RyaXZlcnMvZHRwbTogRW5jYXBzdWxhdGUg
+ZXZlbiBtb3JlIHRoZSBjb2RlIikKPiA+IFNpZ25lZC1vZmYtYnk6IFNyaXZhdHNhIFMuIEJoYXQg
+KE1pY3Jvc29mdCkgPHNyaXZhdHNhQGNzYWlsLm1pdC5lZHU+Cj4gPiAtLS0KClJlZ2FyZHMsClNy
+aXZhdHNhCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwps
+aW51eC1yaXNjdiBtYWlsaW5nIGxpc3QKbGludXgtcmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpo
+dHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
