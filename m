@@ -2,117 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49223606A33E
-	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 06:02:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EF8606A322
+	for <linux-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 06:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=COl6zS40;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=EGpTydrV;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=uqOF4jK5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gsaef8D6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=TKFsOZ4f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:References:Message-Id:
-	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sySlYzwmqHrhbZe0kAZ4Ys+wZHPpNeZ2Gu1mCpj7b+8=; b=COl6zS40EMz5zaqV7CiztvdFTu
-	5yJctJacW5rKvGSUDGQpcMMTQhmt4MXy6DpsTEhE/HkTQ2lX6CBqkbN7hyDe8l8WvSb6g3Nn/9vrZ
-	deCrRnauY235G+bgCViVVo6BqBySX9aWWNjjnNjMmrfKQUOWMhlKLlRoJuhYpePY/OEPGJkb2aNdH
-	oZPQK09UDypZ4p3zyT+ouCo2AJMGT6PpzQNSa9207xYj+0vpi6ypc93AhDKbe0JxvVi/tETUFstqC
-	zXAAWSTl+K/cm4S/uF9+ZTjVa+0V2WqL6JVXQ8+0YXEMYCtdfBYyUo14LGYPfD1P9u36aTarJOOA2
-	5/efS2Kw==;
+	bh=gWCgRXftDTr7QCYzzJahz3YwcFA2EjLQwEkkh6Taidw=; b=Gsaef8D6NijlCGbVLD4myaPl5F
+	kPWRDdMzUtRTJNvD/nNhnB5A5LiidU5OiZLQp3J5mjY50D9H14+qUOX9YtLB9SNqxwR0mto+V1QoC
+	q2D/KLkVEomG2USOCzLz4ND6V3TmFHYmN2SfRMATyTUdEcuVvDCuduMbRK8838oU0diQcvHMkD2Vc
+	PSk38ce9bhymXLH1F85HRovpFpakANJCYpNbdp3lJqWMKD7I1/ZmeGcu8+IQ1r01QlREDyz4AgnH+
+	OH2ckk4HUMs+kP6yoroxxvY8lSLPpq39++n0r9/jdaYAhcQvgp1xSQF8I9vupYA6C7aHBZjI5k+nD
+	DL+LUvgw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMNX-0000000Gk4H-3vKp;
-	Fri, 04 Dec 2026 06:02:43 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMNU-0000000Gk1w-0Emx
-	for linux-riscv@bombadil.infradead.org;
-	Fri, 04 Dec 2026 06:02:40 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=OcHVUL7P1GwI55y+KcQ25pDcVmyywWRaeaEaruoT1sA=; b=EGpTydrVexLAkQ7cbRsYrUPBh0
-	Ympmf7LxHw8Vbs3uj2pMIxfZlm8DqFBuOI53/HRAq8Ze4DJvzG/LECwbV+SqNA8WQJxSRfuDjoh43
-	dwpY6K9vj141t2Aoa5VH6T3T35YvFJ93WWHGTWz7snQu5nOnbV7M0hBwA4yNq5apaJyVZzIeo/cbB
-	6d9kLibQCapkhsh168T8saTAx7hocTNkwQQvuMG5aAdmBd06MP8Yurw/UvZCVI/4YX33GpBb77OEQ
-	igL6tMwdcYF7heG2uVhJWsEPx7llM5JUH73FxMs6iD2SeErboVhDbGNPKA1cmtTcGLtBMIonKQabi
-	KZE4sn+w==;
-Received: from smtpbgjp3.qq.com ([54.92.39.34])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMNN-0000000E1dC-00Fy
-	for linux-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 06:02:38 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796364118;
-	bh=OcHVUL7P1GwI55y+KcQ25pDcVmyywWRaeaEaruoT1sA=;
-	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=uqOF4jK5PtYzhHdizgzB+xAvusihr2MehOy16qbxcfBt0inpOwTmOFrI2vCMkNyAT
-	 Ai5rb0F8cjvlwh/MUejQvAyu3DybUCFvmbVG0knbwVDapCX6dqj1YHBlW9jZmnr1GS
-	 Bu40PAGOsNJ/Q+/uYXA+FGfFY6uHCwgZyiS4xin0=
-X-QQ-mid: zesmtpgz8t1796364116tf8fc6896
-X-QQ-Originating-IP: runBg+002fD7zF8ch7ojoDFxuUs/9i6akVlzB8+7QSQ=
-Received: from = ( [183.48.244.222])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 04 Dec 2026 14:01:53 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 5069307111577790227
-EX-QQ-RecipientCnt: 18
-From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Date: Fri, 04 Dec 2026 06:01:34 +0000
-Subject: [PATCH v5 4/5] riscv: dts: spacemit: Add the K3 APB timer
+	id 1xZMuZ-0000000Gp4J-1UB1;
+	Fri, 04 Dec 2026 06:36:51 +0000
+Received: from linux.microsoft.com ([13.77.154.182])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZMuS-0000000Gp0m-0f8b;
+	Fri, 04 Dec 2026 06:36:49 +0000
+Received: from [10.94.176.68] (unknown [52.172.102.253])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 12A4C20B7169;
+	Thu,  3 Dec 2026 22:36:21 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 12A4C20B7169
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796366202;
+	bh=AdwAbrXu9k8IxzuC37lLJZp5RHtFlX0YXxDFBjwSgPQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=TKFsOZ4fWnDBkGog0upPkKS4bjMjGib1uJNTtkBjtxWB6Q26mBhbkiCZ9AVukSGix
+	 QHPg5T+Utw87Fq55f/1HOiY10rJpSL40ULuDvNamAIYjPBZyvnd86wemY4BUy+VCTm
+	 U/wlFdcr363G2dm5k6J/CmmrUeFNZw1qW9Cr8I3w=
+Message-ID: <ac7f8117-fcf8-486f-be6e-2bb52128c7ff@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 12:06:19 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-spacemit-soc-timer-v5-4-c863b6ffc645@linux.spacemit.com>
-References: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
-In-Reply-To: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1484;
- i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
- bh=JChpqalPA/ZDgJGHsR+bgD7AcQUT3Yyo3PUJcXmqVCU=;
- b=owGbwMvMwCU2g/N9w09jE33G02pJDNlC4bZz51uU3TF7c5s5k10/j8GAqeaUz3JR1cOVmW231
- yVJ7+LpKGVhEONikBVTZOl+wLOtwCfKtkCg0BdmDisTyBAGLk4BmAjPbkaGxf7rK5X23hDPkfd9
- sn3y5qKUE7np5/rYflz48lTn2Z5Qbob/xX2MwnxH0w7NbdLk7/7uuNdncbFS9fTl7us/XJw7e+t
- mPgA=
-X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
- fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: Noy+ibaQGaj1UNoj2QF5aeaWaP+ccRTyg81FWIY4J4A8FiPKPGgQYazG
-	kYxWf0dR74o0+i7gzKKM/SmuRu2O3niYnzj1ZieRPyZ0+w/9c8kupfguePb2mYscbFnieas
-	gAf5Sczz+bLXonfzQ6B+F9rxlKS8zKEXKDMKaESgJJ/BgCCQWKAUIXKZd4XPi5VanEv8mFW
-	yFQBX9y9p5ff5IYh6lc3gMGC5KeK+Tbzf2559W6HKXKaKkTqEQsSsneLD1ri0nFVHkvvIg+
-	X+9YB1KbzhRxu03SC4zv2I4e5O/BZ8EhjgYM3Y9NylA/VHCxeJBqFa4/YIko261/uZ2YB7P
-	KqT7dsa19udQIIfId6IsVqcGcnepHcR/Fk8yEke47dNQsrwTK5zDTl83ZlbdIEStVqDPrpf
-	3jY8yQXYTF9vajsPJRz8/FfHm9ow0kJ8ZJmkEdRCepMCwEv5S6N00f10QbASbMBo9ilBlZt
-	e/UitsaEFrfL6enynR5Y690AJ/6OazlBPOMDQDVvCIooG8gTvBqjggtg8oik5qsTQP/x40Y
-	FBmyDlcxTzmL7ja79/tPdjES1pw/VbDWl18KVs3dsxtdaNvAar70n3+g7FjU9iuOx8tLfjY
-	AjqDORp3E2mDfhOPUfw7lkanS/ikMFgGPeux4eQmVKwdsSVD+E8HoktPjnuaRHz1qb8tHtd
-	D+disVUP3X1oGoOZFYHC+igY56KTgrVovmE3iluvLbEalBCE3+wyb2jIEDJmSC3/SUIOQUR
-	mtPS2oPsgF+FQNAks9WgheCA5AxlA1w2DbImMUrz57O+tGzI+N4ZE6toTNxSuEsRq8wAR7w
-	QNLrvzXUcY11t+TY33tMCTjl7f83EWcXqmmJcxrDcUNEhKiW4+swECy8hw99tjCVRgtTWoo
-	Ty8/vcTiUsXvQFSTcTL9SfuGDeDpGtUupR62sMOCyPFy/YyiQgfPWNVWI7ImQbUIyj/7H3G
-	0OSoIat/+Z8vCmLN9AoG+80mIh+0TwLfzvkEhrS4svdV3KJ1MdvLaYp0SpuzeF37trXl0ET
-	lkETH2IjEIAdcg+fAoyNYxFkx/KTAwwtKkDMEshw0h3qdi7oMPMWOWYdrFHps/92CwolEmn
-	cXVrtZMJ5//sZ9xXAIOen7j/lDbEviLvku7o63OwX5BJvqU7aZVQ1Xx6PVUaOZK0A==
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-QQ-RECHKSPAM: 0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 04/14] clocksource/drivers, hotplug: Update name &
+ callbacks to match their hotplug states
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
+ Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ Anup Patel <apatel@ventanamicro.com>,
+ Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
+ <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Chris Packham <chris.packham@alliedtelesis.co.nz>,
+ Markus Stockhausen <markus.stockhausen@gmx.de>,
+ Sander Vanheule <sander@svanheule.net>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Christian Loehle <christian.loehle@arm.com>, Anup Patel
+ <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+ =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
+ Sumit Garg <sumit.garg@kernel.org>,
+ Etienne Carriere <etienne.carriere@linaro.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Zqiang
+ <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+ Saurabh Sengar <ssengar@linux.microsoft.com>,
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_060236_398091_3EE2BF16 
-X-CRM114-Status: UNSURE (   8.24  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261203_223646_538095_7D3F0C8D 
+X-CRM114-Status: GOOD (  24.67  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,58 +125,168 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, Iker Pedrosa <ikerpedrosam@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the APB timer at 0xd4016000 and its counter 0 interrupt so it can
-provide a shared clockevent. Select the oscillator-derived 1 MHz input
-and connect the functional clock, bus clock and reset.
 
-The register interface is compatible with K1, so use the K1 fallback
-following the K3 compatible.
 
-Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
-Reviewed-by: Anand Moon <linux.amoon@gmail.com>
-Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
----
- arch/riscv/boot/dts/spacemit/k3.dtsi | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
+> The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
+> CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
+> Conversely, the Realtek Otto timer labels
+> CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
+> 
+> Use ':online' for the ONLINE states and ':starting' for the STARTING
+> state, as documented in Documentation/core-api/cpu_hotplug.rst. This
+> makes the hotplug state names describe the actual callback execution
+> sections.
+> 
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+> 
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Fixes: 3b4c33ac87d0 ("clocksource/drivers: Add EcoNet Timer HPT driver")
+> Fixes: bee33f22d7c3 ("clocksource/drivers/nxp-pit: Add NXP Automotive s32g2 / s32g3 support")
+> Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System Timer Module for the s32gx platforms")
+> Fixes: 4bdc3eaa102b ("clocksource/drivers/realtek: Add timer driver for rtl-otto platforms")
+> Fixes: 435167b4f301 ("clocksource/drivers: Add support for the Renesas RZ/N1 timers")
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>   drivers/clocksource/timer-econet-en751221.c |  6 +++---
+>   drivers/clocksource/timer-nxp-pit.c         |  6 +++---
+>   drivers/clocksource/timer-nxp-stm.c         |  6 +++---
+>   drivers/clocksource/timer-rtl-otto.c        |  2 +-
+>   drivers/clocksource/timer-rzn1.c            | 10 +++++-----
+>   5 files changed, 15 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocksource/timer-econet-en751221.c
+> index 1859335345b5..9faa54becba2 100644
+> --- a/drivers/clocksource/timer-econet-en751221.c
+> +++ b/drivers/clocksource/timer-econet-en751221.c
+> @@ -93,7 +93,7 @@ static int cevt_set_next_event(ulong delta, struct clock_event_device *dev)
+>   	return 0;
+>   }
+>   
+> -static int cevt_init_cpu(uint cpu)
+> +static int cevt_cpu_online(uint cpu)
+>   {
+>   	struct clock_event_device *cd = &per_cpu(econet_timer_pcpu, cpu);
+>   	u32 reg;
+> @@ -159,8 +159,8 @@ static int __init cevt_init(struct device_node *np)
+>   	}
+>   
+>   	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+> -			  "clockevents/econet/timer:starting",
+> -			  cevt_init_cpu, NULL);
+> +			  "clockevents/econet/timer:online",
+> +			  cevt_cpu_online, NULL);
+>   	return 0;
+>   
+>   err_unmap_irq:
+> diff --git a/drivers/clocksource/timer-nxp-pit.c b/drivers/clocksource/timer-nxp-pit.c
+> index 2f70d1d5e21b..e446f5fe691e 100644
+> --- a/drivers/clocksource/timer-nxp-pit.c
+> +++ b/drivers/clocksource/timer-nxp-pit.c
+> @@ -240,7 +240,7 @@ static void pit_clockevent_per_cpu_exit(struct pit_timer *pit, unsigned int cpu)
+>   	per_cpu(pit_timers, cpu) = NULL;
+>   }
+>   
+> -static int pit_clockevent_starting_cpu(unsigned int cpu)
+> +static int pit_clockevent_cpu_online(unsigned int cpu)
+>   {
+>   	struct pit_timer *pit = per_cpu(pit_timers, cpu);
+>   	int ret;
+> @@ -326,8 +326,8 @@ static int pit_timer_init(struct device_node *np)
+>   	pit_instances++;
+>   
+>   	if (pit_instances == max_pit_instances) {
+> -		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "PIT timer:starting",
+> -					pit_clockevent_starting_cpu, NULL);
+> +		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "PIT timer:online",
+> +					pit_clockevent_cpu_online, NULL);
+>   		if (ret < 0) {
+>   			pit_clockevent_per_cpu_exit(pit, pit_instances);
+>   			goto out_pit_clocksource_unregister;
+> diff --git a/drivers/clocksource/timer-nxp-stm.c b/drivers/clocksource/timer-nxp-stm.c
+> index ca6c0df0e548..043c0dfec021 100644
+> --- a/drivers/clocksource/timer-nxp-stm.c
+> +++ b/drivers/clocksource/timer-nxp-stm.c
+> @@ -324,7 +324,7 @@ static int nxp_stm_clockevent_per_cpu_init(struct device *dev, struct stm_timer
+>   	return 0;
+>   }
+>   
+> -static int nxp_stm_clockevent_starting_cpu(unsigned int cpu)
+> +static int nxp_stm_clockevent_cpu_online(unsigned int cpu)
+>   {
+>   	struct stm_timer *stm_timer = per_cpu(stm_timers, cpu);
+>   	int ret;
+> @@ -467,8 +467,8 @@ static int nxp_stm_timer_probe(struct platform_device *pdev)
+>   	 * initialization by registering the clockevents
+>   	 */
+>   	if (stm_instances == num_possible_cpus()) {
+> -		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "STM timer:starting",
+> -					nxp_stm_clockevent_starting_cpu, NULL);
+> +		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "STM timer:online",
+> +					nxp_stm_clockevent_cpu_online, NULL);
+>   		if (ret < 0)
+>   			return ret;
+>   	}
+> diff --git a/drivers/clocksource/timer-rtl-otto.c b/drivers/clocksource/timer-rtl-otto.c
+> index 0d1b9a01a94c..6522f548de07 100644
+> --- a/drivers/clocksource/timer-rtl-otto.c
+> +++ b/drivers/clocksource/timer-rtl-otto.c
+> @@ -286,7 +286,7 @@ static int __init rttm_probe(struct device_node *np)
+>   		pr_err(" setup of timer %d as clocksource failed", clkidx);
+>   
+>   	return cpuhp_setup_state(CPUHP_AP_REALTEK_TIMER_STARTING,
+> -				"timer/realtek:online",
+> +				"timer/realtek:starting",
+>   				rttm_cpu_starting, NULL);
+>   rollback:
+>   	pr_err("timer registration failed\n");
+> diff --git a/drivers/clocksource/timer-rzn1.c b/drivers/clocksource/timer-rzn1.c
+> index 918e80ce5c62..1f6ad647c7aa 100644
+> --- a/drivers/clocksource/timer-rzn1.c
+> +++ b/drivers/clocksource/timer-rzn1.c
+> @@ -176,7 +176,7 @@ static struct clocksource rzn1_clocksource = {
+>   /* Timers table where 16-bit timers will be assigned per-cpu */
+>   static struct rzn1_timer *rzn1_tab_timers;
+>   
+> -static int rzn1_local_timer_starting_cpu(unsigned int cpu)
+> +static int rzn1_local_timer_cpu_online(unsigned int cpu)
+>   {
+>   	struct rzn1_timer *timer;
+>   
+> @@ -200,7 +200,7 @@ static int rzn1_local_timer_starting_cpu(unsigned int cpu)
+>   	return 0;
+>   }
+>   
+> -static int rzn1_local_timer_dying_cpu(unsigned int cpu)
+> +static int rzn1_local_timer_cpu_offline(unsigned int cpu)
+>   {
+>   	struct rzn1_timer *timer;
+>   
+> @@ -366,9 +366,9 @@ static int rzn1_timer_probe_first(struct platform_device *pdev,
+>   	 */
+>   	rzn1_tab_timers = tab_timers;
+>   	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+> -				"clockevents/rzn1/global_timer:starting",
+> -				rzn1_local_timer_starting_cpu,
+> -				rzn1_local_timer_dying_cpu);
+> +				"clockevents/rzn1/global_timer:online",
+> +				rzn1_local_timer_cpu_online,
+> +				rzn1_local_timer_cpu_offline);
+>   	if (ret < 0)
+>   		return dev_err_probe(dev, ret, "Setup CPU hotplug state failed\n");
+>   
+> 
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index e89d2cc5ca8c..7c78fce0ebec 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -777,6 +777,18 @@ syscon_apbc: system-controller@d4015000 {
- 			#reset-cells = <1>;
- 		};
- 
-+		timer1: timer@d4016000 {
-+			compatible = "spacemit,k3-timer", "spacemit,k1-timer";
-+			reg = <0x0 0xd4016000 0x0 0x100>;
-+			clocks = <&syscon_apbc CLK_APBC_TIMERS1>,
-+				 <&syscon_apbc CLK_APBC_TIMERS1_BUS>;
-+			clock-names = "func", "bus";
-+			assigned-clocks = <&syscon_apbc CLK_APBC_TIMERS1>;
-+			assigned-clock-rates = <1000000>;
-+			interrupts = <26 IRQ_TYPE_LEVEL_HIGH>;
-+			resets = <&syscon_apbc RESET_APBC_TIMERS1>;
-+		};
-+
- 		uart0: serial@d4017000 {
- 			compatible = "spacemit,k3-uart", "intel,xscale-uart";
- 			reg = <0x0 0xd4017000 0x0 0x100>;
+Looks good to me.
 
--- 
-2.56.0
-
+Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 
 _______________________________________________
 linux-riscv mailing list
