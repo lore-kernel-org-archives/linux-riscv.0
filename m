@@ -2,150 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B420A606A688
-	for <linux-riscv@archiver.kernel.org>; Sat,  5 Dec 2026 12:07:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11606606A335
+	for <linux-riscv@archiver.kernel.org>; Sat,  5 Dec 2026 15:51:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Poj4Y/He;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bBAXyQDG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gu3oogeK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZnhqzaAu;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=I4Sn5ZI1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Subject:Cc:To:From:Message-ID:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:Subject:Cc:
+	To:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tSavXP/jWyTfyMAj94Di4RTNH0GMOFbXq3Pl6d2wF7U=; b=Poj4Y/HeYw8rT1B5+HGk2Mxe+w
-	vOzRtXFOhtx4thdrtBZUoKQEoTMSJ2Mwh8eExJnOWQAzgasRYgHmTdBrVUoe/l5ePm9FYq2c80kwl
-	oH9deROxluRG/J/OC9zusUhUU2R6m2gbq/mmCf0/43CJYAZsTmPayaoQL2v+uzD1qrb9GtCzLH/pS
-	IcRvNET6MGhYf51N593M3f3Zuppz4GgoW0bx4XbnUNwJ7xME3EkIfIvEazV6ldK5c58nxcUPfNwjf
-	4PKvvUn8EdNzPw99EhR/wDwsYmI+RIJLZCvkZc57zG7jH8PdOEC9TPc7qNHqSP0rJg8WyqT2V3AG6
-	GPu+kVSA==;
+	bh=bDnTiY28Y5gGJ30c7Glqg36s3+jFUYld0AUzVz9/iEM=; b=ZnhqzaAuE6rSXNrS56nPes1aAf
+	7vfhvd/nlxG/EN0BinvUQoQdhb9marImMZ9bUVH4+AxE4Go7KovH21YqGNGZdLuqWrWbmyi5pe/HT
+	VFgaOMEgSU5rleNFjI+14t+3B6jpVKUc+IxTgMPqtW4kmQHIfZbqZXGwme47vfres4+miTDHNgKZw
+	92pusVF2fip9TrvAwPsLPfgfJ4Ae1SE9Mu5zTmTxaShDXDepolV9aoRe4vkVKnGJscztaXetTUMpO
+	YVR8PIrki+X2/3kJEKSl8SvaK7nSIJ+pudOnTz1JhJn4/7DxjMky+mj+K8bXU/k/a5IVfBAIiOWCh
+	gEI4jmZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZoYE-00000002Nul-1JN9;
-	Sat, 05 Dec 2026 12:07:38 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xZs2e-00000002cn8-192R;
+	Sat, 05 Dec 2026 15:51:16 +0000
+Received: from sender5-op-o15.zoho.com ([165.173.182.15])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZoYC-00000002Nu6-0Bfq
+	id 1xZs2a-00000002cmU-3CT2
 	for linux-riscv@lists.infradead.org;
-	Sat, 05 Dec 2026 12:07:37 +0000
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5968Kd1028887
-	for <linux-riscv@lists.infradead.org>; Sat, 5 Dec 2026 12:07:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	n2m2Nr9jMY6zt3x6eXP+wm5KgTAI5sBuPH9tPJ4+ITE=; b=bBAXyQDGt/L532zt
-	yoiKusAJrycJUDMEDvWBclHDXXmXC7WqZ3NloQTxf3LRh3OvrTdBu+DE73RfozXu
-	sDMU7g1iszJoz5Oocd1qFfwi1W0XOhHkJ6ggE6OoWZo1gVmHrDaNCi2FfqxmxL8c
-	KkPt+T/JQX9FmsfcE5LP38KGHJubr8m3bmUa9a09/3MVuCqkgq28h6TRLFkcxtCI
-	ip0Sz0miKrsQ3dhInVnokjIeH3H1cp9SY8JriA0qoKT04Ti0F945iXVopVUSEpTJ
-	cVqkelf92/h/iJ+aMSxFXv85BdjJzH2tWo8tk75UwEQQhrzaBJBRXx2pWKt36XX+
-	ry9nwA==
-Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjtgujw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-riscv@lists.infradead.org>; Sat, 05 Dec 2026 12:07:34 +0000 (GMT)
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b50256700cso23146567b3.3
-        for <linux-riscv@lists.infradead.org>; Sat, 05 Dec 2026 04:07:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796472454; x=1797077254; darn=lists.infradead.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=n2m2Nr9jMY6zt3x6eXP+wm5KgTAI5sBuPH9tPJ4+ITE=;
-        b=gu3oogeKK6AYLWqvIj1jv1Z8+dPqyXH9ZZHckT5tr0XorzmGF14eLX1eb5OszNp3xE
-         /p20CEboKt01c1+s85UfnUfcvWK1jwCsg5hsjT0D3HdhnL0OF6EvRpnhKal/yWMCzifB
-         UhETdLu+xbjDNIPXjEhhEyOFjfq1YNNXoutU7Wh+G2xsOj1smAWtmPe431pBtbshLx2F
-         9yXvz10QeT4GhKNDurbetI6UtAqP8KB/6NqJs4tEevBbBtCqCIqhIMqHECVdJcKu+zhp
-         8f+W5hu075hMA82RAsmvnNHJlMQGgfy+b7t+/Dao8yc10v03Qraj+3dwJvMs7V694iHF
-         +mSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796472454; x=1797077254;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=n2m2Nr9jMY6zt3x6eXP+wm5KgTAI5sBuPH9tPJ4+ITE=;
-        b=txyxm1eZZgCY3kz0T38nXDsu03+jx3/FIsQDwDqX6AxOd5yFl/Q4CK+eQyzeJrj964
-         rEmHhfNijV2hQRQ5VSPs4lhrxM1wMj9okGFkvwkHC2/W03qUKU1Ra0a7JjhJftHQ4BbE
-         1Ix526IZr2V0Fdk1Hxz8HEnwqF7U8jST9/vv1VsdxzS6OhB0OrEss4GPqgvaUQB5Pxuz
-         fvKUnEpaUt7CtKO0frj3JCUnRjkv3tFotxTiyhedDTLux+l3vvajJUk2tGf2tn5cmL77
-         JN5vaT0LN/iw1uSSOTVYDz0RmHsrle60Jv1MF9HCN6MUURSxt48cud0wj+7A4kDcIRUS
-         afaA==
-X-Forwarded-Encrypted: i=1; AL+hErEPe6OiV/JRMTUXVI161dopLHzM4Hzj48HJffvTZ3NZmhHkvsP1kD+wfKD+ApWiFUwbAfvV7+ZRT4cVqg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFKf09/ibFTzTTeWqsQAjcvcVhDYcxFTGUciddPFcpPLYlCNrVX
-	BueyZifxxCgf8K6QWiQSsoBwC5SBjro4EauNUqdjAM9TqPUuKxDpbgggOdW9vzCCWwI4Gq3z0BI
-	BedwJywfvqCNOLVLK6k6Vk2ag72ZvAzx972RV0T3S+SgWSEg+i1Tq/yk2bskPcuYyw0QTLV8=
-X-Gm-Gg: AZFdTZcF6ykw/gq8pfrOikqEn6pyU76JeILXUuMXvK30BA2om3dy5v7SVUsHa0pJBRB
-	YHKuatn2xjCwMOjUg/HZQ2o0mqNKlDMhgrd/MMmVWjosaUGyjR8ZGjWyf7PnZ/CKNT1XM8sMyhH
-	nZLPwsR1dgBMsP3ws6SHkEfFLB0zATw378fh76S8UoT6QccfQb8GMXbovIV4GMIVM4j8LacXImG
-	WEVIWPgPLXQzAeSdvSo0lHpovjhdoQmdMVstTTLiCH15QE19+QIvXa/x9dam67fBqKOoJadbR1j
-	CcXVapDlXcBX6BEhGIpsHn9cH3fWCRoHeiGVJkT6cm+PVTCOAbjyqbSVm4H3kV3bfwlxwv7zbk0
-	2HBnLetoqKJMPsaIETVRobLxVF1RkIOLRfzvygLKHz1Avvx4zMhbbEFNS2+YhwN/O7YYd3EI0IF
-	gPS3AYdClyiQ==
-X-Received: by 2002:a05:690e:128c:b0:67d:b117:d20b with SMTP id 956f58d0204a3-67f6a4088c3mr2063872d50.16.1796472453869;
-        Sat, 05 Dec 2026 04:07:33 -0800 (PST)
-X-Received: by 2002:a05:690e:128c:b0:67d:b117:d20b with SMTP id 956f58d0204a3-67f6a4088c3mr2063859d50.16.1796472453345;
-        Sat, 05 Dec 2026 04:07:33 -0800 (PST)
-Received: from localhost ([120.244.9.50])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1ba08sm2165593d50.14.2026.12.05.04.07.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 04:07:32 -0800 (PST)
-Date: Sat, 05 Dec 2026 07:07:24 -0500
-Message-ID: <b7d84209803965f9c300ac14f501da48.guodong.xu@oss.qualcomm.com>
-From: Guodong Xu <guodong.xu@oss.qualcomm.com>
-To: Radim =?utf-8?b?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
-        Anup Patel <anup@brainfault.org>, Paul Walmsley <pjw@kernel.org>,
-        Deepak Gupta <debug@rivosinc.com>,
-        Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
-        Alexandre Ghiti <alex@ghiti.fr>, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-        Conor Dooley <conor@kernel.org>,
-        Charlie Jenkins <thecharlesjenkins@gmail.com>,
-        Andy Chiu <tchiu@tenstorrent.com>, kvm-riscv@lists.infradead.org,
-        kernel@oss.qualcomm.com
-Subject: Re: [PATCH] riscv: cfi: parse riscv_nousercfi before riscv_fill_hwcap()
-In-Reply-To: <DMYLY5JOE18Z.2CQQGB4INJ4RH@oss.qualcomm.com>
-References: <20261108-nousercfi-early-param-v1-1-ea22d3a60683@oss.qualcomm.com>
- <DMYLY5JOE18Z.2CQQGB4INJ4RH@oss.qualcomm.com>
+	Sat, 05 Dec 2026 15:51:15 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1796485860; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=f2rHpcG2wG+bftWglzy4qFPSgwiZvDE7HseM6BYuBBGQ7bmE/LR7v1SH3B7iuVjuyMS2Vly1Q/v9oiLqFOdjkOx1t5x0YwUrkmchzFN8K5m435g+iCcJWUhAhEA4ySXTgYyTNrtuVeueDAxfb7VHPnQSuP5sLQSUf/uMMHzejLc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796485860; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=EVl5xW5gJBHBKVNh7H2Qbeo76oB6HgsWqlCEKUHN2Kg=; 
+	b=QBRLeWnauOK2v5v97t/ubOsqjV0Y3SOBdaYQ1cTDXN/HbBSL3WpDjMw8prk5ZCN7TtcvUHpHnhGtgglsPJLrnJzO8hbGNHJZ5sKeWdk38PSV+LNWTruXSayXPGjP7zjlr3Qv7goFeJJG0bvT5ASBE8Hr4vIC0k9Xd/92ap7ZQkA=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=pigmoral.tech;
+	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
+	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
+DKIM-Signature: a=rsa-sha256; b=I4Sn5ZI1+Hek/h7Y8RXlXw7EjxlGUHxGq20fx8UOy1sWbMGcaD82gByau+/EOL7i1I69NWUm2WnvDkZMCm0mLDVIXghqANmzYWURpeWkpFguNfrKBuFwu704x3qiyATY+Hw4bKGy1AARazSHIcefaolOMOUU3WYS9/bu1t6kAoY=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=EVl5xW5gJBHBKVNh7H2Qbeo76oB6HgsWqlCEKUHN2Kg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796485856162928.5267917477655;
+	Sat, 5 Dec 2026 07:50:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA0OCBTYWx0ZWRfX4CqKx66LqOlJ
- pPIDFJUfsnsPbnOFeVR1u7pRVELVfMYm0QqFmrhkFejzvnIIsCen4bbeOKilxTVoauYUThyv0mI
- 82YCNRi4bnLyWp2E7gnGZUcBOWJoTHeAV9YlcBvlo1ysIBocOLOFMi+Da9ToJ4TEPARz1GlG9MV
- HvXqgDRs8XljYm0ELppd2BP1HGXmJi2Vk/kXw02zfRzu8fdWKAvTa3O9ZDyahf+yhrq3SRLdD+S
- LEJxiGWKIg8oF+hHudbKnDU7MhRTZiMAbpxC2F8dAQG/cK32OtEZEmtFFM6CTCftvVigOozoR5D
- trolo8X5+mMIebwPufBQDaRfpyKlfxommVwz26CIEBSP6pJysjmJlAbQGGzstmhXijF8SAOH4G2
- 241vu5FXpzZOxqHGoyqpu9hRjNDpze111ATRE8qLDqA7xjkZthikWFEtpSozliZQ+Dhz5TE5elt
- 87EQtS1yO26nC4SdW2Q==
-X-Proofpoint-GUID: 9wq3embVGYdshvf8v4R0r-ZqMNTO1FMn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA0OCBTYWx0ZWRfXwKob3VPTuFTF
- V6RL/hk306SktyFXipSVEnB1PxxFloFsG9ERtpxczpJl2X3O7qFMjYzRyhsk1dJ4T8eDhGz2MGk
- 3tBm7aMIygU1lhgGPCdFUswnxCObEzU=
-X-Authority-Analysis: v=2.4 cv=c4U+0h9l c=1 sm=1 tr=0 ts=6b13fe86 cx=c_pps
- a=72HoHk1woDtn7btP4rdmlg==:117 a=38Z97H8LnFdPCfNg/9Oelg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=LDcyo4_c80dZv4EJVywA:9 a=QEXdDO2ut3YA:10
- a=kA6IBgd4cpdPkAWqgNAz:22
-X-Proofpoint-ORIG-GUID: 9wq3embVGYdshvf8v4R0r-ZqMNTO1FMn
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0 impostorscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050048
+Mime-Version: 1.0
+Date: Sat, 05 Dec 2026 23:50:48 +0800
+Message-Id: <DNCX31CXPHLC.37WA7PGMYW1Q4@pigmoral.tech>
+To: "Guodong Xu" <guodong.xu@oss.qualcomm.com>, "Yixun Lan"
+ <dlan@kernel.org>, "Junhui Liu" <junhui.liu@pigmoral.tech>
+Cc: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Alexandre Ghiti" <alex@ghiti.fr>, "Anup Patel" <anup@brainfault.org>,
+ <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>, "Guodong Xu"
+ <guodong.xu@linux.dev>
+Subject: Re: [PATCH RFC] riscv: dts: spacemit: k3: Disable the ACLINT SSWI
+ node
+From: "Junhui Liu" <junhui.liu@pigmoral.tech>
+X-Mailer: aerc 0.22.0
+References: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com>
+In-Reply-To: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com>
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_040736_280927_0BBC5B44 
-X-CRM114-Status: GOOD (  32.28  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261205_075113_224012_B95008EA 
+X-CRM114-Status: GOOD (  33.10  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -158,110 +80,136 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 18 Nov 2026 21:09:53 +0100, Radim Krcmar wrote:
-> 2026-11-08T04:42:01-05:00, Guodong Xu <guodong.xu@oss.qualcomm.com>:
-> > ISA bitmaps don't honour riscv_nousercfi because the ISA bitmaps are
-> > composed during setup_arch(), while riscv_nousercfi is a __setup()
-> > parameter, and those are parsed from start_kernel() after setup_arch()
-> > has returned.
-> >
-> > As a consequence, the riscv_nousercfi test in riscv_cfilp_validate() and
-> > riscv_cfiss_validate() always sees zero, and Zicfilp and Zicfiss stay in
-> > the ISA bitmaps even when user CFI is disabled on the kernel command
-> > line.
+Hi Guodong,
+
+Thanks for your report.
+
+On Fri Dec 4, 2026 at 5:26 PM CST, Guodong Xu wrote:
+> The K3 has two devices that can deliver IPIs for an S-mode kernel, the
+> IMSIC and the ACLINT SSWI [1], and the kernel uses one of them. The
+> IMSIC node comes first in the device tree, so the IMSIC registers first
+> and provides the IPIs.
 >
-> (I thought that was the intention.)
+> With the SSWI driver built in (CONFIG_ACLINT_SSWI=y), the SSWI probe
+> then fails on each boot. On a K3 Pico-ITX board:
 >
-> riscv_nousercfi definintely should disable the hwprobe reporting of
-> those features (my series did that), and prevent their enablement in
-> user-mode.
+> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs using interrupt 1
+> [    0.000000] irq_aclint_sswi: interrupt-controller@f181c000: register 8 CPUs
+> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
+> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@f181c000 ((____ptrval____)), parent (____ptrval____)
 
-Thanks for the review, Radim. Yes, that's what I expect too. And it
-is also what kernel-parameters.txt says the option does ("Disable
-user CFI ABI to userspace even if cpu extension are available"), I
-mean the user-mode part.
+The initialization failure above seems to be due to both drivers trying to
+register as the IPI provider. I don't think this justifies disabling SSWI.
+If the error messages need addressing, that should be handled on the
+driver side.
 
-> Why disable Zicfilp and Zicfiss in the ISA bitmaps by setting nousercfi,
-> though?  Aren't the validate functions just misusing riscv_nousercfi
-> instead of defining a clear detection mechanism?
-
-Then the kernel part, as you pointed out, the real issue seems to be the
-misuse of a user-mode facing variable in the kernel facing ISA bitmaps.
-So my next question is whether a new variable is needed (I tend to say
-yes) to record what hardware and SBI firmware support.
-
-In the current code riscv_nousercfi has "firmware refused shadow stack"
-(in head.S) merged with "kernel cmdline asked for user CFI off". I think
-this is a confusing design.
-
-It also leads to a bug actually. When the FWFT SHADOW_STACK call fails on
-a secondary hart, head.S stores the bcfi value to riscv_nousercfi (by
-then, the kernel cmdline parsing is already finished) and overwrites
-whatever the command line had set:
-
-	beqz a0, 1f
-	la a1, riscv_nousercfi
-	li a0, CMDLINE_DISABLE_RISCV_USERCFI_BCFI
-	REG_S a0, (a1)		/* a plain store, not an OR */
-
-With riscv_nousercfi=all or riscv_nousercfi=fcfi the fcfi bit is
-lost, so landing pads stay available to user space although the
-user asked to disable them. I see this under QEMU with 4 harts and
-an OpenSBI that refuses FWFT SHADOW_STACK: the boot log says
-"landing pad status : disabled", but prctl(PR_GET_CFI) and
-prctl(PR_SET_CFI) with PR_CFI_ENABLE both succeed.
-
-Two more things about the current code.
-
-1) head.S, on the boot hart and on secondary harts, only asks for and
-checks bcfi (SBI_FWFT_SHADOW_STACK). It does not do the same for
-fcfi (SBI_FWFT_LANDING_PAD). I can't tell if that is by design or an
-omission, so I only point it out and would like to hear opinions.
-
-2) The riscv_nousercfi test in riscv_cfilp_validate():
-
-	if (!IS_ENABLED(CONFIG_RISCV_USER_CFI) ||
-	    (riscv_nousercfi & CMDLINE_DISABLE_RISCV_USERCFI_FCFI))
-		return -EINVAL;
-
-is dead code, based on the reason I mentioned in my v1 commit
-message: the command line is parsed after the validation has run,
-and nothing else sets the fcfi bit.
-
-> I think the ISA bitmaps should consider whether Linux has the
-> extensions, which with standard SBI means a successfuly executed FWFT
-> set/get.
 >
-> Linux can then use the ISA bitmap to decide whether to use CFI for
-> kernel code, allow it in KVM guests, report it as available hardware
-> feature, or allow it in user mode.
+> With irqchip.riscv_imsic_noipi [2] the IMSIC does not register for IPIs
+> and the SSWI takes over. On a K3 CoM260 board with the vendor firmware
+> that boot stops with a store access fault at the first IPI: the
+> firmware does not let S-mode write the SSWI registers.
 >
-> nousercfi seems like it should only restrict use of CFI in user mode.
+> [    0.000000] Kernel command line: console=ttyS0,115200 earlycon clk_ignore_unused irqchip.riscv_imsic_noipi boot_mode=nor
+> [    0.000000] irq_aclint_sswi: interrupt-controller@f181c000: register 8 CPUs
+> [    0.000000] irq_aclint_sswi: providing IPIs using ACLINT SSWI
+> [    0.089686] smp: Bringing up secondary CPUs ...
+> [    0.094223] Oops - store (or AMO) access fault [#1]
+> [    0.094233] Hardware name: SpacemiT K3 CoM260 IFX (DT)
+> [    0.094235] epc : aclint_sswi_ipi_send+0x2c/0x52
+> [    0.094243]  ra : ipi_mux_send_mask+0xa0/0xc0
+> [    0.094267] status: 0000000200000100 badaddr: ffffffc600040000 cause: 0000000000000007
+> [    0.094270] [<ffffffff8061aa86>] aclint_sswi_ipi_send+0x2c/0x52
+> [    0.094274] [<ffffffff8009fbca>] ipi_mux_send_mask+0xa0/0xc0
+> [    0.094278] [<ffffffff8009f9d2>] __ipi_send_mask+0x1e/0xe0
+> [    0.094281] [<ffffffff8001bcec>] arch_irq_work_raise+0x32/0x3a
+> [    0.094346] Kernel panic - not syncing: Fatal exception in interrupt
+
+I reproduced your issue with vendor firmware v4.0.6 (built on 2026-08-19).
+
+Looking at the vendor code, the ACLINT was also incorrectly described as a
+CLINT in the firmware's device tree. This caused OpenSBI to mark the SSWI
+register range as M-mode-only, preventing S-mode from accessing it.
+
+The vendor code removed this incorrect CLINT node on 2026-08-28. I tested
+vendor firmware v4.0.7 (built on 2026-09-07), and SSWI worked correctly.
+
+Could you please retest with vendor firmware v4.0.7 or later?
+
 >
-> Thanks.
+> Disable the node, so that the kernel does not probe the SSWI on K3.
+>
+> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmoral.tech [1]
+> Link: https://lore.kernel.org/r/20250716123745.557585-1-apatel@ventanamicro.com [2]
+> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
+> ---
+> This is an RFC because it takes back part of commit cc6371a7f519
+> ("riscv: dts: spacemit: k3: Replace incorrect CLINT node with ACLINT
+> nodes"), which made the SSWI node available to the kernel.
+>
+> Junhui, Yixun: is the SSWI meant to be used by Linux on K3? If not,
+> this patch is enough.
+>
+> About the firmware: the cover of the series that added the node says
+> that OpenSBI leaves the SSWI range available to S-mode [3]. On my
+> CoM260, with the vendor firmware, the write faults; the panic and the
+> kernel command line are in the commit message above. The kernel prints
+> this about the firmware:
+>
+>   [    0.000000] SBI specification v2.0 detected
+>   [    0.000000] SBI implementation ID=0x1 Version=0x10006
+>
+> Which firmware was [3] tested with?
+>
+> Background: the RISC-V defconfig does not build the SSWI driver at the
+> moment. Its entry is still CONFIG_THEAD_C900_ACLINT_SSWI=y, the option
+> name from before v6.17; the option is now called ACLINT_SSWI [4]. I am
+> preparing the patch that changes the entry to CONFIG_ACLINT_SSWI=y, and
+> these messages showed up when I tested it on K3.
+>
+> I used status = "disabled". mimsic and maplic in the same file use
+> "reserved"; tell me if that fits better here.
+>
+> [3] https://lore.kernel.org/r/20260918-k3-aclint-v3-0-cf4fd4050e14@pigmoral.tech
+> [4] https://lore.kernel.org/r/20261129-riscv-defconfig-cleanup-v1-0-a1499084d8bc@oss.qualcomm.com
+> ---
+>  arch/riscv/boot/dts/spacemit/k3.dtsi | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
+> index e89d2cc5ca8cc..79003d977b995 100644
+> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
+> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
+> @@ -1495,6 +1495,7 @@ aclint_sswi: interrupt-controller@f181c000 {
+>  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
+>  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
+>  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
+> +			status = "disabled";
+>  		};
+>  	};
+>  };
 
-In v2 I plan to add a separate flag for the result of the FWFT call in
-head.S (such as 'riscv_fwft_shstk_failed', the name is open), checked in
-riscv_cfiss_validate(), and to keep riscv_nousercfi for user mode
-only. It also fixes the secondary hart overwrite bug above.
+So, it seems this patch is not needed.
 
-With that, the ISA bitmap validation does not read riscv_nousercfi
-any more, so KVM does not depend on riscv_nousercfi in any way.
+>
+> ---
+> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
+> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
+>
+> Best regards,
+> --  
+> Guodong Xu <guodong.xu@oss.qualcomm.com>
 
-Radim, Anup, Paul, Deepak, what do you think?
+-- 
+Best regards,
+Junhui Liu
 
-NOTE: today all the code discussed above is wrapped by
-CONFIG_RISCV_USER_CFI. With that set to n, the ISA bitmap never has
-Zicfilp or Zicfiss, so KVM guests cannot use them either.
-
-Guodong
 
 _______________________________________________
 linux-riscv mailing list
