@@ -2,105 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D02A606A321
-	for <linux-riscv@archiver.kernel.org>; Sun,  6 Dec 2026 10:06:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7E1606A31F
+	for <linux-riscv@archiver.kernel.org>; Sun,  6 Dec 2026 10:06:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vr6Mt1bi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J9tqtmK6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PlmGsbPR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eZjvpd9t;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ovnHOdiE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gmfFLlrJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0+1zhpLm/wKcodaPrtbPMOb7HYo8OMbl2kAQur6eHr4=; b=Vr6Mt1biukaW3FzuVk3TG45vlo
-	u0zG3z/2mmICXr0jcxwRnYJpu36zjTqG9VneQ5RXpXQqo94fDKVff4DnM8BuvgiiQeubPsov9g6uJ
-	wnUVLruleZZoRG5QOGbnwSoyRP1pAXmnj3h4uGSNRlxbGPVIHZRIveT8ge9//ySfkJf3KKUOyw2Cb
-	005Jnlkoz6GX3ulP9EehbrXyihULCnB8r4eoSvblU6DYavBSSvp2PqTKkGyBX9RH6+Jy/mUoEMjPa
-	4/S4b8RMvQEvmYHc7l1ZQmKqeiJVksbnAZ7rQmEbWCcNKZOiDDKt5Xp5pom0Wjgjw3m0GMr9oQ1CE
-	QRc/+R0g==;
+	bh=6hoR2wfOvA6eacXyOxRS5t9lYz9rdfcX2hqcKL3g/14=; b=eZjvpd9tJqMLCzBmNuuX+kV66P
+	s7BeV4be7XvC1HGVM59gfKJA3dmg243pI4nnZgNdyObqY0E67Uo35hNiB7jL3Z8xql4KcE/671K2l
+	aU63s+xi0P3URwxEyv6I3XtJQEZex1YSVlH1Jpn07r0cveRzHDEsoOroLXagD6tolg/dxXq1YuCfW
+	KtkEPkMe2Mxqu2HRtU2TQCOvCSw2/+iFHG6AfnX0xr8xkGpSUglVqjr/g/TaVmNTN+c1/DbvV6SFM
+	Ow45cvElWDZZm/EMVvJezDYqeq1exhVI2pTaeTJ1IUqMWPuwilN01f8Gg1pA4bxwgl5Rx4ggVKMKP
+	GXJxpt3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa98I-00000003SYI-2zJ6;
-	Sun, 06 Dec 2026 10:06:14 +0000
+	id 1xa98P-00000003Sa1-0CK9;
+	Sun, 06 Dec 2026 10:06:21 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa98G-00000003SXm-0vPm
+	id 1xa98M-00000003SZ7-16YD
 	for linux-riscv@lists.infradead.org;
-	Sun, 06 Dec 2026 10:06:13 +0000
+	Sun, 06 Dec 2026 10:06:19 +0000
 Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B66bF3V1477381
-	for <linux-riscv@lists.infradead.org>; Sun, 6 Dec 2026 10:06:10 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B66aTsf1476396
+	for <linux-riscv@lists.infradead.org>; Sun, 6 Dec 2026 10:06:17 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=qRT3UqBkD3Q5r13n8ozEiC
-	h+SbIN5hNA57MIGdso4mI=; b=J9tqtmK6/eA/kjn20W3BN8l1crGHz2mUQ6bm5e
-	kQrnZ5tofKaLLSqFPJPDTvKtlDJRoNOYfGlcyOkJxBdHXZGqpqORQvDWbiXj/tWh
-	vFMIvTAiLqlOYNPhBZGsDQfTksQYPmvg/WJQ+/17m14uecKHiDpE9/YKmCOLaNvT
-	f9YWvyIvXDMtBNSF0cjgbpGAaG6XZAZiZPjLd530t6K3WidzsHpYPJKC8vgh3nB4
-	T5tMgHTkYRtK6f3FCHXLcnR7gyD9/BItEjC+KgkOlM6iBA0BRCPg2VMNy+MqDy57
-	o3juwWomC7H3xwEG6fv5JG9/dYzAEpojN+52mrKreXBohJEg==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbpr37hf-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	i1pKtxYqK1Dal0/90roV5iSRY8arBpg9746/AaPA2Ew=; b=ovnHOdiEL7K/iuYv
+	gz+skRRf00dFLnYtRtZAZ5Xe+/ywa0Im+jLfBu043WsCRh7i1mMKea8S8hRKWI4M
+	fxPqHuChw6W6WBtNCl8SDHP9z8aO9KcpLjcrfGomg2PtWoUuosbu/3b3UZGTVxWI
+	ONYKfdMdRTIJfu71LtuGIUznp2lwZ8Y7ZRVCrH+Iw66hmzVJ0OjpFNMpi9NBZ7Py
+	n/i42zXmQFaNaqeapY/REEUPAsEfIm8xzv3Hn4iBHtRq4H/Zy1duO6bBzQZU0d5V
+	IVvPEse/8X39ApRe7Mq64DOnd3suivCLKSGaOV+Ux47zxw2pnExiPqnuA6pcQcoL
+	++uXtQ==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbpr37j4-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-riscv@lists.infradead.org>; Sun, 06 Dec 2026 10:06:10 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38531c1a566so7219694eec.1
-        for <linux-riscv@lists.infradead.org>; Sun, 06 Dec 2026 02:06:09 -0800 (PST)
+	for <linux-riscv@lists.infradead.org>; Sun, 06 Dec 2026 10:06:17 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so5171449eec.1
+        for <linux-riscv@lists.infradead.org>; Sun, 06 Dec 2026 02:06:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796551569; x=1797156369; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=qRT3UqBkD3Q5r13n8ozEiCh+SbIN5hNA57MIGdso4mI=;
-        b=PlmGsbPRQgPryitu0xJfcZ7ByoNaSF9nuDH4twK4y179ypQ0eqbZVBM/utdu2wzTiA
-         16rd4EzMbyiaCWptY4rAQbaehbxslOsrCPvBTfQS2fTctd/tRyGO1wq9Q7Ar2uq5786/
-         2sChHmX/pqy+zQurgcxrXxTB0jKIXVLZ3i8XuLS62yNyC7Nw4vzpjbt/XpEgCN611xHd
-         s2b2ZRSOk6XcWe396bVDg3LMrF5OAH2kq2cRPz0HS2obCIUD9CJyg+kND5ZybK6unE9s
-         pXaCRE0QDU/NclWEeGu/vmTpqcCIt4dkLvG1bA5W9OUhOb56NY+0+K2nu0YnEX5XPhtq
-         rNAA==
+        d=oss.qualcomm.com; s=google; t=1796551576; x=1797156376; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i1pKtxYqK1Dal0/90roV5iSRY8arBpg9746/AaPA2Ew=;
+        b=gmfFLlrJC1G3foDVYrrTOU3HpBSeurWd7Mx5y5GhvN5DVr2i/g6yYNAQ5r4jgYzY/j
+         YwNXGFRy5DgZLLbTPGIrMNTbfiPUWtD7jfq9fBcTqaY7GT9gp+HAXvx5zx/sGGFvxyne
+         IfCkhTtw5Lj49vvQjz8IRRxcl+O6xNpBIxGasn7bmHWK/j0kGaAK6dlEaZEs6U8vipGJ
+         wT1g3j59y2x1DMfYC6OHSrDdgAb+kO7GGrjBSK6w+K5hfBZpxrbPEPjVZffjoJiGghmO
+         E4iRCRq308p+WJkX054nSbfEtzX/2Hxg9XERSJmC4AIc/Suvg+wCRENl1xUSJjhdU2t+
+         pjDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796551569; x=1797156369;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qRT3UqBkD3Q5r13n8ozEiCh+SbIN5hNA57MIGdso4mI=;
-        b=kh3zLR4pRMwAUWe1fXzSxpZuyyU5RQUVpAKyu0zarb3mkMFk2HBNkzmAALpVuhrfxG
-         FiPF+fYyRQVlNQgkbt2jdQ95XuKZ6yI/BMA45j6ai+T+DN8v8lt15hp+RONJn14xjfbI
-         4HTEo61ycONqVZGMKV1S/QmPySojpXsZmjRCaM3tjTO997Je7LLIb53MYLvIn2M0an2N
-         s18LdShm3n+yy4rxjD9qC4JOa3uUCpmOlFcyTaUiNSnGZVhZLX+q9VzOqGyQEj6rxKlo
-         8HI5UTYSPh0lLXIHkAvCESSMj/JK9BtrHm0ewRsG84WFLoTYobaQrleG0Y4NLqWP6JD7
-         2bXQ==
-X-Forwarded-Encrypted: i=1; AL+hErEUHSSPzSYlCSa8p5/kvU3iSPcOtPfePzxesvUmvPO83ZphPtjb99grQ3JL15tom0sFv0ksNCEFvs5USQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uH9mdjVAOKhIhvRU1v4MUHSkVWPMezzK8vohrXDEeQ3jSSafNmv
-	KnQLymzXosml8m/mFs4A8bWgGH7SOuXqYZsGtS0JdWH2Jx32UjEeoufIozw9kKb6Vz6FBGsPrsT
-	F6LvxVV5OLSUigjxO2zfjOZL6nX3mYQrw/H0fYTYpTylwOtoklwJut5Xs5+KQhfmAv6ZpIEc=
-X-Gm-Gg: AZFdTZe34Bcs10GzpuLjUO+HMTkrlsrj9gMoZLZl8YuRaprvhzW/03ZO3NyxBCwm0Xk
-	HmzuDNlDS3f9Lu2A7PuUIU3YDXA8x/X+AuZLS7UQbN6Y4Ydnk9hFsIjrNbbanC0Ru4S7fRFz68D
-	4BE18ZSlemYnet+6KKXyS2Bs6L4ulh+00O0kuzabdaDcCvrpTD8Q+Mh7bWhmXo83ybWdaUxTHB0
-	BfIkNLzybwmBeWKaxI+HZreu0sF0s0GrhxFGM+ej5QK00fMp5AYbdsrPrpp2BZDM4cOQguiBtnv
-	UWAwE58423RgSEuEuRFMw5htQKf0n2KXpULF70WIltG65Z1MmABzfnM9hySGiotKjNvTALrwbZk
-	aBWbbPszY2VwXkAnPI6fGh1lBXAPbHXlVPz1pmsjgaIUEkxyU8/H+NQawmUWT2g==
-X-Received: by 2002:a05:693c:63cf:b0:387:4332:d3d1 with SMTP id 5a478bee46e88-387521a1addmr7462834eec.41.1796551568931;
-        Sun, 06 Dec 2026 02:06:08 -0800 (PST)
-X-Received: by 2002:a05:693c:63cf:b0:387:4332:d3d1 with SMTP id 5a478bee46e88-387521a1addmr7462814eec.41.1796551568231;
-        Sun, 06 Dec 2026 02:06:08 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796551576; x=1797156376;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i1pKtxYqK1Dal0/90roV5iSRY8arBpg9746/AaPA2Ew=;
+        b=qvs6qHQT5gXMzsX+kWCdvZA2qT1m4ZVCNM8j0719QnY9ogdOpNgwlMnJpeUrcdMdV+
+         LQ2TEMRREs7y6vPb9yEr3SmTTKyG5B5jLP5j+BTudJr/ihdKacTtybynxLg3MEgVTHij
+         MBT/pwvP42Tnhm880sosbx8CgUswQTiIq+LHScP2mF3/we2PKSnuBLhkJzFPVEaMqoNK
+         iqDl7MkZLoyWsP63cRTiCEwy43olTNm+7zscjNYHP6fDg2Qo9E9YVWT8RYM+RCv8iAO3
+         WV/ZQM4SUwHa9t8l3p9FZg2cj7bamA0g/9C9B1oFYzAyjkGpJR7Y5Effit4nPkxyLqSm
+         xGmw==
+X-Forwarded-Encrypted: i=1; AL+hErGxUyp/CQH33TSxumteybnb966tt9wyptOn9Ikg425SKERoq6lCLG/oLmLC2E75AK5tKnepkl0CtzXxLw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHi6BbDDZsiHbhF42dcCBnHtygrh4pEdzHlGDODSryQ8SeQgPfG
+	+LpDjWMjSPsMKuyX/kGDeplx+HRSl5uMIJtKgu7Sa87ZystAdLpoYmxgJ47zffiJoQWoHrkxJqe
+	SCwj5SG/RdDktiGsm4noflTRI4b0u4KOxq2q+qdRvyeimR2K569VOOpSiVnCGQ6YiQulSAlg=
+X-Gm-Gg: AZFdTZe01DxKUVRoz0dYeTSSD3HfL/4n4M2Dhddt3rz5tE6YGx2L1S2tovK2jkrbSOD
+	2wIgHXMJA50pkQEouzOYfBHvKFbXEB3Fk6oUyXnK1vQbQHxRJDca16SuqyCnhdP5t74mNPMLkbe
+	y+NgWqjaLKv+mPlKQmzFeUt3LZeDuuiP3Xc60BykC9oDZj+/sFjWI3ZRa9E6PjXOHz/AXdg+B/m
+	JzGRNJSPrlPRe9ofyQhg/5060RnrLEt1zBev4fKSPO9pcNXSEYGtyvG+how/24hRTogP1uYnCZ5
+	G5T1MntfjsZC56KQBkgosRY7kOomVKQD86jfp/luT9yhMkj3qJAq6jmAJ6QJ/2xww0LGPD0d25A
+	sCI0gVf09R5H8pjzum5jdK+dbup81VQum6jz09p9PidFT30xi/GjgFh86nCFWcg==
+X-Received: by 2002:a05:693c:881b:10b0:381:6ac8:ef2e with SMTP id 5a478bee46e88-3875219ff2fmr7440367eec.25.1796551575700;
+        Sun, 06 Dec 2026 02:06:15 -0800 (PST)
+X-Received: by 2002:a05:693c:881b:10b0:381:6ac8:ef2e with SMTP id 5a478bee46e88-3875219ff2fmr7440342eec.25.1796551575085;
+        Sun, 06 Dec 2026 02:06:15 -0800 (PST)
 Received: from [192.168.19.100] ([38.129.139.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm31929807eec.19.2026.12.06.02.06.05
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm31929807eec.19.2026.12.06.02.06.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 02:06:07 -0800 (PST)
+        Sun, 06 Dec 2026 02:06:14 -0800 (PST)
 From: Ze Huang <ze.huang@oss.qualcomm.com>
-Subject: [PATCH 0/3] selftests: riscv: expand vector ptrace coverage
-Date: Sun, 06 Dec 2026 18:05:44 +0800
-Message-Id: <20261206-wip-riscv-v-ptrace-expansion-v1-0-51d0c099d4ac@oss.qualcomm.com>
+Date: Sun, 06 Dec 2026 18:05:46 +0800
+Subject: [PATCH 2/3] selftests: riscv: Check inactive vector SETREGSET
+ returns ENODATA
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NwQ6CMBBEf4Xs2TXQGFB+xXAo66JrAtRtKSSEf
- 7eIxzeZebOCZxX2UGcrKEfxMg4JilMG9LLDk1EeicHkpixMXuIsDlU8RYzoglpi5MXZYR9iRV1
- bpqi7XQ0khVPuZPnp783BfmrfTGF3/hvKnyn9hqMGrfWMNPa9hDqL1fmCSgaabfsC97PvYKwAA
- AA=
-X-Change-ID: 20261206-wip-riscv-v-ptrace-expansion-7cfb6acef982
+Message-Id: <20261206-wip-riscv-v-ptrace-expansion-v1-2-51d0c099d4ac@oss.qualcomm.com>
+References: <20261206-wip-riscv-v-ptrace-expansion-v1-0-51d0c099d4ac@oss.qualcomm.com>
+In-Reply-To: <20261206-wip-riscv-v-ptrace-expansion-v1-0-51d0c099d4ac@oss.qualcomm.com>
 To: Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>,
         Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
         Alexandre Ghiti <alex@ghiti.fr>,
@@ -108,32 +108,32 @@ To: Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>,
 Cc: linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org,
         linux-kernel@vger.kernel.org, Ze Huang <ze.huang@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796551560; l=1221;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796551560; l=1030;
  i=ze.huang@oss.qualcomm.com; s=20260704; h=from:subject:message-id;
- bh=uXkIrLkr5pNd/hIiwffu+Ku6xD58x8OoCEP0F2Mymj4=;
- b=8KtI8RTvjiuCHC9ZEAsrCju0UjMdquoEhiVR7u50VAQioYIQUefFo1JcU16XrJVUjtjx5a0tA
- A6k/Psnx4/MDXCn7TFIVmDxxOfk32Y6xm4RPQoxjJGepunjtmnnVtUG
+ bh=LbwlFtbfEzoLiD77mRFpRrCdc8hVlFEPAMXuCPylP94=;
+ b=QJuvRzf/IEHMy59HHD/h1um1r0tXbYBp3ksQsV0YawWdZo+tTvFkvnKXBSHQNrwUgSYgAZxWQ
+ mz24Y9CqHXMAcsw5pVCup/mxicDYe8/XLf7zROyt3UVhmm2on+3qRp8
 X-Developer-Key: i=ze.huang@oss.qualcomm.com; a=ed25519;
  pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
-X-Proofpoint-ORIG-GUID: e2o5-4t8XVFTWC-E0U1LYRuUVt9mpYcg
-X-Authority-Analysis: v=2.4 cv=Aup7T+9P c=1 sm=1 tr=0 ts=6b153392 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=dv2lm53mTTgya1ymT83kTg==:17
+X-Proofpoint-ORIG-GUID: amPUhaVOH-Yi2gbc4ZOuEyKDmwCq_b11
+X-Authority-Analysis: v=2.4 cv=Aup7T+9P c=1 sm=1 tr=0 ts=6b153399 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=dv2lm53mTTgya1ymT83kTg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=ZlvNzxXQ60koJzHj1eMA:9 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzMyBTYWx0ZWRfX6tn7UvuX1OJL
- SfddQWHAt4BvgoQSCBRLB/UcIKONgeS5moububAK9aGqsEPF5QPc5IAbXFMTP7DKEjOct/aPTpA
- y0UPXzTdIyWUpj4zaPZnut9xwa999GBY0q4RoLaLd1IJdU46iq6q9NhT6pb+FxCheovYpqgIUFg
- +qPZ0X5e/7U09DFXsloQrfb8fBicexWBf0AN+uv7Qf8C9YtPiHMt50s28jSBq2VXOd9A5uo4vJ7
- liWdBRvkfpWWXAhpK6ciFAR9nXw43Ex5+LTZaPpi54onMqi7bVNUmbOyeuKIH8PSz543PWY71hg
- 4+Z3wuzlfVpFcaHY4ymIa6G8jOxBsX+oAMGCrZOKj19ZDYYVyr++RlH2IAG2dPr43NKT4phODx6
- F3ur/wnoU1D1WKQj1Fq22nho7n3dp9RkzAzVPKySnjTSSR3lW6n6E6hH1YnFvhn69SJn2kSJ+og
- 30q63pApSlR1wcVM1pQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzMyBTYWx0ZWRfX5AxWiZhXwQHU
- dyNvWbY7S7oqT/YVbzkrg2FlThiMbWzWRpeReHI58EUCwmovg6woR0puStSKxPPkt00COoBK638
- u+PHAFHEZ5gi8jSBHzNElsrAjvXnTeQ=
-X-Proofpoint-GUID: e2o5-4t8XVFTWC-E0U1LYRuUVt9mpYcg
+ a=EUspDBNiAAAA:8 a=XF-lnnt9HBft7IcWizcA:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzMyBTYWx0ZWRfX+2HOiFrAW4ns
+ qh3qD6kCzkKi/dqY7UTk2upR03tDRu7mozrtduKm+u81/jpTfDK6r6CNO1JpuvG/yqi2J4Ol9TP
+ hz1pH38jpqTnPgi0BDIbT4zZGoGAmchTnPLykHs2YvnPLrx5PPBJOiyTRORkkdht2Pv6UUk2gES
+ +dyGtA36N3scsKZ8o7Cr2ZoJk+rHeMptGDDDhaASiG3okVYbI3ZIVOdTpW32++fpHJVb1mo9mOd
+ 91r4NPRUvHiGPeUjHfEHE8n2JoZFUepLUYCBkjdgdwiFEBkstIxYsMcLevZ0tpVplwsSqwcdGQT
+ KuBlVeOhiGBzOI8oOB0H9F0ooJ5ULTV3Wx8bBu+zFQrS876sgkziqFrcwyiTqweKALCZW/Gl2HB
+ 9ngpvuCoCpKHG4hieazU7ignYjlfYHRIqYZQQImkOzp6i1CJEVZVtLUAi4V8uS3Wy6NkFQ+xLGx
+ M0MwHr/RgF2iRwmBmoA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzMyBTYWx0ZWRfX80MU0cZqL1c9
+ 2FhTpkVl3l5mWUiFsZx+kRps4ECuexy4rYiJdraAbO0qEp7/LZ8y5lLMaWtZrIVHZO27iTcRTyf
+ 1IUwp3HGXT4TLUntQXX91F2FQpqJ7rc=
+X-Proofpoint-GUID: amPUhaVOH-Yi2gbc4ZOuEyKDmwCq_b11
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-06_02,2026-12-03_04,2025-10-01_01
@@ -143,9 +143,8 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060033
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_020612_414876_91FFEDB6 
-X-CRM114-Status: UNSURE (   8.99  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261206_020618_427404_CD9C67D7 
+X-CRM114-Status: GOOD (  10.00  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -166,37 +165,35 @@ X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fix a false pass in the vector CSR selftest. On hardware that does not
-support e32,mf4, the test can mistake a SIGILL stop for a breakpoint.
-Use e8,mf4, which Zve32x guarantees, and require SIGTRAP at each
-expected breakpoint.
-
-Check that SETREGSET returns ENODATA when the tracee has not enabled
-vector state.
-
-The existing vstate_ptrace test checks only the first 32-bit element
-of v31. Add a test to write and read back all 32 vector registers and
-verify that a header-only SETREGSET updates vl without changing the
-register contents.
-
-Based on v7.4-rc2. Tested on SpacemiT K1, K3 and qemu.
+The inactive vector test checks only PTRACE_GETREGSET. Add check for
+PTRACE_SETREGSET when the tracee has not activated vector context.
 
 Signed-off-by: Ze Huang <ze.huang@oss.qualcomm.com>
 ---
-Ze Huang (3):
-      selftests: riscv: Fix false passes in vector ptrace CSR tests
-      selftests: riscv: Check inactive vector SETREGSET returns ENODATA
-      selftests: riscv: Check vector ptrace payload and header-only writes
+ tools/testing/selftests/riscv/vector/validate_v_ptrace.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
- .../selftests/riscv/vector/validate_v_ptrace.c     | 175 +++++++++++++++++----
- 1 file changed, 147 insertions(+), 28 deletions(-)
----
-base-commit: fd9230005e85472b81c1c7c16afe93dd878996b1
-change-id: 20261206-wip-riscv-v-ptrace-expansion-7cfb6acef982
+diff --git a/tools/testing/selftests/riscv/vector/validate_v_ptrace.c b/tools/testing/selftests/riscv/vector/validate_v_ptrace.c
+index 101c84143213..b1703094ff78 100644
+--- a/tools/testing/selftests/riscv/vector/validate_v_ptrace.c
++++ b/tools/testing/selftests/riscv/vector/validate_v_ptrace.c
+@@ -74,6 +74,13 @@ TEST(ptrace_v_not_enabled)
+ 		ASSERT_EQ(ENODATA, errno);
+ 		ASSERT_EQ(-1, ret);
+ 
++		/* V extension is not yet enabled; PTRACE_SETREGSET must also fail with ENODATA */
++
++		errno = 0;
++		ret = ptrace(PTRACE_SETREGSET, pid, NT_RISCV_VECTOR, &iov);
++		ASSERT_EQ(ENODATA, errno);
++		ASSERT_EQ(-1, ret);
++
+ 		/* cleanup */
+ 		free(regset_data);
+ 		ASSERT_EQ(0, kill(pid, SIGKILL));
 
-Best regards,
---  
-Ze Huang <ze.huang@oss.qualcomm.com>
+-- 
+2.56.1
 
 
 _______________________________________________
