@@ -2,146 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48EA606A680
-	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 02:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C0E606A31F
+	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 02:56:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L/RRuofj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=gDffOYGK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WdImKCRN;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ae7R+f70
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HzyD45tax/mMyRyRHkJpLoutf/43F/TMULKYHe1Wgt4=; b=L/RRuofj9HvfNRRSnWk5S6vmfn
-	7ALcImg7j01xQOORrwZHVRISOlpJvXtnbw/BWUSojf9rzjkUI3fMxE7o7RViTCTip4iuhN2cWu309
-	zgH+HHRm9ybqWz6WSofhyWX8LnRUPBpN1aaoubDMKhN/Y9R2uwKxeOo3TLlP0qdRd+fn+dTEOWRSm
-	nzMg1VeR1U1VQVV5Fxrfps9xc46CPEZh6h/rzddZ5VbRTeSbDc/03YATSeAlhROMn7p3M7gZbdt06
-	moKE5ZCbSxURVTfjj/vXig6Sk1nNnP65LwXNqejpbfYMxhA79Hs1dbV32fwBYFyXN1nqpGgkHmtih
-	hA+hMakg==;
+	bh=WYbs6HRm+Ryd7D6tPJIIur57JWz9woPF7cRXSDfwEas=; b=WdImKCRN4INo2DidzSOxYot5CM
+	MO98axsf77FObjw6jfxn7K5W8uhgpFIlOLyU0eusjbXRbpU+9lAQRFaBxVy/dOgfa52apJYJjug3K
+	mbQ4rKVAgje9WOhAQSqXBDxVyqeFXOIj7+SwnytusuwK5pJX5rxBec4Xpj09j1nOfoUj6ngIiiY1G
+	sYDG3djAlOhjHHvwfABSdEPzxLsjBBNpJ8g4gVnAeYJNwOYen88PXpLq8mmvu5QNfntivj9pzetWq
+	KYTS/efG+qOaUpZmR7RADemaxLonV3TcwrVzSobHUyC8gm4tAOjdIhT27zvifd9PhdkXHjWkhoUp6
+	MrRjksmg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaOeU-00000004SGD-2wAF;
-	Mon, 07 Dec 2026 02:40:30 +0000
-Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
+	id 1xaOtX-00000004ThK-0S4D;
+	Mon, 07 Dec 2026 02:56:04 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaOeP-00000004SCW-154D
+	id 1xaOtU-00000004ThB-3HDl
 	for linux-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 02:40:29 +0000
-Received: by mail-dy1-x132b.google.com with SMTP id 5a478bee46e88-3874cf7625cso3567496eec.0
-        for <linux-riscv@lists.infradead.org>; Sun, 06 Dec 2026 18:40:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796611224; x=1797216024; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
-        b=gDffOYGKdmufJ/akKVfifOpoziGszTUMXkNY6dktrKH8PNW/G6ZnLQk8BDgCqFIdh1
-         s/gOsDfL4J9SONGDfmFc44uvHWroH0+LrfzjwVxukKN5LVf0O1k7tP2ze5rZJV/2Hs2k
-         gwUB3qeQ3y6QN+VnplwklVwFsERpjEHPIDSDd7hGIvzaZncm3Bc1VidVXOAelf8CJCrD
-         9mO11JVsCU8EEG9o2mm3cC+4OS+nevII2b3zaYvEJT9HNybo1Sc0uS9Yf+fi+MzPweMy
-         Iio2XnQ2pB2rAuiTJWE61HPTJ61MhZY9c711nw7teAQeWK6lLgf+KQlZXBFKbOUkQrLL
-         orbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796611224; x=1797216024;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
-        b=kXfs4XfG5b1nM4DKYkob0INbypZPdiDV9sAlhvWtLz6ZVJaCtg3lMWlGWJEsa77aNS
-         k0Bje/9YQt37fCKyqO26m4kaqfs8AjhfLXiJf0i/yIuLxYQOEU5AhiJ5K/I+KzqQwnFk
-         4U7ZqbXn9SWLoUjWra3cFvlBds2ZeFOAwKZ6Ls2k4wCrBUCnIiW1XbxhBHuMg1CR+WVI
-         qKpiGchZJnyn5ngMazKgoO0e973Nc5B4oD+2bPtdo/cGkArtJbF31TMYhRl+gQ0NFAnl
-         gJXKhOIXHfBPnIMNZtua5AjH+ipLlhNMaxd8+ZFVosE8rovADsNp4e3mTVNyNZTGtnRG
-         H5PQ==
-X-Forwarded-Encrypted: i=1; AL+hErGJPit4t11IrsA2h2NA4Ktww5r5FPHxI32dbXVV97oqT4lX6mWMDC9IwiHabsfGu/zz6vP4Ca/UlZJD3Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFiaUHEj43NBvhAMu0jYc0DLLVDhENNkqDeomGcuYgVAnpuzxMe
-	RTCjQo+rIs/fzxBiRCwbuP3VAB903fFyi9ZOok2Pjnh2+K+JcrvhF8iFTtbbJFHlURo=
-X-Gm-Gg: AZFdTZdNYEkKdcH9Q91c2HgSFTs9bm6wAK/RHoebdCm7wMUcCNE2lZUftOmPWvy1LAq
-	jLe1PiIuNsuQTsXLysnCUHtxa1pdY9rVlpZekMGCo086WFfyNpO+524FzYuyfw3Ig9MgExxYGEw
-	oUypjCqG9HeeDC2IPqmS9hpKIFo+3w47x+FtetdQ0v6bTwcOttqUd2tD0yTfgdKH0wZIeZ4AnXb
-	rAArF7sNQxLmOKIvbg9ALu7iA/9GegS9UTlLi+QR9qz3B5irf7QR07VGWKynW7ULedBy2oFsB5S
-	lZFpqHUyg3cycy4kfwZlCCR2EysWHHVN9zUZHHPn9N2qhn+FPM+u+DIrwICzFmfsv07T2IhEjOL
-	lys89y2LJVe1eauoHi5ytWvEljx7xRzG/GULW8xCn76E5kTMMv1bzjq5Kv04MFqdTQCiN8Rrlc3
-	FDAAVu1O2sA1bdK11sm9io3tq59PobKB8peBj4loZoqb1ziJrtckYej10B3BkDnmD76ebJ41X7u
-	q71vAv7TUcPYXRyQttnyVfFsgpciWnV46v/HMHaPYTJqgTl+Fpfb6RYch28Vdf3/lpYV6IokFtN
-	F0j8HchGva0wd+Klq2vhmNXK/qifmPMXNPz9WsW9jpN0X+v8jyGRbtJSw41zM7ClO2UtiA==
-X-Received: by 2002:a05:7301:705:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-38751fbfe04mr9697732eec.3.1796611223640;
-        Sun, 06 Dec 2026 18:40:23 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.245])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm36386314eec.27.2026.12.06.18.40.06
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 18:40:23 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH v13 10/10] riscv: select HAVE_CMPXCHG_LOCAL
-Date: Mon,  7 Dec 2026 10:35:53 +0800
-Message-Id: <20261207023553.4591-11-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261207023553.4591-1-cuiyunhui@bytedance.com>
-References: <20261207023553.4591-1-cuiyunhui@bytedance.com>
+	Mon, 07 Dec 2026 02:56:00 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id DCBF1605EF;
+	Mon,  7 Dec 2026 02:55:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 045691F00936;
+	Mon,  7 Dec 2026 02:55:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796612159;
+	bh=BLl9HEJeRg+XRN1R6NwW49YSl8NPLlfV869PkF7HVy0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ae7R+f70vUSBBTUeKqRiwRmMUFaxDiNdL27PExDfuu4NKulX+qlgXURp23tiAuUC6
+	 1DoOLAZWP+5jpRG2jUbu92U2b71qegp9oTYCLXoAI+FiZjCD1nOBMpvAHAXXBGm9q4
+	 WMKN0st7fAgnAXIL5OWEyNxpR28URENVmK4I4Tv1gLQ9rJj+eARvaQt/Dzr6tGHwBq
+	 EOM8sooqSroANTCjkzqfzCqIlArguZdrj9OaXoZJxde/y0ScOcUKG04fPaiUXVEjYz
+	 ZxUpTgSl27n1H1CRdR8vpWvMCPFLWvxzZFk7b4S4JGVehlPc6tfg4mLLjDkF4ZJXnc
+	 73eZ9XCWiHbLw==
+Date: Mon, 7 Dec 2026 02:55:55 +0000
+From: Yixun Lan <dlan@kernel.org>
+To: Chukun Pan <amadeus@jmu.edu.cn>
+Cc: Rob Herring <robh@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] riscv: dts: spacemit: correct regulator for BPI-F3
+Message-ID: <20261207025555-GKB107080@kernel.org>
+References: <20261202100001.1278152-1-amadeus@jmu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_184025_673861_6EEA416D 
-X-CRM114-Status: UNSURE (   7.64  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261202100001.1278152-1-amadeus@jmu.edu.cn>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -154,53 +73,171 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Select HAVE_CMPXCHG_LOCAL so mm/vmstat.c and lib/percpu_counter.c can use
-this_cpu_try_cmpxchg() for local counter updates instead of masking
-local interrupts.
 
-Suggested-by: Davidlohr Bueso <dave@stgolabs.net>
-Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- Documentation/features/locking/cmpxchg-local/arch-support.txt | 2 +-
- arch/riscv/Kconfig                                            | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+On 18:00 Wed 02 Dec     , Chukun Pan wrote:
+> Correct the regulators name based on the schematic. Remove
+> regulators that do not have driver/device dependencies.
+> 
+> Signed-off-by: Chukun Pan <amadeus@jmu.edu.cn>
 
-diff --git a/Documentation/features/locking/cmpxchg-local/arch-support.txt b/Documentation/features/locking/cmpxchg-local/arch-support.txt
-index 127e8159adaa6..c9811fb5ddfd4 100644
---- a/Documentation/features/locking/cmpxchg-local/arch-support.txt
-+++ b/Documentation/features/locking/cmpxchg-local/arch-support.txt
-@@ -20,7 +20,7 @@
-     |    openrisc: | TODO |
-     |      parisc: | TODO |
-     |     powerpc: | TODO |
--    |       riscv: | TODO |
-+    |       riscv: |  ok  |
-     |        s390: |  ok  |
-     |          sh: | TODO |
-     |       sparc: | TODO |
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index 5d1bab5ff3316..11cbc682bd628 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -163,6 +163,7 @@ config RISCV
- 	select HAVE_ARCH_VMAP_STACK if MMU && 64BIT
- 	select HAVE_ASM_MODVERSIONS
- 	select HAVE_BUILDTIME_MCOUNT_SORT
-+	select HAVE_CMPXCHG_LOCAL
- 	select HAVE_CONTEXT_TRACKING_USER
- 	select HAVE_DEBUG_KMEMLEAK
- 	select HAVE_DMA_CONTIGUOUS if MMU
+Reviewed-by: Yixun Lan <dlan@kernel.org>
+
+> ---
+> As per previous discussions[1], remove regulators that do not
+> have driver/device dependencies.
+> [1] https://lore.kernel.org/lkml/20260516134602-GKA3679294@kernel.org/
+> ---
+>  .../boot/dts/spacemit/k1-bananapi-f3.dts      | 60 ++++++++-----------
+>  1 file changed, 25 insertions(+), 35 deletions(-)
+> 
+> diff --git a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts b/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
+> index 7994d8eaf337..32b62f9522e9 100644
+> --- a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
+> +++ b/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
+> @@ -37,50 +37,40 @@ led1 {
+>  		};
+>  	};
+>  
+> -	pcie_vcc_3v3: regulator-pcie-vcc3v3 {
+> +	pcie_vcc3v3: regulator-pcie-vcc3v3 {
+>  		compatible = "regulator-fixed";
+> -		regulator-name = "PCIE_VCC3V3";
+> +		regulator-name = "pcie_vcc3v3";
+>  		regulator-min-microvolt = <3300000>;
+>  		regulator-max-microvolt = <3300000>;
+>  		regulator-always-on;
+>  	};
+>  
+> -	reg_dc_in: regulator-dc-in-12v {
+> +	vcc4v0_sys: regulator-vcc4v0-sys {
+>  		compatible = "regulator-fixed";
+> -		regulator-name = "dc_in_12v";
+> -		regulator-min-microvolt = <12000000>;
+> -		regulator-max-microvolt = <12000000>;
+> -		regulator-boot-on;
+> -		regulator-always-on;
+> -	};
+> -
+> -	reg_vcc_4v: regulator-vcc-4v {
+> -		compatible = "regulator-fixed";
+> -		regulator-name = "vcc_4v";
+> +		regulator-name = "vcc4v0_sys";
+>  		regulator-min-microvolt = <4000000>;
+>  		regulator-max-microvolt = <4000000>;
+>  		regulator-boot-on;
+>  		regulator-always-on;
+> -		vin-supply = <&reg_dc_in>;
+>  	};
+>  
+> -	regulator-usb3-vbus-5v {
+> +	vcc5v_vbus: regulator-vcc5v-vbus {
+>  		compatible = "regulator-fixed";
+> -		regulator-name = "USB30_VBUS";
+> +		enable-active-high;
+> +		gpio = <&gpio K1_GPIO(97) GPIO_ACTIVE_HIGH>;
+> +		regulator-name = "5v_vbus";
+>  		regulator-min-microvolt = <5000000>;
+>  		regulator-max-microvolt = <5000000>;
+>  		regulator-always-on;
+> -		gpio = <&gpio K1_GPIO(97) GPIO_ACTIVE_HIGH>;
+> -		enable-active-high;
+>  	};
+>  
+> -	usb3_hub_5v: regulator-usb3-hub-5v {
+> +	vcc5v0_hub: regulator-vcc5v0-hub {
+>  		compatible = "regulator-fixed";
+> -		regulator-name = "USB30_HUB";
+> +		enable-active-high;
+> +		gpio = <&gpio K1_GPIO(123) GPIO_ACTIVE_HIGH>;
+> +		regulator-name = "vcc5v0_hub";
+>  		regulator-min-microvolt = <5000000>;
+>  		regulator-max-microvolt = <5000000>;
+> -		gpio = <&gpio K1_GPIO(123) GPIO_ACTIVE_HIGH>;
+> -		enable-active-high;
+>  	};
+>  };
+>  
+> @@ -226,13 +216,13 @@ pmic@41 {
+>  		reg = <0x41>;
+>  		bootph-pre-ram;
+>  		interrupts = <64>;
+> -		vin1-supply = <&reg_vcc_4v>;
+> -		vin2-supply = <&reg_vcc_4v>;
+> -		vin3-supply = <&reg_vcc_4v>;
+> -		vin4-supply = <&reg_vcc_4v>;
+> -		vin5-supply = <&reg_vcc_4v>;
+> -		vin6-supply = <&reg_vcc_4v>;
+> -		aldoin-supply = <&reg_vcc_4v>;
+> +		vin1-supply = <&vcc4v0_sys>;
+> +		vin2-supply = <&vcc4v0_sys>;
+> +		vin3-supply = <&vcc4v0_sys>;
+> +		vin4-supply = <&vcc4v0_sys>;
+> +		vin5-supply = <&vcc4v0_sys>;
+> +		vin6-supply = <&vcc4v0_sys>;
+> +		aldoin-supply = <&vcc4v0_sys>;
+>  		dldoin1-supply = <&buck5>;
+>  		dldoin2-supply = <&buck5>;
+>  
+> @@ -352,11 +342,11 @@ &pcie1_phy {
+>  
+>  &pcie1_port {
+>  	phys = <&pcie1_phy>;
+> -	vpcie3v3-supply = <&pcie_vcc_3v3>;
+> +	vpcie3v3-supply = <&pcie_vcc3v3>;
+>  };
+>  
+>  &pcie1 {
+> -	vpcie3v3-supply = <&pcie_vcc_3v3>;
+> +	vpcie3v3-supply = <&pcie_vcc3v3>;
+>  	status = "okay";
+>  };
+>  
+> @@ -368,11 +358,11 @@ &pcie2_phy {
+>  
+>  &pcie2_port {
+>  	phys = <&pcie2_phy>;
+> -	vpcie3v3-supply = <&pcie_vcc_3v3>;
+> +	vpcie3v3-supply = <&pcie_vcc3v3>;
+>  };
+>  
+>  &pcie2 {
+> -	vpcie3v3-supply = <&pcie_vcc_3v3>;
+> +	vpcie3v3-supply = <&pcie_vcc3v3>;
+>  	status = "okay";
+>  };
+>  
+> @@ -418,7 +408,7 @@ &usb_dwc3 {
+>  	hub_2_0: hub@1 {
+>  		compatible = "usb2109,2817";
+>  		reg = <0x1>;
+> -		vdd-supply = <&usb3_hub_5v>;
+> +		vdd-supply = <&vcc5v0_hub>;
+>  		peer-hub = <&hub_3_0>;
+>  		reset-gpios = <&gpio K1_GPIO(124) GPIO_ACTIVE_LOW>;
+>  	};
+> @@ -426,7 +416,7 @@ hub_2_0: hub@1 {
+>  	hub_3_0: hub@2 {
+>  		compatible = "usb2109,817";
+>  		reg = <0x2>;
+> -		vdd-supply = <&usb3_hub_5v>;
+> +		vdd-supply = <&vcc5v0_hub>;
+>  		peer-hub = <&hub_2_0>;
+>  		reset-gpios = <&gpio K1_GPIO(124) GPIO_ACTIVE_LOW>;
+>  	};
+> -- 
+> 2.34.1
+> 
+> 
+
 -- 
-2.39.5
-
+Yixun Lan (dlan)
 
 _______________________________________________
 linux-riscv mailing list
