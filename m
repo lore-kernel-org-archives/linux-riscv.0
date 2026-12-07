@@ -2,127 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD60A606A321
-	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 13:53:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EA0606A31D
+	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 14:11:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A7ua/Z1Y;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=TGnsy3gn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OLdXqu+3;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=EftyzIR/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:References:
+	In-Reply-To:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=A0KsnGH7Zf8vZkn2ZeOK65F4yBMmy/S2fHJJADOxkU8=; b=A7ua/Z1Y/I4sIBpk/3IqhI1aiS
-	z8PefdaHgWq04B7ERzgjF5ld4XFtQfQUEWZs2RNTwFPTfLWBJuIeU6mV2N3UNby+KhXjWL3r98DJn
-	rpg/CWJ3flk1JG3OeOxsG106mOv3wGZgSJsXfdnRat6vQlqHq+fnJkZKudMLx8MwNAsOE5UKlnZOx
-	loZzpKpZW4pKCmJTPxYsyZGFAfi+2lMTIeoU9vn8o6ZcAhPPVwTMM2dP79Awo9LZtkP+Ys1+UBmy9
-	BF4oi/ssnASOnR5W4KtokLrj83mh3Dm765Jnzei2zAkZwZ++fzOVIxdB8WyffZCqBMejRaXJ+A//E
-	T7aZURdw==;
+	bh=sNsuzIEteOs3iCJZmI2HZTKhPmuRUSXrR2N2TroF/do=; b=OLdXqu+3n3S0/tsM/8Wvb9M5Rd
+	RjlQ2uAOanNZXst7qYw6zbE41PaX3qRvLUuRxt3kzHrlS1YjHcTOKNJkziV9lX2IMS4Q1KMC9bNwU
+	OstekFL8GFKPH/sWhIcXM4WcixYKgcPVqmBWBP0MkBo3wON06bDmkKG6MM+39K0rRIqKegRpRypLk
+	tWmBkLeHMtbtNTKCfyWG9BJwx3UFWZHjKKUCLcJn5tKRkEMvIZk4SFf4FD4j/zgeOf1cG+dziMSnj
+	MGI+t2Gzrl1o6zaDLb30vE9N8P3sWeW2kDS9JM3OrDZS/r+iGabgAwZz5th/Ho7+MjhjFfYTAqI9f
+	DeW+PCNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZ9d-00000005s0y-2UvJ;
-	Mon, 07 Dec 2026 13:53:21 +0000
-Received: from mail-oo1-xc2b.google.com ([2607:f8b0:4864:20::c2b])
+	id 1xaZRT-00000005vcM-3JAV;
+	Mon, 07 Dec 2026 14:11:47 +0000
+Received: from mail-koreacentralazolkn190130003.outbound.protection.outlook.com ([2a01:111:f403:d40f::3] helo=SEYPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZ9Z-00000005s02-1TO8
-	for linux-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 13:53:19 +0000
-Received: by mail-oo1-xc2b.google.com with SMTP id 006d021491bc7-70bf1671c21so1713370eaf.1
-        for <linux-riscv@lists.infradead.org>; Mon, 07 Dec 2026 05:53:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796651596; cv=none;
-        d=google.com; s=arc-20260327;
-        b=A1A7frvFMQyFzvp2G3nof6XmmoFwEa+tjacE2aY+97/Z7iW4QmtAjgxoErcURpdtKh
-         RchI9YW6cLot37doqlsraPsgLFpKp2KzEKZ515FkVpu7QRwPFID5t0Hs0PcLdhNhj0F1
-         nsNg1yI7loahxFSUjLPbniwMYijAjcSb04imLUhB3W0m7T5y0zNFIbRaBW2mTSpUAh6d
-         gmUHvv5O9EGbWMRLF0iuldZu1G+bSGvvj4IyPCtbFUjgHbmfvDKJLQEL2ZUH7k0yxrV9
-         FvsPQMXlBPv5pDgWtobMbGBn82fEAxfaXsngPQJuKULvVmhpYcxBToo990E0F5W9HM9i
-         smTA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=N0xZSRbH2fJ/2agM08vQCF8H9z1otVTTdll1ekEasVQ=;
-        fh=t3hBSDEsdEOg1czwMIcU4QhS2qJ1i1ZSdOg+7sGBvvA=;
-        b=CHZGOtBfidSMWot0BS7SU+b22HFlQQEpUempeTum/DYZzbkQGoFN6bbjdwEzUnAIT1
-         87WVv6Jr1XrsjBF3aLzobhiBedX9u8W/O+jORqRraBmvi8H+NEjLsz50RDLqJdFTHWMi
-         QdVcgmBFjarmyO4QRxSGoIV0Hv86dw743fQ+JRqqqlDXfHNCwhlG72XxjTJZWsPcvU/h
-         uXsXHV9CY/KMHQDk8GeJg9vNQr9tywhFQgMcCOMfSX8BfgKmglZdwDRauc3+6zBGwKp8
-         MmASc0rtLXRs7CGjPdGstQ+xccThBUkOF4KCmhJ8AJswzBtnchK+T2Hud95bizNz/Z0i
-         LelA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796651596; x=1797256396; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N0xZSRbH2fJ/2agM08vQCF8H9z1otVTTdll1ekEasVQ=;
-        b=TGnsy3gnQgJcvs4Rw2nJqWWVJrO7ISTfyp/rdTCVeq3khJ08unhscgFbPn/ANato7j
-         vsKPkLoYncu6unecwBcohVEaf7/Tta0k7IyGTcrCPVqoRDvI7v6mdUHQZqCKDUeE0Qeu
-         +v7BVRLdoHOiLWiCp4c3/pQVzfXgjkWfQ3bxsQc2eDVOlz4ejeNrqKpEpo1HBq7CnxM/
-         1qmsD9+jYOZvhFd3GmgU49B0BEhknAJSniLTLd1tNdLj5VZthjouXWQ3hv2LQlPbbJrs
-         7Dscl84zqG79j8FCj/Eu+AOiOTjwlpLuoZPYu+WAfvGPQ9YG3m6yIhu6YjJcPXrJkjh8
-         JOfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651596; x=1797256396;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N0xZSRbH2fJ/2agM08vQCF8H9z1otVTTdll1ekEasVQ=;
-        b=BNn4QU2DvfNL/iFMEgQIoYy5yqgry0DfY19d6EPQMcBk18NRztzOrauT4I7eSq0TFa
-         otF4HC/F3zm38q/ZGvXnkUi0DOJ8GLd7nAnotes1U99qvbKm6VJlWKH9jUIo4v2f8LuL
-         9JX3Zouh+w3r6w2fSkfeGpR/Dw6uPS8tAx61YiTtU9SEyJ2piqUE7uDNiCdH+brEbRMA
-         9g2pO87VZ4xkmEa0rWnw++971uf9S6pepBCdSStQsg8hm6ZpAGT0gCn41Mviqhftluiu
-         HjKP7MpKWijT3qyKHS5fbMdEpVc+hyTCmmA3xbuHzeXXOQ+rCWMHDDdS/+KUJBIA3o6o
-         VeLQ==
-X-Forwarded-Encrypted: i=1; AL+hErFlqRYwS6AGkSSKLqbITikM0/1TZgmsUY0bh51LgRf5t9OYaZt7WPNA/gEWeUPxYcXYdcvR7YsMamtv3A==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8Q3qzs1W30qUlECe5EEhKeiQ/Hyy6MFEOaPOSyFOYzDD3t6409
-	uSw8ocwvVoFrRtE6MCIghJhJFJIGjpIsupR6zJE2TA43OGPRIh7U8aaXxb+BXLPoABgzmEdq/W2
-	1dYt+UYk2moAGrtkSOTq7txb8xabn3LfG4xj4XHVW1g==
-X-Gm-Gg: AZFdTZdPZxjNoci4a98sCXlXz9thuZGGZPtI7ZsrCDUs/68ptT+ZfBQ8j2wLyawFO3l
-	E+LwiuuKymY4NRgHcGaJmgi8+XtXXSzaXP8vmUb79P1nXrJywRUM0nzaqNTMmiXaX/pfzbRqc+V
-	P/JWHnkQwJNYe3rkGYjApnefP9y4OSPCnTGUoa3oNrmTpHEcxZ65tR0HKhF+jrzsG/fnl6O+QkJ
-	asx27GjLViqSCM8MSkrgGLbiz5JASxVQrIqGBFzLjkzFS0vns9XcvtF1Xg1ebTJjgyFg7msTHcl
-	zCrUYcEUwLfL+vAZUekgdWKOYaf8pY28l9ulHoOchREsaMLaboskQy1sJCfhhuD/cRweQctc1cz
-	VjkKIKnVgIfoX4Efsz1MNp4ro
-X-Received: by 2002:a05:6820:c7c3:b0:71a:fbb7:da20 with SMTP id
- 006d021491bc7-71bf20b5812mr6143345eaf.58.1796651595392; Mon, 07 Dec 2026
- 05:53:15 -0800 (PST)
+	id 1xaZRQ-00000005vaH-01iS;
+	Mon, 07 Dec 2026 14:11:46 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rKrqFgz0W5y4vnfiLZB26KPW4C4z4KhafeIgsqV2XsHl9CQdeImQGM/en08zYVCv/2HVLTvdhiEI2TQ3Y5uc5YdrxZu8wQtFp/f5SFImUUuKStu84uUqQ2ix+bOEc0PhzjvXBGmSaSTw1BMJadabbGE+Vrkq47aRiYFW1lw8mSrOTEV/0vHlr1InAOz8I4zX93uUTG0REkrMMLCeD80cvzbZ8ygguk1QAdMGSN+BPJgzhQJYgdIxJxO1Wp+FCVPhYLCPrFr5i7pVcfGcoSFpSjpOiGp8ECzPNrTvi0AJzDDKqoJVd9fA9WdI6xbtzJMGKMeJqjRuDft8lBFQASnACw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UeZGkVLCH4CLJCvpXHXY9aqvBWG4b+bL8ttDHcKbVhc=;
+ b=JSEOSIrLbbRVKOBcdWMQxKKYl98Aod+9BGCnYkFT5rSgNAb3WBNlU+m7/a+m70i61R/TUCnXGdVE4TO8mAALtgKCQazmWyCcYNJlLxY0bTPWsjzqKUVdQi3X2lWQaUb/Y+2p/JjPgF8xnWDjI77XOKDroTh6OFGuxEJFdpB/56Hba0c2ghDAAlpemO4zGyVyLTULVItSFcb9nM25UIwlhckBSR/PfjxB2LmoiHJsS/woM46F0gH2cAxIpK1bWxzWiir3YewOL6eDbwfsgqQjzBBsvcCeQPR6EFZ0n36XEhm6RV0r634kur96a7codKRit953Ghh9DyljaHJqSmF/WQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=UeZGkVLCH4CLJCvpXHXY9aqvBWG4b+bL8ttDHcKbVhc=;
+ b=EftyzIR/iCDhVChIkzadrBWQvQSuYJd+BiiAIRQ3ETevKtS9L/3ur5tbvB/1uKHBAXCvLOBZo6Ob2Y+xW1OkIwgrrlRskvqB28tkBKaN324r1zm6fyxqP8cSGlbV1g1cVyoJ4yU9LihHD13ycX6L2fN+AEqOjjbvKVuslg7ytyqf3klYSRENnH3N0M5q2s0VK5u92rZ5W1izi1PKTQxpRCWgv+SeX68zPl2I03Xtt1gR1PUzeCJJphd190LXUh8Z234KKBd9XeX4YQ1E3lwdBEUrGP91aIU/VfoQwFussXIuT6dPyGvzSrHhgMaj3F48i2U85yS/YXziKHXe5YQnaQ==
+Received: from OSNPR01MB7388.apcprd01.prod.exchangelabs.com
+ (2603:1096:604:31c::7) by PUZPR01MB5228.apcprd01.prod.exchangelabs.com with
+ HTTP via P2P; Mon, 7 Dec 2026 14:11:34 +0000
+Received: from OSNPR01MB7388.apcprd01.prod.exchangelabs.com
+ ([fe80::eff:b90b:51bc:7345]) by OSNPR01MB7388.apcprd01.prod.exchangelabs.com
+ ([fe80::eff:b90b:51bc:7345%5]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
+ 14:11:34 +0000
+From: slack up <yxcnew@outlook.com>
+To: Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org
+Cc: Paul Walmsley <pjw@kernel.org>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Xiaochun Yu <yxcnew@outlook.com>
+Subject: [RFC PATCH v2 2/3] RISC-V: KVM: Preserve guest Vector state across vCPU put/load
+Date: Mon, 7 Dec 2026 13:22:06 +0000
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <OSNPR01MB7388F697464229D40B6E1127C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
+References: <OSNPR01MB7388F697464229D40B6E1127C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
+X-ClientProxiedBy: SE2P216CA0172.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2ca::17) To OSNPR01MB7388.apcprd01.prod.exchangelabs.com
+ (2603:1096:604:31c::7)
+Message-ID: <OSNPR01MB73885ECAF5E97ED5015CE565C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org> <20261203-dfustini-atl-sc-cbqri-dt-v13-1-eaa688b1624c@kernel.org>
-In-Reply-To: <20261203-dfustini-atl-sc-cbqri-dt-v13-1-eaa688b1624c@kernel.org>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Mon, 7 Dec 2026 21:53:03 +0800
-X-Gm-Features: Aa3M54qhJUo010BNgBPRH2an1iRoja-fWRl6vyc324N6WGZbRyp2-VLCUBY9lII
-Message-ID: <CAEEQ3wmOP9VbEscZO3VK1GdGJsxfUQoWRbtjpjsxQrTz9wPq1A@mail.gmail.com>
-Subject: Re: [External] [PATCH v13 1/5] riscv_cbqri: Add capacity controller core
-To: Drew Fustini <fustini@kernel.org>
-Cc: Adrien Ricciardi <aricciardi@baylibre.com>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Atish Patra <atish.patra@linux.dev>, 
-	Babu Moger <babu.moger@amd.com>, Ben Horgan <ben.horgan@arm.com>, Borislav Petkov <bp@alien8.de>, 
-	Chen Pei <cp0613@linux.alibaba.com>, Conor Dooley <conor.dooley@microchip.com>, 
-	Conor Dooley <conor+dt@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Dave Martin <Dave.Martin@arm.com>, Fenghua Yu <fenghuay@nvidia.com>, 
-	Gong Shuai <gong.shuai@sanechips.com.cn>, Gong Shuai <gsh517@gmail.com>, guo.wenjia23@zte.com.cn, 
-	James Morse <james.morse@arm.com>, =?UTF-8?Q?Kornel_Dul=C4=99ba?= <mindal@semihalf.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, liu.qingtao2@zte.com.cn, 
-	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Paul Walmsley <pjw@kernel.org>, Peter Newman <peternewman@google.com>, 
-	=?UTF-8?B?UmFkaW0gS3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>, 
-	Reinette Chatre <reinette.chatre@intel.com>, Rob Herring <robh@kernel.org>, 
-	Samuel Holland <samuel.holland@sifive.com>, Sunil V L <sunilvl@oss.qualcomm.com>, 
-	Tony Luck <tony.luck@intel.com>, Weiwei Li <liwei1518@gmail.com>, 
-	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, Zeng Heng <zengheng@picoheart.com>, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, x86@kernel.org, 
-	devicetree@vger.kernel.org, linux-doc@vger.kernel.org
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: OSNPR01MB7388:EE_|PUZPR01MB5228:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b9fb6b93-ab8e-4843-b9ff-2ed2d4ffc59f
+request-id: e4917c03-9ec1-42fb-8955-08df546bff54
+X-MS-Office365-Filtering-Correlation-Id: e4917c03-9ec1-42fb-8955-08df546bff54
+X-Microsoft-Antispam: BCL:0;ARA:14566002|19110799012|41001999006|12121999013|5072599009|8060799015|260925184616899003|15080799012|23021999003|24021099003|25010399006|51005399006|3412199025|440099028|12091999003|40105399003|1710799026;
+X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?MyQWHLkf2fjzuFruabStUlzmE//GpiPOImlapVzgla6NmZ3inbe5E3Ao53aj?=
+ =?us-ascii?Q?9ZsZh/FjOBvIVRjJAc6pZHHQ+yvvq9lZl+RJmDjThcjwSbhrjhYF+kOAsvM4?=
+ =?us-ascii?Q?iLtkfIj35u4hf2PsgRQ15rqlWgNuumv3OIelzakhzYofKMuUdxUkXliBTZ6K?=
+ =?us-ascii?Q?fHo1szs7wdnLAsPT0IqiEFGmxGga40Ei0ATlaBrkrrLfSdxi9akb0rvh+dTJ?=
+ =?us-ascii?Q?ciUbZWlYN5ZRIG9LQsD6tVgaJa6hh1ZxVvLQT/eTVfWUEIPXNaSQ0wc9l/2V?=
+ =?us-ascii?Q?xVELrQdJVq6Wcy5TTa4Pw73Ref7mSEVPZUncAqVLzBS61pXUy4weCnRT8sf0?=
+ =?us-ascii?Q?vYh1hXprFbP597k8ku7XIDpZsks3AbJsVo4+krpRglrjmjNGymNcfVj/KTKA?=
+ =?us-ascii?Q?R2DmfO76A+c6IirIaIQVecpT9tZ7EVCp5DA9RCdaqD4y88Ngfy/OcE1SDw/g?=
+ =?us-ascii?Q?6fpNOSFwG1iUrN/AvuVs5b2SmO0oVi6wM5TBJkDJ30b5JSa1gboMZWXfoNUW?=
+ =?us-ascii?Q?Q00d5tfIA90VNkS5/2TaxaDmeJcnJoCano2gjw+dr9+6HY3IYZhWMYq91RE2?=
+ =?us-ascii?Q?hNcf+0TboDN97ZnCT02k2O2J3SaaAbscfTsE3iFoZVLf3JBtLenev/1nzl43?=
+ =?us-ascii?Q?+B9sGdukFLg54EHhE/xEtoADluboMZuk/9d7+UztcSVljGFQbgIaSkFZL6th?=
+ =?us-ascii?Q?tC+jS9Aun78JZwY+ZyPIlicjkuYhsA4yw2i6ILKNS9wOGs56V7mWjsAB4xCM?=
+ =?us-ascii?Q?MBPbGOjYYRA4pG6RFV7dsfFL2zzWmbUXu2VKlJNP0xVrPajm9krLS8IUtrwC?=
+ =?us-ascii?Q?c7B79rycdU+22AQl47jJ2Bm4XNcibhVDWCD5frmKMHdvW6+DSF+UBZRFXkL5?=
+ =?us-ascii?Q?F/9nGLm8GJPD3yzZsEQecFXyPqrgTRTBH2juCWznkHlWSKlsS1LuS6wtdhha?=
+ =?us-ascii?Q?adJZEqToiTgu61qe6A5soBv1ObJpOjwVb5H/4ly7xZSYnUoKSpiGZ0xUPbnE?=
+ =?us-ascii?Q?1t/XYk3G5IDcghd81v/VrgndA2Xvxftqo4sbYbI820e34V7zNH0RewjGVOV0?=
+ =?us-ascii?Q?bG/GvWV7?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Fntg/nE0lGydncyfPSKQp672nxaJB3V3VQpXCmK92uIn3nLDq4oW7fN+Mk4J?=
+ =?us-ascii?Q?NCy5+Hq6T97N05BCYJWkomPnueYlvPVHdLF4oaJkqjlHP3SuJM2xOcNImYtj?=
+ =?us-ascii?Q?PsGprTdiUX7gJniyvRiZRoz0Rzerx5vvR0RvCU+qx5NLoBVBvzEKSHSQNHxB?=
+ =?us-ascii?Q?yjeXkNRHJBZFE3NsrsfwSv9AtYMajFvKCRHwsqC23o14vDoyyn8hPtjI2/W0?=
+ =?us-ascii?Q?YDNbi9O763f6PE42xBW5H0WNE8BPK4Op0no9A5bJnSv5Ww0xrqeY3lH2Q0mZ?=
+ =?us-ascii?Q?0QzIEQU3BTLoV0e1NByqxDgnjwXjPgKKgLv9V7+JPaGQuMXoRjeKSzlXfpc3?=
+ =?us-ascii?Q?LC39r4T6bzo8R2bvYIHIvJLFnqu5zyCYqhq/dV566HisgAeAGt0L98yXYasw?=
+ =?us-ascii?Q?21ZxaF6ZJoCw+rp29lF+DHWxuPrJJU2twwd4oiH0x4N7GHA5h0MCtQ73a6bq?=
+ =?us-ascii?Q?jtyH5wTeRc4m6zn4WHiMWkKu1ouD/3Y7hncqiOV4+2o8Z5t2sjpPbt8PsRhm?=
+ =?us-ascii?Q?F9nv+Vz/NKU0DQRoBTbU0Xkubnjozi++S2wsZStwxjo45e3QJsywta1f6+on?=
+ =?us-ascii?Q?TtmAZSmwLHHGFdqFKEArU8l71WfFvniEjO8Eqx4hck4ml65/eZKwQtCde7/N?=
+ =?us-ascii?Q?XNzB0Wj+UgZDpmgYi/A3yOghd/WDZfuSl/ySHL6l9hjMqecCKC/DT7mAoA8Y?=
+ =?us-ascii?Q?JbIsZLBsBsufVUxl7hsBaCmgpTj/mcvxXrdhX1BViUygtVW5NobOq8FbSV2E?=
+ =?us-ascii?Q?e+KwL86zNT6FMaH3+Hz+Tx+efElk7g+CaXbZYOaTWPh08MoEhU3cMHpqO7d3?=
+ =?us-ascii?Q?paMdf7srlHhWAgXooTd4GXgpnlIGs1weK2zoM0UZbgCAR68iLz7o/Q9O6B2n?=
+ =?us-ascii?Q?L1+ty2Vrd5CK7ykabpq1PvQ2ytjsJm+PSHltuw6IV7kxd654iWduwRY6NHXw?=
+ =?us-ascii?Q?FLQx2fl0JgEjZFkxDNX1hkOJQr2a4Wemtyl7+U3rcnzMsUU59vM5FUEGTbMl?=
+ =?us-ascii?Q?znrUVKAZA3IBsMSroWyEa1ryFUQToil8FaEHP1rwDxAvpG86NdEqLJMpQLhV?=
+ =?us-ascii?Q?jiQtb4gdb7UQ6JWUbxkcT+odxMcmB9Mz4RNVE7d29rD+sUEvsXLxiwLgYTpG?=
+ =?us-ascii?Q?+hh1EWr6LLTwkjN9qzzX4TzDXvTCE0uQAFTX6PD8aMk4ActVJw1pgYAYGLf2?=
+ =?us-ascii?Q?rfdySh4WTF4LS6GNBX9buo4cCm68OlPsoqQi54OWWLFOPbP4k45/E01+WBk2?=
+ =?us-ascii?Q?QgZMiW75OCAQn1TFPlatp/XKS8OyHSmBo8v2Ca3l4vydtMFfpFrcXzjGLP3M?=
+ =?us-ascii?Q?apMVBv8y+yTIIxejXSuEU60zNHQ3Oi6q4aB1LlcyJ10KfLfqRyn8+9AXQ8PV?=
+ =?us-ascii?Q?hmNHNe8dZIX7UJPN5sXXLRZHVgXr?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e4917c03-9ec1-42fb-8955-08df546bff54
+X-MS-Exchange-CrossTenant-AuthSource: OSNPR01MB7388.apcprd01.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:11:33.7933
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PUZPR01MB5228
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_055317_485012_C51A6358 
-X-CRM114-Status: GOOD (  33.01  )
+X-CRM114-CacheID: sfid-20261207_061144_196744_F7A0B138 
+X-CRM114-Status: GOOD (  14.61  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -133,570 +150,798 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgRHJldywKCk9uIFRodSwgRGVjIDMsIDIwMjYgYXQgNTo1OOKAr1BNIERyZXcgRnVzdGluaSA8
-ZnVzdGluaUBrZXJuZWwub3JnPiB3cm90ZToKPgo+IEFkZCB0aGUgY29yZSBmb3IgUklTQy1WIENC
-UVJJIGNhcGFjaXR5IGNvbnRyb2xsZXJzOiB0aGUgcmVnaXN0ZXIKPiBsYXlvdXQsIHRoZSBjYXBh
-YmlsaXR5IHByb2JlLCBhbmQgdGhlIGFsbG9jYXRpb24gb3BlcmF0aW9ucyB0aGF0Cj4gcHJvZ3Jh
-bSBhIGNhcGFjaXR5IGJsb2NrIG1hc2sgZm9yIGFuIFJDSUQgYW5kIHJlYWQgaXQgYmFjay4KPgo+
-IEEgZGlzY292ZXJ5IGxheWVyIG1hcHMgdGhlIHJlZ2lzdGVyIGJsb2NrIGFuZCBkZXNjcmliZXMg
-dGhlIGNvbnRyb2xsZXIKPiBpbiBhIGNicXJpX2NvbnRyb2xsZXJfaW5mbyBkZXNjcmlwdG9yLiBy
-aXNjdl9jYnFyaV9yZWdpc3Rlcl9jYygpIHByb2Jlcwo+IHRoZSBjb250cm9sbGVyIGZyb20gdGhh
-dCBkZXNjcmlwdG9yIGFuZCBhZGRzIGl0IHRvIHRoZSBjb250cm9sbGVyIGxpc3QsCj4gd2hpY2gg
-c3RheXMgcHJpdmF0ZSB0byB0aGUgY29yZS4gVGhlIGNvcmUgb3ducyB0aGUgY29udHJvbGxlciBz
-dGF0ZQo+IGFmdGVyIHJlZ2lzdHJhdGlvbiwgc28gbm90aGluZyBpbiBpdCBkZXBlbmRzIG9uIGhv
-dyB0aGUgY29udHJvbGxlciB3YXMKPiBkaXNjb3ZlcmVkLiBUaGUgY2FsbGVyIGtlZXBzIHRoZSBy
-ZWdpc3RlciBtYXBwaW5nIGFsaXZlLgo+Cj4gVGVzdGVkLWJ5OiBaZW5nIEhlbmcgPHplbmdoZW5n
-QHBpY29oZWFydC5jb20+Cj4gUmV2aWV3ZWQtYnk6IFplbmcgSGVuZyA8emVuZ2hlbmdAcGljb2hl
-YXJ0LmNvbT4KPiBDby1kZXZlbG9wZWQtYnk6IEFkcmllbiBSaWNjaWFyZGkgPGFyaWNjaWFyZGlA
-YmF5bGlicmUuY29tPgo+IFNpZ25lZC1vZmYtYnk6IEFkcmllbiBSaWNjaWFyZGkgPGFyaWNjaWFy
-ZGlAYmF5bGlicmUuY29tPgo+IFNpZ25lZC1vZmYtYnk6IERyZXcgRnVzdGluaSA8ZnVzdGluaUBr
-ZXJuZWwub3JnPgo+IC0tLQo+ICBNQUlOVEFJTkVSUyAgICAgICAgICAgICAgICAgICAgICB8ICAg
-MyArCj4gIGRyaXZlcnMvcmVzY3RybC9LY29uZmlnICAgICAgICAgIHwgICA5ICsKPiAgZHJpdmVy
-cy9yZXNjdHJsL01ha2VmaWxlICAgICAgICAgfCAgIDMgKwo+ICBkcml2ZXJzL3Jlc2N0cmwvY2Jx
-cmlfZGV2aWNlcy5jICB8IDUzOCArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr
-KysKPiAgZHJpdmVycy9yZXNjdHJsL2NicXJpX2ludGVybmFsLmggfCAxMTUgKysrKysrKysrCj4g
-IGluY2x1ZGUvbGludXgvcmlzY3ZfY2JxcmkuaCAgICAgIHwgIDU1ICsrKysKPiAgNiBmaWxlcyBj
-aGFuZ2VkLCA3MjMgaW5zZXJ0aW9ucygrKQo+Cj4gZGlmZiAtLWdpdCBhL01BSU5UQUlORVJTIGIv
-TUFJTlRBSU5FUlMKPiBpbmRleCA5M2FiYmIzMTUwNjUuLjZiMzA2MGJkZmE4OSAxMDA2NDQKPiAt
-LS0gYS9NQUlOVEFJTkVSUwo+ICsrKyBiL01BSU5UQUlORVJTCj4gQEAgLTI0MTM5LDYgKzI0MTM5
-LDkgQEAgTDogICAgICBsaW51eC1yaXNjdkBsaXN0cy5pbmZyYWRlYWQub3JnCj4gIFM6ICAgICBT
-dXBwb3J0ZWQKPiAgRjogICAgIGFyY2gvcmlzY3YvaW5jbHVkZS9hc20vcW9zLmgKPiAgRjogICAg
-IGFyY2gvcmlzY3Yva2VybmVsL3Fvcy5jCj4gK0Y6ICAgICBkcml2ZXJzL3Jlc2N0cmwvY2Jxcmlf
-ZGV2aWNlcy5jCj4gK0Y6ICAgICBkcml2ZXJzL3Jlc2N0cmwvY2JxcmlfaW50ZXJuYWwuaAo+ICtG
-OiAgICAgaW5jbHVkZS9saW51eC9yaXNjdl9jYnFyaS5oCj4KPiAgUklTQy1WIFJQTUkgQU5EIE1Q
-WFkgRFJJVkVSUwo+ICBNOiAgICAgUmFodWwgUGF0aGFrIDxyYWh1bEBzdW1tYXRpb25zLm5ldD4K
-PiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9yZXNjdHJsL0tjb25maWcgYi9kcml2ZXJzL3Jlc2N0cmwv
-S2NvbmZpZwo+IGluZGV4IGY1ZmY5YjFmNmM0OC4uYzBjMjUyZTZmNWU3IDEwMDY0NAo+IC0tLSBh
-L2RyaXZlcnMvcmVzY3RybC9LY29uZmlnCj4gKysrIGIvZHJpdmVycy9yZXNjdHJsL0tjb25maWcK
-PiBAQCAtMzEsMyArMzEsMTIgQEAgY29uZmlnIEFSTTY0X01QQU1fUkVTQ1RSTF9GUwo+ICAgICAg
-ICAgZGVmYXVsdCB5IGlmIEFSTTY0X01QQU1fRFJJVkVSICYmIFJFU0NUUkxfRlMKPiAgICAgICAg
-IHNlbGVjdCBSRVNDVFJMX1JNSURfREVQRU5EU19PTl9DTE9TSUQKPiAgICAgICAgIHNlbGVjdCBS
-RVNDVFJMX0FTU0lHTl9GSVhFRAo+ICsKPiArbWVudWNvbmZpZyBSSVNDVl9DQlFSSQo+ICsgICAg
-ICAgYm9vbCAiUklTQy1WIENCUVJJIHN1cHBvcnQiCj4gKyAgICAgICBkZXBlbmRzIG9uIFJJU0NW
-ICYmIFJJU0NWX0lTQV9TU1FPU0lECj4gKyAgICAgICBoZWxwCj4gKyAgICAgICAgIENhcGFjaXR5
-IGFuZCBCYW5kd2lkdGggUW9TIFJlZ2lzdGVyIEludGVyZmFjZSAoQ0JRUkkpIHN1cHBvcnQgZm9y
-Cj4gKyAgICAgICAgIFJJU0MtViBjYWNoZSBRb1MgcmVzb3VyY2VzLiBDQlFSSSBleHBvc2VzIGNh
-Y2hlIGNhcGFjaXR5Cj4gKyAgICAgICAgIGFsbG9jYXRpb24gdGhyb3VnaCB0aGUgcmVzY3RybCBm
-aWxlc3lzdGVtIGF0IC9zeXMvZnMvcmVzY3RybCB3aGVuCj4gKyAgICAgICAgIFJFU0NUUkxfRlMg
-aXMgYWxzbyBlbmFibGVkLgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3Jlc2N0cmwvTWFrZWZpbGUg
-Yi9kcml2ZXJzL3Jlc2N0cmwvTWFrZWZpbGUKPiBpbmRleCAwOTdjMDM2NzI0ZTkuLmU4NmE4NzMy
-MDhhZCAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3Jlc2N0cmwvTWFrZWZpbGUKPiArKysgYi9kcml2
-ZXJzL3Jlc2N0cmwvTWFrZWZpbGUKPiBAQCAtMywzICszLDYgQEAgbXBhbS15ICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgKz0gbXBhbV9kZXZpY2VzLm8gbXBhbV9mYi5v
-Cj4gIG1wYW0tJChDT05GSUdfQVJNNjRfTVBBTV9SRVNDVFJMX0ZTKSAgICAgICAgICAgKz0gbXBh
-bV9yZXNjdHJsLm8KPgo+ICBjY2ZsYWdzLSQoQ09ORklHX0FSTTY0X01QQU1fRFJJVkVSX0RFQlVH
-KSAgICAgICs9IC1EREVCVUcKPiArCj4gK29iai0kKENPTkZJR19SSVNDVl9DQlFSSSkgICAgICAg
-ICAgICAgICAgICAgICAgKz0gY2Jxcmkubwo+ICtjYnFyaS15ICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgKz0gY2JxcmlfZGV2aWNlcy5vCj4gZGlmZiAtLWdp
-dCBhL2RyaXZlcnMvcmVzY3RybC9jYnFyaV9kZXZpY2VzLmMgYi9kcml2ZXJzL3Jlc2N0cmwvY2Jx
-cmlfZGV2aWNlcy5jCj4gbmV3IGZpbGUgbW9kZSAxMDA2NDQKPiBpbmRleCAwMDAwMDAwMDAwMDAu
-LmQ2YzJlMDhhNTU0Ngo+IC0tLSAvZGV2L251bGwKPiArKysgYi9kcml2ZXJzL3Jlc2N0cmwvY2Jx
-cmlfZGV2aWNlcy5jCj4gQEAgLTAsMCArMSw1MzggQEAKPiArLy8gU1BEWC1MaWNlbnNlLUlkZW50
-aWZpZXI6IEdQTC0yLjAtb25seQo+ICsKPiArI2RlZmluZSBwcl9mbXQoZm10KSAiJXM6JXM6ICIg
-Zm10LCBLQlVJTERfTU9ETkFNRSwgX19mdW5jX18KPiArCj4gKyNpbmNsdWRlIDxsaW51eC9iaXRm
-aWVsZC5oPgo+ICsjaW5jbHVkZSA8bGludXgvY2xlYW51cC5oPgo+ICsjaW5jbHVkZSA8bGludXgv
-ZXJyLmg+Cj4gKyNpbmNsdWRlIDxsaW51eC9pby02NC1ub25hdG9taWMtbG8taGkuaD4KPiArI2lu
-Y2x1ZGUgPGxpbnV4L2lvLmg+Cj4gKyNpbmNsdWRlIDxsaW51eC9pb3BvbGwuaD4KPiArI2luY2x1
-ZGUgPGxpbnV4L2xpc3QuaD4KPiArI2luY2x1ZGUgPGxpbnV4L211dGV4Lmg+Cj4gKyNpbmNsdWRl
-IDxsaW51eC9wcmludGsuaD4KPiArI2luY2x1ZGUgPGxpbnV4L3Jpc2N2X2NicXJpLmg+Cj4gKyNp
-bmNsdWRlIDxsaW51eC9zbGFiLmg+Cj4gKyNpbmNsdWRlIDxsaW51eC90eXBlcy5oPgo+ICsKPiAr
-I2luY2x1ZGUgPGFzbS9jc3IuaD4KPiArCj4gKyNpbmNsdWRlICJjYnFyaV9pbnRlcm5hbC5oIgo+
-ICsKPiArc3RhdGljIExJU1RfSEVBRChjYnFyaV9jb250cm9sbGVycyk7Cj4gKwo+ICsvKgo+ICsg
-KiBTZXJpYWxpemVzIGNicXJpX2NvbnRyb2xsZXJzIG11dGF0aW9ucyBhZ2FpbnN0IGEgY29uY3Vy
-cmVudCBpbnNlcnQgdW5kZXIKPiArICogYXN5bmNocm9ub3VzIGRyaXZlciBwcm9iaW5nLCBhbmQg
-YWdhaW5zdCB0aGUgYm9vdC10aW1lIGNvcHkgdGhhdAo+ICsgKiBjYnFyaV9nZXRfY29udHJvbGxl
-cnMoKSBoYW5kcyB0byBjYnFyaV9yZXNjdHJsLmMuIFRoYXQgY29kZSBrZWVwcyBpdHMKPiArICog
-b3duIGFycmF5IG9mIHRoZSBjb250cm9sbGVycyBpdCBwaWNrZWQsIHNvIGl0cyBjcHVocCBwYXRo
-cyBuZXZlciB3YWxrCj4gKyAqIHRoaXMgbGlzdC4KPiArICovCj4gK3N0YXRpYyBERUZJTkVfTVVU
-RVgoY2JxcmlfY29udHJvbGxlcnNfbG9jayk7Cj4gKwo+ICsvKioKPiArICogY2JxcmlfZ2V0X2Nv
-bnRyb2xsZXJzKCkgLSByZXR1cm4gdGhlIHJlZ2lzdGVyZWQgY29udHJvbGxlcnMKPiArICogQG5y
-OiByZWNlaXZlcyB0aGUgbnVtYmVyIG9mIGNvbnRyb2xsZXJzCj4gKyAqCj4gKyAqIENvbnRyb2xs
-ZXJzIGFyZSBuZXZlciB1bnJlZ2lzdGVyZWQsIHNvIHRoZSBwb2ludGVycyBzdGF5IHZhbGlkIGFm
-dGVyIHRoZQo+ICsgKiBsb2NrIGRyb3BzLgo+ICsgKgo+ICsgKiBSZXR1cm46IGEga2NhbGxvYydk
-IGFycmF5IHRoYXQgdGhlIGNhbGxlciBmcmVlcywgb3IgTlVMTCBvbiBhbGxvY2F0aW9uCj4gKyAq
-IGZhaWx1cmUuCj4gKyAqLwo+ICtzdHJ1Y3QgY2JxcmlfY29udHJvbGxlciAqKmNicXJpX2dldF9j
-b250cm9sbGVycyhpbnQgKm5yKQo+ICt7Cj4gKyAgICAgICBzdHJ1Y3QgY2JxcmlfY29udHJvbGxl
-ciAqKmFyciwgKmN0cmw7Cj4gKyAgICAgICB1bnNpZ25lZCBpbnQgbiA9IDA7Cj4gKwo+ICsgICAg
-ICAgZ3VhcmQobXV0ZXgpKCZjYnFyaV9jb250cm9sbGVyc19sb2NrKTsKPiArCj4gKyAgICAgICBs
-aXN0X2Zvcl9lYWNoX2VudHJ5KGN0cmwsICZjYnFyaV9jb250cm9sbGVycywgbGlzdCkKPiArICAg
-ICAgICAgICAgICAgbisrOwo+ICsKPiArICAgICAgIGFyciA9IGtjYWxsb2Mobiwgc2l6ZW9mKCph
-cnIpLCBHRlBfS0VSTkVMKTsKPiArICAgICAgIGlmICghYXJyKQo+ICsgICAgICAgICAgICAgICBy
-ZXR1cm4gTlVMTDsKPiArCj4gKyAgICAgICBuID0gMDsKPiArICAgICAgIGxpc3RfZm9yX2VhY2hf
-ZW50cnkoY3RybCwgJmNicXJpX2NvbnRyb2xsZXJzLCBsaXN0KQo+ICsgICAgICAgICAgICAgICBh
-cnJbbisrXSA9IGN0cmw7Cj4gKwo+ICsgICAgICAgKm5yID0gbjsKPiArICAgICAgIHJldHVybiBh
-cnI7Cj4gK30KPiArCj4gKy8qCj4gKyAqIENCUVJJIHJlZ2lzdGVycyBhcmUgNjQtYml0LCBidXQg
-dGhlIHNwZWMgb25seSBndWFyYW50ZWVzIHNpbmdsZS1jb3B5Cj4gKyAqIGF0b21pY2l0eSBmb3Ig
-bmF0dXJhbGx5IGFsaWduZWQgNC1ieXRlIGFjY2Vzc2VzLiBSZWFkIHRoZSB0d28gaGFsdmVzIGFu
-ZAo+ICsgKiByZWNvbnN0cnVjdCwgc28gdGhlIGRyaXZlciBkb2VzIG5vdCByZWx5IG9uIG5hdGl2
-ZSA2NC1iaXQgTU1JTy4KPiArICoKPiArICogVGhlIGhhbHZlcyBhcmUgbm90IHNhbXBsZWQgYXRv
-bWljYWxseSwgYnV0IGEgdGVhciBpcyBoYXJtbGVzcy4gVGhlIGZpZWxkcwo+ICsgKiB0aGF0IGNo
-YW5nZSB3aGlsZSBhbiBvcGVyYXRpb24gcnVucywgQlVTWSAoYml0IDM5KSBhbmQgU1RBVFVTIChi
-aXRzCj4gKyAqIDM4OjMyKSwgYXJlIGluIHRoZSBoaWdoIGhhbGYgYW5kIHJlYWQgYnkgdGhlIHNp
-bmdsZSBoaWdoIHJlYWRsKCkuIFRoZSBsb3cKPiArICogaGFsZiAoT1AvQVQvUkNJRCkgaXMgc29m
-dHdhcmUtd3JpdHRlbiBhbmQgY29uc3RhbnQgZm9yIHRoZSBvcGVyYXRpb24uCj4gKyAqLwo+ICtz
-dGF0aWMgdTY0IGNicXJpX3JlYWRxKHZvaWQgX19pb21lbSAqYWRkcikKPiArewo+ICsgICAgICAg
-cmV0dXJuIGxvX2hpX3JlYWRxKGFkZHIpOwo+ICt9Cj4gKwo+ICsvKiBTZXQgY2FwYWNpdHkgYmxv
-Y2sgbWFzayAoY2NfYmxvY2tfbWFzaykgKi8KPiArc3RhdGljIHZvaWQgY2Jxcmlfc2V0X2NibShz
-dHJ1Y3QgY2JxcmlfY29udHJvbGxlciAqY3RybCwgdTY0IGNibSkKPiArewo+ICsgICAgICAgLyoK
-PiArICAgICAgICAqIGNicXJpX3Byb2JlX2NjKCkgcmVqZWN0cyBuY2Jsa3MgPiAzMiwgc28gdGhl
-IG1hc2sgZml0cyB0aGUgbG93IHdvcmQuCj4gKyAgICAgICAgKiBUaGUgY2NfYmxvY2tfbWFzayBi
-aXRzIGFib3ZlIE5DQkxLUyBhcmUgcmVhZC1vbmx5IHplcm8sIHNvIHRoZSB1cHBlcgo+ICsgICAg
-ICAgICogd29yZCBuZWVkcyBubyB3cml0ZS4KPiArICAgICAgICAqLwo+ICsgICAgICAgd3JpdGVs
-KGxvd2VyXzMyX2JpdHMoY2JtKSwgY3RybC0+YmFzZSArIENCUVJJX0NDX0JMT0NLX01BU0tfT0ZG
-KTsKPiArfQo+ICsKPiArLyoKPiArICogQ2xlYXIgY2NfY3VuaXRzIHNvIGEgQ09ORklHX0xJTUlU
-IG9uIGEgQ1VOSVRTLWNhcGFibGUgY29udHJvbGxlciBpbXBvc2VzIG5vCj4gKyAqIGNhcGFjaXR5
-LXVuaXQgbGltaXQuIHJlc2N0cmwgbW9kZWxzIG9ubHkgdGhlIGJsb2NrIG1hc2suIE9uIGNvbnRy
-b2xsZXJzCj4gKyAqIHdpdGggY2NfY2FwYWJpbGl0aWVzLkNVTklUUyA9PSAwIHRoZSByZWdpc3Rl
-ciBpcyByZWFkLW9ubHkgemVybywgc28gdGhlcmUgaXMKPiArICogbm90aGluZyB0byBkby4KPiAr
-ICovCj4gK3N0YXRpYyB2b2lkIGNicXJpX2NsZWFyX2N1bml0cyhzdHJ1Y3QgY2JxcmlfY29udHJv
-bGxlciAqY3RybCkKPiArewo+ICsgICAgICAgaWYgKGN0cmwtPmNjLmN1bml0cykKPiArICAgICAg
-ICAgICAgICAgbG9faGlfd3JpdGVxKDAsIGN0cmwtPmJhc2UgKyBDQlFSSV9DQ19DVU5JVFNfT0ZG
-KTsKPiArfQo+ICsKPiArc3RhdGljIGludCBjYnFyaV93YWl0X2J1c3lfZmxhZyhzdHJ1Y3QgY2Jx
-cmlfY29udHJvbGxlciAqY3RybCwgaW50IHJlZ19vZmZzZXQsCj4gKyAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICB1NjQgKnJlZ3ApCj4gK3sKPiArICAgICAgIHU2NCByZWc7Cj4gKyAgICAg
-ICBpbnQgcmV0Owo+ICsKPiArICAgICAgIHJldCA9IHJlYWRfcG9sbF90aW1lb3V0KGNicXJpX3Jl
-YWRxLCByZWcsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAhRklFTERfR0VUKENC
-UVJJX0NPTlRST0xfUkVHSVNURVJTX0JVU1lfTUFTSywgcmVnKSwKPiArICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgIDEwLCAxMDAwLCBmYWxzZSwgY3RybC0+YmFzZSArIHJlZ19vZmZzZXQp
-Owo+ICsgICAgICAgaWYgKHJldCkKPiArICAgICAgICAgICAgICAgcmV0dXJuIHJldDsKPiArICAg
-ICAgIGlmIChyZWdwKQo+ICsgICAgICAgICAgICAgICAqcmVncCA9IHJlZzsKPiArICAgICAgIHJl
-dHVybiAwOwo+ICt9Cj4gKwo+ICsvKgo+ICsgKiBQZXJmb3JtIGEgY2FwYWNpdHkgYWxsb2NhdGlv
-biBjb250cm9sIG9wZXJhdGlvbiBvbiBhIGNhcGFjaXR5IGNvbnRyb2xsZXIuCj4gKyAqIGNibSBp
-cyBzdGFnZWQgaW4gY2NfYmxvY2tfbWFzayBhbmQgY2NfY3VuaXRzIGlzIGNsZWFyZWQgb25seSBh
-ZnRlciBCVVNZCj4gKyAqIHJlYWRzIDAsIHNpbmNlIHdyaXRlcyB0byB0aG9zZSByZWdpc3RlcnMg
-YXJlIFVOU1BFQ0lGSUVEIHdoaWxlIGFuCj4gKyAqIG9wZXJhdGlvbiBpcyBpbiBmbGlnaHQuIFJF
-QURfTElNSVQgb3ZlcndyaXRlcyBib3RoIG9uIHN1Y2Nlc3MsIHNvCj4gKyAqIHN0YWdpbmcgMCBi
-ZWZvcmUgYSByZWFkIG1ha2VzIGEgc2lsZW50IGZpcm13YXJlIG5vLW9wIHZpc2libGUuCj4gKyAq
-IENhbGxlciBtdXN0IGhvbGQgY3RybC0+bG9jay4KPiArICovCj4gK3N0YXRpYyBpbnQgY2Jxcmlf
-Y2NfYWxsb2Nfb3Aoc3RydWN0IGNicXJpX2NvbnRyb2xsZXIgKmN0cmwsIGludCBvcGVyYXRpb24s
-Cj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICBpbnQgcmNpZCwgdTMyIGF0LCB1NjQgY2Jt
-KQo+ICt7Cj4gKyAgICAgICBpbnQgcmVnX29mZnNldCA9IENCUVJJX0NDX0FMTE9DX0NUTF9PRkY7
-Cj4gKyAgICAgICBpbnQgc3RhdHVzOwo+ICsgICAgICAgdTY0IHJlZzsKPiArCj4gKyAgICAgICBs
-b2NrZGVwX2Fzc2VydF9oZWxkKCZjdHJsLT5sb2NrKTsKPiArCj4gKyAgICAgICBpZiAoY2Jxcmlf
-d2FpdF9idXN5X2ZsYWcoY3RybCwgcmVnX29mZnNldCwgJnJlZykgPCAwKSB7Cj4gKyAgICAgICAg
-ICAgICAgIHByX2Vycl9yYXRlbGltaXRlZCgiQlVTWSB0aW1lb3V0IGJlZm9yZSBzdGFydGluZyBv
-cGVyYXRpb25cbiIpOwo+ICsgICAgICAgICAgICAgICByZXR1cm4gLUVJTzsKPiArICAgICAgIH0K
-PiArCj4gKyAgICAgICBjYnFyaV9zZXRfY2JtKGN0cmwsIGNibSk7Cj4gKyAgICAgICBjYnFyaV9j
-bGVhcl9jdW5pdHMoY3RybCk7Cj4gKwo+ICsgICAgICAgRklFTERfTU9ESUZZKENCUVJJX0NPTlRS
-T0xfUkVHSVNURVJTX09QX01BU0ssICZyZWcsIG9wZXJhdGlvbik7Cj4gKyAgICAgICBGSUVMRF9N
-T0RJRlkoQ0JRUklfQ09OVFJPTF9SRUdJU1RFUlNfUkNJRF9NQVNLLCAmcmVnLCByY2lkKTsKPiAr
-Cj4gKyAgICAgICAvKgo+ICsgICAgICAgICogQ0JRUkkgQWNjZXNzIFR5cGUgKEFUKTogMD1EYXRh
-LCAxPUNvZGUuIFByb2dyYW0gQVQgb24gY29udHJvbGxlcnMKPiArICAgICAgICAqIHRoYXQgcmVw
-b3J0IHN1cHBvcnRzX2FsbG9jX2F0X2NvZGUuIE9uIGNvbnRyb2xsZXJzIHRoYXQgZG9uJ3QsCj4g
-KyAgICAgICAgKiBBVCBpcyByZXNlcnZlZC16ZXJvIGFuZCB0aGUgb3AgYWN0cyBvbiBib3RoIGhh
-bHZlcy4KPiArICAgICAgICAqLwo+ICsgICAgICAgcmVnICY9IH5DQlFSSV9DT05UUk9MX1JFR0lT
-VEVSU19BVF9NQVNLOwo+ICsgICAgICAgaWYgKGN0cmwtPmNjLnN1cHBvcnRzX2FsbG9jX2F0X2Nv
-ZGUpCj4gKyAgICAgICAgICAgICAgIHJlZyB8PSBGSUVMRF9QUkVQKENCUVJJX0NPTlRST0xfUkVH
-SVNURVJTX0FUX01BU0ssIGF0KTsKPiArCj4gKyAgICAgICB3cml0ZWwobG93ZXJfMzJfYml0cyhy
-ZWcpLCBjdHJsLT5iYXNlICsgcmVnX29mZnNldCk7Cj4gKwo+ICsgICAgICAgaWYgKGNicXJpX3dh
-aXRfYnVzeV9mbGFnKGN0cmwsIHJlZ19vZmZzZXQsICZyZWcpIDwgMCkgewo+ICsgICAgICAgICAg
-ICAgICBwcl9lcnJfcmF0ZWxpbWl0ZWQoIkJVU1kgdGltZW91dCBkdXJpbmcgb3BlcmF0aW9uXG4i
-KTsKPiArICAgICAgICAgICAgICAgcmV0dXJuIC1FSU87Cj4gKyAgICAgICB9Cj4gKwo+ICsgICAg
-ICAgc3RhdHVzID0gRklFTERfR0VUKENCUVJJX0NPTlRST0xfUkVHSVNURVJTX1NUQVRVU19NQVNL
-LCByZWcpOwo+ICsgICAgICAgaWYgKHN0YXR1cyAhPSBDQlFSSV9DQ19BTExPQ19DVExfU1RBVFVT
-X1NVQ0NFU1MpIHsKPiArICAgICAgICAgICAgICAgcHJfZXJyX3JhdGVsaW1pdGVkKCJvcGVyYXRp
-b24gJWQgZmFpbGVkOiBzdGF0dXM9JWRcbiIsIG9wZXJhdGlvbiwgc3RhdHVzKTsKPiArICAgICAg
-ICAgICAgICAgcmV0dXJuIC1FSU87Cj4gKyAgICAgICB9Cj4gKwo+ICsgICAgICAgcmV0dXJuIDA7
-Cj4gK30KPiArCj4gKy8qCj4gKyAqIEFwcGx5IGEgY2FwYWNpdHkgYmxvY2sgbWFzayBhbmQgdmVy
-aWZ5IHZpYSBDT05GSUdfTElNSVQgKyBSRUFEX0xJTUlULgo+ICsgKgo+ICsgKiBBVC1jYXBhYmxl
-IGNvbnRyb2xsZXJzIHdpdGggQ0RQIG9mZiBuZWVkIGEgc2Vjb25kIENPTkZJR19MSU1JVCBvbiB0
-aGUKPiArICogb3RoZXIgQVQgaGFsZiAoQVQgaXMgMD1EYXRhIG9yIDE9Q29kZSwgdGhlcmUgaXMg
-bm8gImJvdGggaGFsdmVzIgo+ICsgKiB2YWx1ZSkuIFdpdGggQ0RQIG9uLCByZXNjdHJsIHdyaXRl
-cyBlYWNoIGhhbGYgc2VwYXJhdGVseSwgc28gYSBzaW5nbGUKPiArICogQ09ORklHX0xJTUlUIHBl
-ciBjYWxsIGlzIGNvcnJlY3QuCj4gKyAqLwo+ICtpbnQgY2JxcmlfYXBwbHlfY2FjaGVfY29uZmln
-KHN0cnVjdCBjYnFyaV9jb250cm9sbGVyICpjdHJsLCB1MzIgY2xvc2lkLAo+ICsgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgY29uc3Qgc3RydWN0IGNicXJpX2NjX2NvbmZpZyAqY2ZnKQo+ICt7
-Cj4gKyAgICAgICBib29sIG5lZWRfYXRfbWlycm9yOwo+ICsgICAgICAgdTY0IHNhdmVkX2NibSA9
-IDA7Cj4gKyAgICAgICBpbnQgZXJyID0gMDsKPiArICAgICAgIHU2NCByZWc7Cj4gKwo+ICsgICAg
-ICAgZ3VhcmQobXV0ZXgpKCZjdHJsLT5sb2NrKTsKPiArCj4gKyAgICAgICBuZWVkX2F0X21pcnJv
-ciA9IGN0cmwtPmNjLnN1cHBvcnRzX2FsbG9jX2F0X2NvZGUgJiYgIWNmZy0+Y2RwX2VuYWJsZWQ7
-Cj4gKwo+ICsgICAgICAgLyoKPiArICAgICAgICAqIENhcHR1cmUgdGhlIGNmZy0+YXQgaGFsZiBD
-Qk0gYmVmb3JlIGFueSB3cml0ZSBzbyBhIHBhcnRpYWwKPiArICAgICAgICAqIEFULW1pcnJvciBm
-YWlsdXJlIGNhbiByZXZlcnQgYW5kIGtlZXAgdGhlIHR3byBoYWx2ZXMgY29uc2lzdGVudC4KPiAr
-ICAgICAgICAqLwo+ICsgICAgICAgaWYgKG5lZWRfYXRfbWlycm9yKSB7Cj4gKyAgICAgICAgICAg
-ICAgIGVyciA9IGNicXJpX2NjX2FsbG9jX29wKGN0cmwsIENCUVJJX0NDX0FMTE9DX0NUTF9PUF9S
-RUFEX0xJTUlULAo+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjbG9z
-aWQsIGNmZy0+YXQsIDApOwo+ICsgICAgICAgICAgICAgICBpZiAoZXJyIDwgMCkKPiArICAgICAg
-ICAgICAgICAgICAgICAgICByZXR1cm4gZXJyOwo+ICsgICAgICAgICAgICAgICBzYXZlZF9jYm0g
-PSBjYnFyaV9yZWFkcShjdHJsLT5iYXNlICsgQ0JRUklfQ0NfQkxPQ0tfTUFTS19PRkYpOwo+ICsg
-ICAgICAgfQo+ICsKPiArICAgICAgIC8qIENhcGFjaXR5IGNvbmZpZyBsaW1pdCBvcGVyYXRpb24g
-Zm9yIHRoZSBBVCBoYWxmIGltcGxpZWQgYnkgY2ZnLT5hdCAqLwo+ICsgICAgICAgZXJyID0gY2Jx
-cmlfY2NfYWxsb2Nfb3AoY3RybCwgQ0JRUklfQ0NfQUxMT0NfQ1RMX09QX0NPTkZJR19MSU1JVCwK
-PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNsb3NpZCwgY2ZnLT5hdCwgY2ZnLT5j
-Ym0pOwo+ICsgICAgICAgaWYgKGVyciA8IDApCj4gKyAgICAgICAgICAgICAgIHJldHVybiBlcnI7
-Cj4gKwo+ICsgICAgICAgLyoKPiArICAgICAgICAqIENEUC1vZmYgbWlycm9yOiBvbiBBVC1jYXBh
-YmxlIGNvbnRyb2xsZXJzLCBhbHNvIHByb2dyYW0gdGhlCj4gKyAgICAgICAgKiBvdGhlciBBVCBo
-YWxmIHdpdGggdGhlIHNhbWUgbWFzayBzbyB0aGUgdHdvIGhhbHZlcyBzdGF5IGluIHN5bmMuCj4g
-KyAgICAgICAgKi8KPiArICAgICAgIGlmIChuZWVkX2F0X21pcnJvcikgewo+ICsgICAgICAgICAg
-ICAgICB1MzIgb3RoZXIgPSAoY2ZnLT5hdCA9PSBDQlFSSV9DT05UUk9MX1JFR0lTVEVSU19BVF9D
-T0RFKSA/Cj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgIENCUVJJX0NPTlRST0xfUkVHSVNU
-RVJTX0FUX0RBVEEgOgo+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICBDQlFSSV9DT05UUk9M
-X1JFR0lTVEVSU19BVF9DT0RFOwo+ICsKPiArICAgICAgICAgICAgICAgZXJyID0gY2JxcmlfY2Nf
-YWxsb2Nfb3AoY3RybCwKPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-Q0JRUklfQ0NfQUxMT0NfQ1RMX09QX0NPTkZJR19MSU1JVCwKPiArICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgY2xvc2lkLCBvdGhlciwgY2ZnLT5jYm0pOwo+ICsgICAgICAg
-ICAgICAgICBpZiAoZXJyIDwgMCkgewo+ICsgICAgICAgICAgICAgICAgICAgICAgIGludCByZXJy
-Owo+ICsKPiArICAgICAgICAgICAgICAgICAgICAgICAvKgo+ICsgICAgICAgICAgICAgICAgICAg
-ICAgICAqIEJlc3QtZWZmb3J0IHJldmVydCBvZiB0aGUgY2ZnLT5hdCBoYWxmIHNvIHRoZSB0d28K
-PiArICAgICAgICAgICAgICAgICAgICAgICAgKiBoYWx2ZXMgc3RheSBpbiBzeW5jLiBBIHNjaGVt
-YXRhIHJlYWQgc2VlcyBvbmx5IG9uZQo+ICsgICAgICAgICAgICAgICAgICAgICAgICAqIGhhbGYs
-IHNvIHNpbGVudCBkaXZlcmdlbmNlIHdvdWxkIG90aGVyd2lzZSByZXBvcnQKPiArICAgICAgICAg
-ICAgICAgICAgICAgICAgKiB0aGUgbmV3IHZhbHVlIGFzIGlmIHRoZSB3cml0ZSBoYWQgc3VjY2Vl
-ZGVkLgo+ICsgICAgICAgICAgICAgICAgICAgICAgICAqLwo+ICsgICAgICAgICAgICAgICAgICAg
-ICAgIHJlcnIgPSBjYnFyaV9jY19hbGxvY19vcChjdHJsLAo+ICsgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBDQlFSSV9DQ19BTExPQ19DVExfT1BfQ09ORklH
-X0xJTUlULAo+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICBjbG9zaWQsIGNmZy0+YXQsIHNhdmVkX2NibSk7Cj4gKyAgICAgICAgICAgICAgICAgICAgICAg
-aWYgKHJlcnIgPCAwKQo+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcHJfZXJyX3Jh
-dGVsaW1pdGVkKCJBVC1taXJyb3IgcmV2ZXJ0IGZhaWxlZCAoZXJyPSVkKSwgQVQgaGFsdmVzIGRp
-dmVyZ2VkXG4iLAo+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgIHJlcnIpOwo+ICsgICAgICAgICAgICAgICAgICAgICAgIHJldHVybiBlcnI7Cj4gKyAg
-ICAgICAgICAgICAgIH0KPiArICAgICAgIH0KPiArCj4gKyAgICAgICAvKiBSZWFkIHRoZSBsaW1p
-dCBiYWNrIHRvIHZlcmlmeSB0aGUgYmxvY2sgbWFzayBsYW5kZWQgKi8KPiArICAgICAgIGVyciA9
-IGNicXJpX2NjX2FsbG9jX29wKGN0cmwsIENCUVJJX0NDX0FMTE9DX0NUTF9PUF9SRUFEX0xJTUlU
-LAo+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgY2xvc2lkLCBjZmctPmF0LCAwKTsK
-PiArICAgICAgIGlmIChlcnIgPCAwKQo+ICsgICAgICAgICAgICAgICByZXR1cm4gZXJyOwo+ICsK
-PiArICAgICAgIC8qCj4gKyAgICAgICAgKiBSZWFkIHRoZSBjYXBhY2l0eSBibG9jayBtYXNrIGFu
-ZCBuYXJyb3cgdG8gdTMyIHRvIG1hdGNoIHJlc2N0cmwncyBDQk0KPiArICAgICAgICAqIHdpZHRo
-LiBjYnFyaV9wcm9iZV9jYygpIHJlamVjdHMgbmNibGtzID4gMzIgc28gdGhlIHVwcGVyIGJpdHMg
-YXJlCj4gKyAgICAgICAgKiByZXNlcnZlZCB6ZXJvLgo+ICsgICAgICAgICovCj4gKyAgICAgICBy
-ZWcgPSBjYnFyaV9yZWFkcShjdHJsLT5iYXNlICsgQ0JRUklfQ0NfQkxPQ0tfTUFTS19PRkYpOwo+
-ICsgICAgICAgaWYgKGxvd2VyXzMyX2JpdHMocmVnKSAhPSBjZmctPmNibSkgewo+ICsgICAgICAg
-ICAgICAgICBwcl9lcnJfcmF0ZWxpbWl0ZWQoIkNCTSB2ZXJpZnkgbWlzbWF0Y2ggKHJlZz0lbGx4
-ICE9IGNibT0lbGx4KVxuIiwKPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHJl
-ZywgY2ZnLT5jYm0pOwo+ICsgICAgICAgICAgICAgICBlcnIgPSAtRUlPOwo+ICsgICAgICAgfQo+
-ICsKPiArICAgICAgIHJldHVybiBlcnI7Cj4gK30KPiArCj4gKy8qIFJlYWQgdGhlIGNvbmZpZ3Vy
-ZWQgQ0JNIGZvciBjbG9zaWQgb24gdGhlIEFUIGhhbGYgdmlhIFJFQURfTElNSVQuICovCj4gK2lu
-dCBjYnFyaV9yZWFkX2NhY2hlX2NvbmZpZyhzdHJ1Y3QgY2JxcmlfY29udHJvbGxlciAqY3RybCwg
-dTMyIGNsb3NpZCwKPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgdTMyIGF0LCB1MzIgKmNi
-bV9vdXQpCj4gK3sKPiArICAgICAgIGludCBlcnI7Cj4gKwo+ICsgICAgICAgZ3VhcmQobXV0ZXgp
-KCZjdHJsLT5sb2NrKTsKPiArCj4gKyAgICAgICBlcnIgPSBjYnFyaV9jY19hbGxvY19vcChjdHJs
-LCBDQlFSSV9DQ19BTExPQ19DVExfT1BfUkVBRF9MSU1JVCwgY2xvc2lkLCBhdCwgMCk7Cj4gKyAg
-ICAgICBpZiAoZXJyKQo+ICsgICAgICAgICAgICAgICByZXR1cm4gZXJyOwo+ICsKPiArICAgICAg
-IC8qCj4gKyAgICAgICAgKiByZXNjdHJsIGV4cG9zZXMgdGhlIENCTSBhcyBhIHUzMiBhbmQgY2Jx
-cmlfcHJvYmVfY2MoKSByZWplY3RzCj4gKyAgICAgICAgKiBuY2Jsa3MgPiAzMiwgc28gdGhlIG1h
-c2sgZml0cyB0aGUgbG93IDMyLWJpdCB3b3JkIG9mIHRoZQo+ICsgICAgICAgICogY2NfYmxvY2tf
-bWFzayByZWdpc3Rlci4KPiArICAgICAgICAqLwo+ICsgICAgICAgKmNibV9vdXQgPSByZWFkbChj
-dHJsLT5iYXNlICsgQ0JRUklfQ0NfQkxPQ0tfTUFTS19PRkYpOwo+ICsKPiArICAgICAgIHJldHVy
-biAwOwo+ICt9Cj4gKwo+ICtzdGF0aWMgaW50IGNicXJpX3Byb2JlX2ZlYXR1cmUoc3RydWN0IGNi
-cXJpX2NvbnRyb2xsZXIgKmN0cmwsIGludCByZWdfb2Zmc2V0LAo+ICsgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICBpbnQgb3BlcmF0aW9uLCBpbnQgKnN0YXR1cywgYm9vbCAqYWNjZXNzX3R5
-cGVfc3VwcG9ydGVkKQo+ICt7Cj4gKyAgICAgICBjb25zdCB1NjQgYWN0aXZlX21hc2sgPSBDQlFS
-SV9DT05UUk9MX1JFR0lTVEVSU19PUF9NQVNLIHwKPiArICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgIENCUVJJX0NPTlRST0xfUkVHSVNURVJTX0FUX01BU0sgfAo+ICsgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgQ0JRUklfQ09OVFJPTF9SRUdJU1RFUlNfUkNJRF9NQVNLOwo+ICsg
-ICAgICAgdTY0IHJlZywgc2F2ZWRfcmVnOwo+ICsgICAgICAgaW50IGF0LCBhdF9zdGF0dXM7Cj4g
-Kwo+ICsgICAgICAgLyoKPiArICAgICAgICAqIERlZmF1bHQgdGhlIG91dHB1dCB0byBmYWxzZSBz
-byB0aGUgc3RhdHVzPT0wIChmZWF0dXJlIG5vdAo+ICsgICAgICAgICogaW1wbGVtZW50ZWQpIHBh
-dGggcmV0dXJucyBhIGRldGVybWluaXN0aWMgdmFsdWUgdG8gdGhlIGNhbGxlcgo+ICsgICAgICAg
-ICogcmF0aGVyIHRoYW4gbGVhdmluZyBhbiB1bmluaXRpYWxpemVkIGJvb2wuCj4gKyAgICAgICAg
-Ki8KPiArICAgICAgICphY2Nlc3NfdHlwZV9zdXBwb3J0ZWQgPSBmYWxzZTsKPiArCj4gKyAgICAg
-ICAvKgo+ICsgICAgICAgICogV2FpdCBmb3IgYW55IG9wZXJhdGlvbiBzdGlsbCBpbiBwcm9ncmVz
-cyB0byBmaW5pc2guIEtlZXAgdGhlCj4gKyAgICAgICAgKiByZWdpc3RlciB2YWx1ZSByZWFkIGFm
-dGVyIHRoYXQgdG8gcHJlc2VydmUgdGhlIFdQUkkgZmllbGRzLgo+ICsgICAgICAgICovCj4gKyAg
-ICAgICBpZiAoY2Jxcmlfd2FpdF9idXN5X2ZsYWcoY3RybCwgcmVnX29mZnNldCwgJnNhdmVkX3Jl
-ZykgPCAwKSB7Cj4gKyAgICAgICAgICAgICAgIHByX2VycigiQlVTWSB0aW1lb3V0IGJlZm9yZSBw
-cm9iZSBvcGVyYXRpb25cbiIpOwo+ICsgICAgICAgICAgICAgICByZXR1cm4gLUVJTzsKPiArICAg
-ICAgIH0KPiArCj4gKyAgICAgICAvKgo+ICsgICAgICAgICogRXhlY3V0ZSB0aGUgcmVxdWVzdGVk
-IG9wZXJhdGlvbiB3aXRoIGFsbCBhY3RpdmUgZmllbGRzCj4gKyAgICAgICAgKiAoT1AvQVQvUkNJ
-RCkgemVyb2VkIGV4Y2VwdCBPUCBpdHNlbGYuIFRoZSBvdGhlciBiaXRzIG9mIHRoZQo+ICsgICAg
-ICAgICogbG93IGhhbGYgYXJlIFdQUkkgYW5kIGdldCBjYXJyaWVkIG92ZXIgZnJvbSBzYXZlZF9y
-ZWcuCj4gKyAgICAgICAgKi8KPiArICAgICAgIHJlZyA9IChzYXZlZF9yZWcgJiB+YWN0aXZlX21h
-c2spIHwKPiArICAgICAgICAgICAgIEZJRUxEX1BSRVAoQ0JRUklfQ09OVFJPTF9SRUdJU1RFUlNf
-T1BfTUFTSywgb3BlcmF0aW9uKTsKPiArICAgICAgIHdyaXRlbChsb3dlcl8zMl9iaXRzKHJlZyks
-IGN0cmwtPmJhc2UgKyByZWdfb2Zmc2V0KTsKPiArICAgICAgIGlmIChjYnFyaV93YWl0X2J1c3lf
-ZmxhZyhjdHJsLCByZWdfb2Zmc2V0LCAmcmVnKSA8IDApIHsKPiArICAgICAgICAgICAgICAgcHJf
-ZXJyX3JhdGVsaW1pdGVkKCJCVVNZIHRpbWVvdXQgZHVyaW5nIG9wZXJhdGlvblxuIik7Cj4gKyAg
-ICAgICAgICAgICAgIHJldHVybiAtRUlPOwo+ICsgICAgICAgfQo+ICsKPiArICAgICAgIC8qIEdl
-dCB0aGUgb3BlcmF0aW9uIHN0YXR1cyAqLwo+ICsgICAgICAgKnN0YXR1cyA9IEZJRUxEX0dFVChD
-QlFSSV9DT05UUk9MX1JFR0lTVEVSU19TVEFUVVNfTUFTSywgcmVnKTsKPiArCj4gKyAgICAgICAv
-Kgo+ICsgICAgICAgICogQ2hlY2sgZm9yIEFUIHN1cHBvcnQgaWYgdGhlIHJlZ2lzdGVyIGlzIGlt
-cGxlbWVudGVkCj4gKyAgICAgICAgKiAoaWYgbm90LCB0aGUgc3RhdHVzIHZhbHVlIHdpbGwgcmVt
-YWluIDApCj4gKyAgICAgICAgKi8KPiArICAgICAgIGlmICgqc3RhdHVzICE9IDApIHsKPiArICAg
-ICAgICAgICAgICAgLyoKPiArICAgICAgICAgICAgICAgICogUmUtaXNzdWUgdGhlIG9wZXJhdGlv
-biB3aXRoIEFUPUNPREUuIEEgY29udHJvbGxlciB0aGF0Cj4gKyAgICAgICAgICAgICAgICAqIHN1
-cHBvcnRzIEFUPUNPREUgY29tcGxldGVzIHRoZSBvcGVyYXRpb24gYW5kIGtlZXBzIHRoZQo+ICsg
-ICAgICAgICAgICAgICAgKiB2YWx1ZSBpbiB0aGUgQVQgZmllbGQuCj4gKyAgICAgICAgICAgICAg
-ICAqLwo+ICsgICAgICAgICAgICAgICByZWcgPSAoc2F2ZWRfcmVnICYgfmFjdGl2ZV9tYXNrKSB8
-Cj4gKyAgICAgICAgICAgICAgICAgICAgIEZJRUxEX1BSRVAoQ0JRUklfQ09OVFJPTF9SRUdJU1RF
-UlNfT1BfTUFTSywgb3BlcmF0aW9uKSB8Cj4gKyAgICAgICAgICAgICAgICAgICAgIEZJRUxEX1BS
-RVAoQ0JRUklfQ09OVFJPTF9SRUdJU1RFUlNfQVRfTUFTSywKPiArICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICBDQlFSSV9DT05UUk9MX1JFR0lTVEVSU19BVF9DT0RFKTsKPiArICAgICAg
-ICAgICAgICAgd3JpdGVsKGxvd2VyXzMyX2JpdHMocmVnKSwgY3RybC0+YmFzZSArIHJlZ19vZmZz
-ZXQpOwo+ICsgICAgICAgICAgICAgICBpZiAoY2Jxcmlfd2FpdF9idXN5X2ZsYWcoY3RybCwgcmVn
-X29mZnNldCwgJnJlZykgPCAwKSB7Cj4gKyAgICAgICAgICAgICAgICAgICAgICAgcHJfZXJyKCJC
-VVNZIHRpbWVvdXQgc2V0dGluZyBBVCBmaWVsZFxuIik7Cj4gKyAgICAgICAgICAgICAgICAgICAg
-ICAgcmV0dXJuIC1FSU87Cj4gKyAgICAgICAgICAgICAgIH0KPiArCj4gKyAgICAgICAgICAgICAg
-IC8qCj4gKyAgICAgICAgICAgICAgICAqIEEgY29udHJvbGxlciB3aXRob3V0IEFUPUNPREUgc3Vw
-cG9ydCBlaXRoZXIgcmVhZHMgdGhlCj4gKyAgICAgICAgICAgICAgICAqIEFUIGZpZWxkIGJhY2sg
-YXMgemVybyBvciBmYWlscyB0aGUgb3BlcmF0aW9uLgo+ICsgICAgICAgICAgICAgICAgKi8KPiAr
-ICAgICAgICAgICAgICAgYXQgPSBGSUVMRF9HRVQoQ0JRUklfQ09OVFJPTF9SRUdJU1RFUlNfQVRf
-TUFTSywgcmVnKTsKPiArICAgICAgICAgICAgICAgYXRfc3RhdHVzID0gRklFTERfR0VUKENCUVJJ
-X0NPTlRST0xfUkVHSVNURVJTX1NUQVRVU19NQVNLLCByZWcpOwo+ICsgICAgICAgICAgICAgICBp
-ZiAoYXQgPT0gQ0JRUklfQ09OVFJPTF9SRUdJU1RFUlNfQVRfQ09ERSAmJgo+ICsgICAgICAgICAg
-ICAgICAgICAgYXRfc3RhdHVzID09IENCUVJJX0NDX0FMTE9DX0NUTF9TVEFUVVNfU1VDQ0VTUykK
-PiArICAgICAgICAgICAgICAgICAgICAgICAqYWNjZXNzX3R5cGVfc3VwcG9ydGVkID0gdHJ1ZTsK
-PiArICAgICAgIH0KPiArCj4gKyAgICAgICByZXR1cm4gMDsKPiArfQo+ICsKPiArc3RhdGljIGlu
-dCBjYnFyaV9wcm9iZV9jYyhzdHJ1Y3QgY2JxcmlfY29udHJvbGxlciAqY3RybCkKPiArewo+ICsg
-ICAgICAgaW50IGVyciwgc3RhdHVzOwo+ICsgICAgICAgaW50IHZlcl9tYWpvciwgdmVyX21pbm9y
-Owo+ICsgICAgICAgdTY0IHJlZzsKPiArCj4gKyAgICAgICByZWcgPSBjYnFyaV9yZWFkcShjdHJs
-LT5iYXNlICsgQ0JRUklfQ0NfQ0FQQUJJTElUSUVTX09GRik7Cj4gKyAgICAgICBpZiAocmVnID09
-IDApIHsKPiArICAgICAgICAgICAgICAgcHJfd2FybigiQ0MgYXQgJXBhOiBjY19jYXBhYmlsaXRp
-ZXMgcmVhZHMgMCwgc2tpcHBpbmdcbiIsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgJmN0cmwt
-PmFkZHIpOwo+ICsgICAgICAgICAgICAgICByZXR1cm4gLUVOT0RFVjsKPiArICAgICAgIH0KPiAr
-Cj4gKyAgICAgICB2ZXJfbWlub3IgPSBGSUVMRF9HRVQoQ0JRUklfQ0NfQ0FQQUJJTElUSUVTX1ZF
-Ul9NSU5PUl9NQVNLLCByZWcpOwo+ICsgICAgICAgdmVyX21ham9yID0gRklFTERfR0VUKENCUVJJ
-X0NDX0NBUEFCSUxJVElFU19WRVJfTUFKT1JfTUFTSywgcmVnKTsKPiArICAgICAgIGN0cmwtPmNj
-Lm5jYmxrcyA9IEZJRUxEX0dFVChDQlFSSV9DQ19DQVBBQklMSVRJRVNfTkNCTEtTX01BU0ssIHJl
-Zyk7Cj4gKwo+ICsgICAgICAgcHJfZGVidWcoInZlcnNpb249JWQuJWQgbmNibGtzPSVkIGNhY2hl
-X2xldmVsPSV1XG4iLAo+ICsgICAgICAgICAgICAgICAgdmVyX21ham9yLCB2ZXJfbWlub3IsCj4g
-KyAgICAgICAgICAgICAgICBjdHJsLT5jYy5uY2Jsa3MsIGN0cmwtPmNhY2hlLmNhY2hlX2xldmVs
-KTsKPiArCj4gKyAgICAgICAvKgo+ICsgICAgICAgICogVGhlIGRyaXZlciBwcm9ncmFtcyB0aGUg
-djEuMCByZWdpc3RlciBsYXlvdXQuIEEgMS54IHJldmlzaW9uIGlzCj4gKyAgICAgICAgKiBleHBl
-Y3RlZCB0byBzdGF5IGNvbXBhdGlibGUgd2l0aCB2MS4wLiBBIGxhdGVyIG1ham9yIHZlcnNpb24g
-bWF5Cj4gKyAgICAgICAgKiBub3QgYmUuIDAueCBpcyBhY2NlcHRlZCBvbmx5IGZvciBhIGNvbnRy
-b2xsZXIgdGhhdCBpcyBrbm93biB0bwo+ICsgICAgICAgICogaW1wbGVtZW50IHRoZSB2MS4wIHJl
-Z2lzdGVyIGxheW91dC4KPiArICAgICAgICAqLwo+ICsgICAgICAgaWYgKHZlcl9tYWpvciA+IDEg
-fHwKPiArICAgICAgICAgICAodmVyX21ham9yID09IDAgJiYgIShjdHJsLT5xdWlya3MgJiBDQlFS
-SV9RVUlSS19WRVJfMF9YKSkpIHsKPiArICAgICAgICAgICAgICAgcHJfd2FybigiQ0MgYXQgJXBh
-IHJlcG9ydHMgQ0JRUkkgdmVyc2lvbiAlZC4lZCwgc2tpcHBpbmdcbiIsCj4gKyAgICAgICAgICAg
-ICAgICAgICAgICAgJmN0cmwtPmFkZHIsIHZlcl9tYWpvciwgdmVyX21pbm9yKTsKPiArICAgICAg
-ICAgICAgICAgcmV0dXJuIC1FTk9ERVY7Cj4gKyAgICAgICB9Cj4gKwo+ICsgICAgICAgLyoKPiAr
-ICAgICAgICAqIE5DQkxLUyA9PSAwIHdvdWxkIGRpdmlkZS1ieS16ZXJvIGluIHJkdGdyb3VwX2Ni
-bV90b19zaXplKCksIHdoaWNoCj4gKyAgICAgICAgKiBkaXZpZGVzIHRoZSBjYWNoZSBzaXplIGJ5
-IGNibV9sZW4uCj4gKyAgICAgICAgKi8KPiArICAgICAgIGlmICghY3RybC0+Y2MubmNibGtzKSB7
-Cj4gKyAgICAgICAgICAgICAgIHByX3dhcm4oIkNDIGF0ICVwYSBoYXMgMCBjYXBhY2l0eSBibG9j
-a3MsIHNraXBwaW5nXG4iLAo+ICsgICAgICAgICAgICAgICAgICAgICAgICZjdHJsLT5hZGRyKTsK
-PiArICAgICAgICAgICAgICAgcmV0dXJuIC1FTk9ERVY7Cj4gKyAgICAgICB9Cj4gKwo+ICsgICAg
-ICAgLyoKPiArICAgICAgICAqIHJlc2N0cmwgcmVwcmVzZW50cyB0aGUgY2FwYWNpdHkgYml0bWFz
-ayAoQ0JNKSBhcyBhIHUzMiwgc28gYQo+ICsgICAgICAgICogY29udHJvbGxlciB3aXRoIG1vcmUg
-dGhhbiAzMiBjYXBhY2l0eSBibG9ja3MgY2Fubm90IGJlIGV4cHJlc3NlZAo+ICsgICAgICAgICog
-dGhyb3VnaCB0aGUgc2NoZW1hdGEgaW50ZXJmYWNlLiBTa2lwIGl0IHJhdGhlciB0aGFuIHRydW5j
-YXRlLgo+ICsgICAgICAgICovCj4gKyAgICAgICBpZiAoY3RybC0+Y2MubmNibGtzID4gMzIpIHsK
-PiArICAgICAgICAgICAgICAgcHJfd2FybigiQ0MgYXQgJXBhIGhhcyBuY2Jsa3M9JXUgPiAzMiAo
-cmVzY3RybCBDQk0gaXMgdTMyKSwgc2tpcHBpbmdcbiIsCj4gKyAgICAgICAgICAgICAgICAgICAg
-ICAgJmN0cmwtPmFkZHIsIGN0cmwtPmNjLm5jYmxrcyk7Cj4gKyAgICAgICAgICAgICAgIHJldHVy
-biAtRU5PREVWOwo+ICsgICAgICAgfQo+ICsKPiArICAgICAgIC8qCj4gKyAgICAgICAgKiBPbiBh
-IENVTklUUy1jYXBhYmxlIGNvbnRyb2xsZXIsIENPTkZJR19MSU1JVCBhbHNvIGNvbnN1bWVzIGNj
-X2N1bml0cywKPiArICAgICAgICAqIHdob3NlIHJlc2V0IHZhbHVlIGlzIHVuc3BlY2lmaWVkLiBU
-aGUgZHJpdmVyIGNsZWFycyBpdCB0byAwIChubyBsaW1pdCkKPiArICAgICAgICAqIG9uIGV2ZXJ5
-IENPTkZJR19MSU1JVCwgc28gY2NfY3VuaXRzIGF0IDB4MjggbXVzdCBiZSB3aXRoaW4gdGhlIG1h
-cHBpbmcuCj4gKyAgICAgICAgKi8KPiArICAgICAgIGN0cmwtPmNjLmN1bml0cyA9IEZJRUxEX0dF
-VChDQlFSSV9DQ19DQVBBQklMSVRJRVNfQ1VOSVRTX01BU0ssIHJlZyk7Cj4gKyAgICAgICBpZiAo
-Y3RybC0+Y2MuY3VuaXRzICYmIGN0cmwtPnNpemUgPCBDQlFSSV9DQ19DVU5JVFNfT0ZGICsgOCkg
-ewo+ICsgICAgICAgICAgICAgICBwcl93YXJuKCJDQyBhdCAlcGEgc3VwcG9ydHMgQ1VOSVRTIGJ1
-dCBtYXBzIG9ubHkgJXBhLCBza2lwcGluZ1xuIiwKPiArICAgICAgICAgICAgICAgICAgICAgICAm
-Y3RybC0+YWRkciwgJmN0cmwtPnNpemUpOwo+ICsgICAgICAgICAgICAgICByZXR1cm4gLUVOT0RF
-VjsKPiArICAgICAgIH0KPiArCj4gKyAgICAgICAvKiBQcm9iZSBhbGxvY2F0aW9uIGZlYXR1cmVz
-ICovCj4gKyAgICAgICBlcnIgPSBjYnFyaV9wcm9iZV9mZWF0dXJlKGN0cmwsIENCUVJJX0NDX0FM
-TE9DX0NUTF9PRkYsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIENCUVJJX0ND
-X0FMTE9DX0NUTF9PUF9SRUFEX0xJTUlULAo+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAmc3RhdHVzLCAmY3RybC0+Y2Muc3VwcG9ydHNfYWxsb2NfYXRfY29kZSk7Cj4gKyAgICAg
-ICBpZiAoZXJyKQo+ICsgICAgICAgICAgICAgICByZXR1cm4gZXJyOwo+ICsKPiArICAgICAgIGlm
-IChzdGF0dXMgPT0gQ0JRUklfQ0NfQUxMT0NfQ1RMX1NUQVRVU19TVUNDRVNTKQo+ICsgICAgICAg
-ICAgICAgICBjdHJsLT5hbGxvY19jYXBhYmxlID0gdHJ1ZTsKPiArCj4gKyAgICAgICByZXR1cm4g
-MDsKPiArfQo+ICsKPiArc3RhdGljIGludCBjYnFyaV9wcm9iZV9jb250cm9sbGVyKHN0cnVjdCBj
-YnFyaV9jb250cm9sbGVyICpjdHJsKQo+ICt7Cj4gKyAgICAgICBwcl9kZWJ1ZygiY29udHJvbGxl
-ciBpbmZvOiB0eXBlPSVkIGFkZHI9JXBhIHNpemU9JXBhIG1heC1yY2lkPSV1XG4iLAo+ICsgICAg
-ICAgICAgICAgICAgY3RybC0+dHlwZSwgJmN0cmwtPmFkZHIsICZjdHJsLT5zaXplLCBjdHJsLT5y
-Y2lkX2NvdW50KTsKPiArCj4gKyAgICAgICBpZiAoIWN0cmwtPmFkZHIpIHsKPiArICAgICAgICAg
-ICAgICAgcHJfd2FybigiY29udHJvbGxlciBoYXMgaW52YWxpZCBhZGRyPTB4MCwgc2tpcHBpbmdc
-biIpOwo+ICsgICAgICAgICAgICAgICByZXR1cm4gLUVJTlZBTDsKPiArICAgICAgIH0KPiArCj4g
-KyAgICAgICBpZiAoY3RybC0+c2l6ZSA8IENCUVJJX0NUUkxfTUlOX1JFR19TUEFOKSB7Cj4gKyAg
-ICAgICAgICAgICAgIHByX3dhcm4oImNvbnRyb2xsZXIgYXQgJXBhOiBzaXplICVwYSA8IG1pbmlt
-dW0gMHgleCwgc2tpcHBpbmdcbiIsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgJmN0cmwtPmFk
-ZHIsICZjdHJsLT5zaXplLCBDQlFSSV9DVFJMX01JTl9SRUdfU1BBTik7Cj4gKyAgICAgICAgICAg
-ICAgIHJldHVybiAtRUlOVkFMOwo+ICsgICAgICAgfQo+ICsKPiArICAgICAgIHN3aXRjaCAoY3Ry
-bC0+dHlwZSkgewo+ICsgICAgICAgY2FzZSBDQlFSSV9DT05UUk9MTEVSX1RZUEVfQ0FQQUNJVFk6
-Cj4gKyAgICAgICAgICAgICAgIHJldHVybiBjYnFyaV9wcm9iZV9jYyhjdHJsKTsKPiArICAgICAg
-IGRlZmF1bHQ6Cj4gKyAgICAgICAgICAgICAgIHByX2VycigidW5rbm93biBjb250cm9sbGVyIHR5
-cGUgJWRcbiIsIGN0cmwtPnR5cGUpOwo+ICsgICAgICAgICAgICAgICByZXR1cm4gLUVOT0RFVjsK
-PiArICAgICAgIH0KPiArfQo+ICsKPiArLyoqCj4gKyAqIHJpc2N2X2NicXJpX3JlZ2lzdGVyX2Nj
-KCkgLSByZWdpc3RlciBhIGNhcGFjaXR5IGNvbnRyb2xsZXIKPiArICogQGluZm86IHJlZ2lzdHJh
-dGlvbiBkZXNjcmlwdG9yLiBpbmZvLT50eXBlIG11c3QgYmUgQ0FQQUNJVFkuIFRoZSByZXNjdHJs
-Cj4gKyAqICAgICAgICBnbHVlIG1hcHMgaW5mby0+Y2FjaGVfbGV2ZWwgdG8gdGhlIEwyL0wzIHJl
-c291cmNlIGFuZCB1c2VzCj4gKyAqICAgICAgICBpbmZvLT5jYWNoZV9pZCBhcyB0aGUgZG9tYWlu
-IGlkLgo+ICsgKgo+ICsgKiBUaGUgY2FsbGVyIHJlc29sdmVzIHRoZSBjYWNoZSBsZXZlbCBhbmQg
-aWQgZnJvbSBpdHMgZmlybXdhcmUgZGVzY3JpcHRpb24uCj4gKyAqIERvbWFpbiBtZW1iZXJzaGlw
-IGlzIHJlc29sdmVkIHBlciBDUFUgYXQgaG90cGx1Zywgc28gbm8gY3B1IG1hc2sgaXMgc3RvcmVk
-Lgo+ICsgKgo+ICsgKiBSZXR1cm46IDAgb24gc3VjY2VzcyBvciBhIG5lZ2F0aXZlIGVycm5vIG9u
-IGZhaWx1cmUuCj4gKyAqLwo+ICtpbnQgcmlzY3ZfY2JxcmlfcmVnaXN0ZXJfY2MoY29uc3Qgc3Ry
-dWN0IGNicXJpX2NvbnRyb2xsZXJfaW5mbyAqaW5mbykKPiArewo+ICsgICAgICAgaW50IGVycjsK
-PiArCj4gKyAgICAgICBpZiAoIWluZm8tPmFkZHIpIHsKPiArICAgICAgICAgICAgICAgcHJfd2Fy
-bigic2tpcHBpbmcgY29udHJvbGxlciB3aXRoIGludmFsaWQgYWRkcj0weDBcbiIpOwo+ICsgICAg
-ICAgICAgICAgICByZXR1cm4gLUVJTlZBTDsKPiArICAgICAgIH0KPiArCj4gKyAgICAgICBpZiAo
-aW5mby0+dHlwZSAhPSBDQlFSSV9DT05UUk9MTEVSX1RZUEVfQ0FQQUNJVFkpIHsKPiArICAgICAg
-ICAgICAgICAgcHJfd2FybigicmVnaXN0ZXJfY2MgY2FsbGVkIHdpdGggbm9uLWNhcGFjaXR5IHR5
-cGUgJXVcbiIsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgaW5mby0+dHlwZSk7Cj4gKyAgICAg
-ICAgICAgICAgIHJldHVybiAtRUlOVkFMOwo+ICsgICAgICAgfQo+ICsKPiArICAgICAgIC8qCj4g
-KyAgICAgICAgKiBTUk1DRkcgZW5jb2RlcyBSQ0lEIGluIDEyIGJpdHMuIFJlamVjdCBhbiBvdXQt
-b2YtcmFuZ2UgY291bnQgcmF0aGVyCj4gKyAgICAgICAgKiB0aGFuIGxldCBGSUVMRF9QUkVQKFNS
-TUNGR19SQ0lEX01BU0ssIGNsb3NpZCkgdHJ1bmNhdGUgaXQgc2lsZW50bHkuCj4gKyAgICAgICAg
-Ki8KPiArICAgICAgIGlmIChpbmZvLT5yY2lkX2NvdW50ID4gRklFTERfTUFYKFNSTUNGR19SQ0lE
-X01BU0spICsgMSkgewo+ICsgICAgICAgICAgICAgICBwcl93YXJuKCJDQyBhdCAlcGEgaGFzIFJD
-SUQgY291bnQgJXUgYmV5b25kIHRoZSAxMi1iaXQgU1JNQ0ZHIGZpZWxkLCBza2lwcGluZ1xuIiwK
-PiArICAgICAgICAgICAgICAgICAgICAgICAmaW5mby0+YWRkciwgaW5mby0+cmNpZF9jb3VudCk7
-Cj4gKyAgICAgICAgICAgICAgIHJldHVybiAtRUlOVkFMOwo+ICsgICAgICAgfQo+ICsKPiArICAg
-ICAgIHN0cnVjdCBjYnFyaV9jb250cm9sbGVyICpjdHJsIF9fZnJlZShrZnJlZSkgPQo+ICsgICAg
-ICAgICAgICAgICBremFsbG9jKHNpemVvZigqY3RybCksIEdGUF9LRVJORUwpOwo+ICsgICAgICAg
-aWYgKCFjdHJsKQo+ICsgICAgICAgICAgICAgICByZXR1cm4gLUVOT01FTTsKPiArCj4gKyAgICAg
-ICBtdXRleF9pbml0KCZjdHJsLT5sb2NrKTsKPiArCj4gKyAgICAgICBjdHJsLT5iYXNlID0gaW5m
-by0+YmFzZTsKPiArICAgICAgIGN0cmwtPmFkZHIgPSBpbmZvLT5hZGRyOwo+ICsgICAgICAgY3Ry
-bC0+c2l6ZSA9IGluZm8tPnNpemU7Cj4gKyAgICAgICBjdHJsLT50eXBlID0gaW5mby0+dHlwZTsK
-PiArICAgICAgIGN0cmwtPnJjaWRfY291bnQgPSBpbmZvLT5yY2lkX2NvdW50Owo+ICsgICAgICAg
-Y3RybC0+cXVpcmtzID0gaW5mby0+cXVpcmtzOwo+ICsgICAgICAgY3RybC0+Y2FjaGUuY2FjaGVf
-aWQgPSBpbmZvLT5jYWNoZV9pZDsKPiArICAgICAgIGN0cmwtPmNhY2hlLmNhY2hlX2xldmVsID0g
-aW5mby0+Y2FjaGVfbGV2ZWw7Cj4gKwo+ICsgICAgICAgZXJyID0gY2JxcmlfcHJvYmVfY29udHJv
-bGxlcihjdHJsKTsKPiArICAgICAgIGlmIChlcnIpCj4gKyAgICAgICAgICAgICAgIHJldHVybiBl
-cnI7Cj4gKwo+ICsgICAgICAgLyoKPiArICAgICAgICAqIGFsbG9jX2NhcGFibGUgY29tZXMgZnJv
-bSB0aGUgcHJvYmUgYWJvdmUgYW5kIHJjaWRfY291bnQgZnJvbSB0aGUKPiArICAgICAgICAqIGRp
-c2NvdmVyeSBsYXllci4gVHdvIFJDSURzIGFyZSB0aGUgbWluaW11bSBmb3IgYSB1c2VmdWwgc3lz
-dGVtLgo+ICsgICAgICAgICogcmVzY3RybCByZXNlcnZlcyBSQ0lEIDAgZm9yIHRoZSBkZWZhdWx0
-IGdyb3VwLCBzbyBvbmUgUkNJRCBoYXMKPiArICAgICAgICAqIG5vdGhpbmcgdG8gYWxsb2NhdGUg
-YmV0d2VlbiwgYW5kIENEUCB3b3VsZCBoYWx2ZSBpdCB0byB6ZXJvLgo+ICsgICAgICAgICogUmVq
-ZWN0IGZld2VyIHRoYW4gdHdvLgo+ICsgICAgICAgICovCj4gKyAgICAgICBpZiAoY3RybC0+YWxs
-b2NfY2FwYWJsZSAmJiBjdHJsLT5yY2lkX2NvdW50IDwgMikgewo+ICsgICAgICAgICAgICAgICBw
-cl93YXJuKCJDQyBhdCAlcGEgaXMgYWxsb2MtY2FwYWJsZSBidXQgaGFzIGZld2VyIHRoYW4gMiBS
-Q0lEcywgc2tpcHBpbmdcbiIsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgJmN0cmwtPmFkZHIp
-Owo+ICsgICAgICAgICAgICAgICByZXR1cm4gLUVJTlZBTDsKPiArICAgICAgIH0KPiArCj4gKyAg
-ICAgICBndWFyZChtdXRleCkoJmNicXJpX2NvbnRyb2xsZXJzX2xvY2spOwo+ICsKPiArICAgICAg
-IGxpc3RfYWRkX3RhaWwoJm5vX2ZyZWVfcHRyKGN0cmwpLT5saXN0LCAmY2JxcmlfY29udHJvbGxl
-cnMpOwo+ICsKPiArICAgICAgIHJldHVybiAwOwo+ICt9Cj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMv
-cmVzY3RybC9jYnFyaV9pbnRlcm5hbC5oIGIvZHJpdmVycy9yZXNjdHJsL2NicXJpX2ludGVybmFs
-LmgKPiBuZXcgZmlsZSBtb2RlIDEwMDY0NAo+IGluZGV4IDAwMDAwMDAwMDAwMC4uNjdhMDA5OGIw
-NTVjCj4gLS0tIC9kZXYvbnVsbAo+ICsrKyBiL2RyaXZlcnMvcmVzY3RybC9jYnFyaV9pbnRlcm5h
-bC5oCj4gQEAgLTAsMCArMSwxMTUgQEAKPiArLyogU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQ
-TC0yLjAtb25seSAqLwo+ICsjaWZuZGVmIF9EUklWRVJTX1JFU0NUUkxfQ0JRUklfSU5URVJOQUxf
-SAo+ICsjZGVmaW5lIF9EUklWRVJTX1JFU0NUUkxfQ0JRUklfSU5URVJOQUxfSAo+ICsKPiArI2lu
-Y2x1ZGUgPGxpbnV4L2JpdGZpZWxkLmg+Cj4gKyNpbmNsdWRlIDxsaW51eC9saXN0Lmg+Cj4gKyNp
-bmNsdWRlIDxsaW51eC9tdXRleC5oPgo+ICsjaW5jbHVkZSA8bGludXgvcmlzY3ZfY2JxcmkuaD4K
-PiArI2luY2x1ZGUgPGxpbnV4L3R5cGVzLmg+Cj4gKwo+ICsvKiBDYXBhY2l0eSBDb250cm9sbGVy
-IChDQykgTU1JTyByZWdpc3RlciBvZmZzZXRzLiAqLwo+ICsjZGVmaW5lIENCUVJJX0NDX0NBUEFC
-SUxJVElFU19PRkYgMAo+ICsjZGVmaW5lIENCUVJJX0NDX0FMTE9DX0NUTF9PRkYgICAyNAo+ICsj
-ZGVmaW5lIENCUVJJX0NDX0JMT0NLX01BU0tfT0ZGICAzMgo+ICsKPiArLyoKPiArICogVGhlIGJs
-b2NrLW1hc2sgd2lkdGggQk1XIGlzIHRoZSBzbWFsbGVzdCBtdWx0aXBsZSBvZiA2NCBiaXRzIHRo
-YXQgaG9sZHMKPiArICogTkNCTEtTLCBzbyBjY19jdW5pdHMgc2l0cyBhdCAzMiArIEJNVy84IGJ5
-dGVzLiBUaGlzIGNvbnN0YW50IGlzIHZhbGlkCj4gKyAqIG9ubHkgd2hpbGUgTkNCTEtTIDw9IDY0
-LiBjYnFyaV9wcm9iZV9jYygpIHJlamVjdHMgbmNibGtzID4gMzIgYmVmb3JlIGl0Cj4gKyAqIHJl
-YWRzIGNjX2NhcGFiaWxpdGllcy5DVU5JVFMsIGZvcmNpbmcgQk1XIHRvIDY0IGJpdHMsIG9uZSA4
-LWJ5dGUgYmxvY2sKPiArICogbWFzaywgYW5kIGNjX2N1bml0cyBhdCAweDI4LiBSYWlzaW5nIHRo
-YXQgY2FwIGFib3ZlIDY0IHdvdWxkIHJlcXVpcmUKPiArICogY29tcHV0aW5nIDMyICsgcm91bmR1
-cChuY2Jsa3MsIDY0KSAvIDggaW5zdGVhZCBvZiBhIGNvbnN0YW50Lgo+ICsgKi8KPiArI2RlZmlu
-ZSBDQlFSSV9DQ19DVU5JVFNfT0ZGICAgICAgNDAKPiArCj4gKy8qCj4gKyAqIEhpZ2hlc3QgYmFz
-ZSByZWdpc3RlciBvZmZzZXQgKGNjX2Jsb2NrX21hc2sgYXQgMHgyMCkgcGx1cyBpdHMgOC1ieXRl
-IHdpZHRoLgo+ICsgKiBjYnFyaV9wcm9iZV9jb250cm9sbGVyKCkgcmVqZWN0cyBzbWFsbGVyIG1h
-cHBpbmdzLiBjY19jdW5pdHMgYXQgMHgyOCBpcwo+ICsgKiBvcHRpb25hbCBhbmQgb25seSByZXF1
-aXJlZCB3aGVuIGNjX2NhcGFiaWxpdGllcy5DVU5JVFMgaXMgc2V0LCB3aGljaAo+ICsgKiBjYnFy
-aV9wcm9iZV9jYygpIGNoZWNrcyBhZ2FpbnN0IHRoZSBtYXBwaW5nIHNpemUgc2VwYXJhdGVseS4K
-PiArICovCj4gKyNkZWZpbmUgQ0JRUklfQ1RSTF9NSU5fUkVHX1NQQU4gIDB4Mjh1Cj4gKwo+ICsj
-ZGVmaW5lIENCUVJJX0NDX0NBUEFCSUxJVElFU19WRVJfTUlOT1JfTUFTSyAgR0VOTUFTS19VTEwo
-MywgMCkKPiArI2RlZmluZSBDQlFSSV9DQ19DQVBBQklMSVRJRVNfVkVSX01BSk9SX01BU0sgIEdF
-Tk1BU0tfVUxMKDcsIDQpCj4gKyNkZWZpbmUgQ0JRUklfQ0NfQ0FQQUJJTElUSUVTX05DQkxLU19N
-QVNLICAgICBHRU5NQVNLX1VMTCgyMywgOCkKPiArI2RlZmluZSBDQlFSSV9DQ19DQVBBQklMSVRJ
-RVNfQ1VOSVRTX01BU0sgICAgIEJJVF9VTEwoMjUpCj4gKwo+ICsvKgo+ICsgKiBDQyBjb250cm9s
-IHJlZ2lzdGVycyBhcmUgNjQtYml0LCBidXQgdGhlIENCUVJJIHNwZWMgb25seSBndWFyYW50ZWVz
-Cj4gKyAqIHNpbmdsZS1jb3B5IGF0b21pY2l0eSBmb3IgbmF0dXJhbGx5IGFsaWduZWQgNC1ieXRl
-IGFjY2Vzc2VzLiBUaGV5IGFyZSByZWFkCj4gKyAqIGFzIHR3byAzMi1iaXQgaGFsdmVzIChjYnFy
-aV9yZWFkcSkgcmVjb25zdHJ1Y3RlZCBpbnRvIGEgdTY0IGZvciBmaWVsZAo+ICsgKiBleHRyYWN0
-aW9uLCBhbmQgd3JpdHRlbiB2aWEgdGhlIGxvdyAzMi1iaXQgaGFsZiwgc28gdGhlIGRyaXZlciBk
-b2VzIG5vdAo+ICsgKiBkZXBlbmQgb24gbmF0aXZlIDY0LWJpdCBNTUlPLiBLZWVwIGV2ZXJ5IGZp
-ZWxkIG1hc2sgR0VOTUFTS19VTEwgc28KPiArICogRklFTERfTU9ESUZZKCkgb3Igfm1hc2sgb24g
-dGhlIHJlY29uc3RydWN0ZWQgdTY0IG5ldmVyIHplcm8tZXh0ZW5kcyBhCj4gKyAqIDMyLWJpdCBt
-YXNrIGFuZCBjbG9iYmVycyBTVEFUVVMvQlVTWS9XUFJJIGluIGJpdHMgNjM6MzIuCj4gKyAqLwo+
-ICsjZGVmaW5lIENCUVJJX0NPTlRST0xfUkVHSVNURVJTX09QX01BU0sgICAgICBHRU5NQVNLX1VM
-TCg0LCAwKQo+ICsjZGVmaW5lIENCUVJJX0NPTlRST0xfUkVHSVNURVJTX0FUX01BU0sgICAgICBH
-RU5NQVNLX1VMTCg3LCA1KQo+ICsvKiBDQlFSSSBBY2Nlc3MgVHlwZSAoQVQpIHNlbGVjdHMgdGhl
-IGRhdGEgb3IgY29kZSBoYWxmLCB1c2VkIGZvciBDRFAgKi8KPiArI2RlZmluZSBDQlFSSV9DT05U
-Uk9MX1JFR0lTVEVSU19BVF9EQVRBICAgICAgMAo+ICsjZGVmaW5lIENCUVJJX0NPTlRST0xfUkVH
-SVNURVJTX0FUX0NPREUgICAgICAxCj4gKyNkZWZpbmUgQ0JRUklfQ09OVFJPTF9SRUdJU1RFUlNf
-UkNJRF9NQVNLICAgIEdFTk1BU0tfVUxMKDE5LCA4KQo+ICsjZGVmaW5lIENCUVJJX0NPTlRST0xf
-UkVHSVNURVJTX1NUQVRVU19NQVNLICBHRU5NQVNLX1VMTCgzOCwgMzIpCj4gKyNkZWZpbmUgQ0JR
-UklfQ09OVFJPTF9SRUdJU1RFUlNfQlVTWV9NQVNLICAgIEdFTk1BU0tfVUxMKDM5LCAzOSkKPiAr
-Cj4gKyNkZWZpbmUgQ0JRUklfQ0NfQUxMT0NfQ1RMX09QX0NPTkZJR19MSU1JVCAxCj4gKyNkZWZp
-bmUgQ0JRUklfQ0NfQUxMT0NfQ1RMX09QX1JFQURfTElNSVQgICAyCj4gKyNkZWZpbmUgQ0JRUklf
-Q0NfQUxMT0NfQ1RMX1NUQVRVU19TVUNDRVNTICAxCj4gKwo+ICsvKiBDYXBhY2l0eSBDb250cm9s
-bGVyIGhhcmR3YXJlIGNhcGFiaWxpdGllcyAqLwo+ICtzdHJ1Y3QgcmlzY3ZfY2JxcmlfY2FwYWNp
-dHlfY2FwcyB7Cj4gKyAgICAgICB1MTYgbmNibGtzOwo+ICsgICAgICAgYm9vbCBzdXBwb3J0c19h
-bGxvY19hdF9jb2RlOwo+ICsgICAgICAgLyogY2NfY2FwYWJpbGl0aWVzLkNVTklUUzogY29udHJv
-bGxlciBlbmZvcmNlcyBhIGNhcGFjaXR5LXVuaXQgbGltaXQgKi8KPiArICAgICAgIGJvb2wgY3Vu
-aXRzOwo+ICt9Owo+ICsKPiArLyoqCj4gKyAqIHN0cnVjdCBjYnFyaV9jY19jb25maWcgLSBkZXNp
-cmVkIGNhcGFjaXR5IGFsbG9jYXRpb24gc3RhdGUgZm9yIG9uZSByY2lkCj4gKyAqIEBjYm06ICAg
-ICAgICAgY2FwYWNpdHkgYmxvY2sgbWFzawo+ICsgKiBAYXQ6ICAgICAgICAgIEFUIGhhbGYgdGhl
-IEBjYm0gYXBwbGllcyB0byAoQ0JRUklfQ09OVFJPTF9SRUdJU1RFUlNfQVRfREFUQQo+ICsgKiAg
-ICAgICAgICAgICAgIG9yIENCUVJJX0NPTlRST0xfUkVHSVNURVJTX0FUX0NPREUpCj4gKyAqIEBj
-ZHBfZW5hYmxlZDogd2hlbiBmYWxzZSBhbmQgdGhlIGNvbnRyb2xsZXIgc3VwcG9ydHMgQVQsIG1p
-cnJvciBAY2JtCj4gKyAqICAgICAgICAgICAgICAgaW50byB0aGUgb3RoZXIgQVQgaGFsZiBzbyBi
-b3RoIHN0YXkgaW4gc3luYwo+ICsgKi8KPiArc3RydWN0IGNicXJpX2NjX2NvbmZpZyB7Cj4gKyAg
-ICAgICB1NjQgIGNibTsKPiArICAgICAgIHUzMiAgYXQ7Cj4gKyAgICAgICBib29sIGNkcF9lbmFi
-bGVkOwo+ICt9Owo+ICsKPiArc3RydWN0IGNicXJpX2NvbnRyb2xsZXIgewo+ICsgICAgICAgdm9p
-ZCBfX2lvbWVtICpiYXNlOwo+ICsgICAgICAgLyogU2VyaWFsaXplcyB0aGUgbXVsdGktcmVnaXN0
-ZXIgb3BlcmF0aW9ucyBvbiB0aGlzIGNvbnRyb2xsZXIuICovCj4gKyAgICAgICBzdHJ1Y3QgbXV0
-ZXggbG9jazsKPiArCj4gKyAgICAgICBzdHJ1Y3QgcmlzY3ZfY2JxcmlfY2FwYWNpdHlfY2FwcyBj
-YzsKPiArCj4gKyAgICAgICBib29sIGFsbG9jX2NhcGFibGU7Cj4gKwo+ICsgICAgICAgcGh5c19h
-ZGRyX3QgYWRkcjsKPiArICAgICAgIHBoeXNfYWRkcl90IHNpemU7Cj4gKyAgICAgICBlbnVtIGNi
-cXJpX2NvbnRyb2xsZXJfdHlwZSB0eXBlOwo+ICsgICAgICAgdTMyIHJjaWRfY291bnQ7Cj4gKyAg
-ICAgICB1MzIgcXVpcmtzOwo+ICsKPiArICAgICAgIHN0cnVjdCBsaXN0X2hlYWQgbGlzdDsKPiAr
-Cj4gKyAgICAgICBzdHJ1Y3QgY2FjaGVfY29udHJvbGxlciB7Cj4gKyAgICAgICAgICAgICAgIHUz
-MiBjYWNoZV9sZXZlbDsKPiArICAgICAgICAgICAgICAgLyogQ2FjaGUgaWQgdXNlZCBhcyB0aGUg
-cmVzY3RybCBkb21haW4gaWQgKi8KPiArICAgICAgICAgICAgICAgdTMyIGNhY2hlX2lkOwo+ICsg
-ICAgICAgfSBjYWNoZTsKPiArfTsKPiArCj4gK3N0cnVjdCBjYnFyaV9jb250cm9sbGVyICoqY2Jx
-cmlfZ2V0X2NvbnRyb2xsZXJzKGludCAqbnIpOwo+ICsKPiAraW50IGNicXJpX2FwcGx5X2NhY2hl
-X2NvbmZpZyhzdHJ1Y3QgY2JxcmlfY29udHJvbGxlciAqY3RybCwgdTMyIGNsb3NpZCwKPiArICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgIGNvbnN0IHN0cnVjdCBjYnFyaV9jY19jb25maWcgKmNm
-Zyk7Cj4gKwo+ICtpbnQgY2JxcmlfcmVhZF9jYWNoZV9jb25maWcoc3RydWN0IGNicXJpX2NvbnRy
-b2xsZXIgKmN0cmwsIHUzMiBjbG9zaWQsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgIHUz
-MiBhdCwgdTMyICpjYm1fb3V0KTsKPiArCj4gKyNlbmRpZiAvKiBfRFJJVkVSU19SRVNDVFJMX0NC
-UVJJX0lOVEVSTkFMX0ggKi8KPiBkaWZmIC0tZ2l0IGEvaW5jbHVkZS9saW51eC9yaXNjdl9jYnFy
-aS5oIGIvaW5jbHVkZS9saW51eC9yaXNjdl9jYnFyaS5oCj4gbmV3IGZpbGUgbW9kZSAxMDA2NDQK
-PiBpbmRleCAwMDAwMDAwMDAwMDAuLjc1MGRlNjZlOWY1Mgo+IC0tLSAvZGV2L251bGwKPiArKysg
-Yi9pbmNsdWRlL2xpbnV4L3Jpc2N2X2NicXJpLmgKPiBAQCAtMCwwICsxLDU1IEBACj4gKy8qIFNQ
-RFgtTGljZW5zZS1JZGVudGlmaWVyOiBHUEwtMi4wLW9ubHkgKi8KPiArLyoKPiArICogUHVibGlj
-IHJlZ2lzdHJhdGlvbiBBUEkgZm9yIHRoZSBSSVNDLVYgQ2FwYWNpdHkgYW5kIEJhbmR3aWR0aCBR
-b1MKPiArICogUmVnaXN0ZXIgSW50ZXJmYWNlIChDQlFSSSkgY29yZS4gRGlzY292ZXJ5IGxheWVy
-cyBjYWxsCj4gKyAqIHJpc2N2X2NicXJpX3JlZ2lzdGVyX2NjKCkgdG8gaGFuZCBhIGNhcGFjaXR5
-IGNvbnRyb2xsZXIgZGVzY3JpcHRvciB0bwo+ICsgKiB0aGUgY29yZSwgd2hpY2ggb3ducyBhbGwg
-c3Vic2VxdWVudCBzdGF0ZS4KPiArICovCj4gKyNpZm5kZWYgX0xJTlVYX1JJU0NWX0NCUVJJX0gK
-PiArI2RlZmluZSBfTElOVVhfUklTQ1ZfQ0JRUklfSAo+ICsKPiArI2luY2x1ZGUgPGxpbnV4L2Jp
-dHMuaD4KPiArI2luY2x1ZGUgPGxpbnV4L2Vycm5vLmg+Cj4gKyNpbmNsdWRlIDxsaW51eC90eXBl
-cy5oPgo+ICsKPiArZW51bSBjYnFyaV9jb250cm9sbGVyX3R5cGUgewo+ICsgICAgICAgQ0JRUklf
-Q09OVFJPTExFUl9UWVBFX0NBUEFDSVRZLAo+ICt9Owo+ICsKPiArLyogVGhlIGNvbnRyb2xsZXIg
-cmVwb3J0cyB2ZXJzaW9uIDAueCBhbmQgaW1wbGVtZW50cyB0aGUgdjEuMCByZWdpc3RlciBsYXlv
-dXQgKi8KPiArI2RlZmluZSBDQlFSSV9RVUlSS19WRVJfMF9YICAgIEJJVCgwKQo+ICsKPiArLyoq
-Cj4gKyAqIHN0cnVjdCBjYnFyaV9jb250cm9sbGVyX2luZm8gLSByZWdpc3RyYXRpb24gZGVzY3Jp
-cHRvcgo+ICsgKiBAYWRkcjogICAgICAgIE1NSU8gYmFzZSBhZGRyZXNzIG9mIHRoZSBjb250cm9s
-bGVyJ3MgcmVnaXN0ZXIgaW50ZXJmYWNlCj4gKyAqIEBzaXplOiAgICAgICAgc2l6ZSBvZiB0aGUg
-TU1JTyByZWdpb24KPiArICogQGJhc2U6ICAgICAgICBtYXBwZWQgcmVnaXN0ZXIgYmxvY2ssIHdo
-aWNoIHRoZSBjYWxsZXIga2VlcHMgbWFwcGVkIGZvcgo+ICsgKiAgICAgICAgICAgICAgIHRoZSBs
-aWZlIG9mIHRoZSBzeXN0ZW0KPiArICogQHR5cGU6ICAgICAgICBjb250cm9sbGVyIHR5cGUgKGNh
-cGFjaXR5KQo+ICsgKiBAcmNpZF9jb3VudDogIG51bWJlciBvZiBzdXBwb3J0ZWQgUkNJRHMKPiAr
-ICogQGNhY2hlX2lkOiAgICBjYWNoZSBpZCB1c2VkIGFzIHRoZSByZXNjdHJsIGRvbWFpbiBpZAo+
-ICsgKiBAY2FjaGVfbGV2ZWw6IGNhY2hlIGxldmVsICgyIG9yIDMpIHRoZSBjb250cm9sbGVyIGJh
-Y2tzCj4gKyAqIEBxdWlya3M6ICAgICAgQ0JRUklfUVVJUktfKiBmbGFncwo+ICsgKi8KPiArc3Ry
-dWN0IGNicXJpX2NvbnRyb2xsZXJfaW5mbyB7Cj4gKyAgICAgICBwaHlzX2FkZHJfdCAgICAgICAg
-ICAgICAgICAgICAgIGFkZHI7Cj4gKyAgICAgICBwaHlzX2FkZHJfdCAgICAgICAgICAgICAgICAg
-ICAgIHNpemU7Cj4gKyAgICAgICB2b2lkIF9faW9tZW0gICAgICAgICAgICAgICAgICAgICpiYXNl
-Owo+ICsgICAgICAgZW51bSBjYnFyaV9jb250cm9sbGVyX3R5cGUgICAgICB0eXBlOwo+ICsgICAg
-ICAgdTMyICAgICAgICAgICAgICAgICAgICAgICAgICAgICByY2lkX2NvdW50Owo+ICsgICAgICAg
-dTMyICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjYWNoZV9pZDsKPiArICAgICAgIHUzMiAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgY2FjaGVfbGV2ZWw7Cj4gKyAgICAgICB1MzIgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgIHF1aXJrczsKPiArfTsKPiArCj4gKyNpZiBJU19FTkFC
-TEVEKENPTkZJR19SSVNDVl9DQlFSSSkKPiAraW50IHJpc2N2X2NicXJpX3JlZ2lzdGVyX2NjKGNv
-bnN0IHN0cnVjdCBjYnFyaV9jb250cm9sbGVyX2luZm8gKmluZm8pOwo+ICsjZWxzZQo+ICtzdGF0
-aWMgaW5saW5lIGludAo+ICtyaXNjdl9jYnFyaV9yZWdpc3Rlcl9jYyhjb25zdCBzdHJ1Y3QgY2Jx
-cmlfY29udHJvbGxlcl9pbmZvICppbmZvKQo+ICt7Cj4gKyAgICAgICByZXR1cm4gLUVOT0RFVjsK
-PiArfQo+ICsjZW5kaWYKPiArCj4gKyNlbmRpZiAvKiBfTElOVVhfUklTQ1ZfQ0JRUklfSCAqLwo+
-Cj4gLS0KPiAyLjQzLjAKPgo+CgpSZXZpZXdlZC1ieTogWXVuaHVpIEN1aSA8Y3VpeXVuaHVpQGJ5
-dGVkYW5jZS5jb20+CgpUaGFua3MsCll1bmh1aQoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX18KbGludXgtcmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2
-QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9s
-aXN0aW5mby9saW51eC1yaXNjdgo=
+From: Xiaochun Yu <yxcnew@outlook.com>
+
+kvm_arch_vcpu_put() saves the guest Vector state and restores the host
+register file. A later load on the same hart saves the host again and
+requests a full guest restore, even when the host has not used Vector in
+between.
+
+Track a per-hart owner with an opaque vCPU identity, an allocation cookie
+and a state generation. After saving a dirty guest to memory, leave its
+data registers resident when the host has no Vector restore obligation. A
+matching load restores only the Vector control CSRs. All mismatches and
+generic Vector users fall back to a full restore.
+
+Keep guest memory authoritative by continuing to save at every dirty put.
+Advance the generation on saves, resets and SET_ONE_REG. Do so before
+copy_from_user() because a fault can leave a modified prefix in the
+destination even though the ioctl fails.
+
+Register the generic invalidation hook only when the read-only
+vector_owner_fastpath module parameter is enabled. The parameter defaults
+to false so the existing full-restore behavior remains the default. Add
+tracepoints for restore mode, owner decisions and invalidation reasons,
+and document the module parameter.
+
+Development note: OpenAI Codex assisted with source analysis,
+implementation drafting, test orchestration and changelog preparation.
+
+Assisted-by: YuanSheng: deepseek-v4-pro
+Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Xiaochun Yu <yxcnew@outlook.com>
+---
+ .../admin-guide/kernel-parameters.txt         |   6 +
+ arch/riscv/include/asm/kvm_host.h             |   4 +
+ arch/riscv/include/asm/kvm_vcpu_vector.h      |  54 +++-
+ arch/riscv/include/asm/processor.h            |   1 +
+ arch/riscv/kvm/trace.h                        |  97 +++++++
+ arch/riscv/kvm/vcpu.c                         |  54 +++-
+ arch/riscv/kvm/vcpu_vector.c                  | 248 +++++++++++++++++-
+ 7 files changed, 440 insertions(+), 24 deletions(-)
+
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index dce9b8f3a..5985482f7 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -3147,6 +3147,12 @@ Kernel parameters
+ 			is that doing so may interfere with using out-of-tree
+ 			hypervisors that want to "own" virtualization hardware.
+ 
++	kvm.vector_owner_fastpath=[KVM,RISCV]
++			Enable the experimental RISC-V KVM Vector owner fast path.
++			When enabled, resident guest Vector register state can be
++			preserved across vCPU put/load instead of always being saved
++			and restored. Default is false (disabled).
++
+ 	kvm.enable_vmware_backdoor=[KVM] Support VMware backdoor PV interface.
+ 				   Default is false (don't support).
+ 
+diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/kvm_host.h
+index d705b5388..9ceb375d3 100644
+--- a/arch/riscv/include/asm/kvm_host.h
++++ b/arch/riscv/include/asm/kvm_host.h
+@@ -204,6 +204,10 @@ struct kvm_vcpu_arch {
+ 	/* CPU context of Guest VCPU */
+ 	struct kvm_cpu_context guest_context;
+ 
++	/* Identity and version used by Vector owner tracking. */
++	u64 vector_owner_cookie;
++	u64 vector_state_generation;
++
+ 	/* CPU CSR context of Guest VCPU */
+ 	struct kvm_vcpu_csr guest_csr;
+ 
+diff --git a/arch/riscv/include/asm/kvm_vcpu_vector.h b/arch/riscv/include/asm/kvm_vcpu_vector.h
+index 50d4789b9..2358d1ee9 100644
+--- a/arch/riscv/include/asm/kvm_vcpu_vector.h
++++ b/arch/riscv/include/asm/kvm_vcpu_vector.h
+@@ -26,29 +26,47 @@ static __always_inline void __kvm_riscv_vector_restore(struct kvm_cpu_context *c
+ 	__riscv_v_vstate_restore(&context->vector, context->vector.datap);
+ }
+ 
++static __always_inline void __kvm_riscv_vector_restore_csrs(struct kvm_cpu_context *context)
++{
++	riscv_v_enable();
++	__vstate_csr_restore(&context->vector);
++	riscv_v_disable();
++}
++
+ void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu);
+ void kvm_riscv_vcpu_guest_vector_save(struct kvm_cpu_context *cntx,
+ 				      unsigned long *isa);
+ void kvm_riscv_vcpu_guest_vector_restore(struct kvm_cpu_context *cntx,
+-					 unsigned long *isa);
++					 unsigned long *isa, bool csr_only);
+ void kvm_riscv_vcpu_host_vector_save(struct kvm_cpu_context *cntx);
+-void kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx);
++void kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx,
++					bool preserve_guest);
+ int kvm_riscv_vcpu_alloc_vector_context(struct kvm_vcpu *vcpu);
+ void kvm_riscv_vcpu_free_vector_context(struct kvm_vcpu *vcpu);
+ void kvm_riscv_register_vctx_callback(void (*func)(void));
+ void kvm_riscv_unregister_vctx_callback(void);
++bool kvm_riscv_vcpu_vector_owner_enabled(void);
++bool kvm_riscv_vcpu_vector_owner_load(struct kvm_vcpu *vcpu, int cpu);
++bool kvm_riscv_vcpu_vector_owner_put(struct kvm_vcpu *vcpu);
++void kvm_riscv_vcpu_vector_owner_invalidate(enum riscv_v_invalidate_reason reason);
+ void kvm_riscv_vcpu_flush_vector(void);
+ 
+ static inline void kvm_riscv_v_init(void)
+ {
+-	if (has_vector())
++	if (has_vector()) {
+ 		kvm_riscv_register_vctx_callback(&kvm_riscv_vcpu_flush_vector);
++		if (kvm_riscv_vcpu_vector_owner_enabled())
++			kvm_riscv_register_vctx_invalidate(&kvm_riscv_vcpu_vector_owner_invalidate);
++	}
+ }
+ 
+ static inline void kvm_riscv_v_exit(void)
+ {
+-	if (has_vector())
++	if (has_vector()) {
++		if (kvm_riscv_vcpu_vector_owner_enabled())
++			kvm_riscv_unregister_vctx_invalidate();
+ 		kvm_riscv_unregister_vctx_callback();
++	}
+ }
+ 
+ #else
+@@ -59,6 +77,10 @@ static __always_inline void __kvm_riscv_vector_restore(struct kvm_cpu_context *c
+ {
+ }
+ 
++static inline void __kvm_riscv_vector_restore_csrs(struct kvm_cpu_context *context)
++{
++}
++
+ static inline void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu)
+ {
+ }
+@@ -69,7 +91,7 @@ static inline void kvm_riscv_vcpu_guest_vector_save(struct kvm_cpu_context *cntx
+ }
+ 
+ static inline void kvm_riscv_vcpu_guest_vector_restore(struct kvm_cpu_context *cntx,
+-						       unsigned long *isa)
++					       unsigned long *isa, bool csr_only)
+ {
+ }
+ 
+@@ -77,7 +99,8 @@ static inline void kvm_riscv_vcpu_host_vector_save(struct kvm_cpu_context *cntx)
+ {
+ }
+ 
+-static inline void kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx)
++static inline void
++kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx, bool preserve_guest)
+ {
+ }
+ 
+@@ -90,6 +113,25 @@ static inline void kvm_riscv_vcpu_free_vector_context(struct kvm_vcpu *vcpu)
+ {
+ }
+ 
++static inline bool kvm_riscv_vcpu_vector_owner_enabled(void)
++{
++	return false;
++}
++
++static inline bool kvm_riscv_vcpu_vector_owner_load(struct kvm_vcpu *vcpu, int cpu)
++{
++	return false;
++}
++
++static inline bool kvm_riscv_vcpu_vector_owner_put(struct kvm_vcpu *vcpu)
++{
++	return false;
++}
++
++static inline void kvm_riscv_vcpu_vector_owner_invalidate(enum riscv_v_invalidate_reason reason)
++{
++}
++
+ static inline void kvm_riscv_v_init(void)
+ {
+ }
+diff --git a/arch/riscv/include/asm/processor.h b/arch/riscv/include/asm/processor.h
+index e9d339bcb..e5a880dfc 100644
+--- a/arch/riscv/include/asm/processor.h
++++ b/arch/riscv/include/asm/processor.h
+@@ -106,6 +106,7 @@ struct pt_regs;
+ #define RISCV_KERNEL_MODE_V		0x00000001
+ #define RISCV_V_VCPU_NEED_RESTORE	0x00000002
+ #define RISCV_V_VCPU_CTX		0x00000004
++#define RISCV_V_VCPU_CSR_RESTORE	0x00000008
+ #define RISCV_PREEMPT_V			0x00000100
+ #define RISCV_PREEMPT_V_DIRTY		0x80000000
+ #define RISCV_PREEMPT_V_NEED_RESTORE	0x40000000
+diff --git a/arch/riscv/kvm/trace.h b/arch/riscv/kvm/trace.h
+index 23a5fd1b6..dd38900b7 100644
+--- a/arch/riscv/kvm/trace.h
++++ b/arch/riscv/kvm/trace.h
+@@ -133,6 +133,103 @@ TRACE_EVENT(kvm_vcpu_irq,
+ 		  __entry->vcpu_id, __entry->irq, __entry->level)
+ );
+ 
++TRACE_EVENT(kvm_riscv_vector_restore_request,
++	TP_PROTO(unsigned long vcpu_id, int cpu, unsigned int source,
++		 unsigned long host_vs),
++	TP_ARGS(vcpu_id, cpu, source, host_vs),
++
++	TP_STRUCT__entry(
++		__field(unsigned long, vcpu_id)
++		__field(int, cpu)
++		__field(unsigned int, source)
++		__field(unsigned long, host_vs)
++	),
++
++	TP_fast_assign(
++		__entry->vcpu_id	= vcpu_id;
++		__entry->cpu		= cpu;
++		__entry->source		= source;
++		__entry->host_vs	= host_vs;
++	),
++
++	TP_printk("VCPU: %lu, CPU: %d, source: %s, host VS: 0x%lx",
++		  __entry->vcpu_id, __entry->cpu,
++		  __print_symbolic(__entry->source,
++				   { 0, "load" }, { 1, "kernel_vector" }),
++		  __entry->host_vs)
++);
++
++TRACE_EVENT(kvm_riscv_vector_restore,
++	TP_PROTO(unsigned long vcpu_id, int cpu, bool csr_only),
++	TP_ARGS(vcpu_id, cpu, csr_only),
++
++	TP_STRUCT__entry(
++		__field(unsigned long, vcpu_id)
++		__field(int, cpu)
++		__field(bool, csr_only)
++	),
++
++	TP_fast_assign(
++		__entry->vcpu_id	= vcpu_id;
++		__entry->cpu		= cpu;
++		__entry->csr_only	= csr_only;
++	),
++
++	TP_printk("VCPU: %lu, CPU: %d, mode: %s",
++		  __entry->vcpu_id, __entry->cpu,
++		  __entry->csr_only ? "csr" : "full")
++);
++
++TRACE_EVENT(kvm_riscv_vector_owner,
++	TP_PROTO(unsigned long vcpu_id, int cpu, unsigned int action,
++		 bool eligible, unsigned int reason, unsigned long host_vs,
++		 unsigned long guest_vs, u64 generation),
++	TP_ARGS(vcpu_id, cpu, action, eligible, reason, host_vs, guest_vs,
++		generation),
++
++	TP_STRUCT__entry(
++		__field(unsigned long, vcpu_id)
++		__field(int, cpu)
++		__field(unsigned int, action)
++		__field(bool, eligible)
++		__field(unsigned int, reason)
++		__field(unsigned long, host_vs)
++		__field(unsigned long, guest_vs)
++		__field(u64, generation)
++	),
++
++	TP_fast_assign(
++		__entry->vcpu_id	= vcpu_id;
++		__entry->cpu		= cpu;
++		__entry->action		= action;
++		__entry->eligible	= eligible;
++		__entry->reason		= reason;
++		__entry->host_vs	= host_vs;
++		__entry->guest_vs	= guest_vs;
++		__entry->generation	= generation;
++	),
++
++	TP_printk("VCPU: %lu, CPU: %d, action: %s, eligible: %d, reason: %s, host VS: 0x%lx, guest VS: 0x%lx, generation: %llu",
++		  __entry->vcpu_id, __entry->cpu,
++		  __print_symbolic(__entry->action,
++				   { 0, "load" }, { 1, "put" },
++				   { 2, "invalidate" }),
++		  __entry->eligible,
++		  __print_symbolic(__entry->reason,
++				   { 0, "hit" }, { 1, "empty" },
++				   { 2, "other_vcpu" }, { 3, "cookie" },
++				   { 4, "generation" }, { 5, "guest_off" },
++				   { 6, "host_on" }, { 7, "migration" },
++				   { 8, "put_candidate" },
++				   { 9, "task_save" },
++				   { 10, "task_restore" },
++				   { 11, "kernel_vector" },
++				   { 12, "cpu_state" },
++				   { 13, "not_resident" }),
++		  __entry->host_vs, __entry->guest_vs,
++		  __entry->generation)
++);
++
+ #endif /* _TRACE_KVM_H */
+ 
+ #undef TRACE_INCLUDE_PATH
+diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
+index 570b6864e..5064159e9 100644
+--- a/arch/riscv/kvm/vcpu.c
++++ b/arch/riscv/kvm/vcpu.c
+@@ -35,6 +35,7 @@ void kvm_riscv_clear_former_vcpu(void)
+ 	 * via the fast-path optimization.
+ 	 */
+ 	__this_cpu_write(kvm_former_vcpu, NULL);
++	kvm_riscv_vcpu_vector_owner_invalidate(RISCV_V_INVALIDATE_CPU_STATE);
+ }
+ 
+ const struct kvm_stats_desc kvm_vcpu_stats_desc[] = {
+@@ -587,6 +588,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ {
+ 	void *nsh;
+ 	struct kvm_vcpu_csr *csr = &vcpu->arch.guest_csr;
++	bool vector_owner_hit;
+ 
+ 	/*
+ 	 * If VCPU is being reloaded on the same physical CPU and no
+@@ -645,9 +647,11 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ 	kvm_riscv_vcpu_guest_fp_restore(&vcpu->arch.guest_context,
+ 					vcpu->arch.isa);
+ 	get_cpu_vector_context();
+-	kvm_riscv_vcpu_host_vector_save(&vcpu->arch.host_context);
++	vector_owner_hit = kvm_riscv_vcpu_vector_owner_load(vcpu, cpu);
++	if (!vector_owner_hit)
++		kvm_riscv_vcpu_host_vector_save(&vcpu->arch.host_context);
+ 	kvm_riscv_vcpu_guest_vector_restore(&vcpu->arch.guest_context,
+-					    vcpu->arch.isa);
++					    vcpu->arch.isa, vector_owner_hit);
+ 	put_cpu_vector_context();
+ 
+ 	kvm_make_request(KVM_REQ_STEAL_UPDATE, vcpu);
+@@ -659,6 +663,7 @@ void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
+ {
+ 	void *nsh;
+ 	struct kvm_vcpu_csr *csr = &vcpu->arch.guest_csr;
++	bool preserve_guest;
+ 
+ 	vcpu->cpu = -1;
+ 
+@@ -672,7 +677,9 @@ void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
+ 	get_cpu_vector_context();
+ 	kvm_riscv_vcpu_guest_vector_save(&vcpu->arch.guest_context,
+ 					 vcpu->arch.isa);
+-	kvm_riscv_vcpu_host_vector_restore(&vcpu->arch.host_context);
++	preserve_guest = kvm_riscv_vcpu_vector_owner_put(vcpu);
++	kvm_riscv_vcpu_host_vector_restore(&vcpu->arch.host_context,
++					   preserve_guest);
+ 	put_cpu_vector_context();
+ 
+ 	if (kvm_riscv_nacl_available()) {
+@@ -793,6 +800,12 @@ static __always_inline void kvm_riscv_vcpu_swap_in_host_state(struct kvm_vcpu *v
+ 		zicficsr->ssp = csr_swap(CSR_SSP, 0);
+ }
+ 
++enum kvm_riscv_vector_restore_type {
++	KVM_RISCV_VECTOR_RESTORE_NONE,
++	KVM_RISCV_VECTOR_RESTORE_FULL,
++	KVM_RISCV_VECTOR_RESTORE_CSR,
++};
++
+ /*
+  * Actually run the vCPU, entering an RCU extended quiescent state (EQS) while
+  * the vCPU is running.
+@@ -800,12 +813,14 @@ static __always_inline void kvm_riscv_vcpu_swap_in_host_state(struct kvm_vcpu *v
+  * This must be noinstr as instrumentation may make use of RCU, and this is not
+  * safe during the EQS.
+  */
+-static void noinstr kvm_riscv_vcpu_enter_exit(struct kvm_vcpu *vcpu,
+-					      struct kvm_cpu_trap *trap)
++static int noinstr kvm_riscv_vcpu_enter_exit(struct kvm_vcpu *vcpu,
++					     struct kvm_cpu_trap *trap)
+ {
+ 	void *nsh;
+ 	struct kvm_cpu_context *gcntx = &vcpu->arch.guest_context;
+ 	struct kvm_cpu_context *hcntx = &vcpu->arch.host_context;
++	int vector_restore = KVM_RISCV_VECTOR_RESTORE_NONE;
++	u32 vector_flags;
+ 
+ 	/*
+ 	 * We save trap CSRs (such as SEPC, SCAUSE, STVAL, HTVAL, and
+@@ -818,11 +833,21 @@ static void noinstr kvm_riscv_vcpu_enter_exit(struct kvm_vcpu *vcpu,
+ 	kvm_riscv_vcpu_swap_in_guest_state(vcpu);
+ 	guest_state_enter_irqoff();
+ 
+-	/* sstatus.VS != SR_VS_OFF is guaranteed when NEED_RESTORE is set */
+-	if (current->thread.riscv_v_flags & RISCV_V_VCPU_NEED_RESTORE) {
+-		current->thread.riscv_v_flags &= ~RISCV_V_VCPU_NEED_RESTORE;
++	vector_flags = current->thread.riscv_v_flags;
++	/* sstatus.VS != SR_VS_OFF is guaranteed for either restore request. */
++	if (vector_flags & (RISCV_V_VCPU_NEED_RESTORE |
++			    RISCV_V_VCPU_CSR_RESTORE)) {
++		current->thread.riscv_v_flags &=
++			~(RISCV_V_VCPU_NEED_RESTORE |
++			  RISCV_V_VCPU_CSR_RESTORE);
+ 		current->thread.riscv_v_flags |= RISCV_V_VCPU_CTX;
+-		__kvm_riscv_vector_restore(gcntx);
++		if (vector_flags & RISCV_V_VCPU_NEED_RESTORE) {
++			__kvm_riscv_vector_restore(gcntx);
++			vector_restore = KVM_RISCV_VECTOR_RESTORE_FULL;
++		} else {
++			__kvm_riscv_vector_restore_csrs(gcntx);
++			vector_restore = KVM_RISCV_VECTOR_RESTORE_CSR;
++		}
+ 		gcntx->sstatus = (gcntx->sstatus & ~SR_VS) | SR_VS_CLEAN;
+ 	}
+ 
+@@ -886,6 +911,8 @@ static void noinstr kvm_riscv_vcpu_enter_exit(struct kvm_vcpu *vcpu,
+ 	vcpu->arch.last_exit_cpu = vcpu->cpu;
+ 	guest_state_exit_irqoff();
+ 	kvm_riscv_vcpu_swap_in_host_state(vcpu);
++
++	return vector_restore;
+ }
+ 
+ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+@@ -893,6 +920,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 	int ret;
+ 	struct kvm_cpu_trap trap;
+ 	struct kvm_run *run = vcpu->run;
++	int vector_restore;
+ 
+ 	if (!vcpu->arch.ran_atleast_once)
+ 		kvm_riscv_vcpu_config_ran_once(vcpu);
+@@ -1001,7 +1029,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 
+ 		guest_timing_enter_irqoff();
+ 
+-		kvm_riscv_vcpu_enter_exit(vcpu, &trap);
++		vector_restore = kvm_riscv_vcpu_enter_exit(vcpu, &trap);
+ 
+ 		vcpu->mode = OUTSIDE_GUEST_MODE;
+ 		vcpu->stat.exits++;
+@@ -1026,6 +1054,12 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 
+ 		local_irq_enable();
+ 
++		if (vector_restore == KVM_RISCV_VECTOR_RESTORE_FULL)
++			trace_kvm_riscv_vector_restore(vcpu->vcpu_id,
++						       smp_processor_id(), false);
++		else if (vector_restore == KVM_RISCV_VECTOR_RESTORE_CSR)
++			trace_kvm_riscv_vector_restore(vcpu->vcpu_id,
++						       smp_processor_id(), true);
+ 		trace_kvm_exit(&trap);
+ 
+ 		preempt_enable();
+diff --git a/arch/riscv/kvm/vcpu_vector.c b/arch/riscv/kvm/vcpu_vector.c
+index fefc2857f..5072f70a4 100644
+--- a/arch/riscv/kvm/vcpu_vector.c
++++ b/arch/riscv/kvm/vcpu_vector.c
+@@ -7,9 +7,11 @@
+  *     Greentime Hu <greentime.hu@sifive.com>
+  */
+ 
++#include <linux/atomic.h>
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <linux/moduleparam.h>
+ #include <linux/nospec.h>
+ #include <linux/uaccess.h>
+ #include <asm/cpufeature.h>
+@@ -17,7 +19,49 @@
+ #include <asm/kvm_vcpu_vector.h>
+ #include <asm/vector.h>
+ 
++#include "trace.h"
++
+ #ifdef CONFIG_RISCV_ISA_V
++enum kvm_riscv_vector_owner_reason {
++	KVM_RISCV_VECTOR_OWNER_HIT,
++	KVM_RISCV_VECTOR_OWNER_EMPTY,
++	KVM_RISCV_VECTOR_OWNER_OTHER_VCPU,
++	KVM_RISCV_VECTOR_OWNER_COOKIE,
++	KVM_RISCV_VECTOR_OWNER_GENERATION,
++	KVM_RISCV_VECTOR_OWNER_GUEST_OFF,
++	KVM_RISCV_VECTOR_OWNER_HOST_ON,
++	KVM_RISCV_VECTOR_OWNER_MIGRATION,
++	KVM_RISCV_VECTOR_OWNER_PUT_CANDIDATE,
++	KVM_RISCV_VECTOR_OWNER_TASK_SAVE,
++	KVM_RISCV_VECTOR_OWNER_TASK_RESTORE,
++	KVM_RISCV_VECTOR_OWNER_KERNEL_VECTOR,
++	KVM_RISCV_VECTOR_OWNER_CPU_STATE,
++	KVM_RISCV_VECTOR_OWNER_NOT_RESIDENT,
++};
++
++struct kvm_riscv_vector_owner {
++	/* Opaque comparison token; cookie rejects address reuse after destroy. */
++	unsigned long identity;
++	u64 cookie;
++	u64 generation;
++	unsigned long vcpu_id;
++	unsigned long guest_vs;
++};
++
++static DEFINE_PER_CPU(struct kvm_riscv_vector_owner,
++			      kvm_riscv_vector_owner);
++static atomic64_t kvm_riscv_vector_owner_cookie = ATOMIC64_INIT(0);
++static bool kvm_riscv_vector_owner_fastpath;
++module_param_named(vector_owner_fastpath, kvm_riscv_vector_owner_fastpath,
++		   bool, 0444);
++MODULE_PARM_DESC(vector_owner_fastpath,
++		 "Preserve matched guest Vector registers across vCPU put/load");
++
++bool kvm_riscv_vcpu_vector_owner_enabled(void)
++{
++	return READ_ONCE(kvm_riscv_vector_owner_fastpath);
++}
++
+ void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu)
+ {
+ 	unsigned long *isa = vcpu->arch.isa;
+@@ -34,6 +78,8 @@ void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu)
+ 	} else {
+ 		cntx->sstatus |= SR_VS_OFF;
+ 	}
++
++	vcpu->arch.vector_state_generation++;
+ }
+ 
+ static void kvm_riscv_vcpu_vector_clean(struct kvm_cpu_context *cntx)
+@@ -46,18 +92,35 @@ void kvm_riscv_vcpu_guest_vector_save(struct kvm_cpu_context *cntx,
+ 				      unsigned long *isa)
+ {
+ 	if ((cntx->sstatus & SR_VS) == SR_VS_DIRTY) {
+-		if (riscv_isa_extension_available(isa, V))
++		if (riscv_isa_extension_available(isa, V)) {
++			struct kvm_vcpu *vcpu = container_of(cntx, struct kvm_vcpu,
++							  arch.guest_context);
++
+ 			__kvm_riscv_vector_save(cntx);
++			vcpu->arch.vector_state_generation++;
++		}
+ 		kvm_riscv_vcpu_vector_clean(cntx);
+ 	}
+ }
+ 
+ void kvm_riscv_vcpu_guest_vector_restore(struct kvm_cpu_context *cntx,
+-					 unsigned long *isa)
++					 unsigned long *isa, bool csr_only)
+ {
+ 	if ((cntx->sstatus & SR_VS) != SR_VS_OFF) {
+-		if (riscv_isa_extension_available(isa, V))
+-			riscv_v_flags_set(riscv_v_flags() | RISCV_V_VCPU_NEED_RESTORE);
++		if (riscv_isa_extension_available(isa, V)) {
++			struct kvm_vcpu *vcpu = container_of(cntx, struct kvm_vcpu,
++							  arch.guest_context);
++			unsigned long host_vs = task_pt_regs(current)->status & SR_VS;
++			u32 flags = riscv_v_flags();
++
++			flags &= ~(RISCV_V_VCPU_NEED_RESTORE |
++				   RISCV_V_VCPU_CSR_RESTORE);
++			flags |= csr_only ? RISCV_V_VCPU_CSR_RESTORE :
++					    RISCV_V_VCPU_NEED_RESTORE;
++			riscv_v_flags_set(flags);
++			trace_kvm_riscv_vector_restore_request(vcpu->vcpu_id,
++							       smp_processor_id(), 0, host_vs);
++		}
+ 	}
+ }
+ 
+@@ -68,11 +131,164 @@ void kvm_riscv_vcpu_host_vector_save(struct kvm_cpu_context *cntx)
+ 		__kvm_riscv_vector_save(cntx);
+ }
+ 
+-void kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx)
++void kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx,
++					bool preserve_guest)
+ {
+-	if (!kvm_riscv_isa_check_host(V))
++	if (!preserve_guest && !kvm_riscv_isa_check_host(V))
+ 		__kvm_riscv_vector_restore(cntx);
+-	riscv_v_flags_set(riscv_v_flags() & ~(RISCV_V_VCPU_CTX | RISCV_V_VCPU_NEED_RESTORE));
++	riscv_v_flags_set(riscv_v_flags() &
++			  ~(RISCV_V_VCPU_CTX | RISCV_V_VCPU_NEED_RESTORE |
++			    RISCV_V_VCPU_CSR_RESTORE));
++}
++
++bool kvm_riscv_vcpu_vector_owner_load(struct kvm_vcpu *vcpu, int cpu)
++{
++	struct kvm_riscv_vector_owner *owner;
++	unsigned long guest_vs = vcpu->arch.guest_context.sstatus & SR_VS;
++	unsigned long host_vs = task_pt_regs(current)->status & SR_VS;
++	enum kvm_riscv_vector_owner_reason reason;
++	bool eligible = false;
++
++	if (!kvm_riscv_vcpu_vector_owner_enabled())
++		return false;
++
++	owner = this_cpu_ptr(&kvm_riscv_vector_owner);
++	if (guest_vs == SR_VS_OFF) {
++		reason = KVM_RISCV_VECTOR_OWNER_GUEST_OFF;
++	} else if (host_vs != SR_VS_OFF) {
++		reason = KVM_RISCV_VECTOR_OWNER_HOST_ON;
++	} else if (!owner->identity) {
++		reason = vcpu->arch.last_exit_cpu == cpu ?
++			 KVM_RISCV_VECTOR_OWNER_EMPTY :
++			 KVM_RISCV_VECTOR_OWNER_MIGRATION;
++	} else if (owner->identity != (unsigned long)vcpu) {
++		reason = KVM_RISCV_VECTOR_OWNER_OTHER_VCPU;
++	} else if (owner->cookie != vcpu->arch.vector_owner_cookie) {
++		reason = KVM_RISCV_VECTOR_OWNER_COOKIE;
++	} else if (owner->generation != vcpu->arch.vector_state_generation) {
++		reason = KVM_RISCV_VECTOR_OWNER_GENERATION;
++	} else {
++		reason = KVM_RISCV_VECTOR_OWNER_HIT;
++		eligible = true;
++	}
++
++	trace_kvm_riscv_vector_owner(vcpu->vcpu_id, cpu, 0, eligible,
++				     reason, host_vs, guest_vs,
++				     vcpu->arch.vector_state_generation);
++
++	/* A load consumes the cached owner; the next put publishes it. */
++	owner->identity = 0;
++	owner->cookie = 0;
++	owner->generation = 0;
++	owner->vcpu_id = 0;
++	owner->guest_vs = 0;
++
++	return eligible;
++}
++
++bool kvm_riscv_vcpu_vector_owner_put(struct kvm_vcpu *vcpu)
++{
++	struct kvm_riscv_vector_owner *owner;
++	unsigned long guest_vs = vcpu->arch.guest_context.sstatus & SR_VS;
++	unsigned long host_vs = task_pt_regs(current)->status & SR_VS;
++	u32 flags = riscv_v_flags();
++	enum kvm_riscv_vector_owner_reason reason;
++	bool eligible;
++
++	if (!kvm_riscv_vcpu_vector_owner_enabled())
++		return false;
++
++	owner = this_cpu_ptr(&kvm_riscv_vector_owner);
++	eligible = guest_vs != SR_VS_OFF && host_vs == SR_VS_OFF &&
++		   (flags & RISCV_V_VCPU_CTX) &&
++		   !(flags & (RISCV_V_VCPU_NEED_RESTORE |
++			      RISCV_V_VCPU_CSR_RESTORE));
++	if (eligible) {
++		owner->identity = (unsigned long)vcpu;
++		owner->cookie = vcpu->arch.vector_owner_cookie;
++		owner->generation = vcpu->arch.vector_state_generation;
++		owner->vcpu_id = vcpu->vcpu_id;
++		owner->guest_vs = guest_vs;
++		reason = KVM_RISCV_VECTOR_OWNER_PUT_CANDIDATE;
++	} else {
++		owner->identity = 0;
++		owner->cookie = 0;
++		owner->generation = 0;
++		owner->vcpu_id = 0;
++		owner->guest_vs = 0;
++		if (guest_vs == SR_VS_OFF)
++			reason = KVM_RISCV_VECTOR_OWNER_GUEST_OFF;
++		else if (host_vs != SR_VS_OFF)
++			reason = KVM_RISCV_VECTOR_OWNER_HOST_ON;
++		else
++			reason = KVM_RISCV_VECTOR_OWNER_NOT_RESIDENT;
++	}
++
++	trace_kvm_riscv_vector_owner(vcpu->vcpu_id, smp_processor_id(), 1,
++				     eligible, reason, host_vs, guest_vs,
++				     vcpu->arch.vector_state_generation);
++
++	return eligible;
++}
++
++void kvm_riscv_vcpu_vector_owner_invalidate(enum riscv_v_invalidate_reason reason)
++{
++	struct kvm_riscv_vector_owner *owner;
++	struct kvm_vcpu *vcpu;
++	enum kvm_riscv_vector_owner_reason trace_reason;
++	unsigned long host_vs;
++	u32 flags;
++
++	switch (reason) {
++	case RISCV_V_INVALIDATE_TASK_SAVE:
++		trace_reason = KVM_RISCV_VECTOR_OWNER_TASK_SAVE;
++		break;
++	case RISCV_V_INVALIDATE_TASK_RESTORE:
++		trace_reason = KVM_RISCV_VECTOR_OWNER_TASK_RESTORE;
++		break;
++	case RISCV_V_INVALIDATE_KERNEL_VECTOR:
++		trace_reason = KVM_RISCV_VECTOR_OWNER_KERNEL_VECTOR;
++		break;
++	case RISCV_V_INVALIDATE_CPU_STATE:
++		trace_reason = KVM_RISCV_VECTOR_OWNER_CPU_STATE;
++		break;
++	default:
++		return;
++	}
++
++	preempt_disable();
++	flags = riscv_v_flags();
++	if (flags & RISCV_V_VCPU_CSR_RESTORE) {
++		vcpu = *this_cpu_ptr(kvm_get_running_vcpus());
++		if (!WARN_ON_ONCE(!vcpu)) {
++			flags &= ~RISCV_V_VCPU_CSR_RESTORE;
++			flags |= RISCV_V_VCPU_NEED_RESTORE;
++			riscv_v_flags_set(flags);
++			host_vs = task_pt_regs(current)->status & SR_VS;
++			trace_kvm_riscv_vector_owner(vcpu->vcpu_id,
++						     smp_processor_id(), 2, false,
++					     trace_reason, host_vs,
++					     vcpu->arch.guest_context.sstatus & SR_VS,
++					     vcpu->arch.vector_state_generation);
++		}
++	}
++
++	owner = this_cpu_ptr(&kvm_riscv_vector_owner);
++	if (!owner->identity)
++		goto out;
++
++	host_vs = task_pt_regs(current)->status & SR_VS;
++	trace_kvm_riscv_vector_owner(owner->vcpu_id, smp_processor_id(), 2,
++				     false, trace_reason, host_vs,
++				     owner->guest_vs, owner->generation);
++	owner->identity = 0;
++	owner->cookie = 0;
++	owner->generation = 0;
++	owner->vcpu_id = 0;
++	owner->guest_vs = 0;
++
++out:
++	preempt_enable();
+ }
+ 
+ int kvm_riscv_vcpu_alloc_vector_context(struct kvm_vcpu *vcpu)
+@@ -88,6 +304,10 @@ int kvm_riscv_vcpu_alloc_vector_context(struct kvm_vcpu *vcpu)
+ 		return -ENOMEM;
+ 	}
+ 
++	vcpu->arch.vector_owner_cookie =
++		atomic64_inc_return(&kvm_riscv_vector_owner_cookie);
++	vcpu->arch.vector_state_generation = 0;
++
+ 	return 0;
+ }
+ 
+@@ -110,8 +330,13 @@ void kvm_riscv_vcpu_flush_vector(void)
+ 
+ 	kvm_riscv_vcpu_guest_vector_save(&vcpu->arch.guest_context, vcpu->arch.isa);
+ 
+-	if ((vcpu->arch.guest_context.sstatus & SR_VS) != SR_VS_OFF)
++	if ((vcpu->arch.guest_context.sstatus & SR_VS) != SR_VS_OFF) {
++		unsigned long host_vs = task_pt_regs(current)->status & SR_VS;
++
+ 		riscv_v_flags_set(riscv_v_flags() | RISCV_V_VCPU_NEED_RESTORE);
++		trace_kvm_riscv_vector_restore_request(vcpu->vcpu_id,
++						       smp_processor_id(), 1, host_vs);
++	}
+ }
+ 
+ #endif
+@@ -229,6 +454,13 @@ int kvm_riscv_vcpu_set_reg_vector(struct kvm_vcpu *vcpu,
+ 	if (rc)
+ 		return rc;
+ 
++	/*
++	 * copy_from_user() can modify a prefix of the destination before it
++	 * reports a fault.  Invalidate any cached hardware copy first so a
++	 * failed SET_ONE_REG cannot leave newer memory hidden behind a stale
++	 * per-hart owner.
++	 */
++	vcpu->arch.vector_state_generation++;
+ 	if (copy_from_user(reg_addr, uaddr, reg_size))
+ 		return -EFAULT;
+ 
+-- 
+2.43.0
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
