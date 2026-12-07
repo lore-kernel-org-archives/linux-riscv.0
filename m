@@ -2,114 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D240606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39840606A335
 	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 23:36:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=da3O4Owg;
-	dkim=permerror header.d=gmail.com header.i=@gmail.com header.a=rsa-sha1 header.s=20260707 header.b=N46CbrtL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rl87yaq+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uyPmrFBK;
+	dkim=fail reason="signature verification failed" header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=u3bNx2K1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=L4PZRx9VIbY8l0Dpwaey3+cyTvCQ33EFvU7CPhpnUvo=; b=da3O4OwghdkdWx1fooDSArYq1p
-	h3qGEgFkkmMhuwhgzPSQL14F3ayvIq9UUwtqNsRFlU+K3YGPjWYHrEXOGBYQS/ha+fFg951vJ0++a
-	1vvGj8ybBOGM7wKs593UpdL93Z2RhCgiLwkNnbLf0na+xldfbN0Lz3rFFbAwoCn3SOYn8Np8taqul
-	BJPbIfFDDe2O92nm6Q8N0Q8LyXS9yDrf9FlxTAkveQfHRRC/pjaQWymyNvxunFuvZMkMT4BeAFs/T
-	WoVyRaHZ392GDxj1wLqT9NHfhbI/pLJYIwE3emuI+0A8VuCayNBQVeQ6X/WKJp5rgGInGmhq9aN8/
-	2PVLJorA==;
+	bh=rbIDUZl9F7sTVNoSWSNLoXouG9cmaU8a+rPJ59otGJg=; b=rl87yaq+v9+zIEOJiO917C9aZh
+	MeG0ikmG+tAE5EhQzMjjMAEByS3Di+4lhlvm7jh66/51olNREtjgQkrAYcivChbfbiR6DSrdRjClg
+	nh07V/VdDmd2iSEpVMosfaOB4qFDLL/7sdfqjBmvo/WG10hh23+yORQ2RagxTuJv641FeMyit2xzM
+	i6uu2xoWaITPghH4u3tkVg0T9BaUtvzOGnGtghc+7tl7YMvwaLgEEEGs7FWACB6PZW7XmOSoWKnDP
+	LR9zoCQmrn+nwHmnzq6TP8534OqaZfOUFFz3jYCjZFzy1l4LzpLt/BOUvDBcP20arier9rQzecnYZ
+	PLjn3gfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xigjI-00000004mLt-0z9r;
+	id 1xigjI-00000004mLh-0Z80;
 	Tue, 29 Dec 2026 23:35:44 +0000
-Received: from mail-oo1-xc2f.google.com ([2607:f8b0:4864:20::c2f])
+Received: from galois.linutronix.de ([193.142.43.55])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb17w-0000000ABYt-04wc
-	for linux-riscv@lists.infradead.org;
-	Tue, 08 Dec 2026 19:45:31 +0000
-Received: by mail-oo1-xc2f.google.com with SMTP id 006d021491bc7-71ab5e64742so58610eaf.3
-        for <linux-riscv@lists.infradead.org>; Tue, 08 Dec 2026 11:45:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796759123; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QXpfQThts6tdFk3sK9GpChD0LVu9RbJQjyAHCc+af4oQGSmZ9N6pJrUoJQffTuuZer
-         xgSSI25MCbtmLLqCsdbc5Um5RZxpgFm1Jk/O0s4Eop4peMfLDcEL3CA6HUbyUt6TXvvY
-         p3wUMQqnizvUpPSS5Yk/ZrpCbUO6/ugf8PRjQBrU07J6RTX3tsGDG1FLHNuGLozNJsmh
-         ClFbXum974HNbx2Vxoh6TBqCdnk2BTauGiyQAHU6xjkanmlNZ3XbtbdqyYR3PM2J0GJ7
-         yOotUZcP5qY9NsJGG0RI5Nj1FAgptrw1szAdhDknYkmDzkjZtKAYeosHmVmoYQyMbhUI
-         7DYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
-        fh=SJXjoBFTYV4sPUjsbtDYJwCOjNoTsHxJZiqU82DaQak=;
-        b=jTL/pw4K7Ae8yodw/H6rV2R6Bxf+/EVA39wlKn9XKS9cbZMO2fmFX3tOMrgaVrFeMG
-         5IBUbYNp1YPF46NJtR0Gg+E424FBS6+IvRGjXgngOEqSlvUU2fdCME2zDUQYL1U+EWmc
-         WJNIlyBEx9rA2j9t1c2B7XxBf+oojQO4EKdaWb+EwPKzLHXFvW2u5qDRB4P/prhuSJ26
-         ZBgwSsC+yxkT263fCV/Vy0lq7LPnniuJx1j2ID77lvaJbN/eNthVgLwIXcSoY8MEw2YX
-         JVuLBGmItdVzC1eyVVlJJR+F/nN8nJJSym0BVtoBCW6U8GpXpB8OFowIOHjcum8FFy0T
-         vcQQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796759123; x=1797363923; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
-        b=N46CbrtLLnoaw5I85CU6A/PZ/3b3KnCbo2Qvc0WXb5kDYKq7oNkN6Z1pz7fL+uMemw
-         JX/9iY4q5Wit8sijWyC5f2xxyi3EJPt+IismwVH5u0UNwn6paBR/xDi5Q+ef+MS92l0D
-         h6s75qqMWtn1GkzOb+tbeWFRvgx2ysO6UskUz2+TE6hxFn1JeGlOGjnfTCUguK0iSQ6w
-         +fYLY5Wxk2j/difGgx13ac0rTEnZQhn/OLtRNo5FtxQZyNAoZbzs6D5QewfevQkCrm8z
-         cqW7q4Y7DfUt5rGMYP7Sb3haeuFZOPjWFLFgk2c2zmZXVcCY+LptAEwct3ZXFDfBTLcT
-         cUUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759123; x=1797363923;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
-        b=Xw0sCEE0QaPPlZCoKBjetcyV9GMyoENOnWjHb8QpzfXMlTAmoKSDHpZcnVixfyb83C
-         g8U3VTA80pVlTDKoPJZzIKhIeEKlzk5k4qNd+sxJ3x7q34IdCHqi5UDJjoEhn/1OwMYo
-         Pnv4VSv8Vu1NZv95l2WAGjL2dkhk/VqP1NtL9dLRbFZfN6GgPBQvkng0WRtXWGJRxFek
-         62x2hhXRqPvh/TskqTISns+4A109BIy28Ksdr5VX+46yLhM0NKy/Haw1oWyf1G+/B0Zb
-         61TqC4X3g+8t1wbSbLsHgqzHRPwawkBhpv5J/fLxKhfme15R/PCRmzCUHrlFRnRE2eK8
-         GndA==
-X-Forwarded-Encrypted: i=1; AL+hErE3DJ7Q7Wbw5/AvnTiqMXPiAAMJGGZwd98kwP3f46CY2uThyUsBoTFeXYEQ/GR+yCMOZwX1WLkcW/2NuA==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+9BEVMSuVGYiy3DoXTnU8fqDA5BdVkQdV6+cnZ0o4OmZLuhnrn
-	F07cZ5pJln6XBONUcT+N8CLL95Zhy6f6/PuzJilXTchbQNZne8Kelc+48keKWyfGBZ3VSTLTmfH
-	1talhPLvXbTLA80whBW1hhdXlEe/S67Q=
-X-Gm-Gg: AZFdTZekHIdyCa0+IIT9yqfQw+gXZuGk3roq4ccyiuOODGU6R9ZCXNCdNAc4uE+ZLS/
-	EdUinIWFmIPXDeo/2KWaZ4qXZrEpQcj9rKpf45buDfySFJh/O+KDOM6K7laz9AUZW3lzSteGVae
-	/iGHLqpB1TqUNewHWUXBymBAe8gZj7G/Htir14gfdoWE4/vtUdWWWGeF5x0/r9OhuHNjTw7Qusv
-	RN7xwJ8ZCl43zVee13gr3Sl8aUKfv1AcokKMij7eaq3VTrfiGKdUoml5Hr+7M5g4WlN4dvfi+ER
-	x+9oJ1xJ3hd5k6sKxT4sQY/lg6Ip9MGZjEwJi/bsyzoY/nA6n0lgL2Vt/wcem5N18YzG60RdZla
-	2kZtNJwxuRBlzZXkpxi5Ro8Zonnv2G8m8Hy8vD6Z2zNqzTbmD7OU3hNZTSLqY23V5ktXFVWl+ul
-	2fTX27vgIs1ZA1aU8=
-X-Received: by 2002:a05:6820:1c89:b0:71b:123b:9ac8 with SMTP id
- 006d021491bc7-71c29c977fcmr452038eaf.84.1796759123469; Tue, 08 Dec 2026
- 11:45:23 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 11:45:23 -0800
+	id 1xaVX1-00000005B5Y-2WFC;
+	Mon, 07 Dec 2026 10:01:17 +0000
+From: Nam Cao <namcao@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796637673;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3XYr71ZoCKwPFC7LbbTUxRZcIHeb06YcRA7GjG0wEqM=;
+	b=uyPmrFBKoOIaApve7Ys4gpwrjnsirEWyNUeIBoWQl5l2+681mGkQKQzjq1moebmrlq1rT8
+	obAOpFCYpFI5fuxiIdtSbtRz2Yuhomcz3Bg6AuPDWS2o79jWDBTjGC1IqpRpuOzvX2GtI9
+	Va66sWrboFsKwbr7iwDrEfB/seZ/T+ZL+dSw8wIV83QeAnx6LroYQKMsRSZoFJ1IK+/jgN
+	Gw0ig8u6N/3dae5CiC+nxcNH1n2M2gFAQnRJfuW4fWMAPmb7Y2s1a9yX5cvmKeCli7Dhk1
+	p6u8ZA1bhegUPvTLu65LtS1WrqBoVDodsKfd0UICwz9949L9TRBaj6IYebvDAA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796637673;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3XYr71ZoCKwPFC7LbbTUxRZcIHeb06YcRA7GjG0wEqM=;
+	b=u3bNx2K13BXDrXwA+WF/40gx6pO/27r/YIer97QSlbZoTkHyDuRGp7tDPBD2PqZj3GGG6M
+	8A42Jem3kG+PXPCw==
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Justinien Bouron <jbouron@amazon.com>,
+	Nam Cao <namcao@linutronix.de>
+Subject: [PATCH 2/2] mm: Generalize page fault trace points
+Date: Mon,  7 Dec 2026 11:01:00 +0100
+Message-ID: <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
+In-Reply-To: <cover.1796634200.git.namcao@linutronix.de>
+References: <cover.1796634200.git.namcao@linutronix.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Christian Sagstetter <christian.sagstetter@gmail.com>
-Date: Tue, 8 Dec 2026 11:45:23 -0800
-X-Gm-Features: Aa3M54obobvlu_SbGWvaM6X10LrAnpC7cP_K-GbPMw4VjBla6s_B3EPOlMvpcyU
-Message-ID: <CAFsHQ-ZDK_kK7WFdNdSHO+FqM9LnfejKNHJ70rmV2JGodkGVhw@mail.gmail.com>
-Subject: Re: [PATCH 5/7] selftests/riscv: keep building and installing after a
- subdirectory fails
-To: Sasha Levin <sashal@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
-	Mark Brown <broonie@kernel.org>, =?UTF-8?Q?Ricardo_B=2E_Marli=C3=A8re?= <rbm@suse.com>, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Bad-Reply: 'Re:' in Subject but no References or In-Reply-To headers
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_114530_102060_65F16039 
-X-CRM114-Status: UNSURE (   5.08  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_020115_786767_AB98E8C7 
+X-CRM114-Status: GOOD (  13.22  )
+X-Spam-Score: -4.4 (----)
 X-Mailman-Approved-At: Tue, 29 Dec 2026 15:35:42 -0800
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,45 +103,122 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sasha,
+The page fault trace points are only implemented for x86 and riscv.
+However, there is some interest in adding this for arm64 as well.
 
-Codex tested this patch on v7.4-rc5 (fe6ff8d5d675) with riscv64 GCC
-14.3.0 and GNU Make 4.4.1. With a deliberate #error in hwprobe.c and
-fresh output directories, the patched default build and install kept
-mm in both subdirectory orders. With FORCE_TARGETS=1, both targets
-returned 2 in either order. The clean controls built and installed both
-suites.
+Instead of repeating the same code for each architectures, move these trace
+points into mm_account_fault() and make them available for all
+architectures.
 
-One detail showed up in the default partial install. With
-RISCV_SUBTARGETS="hwprobe mm", the install directory contained
-run_mmap.sh, mmap_default and mmap_bottomup. kselftest-list.txt also
-listed riscv:hwprobe, riscv:cbo and riscv:which-cpus. Selecting
-`./run_kselftest.sh -t riscv:hwprobe` reported "file hwprobe is
-missing!" and exited 1. The unpatched tree already listed the missing
-binaries when hwprobe came first.
+Link: https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
+Link: https://lore.kernel.org/lkml/20260902115216.49158-1-jbouron@amazon.com/
+Signed-off-by: Nam Cao <namcao@linutronix.de>
+---
+ arch/riscv/mm/fault.c |  8 --------
+ arch/x86/mm/fault.c   | 15 ---------------
+ mm/memory.c           |  9 +++++++++
+ 3 files changed, 9 insertions(+), 23 deletions(-)
 
-With the patch, KSFT_BUILD_REPORT recorded both of these rows, in order
-(tab-separated in the file):
+diff --git a/arch/riscv/mm/fault.c b/arch/riscv/mm/fault.c
+index 83fc2e93ca48..aac99d23e86e 100644
+--- a/arch/riscv/mm/fault.c
++++ b/arch/riscv/mm/fault.c
+@@ -19,9 +19,6 @@
+ #include <asm/ptrace.h>
+ #include <asm/tlbflush.h>
+ 
+-#define CREATE_TRACE_POINTS
+-#include <trace/events/exceptions.h>
+-
+ #include "../kernel/head.h"
+ 
+ static void show_pte(unsigned long addr)
+@@ -293,11 +290,6 @@ void handle_page_fault(struct pt_regs *regs)
+ 	if (kprobe_page_fault(regs, cause))
+ 		return;
+ 
+-	if (user_mode(regs))
+-		trace_page_fault_user(addr, regs, cause);
+-	else
+-		trace_page_fault_kernel(addr, regs, cause);
+-
+ 	/*
+ 	 * Fault-in kernel-space virtual memory on-demand.
+ 	 * The 'reference' page table is init_mm.pgd.
+diff --git a/arch/x86/mm/fault.c b/arch/x86/mm/fault.c
+index 6e769477bf4d..a6cda486ee15 100644
+--- a/arch/x86/mm/fault.c
++++ b/arch/x86/mm/fault.c
+@@ -36,9 +36,6 @@
+ #include <asm/fred.h>
+ #include <asm/sev.h>			/* snp_dump_hva_rmpentry()	*/
+ 
+-#define CREATE_TRACE_POINTS
+-#include <trace/events/exceptions.h>
+-
+ /*
+  * Returns 0 if mmiotrace is disabled, or if the fault is not
+  * handled by mmiotrace:
+@@ -1454,22 +1451,10 @@ void do_user_addr_fault(struct pt_regs *regs,
+ }
+ NOKPROBE_SYMBOL(do_user_addr_fault);
+ 
+-static __always_inline void
+-trace_page_fault_entries(struct pt_regs *regs, unsigned long error_code,
+-			 unsigned long address)
+-{
+-	if (user_mode(regs))
+-		trace_page_fault_user(address, regs, error_code);
+-	else
+-		trace_page_fault_kernel(address, regs, error_code);
+-}
+-
+ static __always_inline void
+ handle_page_fault(struct pt_regs *regs, unsigned long error_code,
+ 			      unsigned long address)
+ {
+-	trace_page_fault_entries(regs, error_code, address);
+-
+ 	if (unlikely(kmmio_fault(regs, address)))
+ 		return;
+ 
+diff --git a/mm/memory.c b/mm/memory.c
+index 2ea57d557f06..1afb5a1f87d1 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -81,6 +81,10 @@
+ 
+ #include <trace/events/kmem.h>
+ 
++#define CREATE_TRACE_POINTS
++#include <trace/events/exceptions.h>
++#undef CREATE_TRACE_POINTS
++
+ #include <asm/io.h>
+ #include <asm/mmu_context.h>
+ #include <asm/tlb.h>
+@@ -6902,6 +6906,11 @@ static inline void mm_account_fault(struct mm_struct *mm, struct pt_regs *regs,
+ 	if (!regs)
+ 		return;
+ 
++	if (user_mode(regs))
++		trace_page_fault_user(address, regs, flags);
++	else
++		trace_page_fault_kernel(address, regs, flags);
++
+ 	perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, address);
+ 
+ 	if (major)
+-- 
+2.47.3
 
-    install  riscv/hwprobe  2
-    install  riscv/hwprobe  0
-
-The second row comes from emit_tests, which successfully prints the
-names even though the binaries are absent. Could emit_tests limit the
-list to installed tests and keep that step's status distinct from the
-install result?
-
-Thanks,
-Christian
-
-Link: https://lore.kernel.org/r/20261014200115.1363363-6-sashal@kernel.org
 
 _______________________________________________
 linux-riscv mailing list
