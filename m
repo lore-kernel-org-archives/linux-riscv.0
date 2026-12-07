@@ -2,63 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA29606A321
-	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 16:34:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3DC7606A31F
+	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 17:02:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZbLRem63;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V5ZHN/3R
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C5HSW1hf;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=openrv64.org header.i=@openrv64.org header.a=rsa-sha256 header.s=mail header.b=L/JBV9Xt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VCvt34oIx6c4uAfDlrLjJEZ0hHPXGn9tkn/3h9NQgMA=; b=ZbLRem63gKYjIfDKRiM5okkY0m
-	H3QsvzmEgJEgEqfWI7AheQTWdU+grzrtSzREwr3sA2pT5gTkXGmrANdkURK7ZQKZFeoupfwoCWkph
-	D5bbrrM9N+Df/RS2aRskQAC3vynHf2y54+VWYUijv7/wmeRTdDjkEYZo6XBXfmbbJ7Eq2d+DG3HBF
-	QmvLyZCByJUcXHbv15UFBVJ50qkuzS98iEbynnDFXyaijLLaP04c0nycyR09dbW/F8TTeeTMuG73r
-	b/UdQ0P+ltm4u2gD8YqIol74g7U+e+N6Fp8/Sg59W1+HOKVBEGAHE2umIcWkKl3AiCKZZY0erYcTQ
-	YRxq14XA==;
+	bh=Hwt3O6wPHXg8IntPmBYEuynM0hzGLZ0Qsb3V5ZY+/eg=; b=C5HSW1hfatnKi/EWnLBwMKuRVJ
+	NhnxRwokBixK6f24EFo36mf79N9UyOafQegkw6FP/CaimGWYLa9gqqyxq/B3YwJFxPKycfZa9o8/M
+	TiZQZwdGMB16uSqisD5HsKs7bDCan3tEt3fp6gPaZ5oaWHAIA1gfBcRZqZ23cNPOgSkxlFDa5fzyT
+	4fa6bZKYPrf3ZKDxBXAbf8OQ0yfpYadoutj5rZN8s5ZwhntLzcru3yoDw/GBzaVF3lI/wG1yZ1Ww8
+	laEm0gPnO1gZ7Q/Mcmb84YpgjNxAf8uANB8aq9WnXt42mewlSSHqiJ6kdP8V2f4UQpPvTYUcEhMaB
+	dBeEa6YQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabfh-00000006UYP-47m4;
-	Mon, 07 Dec 2026 16:34:38 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xac6e-00000006c4i-3xCD;
+	Mon, 07 Dec 2026 17:02:28 +0000
+Received: from ec2-50-18-237-193.us-west-1.compute.amazonaws.com ([50.18.237.193] helo=mail.321.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabfg-00000006UYI-29Ul
+	id 1xac6c-00000006c3u-25ny
 	for linux-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 16:34:36 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 90F4E621E0;
-	Mon,  7 Dec 2026 16:34:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B1901F00936;
-	Mon,  7 Dec 2026 16:34:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661275;
-	bh=WC1F6VyDNFBWY5e2pSnHbKhTbdYvIU1efuHj2ToUsGk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V5ZHN/3REOdQyLAXOCBBqU2VukTy/prQT5aFNa2c0sgXLgh/zwrOXA3eLQFcOFT2Y
-	 YtyKefa/IRODfKL4ceodufLlCsXci6kkz7wwRH2uXp9VrxQPRb24ZDFz2+0Eoz5AeO
-	 o8h/uvOqkoqaG9BdeS4Ti2Jca0vxKIfB8Tpq+okVY7zdx6RJscrNuFLKnXGM9+Z3K3
-	 LqB7fmRvT4LCUnYEQi+f82arqq32+tMZXYT0y1z0qGBJh4MVavFpK7N2lm0NzErMUh
-	 WuZ7Hftw41ErroGehuE0OsikelSc7I+04xwPN6P3et4HKzKdQ51dV8LTc4p+bt/m7l
-	 6ayazyhlkbd4g==
-Date: Mon, 7 Dec 2026 11:34:33 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: Drew Fustini <fustini@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Icenowy Zheng <zhengxingda@iscas.ac.cn>, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-Subject: Re: [GIT PULL] clk: thead: Updates for v7.5
-Message-ID: <axbgGVlGCe4gdNnG@x1g10>
-References: <axKEOQGIKtiFiYW1@thelio>
+	Mon, 07 Dec 2026 17:02:27 +0000
+Received: from [10.1.8.167] (unknown [147.160.63.21])
+	by mail.321.com (Postfix) with ESMTPSA id 2A0ED9EF34A;
+	Mon,  7 Dec 2026 17:02:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=openrv64.org;
+	s=mail; t=1796662945;
+	bh=QuHGcdrZVNLgJOncJWQsqY2/oh47jKUVGlayqe1lyZs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=L/JBV9Xtlyh0RfpU9111W2i65wJBUYRRq4azuD1ElC1zSEuzY4WsrYagLsk/L1O62
+	 zvDXQlrqEdwZoA6bD/ZKA9z3sP6XSxh9XaVDOJLX6YAjWUvw9qfZB/5UX6Lwbk/rJd
+	 eUnrlbIQlbMj+EXHSzVaSi5ctXll5NKPIwNzhY+AeZLTi/hCWFvDjOJQwERTYabpaU
+	 eombEaVFCsQyAAjKMkT6LSDUwKsgkihY3f4UVwY66o28Pqs+SJC2mfLa7GWj2j/sg/
+	 A1Pgvqcs7/5RWbXH3gATb7XJZSG74uOBqYYGw73dhaAd0+jFqF9h+9pbKZmLIvsKxF
+	 M/6UPiIzVnhpw==
+Message-ID: <68f0b813-be4f-4d8b-a331-8de58ce700d0@openrv64.org>
+Date: Mon, 7 Dec 2026 09:02:24 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <axKEOQGIKtiFiYW1@thelio>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/4] riscv: ELF affinity for asymmetric F+D systems
+To: Conor Dooley <conor@kernel.org>
+Cc: linux-riscv@lists.infradead.org, Palmer Dabbelt <palmer@dabbelt.com>,
+ =?UTF-8?B?UmFkaW0gS3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
+ Guodong Xu <guodong.xu@oss.qualcomm.com>, Andy Chiu <tchiu@tenstorrent.com>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>
+References: <20261201-asymmetric-fpu-rfc-0-af15b40d06de@openrv64.org>
+ <20261207-thing-override-b86f5450b23b@spud>
+Content-Language: en-US
+From: Ananth Jasty <ananth@openrv64.org>
+In-Reply-To: <20261207-thing-override-b86f5450b23b@spud>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_090226_543541_A0D705A3 
+X-CRM114-Status: GOOD (  11.73  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,55 +71,49 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 01:13:29AM -0800, Drew Fustini wrote:
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-> 
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-> 
-> are available in the Git repository at:
-> 
->   https://git.kernel.org/pub/scm/linux/kernel/git/fustini/linux.git tags/thead-clk-for-v7.5
-> 
-> for you to fetch changes up to 4f38d7bdaef4b1e2e0a6c69beab111fd2488b22e:
-> 
->   clk: thead: th1520-ap: add support for MISC subsys clocks (2026-11-27 13:30:04 -0800)
-> 
-> ----------------------------------------------------------------
-> T-HEAD clock changes for v7.5
-> 
-> Add the MISC subsystem clock controller of the TH1520 SoC:
-> - Add the thead,th1520-clk-misc compatible and its clock IDs to the
->   binding
-> - Add the USB clocks and the MMC/SD bus clocks to the th1520-ap driver
-> 
-> The binding change is shared with the T-HEAD device tree branch.
-> 
-> ----------------------------------------------------------------
-> Icenowy Zheng (2):
->       dt-bindings: clock: thead: add TH1520 MISC subsys clock controller
->       clk: thead: th1520-ap: add support for MISC subsys clocks
-> 
->  .../bindings/clock/thead,th1520-clk-ap.yaml        |  5 +-
->  drivers/clk/thead/clk-th1520-ap.c                  | 64 ++++++++++++++++++++++
->  include/dt-bindings/clock/thead,th1520-clk-ap.h    | 10 ++++
->  3 files changed, 77 insertions(+), 2 deletions(-)
-
-Pulled into clk-next
-
-Brian
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+Ck9uIDEyLzcvMjYgNTozNiBBTSwgQ29ub3IgRG9vbGV5IHdyb3RlOgo+IE9uIFdlZCwgRGVjIDAy
+LCAyMDI2IGF0IDExOjA2OjA2QU0gKzAwMDAsIEFuYW50aCBKYXN0eSB3cm90ZToKPj4gVGhpcyBS
+RkMgZW5hYmxlcyBoYXJkLWZsb2F0IHVzZXJzcGFjZSBvbiBtYWNoaW5lcyB3aGVyZSBvbmx5IGEg
+c3Vic2V0IG9mCj4+IENQVXMgaW1wbGVtZW50IEYrRC4gSXQga2VlcHMgdGhlIGZpcnN0IHBvbGlj
+eSBzbWFsbDogd2l0aCB0aGUgZXhwbGljaXQKPj4gYWxsb3dfbWlzbWF0Y2hlZF9mcHUgYm9vdCBv
+cHRpb24sIGEgc2luZ2xlLSBvciBkb3VibGUtZmxvYXQgZXhlY3V0YWJsZSBPUgo+PiBFTEYgaW50
+ZXJwcmV0ZXIgc2VsZWN0cyB0aGUgdXNhYmxlIEYrRCBDUFVzIGJlZm9yZSBlbnRlcmluZyB1c2Vy
+c3BhY2UuCj4+IEZvcmsgaW5oZXJpdHMgdGhlIHJlcXVpcmVtZW50OyBleGVjIHJlY29tcHV0ZXMg
+aXQuIEEgc29mdC1mbG9hdCBleGVjIGNhbgo+PiByZXN0b3JlIHRoZSBzYXZlZCB1c2VyIGFmZmlu
+aXR5LiBBIGZvcmJpZGRlbiBhZmZpbml0eSByZXF1ZXN0IGZhaWxzIHdpdGgKPj4gRUlOVkFMLiBR
+dWFkLWZsb2F0IGlzIHJlamVjdGVkIHdoaWxlIHRoaXMgcG9saWN5IGlzIGFjdGl2ZS4gVGhlIGxv
+bmdlci10ZXJtCj4+IGdvYWwgaW5jbHVkZXMgYXN5bW1ldHJpYyBSVlYgYW5kIG90aGVyIGV4dGVu
+c2lvbiBzdXBwb3J0Lgo+IEZXSVcsIG15IHZvdGUgb24gdGhpcyBpcyBhIG5vLiBJIGRvIG5vdCBi
+ZWxpZXZlIHRoYXQgdGhpcyBraW5kIG9mCj4gY29tcGxpY2F0aW9uLCBlc3BlY2lhbGx5IGZvciBw
+cmV0dHkgZnVuZGFtZW50YWwgZXh0ZW5zaW9ucywgaXMgd29ydGggdGhlCj4gY29zdCBvZiBtYWlu
+dGFpbmluZyBpdC4KCldlIGNvdWxkIHN5bnRoZXNpemUgdHdvIGlkZW50aWNhbCBjb3Jlcy4gVGhl
+IG1peGVkIEYrRCBjb25maWd1cmF0aW9uIGlzIApkZWxpYmVyYXRlLiBUaGUgdHdvLWNvcmUgRlBH
+QSBpcyBhIHByZS1zaWxpY29uIHByb3RvdHlwZSB3ZSB1c2UgdG8gCnZhbGlkYXRlIElTQSBhc3lt
+bWV0cnkgZm9yIGEgZGVzaWduIHdpdGggbWFueSwgbWl4ZWQsIHdpZGUgb3V0LW9mLW9yZGVyIApz
+Y2FsYXIgY29yZXMgYW5kIG5hcnJvd2VyIGNvcmVzIHdpdGggUlZWIGZvciB2ZWN0b3IgdGhyb3Vn
+aHB1dC4KCkkgc3RhcnRlZCB3aXRoIEYrRCBiZWNhdXNlIGl04oCZcyB0aGUgYXN5bW1ldHJ5IHdl
+IGNhbiBleGVyY2lzZSBvbiAKaGFyZHdhcmUgdG9kYXksIHdoaWxlIGtlZXBpbmcgdmVjdG9yIHN0
+YXRlIGFuZCBtaWdyYXRpb24gb3V0IG9mIHRoaXMgClJGQy4gSSB0YWtlIHlvdXIgcG9pbnQgdGhh
+dCB0aGUgbGFyZ2VyIGRlc2lnbiBhbG9uZSBkb2VzbuKAmXQganVzdGlmeSB0aGUgCm1haW50ZW5h
+bmNlIGNvc3Qgb2YgdGhlIEYrRCBwb2xpY3kuIFdvdWxkIGEgY29uY3JldGUgYXN5bW1ldHJpYyBS
+VlYgdXNlIApjYXNlIGJlIGEgYmV0dGVyIHN0YXJ0aW5nIHBvaW50IGZvciB0aGUgdXBzdHJlYW0g
+ZGlzY3Vzc2lvbj8KClRoYW5rcywKQW5hbnRoCgo+PiBUaGUgbW90aXZhdGlvbiBpcyB3b3JraW5n
+IHR3by1jb3JlIFhDN0s0ODBUIEZQR0EgaGFyZHdhcmU6IHR3byBPcGVuUlY2NCBjb3Jlcwo+PiBh
+dCAxNiBNSHosIHdpdGggRitEIG9ubHkgb24gQ1BVIDAuCj4gVGhpcyBzZWVtcyB0byBiZSBlc3Bl
+Y2lhbGx5IHRydWUgd2hlbiB0aGUgcHVycG9ydGVkIHVzZXIgb2YgaXQgaXMKPiBzb21ldGhpbmcg
+b24gYW4gRlBHQS4gSWYgeW91IGludGVuZCBydW5uaW5nIExpbnV4LCBhbmQgbmVlZCB0d28gY29y
+ZXMsCj4gd2h5IGNhbiB5b3Ugbm90IHN5bnRoZXNpc2Ugc29tZXRoaW5nIHRoYXQgd29ya3Mgb3V0
+IG9mIHRoZSBib3g/CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fXwpsaW51eC1yaXNjdiBtYWlsaW5nIGxpc3QKbGludXgtcmlzY3ZAbGlzdHMuaW5mcmFkZWFk
+Lm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJp
+c2N2Cg==
