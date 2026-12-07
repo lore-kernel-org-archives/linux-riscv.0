@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5404E60A2624
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A50606A68B
 	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 16:10:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=17l9iMCc;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leNqf0uB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zGw4JNOJ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hiyqTGmd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:Reply-To:List-Subscribe:List-Help:
@@ -14,70 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nCG5krR4E/AkTfwG15vtIRDYkeBEnIe44QE41t5wFx4=; b=17l9iMCcA+DPXegqNq/JwtMWXS
-	TpbtiicJSlIy6clPkJbapN2Kaub9xR4qwl3s1SG0oEr0cBUlTHye10TkvH/CQOJBexFVrEu+CvbfU
-	+o9O+1NVWZxXwE6WkTF8Dwou2hXxA2T9/6CgUV83l0ux3yGiIq31nHsu4DGVy48zaFq1PvBMVM3xE
-	2vxQAvIdzYm8htQxZyswQvpMGFs1FXL9Opq1KVtkYUrFs1fZSUtcVQpOcGrite+yqDk5ux92/kB0/
-	yxejzjW11ynYCP9L1kT5DYcNSwqQ8WlnVsPDWBc+PMn6YbjNJL6ZgPkpw0usOfnl29m2om4qoHe1+
-	xOvE6exg==;
+	bh=IyAqSrLP1H8Zlq+KBrx+uqqHZ1B+viWy8hyOr8CS5mE=; b=zGw4JNOJ/kbYX3KMPx93w5g8id
+	qltqLMtL7PRxOe9dee9j/ih965f0L/YDq5oV36UYGkwmlbhTPPUtNVs6ifvyU2wFOZwQjHG9Qtpwo
+	0asyYXSD6Dlqx5gC34xv46i+WWMTxWhbgF8jLK4E9qwLmc7/pmWG0T1BFOmPNMvm1zPGSmca8I6Yj
+	juuHt5HFh7diYPgP5b4H40dbRE5yinh/BRbox4nekC0N2rdJLERpOyqbPR6CIv1fctOeBxm9VnBiL
+	07HiUvob9RtDuwCOVOJdEmKtm8SvG3NP6WStjESHvVntU6bB5QZXIhnTkh/S9DAK/eE/YTxITl77X
+	O7t47wYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabIa-00000006MGi-1TNQ;
+	id 1xabIa-00000006MGY-0xKt;
 	Mon, 07 Dec 2026 16:10:44 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabIU-00000006MBC-1Wkx;
+	id 1xabIU-00000006MB8-1Bb9;
 	Mon, 07 Dec 2026 16:10:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 11E5441650;
-	Mon,  7 Dec 2026 16:10:38 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7CBF86228A;
+	Mon,  7 Dec 2026 16:10:37 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796659837;
-	b=Zr7k/R3S/CE0ORAkyTDNsTJQPoICJekoI9QjumdH9OpQerFuuusivJrOL84AoJ33RMQP
-	 xufJC49yiWClS/gQnq+51vWBLorUMRXJHLl5BudKyQVGCngK9+pM4FtZj7sjm+uwMSUXP
-	 cr8J8qLreUayw9GXmw6buunycQYG2gb8v+pFO3W9CV6IIvb8HlZu/VovmK33zzS1gLjuO
-	 KvtZq3UVWvACg6RPM115K0etf7cOdm0UB67+R6YzJzohZqSvlabb/rhpNZtHHLtCVJmML
-	 hcCAN9xA2t+s8tX5No8FoJ6NxiolgXXyNPFLCviJWhPk03qbGPnja3bPPto0MQtnORQ==
+	b=mi3wr3qb/d3sjzXdfdT8wcqoa+10DBNmmt9x62bxppDpkHEwlacDRM8qixvizrQqzKXk
+	 mTVOlG0p++YO3U85nlrpkk4wF7uuK+bney11WGpL6mcq8sDbxc2fI8GfbBRqAXZDAY71O
+	 Bx7BGprzdY3AeznWn9R+3FIF9i4Q77zlqndCRm1ySNIA0x7KEl+EJ4NHzK6RZG6+JGS3x
+	 HhqGaJFYjqkYlZLuDl66AI9s6jARR/NCSj1PuXkeiBO/F52Hl7LS0nSx3OoUaVLcq4tIj
+	 oDGtWC54TVHQqvapQN1ylS8uuGyaa72Iz2iBZSGTd8D4pC9DzPj/d3H/F+VMkkwxaUg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796659837;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jZYoVDNhZkfrP1dRp3HtE3VjLWPRgX8xCrF1D93xiOA=;
-	b=kAM063kDZJrp2BSVgGWVLDoss5zcTKnh8ddpCvUKD6rXXHSFC7oFVe6se/5OMJovIcoV
-	 pEmMNvcZd1tWNxZE2Vxzg4PF2HnK/eMWVMewxXT/lfaAEs7DuCmCxK5CJ4DC2P2+AgNxR
-	 RHKopHcKIeGvMcEPuyFRB6m5nubPkA3Okif8lYHDwLB1qNaVQlWrUrjSW6pXTFFzlvC5H
-	 ZAAc8UoXUSp88jmLumniyNkxICTrp+TSc1iUZsUFgpAQioLzpalStc6DF/Ofc7JTOJSeU
-	 TmVipXukLYmurUKQv5ixfqLJrfodMzAjizdkzJq/V6hOQKYQaLSJzHaGHCRE3bw6FHg==
+	bh=geZRq/pMCmDnLHpZQlTN9daFMMsFV9SN6ykeMeTzHmk=;
+	b=KYBrWjdSNYogjfRdtPZ0HsGq5xdyGgNxVpK3/3ovgT6TSBsM4q1Kf8+RCHpdhuQoogHp
+	 ft8eQZH4FIf+W7q/hmE4WuVEbOMC5SlGIj7M/D7xxxYbPgaXjBujiSX1Wi+QJkwfb/WAe
+	 ewtdYTY65fanj+iV//D5v3Bf6/pmv239StidQy1av/Vlvv02FBVdQBzJpXrTa2FJsJ9Nj
+	 z9jd3ioNb6YodhcRw5pxfh/SCEcdU2EORjU8ei6BvwQr98LiGhZKbcZij+zssj1XfqQ0L
+	 cM8EXb4okNOjqTtji8I8fGGmsUrJmYHsK2Ax+mqb9LetrpDyuYVlKzveuu752rSdPpg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BA4A31F00A13;
+	by smtp.kernel.org (Postfix) with ESMTPS id E1F081F00936;
 	Mon,  7 Dec 2026 16:10:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796659837;
-	bh=jZYoVDNhZkfrP1dRp3HtE3VjLWPRgX8xCrF1D93xiOA=;
+	bh=geZRq/pMCmDnLHpZQlTN9daFMMsFV9SN6ykeMeTzHmk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=leNqf0uBnqKKEHZGNl0T1Yfba3wIsDwb5uDNAxTiXy2qe+vHcTg4of4vA7A+GxoDu
-	 N1xcVhxlWvebhh6UJwXaTBz1tzpYZbCiUF0uChyjLsS3+HAl9Hh+TuWz3hDkKIFZIS
-	 uhL0COO4J55nDtHHTC9a6nSQGsrcCn1aJanu/jbFP4y6Dv4bD/Ue6YDDwsnJpyo1GV
-	 eTfNc1e+ZO2XBc4V11kA0T0C5YaGW6NZ/ePfzPsMSTNm2dQCmumB2VAwYC0mYYYfA/
-	 5J0uLER8IR/X9WdGMmCtRG+HysMacqJDeGvje8rXUFHWjb+DC9OygLiLBtLveEMa7i
-	 dBIj/xcjqgGYg==
+	b=hiyqTGmdoOWc0Z266ZyIfSkGu4RYxf5f/V8VJMJhHASAIC+Zcms15F5Z+wwrO86Jg
+	 MIU2hmRXyRf0LAfv7G8cfXGmZFhww8ukqKAjKIjrVfMcYfdpgs60HCaM90mPF8szJw
+	 1TphBwz3sdY4Vsx/o8BU+czlQz5v779g2qIQ2D1R5nmPTOY9Mox+nL10C9mODSLwz3
+	 dKX7lkGE/+3XTy/KcMousP+3IeSSbDmxQkKLTP7iLY5evkKk4kfwD0L/3aTpFgMBwp
+	 C/mgf4hA04Fr9jG3Tc4VEBj9ngptv4oitM3yO+yP+r/g4kDhK/sCXjj5eH6M26cYPW
+	 zcfxkiZEEh9UA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4727650DF5;
+	by lkml.kernel.org (Postfix) with ESMTP id 711D350DF9;
 	Mon,  7 Dec 2026 16:10:34 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Tue, 08 Dec 2026 00:09:41 +0800
-Subject: [PATCH v2 02/17] dt-bindings: riscv: cpus: add the XuanTie C907
+Date: Tue, 08 Dec 2026 00:09:42 +0800
+Subject: [PATCH v2 03/17] dt-bindings: interrupt-controller: add the
+ Allwinner V861 PLIC
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261208-v861-v2-2-5f227d05c20a@iscas.ac.cn>
+Message-Id: <20261208-v861-v2-3-5f227d05c20a@iscas.ac.cn>
 References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
 In-Reply-To: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -96,11 +97,11 @@ To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
  Alexandre Belloni <alexandre.belloni@bootlin.com>, 
  Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659831; l=1083;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659831; l=1105;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=BeO9z/B+zySx/0PdmT83iwEr8LZMMRDnJGasMwmS0SU=;
- b=dWwVFAWDVxRza4z+Z2eUE5+oPY4ExFHHEiPixVpCKYtQJYIZuBt7I4deZ/0Vu2fNeAUGbOsbU
- tWakw/c4J3VC5SMUs6/rb2QGKVF8nRNYj2shH3YE0lHb5+BdHeRFRmr
+ bh=knpYuBDRaXafVNrs09VECi+6SXG76j5pgfEJ9qWledY=;
+ b=FQ3cGFx73cCvtXfGjqLNNYWopqSDLxVpRtpsmvuqC3vYCrfLoo8sa2+V5t9i7sL1jFDUjpR5x
+ L/aBR1uGFEPBkOiIx2c4ZpLsZTvAfOzRS0WOq4JytlfVhrSYbVN1bj1
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -129,33 +130,29 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Han Gao <gaohan@iscas.ac.cn>
 
-Add the XuanTie C907, used in the Allwinner V861.
-
-XuanTie is a brand of C-SKY Microsystems [1]. The C907 reports the C-SKY
-JEP106 ID 0x5b7 [2] in mvendorid. Use the csky prefix rather than thead.
-
-[1] https://www.xrvm.com/declaration
-[2] https://www.jedec.org/standards-documents/docs/jep-106ab
+Add the allwinner,sun252i-v861-plic compatible. Like the D1, the V861
+uses the XuanTie C900 PLIC. Use thead,c900-plic as the fallback. OpenSBI
+and Linux match it.
 
 Reviewed-by: GUO Ren (XuanTie) <guoren@kernel.org>
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- Documentation/devicetree/bindings/riscv/cpus.yaml | 1 +
+ .../devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml      | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/riscv/cpus.yaml b/Documentation/devicetree/bindings/riscv/cpus.yaml
-index 0da219ae6769..bdb119ab8ee0 100644
---- a/Documentation/devicetree/bindings/riscv/cpus.yaml
-+++ b/Documentation/devicetree/bindings/riscv/cpus.yaml
-@@ -48,6 +48,7 @@ properties:
-               - amd,mbv64
-               - andestech,ax45mp
-               - canaan,k210
-+              - csky,c907
-               - nuclei,ux900
-               - sifive,bullet0
-               - sifive,e5
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml b/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml
+index cde4bb691897..6178fea9bbdc 100644
+--- a/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml
++++ b/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml
+@@ -72,6 +72,7 @@ properties:
+       - items:
+           - enum:
+               - allwinner,sun20i-d1-plic
++              - allwinner,sun252i-v861-plic
+               - canaan,k230-plic
+               - sophgo,cv1800b-plic
+               - sophgo,cv1812h-plic
 
 -- 
 2.55.0
