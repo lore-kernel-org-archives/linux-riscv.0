@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0942606A31F
-	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 09:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011D5606A321
+	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 09:10:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M3dCn3Sq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=RGhVPt/6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=urb8acF1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OylZE72B;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=XqnRwbE+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,63 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GRAlTN8kjTvD8Y5F5wPPuNMelnD0eMaqyK8bMaRP7Y0=; b=M3dCn3SqEKa9cXe6zonGLrrzvs
-	7IApQNTESK+v6MQDNsh3ulpw+aaYfcQ1jQigto47i4LB1kKGdVK8fZTKJzDJB5DsZAt0dRFBxTipV
-	j6IfGNOZZtIDINVD27IeJhd+8J/4UpCXuhCPc0LB2pFkMT8h8446ywYDIMSY8WLogsPURA5C7qDvY
-	JCdopiKIErfR77pqoRQTjUrIqHf7tETF/7YLsC8Vyt7daQ7g44HrpPcDJftjkeTEIsJn/cD1xr29Y
-	Y7J0e2YPXTrhuXn5a92cwFjDcnaQCVoC1rjVLlMZD+QNuNQCZpffB81+yAc0rqeeeQ31zH0ljR7fU
-	RRI0hxzg==;
+	bh=5CJb+HRh97M5SrlHzFJpNB0pU+PTNjLKIRFdLhgsyEI=; b=OylZE72BHL+l1rMzPAkqdt2U1a
+	5EoXluU51F1fIIhjyAxkV/FHhQgdZ4S9akGbXprIeotISeBIo1CFNAvfHv0WmLRI8EaH4mCKQfAYn
+	zvaPfOsBDE3IN2WSyQDHQIGdxHTpeyr4nEI7F0LzjLzJwYDrSgvNqINqnugLOhhmi3w3a7fR35av6
+	Yr1GPavY2Qjt1SMeDbEugcVbI72H0o9nAq9waYhJ54yvE7Xcu42lnJp5l68xLVEqPEwtenHEhWpWW
+	JVYOKiCwPsQeZXuKMEMduuzNXhfbG0kbbX69cFLMx+10IEoFUMBSKTjT6/Z/hUfm0UpuPKlbEM8GK
+	61ogyDfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUjJ-000000052je-3V5l;
+	id 1xaUjJ-000000052ji-3uZi;
 	Mon, 07 Dec 2026 09:09:53 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+Received: from mx07-00376f01.pphosted.com ([185.132.180.163])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUjH-000000052iX-2LFn
-	for linux-riscv@bombadil.infradead.org;
-	Mon, 07 Dec 2026 09:09:51 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=CC:To:In-Reply-To:References:
-	Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=ce5JvCWjxkbLgLwIua+N1v3pyOdandUPeaQMGVLon3o=; b=RGhVPt/644c6ES6is7L0LKd3Z5
-	evzZY65kM8ppOqIW1Qlr/dr7b6s0SZU1/DPlykqdhckA748MPjUO97hQd3vbHJqQGcQMY31WHXoNb
-	2bampE9lJ1TzkS1qKbldHT2DWP3WzbsEklG8hgRUa6Yp3vBL3nXRVfTXwc48EW1Oh21OQIYSVvXj+
-	LT+3T2ECBlh3SDfYWqlXkbHWNpNW6DdRLfefD8LLrAGHzcP3evvIybmb4NiqYU/SKQFb1etL0f8Ps
-	GpnIt5By4Mt+KVzx2mDSVbYO8sEipeBYvJgqWjwk/16mGjG8fdPE52TkC65jjeEUjXvSG0kwuRrLX
-	OHK4mD7Q==;
-Received: from mx08-00376f01.pphosted.com ([91.207.212.86])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUjE-0000000GBwn-0rsD
+	id 1xaUjG-000000052iD-2Ss0
 	for linux-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 09:09:50 +0000
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B76MFtq3953204;
-	Mon, 7 Dec 2026 09:09:22 GMT
+	Mon, 07 Dec 2026 09:09:52 +0000
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B76nCxu4107841;
+	Mon, 7 Dec 2026 09:09:24 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=c
-	e5JvCWjxkbLgLwIua+N1v3pyOdandUPeaQMGVLon3o=; b=urb8acF1Ynv/U+o1Y
-	aj6jQYtaYtpsi87vz/ekhdFRw4teLwkRLnDojCgWehXg6/H+uzgn1dhUNUHJT7d6
-	lxhFuN3WltmhKY/e8HmBtMsJ2xtRFHJHxjjkNa10iagjF4JEsyL/p1E0qznFFU5C
-	vqLk/pNwk+mnsWlgYZSJqoTOs+3OQRKbfrPmNNTB6jlUWZZ+dQth/eYtiH9U1Hlm
-	rgn3bemAwlUHa+t0+LqMQpT9Hr9LvV+0yENQjlfciCk2Py9pnozCNB8V6kdggxjf
-	kca0vdJhasya8ph/7UsAfYX1ymYcv2ziuUniGNKkiQkGd1IY6U3QPheo7PaHGT4l
-	hjveA==
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=O
+	I0h/+gYMKM6RjeLwuT08IVLPbQwYj0mzf3b1QPY+aM=; b=XqnRwbE+plKQG28Sf
+	ugbPQnVrRDnHQM2rFCRh3Iv6v8mkgwRlUrNZix7ApEQ6F903PaDnMTg2jrYGcsiC
+	oKnH7+AN08dt3bYOAZsj14M2LUPb4Xm6pD1FryAaGTYIAPCArUa54uwSup2Qqm2W
+	85/xIAiViUL37vd9ETj1Wkr9LrQNfyR1qfwQnzUZ4QWymUkl/C3SuYKqf0I7lvRi
+	gv9AatyXi5Ew7CIAt7mNeZFkyg3KCFpd5N7b9oA8KZ0PK6SngY5fnLHLqnMKhg7d
+	ZTe9G2xztkUh0WzaikEhl2AT9pShJe9IlpG2gizS5rWbav4rf9luKgcQ4BKcX3F7
+	y/EGg==
 Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jc9rsh79v-1
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jcbjy1c1w-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Mon, 07 Dec 2026 09:09:22 +0000 (GMT)
+	Mon, 07 Dec 2026 09:09:24 +0000 (GMT)
 Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
  (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 09:09:19 +0000
+ 2026 09:09:21 +0000
 From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Mon, 7 Dec 2026 11:09:01 +0200
-Subject: [PATCH v4 1/6] drm/imagination: Remove get_fw_obj_gpu_addr()
+Date: Mon, 7 Dec 2026 11:09:02 +0200
+Subject: [PATCH v4 2/6] drm/imagination: Fix size of FW header members
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID: <20261207-b4-commonize-fw-segment-loading-v4-1-54f2b4e114f2@imgtec.com>
+Message-ID: <20261207-b4-commonize-fw-segment-loading-v4-2-54f2b4e114f2@imgtec.com>
 References: <20261207-b4-commonize-fw-segment-loading-v4-0-54f2b4e114f2@imgtec.com>
 In-Reply-To: <20261207-b4-commonize-fw-segment-loading-v4-0-54f2b4e114f2@imgtec.com>
 To: Alessio Belle <alessio.belle@imgtec.com>,
@@ -96,36 +80,36 @@ CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
 	<alexandru.dadu@imgtec.com>,
         Matt Coster <opensource@mtcoster.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796634557; l=1492;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796634557; l=1603;
  i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=8iH000nnA3gLzcQQjDaJ6UCxN6ehPOwjRAQyE4EjKEM=;
- b=p2d95AK44Kqk3AiZOgeJ3XthP7HcQXoabx5NYkO2HjNK9DjzOI62QId9rXGlv3eJL9iwJZRiR
- UyEFEXix71bAWYFtb6qXLv4o4ijuybdUBot2tHSqhJFc4f1qnYBt0Xw
+ bh=McPhJYMWaHSNYBY30ESGT/FXzprTV34a550dgvqJYr8=;
+ b=SiTzP4+Y+zV5fM5JlUq0yJE9+CPbQH7nfmOwmhUNzybIyIolx3qlTzhm7k686Pm59LJkha94m
+ zBQYlDiwxNTBia0smta6YQRC5rG602kkwDebztR3XwlL/DDUzPnWaLu
 X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
  pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-GUID: rYthXvj1SbTLsNK7oOTfpjyd3TVvhs-i
-X-Proofpoint-ORIG-GUID: rYthXvj1SbTLsNK7oOTfpjyd3TVvhs-i
-X-Authority-Analysis: v=2.4 cv=HN5WhYtv c=1 sm=1 tr=0 ts=6b1677c2 cx=c_pps
+X-Proofpoint-GUID: Gr8cw8Swfbs43R7KMtw4V-qjhA9T_P9r
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfX6hkTBWd9vVpH
+ gVZbcIvyczUan2K+EFV1HTghjbnrk9+aQlUGMcPA2kNg6c+yVTXWs9X/SvGLtbr5LPY5dOmbPsJ
+ OIVNzsKrKCavWJA2x0xCoC+WHk9wmhWUHtdv+hVuxSA/VBdlnutsOpUI9YmSkuwv0jRQN+5anSv
+ JuNMAo8KCkGVYr3NxZ55c5qmfSppRU1XWzw6MgoALBF+HggRZYg29yA9o6mW7ubt2Vi59ANWn17
+ OJbLQb0gkeA+BOuXlRZ9D+v6uchmbbzcgdjdWhd7QBVztSoRA80J0NRnsah9rLCP7CNHFy0FNfC
+ yPr1XN2oFm0tRBW73NBAfhto9CpFr+EtDFl0EjRkCaANIEFueELYw73gc+ZabYIUaBJV/zgbPYB
+ 3ZOoNMryp4l9yQiS5G8MI8cfwln2maZwEB89xV7JFTE0yo4/tTh/vjINrzsnYDYndeliWF3FteE
+ PTUD9/1ely6OkR1gSJQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfX71be52mZZIKd
+ yMV0r+epqcBO/OhxM4VOawrqL43D+Vr6YUNmoHx897X26WEOuyxXMuxpUZ2P9bAeow+R5wAEZKJ
+ fTbfwZgKAshEiXzoLCdsqmqcHULyP88=
+X-Proofpoint-ORIG-GUID: Gr8cw8Swfbs43R7KMtw4V-qjhA9T_P9r
+X-Authority-Analysis: v=2.4 cv=GpfXaU1C c=1 sm=1 tr=0 ts=6b1677c4 cx=c_pps
  a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
  a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=IP9JAmHCEJnWvg-4tKgA:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=r_1tXGB3AAAA:8 a=HpawAPe0L0PUYI7duUAA:9 a=QEXdDO2ut3YA:10
  a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfXygMblvm4Nuxs
- 0n4mZD6eMMLkRIhg/oYdWfpE56Pj4i5sYO6plguhLDI+b+niAdwEm1lQ4YkgsjCes/iCV5O2mXV
- DiSyLELb76QswZsJrXeQOzH0uLxqli4s6FUyPHNiqD7ByeLoYf9WlPezlMK/0bie4TZqUnZlsXP
- UHa+nZC58BTQZVG50SWzimozaLqP0HjpPxGsWZ1D9jljyrZA19RKh4ey++77km11LX5rbZMt7cG
- VcDH2T1PNuLRZgJAwl7Au1V7sbtvW8kxUzVLX70yqNhwqAr0kQuFG11/m6n4/xWBTsiGuu0hfVP
- RNF5m+he/btu5cLL46ZJ//iL4PNVuwzN3mCYzs4bwZl6866XOQQ3/hYkjl02AQ7xGwgJ6cwRffu
- exoCLtfvpx5SSX1DrrgMvo4JnTYB/PtUXvmwYxnbDg6oDp7nGCo9pD2CxRjd7kR+3VrypVjInJh
- 1jW6JQwmAM/Q4/rGlZA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfX/n3V4QTZXJvm
- s4cgEOsh/oWzLd487CPJ02anmsOCpnr5wO43VkW5cclywf4hFch1sOdK8x1n4Ct+CDpkOcGSNEC
- wyD6n4GWPBsQ7+tW1Fd8Capt3hu2YmA=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_090948_588301_4E58CD4E 
-X-CRM114-Status: GOOD (  11.17  )
-X-Spam-Score: -0.9 (/)
+X-CRM114-CacheID: sfid-20261207_010950_939169_AF7D7BD4 
+X-CRM114-Status: GOOD (  11.62  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -145,44 +129,55 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matt Coster <matt.coster@imgtec.com>
-
-This is just a duplicate of pvr_fw_obj_get_gpu_addr(); use that instead.
+Don't use enum types directly in the FW header structures, since these are
+not guaranteed to be the required 32-bits.
 
 Signed-off-by: Matt Coster <matt.coster@imgtec.com>
 Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
 ---
- drivers/gpu/drm/imagination/pvr_fw_meta.c | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+ drivers/gpu/drm/imagination/pvr_fw_info.h | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 38a91dcb66cb..74a0e4d255c3 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -357,14 +357,6 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
- 	*boot_conf_ptr = boot_conf;
- }
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_info.h b/drivers/gpu/drm/imagination/pvr_fw_info.h
+index c3639440610e..10c5abc840f8 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_info.h
++++ b/drivers/gpu/drm/imagination/pvr_fw_info.h
+@@ -17,6 +17,12 @@
+ /* Maximum number of entries in firmware layout table. */
+ #define PVR_FW_INFO_MAX_NUM_ENTRIES 8
  
--static u64 get_fw_obj_gpu_addr(struct pvr_fw_object *fw_obj)
--{
--	struct pvr_device *pvr_dev = to_pvr_device(gem_from_pvr_gem(fw_obj->gem)->dev);
--	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
--
--	return fw_obj->fw_addr_offset + fw_dev->fw_heap_info.gpu_addr;
--}
--
- static void
- configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- {
-@@ -384,7 +376,7 @@ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- 		 */
- 		if (layout_entries[i].type == FW_DATA) {
- 			u32 seg_id = ROGUE_FW_SEGMMU_DATA_ID;
--			u64 seg_out_addr = get_fw_obj_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
-+			u64 seg_out_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
- 
- 			seg_out_addr += layout_entries[i].alloc_offset;
- 			seg_out_addr |= seg_out_addr_top;
++#define PVR_GPU_ID_FORMAT "%u.%u.%u.%u"
++#define PVR_GPU_ID_ARG_B 48
++#define PVR_GPU_ID_ARG_V 32
++#define PVR_GPU_ID_ARG_N 16
++#define PVR_GPU_ID_ARG_C 0
++
+ enum pvr_fw_section_id {
+ 	META_CODE = 0,
+ 	META_PRIVATE_DATA,
+@@ -104,10 +110,18 @@ struct pvr_fw_info_header {
+  *                              section of the firmware image
+  */
+ struct pvr_fw_layout_entry {
+-	/** @id: Section ID. */
+-	enum pvr_fw_section_id id;
+-	/** @type: Section type. */
+-	enum pvr_fw_section_type type;
++	/**
++	 * @id: Section ID.
++	 *
++	 * Values are given by enum pvr_fw_section_id.
++	 */
++	u32 id;
++	/**
++	 * @type: Section type.
++	 *
++	 * Values are given by enum pvr_fw_section_type.
++	 */
++	u32 type;
+ 	/** @base_addr: Base address of section in FW address space. */
+ 	u32 base_addr;
+ 	/** @max_size: Maximum size of section, in bytes. */
 
 -- 
 2.43.0
