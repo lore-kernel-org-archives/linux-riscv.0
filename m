@@ -2,108 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377B1606A333
-	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 21:27:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80720606A688
+	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 21:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yfoJDiEe;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=B9N8J1uL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C6baG0jD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EgJaHczk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F89mGKy1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
-	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=hZGjSSihl0Rs455mSuTd4CvaZyvuSFRhs+MECEiHrgI=; b=yfoJDiEeXDMJWmD5StmXD1Vf6o
-	VteDhQ6dJqUeulXpLYI6lCWraZ9kYvyfiMFuw3Mw2q0Fzv9GtKR+miz6Or+RtEciDNqj6UPFTwUyy
-	wrMEscevz1BGFzMgIkbGompl6VDvekCh4OloS4Kx94FJFyMIExbTbkL4RgoRXFr8hPy+zEr8YRQNY
-	bOd/pYSK24Zb3hMrUKlz5QOsWAweO8u+1QeTGtG7FYT8F3PAXAOvioQhyRSeZfCse095BozAjN09F
-	E8WR34jO11nnbYR1uBLTllRgM1FvhWffV9G0Ql68uh0rBaAxhp9MjUoharUb2uEhw62goFzkxDXWq
-	/VOpyehg==;
+	Mime-Version:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Unsubscribe-Post:List-Owner;
+	bh=FOR3AdnuWgo6oBH0LVZY6uf51gevrcxShxwQ9kDJQs0=; b=EgJaHczkhv0mxOZLh91INCPju3
+	CXxeaAq1Q+1KDdh4xiKEm3mSRiKqdINcKJL1r+wCyujH8X9wR5vPptbd/USGKsA92042HnLyOqQB2
+	P1aZ8890heE35TKY8D4tHJY4h6KUijal9OMZqra+VTgXHQn7Ihc3+7uTNwSLvFcwUuRFqO+j1IHkT
+	O7tPonukPN2ZFkbh8IuXOOpb6queaTxndPvcJiD0AI3bBtjm0SCIp0dFMLvWhy8sfIbp5kfZMEqkx
+	4HV6BNmDWylrh6RsVx75qoROhR5jklYfiRG8Jpblvw+ncnwU8khfoT04i0AMP6SAz9RiUjYas2id9
+	9E//z3Qw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagEz-00000007QWa-1vX7;
-	Mon, 07 Dec 2026 21:27:21 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xagG5-00000007RND-0EVi;
+	Mon, 07 Dec 2026 21:28:29 +0000
+Received: from mail-pf1-x447.google.com ([2607:f8b0:4864:20::447])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagEy-00000007QSg-0lHN
-	for linux-riscv@bombadil.infradead.org;
-	Mon, 07 Dec 2026 21:27:20 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Type:Cc:To:From:Subject:
-	Message-ID:References:Mime-Version:In-Reply-To:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=; b=B9N8J1uLKk5s/GqIS6giWOTxwc
-	fP4lCHAqAif/6OR+7dZXorHKyXuWDyamkKEWhWqfma78ezOvumIT1Jv2IfXPN9+sECFIpiryNHBht
-	cPDuLrbbvXLA0oeRAv6SW4/Hlgh6Et1v/kMjNoYZz2mIy8KUIeAUEmKLclhL6tKYi0EKKIqdxFHkb
-	kRpLqh1Pl6xhcH1p8u1LZWp6ARt1Ao4KmKiWW4dRh55XWM3bznmbOaCvZWiHRhSvpvVz1l6JLsAOj
-	Xpv+lDK5XRFcqh2/+w4a8p9rzzW7E21xcdcFG3ulvF+r31fe+aWEZMISYo9HuSocpA9rJ3SWVZacj
-	ytoz6+KA==;
-Received: from mail-dy1-x1345.google.com ([2607:f8b0:4864:20::1345])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagEe-0000000GqpB-2OlT
+	id 1xagG0-00000007RJh-2AXo
 	for linux-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 21:27:16 +0000
-Received: by mail-dy1-x1345.google.com with SMTP id 5a478bee46e88-386c3309469so224254eec.0
-        for <linux-riscv@lists.infradead.org>; Mon, 07 Dec 2026 13:26:59 -0800 (PST)
+	Mon, 07 Dec 2026 21:28:28 +0000
+Received: by mail-pf1-x447.google.com with SMTP id d2e1a72fcca58-8e119cacab1so1204542b3a.0
+        for <linux-riscv@lists.infradead.org>; Mon, 07 Dec 2026 13:28:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796678818; x=1797283618; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=;
-        b=C6baG0jD1zjgzs9JcZSD3Xe6aBjyt5jXz62WRQVqpj+ic07F35SZbyWOHfkNYfzB9n
-         kObEvXWtGJu4Rj/AbEdc/MvAV0dxoig/ebpSbwdF9zfACbieiNie0jSJ8lbK8Y9VGHpg
-         yJ8cJPDzcFtmKcDYnKT0kFFyfezNh4GKsi0hIkhlBAJi9HFSpgKc2EpvRDW0na13fxKQ
-         IUe1s2tjf7J8j0DkahsNvEuRe3Atz45C4iYO9BgaOJZpbYPpnhKHvkhBFbPn5subLK5L
-         hnyflczeOQ2kUNiSoKGCS7BHOqnBVd6lPSnaYwMqqRRhoZF/z95gVo9Nqvp8X8ii+0Rb
-         tduQ==
+        d=google.com; s=20260707; t=1796678903; x=1797283703; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZzwDD7+R6ZlkrCI0XA4BaTW4DAAiGJyQA4gvy1QH4CA=;
+        b=F89mGKy1qrLDzpnhQG6oxS31W/Sot9A+S8zAGt9Zaa0XCPteob+kLvTAiMv4hsa1bp
+         qJnEm2RgEPXnGcBlybZP1DK0luCVQVoEKwqztL7qffeE/H8ZkusxajrEXklIywa9yA2T
+         x/m75b5Y9HKf9lEKjQaGA7bQTkLT9oKwy0kdYqel5slEoAgv4o4Ozge3Jq2UQ/jIfjkP
+         VwUc0xlCOiNl4dsaJO4aNzZUc2R2fZAgSPUFBPIk83+LIXLfXRDbwaH7/5P8M3ngA3T4
+         EEA1CFKD31fu9xaxPDBfoRyKEwzxSPEqFpONmffx00lEiRQFrCwZjjSzLjIsJKyWwKML
+         pJug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796678818; x=1797283618;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=;
-        b=JSx7FRne5yZwLL3uGgyMY3xFwZfhiJMNQqTqr7tgYIObs+Um8u+wQ+6GLvWLqs20sh
-         KXPtnwt3x2SfHh292cHsWmhIyFlLfnU5M9MFnoJc74ff2FlnY0ohAALrXHDG01db6Pp4
-         JVqRlmphKoPYF13ukXxRAUMvPz0Uux+TjnzeRqrJdENYOlhSZdw1utajBcq63ejvVUEj
-         K7PEllyS+mNcUmcOJE4r9udRS7jgX0wO60LDEcDOgLExoj4s7XfGrOfXqr/EgZ8obZfM
-         rf9lZ7vAryxr1AjKCTYTIHW6mIGWkM0m+Xeyn5OZMaNGJzxWVDeYB07aWlMC9lEz31X4
-         4maA==
-X-Forwarded-Encrypted: i=1; AL+hErGH2vaPJaGG6ztHkbkVPhAnW7Wum4WdGlxv5mp+mJDHcI5skPaJ1RFxCt7GxD16eOpyEHSL7+I7xYofCA==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+ru6/4Fne+zJCFHtUlDpsEO6Rc8FI6WSn1Z63RTiaJ50UWiJWU
-	xOOMYF3iWRDx+/ki9dW1qp7AQcBZZmCrVDphBZJLJHfyV05DLS85uTaix9QzTxFgnbBTgsBImjm
-	m+D6ylNZuyw==
-X-Received: from dlgj7-n2.prod.google.com ([2002:a05:7023:e47:20b0:1b5:b49b:ce13])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:438d:b0:1b5:c1c7:6a48
- with SMTP id a92af1059eb24-1b5d72399b2mr18509327c88.26.1796678817601; Mon, 07
- Dec 2026 13:26:57 -0800 (PST)
-Date: Mon,  7 Dec 2026 13:26:25 -0800
-In-Reply-To: <20261207212625.1532012-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796678903; x=1797283703;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZzwDD7+R6ZlkrCI0XA4BaTW4DAAiGJyQA4gvy1QH4CA=;
+        b=ZgSxqg2neNU8bvLy7G8ffszjdhNmD/j50IvCqZ79HNYt6X2B1VojqSS0p7TiK/KVmY
+         HakKYiueqnijaRnbF9m9WzH9q+Tmhqs3gPzRXqEwIH5qEbMtd2kDCg6x1Zt6Sw/dJ3HN
+         Hl2SULwD/Qr1ykPbtGEBEla+DbCceqPj303VEDo1Jecn7VgxHFjXctr5BeqX0mBngmbj
+         jmV7obij5y4eE8+Di8gR8T3BiL7XCJapG7dLAwlhrPZNjv59SwOeazpJ8MM+zIb7bxAc
+         Gdd6ooIWJZwK+p2HPsBl8pZM9ZxvpOk0AQDZbVZZqF9etH7lgMXxLW+9mboCMropCH7t
+         /ySA==
+X-Forwarded-Encrypted: i=1; AL+hErGSZK3LKXweZoAXQZ8T2XM+uko7IkZXD1LGao4tKtLgUF4GoDBc8ilmrnLOLFIEbWsOR8xqvQxO4T5oUQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uG23KOen6vdZCia26f/WwECggMhmYTqhtjn9hUgUFHLgu1TeWuu
+	7bCDslTtIJdpyWEG7NZoOChxUtZifL+Q77GhHy8/QhVY2X1cs9vTwQY7oWPSwpUQ0/gachnfNmG
+	cr2FzMImb1w==
+X-Received: from pjblb2.prod.google.com ([2002:a17:90b:4a42:b0:3ab:d09d:a37a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3d90:b0:3b4:1926:9e9c
+ with SMTP id 98e67ed59e1d1-3b5e06370damr9927196a91.30.1796678903010; Mon, 07
+ Dec 2026 13:28:23 -0800 (PST)
+Date: Mon,  7 Dec 2026 13:28:07 -0800
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261207212625.1532012-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207212625.1532012-9-irogers@google.com>
-Subject: [RFC PATCH v3 8/8] MAINTAINERS: Add Minimal DWARF CFI stack unwinding entry
+Message-ID: <20261207212817.1541814-1-irogers@google.com>
+Subject: [RFC PATCH 0/9] tools/unwind: Add standalone libLLVM unwind verifier (verify_unwind)
 From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
-	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
-	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
-	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, shuah@kernel.org, 
-	linux-kselftest@vger.kernel.org, acme@kernel.org, namhyung@kernel.org, 
-	linux-perf-users@vger.kernel.org, jremus@linux.ibm.com, 
-	indu.bhagat@oracle.com, wnliu@google.com, dylanbhatch@google.com, 
-	Ian Rogers <irogers@google.com>
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org
+Cc: peterz@infradead.org, jpoimboe@kernel.org, rostedt@goodmis.org, 
+	mingo@redhat.com, acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com, 
+	alexander.shishkin@linux.intel.com, jolsa@kernel.org, adrian.hunter@intel.com, 
+	james.clark@linaro.org, nathan@kernel.org, ndesaulniers@google.com, 
+	morbo@google.com, justinstitt@google.com, llvm@lists.linux.dev, 
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	linux-riscv@lists.infradead.org, jremus@linux.ibm.com, wnliu@google.com, 
+	dylanbhatch@google.com, Ian Rogers <irogers@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_212701_309286_2C761B02 
-X-CRM114-Status: UNSURE (   9.20  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -7.6 (-------)
+X-CRM114-CacheID: sfid-20261207_132824_571073_88FB22D9 
+X-CRM114-Status: GOOD (  11.39  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,59 +95,171 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a MAINTAINERS entry for Minimal DWARF CFI stack unwinding covering
-the core .eh_frame / .eh_frame_hdr bytecode interpreter and KUnit tests,
-the user-space PT_GNU_EH_FRAME VMA unwinder, and the deferred user-space
-CFI kselftest.
+Overview
+========
 
-Also add arch/*/include/asm/unwind_user*.h to USERSPACE STACK UNWINDING
-so architectural unwind_user headers on x86, arm64, riscv, and future
-ports are routed to the user-space unwinding maintainers.
+This companion RFC series (stacked on the Minimal DWARF CFI user-space
+unwinding v3 series) adds an optional standalone host static unwind
+table verifier under tools/unwind/ (verify_unwind), built via
+`make -C tools/unwind` or `make -C tools unwind` when libLLVM 21+
+development files are detected via tools/build/Makefile.feature (and
+gracefully skipped otherwise).
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+In RFC v2 of the Minimal DWARF CFI series, this tool was included as
+tools/unwind/verify_cfi. Following feedback on RFC v2, it has been
+split into its own optional tooling series, renamed to verify_unwind,
+and extended with standalone x86-64 ORC verification so it can verify
+stock upstream CONFIG_UNWINDER_ORC=y vmlinux binaries directly even
+when no .eh_frame section is present.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..d127c53343fc 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9497,6 +9497,16 @@ Q:	http://patchwork.linuxtv.org/project/linux-media/list/
- F:	drivers/media/usb/dvb-usb-v2/dvb_usb*
- F:	drivers/media/usb/dvb-usb-v2/usb_urb.c
- 
-+DWARF CFI STACK UNWINDING
-+M:	Ian Rogers <irogers@google.com>
-+L:	linux-trace-kernel@vger.kernel.org
-+L:	linux-kernel@vger.kernel.org
-+S:	Maintained
-+F:	include/linux/unwind_dwarf_cfi.h
-+F:	kernel/unwind/dwarf_cfi*.c
-+F:	kernel/unwind/user_cfi.c
-+F:	tools/testing/selftests/perf_events/unwind_user_cfi.c
-+
- DYNAMIC DEBUG
- M:	Jason Baron <jbaron@akamai.com>
- M:	Jim Cromie <jim.cromie@gmail.com>
-@@ -29285,6 +29295,7 @@ USERSPACE STACK UNWINDING
- M:	Josh Poimboeuf <jpoimboe@kernel.org>
- M:	Steven Rostedt <rostedt@goodmis.org>
- S:	Maintained
-+F:	arch/*/include/asm/unwind_user*.h
- F:	include/linux/unwind*.h
- F:	kernel/unwind/
- 
+While verify_unwind was originally written to validate
+kernel/unwind/dwarf_cfi.c, its machine-instruction CFG oracle is
+format-neutral (via UnwindTableView) and directly verifies both
+user-space ELF binaries (.eh_frame / .eh_frame_hdr) and kernel images
+(.orc_unwind / .orc_unwind_ip or .eh_frame) across x86-64, ARM64, and
+RISC-V. It can also help audit compiler/assembler unwind metadata and
+catch toolchain CFI bugs (which affect .eh_frame, .sframe, and derived
+tables alike).
+
+
+Three Verification Oracles
+==========================
+
+1. Oracle 1 -- Reference DWARF vs. Kernel Minimal DWARF Interpreter
+   (when .eh_frame + .eh_frame_hdr are present):
+   Links kernel/unwind/dwarf_cfi.c verbatim via dwarf_cfi_host.c
+   (using synced tools/include/ headers verified by
+   tools/perf/check-headers.sh) and cross-checks both the windowed
+   user-stream path (dwarf_cfi_unwind_user_eh_frame_hdr()) and the
+   direct kmem path (dwarf_cfi_unwind_eh_frame_hdr()) against libLLVM's
+   reference llvm::dwarf::createUnwindTable() at every FDE start,
+   row-transition boundary (pc - 1 and pc), and end PC.
+
+2. Oracle 2 -- Multi-Architecture CFG Machine-Instruction Execution
+   (DWARF CFI or standalone x86-64 ORC):
+   Disassembles every covered STT_FUNC symbol via LLVM MC across
+   x86_64, aarch64, and riscv64, propagates symbolic register and stack
+   state across basic-block CFGs (reusing tools/objtool/noreturns.h for
+   kernel noreturn callees), and verifies at every reachable
+   instruction that the unwind table recovers the exact caller CFA, RA
+   (including AArch64 PAC-RET sign state), and FP.
+   - Automatically verifies .orc_unwind / .orc_unwind_ip when an x86-64
+     binary has ORC without .eh_frame (stock CONFIG_UNWINDER_ORC=y
+     vmlinux).
+   - Accepts --orc to verify .orc_unwind directly even when .eh_frame
+     is also present.
+
+3. Oracle 3 -- Direct x86-64 ORC vs. Minimal DWARF Cross-Check
+   (when both .orc_unwind and .eh_frame are present):
+   Cross-checks every ORC_TYPE_CALL instruction against
+   kernel/unwind/dwarf_cfi.c using tools/arch/x86/include/asm/orc_types.h
+   (host-architecture independent).
+
+
+Empirical Verification Results
+==============================
+
+Running `./tools/unwind/verify_unwind` on real user-space ELF binaries,
+stock upstream CONFIG_UNWINDER_ORC=y vmlinux images, and multi-arch
+CFI vmlinux builds:
+
+  Binary                           Table      Oracle 1     Oracle 2 (funcs clean / insns)
+  -------------------------------- ---------- ------------ --------------------------------
+  /bin/bash (x86_64)               DWARF CFI  0 / 32,949   1,759 / 1,760 (99.94%, 116K)
+  libc.so.6 (x86_64)               DWARF CFI  0 / 42,518   2,269 / 2,271 (99.91%, 106K)
+  vmlinux (stock x86_64 ORC, s1)   ORC only   n/a          39,568 / 39,599 (99.92%, 1.49M)
+  vmlinux (stock x86_64 ORC, full) ORC only   n/a          128,854 / 128,899 (99.97%, 7.35M)
+  vmlinux (arm64 Clang 21)         DWARF CFI  0 / 696,322  68,176 / 68,196 (99.97%, 4.34M)
+  vmlinux (riscv64 GCC)            DWARF CFI  0 / 264,674  3,950 / 3,951 (99.97%, 261K)
+
+Real toolchain bugs already uncovered by verify_unwind during testing:
+ - LLD 21.1.8 (--eh-frame-hdr): sorts signed datarel|sdata4 table
+   offsets as unsigned u32, inverting .init.text vs .text ordering and
+   breaking binary search on kernel images.
+ - Clang 21.1.8 (AArch64): post-RA prologue scheduler moves
+   `stp xN, x30, [sp, #off]` after `sub sp, sp, #imm` without moving
+   `.cfi_offset w30` (seen in panic, skb_panic, clk_register_mux_table).
+ - GCC 15.2 (AArch64): epilogue .cfi mis-scheduling on certain
+   __builtin_frame_address(0) frames with outgoing stack arguments.
+
+
+Series Structure
+================
+
+ - Patches 1-4: Sync tools/include/linux/{kmsan-checks,nospec,
+   unwind_dwarf_cfi}.h (registered in tools/perf/check-headers.sh) and
+   add a minimal tools/include/linux/uaccess.h stub.
+ - Patch 5: Add tools/unwind/ build integration, host wrapper for
+   kernel/unwind/dwarf_cfi.c, CLI harness, and Oracle 1.
+ - Patch 6: Add multi-arch symbolic instruction lifters (x86_64, arm64,
+   riscv64) and generic MCInstrDesc register-def clobber fallback.
+ - Patch 7: Add format-neutral UnwindTableView and Oracle 2 CFG
+   instruction abstract execution.
+ - Patch 8: Add x86-64 ORC standalone verification (Oracle 2) and
+   ORC-vs-CFI cross-check (Oracle 3).
+ - Patch 9: Update MAINTAINERS with tools/unwind/ and
+   tools/include/linux/unwind_dwarf_cfi.h.
+
+Ian Rogers (9):
+  tools headers: Add linux/kmsan-checks.h copy from the kernel sources
+  tools headers: Add linux/nospec.h copy from the kernel sources
+  tools headers: Add linux/unwind_dwarf_cfi.h copy from the kernel
+    sources
+  tools include: Add linux/uaccess.h stub for userspace tools
+  tools/unwind: Add standalone libLLVM unwind verifier (verify_unwind)
+  tools/unwind: Add multi-arch symbolic instruction lifters for
+    verify_unwind
+  tools/unwind: Add CFG instruction abstract execution oracle to
+    verify_unwind
+  tools/unwind: Add x86-64 ORC standalone verification and cross-check
+    to verify_unwind
+  MAINTAINERS: Add tools/unwind/verify_unwind entry
+
+ MAINTAINERS                            |   2 +
+ tools/Makefile                         |  13 +-
+ tools/include/linux/kernel.h           |   1 +
+ tools/include/linux/kmsan-checks.h     |  98 +++
+ tools/include/linux/nospec.h           |  74 ++
+ tools/include/linux/uaccess.h          |   9 +
+ tools/include/linux/unwind_dwarf_cfi.h | 160 +++++
+ tools/perf/check-headers.sh            |   3 +
+ tools/unwind/.gitignore                |   4 +
+ tools/unwind/Makefile                  | 139 ++++
+ tools/unwind/dwarf_cfi_host.c          |  80 +++
+ tools/unwind/dwarf_cfi_host.h          |  41 ++
+ tools/unwind/verify_insn.cpp           | 394 +++++++++++
+ tools/unwind/verify_insn.hpp           | 104 +++
+ tools/unwind/verify_insn_arch.cpp      | 811 ++++++++++++++++++++++
+ tools/unwind/verify_orc.cpp            | 365 ++++++++++
+ tools/unwind/verify_unwind.cpp         | 921 +++++++++++++++++++++++++
+ tools/unwind/verify_unwind.hpp         | 176 +++++
+ 18 files changed, 3389 insertions(+), 6 deletions(-)
+ create mode 100644 tools/include/linux/kmsan-checks.h
+ create mode 100644 tools/include/linux/nospec.h
+ create mode 100644 tools/include/linux/uaccess.h
+ create mode 100644 tools/include/linux/unwind_dwarf_cfi.h
+ create mode 100644 tools/unwind/.gitignore
+ create mode 100644 tools/unwind/Makefile
+ create mode 100644 tools/unwind/dwarf_cfi_host.c
+ create mode 100644 tools/unwind/dwarf_cfi_host.h
+ create mode 100644 tools/unwind/verify_insn.cpp
+ create mode 100644 tools/unwind/verify_insn.hpp
+ create mode 100644 tools/unwind/verify_insn_arch.cpp
+ create mode 100644 tools/unwind/verify_orc.cpp
+ create mode 100644 tools/unwind/verify_unwind.cpp
+ create mode 100644 tools/unwind/verify_unwind.hpp
+
+base-commit: d627bd468cbcf10035b5731269b780aa5013afe3
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.1.915.g69d5ec7298-goog
 
 
 _______________________________________________
