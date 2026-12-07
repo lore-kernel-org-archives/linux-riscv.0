@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B34606A31D
-	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 19:26:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86AF606A330
+	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 19:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aas1MJlG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X5iGTdAB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N5bQpZWi;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d7P8pZUn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,91 +14,92 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rvwTqt1atoaNiqFf5SyiINxyysG+92ez7KbTS1pc7N4=; b=aas1MJlGiMgBUGS2KUCTKZlUYG
-	GL89gjFbuJtUC7NwA0g0KNT2IoCN3BibN0sTZMk0cl82TFPCMSN7J6jqq8YULhk4mEbOJaKnL4ls7
-	I4KwtB0t5VZnsc6WKvfSL0yG+rVa1emUAzxAY2iovJF7buK+uWiK3Ogq4N7XYuQHfFMI0PaT//3cy
-	JNv5ji6NmiC3uWOdU8D+rssYlofGQSAGEoG9Mr7vNoapVbKawoFys7K9/6bPTwBnw5T7mbwP0fU2H
-	c7yItbTU3Z2r7I3wM13CnRjYoarZeSI1uuiJ0yfuSTEBRu63TcIAauXfmmfz/V2ICr4G06O8rybiu
-	ZPE6f/EA==;
+	bh=PoIhzCmYEKg5RWReQTqHeUMyRnKsVImPXomRkrRZ3gY=; b=N5bQpZWiZK3/A3gd6HzjOGRUOE
+	iADWq3qs1LVjMDkCCMiI9g29pZMnuy26RpRAbAOOkjA/77DBCfQ14qRFteKpUySdhRuZcIc0XRrc+
+	mQEUNpQTwZ76N5d383qXDN8RMCF2PKorDVTx8JkhyacP0+vaTLJWPEgx5x3C3HL5+m1qISEl31qik
+	uvbXXpYaRInkGlk6SDLuK/8I12iu8LqOpZhrTW7UUDjrNtNRLtOZCahFYFnrsgGb3GdfkED3pXyXy
+	sUvDcXSt5+DODOAvNrH2sb0tjaPI2ZrvhVzBT7n3tTKsJE7of87qzZGfS+cJMdmdPzwwDkkn8BluJ
+	u8+ErUCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaeMB-000000073dM-01tz;
-	Mon, 07 Dec 2026 19:26:39 +0000
-Received: from mail-qt1-x836.google.com ([2607:f8b0:4864:20::836])
+	id 1xaeNz-0000000740S-1s3T;
+	Mon, 07 Dec 2026 19:28:31 +0000
+Received: from mail-qt1-x834.google.com ([2607:f8b0:4864:20::834])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaeM8-000000073cb-0qlr
+	id 1xaeNu-000000073zh-3spl
 	for linux-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 19:26:37 +0000
-Received: by mail-qt1-x836.google.com with SMTP id d75a77b69052e-55be673e029so39641cf.1
-        for <linux-riscv@lists.infradead.org>; Mon, 07 Dec 2026 11:26:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796671595; cv=none;
+	Mon, 07 Dec 2026 19:28:29 +0000
+Received: by mail-qt1-x834.google.com with SMTP id d75a77b69052e-54492d8a988so40631cf.0
+        for <linux-riscv@lists.infradead.org>; Mon, 07 Dec 2026 11:28:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796671705; cv=none;
         d=google.com; s=arc-20260327;
-        b=qVteIpTiVNjRQvz38we/yLTPOvm7AWsZvnMx5o2DiqgACOMld9arNT2fftlqXg3OyU
-         fpIYtY54kko4kp0RCMrjAdD+umsNfTcYR2a0Pi9FzyrNIlLp/WZAHPS+DaaCW3v50vzA
-         WVWF79krGPye119+VbQteEmgLvCTfH2MnwBcRqBwBiHFg7UDj4FyA/CnmodFbpiCR6Bh
-         y/Utt/d3JX0SUIQZDWLhFtqP8I7SqYaqrpIJ4dEd+lzZO0eH8byJlOTwnvmrXqJZH6wo
-         uSTVpp1873rOLd3b+Tr80+0hi/t0GEmr4J20XzLlt68pNNAEVyJnMhGuK7gS2AoNRfHU
-         WB0Q==
+        b=T6u+LS8JUKh+59d+x5nQt2qko0+UI/pj9H6GlY4SvRvpczFOc9UjBIfgsZ87vLVkJf
+         cIVQfspXnc75eJcSS4e/hQVcJ48AYVSXLAuvfLmpOtJfXZNvVG+zFeLuzf/FdDFoF7Ao
+         Z00xXJ5x8LJ6AiLAB5RVQMKsyBMKRoB59BHxf82wGWaUwpvkNTUQAElfpy+6afnB6x7/
+         BYUoQo6lSvksm2I9hm9xHK7XJMixd6rguinrTZSS6WfTmBt5j4eoQFl8ojPvQBBcv6Fq
+         M9Desq086wi471ZnB0i3o9yEYwxJC4miVUtNlEOR7ds0kg+AgrTi0ldap3dJKPgy8ec6
+         dC/g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=L6SwYpRIZoU5SdYmm+BDQLS4aobVIC/VUva1hEF2AkU=;
-        fh=aQO85koDE041idv3lZbAUZKO2lYrKLIbrUmJUhC1l4w=;
-        b=FSXNbQUhf/unt6KCZIeXt7r0HB0wY/qzzk03p7pf04kDKCB/6Pjepmnan9xT+WEJqt
-         gii4UbF5dnSTv2zTcSluM9FS+EuHhCNi88b8cuR1qGhpzDkw2X+D6A4ZK8KGKW0Z6SLz
-         lV1tvnJyetm1gWiiEDAwrGUcykhjacOyDuqhZA7Jb8wub5vpajjWJNsi+rErLgxoiTZR
-         yw1PFLuhtru80eSd7Slb1ny8xGganf9pSrzkDG8enic7B6VztQycBYHNmjBAD+hvFq9Q
-         cxH39qTz+34HAyhE2ZcZMcvy5bTXWE8U2owY97ImSHVCO2DTdo390cOzBzxxLX1WsNB/
-         oYwA==;
+        bh=reCm4BbcpAsjjVgBUeiHAdk1tj3+cnkp0I9XXhwRcgk=;
+        fh=ZylGiiEnwxseIRY+/KFDk2ZIj0H/cwb7bKRTQTga9hU=;
+        b=LxCX7GLUBLlISh1+DfgEZzpkSVuyza+qphG7u7Lc6NQz4+bS0B/+k3fgUlEppGxXh0
+         z10UaIw8szLyph/AFg5G4Hbm9+pMlWRKDqjpKKckkQzyUFhkp3oG4lpMqvhhJ5N9uFtw
+         3G4/hauIWSPClmAXa93BPyDrxP+qUpFVu+hbTPAKnuXKTQXtyIs6R7tt83N5Lg7ujjoF
+         nz+9cgYI+H/1Gee9rlvTFboW8u3V4Vw3YHW7sBt+/dOD7savZy/2zuNDvtEKzJCmmWP5
+         2w5uR+GX9O2wWQkviAxKfM2E9Il64Y5T4j0QwP7ml5bc4Qnw8b7MhhNKyj0MMHnpQ1If
+         myRQ==;
         darn=lists.infradead.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796671595; x=1797276395; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796671705; x=1797276505; darn=lists.infradead.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=L6SwYpRIZoU5SdYmm+BDQLS4aobVIC/VUva1hEF2AkU=;
-        b=X5iGTdABu68yjMB+St+ddRqsX+rREWz/JerLPmSa703YXpvnQF+THLW+Be0DJnXJ+L
-         /z4ZWyaKRY1kv9Ld5qQzrp6LZvRdj2OLhEZqr6MWOkeiBbpvxMsmApKCUPqwAHeKxvZb
-         fYVVSlSz7vfM4EXeP+QJVE9EWtSrAjZJVbu3qU67bbNMUPVATQX6LzqJJdzCRjc4eWdL
-         JmPd/CHuwbWQ7g7SDEB88d1uCU7juUXwhDS8EhOIySIU9kf4SJgkbnAxqMmdboB4imjI
-         U/woHl8v5KArHeHw8iv4b72uQDXTj/O0wcGzHdn8nDz1x3Uj+PqYdQWIWFnwcO5ZC1xB
-         3v4Q==
+        bh=reCm4BbcpAsjjVgBUeiHAdk1tj3+cnkp0I9XXhwRcgk=;
+        b=d7P8pZUnXIDCdyBVN7SqBf7b1e2p9PRlOJpjlbwBruCdjelK5G/+yAHDZlKhoWN9fy
+         P1qGUYdbA+aZ6HNWPjVrPtI8sdq2qi7okQo5D7hEKcrnnanGG3hqVLYFJxLq/0umUBPc
+         Z4TiRGaSMq0SfcIXANo8Nv+5ihNdKzkwwlt+caWShGswnSvCNOkloVju+Rqr3tZnXvyj
+         yTNYsl4VKhP9c2kjxcFB9i7I8/utAeom56Kp8Z581gZNoW0cXKoC+U6c5kus7WnOq3t6
+         yTsasVgoU1P7YClN/ZOcrmbsrUo78765n+AVEYA0begciK6K2wFUJOXO45XR5I28YZpC
+         ST3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796671595; x=1797276395;
+        d=1e100.net; s=20260707; t=1796671705; x=1797276505;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=L6SwYpRIZoU5SdYmm+BDQLS4aobVIC/VUva1hEF2AkU=;
-        b=vIuoIa0jLuFLHcp+zJ4qo8A1Xy7thzxnpVwfKyLuRGjL/AMPo5NF7FjAjmT3X915jY
-         4snFEkIRjQ5R/IxqtG4f2tMWol7Cy00+nRVc9Ly4JyVu87VT47Z4eoYgQuBEaA4wVs3D
-         gDRur8BCafny2dP5GDTm8E4Cy2UCeULT2YKdCq9NnZHsUNJC0SdHi3HzkGLHxHmvARvh
-         3ijgNRLX+Oop8t/7mg5h8WiyiLh9Le/pGeNzstRysi0MGwRvdsuOvlLsw9SYX2nGLqlm
-         vggUHCOTmTxTHOSvWLpkpcn2lOxZiwsKuaNhAFcpFc2yqMPuD83+A0WxgDONHr5zYrFl
-         EHgg==
-X-Forwarded-Encrypted: i=1; AL+hErFcqMCV1WIlrH98ezBsuY5rP51YvR1Z11HuTLNMSDFyq7Nobqvc4v0S8db2DurETMCCns5ffSHt5YGAyg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8lUMjwYC4o1Z5OYVFsnkyBnY5NKAOPT6CnSYIpPHPFtyGysi6J
-	50wmBHtnrNqKWgMEdpTTL0y5n5MJbRH/67BkSbfVsvB5iYu0uit/2rhb7Cx32f4fKo6PMqzCKOC
-	K+cUKRW3wdn7hGMDZNEP9NMJuay8esiF2p5F/ehW4
-X-Gm-Gg: AZFdTZdwZWOFp35GCcBlbbjsT46sMiC+ocx8grscF0tgnk1tEfP+OfNe1q74sKEmK4s
-	M1VJWFB5hbgA4VBkVvSa8FG5TIqbGjfWjyEnl0VBGesu8S8oRe3Gqo1Y6NlEKTrSogZhS8r5VuV
-	oGfgrUBiPUAVkaF15ZQgrd0uAYaj5w+gC0WoAHgX91PbsfRq6XGwEhendpXTxhF2791G5KDBLfE
-	z3sTI/dxGyvqkbBMK/JhC4jsLMuIZLGiXx+NOMFoeG39MiLKdC8pqtkidM+OSH/qVPa8DVWWkRe
-	VXaYd1q7uIHtlgbThfLU3iDivWWXnUTJF51PX2bqB076RXb8+OuE9iC7aEK92/gkl4SVHJtJlnH
-	dNj43FW10l/CQZrU5hwkSUL56jHSzWdR/zTqkFe/i2GVDjxXQHV4a+i5ZmBQB/BKIl68=
-X-Received: by 2002:a05:622a:5e19:b0:536:97c0:dcd0 with SMTP id
- d75a77b69052e-55e6838c429mr1240021cf.4.1796671594322; Mon, 07 Dec 2026
- 11:26:34 -0800 (PST)
+        bh=reCm4BbcpAsjjVgBUeiHAdk1tj3+cnkp0I9XXhwRcgk=;
+        b=L6/cuGGJLiVWahwm7jyCH8F1dl+ndDNLeDT156T9RaYMWY3NdRYUkait0iGjW7v2bE
+         CvEQ0FXuEzt+Hhj8p7PpzwGBbLWQYxUQo9XLaT00QUuI/cSWVdUPL9YBDoVHt+/SL3QA
+         u8u9lvlg0pBrStMk4VYcCTmPbSnPUE5/o7SYVxCT9Je3mg48VXo4tFm/gRFiNEKd9ITI
+         musS+toecVbvtbPt8oRrelcohzwLo+JC0NHVXjFw5bvJgk+Dq3w31i40UlpiPsRzKWkN
+         0akcX0QbKMVxM4j6CqpaSk71VRGRZAhfeUtJzDJu0Wheng+abZGaq7YuhZ5MnIHcsI2B
+         gcgw==
+X-Forwarded-Encrypted: i=1; AL+hErEYwAr4FEiRq5EyZx/fSXnH+bJX807aCCpT1+g2p6yIvkw6jfMvPwSjV7wumUWEoN8y2V1DP8y+ea/HZQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Ji4nD5q3iak1ci7gD6848vCZWRqlTTbHtQDoDjkZsG1P6MDvF
+	F0aaQCZUJwAjNhM9xOfGZRQonWRKLPNOGDW2FPFCTtj7xVYMS+AgVxDNCiF/xDDM23q+4RuP7ud
+	UFu/CTwr1RsVnLWKRpvFWfU09Dc4ZSI2qyJBW9xNZ
+X-Gm-Gg: AZFdTZesBdmQQ0TDKXFpvI+vHfatmbLtK0333W0g/dagoWO93fJm1oXap2QLfp7co2I
+	YBRRIBIYfC++lF0WQgbjVyIEoFrDfsrYjCDdcdmV1Q+jt2vRzCUP8iPHJCDLjMdFyqw3Nzl6h6i
+	Rs5UJhz7MvaOjVf9cX2jO+GH9tPmVlC5BukvsmTi8a+33/wiVicOuRAbR0KZKLjWS7mnWfQ2W8+
+	r78NpIg0ciO+HEoM0feGSGx56R8XF5BCW+TsL3sblujHIZfHVMSwN4Vdi7ihDAPxXuIqu1+bpWU
+	V4i3bDmJxaZabKTf2H6wLKk9W599LXk3HIl56KQuMUkRtnQbcxAOal+4Q46UAuiKVxEslSvII42
+	vLiuqWtptt1WifC56HWKlBjZN+J8v+vrEwcF1FT19PoqWCEsYlbjenIXPhWDkUfEErc4=
+X-Received: by 2002:a05:622a:2296:b0:55e:36d6:d6b9 with SMTP id
+ d75a77b69052e-55e68483cd7mr1143231cf.19.1796671704616; Mon, 07 Dec 2026
+ 11:28:24 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261125061523.1540234-1-irogers@google.com> <20261125061523.1540234-2-irogers@google.com>
- <a98fab70-48fa-4640-88d2-a7a08f523128@linux.ibm.com>
-In-Reply-To: <a98fab70-48fa-4640-88d2-a7a08f523128@linux.ibm.com>
+References: <20261125061523.1540234-1-irogers@google.com> <20261125061523.1540234-4-irogers@google.com>
+ <b3e99b3a-7dd6-4e3a-97a8-3011a5f52569@linux.ibm.com>
+In-Reply-To: <b3e99b3a-7dd6-4e3a-97a8-3011a5f52569@linux.ibm.com>
 From: Ian Rogers <irogers@google.com>
-Date: Mon, 7 Dec 2026 11:26:21 -0800
-X-Gm-Features: Aa3M54pdSn1ACXqhMPZocD5LYCVsCwdKA7URQeB_jiDwlVn9sm56fs8g-vdaeU4
-Message-ID: <CAP-5=fWx_4cfutuGh9Ld0Ysz4DOjL24YG7Z7HAbcuWf1F6vF5Q@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 01/30] unwind: Add Minimal DWARF CFI bytecode interpreter
+Date: Mon, 7 Dec 2026 11:28:13 -0800
+X-Gm-Features: Aa3M54qddSI3Xt718PDgz5ff_qhDTmeIoBJFm-jUIim0sqbhphadTqwTe37zHEo
+Message-ID: <CAP-5=fW=j3dchKMc3bC80FzKseLsLsTWKVJNXP3WkeXHdySyKg@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 03/30] unwind_user: Support Minimal DWARF CFI
+ user-space unwinding
 To: Jens Remus <jremus@linux.ibm.com>
 Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	linux-arch@vger.kernel.org, jpoimboe@kernel.org, rostedt@goodmis.org, 
@@ -116,8 +117,8 @@ Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org, indu.bhagat@oracle.com, wnliu@google.com, 
 	dylanbhatch@google.com
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_112636_256691_9CE325E1 
-X-CRM114-Status: GOOD (  16.51  )
+X-CRM114-CacheID: sfid-20261207_112828_429880_F2F5104F 
+X-CRM114-Status: GOOD (  13.28  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -138,73 +139,56 @@ X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 7:37 AM Jens Remus <jremus@linux.ibm.com> wrote:
+On Fri, Nov 27, 2026 at 7:45 AM Jens Remus <jremus@linux.ibm.com> wrote:
 >
-> Hello Ian,
+> > + * @use_fp: True if the CFA base register is FP rather than SP.
+> > + * @cfa_indirect: True if the computed CFA address must be dereferenced once in
+> > + *                user memory (DRAP or signal trampoline frame).
+> > + * @sp_from_cfa: True if saved SP is located at *(cfa + @sp_off) (e.g. vdso32
+> > + *               sigreturn frame where CFA points at sigcontext).
+> > + * @fp_from_fp: True if saved FP is located at *(state->fp + @fp_off).
+> > + * @fp_from_sp: True if saved FP is located at *(old_sp + @fp_off).
+> > + * @ra_from_sp: True if saved RA is located at *(old_sp + @ra_off).
+> > + * @ra_from_reg: True if RA is still in @state->ra rather than on the stack.
 >
-> great work, I like it!  I am working on adding s390 support on top of
-> your series.  Some early feedback.
-
-Hi Jens,
-
-Thanks very much for reviewing and working on s390 support! I've
-incorporated all of these suggestions directly into RFC v3 so s390 can
-layer cleanly on top:
-
-> For s390 support I plan to add the following:
+> This flag soup is confusing.  For s390 support I would need to add the
+> following to support DW_CFA_register, which would make it even worse:
 >
-> For the implicit DW_CFA_val_offset(SP, -160) rule, as the CFA is defined
-> as SP at call site + 160:
+>  * @sp_reg: DWARF register number containing the saved SP when if @sp_from_reg
+>             is true.
+>  * @fp_reg: DWARF register number containing the saved FP when if @fp_from_reg
+>             is true.
+>  * @ra_reg: DWARF register number containing the saved RA when if @ra_from_reg
+>             is true.
+>  * @sp_from_reg: True if saved SP is located in @sp_reg.
+>  * @fp_from_reg: True if saved FP is located in @fp_reg.
+>  * @ra_from_reg: True if saved RA is located in @ra_reg.
 >
->  * @DWARF_CFI_RULE_VAL_OFFSET: Value is CFA + off; only used for SP.
+> Wouldn't it be preferable to use something more similar to struct
+> dwarf_cfi_row?
 >
-> For DW_CFA_register (mostly used in lead functions to save FP and RA as
-> well as SP):
+>   cfa_rule: UNDEFINED, SP, FP, SP_INDIRECT, FP_INDIRECT, REGISTER
+>   cfa_reg
+>   cfa_off
 >
->  * @DWARF_CFI_RULE_REG[ISTER]: Saved in another register.
+>   {sp|fp|ra}_rule: SAME, OFFSET, SP_OFFSET, FP_OFFSET, VAL_OFFSET,
+>                    REGISTER, UNDEFINED
+>   {sp|fp|ra}_reg
+>   {sp|fp|ra}_off
 
-Done in v3: added DWARF_CFI_RULE_VAL_OFFSET and DWARF_CFI_RULE_REGISTER
-to enum dwarf_cfi_rule, implemented DW_CFA_val_offset /
-DW_CFA_val_offset_sf (for sp_reg) and DW_CFA_register (for sp/fp/ra) in
-kernel/unwind/dwarf_cfi.c, and added KUnit coverage for s390-style
-sp_off = -160, DW_CFA_val_offset, and DW_CFA_register.
+Completely agreed -- replacing the boolean flags with explicit rule
+enums made both struct unwind_user_frame and kernel/unwind/user.c much
+cleaner and easier to follow.
 
-> For s390 support I plan to add:
->
->  * @sp_off: Initial SP offset from the CFA unless a CIE instruction says
->  *          otherwise, caller SP = CFA + @sp_off.
->  *          0 on most ABIs; -160 on s390, where CFA = caller SP + 160.
->
-> That would be used in dwarf_cfi_parse_cie() to initialize the SP rule
-> and offset.
+In RFC v3, struct unwind_user_frame now uses enum unwind_user_cfa_rule
+(UNDEFINED, SP, FP, SP_INDIRECT, FP_INDIRECT, REGISTER) and enum
+unwind_user_reg_rule (SAME, OFFSET, SP_OFFSET, FP_OFFSET, VAL_OFFSET,
+REGISTER, UNDEFINED) with {cfa,sp,fp,ra}_reg and {cfa,sp,fp,ra}_off,
+directly mirroring struct dwarf_cfi_row. I also updated the
+ARCH_INIT_USER_FP_FRAME() definitions across x86, arm64, and riscv, and
+updated the @cfa_off kernel-doc comment as you suggested.
 
-Added s32 sp_off to struct dwarf_cfi_arch and initialized SP to
-DWARF_CFI_RULE_VAL_OFFSET with arch->sp_off in dwarf_cfi_parse_cie()
-when arch->sp_off != 0.
-
-> > + * @cfa_off: Byte offset added to the CFA base register before or as the CFA.
->
-> As a non-native speaker I have a hard time to understand that comment.
-> Wouldn't the following suffice?
->
->  * @cfa_off: Byte offset added to the CFA base register.
-
-Agreed, simplified to that exact wording.
-
-> > + * @cfa_base: CFA computation mode (&enum dwarf_cfi_base).
->
-> What about renaming to cfa_rule?  That would nicely align with the
-> {sp|fp|ra}_rule and *_reg.
-
-Renamed enum dwarf_cfi_base -> enum dwarf_cfi_cfa_rule and cfa_base ->
-cfa_rule throughout, and added sp_reg / fp_reg / ra_reg fields to
-struct dwarf_cfi_row.
-
-Also note that following Peter's feedback on x86-64 kernel unwinding,
-RFC v3 is narrowed to the user-space unwind_user series (8 patches),
-with the standalone verifier split into a separate companion series.
-
-Thanks again,
+Thanks,
 Ian
 
 _______________________________________________
