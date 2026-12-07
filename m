@@ -2,104 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C22606A32D
-	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 16:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA29606A321
+	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 16:34:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FBK3aJf/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUsSXhgw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZbLRem63;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V5ZHN/3R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Subject:References:In-Reply-To:
-	Message-Id:Cc:To:From:Date:MIME-Version:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=HJf3jGEU2EVy3nehSRI7YHv9NPlH7Wl3X3cwb+M461c=; b=FBK3aJf/LQB+0VXKV//yPqaOVh
-	WqQWD45OxNtHzbcQR8rbbhpWuh+ZOY8vXBKLeUU5IEjJkAyiVP7VBAZf6xuD01nRxuvKJe8MvhBUs
-	Db2tb0l0rXn+IdQAxBSfa5/bfg69PFPTYMM10jbyrtq5qeR6zXSsfsywrflDDiRkjIDKauIJJkX2+
-	AnyIboeiqZZ42VXBC4EU66Le3zFxNZ1P7ehsjS1Wz6q8YKggCRXvlgzOaxKPIfJkUimyj0wiBNBeN
-	W6uUoTBeMPT1EQBC9xZPw+5lFNLHLvi/Gmd2w0r4NGIKhsu38VKrPaCYLni2xOKOWmRkNHKetPdsO
-	p7Ha9AqQ==;
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=VCvt34oIx6c4uAfDlrLjJEZ0hHPXGn9tkn/3h9NQgMA=; b=ZbLRem63gKYjIfDKRiM5okkY0m
+	H3QsvzmEgJEgEqfWI7AheQTWdU+grzrtSzREwr3sA2pT5gTkXGmrANdkURK7ZQKZFeoupfwoCWkph
+	D5bbrrM9N+Df/RS2aRskQAC3vynHf2y54+VWYUijv7/wmeRTdDjkEYZo6XBXfmbbJ7Eq2d+DG3HBF
+	QmvLyZCByJUcXHbv15UFBVJ50qkuzS98iEbynnDFXyaijLLaP04c0nycyR09dbW/F8TTeeTMuG73r
+	b/UdQ0P+ltm4u2gD8YqIol74g7U+e+N6Fp8/Sg59W1+HOKVBEGAHE2umIcWkKl3AiCKZZY0erYcTQ
+	YRxq14XA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabWB-00000006SwW-08kz;
-	Mon, 07 Dec 2026 16:24:47 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xabfh-00000006UYP-47m4;
+	Mon, 07 Dec 2026 16:34:38 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabWA-00000006Svi-08Q1;
-	Mon, 07 Dec 2026 16:24:46 +0000
+	id 1xabfg-00000006UYI-29Ul
+	for linux-riscv@lists.infradead.org;
+	Mon, 07 Dec 2026 16:34:36 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 66A5943E9E;
-	Mon,  7 Dec 2026 16:24:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990601F0093B;
-	Mon,  7 Dec 2026 16:24:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 90F4E621E0;
+	Mon,  7 Dec 2026 16:34:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B1901F00936;
+	Mon,  7 Dec 2026 16:34:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660685;
-	bh=rcejy2A7eS7PzE8sKP2cxT77YnZUnl9qmhco2Logln0=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=jUsSXhgwzkeL5fbqL15F2heOOWfVoTE+YSrKPtiM2S9pJKLfCAXXEmZVzOcN82ux3
-	 ZAp7hsB9oODwM2VpKvYChyZCAMg99ucw0H9E3e0GjT1k64DZNPny0MxXSg/l5iY/IK
-	 wRqnAnhc74B4GykMbvE/i9kO1xsWhKOUOTH+CgYlxEcjo9yDbXZWc8LOjDLdszr1X6
-	 J0Ncb5/npFeadXfTVlp2vyaerPP04u/LyBjAEULocOqDYG6B8+NnQv332sW+l1O5Qq
-	 xq5IgiIq1KGcZV2+nz73tH1hDh65AHFL30pZmThNeKHgSzw1yGP+z/ixBAPHS7Sq5j
-	 l91Wk7GdRdXzQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 19C18198004A;
-	Mon,  7 Dec 2026 11:24:42 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 11:24:42 -0500
-X-ME-Sender: <xms:xd0Wa_cEW3JgaJSRdI7NLLplZf8-Jga0bC3_oGZqqvWpI2RekTwNpg>
-    <xme:xd0WawDbeRjyoz-ry3l08HZvyeNh32mIOoi69723fTuUJ33OyCUVytewoyEEIjKk7
-    ULM19bh0mEwcsT_ai8813C-PkMyfb-heYIskPmjHWL93sO5UzTXP46W>
-X-ME-Proxy-Cause: dmFkZTFfhFdn+foDq7387+KR4SrMFW2B52rVQ4EJJsrmUIf/jcCOxaXzM83VPS3Qjwm8Yx
-    Y4EY9+imCRq6oT6A6mi6xb07aqMZae/Gmq3lW8kyUABtk9zfSzL2886rTc4jiRL7V4umSS
-    3d7P9x1+ESTj5FOF1DhDtKydeIIE8+tWnzcIi2kIPVOTSG5vskDgm3JMtkfci+cHWQ7iSw
-    qNMT5novh1kixQHZTVC+J6FOZ8TUbIumvN/2VkaEQ66j+fjkpHrc3jOTa2lP69T1GcqkRW
-    wbpFWz7cRMCU/3Qq7Lo/VVu4zzTQ8fd9KDvT8iRIjE9vrtELXq8+dXcdXTqy9yC8ZkjVGc
-    Jkpv3BhhfnGjEVxzaEtQJFBxfj/fxPiNnvVJ5CwYWx7V7gWRBPBB+gleK7k+OOIuXo1luD
-    puR2Zx26nuw7af+hPFOvJDIfhxSYibY0S+uUctVzUV8mevdSgK+39Eg26IKnGJ0i993ffT
-    2H5zfyw0YlV+CQNElQFu5d1ddziN/hQZyUJqeGKzgmz63d516iLic3sgWLne78St88GQny
-    fvBLgRO7bs8+PqBmo45xgsBK9vC0q3iUDINQkZnBW2wntD5KPQ/vWQXekyCHtegosUMazA
-    9rY8VoKYKq9UZD+zDMJwk8wjDqklvO5hX4C+VMJlXCqkff6NmbhAwhg3YRhw
-X-ME-Proxy: <xmx:yt0Wa2ywTvOvhrWwgvuc6nfq6K3RRoChl1FnQOMyeT-opob081OG_g>
-    <xmx:yt0Wa3Y8NiCmt1QqSjVSGxXl4fMDZBn7D7sjQYVr9CRwp2DriotCeQ>
-    <xmx:yt0Wa_nL4tFI7-q2H4-SVYSC3rcUafoPaom-Vkp5nO3v2fuGcvEIww>
-    <xmx:yt0Wa0FwDBaz4lyz02_WivxfKjgLLcVd2J1PwBZWZr0iIRbfLLgWyg>
-    <xmx:yt0Wa-iENadYO7_7vdWd_ORwa0qxlTj2qZCaqSPCWvtoibcjXm82EDlB>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 7C589F80093; Mon,  7 Dec 2026 11:24:37 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796661275;
+	bh=WC1F6VyDNFBWY5e2pSnHbKhTbdYvIU1efuHj2ToUsGk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=V5ZHN/3REOdQyLAXOCBBqU2VukTy/prQT5aFNa2c0sgXLgh/zwrOXA3eLQFcOFT2Y
+	 YtyKefa/IRODfKL4ceodufLlCsXci6kkz7wwRH2uXp9VrxQPRb24ZDFz2+0Eoz5AeO
+	 o8h/uvOqkoqaG9BdeS4Ti2Jca0vxKIfB8Tpq+okVY7zdx6RJscrNuFLKnXGM9+Z3K3
+	 LqB7fmRvT4LCUnYEQi+f82arqq32+tMZXYT0y1z0qGBJh4MVavFpK7N2lm0NzErMUh
+	 WuZ7Hftw41ErroGehuE0OsikelSc7I+04xwPN6P3et4HKzKdQ51dV8LTc4p+bt/m7l
+	 6ayazyhlkbd4g==
+Date: Mon, 7 Dec 2026 11:34:33 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Drew Fustini <fustini@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Icenowy Zheng <zhengxingda@iscas.ac.cn>, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
+Subject: Re: [GIT PULL] clk: thead: Updates for v7.5
+Message-ID: <axbgGVlGCe4gdNnG@x1g10>
+References: <axKEOQGIKtiFiYW1@thelio>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 17:24:17 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Cameron" <jonathan.cameron@oss.qualcomm.com>
-Cc: "Alexandre Ghiti" <alex@ghiti.fr>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
- "Jonathan Corbet" <corbet@lwn.net>,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- "Justin Stitt" <justinstitt@google.com>,
- linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
- linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
- llvm@lists.linux.dev, "Mark Rutland" <mark.rutland@arm.com>,
- "Bill Wendling" <morbo@google.com>, "Nathan Chancellor" <nathan@kernel.org>,
- "Nick Desaulniers" <ndesaulniers@google.com>,
- "Palmer Dabbelt" <palmer@dabbelt.com>, "Paul Walmsley" <pjw@kernel.org>,
- "Randy Dunlap" <rdunlap@infradead.org>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Will Deacon" <will@kernel.org>,
- linux-integrity@vger.kernel.org, patches@lists.linux.dev,
- =?UTF-8?Q?Piotr_Kr=C3=B3l?= <piotr.krol@3mdeb.com>,
- "Ross Philipson" <ross.philipson@gmail.com>
-Message-Id: <063dcdd0-8fec-49e6-b466-4b62532fca37@app.fastmail.com>
-In-Reply-To: <20261207143130.GA17448@nvidia.com>
-References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
- <2-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
- <20261202114138.000076af@oss.qualcomm.com>
- <20261207143130.GA17448@nvidia.com>
-Subject: Re: [PATCH v3 02/11] efi/libstub: Use free_addr/size as the arg to
- handle_kernel_image
+Content-Disposition: inline
+In-Reply-To: <axKEOQGIKtiFiYW1@thelio>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,55 +71,50 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri, Dec 04, 2026 at 01:13:29AM -0800, Drew Fustini wrote:
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> 
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> 
+> are available in the Git repository at:
+> 
+>   https://git.kernel.org/pub/scm/linux/kernel/git/fustini/linux.git tags/thead-clk-for-v7.5
+> 
+> for you to fetch changes up to 4f38d7bdaef4b1e2e0a6c69beab111fd2488b22e:
+> 
+>   clk: thead: th1520-ap: add support for MISC subsys clocks (2026-11-27 13:30:04 -0800)
+> 
+> ----------------------------------------------------------------
+> T-HEAD clock changes for v7.5
+> 
+> Add the MISC subsystem clock controller of the TH1520 SoC:
+> - Add the thead,th1520-clk-misc compatible and its clock IDs to the
+>   binding
+> - Add the USB clocks and the MMC/SD bus clocks to the th1520-ap driver
+> 
+> The binding change is shared with the T-HEAD device tree branch.
+> 
+> ----------------------------------------------------------------
+> Icenowy Zheng (2):
+>       dt-bindings: clock: thead: add TH1520 MISC subsys clock controller
+>       clk: thead: th1520-ap: add support for MISC subsys clocks
+> 
+>  .../bindings/clock/thead,th1520-clk-ap.yaml        |  5 +-
+>  drivers/clk/thead/clk-th1520-ap.c                  | 64 ++++++++++++++++++++++
+>  include/dt-bindings/clock/thead,th1520-clk-ap.h    | 10 ++++
+>  3 files changed, 77 insertions(+), 2 deletions(-)
 
+Pulled into clk-next
 
-On Mon, 7 Dec 2026, at 15:31, Jason Gunthorpe wrote:
-> On Wed, Dec 02, 2026 at 11:41:38AM -0800, Jonathan Cameron wrote:
->> > +static void efi_kaslr_copy_kernel(unsigned long image_addr,
->> > +				  unsigned long *free_addr,
->> > +				  unsigned long *free_size,
->> > +				  const struct efi_image_info **image_info)
->> > +{
->> > +	unsigned long kernel_base	= efistub_kernel_base(*image_info);
->> > +	unsigned long kernel_size	= efistub_kernel_size(*image_info);
->> > +	unsigned long kernel_codesize	= efistub_kernel_codesize(*image_info);
->> > +	unsigned long kernel_memsize	= efistub_kernel_memsize(*image_info);
->> > +
->> > +	memcpy((void *)image_addr, (void *)kernel_base, kernel_size);
->> > +	*free_addr = image_addr;
->> > +	*free_size = kernel_memsize;
->> 
->> This feels like it's in slightly the wrong place.  The allocation
->> was what made these necessary to free not the copy.
->
-> I put it here to avoid duplication, the copy is mandatory because of
-> the allocation, and image_addr/kernel_allocsize is always the size of
-> the allocation.
->
-> Probably the function name is just misleading, I called it copy_kernel
-> but it is really 'finish full allocation'
->
->> Could we set those two just before calling this copy function?
->> Means duplicating these two lines which isn't ideal.
->
-> Yes, and yes.
->
-> I'd rather leave it than duplicate
->
-
-For the next round, can we drop the logic that attempts to keep the Image
-in place and allocate adjacent memory, and just relocate it in that case?
-
-We can always bring it back later, but it is creating a mess in this area
-that I would prefer to avoid if we can.
-
+Brian
 
 _______________________________________________
 linux-riscv mailing list
