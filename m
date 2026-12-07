@@ -2,84 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78FAA606A31F
-	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 08:54:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336AA606A31F
+	for <linux-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 09:10:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T5CkxK50;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bSI4Ga/w;
-	dkim=fail reason="signature verification failed" header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bg9S2XNe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ig7xYaOd;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=R+Ssbifb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:CC:To:MIME-Version:Message-ID:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Nqwl9VNsIUu2DBnkYe27DnFLdCE4tC2cQ6U49kh/s+w=; b=T5CkxK50a+mjuWQVFZkYDmhp3E
-	wRKCkyPDhI+pK+y34Y0FyGhq1qrez6R3ehL5tREhfSYSYD747E5on7lDGwrP039dxmWsSpYsAlhDY
-	SyQ04By7SjuEtp3lZsj5TBTyaB83XcAci9FIISFMDlwmvm5Daz16OpLg0xsde2XajpcCQ7sf5DVRs
-	VPYkIpOSuyX5h+BlREuNsoCxdgwamKVBdYOY0cRQ8PrcXGcwvevUhtwNK1EhKoyU9ZVngGuyRpxU/
-	4JudeD/ManrHQwIDiYyBNexaODwQ2Ht4eEZyEOwg2o+PO7vwqTGN/61ynTXCyzOXyZ2QrXBcOasEq
-	kHqz4FbQ==;
+	bh=CkgIOqfbMpfOYSAoTaDFoeVnyNtjeTztW5d6L1JkBYc=; b=ig7xYaOdLUHJnYUYpdo8N3H9VC
+	WeR9bw8gxZMIizh26JgQVtA+f+Yhs5psmfCYS1Y5Kza6bHawnYHbcb2vdQ7oRKbBeFwdgTCvEnymk
+	kyCNkUiVP+d5CuRH1Pe3dvRuuZL9RUFP4UwtPQ+Qu6USOHMGmC/ZdbDGDJrBkENjm0YgF8/9UFjS+
+	6YOtPyETFxqVclWnFZ7TVtUomhy6bYIcxqgNmitAkqWOC2VViIQaO1fRqVWT3DZWMpP0XjlFymlbA
+	Mvv97JiQbIMXUQL5qUsf9rWrxi9h1qUzpLLx/oY397nKIHoppjcbTGFpDJzqX6PwO/KfDVwcCBmAP
+	fanM9yjg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUUh-00000004zrM-34xH;
-	Mon, 07 Dec 2026 08:54:47 +0000
-Received: from galois.linutronix.de ([193.142.43.55])
+	id 1xaUjJ-000000052jZ-30Qh;
+	Mon, 07 Dec 2026 09:09:53 +0000
+Received: from mx07-00376f01.pphosted.com ([185.132.180.163])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUUY-00000004ziT-3UpF;
-	Mon, 07 Dec 2026 08:54:41 +0000
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796633675;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=njyrx0QUa00rmi8Nb8ic0T0LiuTOYvvOkpMDZjrkNCE=;
-	b=bSI4Ga/wjPFwMEsqi/P5CAI3UAiB7OLCTdvPOWyCpx4S/HlR55k8fc+eSIBvo/TN42lBlx
-	JoZxh+ss3zuMCdyOaMQR/JEJaPC/VYfRUl2nN4AIGvBm9xywg1DhqSDx0BYuXjVA8jte6G
-	Tm/JAwwL1N+kPJYQuX5xrtmao+m/WHG9pB4eZBmf6rMgQoHnzbFZDFL9fIFBM4uFFT9B3p
-	2Y98NMlfZm1jlNxpwee1U2Mi7M6VIBkWaOs/Gs6H8wTVHcoPM9pajFiwscPPV2TIjU08yo
-	IDOi7Sr/HMK9ZzxX8p70IelTf0E7QhteBeQnkgyZ2DtZh9zyI5cumz2X75eH/A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796633675;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=njyrx0QUa00rmi8Nb8ic0T0LiuTOYvvOkpMDZjrkNCE=;
-	b=bg9S2XNe3fZJ1wBguqGUrkGCs5sADVcUeFm8aOaCyDMlfueoOKo9FkLpDIZ0V8fLGkQpWN
-	t6FWWVcAEl89GxAQ==
-Date: Mon, 07 Dec 2026 09:54:22 +0100
-Subject: [PATCH v2 3/4] clocksource: hyper-v: Explicitly include
- asm/clocksource.h
+	id 1xaUjF-000000052iB-3vTh
+	for linux-riscv@lists.infradead.org;
+	Mon, 07 Dec 2026 09:09:51 +0000
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B78T85A098527;
+	Mon, 7 Dec 2026 09:09:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=uRh+I900zWPKTmaB7ZvcZaj
+	aDndO3fLi6KLBtc9v3AI=; b=R+Ssbifb/A8eWuiJhr7ZvkJHqzm1sJDiPOgurZr
+	LISJXf30nDSYJPlsI8vLPaMUxeEeruEj1Zv80jzkMxQdM6hOkGauC6ZqfJiG6+zM
+	//03H6HizaTin0BRqrG3DyFH/Kw1Aopwp99TTfozqPzHK7GQmVBobXJ7BrULSVON
+	5QcvIsppDcft1wDpX9jTit4/LRa+43AxRL1GkdBrVG1Oo9JA8P6QK4WX6ZJD5NzD
+	Rn1wsZlrWgdoAfpB3sWcOGqzDg5RWolb50cj4s2U8HQVaSq2nOxnyoG+svJwog29
+	eoiY8ayeC27c9lK0H571rzSwGifaaSh9XlvnlcppocL2xOg==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jcbjy1c1s-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Mon, 07 Dec 2026 09:09:20 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 09:09:17 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Subject: [PATCH v4 0/6] drm/imagination: Commonize firmware segment loading
+Date: Mon, 7 Dec 2026 11:09:00 +0200
+Message-ID: <20261207-b4-commonize-fw-segment-loading-v4-0-54f2b4e114f2@imgtec.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261207-vdso-asm-clocksource-v2-3-b18f58d1758b@linutronix.de>
-References: <20261207-vdso-asm-clocksource-v2-0-b18f58d1758b@linutronix.de>
-In-Reply-To: <20261207-vdso-asm-clocksource-v2-0-b18f58d1758b@linutronix.de>
-To: Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
- sparclinux@vger.kernel.org, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796633668; l=806;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=+PeVF8F4KZy2THd6xPfCEDSDJO37/2Adi89hMhXqZUg=;
- b=GCkitRxqWhQ2LmCdEZ94Ofn/jwPIjI/DwGzBz4/8WcEnDIO99ShPaQvosMfXDcp/CiTpGmQv6
- XBtC7410ufRAyoSxphH7NRQZJOyx3yBKiThnKX2Fzv8OH6xwQzy4hbC
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+X-B4-Tracking: v=1; b=H4sIAKx3FmsC/43OwW7CMAwG4FdBOWPUJE5bduI90A5t6hQjmkxN1
+ w2qvjspHNjEAS6Wfsn+fk8iUs8UxcdqEj2NHDn4FHC9EvZQ+ZaAm5SFylQupTJQI9jQdcHzhcD
+ 9QKS2Iz/AKVQN+xZkWTZl4ZwhW4ikfPXk+PfWsP+85/hdH8kOC7tsHDgOoT/fXhjlsvd+2yghg
+ 3ybm8JVRlVW77hrB7KbdCWWulE9wDRegyqBaFxjpNE2w+wJ1H9BfA3qBJZYI2rj6lzjP3Ce5yt
+ XpzsLgwEAAA==
+X-Change-ID: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Paul Walmsley <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>,
+        Kees Cook <kees@kernel.org>,
+        "Gustavo A. R. Silva"
+	<gustavoars@kernel.org>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+        <linux-hardening@vger.kernel.org>,
+        Alexandru Dadu
+	<alexandru.dadu@imgtec.com>,
+        Matt Coster <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796634557; l=2406;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=I2abFcg3ubuzspdS/KbCEtZzSbyK8fkPTzn02oO+ikI=;
+ b=HHluKf+4W8qf/2aiNqCyKT9uualiMew0616nEt81XvZoAuMC0+rb8ykXYwC2o+L+0YJp3LVVZ
+ arTYZWjnOgdCmnyRXGonIwn5Z1GAOBDaZK/+bSue3uwUH+OTN67WWd0
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Proofpoint-GUID: WucgmwhDUlZbe20DK8_NVVC4DsK-Hi8Y
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfXzibcIEO+jedb
+ roa6p9I3fvkc04UCCynJIrTOJmHRphY4oswL9puAc6VFpsQA3mxp7KcRIN5695T5onj0/luIdfW
+ 67+NP3VZ0L/9OQ0OYwNZSEp0+rAmT6RJGhQS/u5W2HeuVUVMiCyiJK9oXK5eg7peRQtq6JVj4mm
+ 802owwOKUWKCb5IdPohzYcbVXPPXxiZDjE0Gdm+s/UnZOpv70HU0UJrFuhnW+ALHm0CmQYYxqc+
+ zI76Mxy1gdXewyGwrZNN4UuItWL0yH6dgkT/8+Rlk5I7AAxTzEYksMXzKwR4asHW10R0EfbBPEz
+ 1zQZ53RSNUEEAPZUnIIutwwZ5BKDSVXUu5HL1N69g599ugfEY7mZDc4nKwdR7fCu8XoFrLZnKWf
+ XsPRLHjLUE03BLpsvJtwIXBhbhDlJxva1QyGvjicS9gHYkAOgGXGsaKjnEwLFl5vqPxdPtDvjiO
+ KeLcfZLxOTHdFQ+e6OA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfXzQFSUsresyL/
+ F+0iFHB+5JpVtwvnA5j4gA4aG2h8w2uvFHSQZ8XojJ1jOgIgCpfVHpJWiswtxFbwR7IL60k5o54
+ nrUUmHssgK1IuDOY1QM0KlXvhryxi4w=
+X-Proofpoint-ORIG-GUID: WucgmwhDUlZbe20DK8_NVVC4DsK-Hi8Y
+X-Authority-Analysis: v=2.4 cv=GpfXaU1C c=1 sm=1 tr=0 ts=6b1677c0 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=pxD__CqNsPjxtsVnlPsA:9 a=QEXdDO2ut3YA:10
+ a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_005439_029028_24B9F91A 
-X-CRM114-Status: UNSURE (   6.63  )
+X-CRM114-CacheID: sfid-20261207_010950_289354_E09950AC 
+X-CRM114-Status: UNSURE (   9.13  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,30 +123,74 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhlIGRyaXZlciBuZWVkcyB2Y2xvY2tfc2V0X3VzZWQoKSBmcm9tIHg4NidzIGFzbS9jbG9ja3Nv
-dXJjZS5oLgpDdXJyZW50bHkgdGhpcyBoZWFkZXIgaXMgaW5jbHVkZWQgdHJhbnNpZW50bHksIGJ1
-dCB0aGF0IGluY2x1c2lvbiBpcwphYm91dCB0byBnbyBhd2F5LgoKRXhwbGljaXRseSBpbmNsdWRl
-IHRoZSBoZWFkZXIuCgpTaWduZWQtb2ZmLWJ5OiBUaG9tYXMgV2Vpw59zY2h1aCA8dGhvbWFzLndl
-aXNzc2NodWhAbGludXRyb25peC5kZT4KLS0tCiBkcml2ZXJzL2Nsb2Nrc291cmNlL2h5cGVydl90
-aW1lci5jIHwgMSArCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKykKCmRpZmYgLS1naXQg
-YS9kcml2ZXJzL2Nsb2Nrc291cmNlL2h5cGVydl90aW1lci5jIGIvZHJpdmVycy9jbG9ja3NvdXJj
-ZS9oeXBlcnZfdGltZXIuYwppbmRleCBkZGRmZmY0NThlYmYuLjRhYmI5OGQ5NzgyNyAxMDA2NDQK
-LS0tIGEvZHJpdmVycy9jbG9ja3NvdXJjZS9oeXBlcnZfdGltZXIuYworKysgYi9kcml2ZXJzL2Ns
-b2Nrc291cmNlL2h5cGVydl90aW1lci5jCkBAIC0yNSw2ICsyNSw3IEBACiAjaW5jbHVkZSA8bGlu
-dXgvZXhwb3J0Lmg+CiAjaW5jbHVkZSA8Y2xvY2tzb3VyY2UvaHlwZXJ2X3RpbWVyLmg+CiAjaW5j
-bHVkZSA8aHlwZXJ2L2h2aGRrLmg+CisjaW5jbHVkZSA8YXNtL2Nsb2Nrc291cmNlLmg+CiAjaW5j
-bHVkZSA8YXNtL21zaHlwZXJ2Lmg+CiAKIHN0YXRpYyBzdHJ1Y3QgY2xvY2tfZXZlbnRfZGV2aWNl
-IF9fcGVyY3B1ICpodl9jbG9ja19ldmVudDsKCi0tIAoyLjU2LjEKCgpfX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1yaXNjdiBtYWlsaW5nIGxpc3QK
-bGludXgtcmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9y
-Zy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
+- Clean up and refactor the PowerVR firmware-loading path.
+- Remove duplications in segment-loading logic and removes the firmware 
+  blob after processing.
+- Save firmware metadata at runtime in a kernel-internal format.
+- Fix the sizes of firmware header fields.
+- Remove duplicate GPU-address helper function.
+- Implement a direct lookup when configureing the segment MMU.
+
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+---
+Changes in v4:
+- Remove ID field from pvr_fw_segment until it's actually needed.
+- Restore the original order of the function calls in pvr_remove().
+- Link to v3: https://patch.msgid.link/20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com
+
+Changes in v3:
+- Unplug the DRM device before freeing firmware metadata (issue pointed by Sashiko).
+- Link to v2: https://patch.msgid.link/20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com
+
+Changes in v2:
+- Added small updates to target some Sashiko remarks.
+- Link to v1: https://patch.msgid.link/20261125-b4-commonize-fw-segment-loading-v1-0-69657fa52ac3@imgtec.com
+
+---
+Alessio Belle (1):
+      drm/imagination: Avoid loop in configure_seg_mmu()
+
+Alexandru Dadu (2):
+      drm/imagination: Fix size of FW header members
+      drm/imagination: Save metadata from firmware
+
+Matt Coster (3):
+      drm/imagination: Remove get_fw_obj_gpu_addr()
+      drm/imagination: Release firmware after init
+      drm/imagination: Generalize FW segment loading
+
+ drivers/gpu/drm/imagination/Makefile       |   1 +
+ drivers/gpu/drm/imagination/pvr_device.c   |  64 ++--
+ drivers/gpu/drm/imagination/pvr_device.h   |  15 -
+ drivers/gpu/drm/imagination/pvr_fw.c       | 536 ++++++++---------------------
+ drivers/gpu/drm/imagination/pvr_fw.h       | 195 +++++++----
+ drivers/gpu/drm/imagination/pvr_fw_info.c  | 346 +++++++++++++++++++
+ drivers/gpu/drm/imagination/pvr_fw_info.h  |  22 +-
+ drivers/gpu/drm/imagination/pvr_fw_meta.c  | 124 +++----
+ drivers/gpu/drm/imagination/pvr_fw_mips.c  |  50 +--
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c |  44 ++-
+ drivers/gpu/drm/imagination/pvr_fw_util.c  |  17 +-
+ 11 files changed, 777 insertions(+), 637 deletions(-)
+---
+base-commit: c88084027d0e922dd925b96e5a0d184ba04a8f43
+change-id: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
+
+Best regards,
+--  
+Alexandru Dadu <alexandru.dadu@imgtec.com>
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
