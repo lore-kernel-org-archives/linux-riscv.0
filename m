@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ADA9606A335
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:30:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D313606A32D
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:30:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sx8VF159;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=pphOdyPM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=evFi8Rep;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=d+9tf6nj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,45 +14,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QeIlUV62GMH1Y3kTHDsy+rtRcYxtysvMZ2dnEL7xDPk=; b=sx8VF159wSVMKzBr+IIZLZ+cCa
-	c/bxVZYgdrhjIkEzUtl5BzBuEp//sk6XRBny0NGzXwGV8qPzi1OmytM1qrENwK3V0vdQ81IaIJrGz
-	C1WXROGhIbjDvh1TE/oyt9J+5R/cY2WYld2ws2o19Z6JKOSustuDNnPRI6b63BY548gUNV8r4/3mh
-	a1gC2P1PsE6zpamKreHgMeWiAwdoYPFDXbB7mTmC++349uv8+pfx/dnYlwQ0l8euDhDvJamh2n7OD
-	qws0tma/aYOs1cXxveYeLzkD5BWfW1YnGt/fpWLq38mGH0C04j/kJVoyQWGJVoKZwHll6rYp+ivlQ
-	FoavRqmg==;
+	bh=9nYnOHs+HUy/OdsxdNVi2lyBdgELf7WR2VBND1IKkeo=; b=evFi8Rep0n8glix3g6NkKkvTw+
+	nNf1Sr6t6AJUhUXZhBNq9luulpfQxDKHtJoEViBDu9oIIosH5NHRi4D2/4TOm7ZOgLyA1vOTgztKx
+	RLjNUh25gmqctXdWbRpbptR6ghIsDPVrahEZ4GOJfYX22D6E8rcgvQyXAQjKRHK1Lq542EE2ahw85
+	A4AMOylDw2XUcFrRE9OqFbG7F4fLDFYZyGZMvN+rfIhdP394aIl1rD7mCzekzx6kPVy7TmIvIGB//
+	H3D6C9d3xayMgh1Xpwzk8UkYKqWed0VrtcrgN/lvKQmEB1rkHi4f5SKrKEmXYZLLygnbKRDhMlxJX
+	TvwBR7jQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqaE-00000008U6i-1W5d;
-	Tue, 08 Dec 2026 08:29:58 +0000
+	id 1xaqaX-00000008UDN-11aw;
+	Tue, 08 Dec 2026 08:30:17 +0000
 Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqaA-00000008U59-48GE;
-	Tue, 08 Dec 2026 08:29:56 +0000
+	id 1xaqaV-00000008UCT-2YRs;
+	Tue, 08 Dec 2026 08:30:16 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Z1zwEVr7SDBAy5MPXG4z5ok+U7qMvqZLbWCaLvThJJQ=; t=1796718594; x=1797582594; 
-	b=pphOdyPMWRbngK0wfdRw2f0U4S31FEVEhIgNcEpG3Hz6uNFQJcSOez8NS5IhQUvJk/pd3EPMicu
-	2pNYqq/SaX8l4F1Irh6smlEkvyck+0njxg02hf6AQ6EUsEEntOhFiSK56p4iORgLzyxJ8NGwIIpKi
-	kx127n9N6j9a7+jrfNwZmSknFpAWMrri2guOA6dHeP6vaDMjMnfkMREwqA+iNnBP3NmmgNT1HjGQl
-	PkGr2L4n+i15q0QaAl/UYZDLpYrO3wjrQzTGu4Y+mBZg6hC9ybqu5A42XRr5oWXfjwlURtnJS3dHK
-	N1YLCjDZD2Aau0dGAXE/O9ULp0Oc+nHBGc4w==;
+	bh=g3/CAdm7pD9kuWMxos+1RHF63lOL/jWplLTeOp0q3WI=; t=1796718615; x=1797582615; 
+	b=d+9tf6njp7SNUx/jdDY2m3kr6sSIBW0KYt6kq4zwlhRXksTmXT10IASuRCcmYFbbTuMOcfaHUAw
+	sLBdmxU8vNtL+TrrVhjmjA052fxRVdypBCDltw0HiZQZy3RivYt78NWfpU9ZyCee7S+xkMcDK7yWA
+	O5GosUiMoygsATcYYeRA8naFJ0jGcmUjN6o8KAfZKgslX9/uCutlGUJxbSKqtP4kKrEIgdg3/HGeZ
+	0sYVdNWodEvV67WB1LDFP+M988Ru49CaYf+4MXHMFAZJ7jBMuALWQXO+UZ+Cj6LyW4eD5Rkw+8942
+	yzgRn3SmmVTgsvlJavOdHaRGXv8N+n1KzjlQ==;
 Received: from [167.220.238.219] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xaqZr-005w1B-Hs;
-	Tue, 08 Dec 2026 03:29:35 -0500
+	id 1xaqaB-005w1B-Rg;
+	Tue, 08 Dec 2026 03:29:56 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Tue, 08 Dec 2026 13:47:19 +0530
-Subject: [PATCH v2 01/15] mailbox/zynqmp, cpu/hotplug: Update name &
- callbacks to match their hotplug states
+Date: Tue, 08 Dec 2026 13:47:20 +0530
+Subject: [PATCH v2 02/15] soc/xilinx, cpu/hotplug: Update name & callbacks
+ to match their hotplug states
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261208-fix-cpuhp-state-names-v2-1-c358f263e6de@csail.mit.edu>
+Message-Id: <20261208-fix-cpuhp-state-names-v2-2-c358f263e6de@csail.mit.edu>
 References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -111,8 +111,8 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_002955_032849_BF719115 
-X-CRM114-Status: GOOD (  12.77  )
+X-CRM114-CacheID: sfid-20261208_003015_655982_0AAFCA8E 
+X-CRM114-Status: GOOD (  14.30  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -133,12 +133,12 @@ X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SGI setup registers its CPU hotplug callbacks at
-CPUHP_AP_ONLINE_DYN, but names the state "mailbox/sgi:starting".
-This is misleading because the 'starting' suffix denotes the earlier,
-interrupts-disabled STARTING section, and not the ONLINE section.
+The event manager registers its SGI callbacks at CPUHP_AP_ONLINE_DYN,
+but names the state "soc/event:starting". This is misleading because the
+'starting' suffix denotes the earlier, interrupts-disabled STARTING
+section, and not the ONLINE section.
 
-Rename it to "mailbox/sgi:online", following the naming convention
+Rename it to "soc/event:online", following the naming convention
 documented in Documentation/core-api/cpu_hotplug.rst.
 
 Also, rename the registered CPU hotplug startup and teardown callbacks
@@ -150,42 +150,41 @@ which gets reflected in sysfs output and instrumentation.
 Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/mailbox/zynqmp-ipi-mailbox.c | 8 ++++----
+ drivers/soc/xilinx/xlnx_event_manager.c | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/mailbox/zynqmp-ipi-mailbox.c b/drivers/mailbox/zynqmp-ipi-mailbox.c
-index 2b81bedf0653..5492c2e49f6d 100644
---- a/drivers/mailbox/zynqmp-ipi-mailbox.c
-+++ b/drivers/mailbox/zynqmp-ipi-mailbox.c
-@@ -775,7 +775,7 @@ static int versal_ipi_setup(struct zynqmp_ipi_mbox *ipi_mbox,
+diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
+index f733dc42b3b1..41ea6774a851 100644
+--- a/drivers/soc/xilinx/xlnx_event_manager.c
++++ b/drivers/soc/xilinx/xlnx_event_manager.c
+@@ -550,14 +550,14 @@ static irqreturn_t xlnx_event_handler(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
+ }
+ 
+-static int xlnx_event_cpuhp_start(unsigned int cpu)
++static int xlnx_event_cpu_online(unsigned int cpu)
+ {
+ 	enable_percpu_irq(virq_sgi, IRQ_TYPE_NONE);
+ 
  	return 0;
  }
  
--static int xlnx_mbox_cpuhp_start(unsigned int cpu)
-+static int xlnx_mbox_cpu_online(unsigned int cpu)
+-static int xlnx_event_cpuhp_down(unsigned int cpu)
++static int xlnx_event_cpu_offline(unsigned int cpu)
  {
- 	struct zynqmp_ipi_pdata *pdata;
+ 	disable_percpu_irq(virq_sgi);
  
-@@ -786,7 +786,7 @@ static int xlnx_mbox_cpuhp_start(unsigned int cpu)
- 	return 0;
- }
- 
--static int xlnx_mbox_cpuhp_down(unsigned int cpu)
-+static int xlnx_mbox_cpu_offline(unsigned int cpu)
- {
- 	struct zynqmp_ipi_pdata *pdata;
- 
-@@ -863,8 +863,8 @@ static int xlnx_mbox_init_sgi(struct platform_device *pdev,
- 	irq_set_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
+@@ -660,8 +660,8 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
+ 	}
  
  	/* Setup function for the CPU hot-plug cases */
--	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "mailbox/sgi:starting",
--			  xlnx_mbox_cpuhp_start, xlnx_mbox_cpuhp_down);
-+	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "mailbox/sgi:online",
-+			  xlnx_mbox_cpu_online, xlnx_mbox_cpu_offline);
+-	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:starting",
+-			  xlnx_event_cpuhp_start, xlnx_event_cpuhp_down);
++	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:online",
++			  xlnx_event_cpu_online, xlnx_event_cpu_offline);
  
- 	return ret;
- }
+ 	ret = zynqmp_pm_register_sgi(sgi_num, 0);
+ 	if (ret) {
 
 -- 
 2.43.0
