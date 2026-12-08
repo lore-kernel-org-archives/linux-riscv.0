@@ -2,134 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7298606A32F
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 02:44:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B751606A33A
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 02:50:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ruhyHBwv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L/LeMsNi;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KqUQ7nJP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Mq/LAbhDKrOPp7s5BU+9YqdV3XgmXus9yhUv7/MSY/s=; b=ruhyHBwv8FHCSbLZ7H34eGkhUF
-	1wFOB2SRnM91kbn2LmR7wm4HG1P+FbZBY1Rk7e71l/vL6k+ievIrTGTNeRmuj+DJPX0i3bvdSnOo/
-	TF5TZeBVyjdJLUkHz5PbGahY50cpiYjN/lUxf/Z0KzMCMDtPLGmLtpckwTRqJ7Kes+G9JNn32VxDd
-	l/V4KqOJyGBL0n2ugfnMe8EqXx2YGCpNqMBASyeyOoFkRg+71Nbw9AWR66IKpLr1w96cUqEE8oajY
-	LS53ZZE91X5/VfTkAGmj2QLOKPZ/AvmRJkC2g5r03wWh8ZM9Lay5YmXwc+I48hGPnZ+zt62sGLUbD
-	MMSZNetA==;
+	bh=v+y//O1eIauVgKqMFrPzSsKXFiX5HZ6s+rhFRMFIGcE=; b=L/LeMsNiXfn5nQxdnOih3ck8Sn
+	2y9zoMZ9/jv+SpamZcahn5kv214fixGGU+W/DhioBonvBJDVAVTiIPosDWTXTrreyUC+Aevq4xg/f
+	+bFkiFWWlx3axwZviM8X3++x8OYghBuQR07VdYcrgWjakwCCfDY9bAWlNJsD8TUwAGhUlfGR1hUSB
+	/jVC28rfUtYKyDUrZfOzlgVIGQhoXN6zBjnNuuCOe5W7+OkN5JHh6Eq6TMLpfjFMe/cDJZUhviDg5
+	00Fq3mSiTWTrXrOcSYZ+MOAOUqhCP3PfPQx14t2LYmvWQSqST2V3Rv3amA/JfPfDNQrjeeFockb1k
+	nmRCMUpA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalBC-0000000800P-48SG;
-	Tue, 08 Dec 2026 02:43:46 +0000
-Received: from [2406:e500:4420:2::70d] (helo=CHN02-SH0-obe.outbound.protection.partner.outlook.cn)
+	id 1xalH7-000000080vo-3tQL;
+	Tue, 08 Dec 2026 02:49:53 +0000
+Received: from mail-pj2-x02.google.com ([2607:f8b0:4864:39::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalB8-00000007zyv-3ZuJ
+	id 1xalH5-000000080us-235t
 	for linux-riscv@lists.infradead.org;
-	Tue, 08 Dec 2026 02:43:45 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=jDSAKahe1Cz7h5Lrd2l2toAA7ifoYxidSkg0dpRrWmSw+yJv9l57CbqvEdEmHR6iWbKLbO9VAyvb2zXzhum8n0WkHowqLHAY3UfoYlTfRt9/vQQwPCPG2fj6rjKlkHDWRMncPv2SE+79pfuLB795jh0pNHcrgQFBIOHQgvZCmX4G2DICpLAKxhUp6yZ+yTEEsHDUdfBSif9Vh/Xjj9vzfNIxJwEv579aqxOKkz4+5NKyxpMycO3qYapS/PhGyq8CQmjNke3xt/iH33OCcC6ZIKG9V3maWGPqZDy+ni5eC8AzYoeuscaqEedHxhmTk/S2aoJHt4fh99odSEpnOrtgHQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rSd6C4xO1YZ395Te9Gzj1wSUeBxODnJJn+nUgxBV6c8=;
- b=DNNsaDUJhMI1yrZkKsRO4V7JboGM4fdM1XgW3260MynAgYtba1Mp/3OirON5uEqgp0kBKW91QZba3urZ6erx7ZRtVJ8jKOyPa7UwYSGLmZ6cXBxFlKi7VUpKxXm/pWdSGLpxZVHPMlhegMQ8O+1tX8ow08XKQWcCGIutcb2JNsosOpaCQSfbUNw9sN7bNcIep8hynyvZlIxychx6ezr5NzzhdMEgBfoKwM9F8AG9zhGiaqOajsJqVXVUvkJ03k5R+UeprR8bAHcy39mRkp4SIKXBMMzpFyiHlv8bKi13kU/6vVAMYqDnAbxAlO9DfWAsUNNiJG0pLltXY4atDySY0Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510:7::10) by NT0PR01MB1071.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510:3::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.19; Tue, 8 Dec
- 2026 02:43:28 +0000
-Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
- ([fe80::be4a:d29e:5188:b37e]) by
- NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn ([fe80::be4a:d29e:5188:b37e%6])
- with mapi id 15.21.0639.018; Tue, 8 Dec 2026 02:43:28 +0000
-From: Hal Feng <hal.feng@starfivetech.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor@kernel.org>,
-	Emil Renner Berthing <emil.renner.berthing@canonical.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Albert Ou <aou@eecs.berkeley.edu>
-Cc: Maud Spierings <maud_spierings@hotmail.com>,
-	Hal Feng <hal.feng@starfivetech.com>,
-	linux-pwm@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	Tue, 08 Dec 2026 02:49:53 +0000
+Received: by mail-pj2-x02.google.com with SMTP id 98e67ed59e1d1-3b5aabaaf5cso1294299a91.1
+        for <linux-riscv@lists.infradead.org>; Mon, 07 Dec 2026 18:49:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796698190; x=1797302990; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GAhXLaD8J5D3nt5RV+QsHI2hZGIkeaty5ryTw9jJgkw=;
+        b=KqUQ7nJPIEpYGBs9yrc10b2GEMS4/y+Kmo3/bgu8MPz79p+Uhk4KSieeYvalXBPrMr
+         FEsiTJn4LbKVKpFlSPQgaok77yZ7whfE7MMcZh0RBr3tUCNE2E+WfBR3cfxKRN6cKvxX
+         dvUGBzVW4bz/+vjumquXqkmg7+SRrCcH9BzevtOrmuQ/ERLizzLy+0513ZAfZBe7DKMT
+         SWVnEMY0xT/jZfQtzO001fGxbh7HkB0w2Oj5FT0Ik3xbhtivb6aW9vZvN+P5p/4aPWNc
+         RfN+7dDPtGYo5OmV1xoqWxthWRuGXpm53DYPNhAPYwlDCkFXlK/V8eXPVJYe7rW7648Y
+         wjYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796698190; x=1797302990;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GAhXLaD8J5D3nt5RV+QsHI2hZGIkeaty5ryTw9jJgkw=;
+        b=p1tbtAWm4SOTMeLuge6juAgTBLldpvI9mo0EHwDMModdrmBvesYtOqZzywq3nsruec
+         kuLpRpDMZEM2+DJES/e/E9j6je+rePWiK3mwChiyyekz/DEfsDGQvAZzel8YDwWjlvVB
+         ISik4Wl9gwRWNb7+zN3UMlfv4opQynWYcgcZcLHfCBrbJESgEgS3hIWCeDQhzSbaBErY
+         OrvJ5P+TugBayJtFUQBm2bnBskjL9dhhiHvG5SBgF+oYqBsAF+fjIQdO4PMPhkf0xIpi
+         Pi+01LWIaoA4mJ9mxMeZPOcrnzmpEPAkJcVoi8YVmUU8M3i+bCY8Dti2BHf9e6UqtX9/
+         e7Tg==
+X-Forwarded-Encrypted: i=1; AL+hErHmKLOQSlZmQ2VT48fxj+aT+I2BDwGXLTEaEqmCJ6JsQ/EqMRLGlkC6f0iFoIMWH6ZrPK2hmpc9L1rPgQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEihN+yCjTl72C5Hw5wDeJFX3rnp7Po3oVzaJRdf4EaGqAOkxRG
+	5yzwTVQWFjUImu3aZIDDbOhZaMV7R6Rf27sPMtJhol7zcIAASOLQSAPz
+X-Gm-Gg: AZFdTZckw4QS9cg0+danrFj4TCL+nsP+0R4kc1yFZkdghaRXh1oZfYNOZTczxUXhPd+
+	yGpvLz3wcXWEUWDATimiHQOv/vHwV9zOnR3E24Jncvw50+xlSerX/UqPoyniio/FxdGumClRqTq
+	tRx9pKAxWNFTsIZljObEYtRQzCybidL1upiEFp612tSxkwTZi7bMhX6P/tI2WzAmi9KiYckNpuX
+	8d+qqemshZHxu01DaFfZIIJLgv4tHESqfE+PqWmFgU6fcDAyD58jZ8gR9SSVlHA7dh2w9FGhSc1
+	pHTCfn0Y15sP/f3jP8ZZ7Icbx8IFoSbH5XWUl4T/Qhx8KKI4vemTdIPSvH7MhvGliUMnL0RN8dy
+	nNfHmC503U5iLogzjp99u5WhZLdQoFtgTdeYKaljRfBhCkjmhVGnDcNP6G340PVBiJOfxgtK21M
+	vlnGpGT+KLQiNKk3tpPIXeX4gJGd/tTwISh2KfAogf2yXGFSumQHuy61w32YUQsL2ySUdi5cByX
+	VRbHiGiobrVTTYS29U6q1N3rB6P36333Gp+5J6ktpTgd7uis/JB4ce576MavGa4N0KxQQY8sfS6
+	pT76jNImAWFfEUqOFXpIDFZjkxdJd4r9k+TXKQTN3MY=
+X-Received: by 2002:a17:90b:1b0a:b0:3b3:c930:35d5 with SMTP id 98e67ed59e1d1-3b5e066f000mr10356825a91.61.1796698189546;
+        Mon, 07 Dec 2026 18:49:49 -0800 (PST)
+Received: from intel.company.local ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.49.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 18:49:48 -0800 (PST)
+From: Wandun Chen <chenwandun1@gmail.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	robh@kernel.org,
+	baoquan.he@linux.dev,
+	rppt@kernel.org,
+	m.szyprowski@samsung.com
+Cc: catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	chenhuacai@kernel.org,
+	kernel@xen0n.name,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	hpa@zytor.com,
+	saravanak@kernel.org,
+	akpm@linux-foundation.org,
+	pasha.tatashin@soleen.com,
+	pratyush@kernel.org,
+	ruirui.yang@linux.dev,
+	robin.murphy@arm.com,
+	ruanjinjie@huawei.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev,
 	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [RESEND v25 1/2] dt-bindings: pwm: opencores: Update compatibles, examples and maintainers
-Date: Tue,  8 Dec 2026 10:43:19 +0800
-Message-ID: <20261208024320.3435-2-hal.feng@starfivetech.com>
-X-Mailer: git-send-email 2.43.2
-In-Reply-To: <20261208024320.3435-1-hal.feng@starfivetech.com>
-References: <20261208024320.3435-1-hal.feng@starfivetech.com>
-X-ClientProxiedBy: SHXPR01CA0010.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c311:1b::19) To NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510:7::10)
+	devicetree@vger.kernel.org,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	iommu@lists.linux.dev
+Subject: [PATCH v11 0/8] kdump: reduce vmcore size and capture time
+Date: Tue,  8 Dec 2026 10:49:24 +0800
+Message-ID: <20261208024932.2843062-1-chenwandun1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: NT0PR01MB1102:EE_|NT0PR01MB1071:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8c04619f-f021-4653-a868-08df54d509d9
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|52116014|7416014|18002099003|22082099003|38350700014|10067099003|261028144727099003|56012099006|260925022911599003|260925021311599003|260925021911599003|261026121527099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|3023799007;
-X-Microsoft-Antispam-Message-Info: ODVj5M+0RfFEqMVOwmGCzLzWaw6ghMI2mkYnpiHxvfcH2rqpyUPAaeu0jirL0NAipVZKnRBBR/cUxXnsi1iqc/yJXKaaB8pMuFIFO1qvQ/AIVPiVq/fgCpUAs8mi2STVMwDgNlPwbtY/fk+B2kkWaMMbupMTjR9Fob/Z73NWASAT3LvCK3zBNKx6ywsx1KEDU2fUxYWzqaOKf6b7MQ9QyYWoypG73le5faus8uyJ+/LVfxhkE1xL3Fg72DeMg+saHEwpqauSxDdtja6QWeD/cWa2KyAEgHJObhNkU0po85Qga9Gv8GCL4OUvwEoRgTANec6QfKWMufSr88doELjX5WNCywLtX0JNWPD3DoVUCjaNvTRltP29T3qNSaEe1tT2YyjjhYgiTM2D2D95H0V7c0JPBBOhTH1C0pM8wfMOnQsC6xyGKWIo4Ngt5qP44Te+3m/GdvLhoM/zg9QBbLKkoFJClSyhBiAogJ+EU6snafoAI24QEREJtcaDSkhvgsDRQOsEFQAso9w1zDz1uRRjZQ57fTpJsrwRI+HeRLIqC0mt4pxo2Yr/jtVxXIPVOW+a
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(52116014)(7416014)(18002099003)(22082099003)(38350700014)(10067099003)(261028144727099003)(56012099006)(260925022911599003)(260925021311599003)(260925021911599003)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?4uA/5WWrIeCobXJ1QDH/FgbUU3jQwqk1d3kVL++GSP5EKbRVBcaDiUc9+K29?=
- =?us-ascii?Q?P3yliMn6x53RexpDqN/5UDRg2jzgjuRIpwmkoDmO+b+2egSXhNaQya6dPSNk?=
- =?us-ascii?Q?3Rf1Sb04bTlA9xK8+5bdr6VyADIivkc29aGEClUIurhY6t73Nh/nvndry3vn?=
- =?us-ascii?Q?Q8VN4QmPtRvBCS+T5j/l+2n6xqYSlVE4JwkutsdnvH0f0Cn1d6R53Epqz+m/?=
- =?us-ascii?Q?2mMVTrBr2I/GLA/Xgy6HEk1RAc6aqWyAD9jzj8JfZVmEKYHZqlHf+cWCt/UA?=
- =?us-ascii?Q?wBPj3jCmPAgj4RUo2U9KkrwRRAAqTOvVwvTV1OGf9YREnvFnptE3GXPXQ66m?=
- =?us-ascii?Q?urNygJcBMH46VITPexMh9CC0JCMfaplL7uUr2HGYxkuhkGjgdFXVLEZOjLOj?=
- =?us-ascii?Q?iRoDwhDJKd/tJH0vmLQCQyGNo6KSuHmHNbJ9ZObfBBmwOYbN/jtisw3ZLA9s?=
- =?us-ascii?Q?j5F8NLieRWJmmt0VorYJD5bye0LSzfFu7v3jHKJOATu9+IhWjqdhKVImQt8n?=
- =?us-ascii?Q?QaD5146RK8OlrfaEu0TJBLHjGJZzutM5WCZwO7bEdze4AgUWAwiyInHHqXCE?=
- =?us-ascii?Q?puibL62cpE+07f8NJ40V5oZsHQDQE4bCg6f+Tdc5EKqWyvw03bTQ10z9Tc5i?=
- =?us-ascii?Q?jOhWuEPgJCNt7eOC43PzdSYPTn/6BOtXkIbVLJOIfpBNNcVrllodOL5NRy4s?=
- =?us-ascii?Q?MSJwkOCWTQoZDZyG5xzLA44k7Kr4QobMd1Njz77+c/GufoCDPbGidbdlpNaG?=
- =?us-ascii?Q?yeJXcs/FaRwWqB+VQ5JNNxydotv1k1S0OE8mon2BKjPiGw6k3UQLzynvzbJ1?=
- =?us-ascii?Q?9qBy9JLiusPtLg8YB5wbMVRZJBdWhKLeRuwLLb5/Qp+H/MdI6l2vcsMrcHoX?=
- =?us-ascii?Q?7GFl93ylPAA3Gayqojru3rVVpAOEiBDq+zKCu1xcEqWKrH/qYxhzK8/RJ9Cm?=
- =?us-ascii?Q?gEnUX8VI1aKeY1SxlIk4P/tlTKMVXBPI54J2FROzft5mrP1vqluT1aPpwv0P?=
- =?us-ascii?Q?m88k1O82PwuOcUMozBfFGbogw4BqGWnsksLhE6CNniPv4mP7eXd1Cn6vkKpr?=
- =?us-ascii?Q?sJ4SaeNP/sOpfVJWBUR+vjv2ZmMCpQLf8Z1CmbIixeQxqsYpbmE2AUpX8Hxb?=
- =?us-ascii?Q?Tcayf0EmFtyLPRFzbmO9QOOmuIeDiChYIk6h3hXJWLkw2pCIUMoDyN0WXw9b?=
- =?us-ascii?Q?got0FDqZAU32e7CKXq2GP1knSXs9gqRq7AXoDCS7r9jKvPm2Y6y1xnF/bMCb?=
- =?us-ascii?Q?K7I5+aA+v1DjJXhEE1eJTQuZLxOpieG4IMFiu9GA7VYBJxuBspq9+tOXtJSY?=
- =?us-ascii?Q?4aDYDOTi7C3A8/uOewXJBrhIqwADh9fw8XPpY0EEcIC7Hw79QGpIiKCYc5Wy?=
- =?us-ascii?Q?O5+wJ+FMJ4aYkKQrYG0b2KRacaRdVAfrgrsWEEQ0M0LsTvT9Pw6ZjUTf8jts?=
- =?us-ascii?Q?q1eXyAcVCoU+PhHO6A1tiJ+fFkCSqjdBuEmTnjMkkf0fr4FmPEbYetISobO1?=
- =?us-ascii?Q?hMVUHIob2hCsVZXVcdPVknjYCsKOwgg/VmIfylMN1ZZBIqha16inwHruBdEn?=
- =?us-ascii?Q?AvynTxzOLl96ZK6+nV6V/jxS2KmzOu21VUnZS2drO+c7wMdTX5g6JQBKLx7S?=
- =?us-ascii?Q?cxf+c6brkc9XTfFSowuXWQUqLPqSrb39Mi1e6Dh1KHNHU9fDGl26EJauAhK8?=
- =?us-ascii?Q?PPwN5ttZ0pVThIAKMq5Vs8imbc3HF8EXgnBb9/Jb4o6I4OHsdZ9c2+CrYh0+?=
- =?us-ascii?Q?ktdd8jzwCVGmx+ky/Q/45Jf2h2Q6GQs=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8c04619f-f021-4653-a868-08df54d509d9
-X-MS-Exchange-CrossTenant-AuthSource: NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 02:43:28.1912
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Rbqyjl/YpPgOfdP8wjtUvGP2O5RsAfEzyG/zESJlEQCn1E8v2znxZYUFdadECoJyE/omQ6cYA4vpO16TLp0Y2WGHlDRyAMXmHwj7kgo4ieM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: NT0PR01MB1071
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_184342_896219_CE6D341F 
-X-CRM114-Status: UNSURE (   9.13  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261207_184951_556574_6D2784B7 
+X-CRM114-Status: GOOD (  12.01  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -142,60 +129,121 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove the jh8100 compatible since the JH8100 SoC has been canceled and
-will not be released.
+From: Wandun Chen <chenwandun@lixiang.com>
 
-Change the register size in examples to 0x10, since an OpenCores PTC IP
-has only 4 32-bit registers: CNTR, HRC, LRC and CTRL.
+On SoCs that carve out large firmware-owned reserved memory (GPU,
+camera ISP, ...), kdump currently dumps those carveouts as part of
+system RAM even though their contents are firmware state that is not
+useful for kernel crash analysis.
 
-I will maintain this pwm module in place of William.
+ACPI systems already filter reserved memory out of the vmcore through
+their existing path: firmware reports those carveouts as unusable in
+the EFI memory map, they get MEMBLOCK_NOMAP set in memblock.memory
+(is_usable_memory(), efi-init.c), and the ELF header builder has
+always skipped nomap regions; only DT-based systems currently fail
+to filter these regions, which is what this series addresses.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Fixes: 2529085831b0 ("dt-bindings: pwm: Add bindings for OpenCores PWM Controller")
-Signed-off-by: Hal Feng <hal.feng@starfivetech.com>
----
- Documentation/devicetree/bindings/pwm/opencores,pwm.yaml | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+This series introduces a MEMBLOCK_NODUMP flag (suggested by Rob) in
+memblock to filter reserved memory on DT-based architectures. A new
+flag is needed because MEMBLOCK_NOMAP can only express regions without
+a linear mapping, while MEMBLOCK_NODUMP can filter regions that are
+linearly mapped. Reserved regions are marked MEMBLOCK_NODUMP by default
+so kdump omits them; reusable CMA regions are different because their
+pages are handed back to the buddy allocator and may carry crash-relevant
+data.
 
-diff --git a/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml b/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml
-index 52a59d245cdb..b15468f97b59 100644
---- a/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml
-+++ b/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml
-@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
- title: OpenCores PWM controller
- 
- maintainers:
--  - William Qiu <william.qiu@starfivetech.com>
-+  - Hal Feng <hal.feng@starfivetech.com>
- 
- description:
-   The OpenCores PTC ip core contains a PWM controller. When operating in PWM
-@@ -23,7 +23,6 @@ properties:
-       - enum:
-           - starfive,jh7100-pwm
-           - starfive,jh7110-pwm
--          - starfive,jh8100-pwm
-       - const: opencores,pwm-v1
- 
-   reg:
-@@ -49,7 +48,7 @@ examples:
-   - |
-     pwm@12490000 {
-         compatible = "starfive,jh7110-pwm", "opencores,pwm-v1";
--        reg = <0x12490000 0x10000>;
-+        reg = <0x12490000 0x10>;
-         clocks = <&clkgen 181>;
-         resets = <&rstgen 109>;
-         #pwm-cells = <3>;
+Since the reserved memory regions are filtered out, the vmcore is
+smaller in size and faster to produce.
+
+The series is based on linux-next and is organized as follows:
+
+Patches 1-3: Preparation and bugfixes: switch riscv crash_mem to
+             memblock, fold the duplicated per-arch memblock walks
+             into the weak defaults, and serialize crash header
+             preparation against memory hotplug.
+Patches 4-7: NODUMP infrastructure: switch crash_core to
+             for_each_mem_region(), introduce the MEMBLOCK_NODUMP
+             flag, add a dumpable flag to struct reserved_mem, and
+             mark /reserved-memory entries with MEMBLOCK_NODUMP.
+Patch 8:     Skip MEMBLOCK_NODUMP regions when building the vmcore
+             ELF header.
+
+v10 -> v11:
+1. Patch 7: reworked per Sashiko review feedback [1], the marking now
+   runs from an early_initcall instead of unflatten_device_tree(), so
+   the boot-time memblock walkers (KASAN, pKVM on arm64, iomem resource
+   registration) no longer observe the NODUMP splits, The Reviewed-by
+   and Acked-by from earlier versions are dropped accordingly.
+
+2. Patches 2, 3: minor fixes per review feedback (commit message
+   wording, header file ordering).
+
+3. Rebase on the latest linux-next and collect Reviewed-by tag.
+
+[1] https://sashiko.dev/#/message/sashiko-outbox-238578@kernel.org
+
+
+v9 --> v10:
+1. Rebased on the latest linux-next, which includes the
+   reserved-memory rework.
+2. Patch 7: fix two issues found by Sashiko [2], by skipping
+   the NODUMP marking entirely when early reservation fail
+   and clamping the marked range to page boundaries.
+   The changes only tighten the conditions for marking NODUMP
+   and the overall logic is unchanged, so the Acked-by and
+   Reviewed-by tags are kept -- Marek, Rob, please let me know
+   if you disagree and I will drop them.
+3. The remaining x86-specific race in patch 3 found by Sashiko [3]
+   (Xen balloon inserting a System RAM resource outside
+   device_hotplug_lock) is pre-existing, and fixing it depends on
+   resolving other pre-existing issues first, so it will be sent
+   separately.
+
+[2] https://sashiko.dev/#/message/sashiko-outbox-181183@kernel.org
+[3] https://sashiko.dev/#/message/sashiko-outbox-181179@kernel.org
+
+v8: https://lore.kernel.org/lkml/20261016061549.4181390-1-chenwandun1@gmail.com/
+v7: https://lore.kernel.org/lkml/20260922084256.1515554-1-chenwandun1@gmail.com/
+v6: https://lore.kernel.org/lkml/20260902073116.802752-1-chenwandun1@gmail.com/
+v5: https://lore.kernel.org/lkml/20260806093519.2907771-1-chenwandun1@gmail.com/
+v4: https://lore.kernel.org/lkml/20260630074715.4126796-1-chenwandun1@gmail.com/
+
+Wandun Chen (8):
+  riscv: build crash_mem ranges from memblock instead of resource tree
+  crash_core: fold duplicated memblock arch hooks into the weak default
+  crash_core: serialize crash header preparation against hotplug
+  crash_core: replace for_each_mem_range() with for_each_mem_region()
+  memblock: introduce MEMBLOCK_NODUMP flag
+  of: reserved_mem: add dumpable flag to opt-in vmcore
+  of: reserved_mem: mark /reserved-memory entries with MEMBLOCK_NODUMP
+  crash_core: skip MEMBLOCK_NODUMP regions when building vmcore ELF
+    header
+
+ arch/arm64/kernel/machine_kexec_file.c     | 29 ------------
+ arch/loongarch/kernel/machine_kexec_file.c | 27 -----------
+ arch/riscv/Kconfig                         |  2 +-
+ arch/riscv/kernel/crash.c                  |  2 +-
+ arch/riscv/kernel/machine_kexec_file.c     | 33 --------------
+ arch/x86/kernel/crash.c                    |  2 +-
+ drivers/of/of_reserved_mem.c               | 29 ++++++++++++
+ include/linux/crash_core.h                 |  2 +
+ include/linux/memblock.h                   |  9 ++++
+ include/linux/of_reserved_mem.h            |  1 +
+ kernel/crash_core.c                        | 53 +++++++++++++++++++++-
+ kernel/dma/contiguous.c                    |  1 +
+ mm/memblock.c                              | 16 +++++++
+ 13 files changed, 112 insertions(+), 94 deletions(-)
+
 -- 
-2.43.2
+2.43.0
 
 
 _______________________________________________
