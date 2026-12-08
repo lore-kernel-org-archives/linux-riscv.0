@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A0A1606A6B9
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 06:54:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC8AE606A69C
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 06:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KovOSDiN;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VwRFi25z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gh9pDbbr;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MOE/GBDg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,30 +14,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tJ0k1Qrw1FxEr+z1AZ0vvXUgwzgs6QwDxI7udRj9zts=; b=KovOSDiNI1WGGYGw3FttNjkALP
-	oy7Kd82i6A2Ir/t1t8PQeVi768id/BByR0ja3A/H2wjaNWYscN4Eubljt84uIPG8uFjpJY4D9KScD
-	80CaRjzm6aqqJh4SkVBdwhu72UKgR8xF1+1gE5MX4uQ0BsKsh7Dl3MYTtRPWv652vNUFEvRyDH8nn
-	6tEykroO7T9/fMXUW7fKdSAZwvlNWV25VdtvqMbRilO/bPMh8RCzwwJCkHzVg9C1VE38R3sOgULz6
-	HFd/hdNEWe9iTJ7HfU+K1kJQv96YU8Mlr3huzconCVv4a734Tplmmlb8ODBKklccXkEUGk30VG3E/
-	a86Q5SGw==;
+	bh=EEQZpm2yvADgh3takh+Gn6He5of7ELntex19Rg0qRMY=; b=gh9pDbbrWDfwnAAoDMx3hQpavk
+	yuF8SAXf2PAqkmP9IBslJ489JWdQXUkZ/A9ncRIdcDscjCAzp+M5lrfRnUscvnQRRf+leUN9sHwQv
+	IviwzKLzdGmp7hrKjH5gC1LwFlOK7da09LSLIe1r0ozjJndEeM91lD0y2S6BmWWsQBZXCc+vWsZhT
+	KkrPtR+fHUfFXTs47gvQbarp8gKSZVw73zr9QTsDxFz8REvaOXkcEGteB/r65ikNQBRntWjssfA4r
+	alx1YNHzy3AoyydYh07XdoUItoKEehQfpWt3bl/iqDLDEHVQ+/pjEd9cXddjgIzP5GLvyDvQwm7y6
+	45WBp9AA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xap5K-00000008KY4-0rRY;
-	Tue, 08 Dec 2026 06:53:58 +0000
-Received: from out30-130.freemail.mail.aliyun.com ([115.124.30.130])
+	id 1xap5O-00000008KaW-1XRO;
+	Tue, 08 Dec 2026 06:54:02 +0000
+Received: from out30-113.freemail.mail.aliyun.com ([115.124.30.113])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xap5H-00000008KVc-0GWx
+	id 1xap5J-00000008KWs-2DNh
 	for linux-riscv@lists.infradead.org;
-	Tue, 08 Dec 2026 06:53:56 +0000
+	Tue, 08 Dec 2026 06:53:59 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796712828; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=882PJkR9ekAw0+pcEfdHL+iPcZBuK4yyXcbsgUu9QXU=;
-	b=VwRFi25zWoxQ3GyyETUq2hdLWbpMpTPTiAX+7nULY8W6Vxw2+6beSLBQk/DjhAOsxfQrjnMi4pocZTi/yUh6RI4TrWQrVqFkK+GAnZQCZdwlDtv+Mi0KsZmrMooONQphtuFUdY61ogIYu56xC2eb05H1blfK2gjLU/vSSJL9acU=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R321e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJOM_1796712825;
-Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJOM_1796712825 cluster:ay36)
+	t=1796712835; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=YCz3pmRxD7S1CnJ0X5CAjDV1bxa81LRu/jEnvAOR+OY=;
+	b=MOE/GBDgDZQmtsy97Jo/xB65SDIgxH4MYCDfW8v984E2hMs/y9GHeKAtW2WYTzEIbaUGp9MG8G8Ir5jC+5nyKyJ5wjGVEvx6Sa+CJ8fCtoDPSqX+N0XqvThOJcBEkKVyxMP3Cqgu1zWp1+Z2WQgSrlzdtcNgVsIsSubcecRO63Y=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJRH_1796712832;
+Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJRH_1796712832 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 14:53:46 +0800
+          Tue, 08 Dec 2026 14:53:53 +0800
 From: Shuai Xue <xueshuai@linux.alibaba.com>
 To: Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
@@ -66,17 +66,18 @@ Cc: Steven Rostedt <rostedt@goodmis.org>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 01/13] riscv: stacktrace: do not report the walker's own frame from arch_stack_walk()
-Date: Tue,  8 Dec 2026 14:53:11 +0800
-Message-ID: <20261208065323.35358-2-xueshuai@linux.alibaba.com>
+Subject: [PATCH v8 05/13] riscv: stacktrace: disable KASAN and KCOV instrumentation for stacktrace.o
+Date: Tue,  8 Dec 2026 14:53:15 +0800
+Message-ID: <20261208065323.35358-6-xueshuai@linux.alibaba.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
 References: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_225355_262608_A8D5ACF4 
-X-CRM114-Status: GOOD (  17.88  )
+X-CRM114-CacheID: sfid-20261207_225357_909644_7CDBDD76 
+X-CRM114-Status: UNSURE (   7.78  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,154 +99,49 @@ X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Wang Han <wanghan@linux.alibaba.com>
 
-stack_trace_save() uses skipnr + 1 because arch_stack_walk() is expected
-to first report the return into stack_trace_save(). With FRAME_POINTER,
-the RISC-V arch_stack_walk() calls walk_stackframe(), which starts from
-its own frame and first reports the return into arch_stack_walk().
-stack_trace_save() therefore starts one frame too early. For example,
-page_owner records begin at __set_page_owner() instead of the allocation
-site.
+KASAN records stack traces for every alloc/free, which means it walks
+the unwinder very frequently. Instrumenting the stack trace collection
+code itself adds substantial overhead and makes the traces themselves
+noisier.
 
-Move the walker into an always-inlined helper and call it directly from
-arch_stack_walk(). Keep walk_stackframe() as a wrapper for its existing
-callers.
+KCOV instruments every basic-block edge. The unwinder is a hot path,
+especially with KASAN enabled, so KCOV instrumentation has the same kind
+of cost and noise problem here.
 
-return_address() skips level + 3 entries, while the arm64 implementation
-skips level + 2. After removing the extra frame, use level + 2 so
-ftrace_return_address() and CALLER_ADDR results do not shift by one caller.
+Mark stacktrace.o as not KASAN- or KCOV-instrumented, matching the x86
+treatment of its stack unwinding code. RISC-V keeps the relevant unwinder
+code in stacktrace.o, so a single translation-unit annotation covers the
+equivalent scope. This is a prerequisite preference for the upcoming
+reliable unwinder, but the change is valid on its own.
 
-For !CONFIG_FRAME_POINTER, also initialize pc to 0 instead of
-walk_stackframe so __kernel_text_address(0) skips the placeholder and
-the first reported entry is the return address into arch_stack_walk()'s
-caller.  Otherwise reducing return_address() to level + 2 would stop
-one caller too early when CONFIG_FRAME_POINTER is disabled.
-
-Fixes: 6a00ef449370 ("riscv: eliminate unreliable __builtin_frame_address(1)")
-Link: https://lore.kernel.org/r/20261010132712.46931-1-kmehltretter@gmail.com
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-[Shuai Xue: initialize pc = 0 in !CONFIG_FRAME_POINTER __walk_stackframe()]
 Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
-Tested-by: Shuai Xue <xueshuai@linux.alibaba.com>
+Reviewed-by: Martin Kaiser <martin@kaiser.cx>
+Tested-by: Martin Kaiser <martin@kaiser.cx>
+Signed-off-by: Wang Han <wanghan@linux.alibaba.com>
 Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>
 ---
- arch/riscv/kernel/return_address.c |  2 +-
- arch/riscv/kernel/stacktrace.c     | 48 ++++++++++++++++++++++++++----
- 2 files changed, 43 insertions(+), 7 deletions(-)
+ arch/riscv/kernel/Makefile | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/arch/riscv/kernel/return_address.c b/arch/riscv/kernel/return_address.c
-index c8115ec8fb304..4da1cfd249d3d 100644
---- a/arch/riscv/kernel/return_address.c
-+++ b/arch/riscv/kernel/return_address.c
-@@ -33,7 +33,7 @@ noinline void *return_address(unsigned int level)
- {
- 	struct return_address_data data;
+diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
+index f54c336bf547c..c4c0f4d73368e 100644
+--- a/arch/riscv/kernel/Makefile
++++ b/arch/riscv/kernel/Makefile
+@@ -44,6 +44,12 @@ CFLAGS_REMOVE_return_address.o	= $(CC_FLAGS_FTRACE)
+ CFLAGS_REMOVE_sbi_ecall.o = $(CC_FLAGS_FTRACE)
+ endif
  
--	data.level = level + 3;
-+	data.level = level + 2;
- 	data.addr = NULL;
- 
- 	arch_stack_walk(save_return_addr, &data, current, NULL);
-diff --git a/arch/riscv/kernel/stacktrace.c b/arch/riscv/kernel/stacktrace.c
-index c7555447149bf..46e81f43dc377 100644
---- a/arch/riscv/kernel/stacktrace.c
-+++ b/arch/riscv/kernel/stacktrace.c
-@@ -45,8 +45,16 @@ static inline int fp_is_valid(unsigned long fp, unsigned long sp)
- 	return !(fp < low || fp > high || fp & 0x07);
- }
- 
--void notrace walk_stackframe(struct task_struct *task, struct pt_regs *regs,
--			     bool (*fn)(void *, unsigned long), void *arg)
-+/*
-+ * Always inlined so that the frame the walk starts from is the caller's own,
-+ * and the first entry reported for the current task is the caller's return
-+ * address.  arch_stack_walk() relies on that to report the same frames as
-+ * the other architectures, see the comment there.
-+ */
-+static __always_inline void __walk_stackframe(struct task_struct *task,
-+					      struct pt_regs *regs,
-+					      bool (*fn)(void *, unsigned long),
-+					      void *arg)
- {
- 	unsigned long fp, sp, pc;
- 	int graph_idx = 0;
-@@ -59,6 +67,7 @@ void notrace walk_stackframe(struct task_struct *task, struct pt_regs *regs,
- 	} else if (task == NULL || task == current) {
- 		fp = (unsigned long)__builtin_frame_address(0);
- 		sp = current_stack_pointer;
-+		/* Placeholder for the frame the walk starts from, never reported. */
- 		pc = (unsigned long)walk_stackframe;
- 		level = -1;
- 	} else {
-@@ -102,10 +111,18 @@ void notrace walk_stackframe(struct task_struct *task, struct pt_regs *regs,
- 	}
- }
- 
-+void notrace walk_stackframe(struct task_struct *task, struct pt_regs *regs,
-+			     bool (*fn)(void *, unsigned long), void *arg)
-+{
-+	__walk_stackframe(task, regs, fn, arg);
-+}
++# When KASAN is enabled, a stack trace is recorded for every alloc/free, which
++# can significantly impact performance. Avoid instrumenting the stack trace
++# collection code to minimize this impact.
++KASAN_SANITIZE_stacktrace.o := n
++KCOV_INSTRUMENT_stacktrace.o := n
 +
- #else /* !CONFIG_FRAME_POINTER */
+ always-$(KBUILD_BUILTIN) += vmlinux.lds
  
--void notrace walk_stackframe(struct task_struct *task,
--	struct pt_regs *regs, bool (*fn)(void *, unsigned long), void *arg)
-+static __always_inline void __walk_stackframe(struct task_struct *task,
-+					      struct pt_regs *regs,
-+					      bool (*fn)(void *, unsigned long),
-+					      void *arg)
- {
- 	unsigned long sp, pc;
- 	unsigned long *ksp;
-@@ -115,7 +132,13 @@ void notrace walk_stackframe(struct task_struct *task,
- 		pc = instruction_pointer(regs);
- 	} else if (task == NULL || task == current) {
- 		sp = current_stack_pointer;
--		pc = (unsigned long)walk_stackframe;
-+		/*
-+		 * Do not emit a placeholder entry for walk_stackframe():
-+		 * __kernel_text_address(0) is false, so the first reported
-+		 * entry is the return address into arch_stack_walk()'s caller,
-+		 * matching the CONFIG_FRAME_POINTER path.
-+		 */
-+		pc = 0;
- 	} else {
- 		/* task blocked in __switch_to */
- 		sp = task->thread.sp;
-@@ -133,6 +156,12 @@ void notrace walk_stackframe(struct task_struct *task,
- 	}
- }
- 
-+void notrace walk_stackframe(struct task_struct *task, struct pt_regs *regs,
-+			     bool (*fn)(void *, unsigned long), void *arg)
-+{
-+	__walk_stackframe(task, regs, fn, arg);
-+}
-+
- #endif /* CONFIG_FRAME_POINTER */
- 
- static bool print_trace_address(void *arg, unsigned long pc)
-@@ -176,10 +205,17 @@ unsigned long __get_wchan(struct task_struct *task)
- 	return pc;
- }
- 
-+/*
-+ * The generic code expects the first entry for the current task to be the
-+ * return address of arch_stack_walk() itself, the way x86 and arm64 report
-+ * it, and stack_trace_save() sizes its skip count accordingly.  Walking from
-+ * inside a called walk_stackframe() adds that function's own frame on top,
-+ * so inline the walker here and start from this frame instead.
-+ */
- noinline noinstr void arch_stack_walk(stack_trace_consume_fn consume_entry, void *cookie,
- 		     struct task_struct *task, struct pt_regs *regs)
- {
--	walk_stackframe(task, regs, consume_entry, cookie);
-+	__walk_stackframe(task, regs, consume_entry, cookie);
- }
- 
- /*
+ obj-y	+= head.o
 -- 
 2.39.3
 
