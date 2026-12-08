@@ -2,122 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E4F606A32D
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 10:02:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDF3606A31D
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 10:38:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yDJ2/h3r;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgdBOxrn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AT/uy8G4;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GhK/WwDs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:From:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=555NEzTlZ7nFyBETEUjxR7sDEl1Xl2eZLCxLJ4RnykE=; b=yDJ2/h3r79ggEgEFaMBS7AIKHn
-	BB/S/ZtKy84XGi5TNXHXAlEzgrW9YjPI/0J49GMJ7OCqNiFCtxe4qOj5HbM82EmJV5VJ3rORk4aTI
-	MYpP58/EKCsSUtd7XRHjszKmFeGM1vPFKHU5RjD3gano09DSphk7U7KFCpaCgsQZTFTs+fZZNP3UM
-	Ukfc+FXrAyYxRwxmnUchjjmZMeY2jNfTUcgGhl5a5FaSa6lS+AEnIKPQSsD+wCtsk3h6Csv9iYPqZ
-	xSBmuKMXPpgn0v5qmpy1EmFf+Vnq1RGc0XWGFPTBHKEWr5XMD5ppBpKRX0uuyJzEFwFBVYaQRhPem
-	msEmid9A==;
+	bh=9Te3BijgsCAlI82OQDFH91xUsL1CxsqrIq4F2/tPGqc=; b=AT/uy8G4G4rmbUiFkY6UWc92Yu
+	pJNHxDfXSeTU+wGgsKhY502ENztZA4r4yfRbXTLYSivQzIXwDJgjyDkqgT6sVYc3fkYdWaBQKnzT7
+	ESeDXKbg5doV9nU6rz1MKtR7UjhXGNHjl2p2TapxIfKKmhoO24ZB9eJ1N4Z4E9Jc1/0b3pumGW6i9
+	uar8UF1XQ6vPYaBwiiD9vuhrDNGKbx/cN/WCS5Po773t4rbMTFbzRqJTqdehDvcezzhT64gOoZ2WA
+	j38Q7rlAn9BW9gSYInuyeI1nw54ibOC+egJpRY1YIpEsbFICsNVAVHZsGXCB0Ofse1NZaHqotByTG
+	nrUkKg0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xas1S-00000008i2e-3Da3;
-	Tue, 08 Dec 2026 10:02:11 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xasaO-00000008mFZ-1UCM;
+	Tue, 08 Dec 2026 10:38:16 +0000
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xas1R-00000008i1o-0a1W;
-	Tue, 08 Dec 2026 10:02:09 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ADCA544D4C;
-	Tue,  8 Dec 2026 10:02:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2CB91F00936;
-	Tue,  8 Dec 2026 10:01:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796724128;
-	bh=FGzZTrbnM4Bku07dA7ishdsdxAawOct2uWyz/gjXGNs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VgdBOxrnFHeHaZwZbfLgMbKP/lLS1o7FidM5qCgHPHiw0Q89EkSPO1KSv8Svs++eI
-	 58+lds1hTy3b3pbz8DKisiOhW+ilF9DAcLPfmonh71GklpvBDaOkVlxkSCc7qh8p6c
-	 sZIS9HwBKNiJAad2C+mPLCcqk7jz65R6UmEjUsIERtAE0qKd6FS3MKWQPtgK4IAa2g
-	 dciG25y1PV/l9yf39DtWn60vIxOWMp1OAUj2u9Ko3Vt9JhfAAC4P+dcJWR1k/iM9XL
-	 4u090cCAZVTixpXrqSNnaFbcIRnbkvNX6v/RWthWYR/zhGOm7ko7ZyGxBHDeLvNUKU
-	 Qjzal9JIXybYQ==
-Date: Tue, 8 Dec 2026 10:01:52 +0000
-From: Lee Jones <lee@kernel.org>
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Saeed Nowshadi <saeed.nowshadi@amd.com>,
-	Tanmay Shah <tanmay.shah@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-	Anup Patel <apatel@ventanamicro.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Caleb James DeLisle <cjd@cjdns.fr>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Sander Vanheule <sander@svanheule.net>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@rivosinc.com>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Jens Wiklander <jenswi@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Zqiang <qiang.zhang@windriver.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Palmer Dabbelt <palmer@rivosinc.com>,
-	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <20261208100152.GS12361@kernel.org>
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
- <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
+	id 1xasaG-00000008mEK-3WeF;
+	Tue, 08 Dec 2026 10:38:10 +0000
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S;
+	Tue,  8 Dec 2026 10:38:05 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796726285;
+	bh=AceylFuez4B18TmA4TJdSO7wETP+3M3tDbuVx5euHbU=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=GhK/WwDs7KLC51wDe6mtDNcNxAHnlvBadzAc43PNIEHMkzs36SRn2ZbS1lYM/MTpa
+	 SwiZExndDVCgpkSn+jdOmMAH7AtTM65LpdyeSj104Tcu5mS/FgAEM8fZzQsQuIhlec
+	 GKkkQAGAJmTvsgBTKEU9uNAfqky8IJjZlCkAddVQ=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261208103804eucas1p1fc011014526369da246585c4adb8b522~vQQlhefIK2523425234eucas1p1-;
+	Tue,  8 Dec 2026 10:38:04 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261208103803eusmtip236c0da9d43ae7d910faa4e726168d50e~vQQjz8SJ82613026130eusmtip2c;
+	Tue,  8 Dec 2026 10:38:02 +0000 (GMT)
+Message-ID: <397762e6-7cb9-4aa7-bc7b-62274c757376@samsung.com>
+Date: Tue, 8 Dec 2026 11:38:02 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries
+ with MEMBLOCK_NODUMP
+To: Wandun <chenwandun1@gmail.com>, robh@kernel.org
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+	chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
+	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+	saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
+	pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
+	ruanjinjie@huawei.com, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
+	kexec@lists.infradead.org, linux-mm@kvack.org, iommu@lists.linux.dev,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	baoquan.he@linux.dev, rppt@kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
+X-CMS-MailID: 20261208103804eucas1p1fc011014526369da246585c4adb8b522
+X-Msg-Generator: CA
+X-RootMTR: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
+X-EPHeader: CA
+X-CMS-RootMailID: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
+References: <20261208024932.2843062-1-chenwandun1@gmail.com>
+	<20261208024932.2843062-8-chenwandun1@gmail.com>
+	<CGME20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0@eucas1p1.samsung.com>
+	<06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_023809_176485_AF527E94 
+X-CRM114-Status: GOOD (  11.53  )
+X-Spam-Score: -3.5 (---)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -130,79 +94,50 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I'm not against the patch necessarily, but all of your subject lines are
-whack!  Please use Git and align with the subsystems that you're
-submitting to:
+On 08.12.2026 03:59, Wandun wrote:
+> On 12/8/26 10:49, Wandun Chen wrote:
+>> From: Wandun Chen <chenwandun@lixiang.com>
+>>
+>> Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
+>> kdump can omit them from the vmcore.
+>>
+>> The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
+>> or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
+>> ELF headers do not pay the cost of splitting memblock.memory entries
+>> at NODUMP boundaries.
+>>
+>> Mark the regions from an early initcall, after iomem resource
+>> registration, KASAN initialization, and arm64 pKVM setup have
+>> completed. This addresses the boot-time issues reported in [1].
+>>
+>> The main reason to use early_initcall() instead of any other initcalls
+>> is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
+>> to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
+>> which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
+>> as early as possible in the initcall sequence.
+> Hi Rob, Marek,
+>
+> This patch was reworked since the version you reviewed: the marking
+> now runs from an early_initcall instead of unflatten_device_tree().
+> I dropped your Reviewed-by and Acked-by accordingly, could you take
+> another look when you get a chance?
 
-`git log --oneline -- <subsystem>`
+It's fine from of_reserved_mem perspective.
 
-On Tue, 08 Dec 2026, Srivatsa S. Bhat (Microsoft) wrote:
+Acked-by: Marek Szyprowski <m.szyprowski@samsung.com>
 
-> The CPU LED trigger registers its CPU hotplug callbacks at
-> CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
-> This is misleading because the 'starting' suffix denotes the earlier,
-> interrupts-disabled STARTING section, and not the ONLINE section.
-> 
-> Rename it to "leds/trigger:online", following the naming convention
-> documented in Documentation/core-api/cpu_hotplug.rst.
-> 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
-> 
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
-> 
-> Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->  drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
-> index 679323c2ccda..5e3cb6c98843 100644
-> --- a/drivers/leds/trigger/ledtrig-cpu.c
-> +++ b/drivers/leds/trigger/ledtrig-cpu.c
-> @@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
->  	.ops = &ledtrig_cpu_syscore_ops,
->  };
->  
-> -static int ledtrig_online_cpu(unsigned int cpu)
-> +static int ledtrig_cpu_online(unsigned int cpu)
->  {
->  	ledtrig_cpu(CPU_LED_START);
->  	return 0;
->  }
->  
-> -static int ledtrig_prepare_down_cpu(unsigned int cpu)
-> +static int ledtrig_cpu_offline(unsigned int cpu)
->  {
->  	ledtrig_cpu(CPU_LED_STOP);
->  	return 0;
-> @@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
->  
->  	register_syscore(&ledtrig_cpu_syscore);
->  
-> -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
-> -				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
-> +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
-> +				ledtrig_cpu_online, ledtrig_cpu_offline);
->  	if (ret < 0)
->  		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
->  		       ret);
-> 
-> -- 
-> 2.43.0
-> 
-
+Best regards
 -- 
-Lee Jones
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
+
 
 _______________________________________________
 linux-riscv mailing list
