@@ -2,53 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE6C606A31D
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 15:36:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD50606A32D
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 16:16:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aT+pmWB/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2/vFKpCA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tef4Yo29
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NGOnDGetfxyuKGEAizA95LzG0A8tYxk98zTxyvxk7zg=; b=aT+pmWB/8VZK6krKlLCtvP3RBl
-	F2HaMfJULjpPl7MhGJu2U4uUKIDYpmpNQ/rk5t9VR+cQsR/tX6b9/3amJLhq4JQYRfuQNNubU2fMH
-	QxMqQb4Oc3gt+RyG6pUnLM9XqWIaxyKkF75gJGA77HnMAmHY6P7ShzFFJ4Vfn64MVXltbEDlS9WDm
-	9ZCMwDhrrxXNtBBovrVUrHnbdxzt/XuEc1cL0cV0OeJkGG8KmKG92ZAPC7TmI9nGH6aYtCAyZE2EF
-	S8BrR157FyQyANt/ulVpt2/5YE7nTJqTvCM+sIUDo14SR33Ux7k8lZBUKnmjfo1dlpCi37BL29nZi
-	Cg4XCu7w==;
+	bh=bjb4YPKV0yqPCP1PJ+4FANQM+dEoXGnS76wuv5xdGbY=; b=2/vFKpCA56Acy5xr24wfZG9Xnc
+	cqFOFK79bgpMUeoz5f5ZtXMaLpPlzugoQNubKG+mjaGrNEvndgg3Z05a01QHDgbtzHJavy2aIlznk
+	Q5VMJRvXGj9ciMdu00jUTaXa4AaazMiJYc6gpUlAKvmqOQGfVAfPBEtQ4hQucNVl9rBNR+cwatJ+Y
+	tC+z7AqeUWxqvgzvFcaASONBI0Uc6NqRF+hf3C3WNPkbBL8EKKY7JHwWvAuoNHp++u7MHEI0tHBqS
+	lUGzyGflZpVX/jXrFHve4oDjqKVWq9WZW0kQnF3pApbEmjcfupfC46DHnRnxj9uPMMjn9YOzqcJZF
+	nc8sa91Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxEe-00000009RNG-1l7S;
-	Tue, 08 Dec 2026 15:36:10 +0000
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxEb-00000009RMU-48Od;
-	Tue, 08 Dec 2026 15:36:06 +0000
-Date: Tue, 8 Dec 2026 10:36:03 -0500
-From: "Liam R. Howlett" <liam@infradead.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, 
+	id 1xaxrO-00000009Yvn-1Zgy;
+	Tue, 08 Dec 2026 16:16:10 +0000
+Received: from mail-qt1-x832.google.com ([2607:f8b0:4864:20::832])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaxrK-00000009YuA-13Av
+	for linux-riscv@lists.infradead.org;
+	Tue, 08 Dec 2026 16:16:08 +0000
+Received: by mail-qt1-x832.google.com with SMTP id d75a77b69052e-55be673e029so313431cf.1
+        for <linux-riscv@lists.infradead.org>; Tue, 08 Dec 2026 08:16:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796746564; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rWAS0rTiLTjTOV6l+dupYOv0Nca0RZ65xL1h+eRzjs6dNwwN95+5Tyq+MC3uvfhQJq
+         mK0KaS1ypVXurnAjb9+jODWiQ48bq253unDyyLn9S4jsuIm7AbF998TyqsgHJPeBaXTg
+         ggsgMkbfakEJpwk9w0Xh43ZHx9/YRBVGQRyxlRqv51kGo3DZIXZM/BvlOdmzsLcq8M0V
+         c7jkGgwy5tVsxVkQVCl+vKQkLWtWK5PK0Jeb2Zqg13vMPOH4yzT8gx/kARveb8RY/taE
+         DVpMn8UyqKX55OWOZKMf1ELvV4YkNb+r+Mpv2hpUYKeM/NQ7p73rykx7uSPjAqMt/x3y
+         HQiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=So7Ock+bk+Mguovm9w9y/et0aFTJDJPBhgvInZbs6YQ=;
+        fh=m/CZ14hc2L9o57k0DtmpsOBm0V+8ErmEEyJffjCfdZk=;
+        b=TG5zJ19L8WzIVytJqOk3XlFv4k6WgMXYhFfdgJr8m+pyvB+SyMxvYhCo47xl9Q5V22
+         JMKYVshzgWpGj0DToB7JzviWETY1xuBCPWWh6TScfLEjKjZdWmmmDSem+JHIi4kwC6P2
+         NO0NVEcM4upMAflIFcoRx4PNQsZqWQ0HnILHOOrVOPiUsoNMsO8r+qkrHE5HOek5/JpA
+         Dk0+WBV8gf4UcFEpFA5FMzbCVjNX0t9Q5WRNoBFkeIKzEu8CceosHUDxEJe+GXS787jv
+         QJzlyPx15XLPkf25f6OwcPSwrrsUnuII3MDVM7aGFQdRWPRrLCq3xmE3cK6DMtheWT2d
+         Z+9g==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796746564; x=1797351364; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=So7Ock+bk+Mguovm9w9y/et0aFTJDJPBhgvInZbs6YQ=;
+        b=Tef4Yo29Pd/iXsOLqacl8nHRMARxCKl8yC5n8V4gW7jWb1wK14eX3Zz9awJhSWnIlc
+         Qo825T/MVbSLZd94jB0yHpG1Tc/A4nSjbzxHrw7zANJtZHZH47ra9FcRt3PlYdR1oLqN
+         8J+uKakg0PP4Zbx50Glo894NZTG1FX6sCkcdcWZrlsXgTKC+ooadnU5i4qP08voy9Z77
+         2fDPbEYQDluBEErLETSmokuwtKtTrwdJlqmMEONMLKREz96o9zCtaaQ4inkJWrqv8O3H
+         nhY1Mayk78mdJL6UCTUzyS98aqY/yZlynVkPTbYY8gC0UKBrbimhwXZKP9QLzvXB7c4o
+         8shw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796746564; x=1797351364;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=So7Ock+bk+Mguovm9w9y/et0aFTJDJPBhgvInZbs6YQ=;
+        b=XsFZjHaw4qDeGIRFAKK6V4+Rycxn8nCWrnQxu+ZoYGbzTuJntMxujkuYUt2Kmq27Fi
+         j8+EJoC3Zsim+sWXUMECjEnOEK+lKoPKY+RYI6MszVWnAnF9D9/K2Lw14Zhv+1/Kw6U7
+         PFq38Nq0Wjg2SI2kczpvqfb36Hkarc3LvoQHyLt951YdTePYAV/RPzoE3sdvzV2CN8f2
+         BK0hnORlIHAssHTV3XbPKqZWiX2/0Wzl4EazlqjQ03pf7Pl0vVq4mr15ccpSHZgV9aek
+         KPMo9il4gjDGz75kqqtlOnxs0KFNWu2gv9cm/o8uoZV0s3h3pDhmTiWz4LuGkknb5jv+
+         YkGA==
+X-Forwarded-Encrypted: i=1; AL+hErHI9Sz/VRQggOR+C8TMu8YEIyi7xPxxUKqTdUFtJCtCx0PPIcMBzgWn2UrSkJFJZYR85N1HSDvZ/8IpAA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z++iO6ODKwMKkqED2+6+uysc8xOYO6gykKqdZabN2gSpEn8OYax
+	15rmwRUcQE5/mfElBkQdoXgvQwPhQQm74cc3Qb9Yvqhfg2f30CjrWMf+GF4qAXfCIEnyxriDDl6
+	u+NxJor2QetsMG2oR0MdYRxbUbo9CiyI4DgfTUc4/
+X-Gm-Gg: AZFdTZcs2aVY/LC4ps19xrFUvdXO/s2o2WLdh9RYxz+5sFSvgXYhxYeop2Zyzl4szKD
+	hpBkWOVOnix4rjBsJPtocadm/L3oqs08AUy4kzWj483SmGGiq38dB3FEI/cN6RDYE0oOcyQGQK9
+	mDydQxi1ok075qJHYfd+SeqxlUdA9SmngdwnojxuWQN9CoCkwnrxu3Fb1NKDQI+QCtYqL5CJfvl
+	Sga0XVI77cJ2EnAPGEAKVkArgtw+ZRbI3RuvkHNAtVZbY4ewaC+jTwerIX0geO5Ea/HfWEmuIF7
+	GN9tNG6KK/9ctDqPhTR3S11y/SlfqS+j1HMyZ8Ik0llKxlyTvBUuRJ4W4VLMMpbCO5QzLaV/sTy
+	aMwvfaDqJbud52KGE2LKCzZ6V48pPq+OhzojjQapoxAqyX1W6EAvIpp16vFCgBVlMr9nlFelSwo
+	r5TWOzR2NVlqXgLLK3Ccitn4lF1Sn0N6Xe4OKYvSsrFZO3u80=
+X-Received: by 2002:a05:622a:4293:b0:55e:36fd:9305 with SMTP id
+ d75a77b69052e-55e6a0b2f0bmr9825891cf.26.1796746562531; Tue, 08 Dec 2026
+ 08:16:02 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+References: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
+ <20261207-fix-gcc-vma-flags-folding-v1-2-fe21254695c2@kernel.org> <zzczt3phlekgz5qsgw3kc4srt7vm6obqyp3wpguty4b7b7pmvy@nc5xkijpubni>
+In-Reply-To: <zzczt3phlekgz5qsgw3kc4srt7vm6obqyp3wpguty4b7b7pmvy@nc5xkijpubni>
+From: Suren Baghdasaryan <surenb@google.com>
+Date: Tue, 8 Dec 2026 08:15:51 -0800
+X-Gm-Features: Aa3M54olnHSDN4wAYp5kgyTyUyOrARMdftm0dG-faGpO5u033LOaSJ8fOSl6Wko
+Message-ID: <CAJuCfpGqwS=NhauW=LxQCgOOkmw7qZ7Ezi3OznzaBec5uCU3RA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] mm/vma: ensure constant-folding of VMA flag operations
+To: "Liam R. Howlett" <liam@infradead.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, 
 	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
 	Alexandre Ghiti <alex@ghiti.fr>, Nathan Chancellor <nathan@kernel.org>, 
 	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
 	Justin Stitt <justinstitt@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
 	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
 	llvm@lists.linux.dev
-Subject: Re: [PATCH 2/2] mm/vma: ensure constant-folding of VMA flag
- operations
-Message-ID: <zzczt3phlekgz5qsgw3kc4srt7vm6obqyp3wpguty4b7b7pmvy@nc5xkijpubni>
-References: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
- <20261207-fix-gcc-vma-flags-folding-v1-2-fe21254695c2@kernel.org>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261207-fix-gcc-vma-flags-folding-v1-2-fe21254695c2@kernel.org>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_081606_414869_1FC7AD82 
+X-CRM114-Status: GOOD (  33.37  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -58,816 +124,617 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 26/12/07 08:13PM, Lorenzo Stoakes (ARM) wrote:
-> The intent of the new vma_flags_t API is to try to perform constant-folding
-> where vm_flags_t also would have done so.
-> 
-> That is, if the aggregate result of VMA flags API operations ultimately
-> result in a compile-time available constant value, the compiler should
-> generate code against that constant with no runtime impact.
-> 
-> However it turns out that GCC has issues with doing this in many cases,
-> and clang in some.
-> 
-> So introduce a helper to perform unroll-hinted iteration of VMA flag system
-> words, for_each_vma_flag_word(), and utilise this in every helper that
-> compilation tests have demonstrated issues with.
-> 
-> Additionally, ensure inlining on helpers which are sensitive to this with
-> __always_inline.
-> 
-> Extensive testing was done, ensuring both correctness and constant-folding
-> behaviour:
-> 
->             | Folds, 1 word | Folds, 2 words | Full build  |      | Boot +
->             | -O2  -Os  DBG | -O2  -Os  DBG  | def  allmod | Size | tests
-> ============+===============+================+=============+======+========
-> x86-64      |  Y    Y    Y  |  Y    Y    Y   |  Y     Y    |  Y   |    Y
-> arm64       |  Y    Y    Y  |  Y    Y    Y   |  Y     d    |  Y   |    -
-> riscv64     |  Y    Y    Y  |  b    b    b   |  e     -    |  -   |    -
-> ppc64le     |  Y    Y    Y  |  Y    Y    Y   |  -     -    |  -   |    -
-> s390x       |  Y    Y    Y  |  c    c    c   |  -     -    |  -   |    -
-> loongarch64 |  a    Y    a  |  b    b    b   |  -     -    |  -   |    -
-> i386        |  Y    -    -  |  Y    -    -   |  Y     -    |  -   |    -
-> 
-> Y = folds / builds clean / tests pass with every compiler tested
->     (GCC >= 11 and clang 23)
-> - = not tested
-> a = folds, but GCC 15.3 keeps one dead stack store when returning
->     __VMA_UFFD_FLAGS from a function. Other compilers fold cleanly.
-> b = folds when inlined into the user, but GCC adds a stack frame and
->     canary to any function returning a 2 word struct by value, and
->     vma_flags_clear_all()/vma_overwrite_flags() become memset()
-> c = folds, but GCC 13.5 leaves an unused stack frame in functions
->     returning a mk_vma_flags_from_masks() result; other compilers fold
->     cleanly
-> d = build error in myri10ge only (GCC 16.2, the only compiler tried),
->     the same build error occurs without this patch
-> e = builds clean, but the only config built was nommu_virt_defconfig
-
-Again, love the table.
-
-> 
-> bloat-o-meter on vmlinux, this patch against the previous one in the
-> series:
-> 
->   x86-64 defconfig, GCC 16.2           +72 bytes
->   x86-64 defconfig, GCC 11.5            -3 bytes
->   x86-64 defconfig, clang 23            -4 bytes
->   arm64 defconfig, GCC 16.2            +37 bytes
->   arm64 defconfig, clang 23             +7 bytes
->   x86-64 debug, GCC 16.2               +66 bytes
->   x86-64 debug, GCC 16.2, two words -25011 bytes
-> 
-> Going from one word to two costs 36,874 bytes without this patch and 11,863
-> bytes with it (x86-64 debug, GCC 16.2).
-> 
-> Also update the userland VMA tests to reflect the change.
-> 
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
-
-> ---
->  include/linux/mm.h              | 101 +++++++++++++++++++++++++++-------------
->  include/linux/mm_types.h        |  13 +++++-
->  include/linux/userfaultfd_k.h   |  24 +++++-----
->  mm/vma.h                        |   2 +-
->  tools/testing/vma/include/dup.h |  93 +++++++++++++++++++++++++-----------
->  5 files changed, 161 insertions(+), 72 deletions(-)
-> 
-> diff --git a/include/linux/mm.h b/include/linux/mm.h
-> index d0b304e69bc3..52c832ad9e62 100644
-> --- a/include/linux/mm.h
-> +++ b/include/linux/mm.h
-> @@ -972,8 +972,8 @@ static inline void vma_init(struct vm_area_struct *vma, struct mm_struct *mm)
->  }
->  
->  /* Use when VMA is not part of the VMA tree and needs no locking */
-> -static inline void vm_flags_init(struct vm_area_struct *vma,
-> -				 vm_flags_t flags)
-> +static __always_inline void vm_flags_init(struct vm_area_struct *vma,
-> +		vm_flags_t flags)
->  {
->  	VM_WARN_ON_ONCE(!pgtable_supports_soft_dirty() && (flags & VM_SOFTDIRTY));
->  	vma_flags_clear_all(&vma->flags);
-> @@ -1012,8 +1012,8 @@ static inline void vm_flags_clear(struct vm_area_struct *vma,
->   * Use only if VMA is not part of the VMA tree or has no other users and
->   * therefore needs no locking.
->   */
-> -static inline void __vm_flags_mod(struct vm_area_struct *vma,
-> -				  vm_flags_t set, vm_flags_t clear)
-> +static __always_inline void __vm_flags_mod(struct vm_area_struct *vma,
-> +		vm_flags_t set, vm_flags_t clear)
->  {
->  	vm_flags_init(vma, (vma->vm_flags | set) & ~clear);
->  }
-> @@ -1079,7 +1079,11 @@ static __always_inline int vma_flags_count(const vma_flags_t *flags)
->  {
->  	const unsigned long *bitmap = flags->__vma_flags;
->  
-> -	return bitmap_weight(bitmap, NUM_VMA_FLAG_BITS);
-> +	int i, count = 0;
-> +
-> +	for_each_vma_flag_word(i)
-> +		count += hweight_long(bitmap[i]);
-> +	return count;
->  }
->  
->  /*
-> @@ -1107,7 +1111,10 @@ static __always_inline vma_flags_t vma_flags_and_mask(const vma_flags_t *flags,
->  	const unsigned long *bitmap = flags->__vma_flags;
->  	const unsigned long *bitmap_to_and = to_and.__vma_flags;
->  
-> -	bitmap_and(bitmap_dst, bitmap, bitmap_to_and, NUM_VMA_FLAG_BITS);
-> +	int i;
-> +
-> +	for_each_vma_flag_word(i)
-> +		bitmap_dst[i] = bitmap[i] & bitmap_to_and[i];
->  	return dst;
->  }
->  
-> @@ -1128,7 +1135,12 @@ static __always_inline bool vma_flags_test_any_mask(const vma_flags_t *flags,
->  	const unsigned long *bitmap = flags->__vma_flags;
->  	const unsigned long *bitmap_to_test = to_test.__vma_flags;
->  
-> -	return bitmap_intersects(bitmap_to_test, bitmap, NUM_VMA_FLAG_BITS);
-> +	unsigned long acc = 0;
-> +	int i;
-> +
-> +	for_each_vma_flag_word(i)
-> +		acc |= bitmap[i] & bitmap_to_test[i];
-> +	return acc;
->  }
->  
->  /*
-> @@ -1146,7 +1158,12 @@ static __always_inline bool vma_flags_test_all_mask(const vma_flags_t *flags,
->  	const unsigned long *bitmap = flags->__vma_flags;
->  	const unsigned long *bitmap_to_test = to_test.__vma_flags;
->  
-> -	return bitmap_subset(bitmap_to_test, bitmap, NUM_VMA_FLAG_BITS);
-> +	unsigned long acc = 0;
-> +	int i;
-> +
-> +	for_each_vma_flag_word(i)
-> +		acc |= bitmap_to_test[i] & ~bitmap[i];
-> +	return !acc;
->  }
->  
->  /*
-> @@ -1172,7 +1189,17 @@ static __always_inline bool vma_flags_test_all_mask(const vma_flags_t *flags,
->  static __always_inline bool vma_flags_test_single_mask(const vma_flags_t *flags,
->  		vma_flags_t flagmask)
->  {
-> -	VM_WARN_ON_ONCE(vma_flags_count(&flagmask) > 1);
-> +	unsigned long seen = 0;
-> +	bool many = false;
-> +	int i;
-> +
-> +	for_each_vma_flag_word(i) {
-> +		const unsigned long w = flagmask.__vma_flags[i];
-> +
-> +		many |= (w & (w - 1)) || (w && seen);
-> +		seen |= w;
-> +	}
-> +	VM_WARN_ON_ONCE(many);
->  
->  	return vma_flags_test_any_mask(flags, flagmask);
->  }
-> @@ -1184,7 +1211,10 @@ static __always_inline void vma_flags_set_mask(vma_flags_t *flags,
->  	unsigned long *bitmap = flags->__vma_flags;
->  	const unsigned long *bitmap_to_set = to_set.__vma_flags;
->  
-> -	bitmap_or(bitmap, bitmap, bitmap_to_set, NUM_VMA_FLAG_BITS);
-> +	int i;
-> +
-> +	for_each_vma_flag_word(i)
-> +		bitmap[i] |= bitmap_to_set[i];
->  }
->  
->  /*
-> @@ -1201,6 +1231,7 @@ static __always_inline vma_flags_t __mk_vma_flags_from_masks(size_t count,
->  	vma_flags_t flags = EMPTY_VMA_FLAGS;
->  	size_t i;
->  
-> +	unrolled_full
->  	for (i = 0; i < count; i++)
->  		vma_flags_set_mask(&flags, masks[i]);
->  	return flags;
-> @@ -1226,7 +1257,10 @@ static __always_inline void vma_flags_clear_mask(vma_flags_t *flags,
->  	unsigned long *bitmap = flags->__vma_flags;
->  	const unsigned long *bitmap_to_clear = to_clear.__vma_flags;
->  
-> -	bitmap_andnot(bitmap, bitmap, bitmap_to_clear, NUM_VMA_FLAG_BITS);
-> +	int i;
-> +
-> +	for_each_vma_flag_word(i)
-> +		bitmap[i] &= ~bitmap_to_clear[i];
->  }
->  
->  /*
-> @@ -1249,7 +1283,10 @@ static __always_inline vma_flags_t vma_flags_diff_pair(const vma_flags_t *flags,
->  	const unsigned long *bitmap = flags->__vma_flags;
->  	unsigned long *bitmap_dst = dst.__vma_flags;
->  
-> -	bitmap_xor(bitmap_dst, bitmap, bitmap_other, NUM_VMA_FLAG_BITS);
-> +	int i;
-> +
-> +	for_each_vma_flag_word(i)
-> +		bitmap_dst[i] = bitmap[i] ^ bitmap_other[i];
->  	return dst;
->  }
->  
-> @@ -1423,7 +1460,7 @@ static __always_inline bool vma_test_atomic_flag(struct vm_area_struct *vma,
->   * Overwrite the VMA's flags with new ones, preserving atomic VMA flags in the
->   * process. The write is done once and once only.
->   */
-> -static inline void vma_overwrite_flags(struct vm_area_struct *vma,
-> +static __always_inline void vma_overwrite_flags(struct vm_area_struct *vma,
->  		vma_flags_t new_flags)
->  {
->  	vma_flags_t atomic;
-> @@ -1562,7 +1599,7 @@ static inline bool vma_is_initial_stack(const struct vm_area_struct *vma)
->  		vma->vm_end >= vma->vm_mm->start_stack;
->  }
->  
-> -static inline bool vma_flags_can_grow(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_can_grow(const vma_flags_t *flags)
->  {
->  	if (vma_flags_test_single_mask(flags, VMA_GROWSUP))
->  		return true;
-> @@ -1572,12 +1609,12 @@ static inline bool vma_flags_can_grow(const vma_flags_t *flags)
->  	return false;
->  }
->  
-> -static inline bool vma_can_grow(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_can_grow(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_can_grow(&vma->flags);
->  }
->  
-> -static inline bool vma_is_temporary_stack(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_temporary_stack(const struct vm_area_struct *vma)
->  {
->  	if (!vma_can_grow(vma))
->  		return false;
-> @@ -1605,12 +1642,12 @@ static inline bool vma_is_accessible(const struct vm_area_struct *vma)
->  	return vma->vm_flags & VM_ACCESS_FLAGS;
->  }
->  
-> -static inline bool is_shared_maywrite(const vma_flags_t *flags)
-> +static __always_inline bool is_shared_maywrite(const vma_flags_t *flags)
->  {
->  	return vma_flags_test_all(flags, VMA_SHARED_BIT, VMA_MAYWRITE_BIT);
->  }
->  
-> -static inline bool vma_is_shared_maywrite(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_shared_maywrite(const struct vm_area_struct *vma)
->  {
->  	return is_shared_maywrite(&vma->flags);
->  }
-> @@ -1622,7 +1659,7 @@ static inline bool vma_is_shared_maywrite(const struct vm_area_struct *vma)
->   *
->   * Returns: true if the flags indicate a hugetlb mapping, false otherwise.
->   */
-> -static inline bool vma_flags_is_hugetlb(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_is_hugetlb(const vma_flags_t *flags)
->  {
->  	return IS_ENABLED(CONFIG_HUGETLB_PAGE) &&
->  	       vma_flags_test(flags, VMA_HUGETLB_BIT);
-> @@ -1634,7 +1671,7 @@ static inline bool vma_flags_is_hugetlb(const vma_flags_t *flags)
->   *
->   * Returns: true if @vma is a hugetlb mapping, false otherwise.
->   */
-> -static inline bool vma_is_hugetlb(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_hugetlb(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_is_hugetlb(&vma->flags);
->  }
-> @@ -1655,7 +1692,7 @@ static inline bool vma_is_hugetlb(const struct vm_area_struct *vma)
->   *
->   * Returns: true if the flags indicate an mm-managed mapping.
->   */
-> -static inline bool vma_flags_is_mm_managed(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_is_mm_managed(const vma_flags_t *flags)
->  {
->  	return !vma_flags_test_any(flags, VMA_PFNMAP_BIT, VMA_MIXEDMAP_BIT);
->  }
-> @@ -1668,7 +1705,7 @@ static inline bool vma_flags_is_mm_managed(const vma_flags_t *flags)
->   *
->   * Returns: true if the VMA is mm-managed.
->   */
-> -static inline bool vma_is_mm_managed(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_mm_managed(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_is_mm_managed(&vma->flags);
->  }
-> @@ -1684,7 +1721,7 @@ static inline bool vma_is_mm_managed(const struct vm_area_struct *vma)
->   *
->   * Returns: true if the flags indicate a fixed mapping.
->   */
-> -static inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags)
->  {
->  	/*
->  	 * VMA_PFNMAP_BIT should imply VMA_DONTEXPAND_BIT, but some callers set
-> @@ -1702,7 +1739,7 @@ static inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags)
->   *
->   * Returns: true if the VMA maps a fixed mapping.
->   */
-> -static inline bool vma_is_fixed_mapping(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_fixed_mapping(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_is_fixed_mapping(&vma->flags);
->  }
-> @@ -1727,7 +1764,7 @@ static inline bool vma_is_fixed_mapping(const struct vm_area_struct *vma)
->   *
->   * Returns: true if the flags imply an mm-backed mapping, otherwise false.
->   */
-> -static inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
->  {
->  	/* hugetlb is a fixed mapping, but core mm owns it entirely. */
->  	if (vma_flags_is_hugetlb(flags))
-> @@ -1750,7 +1787,7 @@ static inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
->   *
->   * Returns: true if the VMA is mm-backed, otherwise false.
->   */
-> -static inline bool vma_is_mm_backed(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_mm_backed(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_is_mm_backed(&vma->flags);
->  }
-> @@ -1761,7 +1798,7 @@ static inline bool vma_is_mm_backed(const struct vm_area_struct *vma)
->   * @flags: The VMA flags to test.
->   * Returns: true if the flags permit merging, false otherwise.
->   */
-> -static inline bool vma_flags_can_merge(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_can_merge(const vma_flags_t *flags)
->  {
->  	/*
->  	 * VMA merging assumes that a VMA's flags and fields completely describe
-> @@ -1787,7 +1824,7 @@ static inline bool vma_flags_can_merge(const vma_flags_t *flags)
->   * @vma: The VMA to test.
->   * Returns: true if the flags permit merging, otherwise false.
->   */
-> -static inline bool vma_can_merge(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_can_merge(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_can_merge(&vma->flags);
->  }
-> @@ -2509,7 +2546,7 @@ void unpin_folios(struct folio **folios, unsigned long nfolios);
->   *
->   * Returns: true if the flags indicate a CoW mapping, otherwise false.
->   */
-> -static inline bool vma_flags_is_cow_mapping(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_is_cow_mapping(const vma_flags_t *flags)
->  {
->  	return vma_flags_test(flags, VMA_MAYWRITE_BIT) &&
->  		!vma_flags_test(flags, VMA_SHARED_BIT);
-> @@ -2523,7 +2560,7 @@ static inline bool vma_flags_is_cow_mapping(const vma_flags_t *flags)
->   *
->   * Returns: true if the VMA is a CoW mapping, otherwise false.
->   */
-> -static inline bool vma_is_cow_mapping(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_cow_mapping(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_is_cow_mapping(&vma->flags);
->  }
-> @@ -2537,7 +2574,7 @@ static inline bool vma_is_cow_mapping(const struct vm_area_struct *vma)
->   * Returns: true if the VMA descriptor describes a CoW mapping, otherwise
->   * false.
->   */
-> -static inline bool vma_desc_is_cow_mapping(struct vm_area_desc *desc)
-> +static __always_inline bool vma_desc_is_cow_mapping(struct vm_area_desc *desc)
->  {
->  	return vma_flags_is_cow_mapping(&desc->vma_flags);
->  }
-> @@ -2556,7 +2593,7 @@ static inline bool is_nommu_shared_mapping(vm_flags_t flags)
->  	return flags & (VM_MAYSHARE | VM_MAYOVERLAY);
->  }
->  
-> -static inline bool is_nommu_shared_vma_flags(const vma_flags_t *flags)
-> +static __always_inline bool is_nommu_shared_vma_flags(const vma_flags_t *flags)
->  {
->  	return vma_flags_test_any(flags, VMA_MAYSHARE_BIT, VMA_MAYOVERLAY_BIT);
->  }
-> diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-> index 9f51a0ec6745..0d1fcd74396b 100644
-> --- a/include/linux/mm_types.h
-> +++ b/include/linux/mm_types.h
-> @@ -20,6 +20,7 @@
->  #include <linux/seqlock.h>
->  #include <linux/percpu_counter.h>
->  #include <linux/types.h>
-> +#include <linux/unroll.h>
->  #include <linux/futex_types.h>
->  #include <linux/rseq_types.h>
->  #include <linux/bitmap.h>
-> @@ -904,6 +905,11 @@ struct mmap_action {
->   * accessed via vma_flags_xxx() helper functions.
->   */
->  #define NUM_VMA_FLAG_BITS BITS_PER_LONG
-> +#define NUM_VMA_FLAG_WORDS BITS_TO_LONGS(NUM_VMA_FLAG_BITS)
-> +/* Iterate over VMA flag system words, unrolled to permit constant-folding. */
-> +#define for_each_vma_flag_word(i) \
-> +	unrolled_full \
-> +	for (i = 0; i < NUM_VMA_FLAG_WORDS; i++)
->  typedef struct {
->  	DECLARE_BITMAP(__vma_flags, NUM_VMA_FLAG_BITS);
->  } vma_flags_t;
-> @@ -915,7 +921,12 @@ static __always_inline bool vma_flags_empty(const vma_flags_t *flags)
->  {
->  	const unsigned long *bitmap = flags->__vma_flags;
->  
-> -	return bitmap_empty(bitmap, NUM_VMA_FLAG_BITS);
-> +	unsigned long acc = 0;
-> +	int i;
-> +
-> +	for_each_vma_flag_word(i)
-> +		acc |= bitmap[i];
-> +	return !acc;
->  }
->  
->  /*
-> diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
-> index 54850cdabf5e..6a78cc7daa4c 100644
-> --- a/include/linux/userfaultfd_k.h
-> +++ b/include/linux/userfaultfd_k.h
-> @@ -184,29 +184,29 @@ static inline bool uffd_disable_huge_pmd_share(struct vm_area_struct *vma)
->   * and pollute the tracked working set, so each page must be populated by its
->   * own fault.
->   */
-> -static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
-> +static __always_inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
->  {
->  	return vma_test_any_mask(vma,
->  		mk_vma_flags_from_masks(VMA_UFFD_WP, VMA_UFFD_RWP,
->  					VMA_UFFD_MINOR));
->  }
->  
-> -static inline bool userfaultfd_missing(struct vm_area_struct *vma)
-> +static __always_inline bool userfaultfd_missing(struct vm_area_struct *vma)
->  {
->  	return vma_test_any_mask(vma, VMA_UFFD_MISSING);
->  }
->  
-> -static inline bool userfaultfd_wp(struct vm_area_struct *vma)
-> +static __always_inline bool userfaultfd_wp(struct vm_area_struct *vma)
->  {
->  	return vma_test_any_mask(vma, VMA_UFFD_WP);
->  }
->  
-> -static inline bool userfaultfd_minor(struct vm_area_struct *vma)
-> +static __always_inline bool userfaultfd_minor(struct vm_area_struct *vma)
->  {
->  	return vma_test_any_mask(vma, VMA_UFFD_MINOR);
->  }
->  
-> -static inline bool userfaultfd_rwp(struct vm_area_struct *vma)
-> +static __always_inline bool userfaultfd_rwp(struct vm_area_struct *vma)
->  {
->  	/*
->  	 * Callers gate PAGE_NONE usage on this; PAGE_NONE is a BUILD_BUG()
-> @@ -258,7 +258,7 @@ static inline bool userfaultfd_huge_pmd_protected(struct vm_area_struct *vma,
->  	return userfaultfd_protected(vma) && pmd_uffd(pmd);
->  }
->  
-> -static inline bool userfaultfd_armed(struct vm_area_struct *vma)
-> +static __always_inline bool userfaultfd_armed(struct vm_area_struct *vma)
->  {
->  	return vma_test_any_mask(vma, __VMA_UFFD_FLAGS);
->  }
-> @@ -353,22 +353,22 @@ static inline bool is_mergeable_vm_userfaultfd_ctx(struct vm_area_struct *vma,
->  	return true;
->  }
->  
-> -static inline bool userfaultfd_missing(struct vm_area_struct *vma)
-> +static __always_inline bool userfaultfd_missing(struct vm_area_struct *vma)
->  {
->  	return false;
->  }
->  
-> -static inline bool userfaultfd_wp(struct vm_area_struct *vma)
-> +static __always_inline bool userfaultfd_wp(struct vm_area_struct *vma)
->  {
->  	return false;
->  }
->  
-> -static inline bool userfaultfd_minor(struct vm_area_struct *vma)
-> +static __always_inline bool userfaultfd_minor(struct vm_area_struct *vma)
->  {
->  	return false;
->  }
->  
-> -static inline bool userfaultfd_rwp(struct vm_area_struct *vma)
-> +static __always_inline bool userfaultfd_rwp(struct vm_area_struct *vma)
->  {
->  	return false;
->  }
-> @@ -414,7 +414,7 @@ static inline bool userfaultfd_huge_pmd_protected(struct vm_area_struct *vma,
->  	return false;
->  }
->  
-> -static inline bool userfaultfd_armed(struct vm_area_struct *vma)
-> +static __always_inline bool userfaultfd_armed(struct vm_area_struct *vma)
->  {
->  	return false;
->  }
-> @@ -472,7 +472,7 @@ static inline void userfaultfd_unmap_abort(struct list_head *uf)
->  {
->  }
->  
-> -static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
-> +static __always_inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
->  {
->  	return false;
->  }
-> diff --git a/mm/vma.h b/mm/vma.h
-> index 3fc3b47a954b..9287a0c58fa8 100644
-> --- a/mm/vma.h
-> +++ b/mm/vma.h
-> @@ -648,7 +648,7 @@ static inline bool is_data_mapping(vm_flags_t flags)
->  	return (flags & (VM_WRITE | VM_SHARED | VM_STACK)) == VM_WRITE;
->  }
->  
-> -static inline bool is_data_mapping_vma_flags(const vma_flags_t *vma_flags)
-> +static __always_inline bool is_data_mapping_vma_flags(const vma_flags_t *vma_flags)
->  {
->  	return vma_flags_test(vma_flags, VMA_WRITE_BIT) &&
->  		!vma_flags_test_any(vma_flags, VMA_SHARED_BIT, VMA_STACK_BIT);
-> diff --git a/tools/testing/vma/include/dup.h b/tools/testing/vma/include/dup.h
-> index 6d850a79f03a..97874d68dbca 100644
-> --- a/tools/testing/vma/include/dup.h
-> +++ b/tools/testing/vma/include/dup.h
-> @@ -435,6 +435,12 @@ struct vma_iterator {
->  #define DECLARE_BITMAP(name, bits) \
->  	unsigned long name[BITS_TO_LONGS(bits)]
->  
-> +#define NUM_VMA_FLAG_WORDS BITS_TO_LONGS(NUM_VMA_FLAG_BITS)
-> +/* Iterate over VMA flag system words, unrolled to permit constant-folding. */
-> +#define for_each_vma_flag_word(i) \
-> +	unrolled_full \
-> +	for (i = 0; i < NUM_VMA_FLAG_WORDS; i++)
-> +
->  #define EMPTY_VMA_FLAGS ((vma_flags_t){ })
->  
->  #define MAPCOUNT_ELF_CORE_MARGIN	(5)
-> @@ -444,7 +450,12 @@ static __always_inline bool vma_flags_empty(const vma_flags_t *flags)
->  {
->  	const unsigned long *bitmap = flags->__vma_flags;
->  
-> -	return bitmap_empty(bitmap, NUM_VMA_FLAG_BITS);
-> +	unsigned long acc = 0;
-> +	int i;
-> +
-> +	for_each_vma_flag_word(i)
-> +		acc |= bitmap[i];
-> +	return !acc;
->  }
->  
->  /* What action should be taken after an .mmap_prepare call is complete? */
-> @@ -880,8 +891,8 @@ static __always_inline void vma_flags_set_flag(vma_flags_t *flags,
->  }
->  
->  /* Use when VMA is not part of the VMA tree and needs no locking */
-> -static inline void vm_flags_init(struct vm_area_struct *vma,
-> -				 vm_flags_t flags)
-> +static __always_inline void vm_flags_init(struct vm_area_struct *vma,
-> +		vm_flags_t flags)
->  {
->  	vma_flags_clear_all(&vma->flags);
->  	vma_flags_overwrite_word(&vma->flags, flags);
-> @@ -935,7 +946,11 @@ static __always_inline int vma_flags_count(const vma_flags_t *flags)
->  {
->  	const unsigned long *bitmap = flags->__vma_flags;
->  
-> -	return bitmap_weight(bitmap, NUM_VMA_FLAG_BITS);
-> +	int i, count = 0;
-> +
-> +	for_each_vma_flag_word(i)
-> +		count += hweight_long(bitmap[i]);
-> +	return count;
->  }
->  
->  static __always_inline bool vma_flags_test(const vma_flags_t *flags,
-> @@ -953,8 +968,10 @@ static __always_inline vma_flags_t vma_flags_and_mask(const vma_flags_t *flags,
->  	unsigned long *bitmap_dst = dst.__vma_flags;
->  	const unsigned long *bitmap = flags->__vma_flags;
->  	const unsigned long *bitmap_to_and = to_and.__vma_flags;
-> +	int i;
->  
-> -	bitmap_and(bitmap_dst, bitmap, bitmap_to_and, NUM_VMA_FLAG_BITS);
-> +	for_each_vma_flag_word(i)
-> +		bitmap_dst[i] = bitmap[i] & bitmap_to_and[i];
->  	return dst;
->  }
->  
-> @@ -966,8 +983,12 @@ static __always_inline bool vma_flags_test_any_mask(const vma_flags_t *flags,
->  {
->  	const unsigned long *bitmap = flags->__vma_flags;
->  	const unsigned long *bitmap_to_test = to_test.__vma_flags;
-> +	unsigned long acc = 0;
-> +	int i;
->  
-> -	return bitmap_intersects(bitmap_to_test, bitmap, NUM_VMA_FLAG_BITS);
-> +	for_each_vma_flag_word(i)
-> +		acc |= bitmap[i] & bitmap_to_test[i];
-> +	return acc;
->  }
->  
->  #define vma_flags_test_any(flags, ...) \
-> @@ -978,8 +999,12 @@ static __always_inline bool vma_flags_test_all_mask(const vma_flags_t *flags,
->  {
->  	const unsigned long *bitmap = flags->__vma_flags;
->  	const unsigned long *bitmap_to_test = to_test.__vma_flags;
-> +	unsigned long acc = 0;
-> +	int i;
->  
-> -	return bitmap_subset(bitmap_to_test, bitmap, NUM_VMA_FLAG_BITS);
-> +	for_each_vma_flag_word(i)
-> +		acc |= bitmap_to_test[i] & ~bitmap[i];
-> +	return !acc;
->  }
->  
->  #define vma_flags_test_all(flags, ...) \
-> @@ -988,7 +1013,17 @@ static __always_inline bool vma_flags_test_all_mask(const vma_flags_t *flags,
->  static __always_inline bool vma_flags_test_single_mask(const vma_flags_t *flags,
->  						vma_flags_t flagmask)
->  {
-> -	VM_WARN_ON_ONCE(vma_flags_count(&flagmask) > 1);
-> +	unsigned long seen = 0;
-> +	bool many = false;
-> +	int i;
-> +
-> +	for_each_vma_flag_word(i) {
-> +		const unsigned long w = flagmask.__vma_flags[i];
-> +
-> +		many |= (w & (w - 1)) || (w && seen);
-> +		seen |= w;
-> +	}
-> +	VM_WARN_ON_ONCE(many);
->  
->  	return vma_flags_test_any_mask(flags, flagmask);
->  }
-> @@ -997,8 +1032,10 @@ static __always_inline void vma_flags_set_mask(vma_flags_t *flags, vma_flags_t t
->  {
->  	unsigned long *bitmap = flags->__vma_flags;
->  	const unsigned long *bitmap_to_set = to_set.__vma_flags;
-> +	int i;
->  
-> -	bitmap_or(bitmap, bitmap, bitmap_to_set, NUM_VMA_FLAG_BITS);
-> +	for_each_vma_flag_word(i)
-> +		bitmap[i] |= bitmap_to_set[i];
->  }
->  
->  #define vma_flags_set(flags, ...) \
-> @@ -1008,8 +1045,10 @@ static __always_inline void vma_flags_clear_mask(vma_flags_t *flags, vma_flags_t
->  {
->  	unsigned long *bitmap = flags->__vma_flags;
->  	const unsigned long *bitmap_to_clear = to_clear.__vma_flags;
-> +	int i;
->  
-> -	bitmap_andnot(bitmap, bitmap, bitmap_to_clear, NUM_VMA_FLAG_BITS);
-> +	for_each_vma_flag_word(i)
-> +		bitmap[i] &= ~bitmap_to_clear[i];
->  }
->  
->  #define vma_flags_clear(flags, ...) \
-> @@ -1022,8 +1061,10 @@ static __always_inline vma_flags_t vma_flags_diff_pair(const vma_flags_t *flags,
->  	const unsigned long *bitmap_other = flags_other->__vma_flags;
->  	const unsigned long *bitmap = flags->__vma_flags;
->  	unsigned long *bitmap_dst = dst.__vma_flags;
-> +	int i;
->  
-> -	bitmap_xor(bitmap_dst, bitmap, bitmap_other, NUM_VMA_FLAG_BITS);
-> +	for_each_vma_flag_word(i)
-> +		bitmap_dst[i] = bitmap[i] ^ bitmap_other[i];
->  	return dst;
->  }
->  
-> @@ -1097,8 +1138,8 @@ static __always_inline void vma_clear_flags_mask(struct vm_area_struct *vma,
->   * Overwrite the VMA's flags with new ones, preserving atomic VMA flags in the
->   * process. The write is done once and once only.
->   */
-> -static inline void vma_overwrite_flags(struct vm_area_struct *vma,
-> -				       vma_flags_t new_flags)
-> +static __always_inline void vma_overwrite_flags(struct vm_area_struct *vma,
-> +		vma_flags_t new_flags)
->  {
->  	vma_flags_t atomic;
->  
-> @@ -1165,23 +1206,23 @@ static __always_inline void vma_desc_clear_flags_mask(struct vm_area_desc *desc,
->  #define vma_desc_clear_flags(desc, ...) \
->  	vma_desc_clear_flags_mask(desc, mk_vma_flags(__VA_ARGS__))
->  
-> -static inline bool is_shared_maywrite(const vma_flags_t *flags)
-> +static __always_inline bool is_shared_maywrite(const vma_flags_t *flags)
->  {
->  	return vma_flags_test_all(flags, VMA_SHARED_BIT, VMA_MAYWRITE_BIT);
->  }
->  
-> -static inline bool vma_is_shared_maywrite(struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_shared_maywrite(struct vm_area_struct *vma)
->  {
->  	return is_shared_maywrite(&vma->flags);
->  }
->  
-> -static inline bool vma_flags_is_cow_mapping(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_is_cow_mapping(const vma_flags_t *flags)
->  {
->  	return vma_flags_test(flags, VMA_MAYWRITE_BIT) &&
->  		!vma_flags_test(flags, VMA_SHARED_BIT);
->  }
->  
-> -static inline bool vma_is_cow_mapping(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_cow_mapping(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_is_cow_mapping(&vma->flags);
->  }
-> @@ -1674,17 +1715,17 @@ static inline bool file_is_dev_zero(const struct file *file)
->  	return file && file->f_op == &zero_fops;
->  }
->  
-> -static inline bool vma_flags_is_mm_managed(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_is_mm_managed(const vma_flags_t *flags)
->  {
->  	return !vma_flags_test_any(flags, VMA_PFNMAP_BIT, VMA_MIXEDMAP_BIT);
->  }
->  
-> -static inline bool vma_is_mm_managed(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_mm_managed(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_is_mm_managed(&vma->flags);
->  }
->  
-> -static inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags)
->  {
->  	/*
->  	 * VMA_PFNMAP_BIT should imply VMA_DONTEXPAND_BIT, but some callers set
-> @@ -1693,18 +1734,18 @@ static inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags)
->  	return vma_flags_test_any(flags, VMA_PFNMAP_BIT, VMA_DONTEXPAND_BIT);
->  }
->  
-> -static inline bool vma_is_fixed_mapping(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_fixed_mapping(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_is_fixed_mapping(&vma->flags);
->  }
->  
-> -static inline bool vma_flags_is_hugetlb(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_is_hugetlb(const vma_flags_t *flags)
->  {
->  	return IS_ENABLED(CONFIG_HUGETLB_PAGE) &&
->  	       vma_flags_test(flags, VMA_HUGETLB_BIT);
->  }
->  
-> -static inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
->  {
->  	/* hugetlb is a fixed mapping, but core mm owns it entirely. */
->  	if (vma_flags_is_hugetlb(flags))
-> @@ -1719,12 +1760,12 @@ static inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
->  	return vma_flags_is_mm_managed(flags) && !vma_flags_is_fixed_mapping(flags);
->  }
->  
-> -static inline bool vma_is_mm_backed(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_is_mm_backed(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_is_mm_backed(&vma->flags);
->  }
->  
-> -static inline bool vma_flags_can_merge(const vma_flags_t *flags)
-> +static __always_inline bool vma_flags_can_merge(const vma_flags_t *flags)
->  {
->  	/*
->  	 * VMA merging assumes that a VMA's flags and fields completely describe
-> @@ -1745,7 +1786,7 @@ static inline bool vma_flags_can_merge(const vma_flags_t *flags)
->  	return !vma_flags_is_hugetlb(flags);
->  }
->  
-> -static inline bool vma_can_merge(const struct vm_area_struct *vma)
-> +static __always_inline bool vma_can_merge(const struct vm_area_struct *vma)
->  {
->  	return vma_flags_can_merge(&vma->flags);
->  }
-> 
-> -- 
-> 2.56.1
-> 
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+T24gVHVlLCBEZWMgOCwgMjAyNiBhdCA3OjM24oCvQU0gTGlhbSBSLiBIb3dsZXR0IDxsaWFtQGlu
+ZnJhZGVhZC5vcmc+IHdyb3RlOgo+Cj4gT24gMjYvMTIvMDcgMDg6MTNQTSwgTG9yZW56byBTdG9h
+a2VzIChBUk0pIHdyb3RlOgo+ID4gVGhlIGludGVudCBvZiB0aGUgbmV3IHZtYV9mbGFnc190IEFQ
+SSBpcyB0byB0cnkgdG8gcGVyZm9ybSBjb25zdGFudC1mb2xkaW5nCj4gPiB3aGVyZSB2bV9mbGFn
+c190IGFsc28gd291bGQgaGF2ZSBkb25lIHNvLgo+ID4KPiA+IFRoYXQgaXMsIGlmIHRoZSBhZ2dy
+ZWdhdGUgcmVzdWx0IG9mIFZNQSBmbGFncyBBUEkgb3BlcmF0aW9ucyB1bHRpbWF0ZWx5Cj4gPiBy
+ZXN1bHQgaW4gYSBjb21waWxlLXRpbWUgYXZhaWxhYmxlIGNvbnN0YW50IHZhbHVlLCB0aGUgY29t
+cGlsZXIgc2hvdWxkCj4gPiBnZW5lcmF0ZSBjb2RlIGFnYWluc3QgdGhhdCBjb25zdGFudCB3aXRo
+IG5vIHJ1bnRpbWUgaW1wYWN0Lgo+ID4KPiA+IEhvd2V2ZXIgaXQgdHVybnMgb3V0IHRoYXQgR0ND
+IGhhcyBpc3N1ZXMgd2l0aCBkb2luZyB0aGlzIGluIG1hbnkgY2FzZXMsCj4gPiBhbmQgY2xhbmcg
+aW4gc29tZS4KClF1aXRlIHNvbWUgY2h1cm4uLi4gSSB3aXNoIHdlIGNvdWxkIGZpeCB0aGUgY29t
+cGlsZXJzIGJ1dCBJIHJlYWxpemUgaXQKd2lsbCB0YWtlIHNvbWUgdGltZS4KU29tZSBuaXRzIGJl
+bG93IGJ1dCBvdmVyYWxsIExHVE0uCgo+ID4KPiA+IFNvIGludHJvZHVjZSBhIGhlbHBlciB0byBw
+ZXJmb3JtIHVucm9sbC1oaW50ZWQgaXRlcmF0aW9uIG9mIFZNQSBmbGFnIHN5c3RlbQo+ID4gd29y
+ZHMsIGZvcl9lYWNoX3ZtYV9mbGFnX3dvcmQoKSwgYW5kIHV0aWxpc2UgdGhpcyBpbiBldmVyeSBo
+ZWxwZXIgdGhhdAo+ID4gY29tcGlsYXRpb24gdGVzdHMgaGF2ZSBkZW1vbnN0cmF0ZWQgaXNzdWVz
+IHdpdGguCj4gPgo+ID4gQWRkaXRpb25hbGx5LCBlbnN1cmUgaW5saW5pbmcgb24gaGVscGVycyB3
+aGljaCBhcmUgc2Vuc2l0aXZlIHRvIHRoaXMgd2l0aAo+ID4gX19hbHdheXNfaW5saW5lLgo+ID4K
+PiA+IEV4dGVuc2l2ZSB0ZXN0aW5nIHdhcyBkb25lLCBlbnN1cmluZyBib3RoIGNvcnJlY3RuZXNz
+IGFuZCBjb25zdGFudC1mb2xkaW5nCj4gPiBiZWhhdmlvdXI6Cj4gPgo+ID4gICAgICAgICAgICAg
+fCBGb2xkcywgMSB3b3JkIHwgRm9sZHMsIDIgd29yZHMgfCBGdWxsIGJ1aWxkICB8ICAgICAgfCBC
+b290ICsKPiA+ICAgICAgICAgICAgIHwgLU8yICAtT3MgIERCRyB8IC1PMiAgLU9zICBEQkcgIHwg
+ZGVmICBhbGxtb2QgfCBTaXplIHwgdGVzdHMKPiA+ID09PT09PT09PT09PSs9PT09PT09PT09PT09
+PT0rPT09PT09PT09PT09PT09PSs9PT09PT09PT09PT09Kz09PT09PSs9PT09PT09PQo+ID4geDg2
+LTY0ICAgICAgfCAgWSAgICBZICAgIFkgIHwgIFkgICAgWSAgICBZICAgfCAgWSAgICAgWSAgICB8
+ICBZICAgfCAgICBZCj4gPiBhcm02NCAgICAgICB8ICBZICAgIFkgICAgWSAgfCAgWSAgICBZICAg
+IFkgICB8ICBZICAgICBkICAgIHwgIFkgICB8ICAgIC0KPiA+IHJpc2N2NjQgICAgIHwgIFkgICAg
+WSAgICBZICB8ICBiICAgIGIgICAgYiAgIHwgIGUgICAgIC0gICAgfCAgLSAgIHwgICAgLQo+ID4g
+cHBjNjRsZSAgICAgfCAgWSAgICBZICAgIFkgIHwgIFkgICAgWSAgICBZICAgfCAgLSAgICAgLSAg
+ICB8ICAtICAgfCAgICAtCj4gPiBzMzkweCAgICAgICB8ICBZICAgIFkgICAgWSAgfCAgYyAgICBj
+ICAgIGMgICB8ICAtICAgICAtICAgIHwgIC0gICB8ICAgIC0KPiA+IGxvb25nYXJjaDY0IHwgIGEg
+ICAgWSAgICBhICB8ICBiICAgIGIgICAgYiAgIHwgIC0gICAgIC0gICAgfCAgLSAgIHwgICAgLQo+
+ID4gaTM4NiAgICAgICAgfCAgWSAgICAtICAgIC0gIHwgIFkgICAgLSAgICAtICAgfCAgWSAgICAg
+LSAgICB8ICAtICAgfCAgICAtCj4gPgo+ID4gWSA9IGZvbGRzIC8gYnVpbGRzIGNsZWFuIC8gdGVz
+dHMgcGFzcyB3aXRoIGV2ZXJ5IGNvbXBpbGVyIHRlc3RlZAo+ID4gICAgIChHQ0MgPj0gMTEgYW5k
+IGNsYW5nIDIzKQo+ID4gLSA9IG5vdCB0ZXN0ZWQKPiA+IGEgPSBmb2xkcywgYnV0IEdDQyAxNS4z
+IGtlZXBzIG9uZSBkZWFkIHN0YWNrIHN0b3JlIHdoZW4gcmV0dXJuaW5nCj4gPiAgICAgX19WTUFf
+VUZGRF9GTEFHUyBmcm9tIGEgZnVuY3Rpb24uIE90aGVyIGNvbXBpbGVycyBmb2xkIGNsZWFubHku
+Cj4gPiBiID0gZm9sZHMgd2hlbiBpbmxpbmVkIGludG8gdGhlIHVzZXIsIGJ1dCBHQ0MgYWRkcyBh
+IHN0YWNrIGZyYW1lIGFuZAo+ID4gICAgIGNhbmFyeSB0byBhbnkgZnVuY3Rpb24gcmV0dXJuaW5n
+IGEgMiB3b3JkIHN0cnVjdCBieSB2YWx1ZSwgYW5kCj4gPiAgICAgdm1hX2ZsYWdzX2NsZWFyX2Fs
+bCgpL3ZtYV9vdmVyd3JpdGVfZmxhZ3MoKSBiZWNvbWUgbWVtc2V0KCkKPiA+IGMgPSBmb2xkcywg
+YnV0IEdDQyAxMy41IGxlYXZlcyBhbiB1bnVzZWQgc3RhY2sgZnJhbWUgaW4gZnVuY3Rpb25zCj4g
+PiAgICAgcmV0dXJuaW5nIGEgbWtfdm1hX2ZsYWdzX2Zyb21fbWFza3MoKSByZXN1bHQ7IG90aGVy
+IGNvbXBpbGVycyBmb2xkCj4gPiAgICAgY2xlYW5seQo+ID4gZCA9IGJ1aWxkIGVycm9yIGluIG15
+cmkxMGdlIG9ubHkgKEdDQyAxNi4yLCB0aGUgb25seSBjb21waWxlciB0cmllZCksCj4gPiAgICAg
+dGhlIHNhbWUgYnVpbGQgZXJyb3Igb2NjdXJzIHdpdGhvdXQgdGhpcyBwYXRjaAo+ID4gZSA9IGJ1
+aWxkcyBjbGVhbiwgYnV0IHRoZSBvbmx5IGNvbmZpZyBidWlsdCB3YXMgbm9tbXVfdmlydF9kZWZj
+b25maWcKPgo+IEFnYWluLCBsb3ZlIHRoZSB0YWJsZS4KPgo+ID4KPiA+IGJsb2F0LW8tbWV0ZXIg
+b24gdm1saW51eCwgdGhpcyBwYXRjaCBhZ2FpbnN0IHRoZSBwcmV2aW91cyBvbmUgaW4gdGhlCj4g
+PiBzZXJpZXM6Cj4gPgo+ID4gICB4ODYtNjQgZGVmY29uZmlnLCBHQ0MgMTYuMiAgICAgICAgICAg
+KzcyIGJ5dGVzCj4gPiAgIHg4Ni02NCBkZWZjb25maWcsIEdDQyAxMS41ICAgICAgICAgICAgLTMg
+Ynl0ZXMKPiA+ICAgeDg2LTY0IGRlZmNvbmZpZywgY2xhbmcgMjMgICAgICAgICAgICAtNCBieXRl
+cwo+ID4gICBhcm02NCBkZWZjb25maWcsIEdDQyAxNi4yICAgICAgICAgICAgKzM3IGJ5dGVzCj4g
+PiAgIGFybTY0IGRlZmNvbmZpZywgY2xhbmcgMjMgICAgICAgICAgICAgKzcgYnl0ZXMKPiA+ICAg
+eDg2LTY0IGRlYnVnLCBHQ0MgMTYuMiAgICAgICAgICAgICAgICs2NiBieXRlcwo+ID4gICB4ODYt
+NjQgZGVidWcsIEdDQyAxNi4yLCB0d28gd29yZHMgLTI1MDExIGJ5dGVzCj4gPgo+ID4gR29pbmcg
+ZnJvbSBvbmUgd29yZCB0byB0d28gY29zdHMgMzYsODc0IGJ5dGVzIHdpdGhvdXQgdGhpcyBwYXRj
+aCBhbmQgMTEsODYzCj4gPiBieXRlcyB3aXRoIGl0ICh4ODYtNjQgZGVidWcsIEdDQyAxNi4yKS4K
+PiA+Cj4gPiBBbHNvIHVwZGF0ZSB0aGUgdXNlcmxhbmQgVk1BIHRlc3RzIHRvIHJlZmxlY3QgdGhl
+IGNoYW5nZS4KPiA+Cj4gPiBTaWduZWQtb2ZmLWJ5OiBMb3JlbnpvIFN0b2FrZXMgKEFSTSkgPGxq
+c0BrZXJuZWwub3JnPgo+Cj4gUmV2aWV3ZWQtYnk6IExpYW0gUi4gSG93bGV0dCAoR29vZ2xlKSA8
+bGlhbUBpbmZyYWRlYWQub3JnPgo+Cj4gPiAtLS0KPiA+ICBpbmNsdWRlL2xpbnV4L21tLmggICAg
+ICAgICAgICAgIHwgMTAxICsrKysrKysrKysrKysrKysrKysrKysrKysrKy0tLS0tLS0tLS0tLS0K
+PiA+ICBpbmNsdWRlL2xpbnV4L21tX3R5cGVzLmggICAgICAgIHwgIDEzICsrKysrLQo+ID4gIGlu
+Y2x1ZGUvbGludXgvdXNlcmZhdWx0ZmRfay5oICAgfCAgMjQgKysrKystLS0tLQo+ID4gIG1tL3Zt
+YS5oICAgICAgICAgICAgICAgICAgICAgICAgfCAgIDIgKy0KPiA+ICB0b29scy90ZXN0aW5nL3Zt
+YS9pbmNsdWRlL2R1cC5oIHwgIDkzICsrKysrKysrKysrKysrKysrKysrKysrKystLS0tLS0tLS0t
+LQo+ID4gIDUgZmlsZXMgY2hhbmdlZCwgMTYxIGluc2VydGlvbnMoKyksIDcyIGRlbGV0aW9ucygt
+KQo+ID4KPiA+IGRpZmYgLS1naXQgYS9pbmNsdWRlL2xpbnV4L21tLmggYi9pbmNsdWRlL2xpbnV4
+L21tLmgKPiA+IGluZGV4IGQwYjMwNGU2OWJjMy4uNTJjODMyYWQ5ZTYyIDEwMDY0NAo+ID4gLS0t
+IGEvaW5jbHVkZS9saW51eC9tbS5oCj4gPiArKysgYi9pbmNsdWRlL2xpbnV4L21tLmgKPiA+IEBA
+IC05NzIsOCArOTcyLDggQEAgc3RhdGljIGlubGluZSB2b2lkIHZtYV9pbml0KHN0cnVjdCB2bV9h
+cmVhX3N0cnVjdCAqdm1hLCBzdHJ1Y3QgbW1fc3RydWN0ICptbSkKPiA+ICB9Cj4gPgo+ID4gIC8q
+IFVzZSB3aGVuIFZNQSBpcyBub3QgcGFydCBvZiB0aGUgVk1BIHRyZWUgYW5kIG5lZWRzIG5vIGxv
+Y2tpbmcgKi8KPiA+IC1zdGF0aWMgaW5saW5lIHZvaWQgdm1fZmxhZ3NfaW5pdChzdHJ1Y3Qgdm1f
+YXJlYV9zdHJ1Y3QgKnZtYSwKPiA+IC0gICAgICAgICAgICAgICAgICAgICAgICAgICAgICB2bV9m
+bGFnc190IGZsYWdzKQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgdm9pZCB2bV9mbGFnc19p
+bml0KHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hLAo+ID4gKyAgICAgICAgICAgICB2bV9mbGFn
+c190IGZsYWdzKQo+ID4gIHsKPiA+ICAgICAgIFZNX1dBUk5fT05fT05DRSghcGd0YWJsZV9zdXBw
+b3J0c19zb2Z0X2RpcnR5KCkgJiYgKGZsYWdzICYgVk1fU09GVERJUlRZKSk7Cj4gPiAgICAgICB2
+bWFfZmxhZ3NfY2xlYXJfYWxsKCZ2bWEtPmZsYWdzKTsKPiA+IEBAIC0xMDEyLDggKzEwMTIsOCBA
+QCBzdGF0aWMgaW5saW5lIHZvaWQgdm1fZmxhZ3NfY2xlYXIoc3RydWN0IHZtX2FyZWFfc3RydWN0
+ICp2bWEsCj4gPiAgICogVXNlIG9ubHkgaWYgVk1BIGlzIG5vdCBwYXJ0IG9mIHRoZSBWTUEgdHJl
+ZSBvciBoYXMgbm8gb3RoZXIgdXNlcnMgYW5kCj4gPiAgICogdGhlcmVmb3JlIG5lZWRzIG5vIGxv
+Y2tpbmcuCj4gPiAgICovCj4gPiAtc3RhdGljIGlubGluZSB2b2lkIF9fdm1fZmxhZ3NfbW9kKHN0
+cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hLAo+ID4gLSAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICB2bV9mbGFnc190IHNldCwgdm1fZmxhZ3NfdCBjbGVhcikKPiA+ICtzdGF0aWMgX19hbHdh
+eXNfaW5saW5lIHZvaWQgX192bV9mbGFnc19tb2Qoc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEs
+Cj4gPiArICAgICAgICAgICAgIHZtX2ZsYWdzX3Qgc2V0LCB2bV9mbGFnc190IGNsZWFyKQo+ID4g
+IHsKPiA+ICAgICAgIHZtX2ZsYWdzX2luaXQodm1hLCAodm1hLT52bV9mbGFncyB8IHNldCkgJiB+
+Y2xlYXIpOwo+ID4gIH0KPiA+IEBAIC0xMDc5LDcgKzEwNzksMTEgQEAgc3RhdGljIF9fYWx3YXlz
+X2lubGluZSBpbnQgdm1hX2ZsYWdzX2NvdW50KGNvbnN0IHZtYV9mbGFnc190ICpmbGFncykKPiA+
+ICB7Cj4gPiAgICAgICBjb25zdCB1bnNpZ25lZCBsb25nICpiaXRtYXAgPSBmbGFncy0+X192bWFf
+ZmxhZ3M7Cj4gPgo+ID4gLSAgICAgcmV0dXJuIGJpdG1hcF93ZWlnaHQoYml0bWFwLCBOVU1fVk1B
+X0ZMQUdfQklUUyk7Cj4gPiArICAgICBpbnQgaSwgY291bnQgPSAwOwo+ID4gKwo+ID4gKyAgICAg
+Zm9yX2VhY2hfdm1hX2ZsYWdfd29yZChpKQo+ID4gKyAgICAgICAgICAgICBjb3VudCArPSBod2Vp
+Z2h0X2xvbmcoYml0bWFwW2ldKTsKPiA+ICsgICAgIHJldHVybiBjb3VudDsKPiA+ICB9Cj4gPgo+
+ID4gIC8qCj4gPiBAQCAtMTEwNyw3ICsxMTExLDEwIEBAIHN0YXRpYyBfX2Fsd2F5c19pbmxpbmUg
+dm1hX2ZsYWdzX3Qgdm1hX2ZsYWdzX2FuZF9tYXNrKGNvbnN0IHZtYV9mbGFnc190ICpmbGFncywK
+PiA+ICAgICAgIGNvbnN0IHVuc2lnbmVkIGxvbmcgKmJpdG1hcCA9IGZsYWdzLT5fX3ZtYV9mbGFn
+czsKPiA+ICAgICAgIGNvbnN0IHVuc2lnbmVkIGxvbmcgKmJpdG1hcF90b19hbmQgPSB0b19hbmQu
+X192bWFfZmxhZ3M7Cj4gPgo+ID4gLSAgICAgYml0bWFwX2FuZChiaXRtYXBfZHN0LCBiaXRtYXAs
+IGJpdG1hcF90b19hbmQsIE5VTV9WTUFfRkxBR19CSVRTKTsKPiA+ICsgICAgIGludCBpOwo+ID4g
+Kwo+ID4gKyAgICAgZm9yX2VhY2hfdm1hX2ZsYWdfd29yZChpKQo+ID4gKyAgICAgICAgICAgICBi
+aXRtYXBfZHN0W2ldID0gYml0bWFwW2ldICYgYml0bWFwX3RvX2FuZFtpXTsKPiA+ICAgICAgIHJl
+dHVybiBkc3Q7Cj4gPiAgfQo+ID4KPiA+IEBAIC0xMTI4LDcgKzExMzUsMTIgQEAgc3RhdGljIF9f
+YWx3YXlzX2lubGluZSBib29sIHZtYV9mbGFnc190ZXN0X2FueV9tYXNrKGNvbnN0IHZtYV9mbGFn
+c190ICpmbGFncywKPiA+ICAgICAgIGNvbnN0IHVuc2lnbmVkIGxvbmcgKmJpdG1hcCA9IGZsYWdz
+LT5fX3ZtYV9mbGFnczsKPiA+ICAgICAgIGNvbnN0IHVuc2lnbmVkIGxvbmcgKmJpdG1hcF90b190
+ZXN0ID0gdG9fdGVzdC5fX3ZtYV9mbGFnczsKPiA+Cj4gPiAtICAgICByZXR1cm4gYml0bWFwX2lu
+dGVyc2VjdHMoYml0bWFwX3RvX3Rlc3QsIGJpdG1hcCwgTlVNX1ZNQV9GTEFHX0JJVFMpOwo+ID4g
+KyAgICAgdW5zaWduZWQgbG9uZyBhY2MgPSAwOwo+ID4gKyAgICAgaW50IGk7Cj4gPiArCj4gPiAr
+ICAgICBmb3JfZWFjaF92bWFfZmxhZ193b3JkKGkpCj4gPiArICAgICAgICAgICAgIGFjYyB8PSBi
+aXRtYXBbaV0gJiBiaXRtYXBfdG9fdGVzdFtpXTsKCkNhbiB3ZSByZXR1cm4gZWFybHkgb25jZSB3
+ZSBzZWUgYSBub24temVybyBhY2M/Cgo+ID4gKyAgICAgcmV0dXJuIGFjYzsKPiA+ICB9Cj4gPgo+
+ID4gIC8qCj4gPiBAQCAtMTE0Niw3ICsxMTU4LDEyIEBAIHN0YXRpYyBfX2Fsd2F5c19pbmxpbmUg
+Ym9vbCB2bWFfZmxhZ3NfdGVzdF9hbGxfbWFzayhjb25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MsCj4g
+PiAgICAgICBjb25zdCB1bnNpZ25lZCBsb25nICpiaXRtYXAgPSBmbGFncy0+X192bWFfZmxhZ3M7
+Cj4gPiAgICAgICBjb25zdCB1bnNpZ25lZCBsb25nICpiaXRtYXBfdG9fdGVzdCA9IHRvX3Rlc3Qu
+X192bWFfZmxhZ3M7Cj4gPgo+ID4gLSAgICAgcmV0dXJuIGJpdG1hcF9zdWJzZXQoYml0bWFwX3Rv
+X3Rlc3QsIGJpdG1hcCwgTlVNX1ZNQV9GTEFHX0JJVFMpOwo+ID4gKyAgICAgdW5zaWduZWQgbG9u
+ZyBhY2MgPSAwOwo+ID4gKyAgICAgaW50IGk7Cj4gPiArCj4gPiArICAgICBmb3JfZWFjaF92bWFf
+ZmxhZ193b3JkKGkpCj4gPiArICAgICAgICAgICAgIGFjYyB8PSBiaXRtYXBfdG9fdGVzdFtpXSAm
+IH5iaXRtYXBbaV07Cj4gPiArICAgICByZXR1cm4gIWFjYzsKPiA+ICB9Cj4gPgo+ID4gIC8qCj4g
+PiBAQCAtMTE3Miw3ICsxMTg5LDE3IEBAIHN0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB2bWFf
+ZmxhZ3NfdGVzdF9hbGxfbWFzayhjb25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MsCj4gPiAgc3RhdGlj
+IF9fYWx3YXlzX2lubGluZSBib29sIHZtYV9mbGFnc190ZXN0X3NpbmdsZV9tYXNrKGNvbnN0IHZt
+YV9mbGFnc190ICpmbGFncywKPiA+ICAgICAgICAgICAgICAgdm1hX2ZsYWdzX3QgZmxhZ21hc2sp
+Cj4gPiAgewo+ID4gLSAgICAgVk1fV0FSTl9PTl9PTkNFKHZtYV9mbGFnc19jb3VudCgmZmxhZ21h
+c2spID4gMSk7Cj4gPiArICAgICB1bnNpZ25lZCBsb25nIHNlZW4gPSAwOwo+ID4gKyAgICAgYm9v
+bCBtYW55ID0gZmFsc2U7Cj4gPiArICAgICBpbnQgaTsKPiA+ICsKPiA+ICsgICAgIGZvcl9lYWNo
+X3ZtYV9mbGFnX3dvcmQoaSkgewo+ID4gKyAgICAgICAgICAgICBjb25zdCB1bnNpZ25lZCBsb25n
+IHcgPSBmbGFnbWFzay5fX3ZtYV9mbGFnc1tpXTsKPiA+ICsKPiA+ICsgICAgICAgICAgICAgbWFu
+eSB8PSAodyAmICh3IC0gMSkpIHx8ICh3ICYmIHNlZW4pOwo+ID4gKyAgICAgICAgICAgICBzZWVu
+IHw9IHc7Cj4gPiArICAgICB9Cj4gPiArICAgICBWTV9XQVJOX09OX09OQ0UobWFueSk7CgpCdXQg
+eW91IGFscmVhZHkgZml4ZWQgdm1hX2ZsYWdzX2NvdW50KCksIHNvIHdoeSBkbyB5b3UgbmVlZCB0
+byBvcGVuLWNvZGUgaGVyZT8KCkFsc28gSSB0aGluayBzZW1hbnRpY2FsbHkgVk1fV0FSTl9PTl9P
+TkNFKCF2bWFfZmxhZ3NfZW1wdHkoJmZsYWdtYXNrKSkKd291bGQgYmUgYmV0dGVyIGFuZCB2bWFf
+ZmxhZ3NfZW1wdHkoKSBjYW4gZXhpdCB0aGUgbG9vcCBlYXJseSBhcwpvcHBvc2VkIHRvIHZtYV9m
+bGFnc19jb3VudCgpLgoKPiA+Cj4gPiAgICAgICByZXR1cm4gdm1hX2ZsYWdzX3Rlc3RfYW55X21h
+c2soZmxhZ3MsIGZsYWdtYXNrKTsKPiA+ICB9Cj4gPiBAQCAtMTE4NCw3ICsxMjExLDEwIEBAIHN0
+YXRpYyBfX2Fsd2F5c19pbmxpbmUgdm9pZCB2bWFfZmxhZ3Nfc2V0X21hc2sodm1hX2ZsYWdzX3Qg
+KmZsYWdzLAo+ID4gICAgICAgdW5zaWduZWQgbG9uZyAqYml0bWFwID0gZmxhZ3MtPl9fdm1hX2Zs
+YWdzOwo+ID4gICAgICAgY29uc3QgdW5zaWduZWQgbG9uZyAqYml0bWFwX3RvX3NldCA9IHRvX3Nl
+dC5fX3ZtYV9mbGFnczsKPiA+Cj4gPiAtICAgICBiaXRtYXBfb3IoYml0bWFwLCBiaXRtYXAsIGJp
+dG1hcF90b19zZXQsIE5VTV9WTUFfRkxBR19CSVRTKTsKPiA+ICsgICAgIGludCBpOwo+ID4gKwo+
+ID4gKyAgICAgZm9yX2VhY2hfdm1hX2ZsYWdfd29yZChpKQo+ID4gKyAgICAgICAgICAgICBiaXRt
+YXBbaV0gfD0gYml0bWFwX3RvX3NldFtpXTsKPiA+ICB9Cj4gPgo+ID4gIC8qCj4gPiBAQCAtMTIw
+MSw2ICsxMjMxLDcgQEAgc3RhdGljIF9fYWx3YXlzX2lubGluZSB2bWFfZmxhZ3NfdCBfX21rX3Zt
+YV9mbGFnc19mcm9tX21hc2tzKHNpemVfdCBjb3VudCwKPiA+ICAgICAgIHZtYV9mbGFnc190IGZs
+YWdzID0gRU1QVFlfVk1BX0ZMQUdTOwo+ID4gICAgICAgc2l6ZV90IGk7Cj4gPgo+ID4gKyAgICAg
+dW5yb2xsZWRfZnVsbAo+ID4gICAgICAgZm9yIChpID0gMDsgaSA8IGNvdW50OyBpKyspCj4gPiAg
+ICAgICAgICAgICAgIHZtYV9mbGFnc19zZXRfbWFzaygmZmxhZ3MsIG1hc2tzW2ldKTsKPiA+ICAg
+ICAgIHJldHVybiBmbGFnczsKPiA+IEBAIC0xMjI2LDcgKzEyNTcsMTAgQEAgc3RhdGljIF9fYWx3
+YXlzX2lubGluZSB2b2lkIHZtYV9mbGFnc19jbGVhcl9tYXNrKHZtYV9mbGFnc190ICpmbGFncywK
+PiA+ICAgICAgIHVuc2lnbmVkIGxvbmcgKmJpdG1hcCA9IGZsYWdzLT5fX3ZtYV9mbGFnczsKPiA+
+ICAgICAgIGNvbnN0IHVuc2lnbmVkIGxvbmcgKmJpdG1hcF90b19jbGVhciA9IHRvX2NsZWFyLl9f
+dm1hX2ZsYWdzOwo+ID4KPiA+IC0gICAgIGJpdG1hcF9hbmRub3QoYml0bWFwLCBiaXRtYXAsIGJp
+dG1hcF90b19jbGVhciwgTlVNX1ZNQV9GTEFHX0JJVFMpOwo+ID4gKyAgICAgaW50IGk7Cj4gPiAr
+Cj4gPiArICAgICBmb3JfZWFjaF92bWFfZmxhZ193b3JkKGkpCj4gPiArICAgICAgICAgICAgIGJp
+dG1hcFtpXSAmPSB+Yml0bWFwX3RvX2NsZWFyW2ldOwo+ID4gIH0KPiA+Cj4gPiAgLyoKPiA+IEBA
+IC0xMjQ5LDcgKzEyODMsMTAgQEAgc3RhdGljIF9fYWx3YXlzX2lubGluZSB2bWFfZmxhZ3NfdCB2
+bWFfZmxhZ3NfZGlmZl9wYWlyKGNvbnN0IHZtYV9mbGFnc190ICpmbGFncywKPiA+ICAgICAgIGNv
+bnN0IHVuc2lnbmVkIGxvbmcgKmJpdG1hcCA9IGZsYWdzLT5fX3ZtYV9mbGFnczsKPiA+ICAgICAg
+IHVuc2lnbmVkIGxvbmcgKmJpdG1hcF9kc3QgPSBkc3QuX192bWFfZmxhZ3M7Cj4gPgo+ID4gLSAg
+ICAgYml0bWFwX3hvcihiaXRtYXBfZHN0LCBiaXRtYXAsIGJpdG1hcF9vdGhlciwgTlVNX1ZNQV9G
+TEFHX0JJVFMpOwo+ID4gKyAgICAgaW50IGk7Cj4gPiArCj4gPiArICAgICBmb3JfZWFjaF92bWFf
+ZmxhZ193b3JkKGkpCj4gPiArICAgICAgICAgICAgIGJpdG1hcF9kc3RbaV0gPSBiaXRtYXBbaV0g
+XiBiaXRtYXBfb3RoZXJbaV07Cj4gPiAgICAgICByZXR1cm4gZHN0Owo+ID4gIH0KPiA+Cj4gPiBA
+QCAtMTQyMyw3ICsxNDYwLDcgQEAgc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIHZtYV90ZXN0
+X2F0b21pY19mbGFnKHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hLAo+ID4gICAqIE92ZXJ3cml0
+ZSB0aGUgVk1BJ3MgZmxhZ3Mgd2l0aCBuZXcgb25lcywgcHJlc2VydmluZyBhdG9taWMgVk1BIGZs
+YWdzIGluIHRoZQo+ID4gICAqIHByb2Nlc3MuIFRoZSB3cml0ZSBpcyBkb25lIG9uY2UgYW5kIG9u
+Y2Ugb25seS4KPiA+ICAgKi8KPiA+IC1zdGF0aWMgaW5saW5lIHZvaWQgdm1hX292ZXJ3cml0ZV9m
+bGFncyhzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSwKPiA+ICtzdGF0aWMgX19hbHdheXNfaW5s
+aW5lIHZvaWQgdm1hX292ZXJ3cml0ZV9mbGFncyhzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSwK
+PiA+ICAgICAgICAgICAgICAgdm1hX2ZsYWdzX3QgbmV3X2ZsYWdzKQo+ID4gIHsKPiA+ICAgICAg
+IHZtYV9mbGFnc190IGF0b21pYzsKPiA+IEBAIC0xNTYyLDcgKzE1OTksNyBAQCBzdGF0aWMgaW5s
+aW5lIGJvb2wgdm1hX2lzX2luaXRpYWxfc3RhY2soY29uc3Qgc3RydWN0IHZtX2FyZWFfc3RydWN0
+ICp2bWEpCj4gPiAgICAgICAgICAgICAgIHZtYS0+dm1fZW5kID49IHZtYS0+dm1fbW0tPnN0YXJ0
+X3N0YWNrOwo+ID4gIH0KPiA+Cj4gPiAtc3RhdGljIGlubGluZSBib29sIHZtYV9mbGFnc19jYW5f
+Z3Jvdyhjb25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MpCj4gPiArc3RhdGljIF9fYWx3YXlzX2lubGlu
+ZSBib29sIHZtYV9mbGFnc19jYW5fZ3Jvdyhjb25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MpCj4gPiAg
+ewo+ID4gICAgICAgaWYgKHZtYV9mbGFnc190ZXN0X3NpbmdsZV9tYXNrKGZsYWdzLCBWTUFfR1JP
+V1NVUCkpCj4gPiAgICAgICAgICAgICAgIHJldHVybiB0cnVlOwo+ID4gQEAgLTE1NzIsMTIgKzE2
+MDksMTIgQEAgc3RhdGljIGlubGluZSBib29sIHZtYV9mbGFnc19jYW5fZ3Jvdyhjb25zdCB2bWFf
+ZmxhZ3NfdCAqZmxhZ3MpCj4gPiAgICAgICByZXR1cm4gZmFsc2U7Cj4gPiAgfQo+ID4KPiA+IC1z
+dGF0aWMgaW5saW5lIGJvb2wgdm1hX2Nhbl9ncm93KGNvbnN0IHN0cnVjdCB2bV9hcmVhX3N0cnVj
+dCAqdm1hKQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB2bWFfY2FuX2dyb3coY29u
+c3Qgc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiAgewo+ID4gICAgICAgcmV0dXJuIHZt
+YV9mbGFnc19jYW5fZ3Jvdygmdm1hLT5mbGFncyk7Cj4gPiAgfQo+ID4KPiA+IC1zdGF0aWMgaW5s
+aW5lIGJvb2wgdm1hX2lzX3RlbXBvcmFyeV9zdGFjayhjb25zdCBzdHJ1Y3Qgdm1fYXJlYV9zdHJ1
+Y3QgKnZtYSkKPiA+ICtzdGF0aWMgX19hbHdheXNfaW5saW5lIGJvb2wgdm1hX2lzX3RlbXBvcmFy
+eV9zdGFjayhjb25zdCBzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICB7Cj4gPiAgICAg
+ICBpZiAoIXZtYV9jYW5fZ3Jvdyh2bWEpKQo+ID4gICAgICAgICAgICAgICByZXR1cm4gZmFsc2U7
+Cj4gPiBAQCAtMTYwNSwxMiArMTY0MiwxMiBAQCBzdGF0aWMgaW5saW5lIGJvb2wgdm1hX2lzX2Fj
+Y2Vzc2libGUoY29uc3Qgc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiAgICAgICByZXR1
+cm4gdm1hLT52bV9mbGFncyAmIFZNX0FDQ0VTU19GTEFHUzsKPiA+ICB9Cj4gPgo+ID4gLXN0YXRp
+YyBpbmxpbmUgYm9vbCBpc19zaGFyZWRfbWF5d3JpdGUoY29uc3Qgdm1hX2ZsYWdzX3QgKmZsYWdz
+KQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCBpc19zaGFyZWRfbWF5d3JpdGUoY29u
+c3Qgdm1hX2ZsYWdzX3QgKmZsYWdzKQo+ID4gIHsKPiA+ICAgICAgIHJldHVybiB2bWFfZmxhZ3Nf
+dGVzdF9hbGwoZmxhZ3MsIFZNQV9TSEFSRURfQklULCBWTUFfTUFZV1JJVEVfQklUKTsKPiA+ICB9
+Cj4gPgo+ID4gLXN0YXRpYyBpbmxpbmUgYm9vbCB2bWFfaXNfc2hhcmVkX21heXdyaXRlKGNvbnN0
+IHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hKQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUg
+Ym9vbCB2bWFfaXNfc2hhcmVkX21heXdyaXRlKGNvbnN0IHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAq
+dm1hKQo+ID4gIHsKPiA+ICAgICAgIHJldHVybiBpc19zaGFyZWRfbWF5d3JpdGUoJnZtYS0+Zmxh
+Z3MpOwo+ID4gIH0KPiA+IEBAIC0xNjIyLDcgKzE2NTksNyBAQCBzdGF0aWMgaW5saW5lIGJvb2wg
+dm1hX2lzX3NoYXJlZF9tYXl3cml0ZShjb25zdCBzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkK
+PiA+ICAgKgo+ID4gICAqIFJldHVybnM6IHRydWUgaWYgdGhlIGZsYWdzIGluZGljYXRlIGEgaHVn
+ZXRsYiBtYXBwaW5nLCBmYWxzZSBvdGhlcndpc2UuCj4gPiAgICovCj4gPiAtc3RhdGljIGlubGlu
+ZSBib29sIHZtYV9mbGFnc19pc19odWdldGxiKGNvbnN0IHZtYV9mbGFnc190ICpmbGFncykKPiA+
+ICtzdGF0aWMgX19hbHdheXNfaW5saW5lIGJvb2wgdm1hX2ZsYWdzX2lzX2h1Z2V0bGIoY29uc3Qg
+dm1hX2ZsYWdzX3QgKmZsYWdzKQo+ID4gIHsKPiA+ICAgICAgIHJldHVybiBJU19FTkFCTEVEKENP
+TkZJR19IVUdFVExCX1BBR0UpICYmCj4gPiAgICAgICAgICAgICAgdm1hX2ZsYWdzX3Rlc3QoZmxh
+Z3MsIFZNQV9IVUdFVExCX0JJVCk7Cj4gPiBAQCAtMTYzNCw3ICsxNjcxLDcgQEAgc3RhdGljIGlu
+bGluZSBib29sIHZtYV9mbGFnc19pc19odWdldGxiKGNvbnN0IHZtYV9mbGFnc190ICpmbGFncykK
+PiA+ICAgKgo+ID4gICAqIFJldHVybnM6IHRydWUgaWYgQHZtYSBpcyBhIGh1Z2V0bGIgbWFwcGlu
+ZywgZmFsc2Ugb3RoZXJ3aXNlLgo+ID4gICAqLwo+ID4gLXN0YXRpYyBpbmxpbmUgYm9vbCB2bWFf
+aXNfaHVnZXRsYihjb25zdCBzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICtzdGF0aWMg
+X19hbHdheXNfaW5saW5lIGJvb2wgdm1hX2lzX2h1Z2V0bGIoY29uc3Qgc3RydWN0IHZtX2FyZWFf
+c3RydWN0ICp2bWEpCj4gPiAgewo+ID4gICAgICAgcmV0dXJuIHZtYV9mbGFnc19pc19odWdldGxi
+KCZ2bWEtPmZsYWdzKTsKPiA+ICB9Cj4gPiBAQCAtMTY1NSw3ICsxNjkyLDcgQEAgc3RhdGljIGlu
+bGluZSBib29sIHZtYV9pc19odWdldGxiKGNvbnN0IHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1h
+KQo+ID4gICAqCj4gPiAgICogUmV0dXJuczogdHJ1ZSBpZiB0aGUgZmxhZ3MgaW5kaWNhdGUgYW4g
+bW0tbWFuYWdlZCBtYXBwaW5nLgo+ID4gICAqLwo+ID4gLXN0YXRpYyBpbmxpbmUgYm9vbCB2bWFf
+ZmxhZ3NfaXNfbW1fbWFuYWdlZChjb25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MpCj4gPiArc3RhdGlj
+IF9fYWx3YXlzX2lubGluZSBib29sIHZtYV9mbGFnc19pc19tbV9tYW5hZ2VkKGNvbnN0IHZtYV9m
+bGFnc190ICpmbGFncykKPiA+ICB7Cj4gPiAgICAgICByZXR1cm4gIXZtYV9mbGFnc190ZXN0X2Fu
+eShmbGFncywgVk1BX1BGTk1BUF9CSVQsIFZNQV9NSVhFRE1BUF9CSVQpOwo+ID4gIH0KPiA+IEBA
+IC0xNjY4LDcgKzE3MDUsNyBAQCBzdGF0aWMgaW5saW5lIGJvb2wgdm1hX2ZsYWdzX2lzX21tX21h
+bmFnZWQoY29uc3Qgdm1hX2ZsYWdzX3QgKmZsYWdzKQo+ID4gICAqCj4gPiAgICogUmV0dXJuczog
+dHJ1ZSBpZiB0aGUgVk1BIGlzIG1tLW1hbmFnZWQuCj4gPiAgICovCj4gPiAtc3RhdGljIGlubGlu
+ZSBib29sIHZtYV9pc19tbV9tYW5hZ2VkKGNvbnN0IHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1h
+KQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB2bWFfaXNfbW1fbWFuYWdlZChjb25z
+dCBzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICB7Cj4gPiAgICAgICByZXR1cm4gdm1h
+X2ZsYWdzX2lzX21tX21hbmFnZWQoJnZtYS0+ZmxhZ3MpOwo+ID4gIH0KPiA+IEBAIC0xNjg0LDcg
+KzE3MjEsNyBAQCBzdGF0aWMgaW5saW5lIGJvb2wgdm1hX2lzX21tX21hbmFnZWQoY29uc3Qgc3Ry
+dWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiAgICoKPiA+ICAgKiBSZXR1cm5zOiB0cnVlIGlm
+IHRoZSBmbGFncyBpbmRpY2F0ZSBhIGZpeGVkIG1hcHBpbmcuCj4gPiAgICovCj4gPiAtc3RhdGlj
+IGlubGluZSBib29sIHZtYV9mbGFnc19pc19maXhlZF9tYXBwaW5nKGNvbnN0IHZtYV9mbGFnc190
+ICpmbGFncykKPiA+ICtzdGF0aWMgX19hbHdheXNfaW5saW5lIGJvb2wgdm1hX2ZsYWdzX2lzX2Zp
+eGVkX21hcHBpbmcoY29uc3Qgdm1hX2ZsYWdzX3QgKmZsYWdzKQo+ID4gIHsKPiA+ICAgICAgIC8q
+Cj4gPiAgICAgICAgKiBWTUFfUEZOTUFQX0JJVCBzaG91bGQgaW1wbHkgVk1BX0RPTlRFWFBBTkRf
+QklULCBidXQgc29tZSBjYWxsZXJzIHNldAo+ID4gQEAgLTE3MDIsNyArMTczOSw3IEBAIHN0YXRp
+YyBpbmxpbmUgYm9vbCB2bWFfZmxhZ3NfaXNfZml4ZWRfbWFwcGluZyhjb25zdCB2bWFfZmxhZ3Nf
+dCAqZmxhZ3MpCj4gPiAgICoKPiA+ICAgKiBSZXR1cm5zOiB0cnVlIGlmIHRoZSBWTUEgbWFwcyBh
+IGZpeGVkIG1hcHBpbmcuCj4gPiAgICovCj4gPiAtc3RhdGljIGlubGluZSBib29sIHZtYV9pc19m
+aXhlZF9tYXBwaW5nKGNvbnN0IHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hKQo+ID4gK3N0YXRp
+YyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB2bWFfaXNfZml4ZWRfbWFwcGluZyhjb25zdCBzdHJ1Y3Qg
+dm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICB7Cj4gPiAgICAgICByZXR1cm4gdm1hX2ZsYWdzX2lz
+X2ZpeGVkX21hcHBpbmcoJnZtYS0+ZmxhZ3MpOwo+ID4gIH0KPiA+IEBAIC0xNzI3LDcgKzE3NjQs
+NyBAQCBzdGF0aWMgaW5saW5lIGJvb2wgdm1hX2lzX2ZpeGVkX21hcHBpbmcoY29uc3Qgc3RydWN0
+IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiAgICoKPiA+ICAgKiBSZXR1cm5zOiB0cnVlIGlmIHRo
+ZSBmbGFncyBpbXBseSBhbiBtbS1iYWNrZWQgbWFwcGluZywgb3RoZXJ3aXNlIGZhbHNlLgo+ID4g
+ICAqLwo+ID4gLXN0YXRpYyBpbmxpbmUgYm9vbCB2bWFfZmxhZ3NfaXNfbW1fYmFja2VkKGNvbnN0
+IHZtYV9mbGFnc190ICpmbGFncykKPiA+ICtzdGF0aWMgX19hbHdheXNfaW5saW5lIGJvb2wgdm1h
+X2ZsYWdzX2lzX21tX2JhY2tlZChjb25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MpCj4gPiAgewo+ID4g
+ICAgICAgLyogaHVnZXRsYiBpcyBhIGZpeGVkIG1hcHBpbmcsIGJ1dCBjb3JlIG1tIG93bnMgaXQg
+ZW50aXJlbHkuICovCj4gPiAgICAgICBpZiAodm1hX2ZsYWdzX2lzX2h1Z2V0bGIoZmxhZ3MpKQo+
+ID4gQEAgLTE3NTAsNyArMTc4Nyw3IEBAIHN0YXRpYyBpbmxpbmUgYm9vbCB2bWFfZmxhZ3NfaXNf
+bW1fYmFja2VkKGNvbnN0IHZtYV9mbGFnc190ICpmbGFncykKPiA+ICAgKgo+ID4gICAqIFJldHVy
+bnM6IHRydWUgaWYgdGhlIFZNQSBpcyBtbS1iYWNrZWQsIG90aGVyd2lzZSBmYWxzZS4KPiA+ICAg
+Ki8KPiA+IC1zdGF0aWMgaW5saW5lIGJvb2wgdm1hX2lzX21tX2JhY2tlZChjb25zdCBzdHJ1Y3Qg
+dm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICtzdGF0aWMgX19hbHdheXNfaW5saW5lIGJvb2wgdm1h
+X2lzX21tX2JhY2tlZChjb25zdCBzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICB7Cj4g
+PiAgICAgICByZXR1cm4gdm1hX2ZsYWdzX2lzX21tX2JhY2tlZCgmdm1hLT5mbGFncyk7Cj4gPiAg
+fQo+ID4gQEAgLTE3NjEsNyArMTc5OCw3IEBAIHN0YXRpYyBpbmxpbmUgYm9vbCB2bWFfaXNfbW1f
+YmFja2VkKGNvbnN0IHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hKQo+ID4gICAqIEBmbGFnczog
+VGhlIFZNQSBmbGFncyB0byB0ZXN0Lgo+ID4gICAqIFJldHVybnM6IHRydWUgaWYgdGhlIGZsYWdz
+IHBlcm1pdCBtZXJnaW5nLCBmYWxzZSBvdGhlcndpc2UuCj4gPiAgICovCj4gPiAtc3RhdGljIGlu
+bGluZSBib29sIHZtYV9mbGFnc19jYW5fbWVyZ2UoY29uc3Qgdm1hX2ZsYWdzX3QgKmZsYWdzKQo+
+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB2bWFfZmxhZ3NfY2FuX21lcmdlKGNvbnN0
+IHZtYV9mbGFnc190ICpmbGFncykKPiA+ICB7Cj4gPiAgICAgICAvKgo+ID4gICAgICAgICogVk1B
+IG1lcmdpbmcgYXNzdW1lcyB0aGF0IGEgVk1BJ3MgZmxhZ3MgYW5kIGZpZWxkcyBjb21wbGV0ZWx5
+IGRlc2NyaWJlCj4gPiBAQCAtMTc4Nyw3ICsxODI0LDcgQEAgc3RhdGljIGlubGluZSBib29sIHZt
+YV9mbGFnc19jYW5fbWVyZ2UoY29uc3Qgdm1hX2ZsYWdzX3QgKmZsYWdzKQo+ID4gICAqIEB2bWE6
+IFRoZSBWTUEgdG8gdGVzdC4KPiA+ICAgKiBSZXR1cm5zOiB0cnVlIGlmIHRoZSBmbGFncyBwZXJt
+aXQgbWVyZ2luZywgb3RoZXJ3aXNlIGZhbHNlLgo+ID4gICAqLwo+ID4gLXN0YXRpYyBpbmxpbmUg
+Ym9vbCB2bWFfY2FuX21lcmdlKGNvbnN0IHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hKQo+ID4g
+K3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB2bWFfY2FuX21lcmdlKGNvbnN0IHN0cnVjdCB2
+bV9hcmVhX3N0cnVjdCAqdm1hKQo+ID4gIHsKPiA+ICAgICAgIHJldHVybiB2bWFfZmxhZ3NfY2Fu
+X21lcmdlKCZ2bWEtPmZsYWdzKTsKPiA+ICB9Cj4gPiBAQCAtMjUwOSw3ICsyNTQ2LDcgQEAgdm9p
+ZCB1bnBpbl9mb2xpb3Moc3RydWN0IGZvbGlvICoqZm9saW9zLCB1bnNpZ25lZCBsb25nIG5mb2xp
+b3MpOwo+ID4gICAqCj4gPiAgICogUmV0dXJuczogdHJ1ZSBpZiB0aGUgZmxhZ3MgaW5kaWNhdGUg
+YSBDb1cgbWFwcGluZywgb3RoZXJ3aXNlIGZhbHNlLgo+ID4gICAqLwo+ID4gLXN0YXRpYyBpbmxp
+bmUgYm9vbCB2bWFfZmxhZ3NfaXNfY293X21hcHBpbmcoY29uc3Qgdm1hX2ZsYWdzX3QgKmZsYWdz
+KQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB2bWFfZmxhZ3NfaXNfY293X21hcHBp
+bmcoY29uc3Qgdm1hX2ZsYWdzX3QgKmZsYWdzKQo+ID4gIHsKPiA+ICAgICAgIHJldHVybiB2bWFf
+ZmxhZ3NfdGVzdChmbGFncywgVk1BX01BWVdSSVRFX0JJVCkgJiYKPiA+ICAgICAgICAgICAgICAg
+IXZtYV9mbGFnc190ZXN0KGZsYWdzLCBWTUFfU0hBUkVEX0JJVCk7Cj4gPiBAQCAtMjUyMyw3ICsy
+NTYwLDcgQEAgc3RhdGljIGlubGluZSBib29sIHZtYV9mbGFnc19pc19jb3dfbWFwcGluZyhjb25z
+dCB2bWFfZmxhZ3NfdCAqZmxhZ3MpCj4gPiAgICoKPiA+ICAgKiBSZXR1cm5zOiB0cnVlIGlmIHRo
+ZSBWTUEgaXMgYSBDb1cgbWFwcGluZywgb3RoZXJ3aXNlIGZhbHNlLgo+ID4gICAqLwo+ID4gLXN0
+YXRpYyBpbmxpbmUgYm9vbCB2bWFfaXNfY293X21hcHBpbmcoY29uc3Qgc3RydWN0IHZtX2FyZWFf
+c3RydWN0ICp2bWEpCj4gPiArc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIHZtYV9pc19jb3df
+bWFwcGluZyhjb25zdCBzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICB7Cj4gPiAgICAg
+ICByZXR1cm4gdm1hX2ZsYWdzX2lzX2Nvd19tYXBwaW5nKCZ2bWEtPmZsYWdzKTsKPiA+ICB9Cj4g
+PiBAQCAtMjUzNyw3ICsyNTc0LDcgQEAgc3RhdGljIGlubGluZSBib29sIHZtYV9pc19jb3dfbWFw
+cGluZyhjb25zdCBzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICAgKiBSZXR1cm5zOiB0
+cnVlIGlmIHRoZSBWTUEgZGVzY3JpcHRvciBkZXNjcmliZXMgYSBDb1cgbWFwcGluZywgb3RoZXJ3
+aXNlCj4gPiAgICogZmFsc2UuCj4gPiAgICovCj4gPiAtc3RhdGljIGlubGluZSBib29sIHZtYV9k
+ZXNjX2lzX2Nvd19tYXBwaW5nKHN0cnVjdCB2bV9hcmVhX2Rlc2MgKmRlc2MpCj4gPiArc3RhdGlj
+IF9fYWx3YXlzX2lubGluZSBib29sIHZtYV9kZXNjX2lzX2Nvd19tYXBwaW5nKHN0cnVjdCB2bV9h
+cmVhX2Rlc2MgKmRlc2MpCj4gPiAgewo+ID4gICAgICAgcmV0dXJuIHZtYV9mbGFnc19pc19jb3df
+bWFwcGluZygmZGVzYy0+dm1hX2ZsYWdzKTsKPiA+ICB9Cj4gPiBAQCAtMjU1Niw3ICsyNTkzLDcg
+QEAgc3RhdGljIGlubGluZSBib29sIGlzX25vbW11X3NoYXJlZF9tYXBwaW5nKHZtX2ZsYWdzX3Qg
+ZmxhZ3MpCj4gPiAgICAgICByZXR1cm4gZmxhZ3MgJiAoVk1fTUFZU0hBUkUgfCBWTV9NQVlPVkVS
+TEFZKTsKPiA+ICB9Cj4gPgo+ID4gLXN0YXRpYyBpbmxpbmUgYm9vbCBpc19ub21tdV9zaGFyZWRf
+dm1hX2ZsYWdzKGNvbnN0IHZtYV9mbGFnc190ICpmbGFncykKPiA+ICtzdGF0aWMgX19hbHdheXNf
+aW5saW5lIGJvb2wgaXNfbm9tbXVfc2hhcmVkX3ZtYV9mbGFncyhjb25zdCB2bWFfZmxhZ3NfdCAq
+ZmxhZ3MpCj4gPiAgewo+ID4gICAgICAgcmV0dXJuIHZtYV9mbGFnc190ZXN0X2FueShmbGFncywg
+Vk1BX01BWVNIQVJFX0JJVCwgVk1BX01BWU9WRVJMQVlfQklUKTsKPiA+ICB9Cj4gPiBkaWZmIC0t
+Z2l0IGEvaW5jbHVkZS9saW51eC9tbV90eXBlcy5oIGIvaW5jbHVkZS9saW51eC9tbV90eXBlcy5o
+Cj4gPiBpbmRleCA5ZjUxYTBlYzY3NDUuLjBkMWZjZDc0Mzk2YiAxMDA2NDQKPiA+IC0tLSBhL2lu
+Y2x1ZGUvbGludXgvbW1fdHlwZXMuaAo+ID4gKysrIGIvaW5jbHVkZS9saW51eC9tbV90eXBlcy5o
+Cj4gPiBAQCAtMjAsNiArMjAsNyBAQAo+ID4gICNpbmNsdWRlIDxsaW51eC9zZXFsb2NrLmg+Cj4g
+PiAgI2luY2x1ZGUgPGxpbnV4L3BlcmNwdV9jb3VudGVyLmg+Cj4gPiAgI2luY2x1ZGUgPGxpbnV4
+L3R5cGVzLmg+Cj4gPiArI2luY2x1ZGUgPGxpbnV4L3Vucm9sbC5oPgo+ID4gICNpbmNsdWRlIDxs
+aW51eC9mdXRleF90eXBlcy5oPgo+ID4gICNpbmNsdWRlIDxsaW51eC9yc2VxX3R5cGVzLmg+Cj4g
+PiAgI2luY2x1ZGUgPGxpbnV4L2JpdG1hcC5oPgo+ID4gQEAgLTkwNCw2ICs5MDUsMTEgQEAgc3Ry
+dWN0IG1tYXBfYWN0aW9uIHsKPiA+ICAgKiBhY2Nlc3NlZCB2aWEgdm1hX2ZsYWdzX3h4eCgpIGhl
+bHBlciBmdW5jdGlvbnMuCj4gPiAgICovCj4gPiAgI2RlZmluZSBOVU1fVk1BX0ZMQUdfQklUUyBC
+SVRTX1BFUl9MT05HCj4gPiArI2RlZmluZSBOVU1fVk1BX0ZMQUdfV09SRFMgQklUU19UT19MT05H
+UyhOVU1fVk1BX0ZMQUdfQklUUykKPiA+ICsvKiBJdGVyYXRlIG92ZXIgVk1BIGZsYWcgc3lzdGVt
+IHdvcmRzLCB1bnJvbGxlZCB0byBwZXJtaXQgY29uc3RhbnQtZm9sZGluZy4gKi8KPiA+ICsjZGVm
+aW5lIGZvcl9lYWNoX3ZtYV9mbGFnX3dvcmQoaSkgXAo+ID4gKyAgICAgdW5yb2xsZWRfZnVsbCBc
+Cj4gPiArICAgICBmb3IgKGkgPSAwOyBpIDwgTlVNX1ZNQV9GTEFHX1dPUkRTOyBpKyspCj4gPiAg
+dHlwZWRlZiBzdHJ1Y3Qgewo+ID4gICAgICAgREVDTEFSRV9CSVRNQVAoX192bWFfZmxhZ3MsIE5V
+TV9WTUFfRkxBR19CSVRTKTsKPiA+ICB9IHZtYV9mbGFnc190Owo+ID4gQEAgLTkxNSw3ICs5MjEs
+MTIgQEAgc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIHZtYV9mbGFnc19lbXB0eShjb25zdCB2
+bWFfZmxhZ3NfdCAqZmxhZ3MpCj4gPiAgewo+ID4gICAgICAgY29uc3QgdW5zaWduZWQgbG9uZyAq
+Yml0bWFwID0gZmxhZ3MtPl9fdm1hX2ZsYWdzOwo+ID4KPiA+IC0gICAgIHJldHVybiBiaXRtYXBf
+ZW1wdHkoYml0bWFwLCBOVU1fVk1BX0ZMQUdfQklUUyk7Cj4gPiArICAgICB1bnNpZ25lZCBsb25n
+IGFjYyA9IDA7Cj4gPiArICAgICBpbnQgaTsKPiA+ICsKPiA+ICsgICAgIGZvcl9lYWNoX3ZtYV9m
+bGFnX3dvcmQoaSkKPiA+ICsgICAgICAgICAgICAgYWNjIHw9IGJpdG1hcFtpXTsKPiA+ICsgICAg
+IHJldHVybiAhYWNjOwo+ID4gIH0KPiA+Cj4gPiAgLyoKPiA+IGRpZmYgLS1naXQgYS9pbmNsdWRl
+L2xpbnV4L3VzZXJmYXVsdGZkX2suaCBiL2luY2x1ZGUvbGludXgvdXNlcmZhdWx0ZmRfay5oCj4g
+PiBpbmRleCA1NDg1MGNkYWJmNWUuLjZhNzhjYzdkYWE0YyAxMDA2NDQKPiA+IC0tLSBhL2luY2x1
+ZGUvbGludXgvdXNlcmZhdWx0ZmRfay5oCj4gPiArKysgYi9pbmNsdWRlL2xpbnV4L3VzZXJmYXVs
+dGZkX2suaAo+ID4gQEAgLTE4NCwyOSArMTg0LDI5IEBAIHN0YXRpYyBpbmxpbmUgYm9vbCB1ZmZk
+X2Rpc2FibGVfaHVnZV9wbWRfc2hhcmUoc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiAg
+ICogYW5kIHBvbGx1dGUgdGhlIHRyYWNrZWQgd29ya2luZyBzZXQsIHNvIGVhY2ggcGFnZSBtdXN0
+IGJlIHBvcHVsYXRlZCBieSBpdHMKPiA+ICAgKiBvd24gZmF1bHQuCj4gPiAgICovCj4gPiAtc3Rh
+dGljIGlubGluZSBib29sIHVmZmRfZGlzYWJsZV9mYXVsdF9hcm91bmQoc3RydWN0IHZtX2FyZWFf
+c3RydWN0ICp2bWEpCj4gPiArc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIHVmZmRfZGlzYWJs
+ZV9mYXVsdF9hcm91bmQoc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiAgewo+ID4gICAg
+ICAgcmV0dXJuIHZtYV90ZXN0X2FueV9tYXNrKHZtYSwKPiA+ICAgICAgICAgICAgICAgbWtfdm1h
+X2ZsYWdzX2Zyb21fbWFza3MoVk1BX1VGRkRfV1AsIFZNQV9VRkZEX1JXUCwKPiA+ICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgVk1BX1VGRkRfTUlOT1IpKTsKPiA+ICB9Cj4g
+Pgo+ID4gLXN0YXRpYyBpbmxpbmUgYm9vbCB1c2VyZmF1bHRmZF9taXNzaW5nKHN0cnVjdCB2bV9h
+cmVhX3N0cnVjdCAqdm1hKQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB1c2VyZmF1
+bHRmZF9taXNzaW5nKHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hKQo+ID4gIHsKPiA+ICAgICAg
+IHJldHVybiB2bWFfdGVzdF9hbnlfbWFzayh2bWEsIFZNQV9VRkZEX01JU1NJTkcpOwo+ID4gIH0K
+PiA+Cj4gPiAtc3RhdGljIGlubGluZSBib29sIHVzZXJmYXVsdGZkX3dwKHN0cnVjdCB2bV9hcmVh
+X3N0cnVjdCAqdm1hKQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB1c2VyZmF1bHRm
+ZF93cChzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICB7Cj4gPiAgICAgICByZXR1cm4g
+dm1hX3Rlc3RfYW55X21hc2sodm1hLCBWTUFfVUZGRF9XUCk7Cj4gPiAgfQo+ID4KPiA+IC1zdGF0
+aWMgaW5saW5lIGJvb2wgdXNlcmZhdWx0ZmRfbWlub3Ioc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2
+bWEpCj4gPiArc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIHVzZXJmYXVsdGZkX21pbm9yKHN0
+cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hKQo+ID4gIHsKPiA+ICAgICAgIHJldHVybiB2bWFfdGVz
+dF9hbnlfbWFzayh2bWEsIFZNQV9VRkZEX01JTk9SKTsKPiA+ICB9Cj4gPgo+ID4gLXN0YXRpYyBp
+bmxpbmUgYm9vbCB1c2VyZmF1bHRmZF9yd3Aoc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4g
+PiArc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIHVzZXJmYXVsdGZkX3J3cChzdHJ1Y3Qgdm1f
+YXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICB7Cj4gPiAgICAgICAvKgo+ID4gICAgICAgICogQ2FsbGVy
+cyBnYXRlIFBBR0VfTk9ORSB1c2FnZSBvbiB0aGlzOyBQQUdFX05PTkUgaXMgYSBCVUlMRF9CVUco
+KQo+ID4gQEAgLTI1OCw3ICsyNTgsNyBAQCBzdGF0aWMgaW5saW5lIGJvb2wgdXNlcmZhdWx0ZmRf
+aHVnZV9wbWRfcHJvdGVjdGVkKHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hLAo+ID4gICAgICAg
+cmV0dXJuIHVzZXJmYXVsdGZkX3Byb3RlY3RlZCh2bWEpICYmIHBtZF91ZmZkKHBtZCk7Cj4gPiAg
+fQo+ID4KPiA+IC1zdGF0aWMgaW5saW5lIGJvb2wgdXNlcmZhdWx0ZmRfYXJtZWQoc3RydWN0IHZt
+X2FyZWFfc3RydWN0ICp2bWEpCj4gPiArc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIHVzZXJm
+YXVsdGZkX2FybWVkKHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hKQo+ID4gIHsKPiA+ICAgICAg
+IHJldHVybiB2bWFfdGVzdF9hbnlfbWFzayh2bWEsIF9fVk1BX1VGRkRfRkxBR1MpOwo+ID4gIH0K
+PiA+IEBAIC0zNTMsMjIgKzM1MywyMiBAQCBzdGF0aWMgaW5saW5lIGJvb2wgaXNfbWVyZ2VhYmxl
+X3ZtX3VzZXJmYXVsdGZkX2N0eChzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSwKPiA+ICAgICAg
+IHJldHVybiB0cnVlOwo+ID4gIH0KPiA+Cj4gPiAtc3RhdGljIGlubGluZSBib29sIHVzZXJmYXVs
+dGZkX21pc3Npbmcoc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiArc3RhdGljIF9fYWx3
+YXlzX2lubGluZSBib29sIHVzZXJmYXVsdGZkX21pc3Npbmcoc3RydWN0IHZtX2FyZWFfc3RydWN0
+ICp2bWEpCj4gPiAgewo+ID4gICAgICAgcmV0dXJuIGZhbHNlOwo+ID4gIH0KPiA+Cj4gPiAtc3Rh
+dGljIGlubGluZSBib29sIHVzZXJmYXVsdGZkX3dwKHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1h
+KQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB1c2VyZmF1bHRmZF93cChzdHJ1Y3Qg
+dm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICB7Cj4gPiAgICAgICByZXR1cm4gZmFsc2U7Cj4gPiAg
+fQo+ID4KPiA+IC1zdGF0aWMgaW5saW5lIGJvb2wgdXNlcmZhdWx0ZmRfbWlub3Ioc3RydWN0IHZt
+X2FyZWFfc3RydWN0ICp2bWEpCj4gPiArc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIHVzZXJm
+YXVsdGZkX21pbm9yKHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hKQo+ID4gIHsKPiA+ICAgICAg
+IHJldHVybiBmYWxzZTsKPiA+ICB9Cj4gPgo+ID4gLXN0YXRpYyBpbmxpbmUgYm9vbCB1c2VyZmF1
+bHRmZF9yd3Aoc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiArc3RhdGljIF9fYWx3YXlz
+X2lubGluZSBib29sIHVzZXJmYXVsdGZkX3J3cChzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkK
+PiA+ICB7Cj4gPiAgICAgICByZXR1cm4gZmFsc2U7Cj4gPiAgfQo+ID4gQEAgLTQxNCw3ICs0MTQs
+NyBAQCBzdGF0aWMgaW5saW5lIGJvb2wgdXNlcmZhdWx0ZmRfaHVnZV9wbWRfcHJvdGVjdGVkKHN0
+cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hLAo+ID4gICAgICAgcmV0dXJuIGZhbHNlOwo+ID4gIH0K
+PiA+Cj4gPiAtc3RhdGljIGlubGluZSBib29sIHVzZXJmYXVsdGZkX2FybWVkKHN0cnVjdCB2bV9h
+cmVhX3N0cnVjdCAqdm1hKQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB1c2VyZmF1
+bHRmZF9hcm1lZChzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICB7Cj4gPiAgICAgICBy
+ZXR1cm4gZmFsc2U7Cj4gPiAgfQo+ID4gQEAgLTQ3Miw3ICs0NzIsNyBAQCBzdGF0aWMgaW5saW5l
+IHZvaWQgdXNlcmZhdWx0ZmRfdW5tYXBfYWJvcnQoc3RydWN0IGxpc3RfaGVhZCAqdWYpCj4gPiAg
+ewo+ID4gIH0KPiA+Cj4gPiAtc3RhdGljIGlubGluZSBib29sIHVmZmRfZGlzYWJsZV9mYXVsdF9h
+cm91bmQoc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiArc3RhdGljIF9fYWx3YXlzX2lu
+bGluZSBib29sIHVmZmRfZGlzYWJsZV9mYXVsdF9hcm91bmQoc3RydWN0IHZtX2FyZWFfc3RydWN0
+ICp2bWEpCj4gPiAgewo+ID4gICAgICAgcmV0dXJuIGZhbHNlOwo+ID4gIH0KPiA+IGRpZmYgLS1n
+aXQgYS9tbS92bWEuaCBiL21tL3ZtYS5oCj4gPiBpbmRleCAzZmMzYjQ3YTk1NGIuLjkyODdhMGM1
+OGZhOCAxMDA2NDQKPiA+IC0tLSBhL21tL3ZtYS5oCj4gPiArKysgYi9tbS92bWEuaAo+ID4gQEAg
+LTY0OCw3ICs2NDgsNyBAQCBzdGF0aWMgaW5saW5lIGJvb2wgaXNfZGF0YV9tYXBwaW5nKHZtX2Zs
+YWdzX3QgZmxhZ3MpCj4gPiAgICAgICByZXR1cm4gKGZsYWdzICYgKFZNX1dSSVRFIHwgVk1fU0hB
+UkVEIHwgVk1fU1RBQ0spKSA9PSBWTV9XUklURTsKPiA+ICB9Cj4gPgo+ID4gLXN0YXRpYyBpbmxp
+bmUgYm9vbCBpc19kYXRhX21hcHBpbmdfdm1hX2ZsYWdzKGNvbnN0IHZtYV9mbGFnc190ICp2bWFf
+ZmxhZ3MpCj4gPiArc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIGlzX2RhdGFfbWFwcGluZ192
+bWFfZmxhZ3MoY29uc3Qgdm1hX2ZsYWdzX3QgKnZtYV9mbGFncykKPiA+ICB7Cj4gPiAgICAgICBy
+ZXR1cm4gdm1hX2ZsYWdzX3Rlc3Qodm1hX2ZsYWdzLCBWTUFfV1JJVEVfQklUKSAmJgo+ID4gICAg
+ICAgICAgICAgICAhdm1hX2ZsYWdzX3Rlc3RfYW55KHZtYV9mbGFncywgVk1BX1NIQVJFRF9CSVQs
+IFZNQV9TVEFDS19CSVQpOwo+ID4gZGlmZiAtLWdpdCBhL3Rvb2xzL3Rlc3Rpbmcvdm1hL2luY2x1
+ZGUvZHVwLmggYi90b29scy90ZXN0aW5nL3ZtYS9pbmNsdWRlL2R1cC5oCj4gPiBpbmRleCA2ZDg1
+MGE3OWYwM2EuLjk3ODc0ZDY4ZGJjYSAxMDA2NDQKPiA+IC0tLSBhL3Rvb2xzL3Rlc3Rpbmcvdm1h
+L2luY2x1ZGUvZHVwLmgKPiA+ICsrKyBiL3Rvb2xzL3Rlc3Rpbmcvdm1hL2luY2x1ZGUvZHVwLmgK
+PiA+IEBAIC00MzUsNiArNDM1LDEyIEBAIHN0cnVjdCB2bWFfaXRlcmF0b3Igewo+ID4gICNkZWZp
+bmUgREVDTEFSRV9CSVRNQVAobmFtZSwgYml0cykgXAo+ID4gICAgICAgdW5zaWduZWQgbG9uZyBu
+YW1lW0JJVFNfVE9fTE9OR1MoYml0cyldCj4gPgo+ID4gKyNkZWZpbmUgTlVNX1ZNQV9GTEFHX1dP
+UkRTIEJJVFNfVE9fTE9OR1MoTlVNX1ZNQV9GTEFHX0JJVFMpCj4gPiArLyogSXRlcmF0ZSBvdmVy
+IFZNQSBmbGFnIHN5c3RlbSB3b3JkcywgdW5yb2xsZWQgdG8gcGVybWl0IGNvbnN0YW50LWZvbGRp
+bmcuICovCj4gPiArI2RlZmluZSBmb3JfZWFjaF92bWFfZmxhZ193b3JkKGkpIFwKPiA+ICsgICAg
+IHVucm9sbGVkX2Z1bGwgXAo+ID4gKyAgICAgZm9yIChpID0gMDsgaSA8IE5VTV9WTUFfRkxBR19X
+T1JEUzsgaSsrKQo+ID4gKwo+ID4gICNkZWZpbmUgRU1QVFlfVk1BX0ZMQUdTICgodm1hX2ZsYWdz
+X3QpeyB9KQo+ID4KPiA+ICAjZGVmaW5lIE1BUENPVU5UX0VMRl9DT1JFX01BUkdJTiAgICAgKDUp
+Cj4gPiBAQCAtNDQ0LDcgKzQ1MCwxMiBAQCBzdGF0aWMgX19hbHdheXNfaW5saW5lIGJvb2wgdm1h
+X2ZsYWdzX2VtcHR5KGNvbnN0IHZtYV9mbGFnc190ICpmbGFncykKPiA+ICB7Cj4gPiAgICAgICBj
+b25zdCB1bnNpZ25lZCBsb25nICpiaXRtYXAgPSBmbGFncy0+X192bWFfZmxhZ3M7Cj4gPgo+ID4g
+LSAgICAgcmV0dXJuIGJpdG1hcF9lbXB0eShiaXRtYXAsIE5VTV9WTUFfRkxBR19CSVRTKTsKPiA+
+ICsgICAgIHVuc2lnbmVkIGxvbmcgYWNjID0gMDsKPiA+ICsgICAgIGludCBpOwo+ID4gKwo+ID4g
+KyAgICAgZm9yX2VhY2hfdm1hX2ZsYWdfd29yZChpKQo+ID4gKyAgICAgICAgICAgICBhY2MgfD0g
+Yml0bWFwW2ldOwoKRWFybHkgZXhpdCBvbmNlIGFjYyAhPSAwPwoKPiA+ICsgICAgIHJldHVybiAh
+YWNjOwo+ID4gIH0KPiA+Cj4gPiAgLyogV2hhdCBhY3Rpb24gc2hvdWxkIGJlIHRha2VuIGFmdGVy
+IGFuIC5tbWFwX3ByZXBhcmUgY2FsbCBpcyBjb21wbGV0ZT8gKi8KPiA+IEBAIC04ODAsOCArODkx
+LDggQEAgc3RhdGljIF9fYWx3YXlzX2lubGluZSB2b2lkIHZtYV9mbGFnc19zZXRfZmxhZyh2bWFf
+ZmxhZ3NfdCAqZmxhZ3MsCj4gPiAgfQo+ID4KPiA+ICAvKiBVc2Ugd2hlbiBWTUEgaXMgbm90IHBh
+cnQgb2YgdGhlIFZNQSB0cmVlIGFuZCBuZWVkcyBubyBsb2NraW5nICovCj4gPiAtc3RhdGljIGlu
+bGluZSB2b2lkIHZtX2ZsYWdzX2luaXQoc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEsCj4gPiAt
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgdm1fZmxhZ3NfdCBmbGFncykKPiA+ICtzdGF0
+aWMgX19hbHdheXNfaW5saW5lIHZvaWQgdm1fZmxhZ3NfaW5pdChzdHJ1Y3Qgdm1fYXJlYV9zdHJ1
+Y3QgKnZtYSwKPiA+ICsgICAgICAgICAgICAgdm1fZmxhZ3NfdCBmbGFncykKPiA+ICB7Cj4gPiAg
+ICAgICB2bWFfZmxhZ3NfY2xlYXJfYWxsKCZ2bWEtPmZsYWdzKTsKPiA+ICAgICAgIHZtYV9mbGFn
+c19vdmVyd3JpdGVfd29yZCgmdm1hLT5mbGFncywgZmxhZ3MpOwo+ID4gQEAgLTkzNSw3ICs5NDYs
+MTEgQEAgc3RhdGljIF9fYWx3YXlzX2lubGluZSBpbnQgdm1hX2ZsYWdzX2NvdW50KGNvbnN0IHZt
+YV9mbGFnc190ICpmbGFncykKPiA+ICB7Cj4gPiAgICAgICBjb25zdCB1bnNpZ25lZCBsb25nICpi
+aXRtYXAgPSBmbGFncy0+X192bWFfZmxhZ3M7Cj4gPgo+ID4gLSAgICAgcmV0dXJuIGJpdG1hcF93
+ZWlnaHQoYml0bWFwLCBOVU1fVk1BX0ZMQUdfQklUUyk7Cj4gPiArICAgICBpbnQgaSwgY291bnQg
+PSAwOwo+ID4gKwo+ID4gKyAgICAgZm9yX2VhY2hfdm1hX2ZsYWdfd29yZChpKQo+ID4gKyAgICAg
+ICAgICAgICBjb3VudCArPSBod2VpZ2h0X2xvbmcoYml0bWFwW2ldKTsKPiA+ICsgICAgIHJldHVy
+biBjb3VudDsKPiA+ICB9Cj4gPgo+ID4gIHN0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB2bWFf
+ZmxhZ3NfdGVzdChjb25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MsCj4gPiBAQCAtOTUzLDggKzk2OCwx
+MCBAQCBzdGF0aWMgX19hbHdheXNfaW5saW5lIHZtYV9mbGFnc190IHZtYV9mbGFnc19hbmRfbWFz
+ayhjb25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MsCj4gPiAgICAgICB1bnNpZ25lZCBsb25nICpiaXRt
+YXBfZHN0ID0gZHN0Ll9fdm1hX2ZsYWdzOwo+ID4gICAgICAgY29uc3QgdW5zaWduZWQgbG9uZyAq
+Yml0bWFwID0gZmxhZ3MtPl9fdm1hX2ZsYWdzOwo+ID4gICAgICAgY29uc3QgdW5zaWduZWQgbG9u
+ZyAqYml0bWFwX3RvX2FuZCA9IHRvX2FuZC5fX3ZtYV9mbGFnczsKPiA+ICsgICAgIGludCBpOwo+
+ID4KPiA+IC0gICAgIGJpdG1hcF9hbmQoYml0bWFwX2RzdCwgYml0bWFwLCBiaXRtYXBfdG9fYW5k
+LCBOVU1fVk1BX0ZMQUdfQklUUyk7Cj4gPiArICAgICBmb3JfZWFjaF92bWFfZmxhZ193b3JkKGkp
+Cj4gPiArICAgICAgICAgICAgIGJpdG1hcF9kc3RbaV0gPSBiaXRtYXBbaV0gJiBiaXRtYXBfdG9f
+YW5kW2ldOwo+ID4gICAgICAgcmV0dXJuIGRzdDsKPiA+ICB9Cj4gPgo+ID4gQEAgLTk2Niw4ICs5
+ODMsMTIgQEAgc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIHZtYV9mbGFnc190ZXN0X2FueV9t
+YXNrKGNvbnN0IHZtYV9mbGFnc190ICpmbGFncywKPiA+ICB7Cj4gPiAgICAgICBjb25zdCB1bnNp
+Z25lZCBsb25nICpiaXRtYXAgPSBmbGFncy0+X192bWFfZmxhZ3M7Cj4gPiAgICAgICBjb25zdCB1
+bnNpZ25lZCBsb25nICpiaXRtYXBfdG9fdGVzdCA9IHRvX3Rlc3QuX192bWFfZmxhZ3M7Cj4gPiAr
+ICAgICB1bnNpZ25lZCBsb25nIGFjYyA9IDA7Cj4gPiArICAgICBpbnQgaTsKPiA+Cj4gPiAtICAg
+ICByZXR1cm4gYml0bWFwX2ludGVyc2VjdHMoYml0bWFwX3RvX3Rlc3QsIGJpdG1hcCwgTlVNX1ZN
+QV9GTEFHX0JJVFMpOwo+ID4gKyAgICAgZm9yX2VhY2hfdm1hX2ZsYWdfd29yZChpKQo+ID4gKyAg
+ICAgICAgICAgICBhY2MgfD0gYml0bWFwW2ldICYgYml0bWFwX3RvX3Rlc3RbaV07CgpkaXR0by4K
+Cj4gPiArICAgICByZXR1cm4gYWNjOwo+ID4gIH0KPiA+Cj4gPiAgI2RlZmluZSB2bWFfZmxhZ3Nf
+dGVzdF9hbnkoZmxhZ3MsIC4uLikgXAo+ID4gQEAgLTk3OCw4ICs5OTksMTIgQEAgc3RhdGljIF9f
+YWx3YXlzX2lubGluZSBib29sIHZtYV9mbGFnc190ZXN0X2FsbF9tYXNrKGNvbnN0IHZtYV9mbGFn
+c190ICpmbGFncywKPiA+ICB7Cj4gPiAgICAgICBjb25zdCB1bnNpZ25lZCBsb25nICpiaXRtYXAg
+PSBmbGFncy0+X192bWFfZmxhZ3M7Cj4gPiAgICAgICBjb25zdCB1bnNpZ25lZCBsb25nICpiaXRt
+YXBfdG9fdGVzdCA9IHRvX3Rlc3QuX192bWFfZmxhZ3M7Cj4gPiArICAgICB1bnNpZ25lZCBsb25n
+IGFjYyA9IDA7Cj4gPiArICAgICBpbnQgaTsKPiA+Cj4gPiAtICAgICByZXR1cm4gYml0bWFwX3N1
+YnNldChiaXRtYXBfdG9fdGVzdCwgYml0bWFwLCBOVU1fVk1BX0ZMQUdfQklUUyk7Cj4gPiArICAg
+ICBmb3JfZWFjaF92bWFfZmxhZ193b3JkKGkpCj4gPiArICAgICAgICAgICAgIGFjYyB8PSBiaXRt
+YXBfdG9fdGVzdFtpXSAmIH5iaXRtYXBbaV07Cj4gPiArICAgICByZXR1cm4gIWFjYzsKPiA+ICB9
+Cj4gPgo+ID4gICNkZWZpbmUgdm1hX2ZsYWdzX3Rlc3RfYWxsKGZsYWdzLCAuLi4pIFwKPiA+IEBA
+IC05ODgsNyArMTAxMywxNyBAQCBzdGF0aWMgX19hbHdheXNfaW5saW5lIGJvb2wgdm1hX2ZsYWdz
+X3Rlc3RfYWxsX21hc2soY29uc3Qgdm1hX2ZsYWdzX3QgKmZsYWdzLAo+ID4gIHN0YXRpYyBfX2Fs
+d2F5c19pbmxpbmUgYm9vbCB2bWFfZmxhZ3NfdGVzdF9zaW5nbGVfbWFzayhjb25zdCB2bWFfZmxh
+Z3NfdCAqZmxhZ3MsCj4gPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgdm1hX2ZsYWdzX3QgZmxhZ21hc2spCj4gPiAgewo+ID4gLSAgICAgVk1fV0FSTl9PTl9P
+TkNFKHZtYV9mbGFnc19jb3VudCgmZmxhZ21hc2spID4gMSk7Cj4gPiArICAgICB1bnNpZ25lZCBs
+b25nIHNlZW4gPSAwOwo+ID4gKyAgICAgYm9vbCBtYW55ID0gZmFsc2U7Cj4gPiArICAgICBpbnQg
+aTsKPiA+ICsKPiA+ICsgICAgIGZvcl9lYWNoX3ZtYV9mbGFnX3dvcmQoaSkgewo+ID4gKyAgICAg
+ICAgICAgICBjb25zdCB1bnNpZ25lZCBsb25nIHcgPSBmbGFnbWFzay5fX3ZtYV9mbGFnc1tpXTsK
+PiA+ICsKPiA+ICsgICAgICAgICAgICAgbWFueSB8PSAodyAmICh3IC0gMSkpIHx8ICh3ICYmIHNl
+ZW4pOwo+ID4gKyAgICAgICAgICAgICBzZWVuIHw9IHc7Cj4gPiArICAgICB9Cj4gPiArICAgICBW
+TV9XQVJOX09OX09OQ0UobWFueSk7CgpWTV9XQVJOX09OX09OQ0UoIXZtYV9mbGFnc19lbXB0eSgm
+ZmxhZ21hc2spKTsKCj4gPgo+ID4gICAgICAgcmV0dXJuIHZtYV9mbGFnc190ZXN0X2FueV9tYXNr
+KGZsYWdzLCBmbGFnbWFzayk7Cj4gPiAgfQo+ID4gQEAgLTk5Nyw4ICsxMDMyLDEwIEBAIHN0YXRp
+YyBfX2Fsd2F5c19pbmxpbmUgdm9pZCB2bWFfZmxhZ3Nfc2V0X21hc2sodm1hX2ZsYWdzX3QgKmZs
+YWdzLCB2bWFfZmxhZ3NfdCB0Cj4gPiAgewo+ID4gICAgICAgdW5zaWduZWQgbG9uZyAqYml0bWFw
+ID0gZmxhZ3MtPl9fdm1hX2ZsYWdzOwo+ID4gICAgICAgY29uc3QgdW5zaWduZWQgbG9uZyAqYml0
+bWFwX3RvX3NldCA9IHRvX3NldC5fX3ZtYV9mbGFnczsKPiA+ICsgICAgIGludCBpOwo+ID4KPiA+
+IC0gICAgIGJpdG1hcF9vcihiaXRtYXAsIGJpdG1hcCwgYml0bWFwX3RvX3NldCwgTlVNX1ZNQV9G
+TEFHX0JJVFMpOwo+ID4gKyAgICAgZm9yX2VhY2hfdm1hX2ZsYWdfd29yZChpKQo+ID4gKyAgICAg
+ICAgICAgICBiaXRtYXBbaV0gfD0gYml0bWFwX3RvX3NldFtpXTsKPiA+ICB9Cj4gPgo+ID4gICNk
+ZWZpbmUgdm1hX2ZsYWdzX3NldChmbGFncywgLi4uKSBcCj4gPiBAQCAtMTAwOCw4ICsxMDQ1LDEw
+IEBAIHN0YXRpYyBfX2Fsd2F5c19pbmxpbmUgdm9pZCB2bWFfZmxhZ3NfY2xlYXJfbWFzayh2bWFf
+ZmxhZ3NfdCAqZmxhZ3MsIHZtYV9mbGFnc190Cj4gPiAgewo+ID4gICAgICAgdW5zaWduZWQgbG9u
+ZyAqYml0bWFwID0gZmxhZ3MtPl9fdm1hX2ZsYWdzOwo+ID4gICAgICAgY29uc3QgdW5zaWduZWQg
+bG9uZyAqYml0bWFwX3RvX2NsZWFyID0gdG9fY2xlYXIuX192bWFfZmxhZ3M7Cj4gPiArICAgICBp
+bnQgaTsKPiA+Cj4gPiAtICAgICBiaXRtYXBfYW5kbm90KGJpdG1hcCwgYml0bWFwLCBiaXRtYXBf
+dG9fY2xlYXIsIE5VTV9WTUFfRkxBR19CSVRTKTsKPiA+ICsgICAgIGZvcl9lYWNoX3ZtYV9mbGFn
+X3dvcmQoaSkKPiA+ICsgICAgICAgICAgICAgYml0bWFwW2ldICY9IH5iaXRtYXBfdG9fY2xlYXJb
+aV07Cj4gPiAgfQo+ID4KPiA+ICAjZGVmaW5lIHZtYV9mbGFnc19jbGVhcihmbGFncywgLi4uKSBc
+Cj4gPiBAQCAtMTAyMiw4ICsxMDYxLDEwIEBAIHN0YXRpYyBfX2Fsd2F5c19pbmxpbmUgdm1hX2Zs
+YWdzX3Qgdm1hX2ZsYWdzX2RpZmZfcGFpcihjb25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MsCj4gPiAg
+ICAgICBjb25zdCB1bnNpZ25lZCBsb25nICpiaXRtYXBfb3RoZXIgPSBmbGFnc19vdGhlci0+X192
+bWFfZmxhZ3M7Cj4gPiAgICAgICBjb25zdCB1bnNpZ25lZCBsb25nICpiaXRtYXAgPSBmbGFncy0+
+X192bWFfZmxhZ3M7Cj4gPiAgICAgICB1bnNpZ25lZCBsb25nICpiaXRtYXBfZHN0ID0gZHN0Ll9f
+dm1hX2ZsYWdzOwo+ID4gKyAgICAgaW50IGk7Cj4gPgo+ID4gLSAgICAgYml0bWFwX3hvcihiaXRt
+YXBfZHN0LCBiaXRtYXAsIGJpdG1hcF9vdGhlciwgTlVNX1ZNQV9GTEFHX0JJVFMpOwo+ID4gKyAg
+ICAgZm9yX2VhY2hfdm1hX2ZsYWdfd29yZChpKQo+ID4gKyAgICAgICAgICAgICBiaXRtYXBfZHN0
+W2ldID0gYml0bWFwW2ldIF4gYml0bWFwX290aGVyW2ldOwo+ID4gICAgICAgcmV0dXJuIGRzdDsK
+PiA+ICB9Cj4gPgo+ID4gQEAgLTEwOTcsOCArMTEzOCw4IEBAIHN0YXRpYyBfX2Fsd2F5c19pbmxp
+bmUgdm9pZCB2bWFfY2xlYXJfZmxhZ3NfbWFzayhzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSwK
+PiA+ICAgKiBPdmVyd3JpdGUgdGhlIFZNQSdzIGZsYWdzIHdpdGggbmV3IG9uZXMsIHByZXNlcnZp
+bmcgYXRvbWljIFZNQSBmbGFncyBpbiB0aGUKPiA+ICAgKiBwcm9jZXNzLiBUaGUgd3JpdGUgaXMg
+ZG9uZSBvbmNlIGFuZCBvbmNlIG9ubHkuCj4gPiAgICovCj4gPiAtc3RhdGljIGlubGluZSB2b2lk
+IHZtYV9vdmVyd3JpdGVfZmxhZ3Moc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEsCj4gPiAtICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgdm1hX2ZsYWdzX3QgbmV3X2ZsYWdzKQo+
+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgdm9pZCB2bWFfb3ZlcndyaXRlX2ZsYWdzKHN0cnVj
+dCB2bV9hcmVhX3N0cnVjdCAqdm1hLAo+ID4gKyAgICAgICAgICAgICB2bWFfZmxhZ3NfdCBuZXdf
+ZmxhZ3MpCj4gPiAgewo+ID4gICAgICAgdm1hX2ZsYWdzX3QgYXRvbWljOwo+ID4KPiA+IEBAIC0x
+MTY1LDIzICsxMjA2LDIzIEBAIHN0YXRpYyBfX2Fsd2F5c19pbmxpbmUgdm9pZCB2bWFfZGVzY19j
+bGVhcl9mbGFnc19tYXNrKHN0cnVjdCB2bV9hcmVhX2Rlc2MgKmRlc2MsCj4gPiAgI2RlZmluZSB2
+bWFfZGVzY19jbGVhcl9mbGFncyhkZXNjLCAuLi4pIFwKPiA+ICAgICAgIHZtYV9kZXNjX2NsZWFy
+X2ZsYWdzX21hc2soZGVzYywgbWtfdm1hX2ZsYWdzKF9fVkFfQVJHU19fKSkKPiA+Cj4gPiAtc3Rh
+dGljIGlubGluZSBib29sIGlzX3NoYXJlZF9tYXl3cml0ZShjb25zdCB2bWFfZmxhZ3NfdCAqZmxh
+Z3MpCj4gPiArc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIGlzX3NoYXJlZF9tYXl3cml0ZShj
+b25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MpCj4gPiAgewo+ID4gICAgICAgcmV0dXJuIHZtYV9mbGFn
+c190ZXN0X2FsbChmbGFncywgVk1BX1NIQVJFRF9CSVQsIFZNQV9NQVlXUklURV9CSVQpOwo+ID4g
+IH0KPiA+Cj4gPiAtc3RhdGljIGlubGluZSBib29sIHZtYV9pc19zaGFyZWRfbWF5d3JpdGUoc3Ry
+dWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiArc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29s
+IHZtYV9pc19zaGFyZWRfbWF5d3JpdGUoc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiAg
+ewo+ID4gICAgICAgcmV0dXJuIGlzX3NoYXJlZF9tYXl3cml0ZSgmdm1hLT5mbGFncyk7Cj4gPiAg
+fQo+ID4KPiA+IC1zdGF0aWMgaW5saW5lIGJvb2wgdm1hX2ZsYWdzX2lzX2Nvd19tYXBwaW5nKGNv
+bnN0IHZtYV9mbGFnc190ICpmbGFncykKPiA+ICtzdGF0aWMgX19hbHdheXNfaW5saW5lIGJvb2wg
+dm1hX2ZsYWdzX2lzX2Nvd19tYXBwaW5nKGNvbnN0IHZtYV9mbGFnc190ICpmbGFncykKPiA+ICB7
+Cj4gPiAgICAgICByZXR1cm4gdm1hX2ZsYWdzX3Rlc3QoZmxhZ3MsIFZNQV9NQVlXUklURV9CSVQp
+ICYmCj4gPiAgICAgICAgICAgICAgICF2bWFfZmxhZ3NfdGVzdChmbGFncywgVk1BX1NIQVJFRF9C
+SVQpOwo+ID4gIH0KPiA+Cj4gPiAtc3RhdGljIGlubGluZSBib29sIHZtYV9pc19jb3dfbWFwcGlu
+Zyhjb25zdCBzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICtzdGF0aWMgX19hbHdheXNf
+aW5saW5lIGJvb2wgdm1hX2lzX2Nvd19tYXBwaW5nKGNvbnN0IHN0cnVjdCB2bV9hcmVhX3N0cnVj
+dCAqdm1hKQo+ID4gIHsKPiA+ICAgICAgIHJldHVybiB2bWFfZmxhZ3NfaXNfY293X21hcHBpbmco
+JnZtYS0+ZmxhZ3MpOwo+ID4gIH0KPiA+IEBAIC0xNjc0LDE3ICsxNzE1LDE3IEBAIHN0YXRpYyBp
+bmxpbmUgYm9vbCBmaWxlX2lzX2Rldl96ZXJvKGNvbnN0IHN0cnVjdCBmaWxlICpmaWxlKQo+ID4g
+ICAgICAgcmV0dXJuIGZpbGUgJiYgZmlsZS0+Zl9vcCA9PSAmemVyb19mb3BzOwo+ID4gIH0KPiA+
+Cj4gPiAtc3RhdGljIGlubGluZSBib29sIHZtYV9mbGFnc19pc19tbV9tYW5hZ2VkKGNvbnN0IHZt
+YV9mbGFnc190ICpmbGFncykKPiA+ICtzdGF0aWMgX19hbHdheXNfaW5saW5lIGJvb2wgdm1hX2Zs
+YWdzX2lzX21tX21hbmFnZWQoY29uc3Qgdm1hX2ZsYWdzX3QgKmZsYWdzKQo+ID4gIHsKPiA+ICAg
+ICAgIHJldHVybiAhdm1hX2ZsYWdzX3Rlc3RfYW55KGZsYWdzLCBWTUFfUEZOTUFQX0JJVCwgVk1B
+X01JWEVETUFQX0JJVCk7Cj4gPiAgfQo+ID4KPiA+IC1zdGF0aWMgaW5saW5lIGJvb2wgdm1hX2lz
+X21tX21hbmFnZWQoY29uc3Qgc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiArc3RhdGlj
+IF9fYWx3YXlzX2lubGluZSBib29sIHZtYV9pc19tbV9tYW5hZ2VkKGNvbnN0IHN0cnVjdCB2bV9h
+cmVhX3N0cnVjdCAqdm1hKQo+ID4gIHsKPiA+ICAgICAgIHJldHVybiB2bWFfZmxhZ3NfaXNfbW1f
+bWFuYWdlZCgmdm1hLT5mbGFncyk7Cj4gPiAgfQo+ID4KPiA+IC1zdGF0aWMgaW5saW5lIGJvb2wg
+dm1hX2ZsYWdzX2lzX2ZpeGVkX21hcHBpbmcoY29uc3Qgdm1hX2ZsYWdzX3QgKmZsYWdzKQo+ID4g
+K3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB2bWFfZmxhZ3NfaXNfZml4ZWRfbWFwcGluZyhj
+b25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MpCj4gPiAgewo+ID4gICAgICAgLyoKPiA+ICAgICAgICAq
+IFZNQV9QRk5NQVBfQklUIHNob3VsZCBpbXBseSBWTUFfRE9OVEVYUEFORF9CSVQsIGJ1dCBzb21l
+IGNhbGxlcnMgc2V0Cj4gPiBAQCAtMTY5MywxOCArMTczNCwxOCBAQCBzdGF0aWMgaW5saW5lIGJv
+b2wgdm1hX2ZsYWdzX2lzX2ZpeGVkX21hcHBpbmcoY29uc3Qgdm1hX2ZsYWdzX3QgKmZsYWdzKQo+
+ID4gICAgICAgcmV0dXJuIHZtYV9mbGFnc190ZXN0X2FueShmbGFncywgVk1BX1BGTk1BUF9CSVQs
+IFZNQV9ET05URVhQQU5EX0JJVCk7Cj4gPiAgfQo+ID4KPiA+IC1zdGF0aWMgaW5saW5lIGJvb2wg
+dm1hX2lzX2ZpeGVkX21hcHBpbmcoY29uc3Qgc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4g
+PiArc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIHZtYV9pc19maXhlZF9tYXBwaW5nKGNvbnN0
+IHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1hKQo+ID4gIHsKPiA+ICAgICAgIHJldHVybiB2bWFf
+ZmxhZ3NfaXNfZml4ZWRfbWFwcGluZygmdm1hLT5mbGFncyk7Cj4gPiAgfQo+ID4KPiA+IC1zdGF0
+aWMgaW5saW5lIGJvb2wgdm1hX2ZsYWdzX2lzX2h1Z2V0bGIoY29uc3Qgdm1hX2ZsYWdzX3QgKmZs
+YWdzKQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB2bWFfZmxhZ3NfaXNfaHVnZXRs
+Yihjb25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MpCj4gPiAgewo+ID4gICAgICAgcmV0dXJuIElTX0VO
+QUJMRUQoQ09ORklHX0hVR0VUTEJfUEFHRSkgJiYKPiA+ICAgICAgICAgICAgICB2bWFfZmxhZ3Nf
+dGVzdChmbGFncywgVk1BX0hVR0VUTEJfQklUKTsKPiA+ICB9Cj4gPgo+ID4gLXN0YXRpYyBpbmxp
+bmUgYm9vbCB2bWFfZmxhZ3NfaXNfbW1fYmFja2VkKGNvbnN0IHZtYV9mbGFnc190ICpmbGFncykK
+PiA+ICtzdGF0aWMgX19hbHdheXNfaW5saW5lIGJvb2wgdm1hX2ZsYWdzX2lzX21tX2JhY2tlZChj
+b25zdCB2bWFfZmxhZ3NfdCAqZmxhZ3MpCj4gPiAgewo+ID4gICAgICAgLyogaHVnZXRsYiBpcyBh
+IGZpeGVkIG1hcHBpbmcsIGJ1dCBjb3JlIG1tIG93bnMgaXQgZW50aXJlbHkuICovCj4gPiAgICAg
+ICBpZiAodm1hX2ZsYWdzX2lzX2h1Z2V0bGIoZmxhZ3MpKQo+ID4gQEAgLTE3MTksMTIgKzE3NjAs
+MTIgQEAgc3RhdGljIGlubGluZSBib29sIHZtYV9mbGFnc19pc19tbV9iYWNrZWQoY29uc3Qgdm1h
+X2ZsYWdzX3QgKmZsYWdzKQo+ID4gICAgICAgcmV0dXJuIHZtYV9mbGFnc19pc19tbV9tYW5hZ2Vk
+KGZsYWdzKSAmJiAhdm1hX2ZsYWdzX2lzX2ZpeGVkX21hcHBpbmcoZmxhZ3MpOwo+ID4gIH0KPiA+
+Cj4gPiAtc3RhdGljIGlubGluZSBib29sIHZtYV9pc19tbV9iYWNrZWQoY29uc3Qgc3RydWN0IHZt
+X2FyZWFfc3RydWN0ICp2bWEpCj4gPiArc3RhdGljIF9fYWx3YXlzX2lubGluZSBib29sIHZtYV9p
+c19tbV9iYWNrZWQoY29uc3Qgc3RydWN0IHZtX2FyZWFfc3RydWN0ICp2bWEpCj4gPiAgewo+ID4g
+ICAgICAgcmV0dXJuIHZtYV9mbGFnc19pc19tbV9iYWNrZWQoJnZtYS0+ZmxhZ3MpOwo+ID4gIH0K
+PiA+Cj4gPiAtc3RhdGljIGlubGluZSBib29sIHZtYV9mbGFnc19jYW5fbWVyZ2UoY29uc3Qgdm1h
+X2ZsYWdzX3QgKmZsYWdzKQo+ID4gK3N0YXRpYyBfX2Fsd2F5c19pbmxpbmUgYm9vbCB2bWFfZmxh
+Z3NfY2FuX21lcmdlKGNvbnN0IHZtYV9mbGFnc190ICpmbGFncykKPiA+ICB7Cj4gPiAgICAgICAv
+Kgo+ID4gICAgICAgICogVk1BIG1lcmdpbmcgYXNzdW1lcyB0aGF0IGEgVk1BJ3MgZmxhZ3MgYW5k
+IGZpZWxkcyBjb21wbGV0ZWx5IGRlc2NyaWJlCj4gPiBAQCAtMTc0NSw3ICsxNzg2LDcgQEAgc3Rh
+dGljIGlubGluZSBib29sIHZtYV9mbGFnc19jYW5fbWVyZ2UoY29uc3Qgdm1hX2ZsYWdzX3QgKmZs
+YWdzKQo+ID4gICAgICAgcmV0dXJuICF2bWFfZmxhZ3NfaXNfaHVnZXRsYihmbGFncyk7Cj4gPiAg
+fQo+ID4KPiA+IC1zdGF0aWMgaW5saW5lIGJvb2wgdm1hX2Nhbl9tZXJnZShjb25zdCBzdHJ1Y3Qg
+dm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICtzdGF0aWMgX19hbHdheXNfaW5saW5lIGJvb2wgdm1h
+X2Nhbl9tZXJnZShjb25zdCBzdHJ1Y3Qgdm1fYXJlYV9zdHJ1Y3QgKnZtYSkKPiA+ICB7Cj4gPiAg
+ICAgICByZXR1cm4gdm1hX2ZsYWdzX2Nhbl9tZXJnZSgmdm1hLT5mbGFncyk7Cj4gPiAgfQo+ID4K
+PiA+IC0tCj4gPiAyLjU2LjEKPiA+CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fXwpsaW51eC1yaXNjdiBtYWlsaW5nIGxpc3QKbGludXgtcmlzY3ZAbGlzdHMu
+aW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZv
+L2xpbnV4LXJpc2N2Cg==
