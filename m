@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F50606A6AF
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:31:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C51606A69E
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:31:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j8xNIf55;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=C8SgYNWL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yfxUGsuR;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=qaO0mq/E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,45 +14,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nDfRB9p8b+M3q2FZMYbUPRlMf9gOa4YXvP3f+ypSb4Y=; b=j8xNIf55VilPjrsAMcmsIvCO79
-	J/EcChNmz68lUOtLgwtV+2s1R0sU1+Vp9fyACfm66ZHMyTZqULTrH3iO2YdvS8E4Ic+X/AzuB5QxL
-	emPqIat/TX5zDliJhzx4ieZGzS/KPa/aXjjjEKOXu/DyaEUnD+mxn89olXYotd0j60d36RHbxZuc4
-	fjpYpbfO9wC5cX0bUaT0F21q+wK2JnlNsLjkmZV9CbxtDs+NItWSDJroKw0VOQZgRglO+3z5shUzu
-	DMknWBqQFZIvaBUnjHJXoEE7VX5aaDdNfzylMMv1F7Zpfyb2h7F1FHPjX8QYOA1jk28RVpBhZf7XN
-	r8iAGDng==;
+	bh=67VqCgxvToTuyedSmVffaXR1g+NO5fgnCftuYywzjDI=; b=yfxUGsuRCWaUezQhY8KtqcNcHD
+	1lwG9XJ2QOwW/E6tRqUgEnMRPncOrqYzu6uyXRuGWGmFRWRnYL0CXmPddsomXROOYspF6OJvC1970
+	7VPSYZWaZiPry+L8l6Dz26ANK0fIAwv1Cc47m6EAvsAiDIZYvCRg7WxmwXJnIVLpvCB7Rf+gSDdWO
+	nW//KjpqIxZ3OKx3KvAUxz96Z3QKBK41cCfN48fwfw5rlZiQRhYKPnGPzYBR+EhPR03l6PPnsUIfP
+	hkDz9wrXSB+DkqWUtnU+YlwlQSSAyt0+feDqSgoumSEzkulLpHTGlXZ6dEblE21gD1cMq8sZv80pY
+	XZBa3RPg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqbg-00000008Uf7-3ldj;
-	Tue, 08 Dec 2026 08:31:28 +0000
+	id 1xaqbm-00000008Uif-0M7M;
+	Tue, 08 Dec 2026 08:31:34 +0000
 Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqbS-00000008UZG-2Jbe;
-	Tue, 08 Dec 2026 08:31:25 +0000
+	id 1xaqbi-00000008UfJ-0i0u;
+	Tue, 08 Dec 2026 08:31:32 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Vphqv+P7WkA7GygyZJrCxpTrYVRh+wbNtlUh/bP5MBY=; t=1796718674; x=1797582674; 
-	b=C8SgYNWLxzReir0yrXXuZcaif7OBtolGGVCVzktzdwyYcTLiSRK+qXKHZ0pWfRJbiQTiZuvkXmS
-	Vrh5tQ4pZI0ECGezYE21iJgli3J7yngCEJsUdSs3uyEXWxJBpPMNo6elW18kpzDdPhY67rrAcAc57
-	+w7Pl543seakYA9DQuaBqiIulCa+8cboyD87joYG9qjIzJj/aJVFRxIjfETea9ploRmf2G98yQF7Y
-	ScbpdVPuwJ3oWFdWgHN8CXO8Ww9tYLcPfPiFl66Jo0UFoFzFkWQwhn/L91pQH6cCeivcbv4vglS5W
-	BCKOLYfNUOMmEqT36OOM9A06Lq1e1hsmlaDw==;
+	bh=fBwAdA+Geb5gRY4q2SQq/ktbvaSQlmidVOMnFMt0K/k=; t=1796718690; x=1797582690; 
+	b=qaO0mq/EF6SQXqcE5LOxzyRQxNkBkXbnKFWV9eXFXDFbNQdTw5IkH29HIA/KPVBSUu7ls7AA2Lx
+	iFfyXm/I00nhGq2Oa5DeVK66ifu6+de39dMytHQBpK1dW+OMvUacf/JbFNsoeScoOBkJecHAOtCDe
+	Qjj5iw6abrWOhR4YIBuIR6bHRpQCFO1R33r9GSzN5nAyJM+YEDOC9FHPWWFxbBjGT/I43i99bGMXS
+	UMgL/ktIOHJyDUajS5q6XvimE0L1XZD432uwWlDd3DT+Fzx5D9DdJqMZg3ayAt5Eh2vXq4Sq5Mvu8
+	HCFweg2VZ/o7oSe7xLdPNh1r9RGkKTwi0PFQ==;
 Received: from [167.220.238.219] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xaqb7-005w1B-Cg;
-	Tue, 08 Dec 2026 03:30:53 -0500
+	id 1xaqbQ-005w1B-2u;
+	Tue, 08 Dec 2026 03:31:12 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Tue, 08 Dec 2026 13:47:23 +0530
-Subject: [PATCH v2 05/15] cpuidle/psci, cpu/hotplug: Update name &
+Date: Tue, 08 Dec 2026 13:47:24 +0530
+Subject: [PATCH v2 06/15] cpuidle/riscv, cpu/hotplug: Update name &
  callbacks to match their hotplug states
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261208-fix-cpuhp-state-names-v2-5-c358f263e6de@csail.mit.edu>
+Message-Id: <20261208-fix-cpuhp-state-names-v2-6-c358f263e6de@csail.mit.edu>
 References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -111,8 +111,8 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_003114_618129_87D36D9A 
-X-CRM114-Status: GOOD (  14.04  )
+X-CRM114-CacheID: sfid-20261208_003131_762737_96F0F0C9 
+X-CRM114-Status: GOOD (  14.14  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -133,7 +133,7 @@ X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The PSCI idle driver registers its hotplug callbacks at
+The RISC-V SBI idle driver registers its hotplug callbacks at
 CPUHP_AP_CPU_PM_STARTING, but its state name ends in ':online'. This is
 misleading because this state belongs to the STARTING section, whose
 callbacks run with interrupts disabled, and not to the ONLINE section.
@@ -150,41 +150,41 @@ which gets reflected in sysfs output and instrumentation.
 Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/cpuidle/cpuidle-psci.c | 10 +++++-----
+ drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
-index 3c48876aef85..fbb349a53591 100644
---- a/drivers/cpuidle/cpuidle-psci.c
-+++ b/drivers/cpuidle/cpuidle-psci.c
-@@ -119,7 +119,7 @@ static int psci_enter_s2idle_domain_idle_state(struct cpuidle_device *dev,
- 	return __psci_enter_domain_idle_state(dev, drv, idx, true);
+diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidle-riscv-sbi.c
+index eacffd4c02fe..94e9c54ebdd6 100644
+--- a/drivers/cpuidle/cpuidle-riscv-sbi.c
++++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
+@@ -144,7 +144,7 @@ static int sbi_enter_s2idle_domain_idle_state(struct cpuidle_device *dev,
+ 	return __sbi_enter_domain_idle_state(dev, drv, idx, true);
  }
  
--static int psci_idle_cpuhp_up(unsigned int cpu)
-+static int psci_idle_cpu_starting(unsigned int cpu)
+-static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
++static int sbi_cpuidle_cpu_starting(unsigned int cpu)
  {
- 	struct device *pd_dev = __this_cpu_read(psci_cpuidle_data.dev);
+ 	struct device *pd_dev = __this_cpu_read(sbi_cpuidle_data.dev);
  
-@@ -133,7 +133,7 @@ static int psci_idle_cpuhp_up(unsigned int cpu)
+@@ -154,7 +154,7 @@ static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
  	return 0;
  }
  
--static int psci_idle_cpuhp_down(unsigned int cpu)
-+static int psci_idle_cpu_dying(unsigned int cpu)
+-static int sbi_cpuidle_cpuhp_down(unsigned int cpu)
++static int sbi_cpuidle_cpu_dying(unsigned int cpu)
  {
- 	struct device *pd_dev = __this_cpu_read(psci_cpuidle_data.dev);
+ 	struct device *pd_dev = __this_cpu_read(sbi_cpuidle_data.dev);
  
-@@ -208,9 +208,9 @@ static void psci_idle_init_cpuhp(void)
- 	int err;
+@@ -175,9 +175,9 @@ static void sbi_idle_init_cpuhp(void)
+ 		return;
  
  	err = cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
--					"cpuidle/psci:online",
--					psci_idle_cpuhp_up,
--					psci_idle_cpuhp_down);
-+					"cpuidle/psci:starting",
-+					psci_idle_cpu_starting,
-+					psci_idle_cpu_dying);
+-					"cpuidle/sbi:online",
+-					sbi_cpuidle_cpuhp_up,
+-					sbi_cpuidle_cpuhp_down);
++					"cpuidle/sbi:starting",
++					sbi_cpuidle_cpu_starting,
++					sbi_cpuidle_cpu_dying);
  	if (err)
  		pr_warn("Failed %d while setup cpuhp state\n", err);
  }
