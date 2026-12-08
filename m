@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACCD606A31D
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 02:51:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38261606A689
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 02:51:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=htiFYRN6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=cCQHkcjL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E5DRaaPi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UY363jvw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=ALOUGaEI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=beQ9nTCS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,80 +15,80 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lpYSPOkl8tmPSTdqUpFPVO44QLw7Dy7CWIZwOK4D56Y=; b=htiFYRN6QjlQYyLEwin/h7EKKc
-	JJO/TBzrsfKifd5/gX4s0KxA7mL/YygGyLBafZGDT4nC1cmsTdMo37B5bZ5NE+3fbY/IkA95/KlwK
-	hXmHFz/N8ooE/7P5q6GQu5cOXB6GwQQVy9rZJFTU7oDvz33zAcqCxobJlEDise1sRpOQtGZhh1fUm
-	dJ9JUulp1nW5NLj1/rJocJ2aFoPpH0ZMovjUGOkNa1sjaTnXdICyh1hcKSBwI8e7d5DFC9ve6Dr5D
-	u5yx0c1h0RNOzD8KngAaleOYb6m76ZjSTaV9lXiKSOrRP4Q9NB7j/FJZ1HaeR/Mf6sc9Q8TFNtv5P
-	CxDrTPaQ==;
+	bh=vmQjYGYCq4vAgtEbfwpQR/OtRBR6GDLoU3m4IZ25Ga4=; b=UY363jvwXYE1WuaJkdegumrYVh
+	csm/TcBFP7EKJBSHBgvesZHTf41auZGh+30ZxYLdRBurTdZZs6uo5ghT+pc+ZpoyoXEyD/OqLk4Gf
+	5M8hj9HsiPRiiN1nrThCrItb+BMQZZ0HFvu9tjPfesG5/GAm8iDdrx65W88ieEnzjoncltjDoiLVz
+	NKiIf418lVoBaohRskrpprVz8LRVOo3ZMrRublvLmrlyI/VavplvNh+r9D/C8kIGg7pDvWjwgD6Oa
+	KlW95MgB9oX9h/CmXItvhEzhj/we3R3wBTqTuI3U/PaLO2UPTqES08/wUvL5gDGH6tFeG2ryCPsig
+	K2lxCd1Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalIZ-000000082JA-0ov2;
-	Tue, 08 Dec 2026 02:51:23 +0000
+	id 1xalIf-000000082QO-26BG;
+	Tue, 08 Dec 2026 02:51:29 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalIX-000000082FA-1DJm
+	id 1xalIe-000000082N2-0AnA
 	for linux-riscv@bombadil.infradead.org;
-	Tue, 08 Dec 2026 02:51:22 +0000
+	Tue, 08 Dec 2026 02:51:28 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
 	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=dYWYab/i6KswA9jBoR7n0gUVHNmGP1kEM/igKErB1/4=; b=cCQHkcjLlZvcvBOTEtQKbFXKFq
-	//RnpsUC0o/iQ3Gk/BACHlkXIyX/48eewLxsyc1geXS1jXPlR8/Jb0TXrAhJXGN5I7lfRWmAKZU9O
-	/vgv7TX2yJ7VKUohKJr2PUPVmptiqaxoKmnsirIXa4bwk08lpqndgMtzhCfgvwWsFjcfR+xKIr593
-	tTNFoDsiPnjMC1Da0TJdhKTqaRLvFzIl8hd0fiUIbX3830/OFDXtJk4GhPz8W+oKDVHnROd/YtFV/
-	1sUuWq7+KPCUDah6E9kTT38CinuEX9t4cH3GSOxY7YfrHWT7SYtFqBP5nb+IH/9U/QGU+6mF08mZd
-	IWolIciw==;
-Received: from mail-pj2-x06.google.com ([2607:f8b0:4864:39::6])
+	bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=; b=ALOUGaEIlurZM7jF4qPF5/br+D
+	T3f73qA4h6kBBS1nDHHFQyb4yGNddS88XHpWeMQWREtQ0U9R1aQzYQD8HVgecQUkuoRhhSZC9r/dY
+	soSrub2cviaDcB/kY1ITDjThOZsWRLuFImHVm5aHQu+0BKOXLRFZTVSwxujbvn/JHqz1srUWzAbD6
+	eGOkR9YadsLLQN5sK9WEdm8VcFICcIltDFmEsVwYaFENVGRZBf++Hx9pDGXq3/5jb29+M0ju0qMSX
+	tQxUJ1s6638+tJ/Mx9h1HBIiZ3olqmLKlwL0FigW3pp/vx6bvlQMBy8Xa+eJU6aj4264nS7n2qf1/
+	QtmibC6Q==;
+Received: from mail-pj2-x0a.google.com ([2607:f8b0:4864:39::a])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalIQ-0000000H2r7-16lY
+	id 1xalIZ-0000000H2ui-2HqJ
 	for linux-riscv@lists.infradead.org;
-	Tue, 08 Dec 2026 02:51:19 +0000
-Received: by mail-pj2-x06.google.com with SMTP id 98e67ed59e1d1-3b532dd0fb2so689325a91.0
-        for <linux-riscv@lists.infradead.org>; Mon, 07 Dec 2026 18:51:09 -0800 (PST)
+	Tue, 08 Dec 2026 02:51:26 +0000
+Received: by mail-pj2-x0a.google.com with SMTP id 98e67ed59e1d1-3b50fdbb269so664662a91.1
+        for <linux-riscv@lists.infradead.org>; Mon, 07 Dec 2026 18:51:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796698268; x=1797303068; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796698281; x=1797303081; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dYWYab/i6KswA9jBoR7n0gUVHNmGP1kEM/igKErB1/4=;
-        b=E5DRaaPinGwHAAEqQO6dl1kYLS/nf8RPkytmqAv+kkKdNzsIUG6Y6YIYPSWM2Ff+SR
-         WsklDeQN1auiaf8svP42DAHTspfHY3ig5qboPLSsgnf0IIq5F5sc6hNSsr2qt3QaFAoq
-         k9XSbLiGSbcKzFi+FkS2+ARkwl05KSTKSbE9X53eX1UHOo3/wssZwf4BESIaHeyAdJOf
-         xAoP8Ebgx2to9YEBEr7mTw9VCP3xrxJcShKxqkScpprWXLbfXKs3OzvbQKbu9oZZAT1y
-         u2WC0FOuHkyktY6H8F1NHcky7EdIZSFDA22bnaRD9bRvZDOkaEvjS/vuX4YwnjQXZ7dU
-         VGMA==
+        bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=;
+        b=beQ9nTCSnNk1z+3QPWBrI+vALgNnRGeAU4DkkY4zCZck/JJkQBxPbF9Nv12ND2p3Un
+         Mmxijr/Hd9V9hso0lxjtAzdgNYEKPZ5+FCBEnIAuENxc+w35iI9mvEp37spKrv5wjAFk
+         u2k73Tfz3kyiH88vpDCl10TiePY15bqDNk5RA8ap5LEVJVVGUf2+bAfipokXVIu6pGqf
+         JHE/4qNkLe7Pt0cBie4I1+yR6cGMGecZYqkSR0beroWUZt9+CH1vj+jgF/fNn3D1BSC8
+         xDWhsCjcJD6ne5kS+HD+Ec3Ls6f6UYsnDR8HGxH/nAEUeXLIyN1Pg137PLix1hSaVyEn
+         cR7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796698268; x=1797303068;
+        d=1e100.net; s=20260707; t=1796698281; x=1797303081;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dYWYab/i6KswA9jBoR7n0gUVHNmGP1kEM/igKErB1/4=;
-        b=UNNq5GmPPtPYu7lk/jm1XIIqaJFqPO+53A5dGZ/DLfhp15diNBz4G9OSdY0H53Aj02
-         42T8ZZfdYq+NbjsBXFED+4iAhdQNHvvirU1GZ+PiIE7BYCVPQzi9hERbkjPDWvVZQW3o
-         xdmtweqmCHTDZ0+7WYqorWNrGVrPZbUEkO2e3GNloZBlcZ64ubbwppkrdicvJEZQsuLo
-         mh99FtzznhaONl3KYuKS2ZzeDtFgDMTv+2m9scYtFRdVIlNQok1ngpWE3sDhSyvHFPmj
-         ay0Xtm3cTWAZucs6s5M+5bvcUmCeclvaUH93znwcejpraqpMJ2VTrjIF13eg+/DsyKUx
-         oZzA==
-X-Forwarded-Encrypted: i=1; AL+hErFWQHDEGFkbA1SOZa1hPmCjI83qcmgQAQpacRJ4wn2TpeF9LV3YxuXj/D8/MVLM9hH+FRwCdQQkjksbVQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uF8ZJ+/xWnELf/mua0BQA93/Mw5a1pRR84lJ/5+6c72cpccvJZT
-	KrblwMb0zFmHhP9riuovPLv1ek++ugEnO8zOyQ8Qi1HsqPap/MH018yG
-X-Gm-Gg: AZFdTZfANeMqt6Fdtb0mUfi3Z6tqm/Dya8L8/4l0dF4Ssm/6keH99079pLX+JrfXzOz
-	eYt1ogkD0sjo6O19c33IpXHnCOWOibnT0mw91jPasyRmcYdyxQRGHKr1nPnqrJhTqqC/8wjl2W8
-	ziJArj6KYLG6LkNd2ejgjdFnZKhS2vehxH1B3RfK//ugxvWLOkhbAka8kn7FZ+ekWK3g3BDq+do
-	Gf/E0i+djQ/oJ9y1vo+EURq48JpnTk4McZNb/1LnTN4vWBP118GY6Wa0LdYN6W4Ns+Dn5khjjdF
-	MV19qRTJ/55NYerc0OZNXXfMV9+mYrAwsazZDM0AlOe96v7eqB4jxtvaey8okJt4KADWi0Jeb1P
-	B8ma/p1JUW+9ZRs7mbnExRV2hS+hqrE0Ni7Axxf8gqaNL7LoiKAViYmvRFZjxfx/T95uYxiRfzx
-	xM2OTykFcw8n2pd08u7VqHKN1/bv6MUWGuKqwwK/kAybP/gI7hR0ID+cEWmv1Iv209mciJljhfa
-	dMDV1ylnN+vFyaNhle0u7bp9dhFglD7oEgioPJMnOOyiP/UPC/i1X+IvXtRVgiY/O9koRmaj8IJ
-	CkzvqJ7UJqtWkp5Li50e0mqmZ3kzznfRMWf756iWGA==
-X-Received: by 2002:a17:90a:da83:b0:3b4:a63:d581 with SMTP id 98e67ed59e1d1-3b5e054c1d3mr10564285a91.7.1796698268356;
-        Mon, 07 Dec 2026 18:51:08 -0800 (PST)
+        bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=;
+        b=A2O6BOsdwuhuIHV21r6dYLXxG2RI15m1/vGn1ARxhOC5u40QZfuUu/vibcvd8acv6w
+         K6HfLcTw5c9YA/IcKusg7EnhiR/zuBTxXyqAXKMfUNvLn6q3LoEJgb/ze0ZQe1auDRDz
+         /3cdeyOc+psQrPUMhCVmsrfx9yB+x9LszAcHA3ln+X5iFxtV4Xh5FMd0+PRlkvr/vbaL
+         0as8I6q1lamQXjmlTmOJUeLHSPRhTTVYJwJPypcexNSaEPDfNAb3KXmzUS9eX6ogtZ9z
+         e0nfdY0wnyIspDNq85dtnFCl34/8GPJTiGlpyhA0UN8BQZwDY0IEIFZQVaTeXaTDAe5G
+         h6qw==
+X-Forwarded-Encrypted: i=1; AL+hErEbKmLRuzCfuzPoD3Z2JODzW/vHmM8X5UOj8XtzSMNmkRs8tVarTY5hMpwRb+tSdVQQUZNlVN6IOXWyng==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFkdBEqYJ7D1wFbK6WlkJV+EYb53uo/jZDQFNCzd5M52dmx80eV
+	oiT6QmhP7tKCv1YYv1ZOS+4B73IErALcAXXOtVDHsB1LrNfFxhK59jPm
+X-Gm-Gg: AZFdTZf5GmxwfK81RlOO0y08qSXTw2V/r/RKfFOv+ZETLful1iO816UIuN4tot/tVp6
+	hicKvm6GnnjFoFi1JmgvvUCRTBoGDmYjbqY3kc9huUgFe/4EGk7O3N7iHUydVL595CnjR47aFzI
+	AC0+FBoTy9HYLhp67l6gb/RMAqNKOdAr/WB6GctAcYk3VoF8VwuKVEwbnAJDAEhmSckkdvY4dsD
+	onPEQFmzZPd+YVzBdjEd2eZQwFUcIJHD23uLUG3Kgl2UYRvDwQ+nKQBG58vKEYIHcOBqj/21G1Z
+	bLs+G8ncrrEIiV28KS4GuFR/4P6GZ5vGgyF8EvgJ+qzB1Q1HqBj7fBygGGxgJgEPPDc4i/GiL4Y
+	AEqBpjjnTTXtqYd9/+VKkSHk0saQgOgV7z+CWUoLAje5vy0QwH3TTZMs/afR3zfAm6V7KYZ+kMI
+	oHjLqhPG8nfuK339ha9vDVc6gxJoet0F1DcCSRHY/5q+DGEnQWMhht+WJgEVha38D0K+CePSvzR
+	NWY33pb1HPfVcuoqtj5PVTqyfmbSZikj6E42QUrHkq3tlEN5T0YYDd6lPAblcisHGOjA7CB7Vsl
+	3DI+BBHVlhMmi2FeZ1qYv5N1E7szxrNo7oLbrp9QDw==
+X-Received: by 2002:a17:90b:578e:b0:3a0:516d:9f88 with SMTP id 98e67ed59e1d1-3b5e064cb37mr10708366a91.26.1796698280785;
+        Mon, 07 Dec 2026 18:51:20 -0800 (PST)
 Received: from intel.company.local ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.50.55
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.51.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 18:51:07 -0800 (PST)
+        Mon, 07 Dec 2026 18:51:20 -0800 (PST)
 From: Wandun Chen <chenwandun1@gmail.com>
 To: pjw@kernel.org,
 	palmer@dabbelt.com,
@@ -124,17 +124,17 @@ Cc: catalin.marinas@arm.com,
 	kexec@lists.infradead.org,
 	linux-mm@kvack.org,
 	iommu@lists.linux.dev
-Subject: [PATCH v11 6/8] of: reserved_mem: add dumpable flag to opt-in vmcore
-Date: Tue,  8 Dec 2026 10:49:30 +0800
-Message-ID: <20261208024932.2843062-7-chenwandun1@gmail.com>
+Subject: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries with MEMBLOCK_NODUMP
+Date: Tue,  8 Dec 2026 10:49:31 +0800
+Message-ID: <20261208024932.2843062-8-chenwandun1@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208024932.2843062-1-chenwandun1@gmail.com>
 References: <20261208024932.2843062-1-chenwandun1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_025116_811175_A0DBFB13 
-X-CRM114-Status: GOOD (  12.01  )
+X-CRM114-CacheID: sfid-20261208_025124_108399_848374FD 
+X-CRM114-Status: GOOD (  14.27  )
 X-Spam-Score: 0.1 (/)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -158,51 +158,70 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Wandun Chen <chenwandun@lixiang.com>
 
-Add a 'dumpable' flag to struct reserved_mem to decide whether a
-reserved area should be included in the kdump vmcore. Non-dumpable
-regions are later marked MEMBLOCK_NODUMP; the filtering itself happens
-in memblock, keeping the arch kdump code independent of the DT API.
+Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
+kdump can omit them from the vmcore.
 
-Most reserved regions are owned by devices and do not contain data
-useful for kernel crash analysis, so dumpable default to false.
-Reusable CMA regions are different: their pages are handed back to the
-buddy allocator and may contain key data for crash analysis, so set
-dumpable to true in rmem_cma_setup().
+The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
+or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
+ELF headers do not pay the cost of splitting memblock.memory entries
+at NODUMP boundaries.
 
-Suggested-by: Rob Herring <robh@kernel.org>
+Mark the regions from an early initcall, after iomem resource
+registration, KASAN initialization, and arm64 pKVM setup have
+completed. This addresses the boot-time issues reported in [1].
+
+The main reason to use early_initcall() instead of any other initcalls
+is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
+to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
+which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
+as early as possible in the initcall sequence.
+
+Link: https://sashiko.dev/#/message/sashiko-outbox-238578%40kernel.org [1]
 Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
-Tested-by: Meijing Zhao <zhaomeijing@lixiang.com>
-Acked-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- include/linux/of_reserved_mem.h | 1 +
- kernel/dma/contiguous.c         | 1 +
- 2 files changed, 2 insertions(+)
+ drivers/of/of_reserved_mem.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/include/linux/of_reserved_mem.h b/include/linux/of_reserved_mem.h
-index 7a940d1815b6..caac366bcb66 100644
---- a/include/linux/of_reserved_mem.h
-+++ b/include/linux/of_reserved_mem.h
-@@ -15,6 +15,7 @@ struct reserved_mem {
- 	phys_addr_t			base;
- 	phys_addr_t			size;
- 	void				*priv;
-+	bool				dumpable;
- };
+diff --git a/drivers/of/of_reserved_mem.c b/drivers/of/of_reserved_mem.c
+index a5cd8c2fffc3..4c1ae270814e 100644
+--- a/drivers/of/of_reserved_mem.c
++++ b/drivers/of/of_reserved_mem.c
+@@ -610,6 +610,35 @@ static void __init fdt_init_reserved_mem_node(unsigned long node, const char *un
+ 	reserved_mem_count++;
+ }
  
- struct reserved_mem_ops {
-diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
-index 865d7cd2f0e1..ff92dfb09649 100644
---- a/kernel/dma/contiguous.c
-+++ b/kernel/dma/contiguous.c
-@@ -555,6 +555,7 @@ static int __init rmem_cma_setup(unsigned long node, struct reserved_mem *rmem)
- 		dma_contiguous_default_area = cma;
- 
- 	rmem->priv = cma;
-+	rmem->dumpable = true;
- 
- 	pr_info("Reserved memory: created CMA memory pool at %pa, size %ld MiB\n",
- 		&rmem->base, (unsigned long)rmem->size / SZ_1M);
++static int __init fdt_mark_reserve_mem_nodump(void)
++{
++	struct reserved_mem *rmem;
++	int i;
++
++	if (!IS_ENABLED(CONFIG_CRASH_DUMP))
++		return 0;
++
++	if (!IS_ENABLED(CONFIG_KEXEC_FILE) && !IS_ENABLED(CONFIG_CRASH_HOTPLUG))
++		return 0;
++
++	if (reserved_mem_reserve_failed)
++		return 0;
++
++	for (i = 0; i < reserved_mem_count; i++) {
++		rmem = &reserved_mem[i];
++		if (!rmem->size || rmem->dumpable)
++			continue;
++
++		if (PFN_UP(rmem->base) >= PFN_DOWN(rmem->base + rmem->size))
++			continue;
++
++		memblock_mark_nodump(rmem->base, rmem->size);
++	}
++
++	return 0;
++}
++early_initcall(fdt_mark_reserve_mem_nodump);
++
+ struct rmem_assigned_device {
+ 	struct device *dev;
+ 	struct reserved_mem *rmem;
 -- 
 2.43.0
 
