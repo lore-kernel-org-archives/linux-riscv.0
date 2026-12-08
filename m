@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BE3606A6B0
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 06:54:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6F9606A682
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 06:54:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4LaMF/IQ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=DP+UEOZv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l+XpJIQ9;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=E9xzGGhj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,30 +14,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3JIK94lx1vzaL7EgRhpgnei9tM1A/XtAC2xFp5LzqWE=; b=4LaMF/IQOpmYPOJ7N5oEbpeL5K
-	MZkqDuy+p2dIFgYsF0P/6G46KLZZVHdzstrRgp6pME+eiGsoGRC+xwJJ6s1cD+MdtlfzqtEMflvpl
-	FknuCk9ODNeQE9iyv5SC1L3z6ztvT5DprkXa1l6uCPqDzycf78WmiaJHfWZh7sZ76F0VEoa7uNPdw
-	YGjZyHe/5M4Vs0ATmyzn4lXzzuMVNffm7ib4sBHlGwUBfk1GC/IxeJLIdMYoLWaCnV24v3zigvVsB
-	klh9RjyE2wKawm63Q7tqHXIl1zTPF625DpFKyF1p3bxpam/EZHcs1ql7epHF9LGIF9kXc/7Yc1QdQ
-	zhw11otQ==;
+	bh=QbGJr/bYL24yZDBTD9DCeu+U/AxTMtaaDNkha+zEE6M=; b=l+XpJIQ9ghpIIVBpTZ7FAa6h3f
+	kfc9AvlsXKvgjYIHnSdGTN2O3tUOzIaIZXzCxVSdiujVVPZLNaIoI8qDAUIRHJnKustxoeiFd+zdS
+	Gps3zoZrbi0jiQ7Bzn2MImGCsL+KtVHe2octfFPYwHmhzf1UeY8VJ39A1iyYcrMiU4EuKfJwfAOas
+	aBmSJcF3rkTSKIkt2niClwGc7m8SJvajbs6tECcnBRiQr16/uAglqRcNZZ+jFDISHswjHN1CmDWyE
+	EUbji8ZuoAcnuRcyuOJMHDRWxgrEEYJcHm3n1pEPuuvNjsjRK3pXo8PM8WcbXrNGyVp0aDgA2oWax
+	0RRMGOYQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xap5P-00000008KbD-22Mc;
-	Tue, 08 Dec 2026 06:54:03 +0000
-Received: from out30-118.freemail.mail.aliyun.com ([115.124.30.118])
+	id 1xap5U-00000008Kg5-3dZZ;
+	Tue, 08 Dec 2026 06:54:08 +0000
+Received: from out30-132.freemail.mail.aliyun.com ([115.124.30.132])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xap5L-00000008KXT-23yt
+	id 1xap5N-00000008KZI-35Ko
 	for linux-riscv@lists.infradead.org;
-	Tue, 08 Dec 2026 06:54:02 +0000
+	Tue, 08 Dec 2026 06:54:03 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796712837; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=4XFVVAp/6aYTi2IxOF/8e30Fx6V4K/XYIDPfzj2qCGA=;
-	b=DP+UEOZvsvKNT84u4LoZVRvMQyvE23oPAw7ira3EVtLAqi3Nxdjlc9ksk3WEt3Iq1Phf2hteIBoZvRMYDLopOsUQjuJNDsPgGoDEocicTgEjID881OYt5aP1ZPnlwSdSpazcI2XE8yPg8mVPB8kgKZJJCEv2TntDJ/HIUZk+RzQ=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R381e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJRv_1796712834;
-Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJRv_1796712834 cluster:ay36)
+	t=1796712840; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=kv//m5qEE7Na5gdK7R/i34LWfc3+He/tDfFEickPBFg=;
+	b=E9xzGGhj6wEGTx/hqtB5g9dMVxT410l9iRO/DyXnm/PdeV7sq+WgFkEEIboZgBcd0QEjuUXZFxjdg8T8BXu4Vz9rI2T56xWWiy8GVJ1dayP8Nvvt4UH+KxS7PGVJUOvk5JAeaztFaLGuUcWLlrODa4vW6ty9hocK6h2yWzsJDqI=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R441e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJU4_1796712837;
+Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJU4_1796712837 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 14:53:55 +0800
+          Tue, 08 Dec 2026 14:53:58 +0800
 From: Shuai Xue <xueshuai@linux.alibaba.com>
 To: Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
@@ -66,17 +66,17 @@ Cc: Steven Rostedt <rostedt@goodmis.org>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 06/13] riscv: ftrace: always preserve s0 in dynamic ftrace register frame
-Date: Tue,  8 Dec 2026 14:53:16 +0800
-Message-ID: <20261208065323.35358-7-xueshuai@linux.alibaba.com>
+Subject: [PATCH v8 08/13] riscv: rethook: add metadata frame record in arch_rethook_trampoline
+Date: Tue,  8 Dec 2026 14:53:18 +0800
+Message-ID: <20261208065323.35358-9-xueshuai@linux.alibaba.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
 References: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_225400_889562_9DC40534 
-X-CRM114-Status: UNSURE (   8.69  )
+X-CRM114-CacheID: sfid-20261207_225401_951932_3ABD803A 
+X-CRM114-Status: UNSURE (   7.79  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -99,63 +99,68 @@ X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Wang Han <wanghan@linux.alibaba.com>
+When a kretprobed function returns to arch_rethook_trampoline(), its
+epilogue has already restored s0 to its caller's frame pointer, while the
+real return address in that caller lives in current->rethooks until
+rethook_trampoline_handler() recovers it and writes it into regs->epc.
 
-struct __arch_ftrace_regs declares s0 unconditionally, and both
-ftrace_regs_get_frame_pointer() and ftrace_partial_regs() read it
-unconditionally. But the SAVE_ABI_REGS / RESTORE_ABI_REGS macros in
-mcount-dyn.S only stored s0 under HAVE_FUNCTION_GRAPH_FP_TEST
-(CONFIG_FUNCTION_GRAPH_TRACER && CONFIG_FRAME_POINTER). With
-CONFIG_FRAME_POINTER=n the slot held whatever was on the stack before,
-so any callback going through ftrace_partial_regs() saw a garbage
-regs->s0. RISC-V kernels default to FRAME_POINTER=y, which is why this
-has not bitten in practice.
+Currently arch_rethook_trampoline() allocates struct pt_regs and calls
+arch_rethook_trampoline_callback() without initializing S_STACKFRAME or
+updating s0.  Unwinding from inside arch_rethook_trampoline_callback()
+therefore sees a return address inside arch_rethook_trampoline (past the
+exact entry address checked by is_kretprobe_trampoline()) paired directly
+with the caller's s0, causing frame-pointer unwinders to skip the caller
+of the probed function and allowing arch_stack_walk_reliable() to report
+the trace as reliable.
 
-Save and restore s0 unconditionally in the dynamic ftrace ABI register
-frame. This fixes the latent garbage-s0 case, brings the dynamic ftrace
-path in line with the static _mcount path (mcount.S SAVE_ABI_STATE
-already saves s0 unconditionally), and matches the frame layout already
-documented in the comment above SAVE_ABI_REGS. It is also a prerequisite
-for the upcoming reliable unwinder, which reads
-ftrace_regs_get_frame_pointer(fregs) directly.
+Initialize PT_EPC to arch_rethook_trampoline and build a
+FRAME_META_TYPE_PT_REGS metadata frame record in the trampoline pt_regs
+with s0 pointing above it before calling
+arch_rethook_trampoline_callback().  Normal unwinding can then transition
+cleanly through pt_regs to the recovered caller PC (which
+rethook_trampoline_handler() stores via instruction_pointer_set()), while
+reliable unwinding recognizes the KUNWIND_SOURCE_REGS_PC boundary and
+rejects the trace as unreliable.
 
-The cost is one extra REG_S/REG_L pair per traced call, negligible
-compared to the overall ftrace cost; the existing FREGS_SIZE_ON_STACK
-already reserved the slot, so no extra stack space is used.
-
-Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
-Reviewed-by: Martin Kaiser <martin@kaiser.cx>
-Tested-by: Martin Kaiser <martin@kaiser.cx>
-Signed-off-by: Wang Han <wanghan@linux.alibaba.com>
 Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>
 ---
- arch/riscv/kernel/mcount-dyn.S | 4 ----
- 1 file changed, 4 deletions(-)
+ arch/riscv/kernel/probes/rethook_trampoline.S | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/arch/riscv/kernel/mcount-dyn.S b/arch/riscv/kernel/mcount-dyn.S
-index 082fe0b0e3c08..26c55fba8fec7 100644
---- a/arch/riscv/kernel/mcount-dyn.S
-+++ b/arch/riscv/kernel/mcount-dyn.S
-@@ -85,9 +85,7 @@
- 	addi	sp, sp, -FREGS_SIZE_ON_STACK
- 	REG_S	t0,  FREGS_EPC(sp)
- 	REG_S	x1,  FREGS_RA(sp)
--#ifdef HAVE_FUNCTION_GRAPH_FP_TEST
- 	REG_S	x8,  FREGS_S0(sp)
--#endif
- 	REG_S	x6,  FREGS_T1(sp)
- #ifdef CONFIG_CC_IS_CLANG
- 	REG_S	x7,  FREGS_T2(sp)
-@@ -113,9 +111,7 @@
- 	.macro RESTORE_ABI_REGS
- 	REG_L	t0, FREGS_EPC(sp)
- 	REG_L	x1, FREGS_RA(sp)
--#ifdef HAVE_FUNCTION_GRAPH_FP_TEST
- 	REG_L	x8, FREGS_S0(sp)
--#endif
- 	REG_L	x6,  FREGS_T1(sp)
- #ifdef CONFIG_CC_IS_CLANG
- 	REG_L	x7,  FREGS_T2(sp)
+diff --git a/arch/riscv/kernel/probes/rethook_trampoline.S b/arch/riscv/kernel/probes/rethook_trampoline.S
+index c3aa8d8cf5aff..a682f5c69ae52 100644
+--- a/arch/riscv/kernel/probes/rethook_trampoline.S
++++ b/arch/riscv/kernel/probes/rethook_trampoline.S
+@@ -6,6 +6,7 @@
+ 
+ #include <asm/asm.h>
+ #include <asm/asm-offsets.h>
++#include <asm/stacktrace/frame.h>
+ 
+ 	.text
+ 	.altmacro
+@@ -82,6 +83,21 @@ SYM_CODE_START(arch_rethook_trampoline)
+ 	addi sp, sp, -(PT_SIZE_ON_STACK)
+ 	save_all_base_regs
+ 
++	/*
++	 * Initialize epc and a nested pt_regs metadata frame record so stack
++	 * unwinders treat arch_rethook_trampoline as an exception-like
++	 * boundary instead of silently skipping the probed function's caller.
++	 * rethook_trampoline_handler() overwrites epc with the recovered
++	 * return address before invoking kretprobe handlers.
++	 */
++	la t0, arch_rethook_trampoline
++	REG_S t0, PT_EPC(sp)
++	REG_S zero, (S_STACKFRAME + FRAME_RECORD_FP)(sp)
++	REG_S zero, (S_STACKFRAME + FRAME_RECORD_RA)(sp)
++	li t0, FRAME_META_TYPE_PT_REGS
++	REG_S t0, S_STACKFRAME_TYPE(sp)
++	addi s0, sp, S_STACKFRAME + STACKFRAME_RECORD_SIZE
++
+ 	move a0, sp /* pt_regs */
+ 
+ 	call arch_rethook_trampoline_callback
 -- 
 2.39.3
 
