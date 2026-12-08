@@ -2,39 +2,39 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05BD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A50606A32D
 	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 02:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xAfZsqQ7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X2ByP7up
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cc9ulLfufWO00NaPcgpl2kJiG8G/1xlyBJ/b4uDLIf8=; b=xAfZsqQ7+oCesIdu1NqLeOs88B
-	OtZ9V62rLJNfski9Thl3cL0yuyOQm9kDRCyC5Ly1f3ysabilPzdf0qZfWiEDi9kpNpqBVHa2MSBZB
-	aIi8UOG/+9nUxMUDlWBwaR32qStJQDxmXXe2VgZw5PaHlgF0z87Kx/W0s9PHsri/yT5ONm54zgZZJ
-	qtJBDv1gszKDBRq4ZvINiROD245tuqsWlmHPZAxhYulaWOCXOZtiUUWGgzh2bh4XqUq9oMdJZ3oAP
-	rIZvLPf0xqS/xB45emqE+IHaRqq8k42dW5Y8+YHRMsA2x4jNUwFZr1ySME+BXMRR6TlrHLatIcDg+
-	4EJavK7A==;
+	bh=AZ2t+ZopRaNAOnvjLVDtxYnSiznXP5ilj94K3lAdtXQ=; b=X2ByP7upilKK0SaPp2lkF7iJSn
+	DAiHkobvowPVaxfkXx7MQ2PCfRE+0affS84ZzqlJT17SsCE+dLjCK9BWM7bX/6J1gfHu3XUowy7Fi
+	e7TaCGBNaspYTpf43djcHY8JQZjELANnrvWYNvnGlor7tgnzfJgb0Id9B0VXPErMECe5FlUsGtjzz
+	L1ORUxMsG0d+xKSBffp2kuHS2PH43ZapDrZSRVUtpbjQiUgA/e2JLOwjWNpqKUpIajnzDcQW8dc4e
+	KMYSRNk5BGD3hN80wgvm2ja8H15UZ1t7uxB2DOGrZINuyLHHHfT9ReYrwwPP+Vfjm3lPuXFvoKFNo
+	X6A6VMFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalBF-0000000801h-0opK;
-	Tue, 08 Dec 2026 02:43:49 +0000
+	id 1xalBG-0000000803M-472f;
+	Tue, 08 Dec 2026 02:43:50 +0000
 Received: from [2406:e500:4420:2::70d] (helo=CHN02-SH0-obe.outbound.protection.partner.outlook.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalBB-00000007zyv-2EXi
+	id 1xalBD-00000007zyv-1Idi
 	for linux-riscv@lists.infradead.org;
-	Tue, 08 Dec 2026 02:43:46 +0000
+	Tue, 08 Dec 2026 02:43:49 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=gGOMmu1PJXPsRA06wB6zM+zT8hnfNPYl7ij7lFTycFaxmw0qZg+UfctDdQ0qNYk1Ab5SZGWsd33gnjdcVtfotGTJgv/AWXJop29J53mnYAexWLrlIzQ7721qzVbZebRbKYtK6pJQ8pYMvBRGGAn9WzY3351VpKc+yglZaxLkZ9YGldB/fJcto6ZOpXWH6EWtH18xedTxqCVZDkii/RdEtLrkjjI66YXe85/G3awCvYe6veAa2sKtflKWSdIb4jmP7BJg+vvanZuGPG6xY5wI/ID5bUhzZWNxcHHHCUQChqFa9Myp+zZqFk4QxEbxedkOaAzPMFNgle3zsMsN10F+iw==
+ b=dALmQmFKMlzk/A0zYrhjd+pY6vbe2T68pciKtBgCSzlp+syRZ0MG6423JF7kfDtyUMyDqD85O9ewObq30nEMySQDutb773GZnqn85zXk9ToYj4EwOZlMY4Jhde8qt7oy1WZXBpvo1RGlCQ9bRTmL1O6iY2ZQM7UeHoxViegF2HTTBTVPZU7cbQ5LeKWNzxPeSSsazOm487eTg0R6o5aC//ShOy4RH22H5ALNZfZsf3XhyNqssa0M6rWekD81eUqd8wkaSAQnQWD2JgKGLBsxUuIltb6P56jkN++3niPCy9/LWwXJN+NqbO+OY0MkJjYOgGiG09tqjfM2TN2YGTZoNA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ncePn9WplBjaAlp0gWiwvVPoTfvJ0bNTtEEq6ojAHFQ=;
- b=XEvke4TeKlZl8Al/4/QLXikdJP7hWni3K1AwYgii5LYKYeTtD/k8MvNlVeKQo4ohWIFp6Ss5vvWsIu2HB5nkQMY1xAaPoz5nJzLPwkUpFVEthteTh9pdFyF26WLHspuapOZ0b5V5kfGNr1AqWHyqZxO5p8D7HfwHqgpqr6RvQIGHjLaUUfBCyw/UNSBStT7cqcqwy4gt2+FTz0nwszpoimH+g/YiVU2mVrLXK6dCauIHf+4kAPQexW72nTboXHs0flq7MzkcFeCYvlK/5WKkqkix7wJUz9ZTBdGAGNPqxdsxidS2ubur1OVkv9ZP0XmouYS1v5l09Zn0UDGkzjxQIw==
+ bh=VEUJZqElD9aIqhu5nYKbSbY7hvwxD09L/QPMFIyGeos=;
+ b=d+Utt2xMSmnTg10i1Tljl/p+IFcMa45BZllLLXBhj7l6SaEnnh3593hanhdS4/2+QK4y+OAvBdGAP6Y91taXFbm7eFLjfAz2f7ewGLK8yte6mr+1w9JoDixesc7dmGe9R8OuDO0Q1SdRa1FOYgMwHXSdAu9EZRtkdnMyOVvXH76m9c5Q/Q/GiFvp0Q27eAxGzXacp4e18TPiGDu6l88QdNiPZavKAVuqOBvS6p2t5o2L3gLq01hp830h/HwWbeJ5UhqO8X/0nuf8RiRWF/N/0sFSwIyv7BwIG8YQcksHReeqpGnMVxqPJ/BoW0pvPZJZYiDCqGc5cvQgO6UqOtDCmQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=starfivetech.com; dmarc=pass action=none
  header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
@@ -44,11 +44,11 @@ Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c510:7::10) by NT0PR01MB1071.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c510:3::11) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.19; Tue, 8 Dec
- 2026 02:43:27 +0000
+ 2026 02:43:29 +0000
 Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
  ([fe80::be4a:d29e:5188:b37e]) by
  NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn ([fe80::be4a:d29e:5188:b37e%6])
- with mapi id 15.21.0639.018; Tue, 8 Dec 2026 02:43:27 +0000
+ with mapi id 15.21.0639.018; Tue, 8 Dec 2026 02:43:29 +0000
 From: Hal Feng <hal.feng@starfivetech.com>
 To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
@@ -65,10 +65,12 @@ Cc: Maud Spierings <maud_spierings@hotmail.com>,
 	devicetree@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [RESEND v25 0/2] Add OpenCores PTC PWM support
-Date: Tue,  8 Dec 2026 10:43:18 +0800
-Message-ID: <20261208024320.3435-1-hal.feng@starfivetech.com>
+Subject: [RESEND v25 2/2] pwm: Add OpenCores PTC PWM driver
+Date: Tue,  8 Dec 2026 10:43:20 +0800
+Message-ID: <20261208024320.3435-3-hal.feng@starfivetech.com>
 X-Mailer: git-send-email 2.43.2
+In-Reply-To: <20261208024320.3435-1-hal.feng@starfivetech.com>
+References: <20261208024320.3435-1-hal.feng@starfivetech.com>
 X-ClientProxiedBy: SHXPR01CA0010.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c311:1b::19) To NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c510:7::10)
@@ -76,56 +78,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: NT0PR01MB1102:EE_|NT0PR01MB1071:EE_
-X-MS-Office365-Filtering-Correlation-Id: d81948e5-0f84-4693-df6d-08df54d50959
+X-MS-Office365-Filtering-Correlation-Id: c15cd048-def9-4992-f929-08df54d50a5c
 X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|52116014|7416014|18002099003|38350700014|10067099003|261028144727099003|56012099006|261026121527099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: wDyqzimaAEmU8HMhWNtkZez/5kqwVSK38rU20IBNHV3vLhjb2cabhXtst5f0lEqeygr3N7j0I3FosmdY1fKYnKgQjeea/JcfSLTLVUMg3UuDGzTzBtSkD2kHDuv3XoDFaX6td51xPuCQAtHwAaF2J4HyC5i8gPnoUBpRMw+s3JFuVcPKbHK/W5ugTrLg8KKjdqFH7Z/HU0jFYGUptLlT/d6eKkw/kFSFM9loUN5iB5knPJqLkXc7TX4ezFIgEJHVzsqpSCeGidIitmQvhu8Ot3Hgtv4EcadEzVeRVgl6vSBT6bOwUcxKdd+5gE4NbOVV/MRpnYwU66BHJ2aHZJkPsUqle0ymYH8YbdiM2tuu+FzBGsAXQvR5k3oUBs031KWKzV5Hx/yDhUmOH7cEjuXJf0n353JQ4cTk9TSIdw0AQEhveFLlb1emmzr+tpl8hKbZoJ2gE3/zHzenZks3dVqNnbZCpRFIjgnXqHF+c/griqsp5IiLCGIEN76tZyjwBmmbADXNk0AJ66wbKWaptoKjFyKpRDkLmhME8WyKVHtb4fzrzNmO//26PNbu7awr5YAh
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(52116014)(7416014)(18002099003)(38350700014)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1102;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|52116014|7416014|18002099003|22082099003|38350700014|10067099003|261028144727099003|56012099006|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|261009221227099003|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info: L5eoP/H9H/z/LRJrccLQKhV8VBOFhRrugGejVBiogRX9rZZQ0aEGwdlL09tUUHuQp9daIisVOeJXNE5qrUs8Y+nG+1pkDbpC0n24hzRBmtoVckUe0GHkGPNDv20vRZwgVA3iMdy/0WJv6iZZiq2GfCuZRRhwcAVv2m1lyiDDHEi1ZaaTbN0OLGDHEVHV4LaSi5uUPUd3JeO/5AbDXWeUEZYQYLWKkgizSuxtQucbeD+YK2Ebfkz1wx3XtuulE+ZAdN6WQNm19NtGMQP+sxgYPyEefbfsRY64ra23YFqEJDpJIrzIjUKv2pxfFNS27/+dlnkIt0kC1lqqJfFpXnlYR/XH1fFGdUCXRmVyNErdXSr+WhFNtyCOhg8RBhvze/PwzpvaI8W9Z3wXiiyyfIiVM+f8QOLonhpbBr7EQ1GANUwRXLjII11/ML30hMGuLNeIcd5yCzeIsIUYguLp7pHD5az6y6+dG0+q8F+LPAdg/CyWQNP/hZS/pZRHtrUhJnrYmJC6T8eHKx3J1RH2/QZIz5DG1XZdVaxCSJyFJ1GpLa8rAAmEO8JRkJc8hLYL/OQT
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(52116014)(7416014)(18002099003)(22082099003)(38350700014)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(261009221227099003)(13003099007)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Qvbseh17G3bKqjDzTh9nb4nYzhd4Q/8gQNz3sisn5nqcgMK215dZFmBHL4IN?=
- =?us-ascii?Q?t//3J47myJaFcBMHWJt0U9CGQGe4TJO8+dUGJZJKj7gCmwJ/isOeAt0bYrxj?=
- =?us-ascii?Q?jTYN0EgyQSCwTdTaRTO+dSdRCedyChqHr41zH09tfptsaPA09haEqQaSZgIU?=
- =?us-ascii?Q?zR0IYw5C1hBOfmTfQKUpdW0OLt63mcTMKc2kLJs/gkYkPDDHVAaLI4IyDQuY?=
- =?us-ascii?Q?831Q8yj74SMZ+jdMAfr193qVIQ1AN388KJo4OdhjiNgKRDWY9t6KysMTcbC3?=
- =?us-ascii?Q?Aah3GtSpZOwMGPrLgbnQGNbWTpJlNbfhp+ea0U90o+sMK1e4B4DIY0RX9eOM?=
- =?us-ascii?Q?gtQVTRgQn6sLUhl94IhyiuPCP7VsBLOztv8y8z3BsnWSkmod891w/PCnLpMi?=
- =?us-ascii?Q?R3p80+jDFiA0neExMZcN5fQ8IW89cLhJ0WBchJv4NkaHc6lIlCbJrQvAgMGq?=
- =?us-ascii?Q?KzzU8OzDPgHRxXqecTjKmHwfbHEc2TzNrtXHRsQOtJXrctSoBSH8E3moIMea?=
- =?us-ascii?Q?d6OkaRklLCKgupo+tS+WcgskFRnpCA2zQFVUppkx+aoe3urcLk16okS+cQeL?=
- =?us-ascii?Q?Jx9GLADEz0bI/d8n9dcCa21ULd1FDXpLp8ccN6FmOQSAXlRtJqpP+KUFuP7Y?=
- =?us-ascii?Q?6fFCxWbw/cy2bWItxXnAwLl6N09J3epOoO319OJvz/ehMX4vi+PJZLNOchGY?=
- =?us-ascii?Q?n+2vKOSAc16WFW9lFCtwxOy97aGUnyDpx3ilPyn4SUzycyDBIbeHTTbeP1gj?=
- =?us-ascii?Q?vHO6zjp2t/r0D7Ya1nyIVkSPS2AhxY6AvrlAqMj7t6HFy4GaRp7cOBdxAzzi?=
- =?us-ascii?Q?/grLnjKKLDI9j2Oa0oa8gSj2ApDT9u1cTCQBMQAf5eArNHFgGPM/C6BQ2VXg?=
- =?us-ascii?Q?CK+mC7v+L0BgsnTcEA25UBWT9rXjE5eHdfigCZfgEz0MTD75thdz6Es2oxq3?=
- =?us-ascii?Q?R1GkG4GfN2ZEpgCl1I4RbVvuBWXxjLAuStxexV2JClQWMb6I327YqFuMUc8M?=
- =?us-ascii?Q?xd1NxNLPSVrbw+ges7DdWFZQRMGhI5Ab/RQf6z8/DngnFqF/e088NEZljrKw?=
- =?us-ascii?Q?bn+8W47/4/OacrlDRu+sbmdKUCqIT325+PbycKGpOgas3WqSm3kuvyAgRrDu?=
- =?us-ascii?Q?HstF9yadTr9UGeaU1RDyIJ8B+zmt8nwQBewcQ6hOGYz6NZ8Us1zHSS2YaBB2?=
- =?us-ascii?Q?ro6lDR0wNz9zdKpSfXi+YbGoYkhnB29qbTbo0IjpGMYH5XpOZbzRB9YHH3/A?=
- =?us-ascii?Q?plo8AAvgfTWu+iz+ldVLAOXIIl9i3vyvLO7+8KhZQ3vo8Vou/Ip2QjFq/orj?=
- =?us-ascii?Q?+6B47pz6kKQhwWpUpMqKmJ+/qFYLDVDfckgPSdUXJy3uMxN7zo3GRpeJbmg1?=
- =?us-ascii?Q?atXxrhfAJ4PspXa+jbDK9SCP0+Kc/DDDFivEXIym42gO6eB3i1coA8eOxlh9?=
- =?us-ascii?Q?QXdQIMOjJwQ+aNDCPGCmibR3Jlh7FwjZienrEMzUj/eWSgwzVfvwl1mTJYSm?=
- =?us-ascii?Q?7vEGOS7LFv0Q0yu4xEOy2/wZLpNnYO0cwl9ggQAaz9xqLYpymqbgXYcYEXHB?=
- =?us-ascii?Q?wEnrA7B9pmpfJ/05LYUn84Ye53nhtzBKAqglAmz1yQgyk1h82utNLddlJSl5?=
- =?us-ascii?Q?zTB7PRG11hEVBMx3cu5zyQYLjGCl7wn39MKocF6+RadeHWbmY1lMr9XZ8UUo?=
- =?us-ascii?Q?wwxPcfgWmrAupaGR5fMoZHf9We1VgtpwhvNzgv2LQyewMxzVMAGuFtLGYuSK?=
- =?us-ascii?Q?8zQrDMyTc18re1qyy8MGNM7sDyupfNs=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?hfGS9l7xmXfTOnNzapjs0KA6kdJjmG3kMZPeZRDuXRg/QKzV3UAnr77BR1oF?=
+ =?us-ascii?Q?TAwgqYNivBn9C+lybugK9E0zusReUcnsf+vuPu1rYXPCs7eYLVw8UwDqr68p?=
+ =?us-ascii?Q?nX2+tRye5ILOMhoT00vNxhd8Iuqu1Uyr0lHBOJQVtjiJPX0oeQDEPIe0yqO0?=
+ =?us-ascii?Q?LpEEw331qR1RPaVMvlpnYoj/3uQfZuDWFls3LHYBc4DHC/tcI4B0LDGFIx1u?=
+ =?us-ascii?Q?9bdFszSdNM5/Tvi2x8a0lXL8+gmBGZaS4AdD3MNjkLr9C4fsBSxNTLG/srB8?=
+ =?us-ascii?Q?j8DmQjBryPk0gowoRbiJbjwA7rnH8tSnnXA0SpHu/IBd3JhpkvfgBOrT4lRv?=
+ =?us-ascii?Q?LVyz8F+Ws7aUS28uO+QIhEHlMIZzoiRFignNnnn03FzstO2ygfe3eofyQ4je?=
+ =?us-ascii?Q?tKItotmSocMB70vjctqqBpe3navXRt4Hn5Wd2kfcS8+sHb0/6lVr3D8bWzEI?=
+ =?us-ascii?Q?fkPCvfKpXpu+bz4SAvgHBTXnHxZK8UkJF+6lBzrzL3GXFJWe8rGdZJUS+mE+?=
+ =?us-ascii?Q?Qb5NQNGBqlVYwW99+fFqMXp7ndvipr1suN4J722W/gb91xVsWsKpjtE1WG6c?=
+ =?us-ascii?Q?YVmrwGiRzoL6CJLrrAJMoQesloq9kh3AondLyL/LucNjYd9ou0MuwC/JeN23?=
+ =?us-ascii?Q?ii8PC41W26QMFkFp9OfcIRFxATd6wsYBx0DpvvWcKs1AU00+a2yKZ0u5mx9k?=
+ =?us-ascii?Q?u0RixFXamhY0ouM7MA4dWNkIMcmxF3AInfjl4rL0JQmZQmZks8EOp7qaiEXq?=
+ =?us-ascii?Q?bsOIWOV5W3AMqZdE4IaAUOK9BHMgxc6P/7N1lRXcyL4DK9/dHcblVHvWLL5i?=
+ =?us-ascii?Q?MP2hTJd8oopTs3K63jEnVdF1dbpZwZAZUWXqipXJ65NorX9K5RqVhw+0Yq9u?=
+ =?us-ascii?Q?TTLbkFULWMGrfCgX1x3+Y2wXhetjlmYWSiT3rLNPRMMgnduPm/pilfDU16vA?=
+ =?us-ascii?Q?/CO5Nzuy3/uElXlZRwvdLI7fDOus7Uvchq6JpqVkCP6QfoNsnZ1PVezZ6D+8?=
+ =?us-ascii?Q?1Wo+W/cSX0/KYCy/ZKg5FZzu8leGncMZCvQcjH1pFyZgR+zweUoJnYDALZEA?=
+ =?us-ascii?Q?t4E0MhCyd0Oo39Ks3ZOBTPWzjXf7t9axJVQlXLLUoaWq2EJgtvls9h9weEZS?=
+ =?us-ascii?Q?YyzLcc/dBsSJfzaRJH0ejFbQUaN44pZEFvVNRSSvhVRYCnW2DmGDpbetKYN+?=
+ =?us-ascii?Q?JhDSf+0zRSLPpXZ6aCLtHsammlUtLf6pN6cPsSYtOU/rUWx8Rc8veG5iHAeX?=
+ =?us-ascii?Q?bBGErbBde/Elwwlao4v4MZpYtqug0biqa6qS5j5OuLsjqi5z4GUZ3c3xly+7?=
+ =?us-ascii?Q?n0gm1cIncBJOEIbuzSGh0AoBcUPiXY9XzYo8CV1nbwnSLHIRAiM7GPxaVfQr?=
+ =?us-ascii?Q?z/jc0a05AxAv+frsd4ob252ueEg6X4uY6XcvetNsvSrSDPAeqfGFWJECdRA4?=
+ =?us-ascii?Q?sMIWZ47m+m4oREIxuYQOd4iB66pLieI7lzVL8cmIevj+rmqK47OFe1baa+or?=
+ =?us-ascii?Q?Sta51lTTt8GLdZ5TKaC1A1ZKf8G9yfPILkJp9asZO6V6JsCmAUDl4VxXIIkg?=
+ =?us-ascii?Q?7dQfK914A3UMLg+b2xvWdGJyNmDbsObBl7GmjGDKEJFKbrQpdiOw5uwYpT4I?=
+ =?us-ascii?Q?62t+CsTh/zm/C+6pe6o17nYpBEjKnnva1vlnJASR/ykSbH/edJA9EN5nbAh1?=
+ =?us-ascii?Q?l9DObtXh6iXidPaj74/CjyiwcxPU+fHXweAsNHyGamUi0paCQQysdZoYBvqZ?=
+ =?us-ascii?Q?yKG9eaj69vMbLEWbSmauBAwq6fRCs9w=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d81948e5-0f84-4693-df6d-08df54d50959
+X-MS-Exchange-CrossTenant-Network-Message-Id: c15cd048-def9-4992-f929-08df54d50a5c
 X-MS-Exchange-CrossTenant-AuthSource: NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 02:43:27.3348
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 02:43:28.9861
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8fUSUUzHwl1Ps97pRzoxLgqzUXBeG7R0Mdmj68L6a8LsUQqG/o1OzaL52XBbdwhYsekvXi1yGDUFSU0DxICHxrUBauISjPaXhsWLnRvS2qA=
+X-MS-Exchange-CrossTenant-UserPrincipalName: oKTFAqwHuyNdUV6yfv6Uvk0rH478SXdTAcIqqNDIZjbTMOKOJh14mIO94PvPYyJok6GETX3haySjUE/DKmzjRHFLMqITHtemtKMAsYfIzeE=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: NT0PR01MB1071
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_184345_588972_D6BFABB7 
-X-CRM114-Status: GOOD (  15.89  )
+X-CRM114-CacheID: sfid-20261207_184347_391037_628F4030 
+X-CRM114-Status: GOOD (  23.31  )
 X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -139,101 +141,388 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add OpenCores PTC PWM driver which is used in StarFive
-JH7100/JH7110/JHB100 SoC.
+Add PWM driver for OpenCores PTC IP core.
 
-I will maintain this pwm module in place of William.
-
-Changes since v24:
-- Acquire clock rate exclusivity with devm_clk_rate_exclusive_get() before
-  caching the rate.
-- Read and validate the clock rate after enabling the clock.
-
-Changes since v23:
-- Drop the Tested-by tag for the dt-bindings patch.
-
-Changes since v22:
-- Drop patch 2 since it is already merged.
-- Drop the starfive,jhb100-pwm compatible from the dt-bindings, as the pwm
-  module of JHB100 SoC differs slightly from the OpenCores PTC PWM module
-  in polarity handling. The support for JHB100 SoC will be added in a
-  separate patch.
-- Move the polarity check later in .apply().
-- Add comments for keeping the reference when the pwm is already enabled.
-- Rebase on linux-next.
-
-Changes since v21:
-- Allow non-zero duty cycles shorter than one clock tick to round down to
-  zero.
-- Drop the .free() callback to preserve the PWM hardware state after
-  pwm_put().
-- Update the comment.
-
-Changes since v20:
-- Fix 0% duty cycle support.
-
-Changes since v19:
-- Drop the oneOf construct in dt-bindings.
-- Address Sashiko AI review comments for the OpenCores PWM driver.
-  In ocores_pwm_apply(), handling disable requests first, then calculating
-  and validating period/duty for enable requests before taking a runtime
-  PM reference or touching the hardware registers.
-
-Changes since v18:
-- Address Sashiko AI review comments for the OpenCores PWM driver.
-- Fix runtime PM usage count handling on probe, error paths, PWM release
-  and driver teardown.
-- Reject period or duty cycle values below the hardware minimum.
-- Restore PWM registers across system sleep resume.
-- Return the real error from devm_pwmchip_alloc().
-- Preserve bootloader-configured PWM state during probe and keep runtime
-  PM active if the PWM is already enabled.
-- Use synchronous runtime PM put before possible teardown.
-
-Changes since v17:
-- Simplify the code. Make it more readable.
-- Restructure the driver to register the pwm chip for one pwm channel,
-  because each OpenCores PTC IP core only supports one PWM channel.
-  Drop starfive compatibles.
-  Add patches to fix the dt-bindings and device tree.
-- Support runtime pm and system sleep pm.
-- Disable the pwm module and reset the pwm counter before updating the
-  period and duty cycle.
-- Improve the descriptions.
-- Update the dt-bindings maintainer to Hal Feng.
-
-History:
-v24: https://lore.kernel.org/all/20261107031251.98972-1-hal.feng@starfivetech.com/
-v23: https://lore.kernel.org/all/20261014110429.52762-1-hal.feng@starfivetech.com/
-v22: https://lore.kernel.org/all/20260810030714.48100-1-hal.feng@starfivetech.com/
-v21: https://lore.kernel.org/all/20260701074442.7714-1-hal.feng@starfivetech.com/
-v20: https://lore.kernel.org/all/20260629063601.63917-1-hal.feng@starfivetech.com/
-v19: https://lore.kernel.org/all/20260615155759.129210-1-hal.feng@starfivetech.com/
-v18: https://lore.kernel.org/all/20260515054723.25024-1-hal.feng@starfivetech.com/
-v17: https://lore.kernel.org/all/20250106103540.10079-1-william.qiu@starfivetech.com/
-
-Hal Feng (2):
-  dt-bindings: pwm: opencores: Update compatibles, examples and
-    maintainers
-  pwm: Add OpenCores PTC PWM driver
-
- .../bindings/pwm/opencores,pwm.yaml           |   5 +-
- MAINTAINERS                                   |   6 +
- drivers/pwm/Kconfig                           |  12 +
- drivers/pwm/Makefile                          |   1 +
- drivers/pwm/pwm-ocores.c                      | 305 ++++++++++++++++++
- 5 files changed, 326 insertions(+), 3 deletions(-)
+Tested-by: Maud Spierings <maud_spierings@hotmail.com>
+Signed-off-by: Hal Feng <hal.feng@starfivetech.com>
+---
+ MAINTAINERS              |   6 +
+ drivers/pwm/Kconfig      |  12 ++
+ drivers/pwm/Makefile     |   1 +
+ drivers/pwm/pwm-ocores.c | 305 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 324 insertions(+)
  create mode 100644 drivers/pwm/pwm-ocores.c
 
-
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..b76e74b16cae 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -21067,6 +21067,12 @@ F:	Documentation/i2c/busses/i2c-ocores.rst
+ F:	drivers/i2c/busses/i2c-ocores.c
+ F:	include/linux/platform_data/i2c-ocores.h
+ 
++OPENCORES PWM DRIVER
++M:	Hal Feng <hal.feng@starfivetech.com>
++S:	Supported
++F:	Documentation/devicetree/bindings/pwm/opencores,pwm.yaml
++F:	drivers/pwm/pwm-ocores.c
++
+ OPENRISC ARCHITECTURE
+ M:	Jonas Bonn <jonas@southpole.se>
+ M:	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>
+diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+index 729776086879..138e7cd6e991 100644
+--- a/drivers/pwm/Kconfig
++++ b/drivers/pwm/Kconfig
+@@ -546,6 +546,18 @@ config PWM_NTXEC
+ 	  controller found in certain e-book readers designed by the original
+ 	  design manufacturer Netronix.
+ 
++config PWM_OCORES
++	tristate "OpenCores PTC PWM support"
++	depends on HAS_IOMEM && OF
++	depends on COMMON_CLK
++	depends on ARCH_STARFIVE || COMPILE_TEST
++	help
++	  PWM driver for OpenCores PTC IP core.
++	  For details see https://opencores.org/projects/ptc.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called pwm-ocores.
++
+ config PWM_OMAP_DMTIMER
+ 	tristate "OMAP Dual-Mode Timer PWM support"
+ 	depends on OF
+diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
+index 5630a521a7cf..4d2d14c4852f 100644
+--- a/drivers/pwm/Makefile
++++ b/drivers/pwm/Makefile
+@@ -48,6 +48,7 @@ obj-$(CONFIG_PWM_MICROCHIP_CORE)	+= pwm-microchip-core.o
+ obj-$(CONFIG_PWM_MTK_DISP)	+= pwm-mtk-disp.o
+ obj-$(CONFIG_PWM_MXS)		+= pwm-mxs.o
+ obj-$(CONFIG_PWM_NTXEC)		+= pwm-ntxec.o
++obj-$(CONFIG_PWM_OCORES)	+= pwm-ocores.o
+ obj-$(CONFIG_PWM_OMAP_DMTIMER)	+= pwm-omap-dmtimer.o
+ obj-$(CONFIG_PWM_PCA9685)	+= pwm-pca9685.o
+ obj-$(CONFIG_PWM_PXA)		+= pwm-pxa.o
+diff --git a/drivers/pwm/pwm-ocores.c b/drivers/pwm/pwm-ocores.c
+new file mode 100644
+index 000000000000..567239a330f0
+--- /dev/null
++++ b/drivers/pwm/pwm-ocores.c
+@@ -0,0 +1,305 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * OpenCores PTC PWM Driver
++ *
++ * https://opencores.org/projects/ptc
++ *
++ * Copyright (C) 2018-2026 StarFive Technology Co., Ltd.
++ *
++ * Limitations:
++ * - The hardware only supports inverted polarity.
++ * - The hardware minimum period / non-zero duty_cycle is (1 / pwm_apb clock frequency).
++ * - The hardware maximum period / duty_cycle of PWM is (U32_MAX / pwm_apb clock frequency).
++ * - The output is immediately set to low when the module is disabled.
++ */
++
++#include <linux/clk.h>
++#include <linux/io.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
++#include <linux/pwm.h>
++#include <linux/reset.h>
++
++#define OCPWM_HRC	0x4
++#define OCPWM_LRC	0x8
++#define OCPWM_CTRL	0xC
++
++#define OCPWM_CTRL_EN	BIT(0)
++#define OCPWM_CTRL_OE	BIT(3)
++#define OCPWM_CTRL_RST	BIT(7)
++
++#define OCPWM_NUM_SAVED_REGS	3
++
++struct ocores_pwm_device {
++	void __iomem *base;
++	struct clk *clk;
++	unsigned long clk_rate;
++	struct reset_control *rst;
++	u32 saved_regs[OCPWM_NUM_SAVED_REGS];
++};
++
++static int ocores_pwm_get_state(struct pwm_chip *chip,
++				struct pwm_device *pwm,
++				struct pwm_state *state)
++{
++	struct ocores_pwm_device *ddata = pwmchip_get_drvdata(chip);
++	u32 period_data, duty_data, ctrl_data;
++	int ret;
++
++	ret = pm_runtime_resume_and_get(pwmchip_parent(chip));
++	if (ret < 0)
++		return ret;
++
++	period_data = readl(ddata->base + OCPWM_LRC);
++	duty_data = readl(ddata->base + OCPWM_HRC);
++	ctrl_data = readl(ddata->base + OCPWM_CTRL);
++
++	state->period = DIV_ROUND_UP_ULL((u64)period_data * NSEC_PER_SEC, ddata->clk_rate);
++	state->duty_cycle = DIV_ROUND_UP_ULL((u64)duty_data * NSEC_PER_SEC, ddata->clk_rate);
++	if (state->duty_cycle > state->period)
++		state->duty_cycle = state->period;
++
++	state->polarity = PWM_POLARITY_INVERSED;
++	state->enabled = (ctrl_data & OCPWM_CTRL_EN) ? true : false;
++
++	pm_runtime_put(pwmchip_parent(chip));
++
++	return 0;
++}
++
++static int ocores_pwm_apply(struct pwm_chip *chip,
++			    struct pwm_device *pwm,
++			    const struct pwm_state *state)
++{
++	struct ocores_pwm_device *ddata = pwmchip_get_drvdata(chip);
++	bool was_enabled = pwm_is_enabled(pwm);
++	u64 period_data, duty_data;
++	int ret;
++
++	if (!state->enabled) {
++		if (was_enabled) {
++			writel(0, ddata->base + OCPWM_CTRL);
++			pm_runtime_put(pwmchip_parent(chip));
++		}
++		return 0;
++	}
++
++	if (state->polarity != PWM_POLARITY_INVERSED)
++		return -EINVAL;
++
++	period_data = mul_u64_u32_div(state->period, ddata->clk_rate, NSEC_PER_SEC);
++	if (period_data > U32_MAX)
++		period_data = U32_MAX;
++
++	duty_data = mul_u64_u32_div(state->duty_cycle, ddata->clk_rate, NSEC_PER_SEC);
++	if (duty_data > U32_MAX)
++		duty_data = U32_MAX;
++
++	if (!period_data)
++		return -EINVAL;
++
++	if (!was_enabled) {
++		ret = pm_runtime_resume_and_get(pwmchip_parent(chip));
++		if (ret < 0)
++			return ret;
++	}
++
++	writel(0, ddata->base + OCPWM_CTRL);
++	writel(OCPWM_CTRL_RST, ddata->base + OCPWM_CTRL);
++
++	writel(period_data, ddata->base + OCPWM_LRC);
++	writel(duty_data, ddata->base + OCPWM_HRC);
++	writel(OCPWM_CTRL_OE | OCPWM_CTRL_EN, ddata->base + OCPWM_CTRL);
++
++	return 0;
++}
++
++static const struct pwm_ops ocores_pwm_ops = {
++	.get_state = ocores_pwm_get_state,
++	.apply = ocores_pwm_apply,
++};
++
++static int ocores_pwm_runtime_suspend(struct device *dev)
++{
++	struct ocores_pwm_device *ddata = dev_get_drvdata(dev);
++
++	clk_disable_unprepare(ddata->clk);
++
++	return 0;
++}
++
++static int ocores_pwm_runtime_resume(struct device *dev)
++{
++	struct ocores_pwm_device *ddata = dev_get_drvdata(dev);
++	int ret;
++
++	ret = clk_prepare_enable(ddata->clk);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to enable clock\n");
++
++	return 0;
++}
++
++static int __maybe_unused ocores_pwm_suspend(struct device *dev)
++{
++	struct ocores_pwm_device *ddata = dev_get_drvdata(dev);
++	int ret, i;
++
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret < 0)
++		return ret;
++
++	for (i = 0; i < OCPWM_NUM_SAVED_REGS; i++)
++		ddata->saved_regs[i] = readl(ddata->base + 4 + 4 * i);
++
++	pm_runtime_put_sync(dev);
++
++	return pm_runtime_force_suspend(dev);
++}
++
++static int __maybe_unused ocores_pwm_resume(struct device *dev)
++{
++	struct ocores_pwm_device *ddata = dev_get_drvdata(dev);
++	int ret, i;
++
++	ret = pm_runtime_force_resume(dev);
++	if (ret)
++		return ret;
++
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret < 0)
++		return ret;
++
++	writel(0, ddata->base + OCPWM_CTRL);
++	writel(OCPWM_CTRL_RST, ddata->base + OCPWM_CTRL);
++	for (i = 0; i < OCPWM_NUM_SAVED_REGS; i++)
++		writel(ddata->saved_regs[i], ddata->base + 4 + 4 * i);
++
++	pm_runtime_put_sync(dev);
++
++	return 0;
++}
++
++static const struct dev_pm_ops ocores_pwm_pm_ops = {
++	RUNTIME_PM_OPS(ocores_pwm_runtime_suspend,
++		       ocores_pwm_runtime_resume, NULL)
++	SYSTEM_SLEEP_PM_OPS(ocores_pwm_suspend, ocores_pwm_resume)
++};
++
++static void ocores_pwm_pm_disable(void *data)
++{
++	struct device *dev = data;
++	struct ocores_pwm_device *ddata = dev_get_drvdata(dev);
++
++	pm_runtime_disable(dev);
++
++	if (!pm_runtime_status_suspended(dev)) {
++		/* Balance the reference held while the PWM is enabled. */
++		if (readl(ddata->base + OCPWM_CTRL) & OCPWM_CTRL_EN)
++			pm_runtime_put_noidle(dev);
++
++		ocores_pwm_runtime_suspend(dev);
++	}
++
++	reset_control_assert(ddata->rst);
++}
++
++static int ocores_pwm_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct ocores_pwm_device *ddata;
++	struct pwm_chip *chip;
++	int ret;
++
++	chip = devm_pwmchip_alloc(dev, 1, sizeof(*ddata));
++	if (IS_ERR(chip))
++		return PTR_ERR(chip);
++
++	chip->ops = &ocores_pwm_ops;
++	ddata = pwmchip_get_drvdata(chip);
++
++	ddata->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(ddata->base))
++		return dev_err_probe(dev, PTR_ERR(ddata->base),
++				     "Failed to map IO resources\n");
++
++	ddata->clk = devm_clk_get(dev, NULL);
++	if (IS_ERR(ddata->clk))
++		return dev_err_probe(dev, PTR_ERR(ddata->clk),
++				     "Failed to get clock\n");
++
++	ret = devm_clk_rate_exclusive_get(dev, ddata->clk);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to lock clock rate\n");
++
++	ddata->rst = devm_reset_control_get_optional_shared(dev, NULL);
++	if (IS_ERR(ddata->rst))
++		return dev_err_probe(dev, PTR_ERR(ddata->rst),
++				     "Failed to get reset\n");
++
++	platform_set_drvdata(pdev, ddata);
++
++	ret = ocores_pwm_runtime_resume(dev);
++	if (ret)
++		return ret;
++
++	ddata->clk_rate = clk_get_rate(ddata->clk);
++	if (!ddata->clk_rate || ddata->clk_rate > NSEC_PER_SEC) {
++		ocores_pwm_runtime_suspend(dev);
++		return dev_err_probe(dev, -EINVAL,
++				     "Invalid clock rate: %lu\n", ddata->clk_rate);
++	}
++
++	ret = reset_control_deassert(ddata->rst);
++	if (ret)
++		goto err_clk_disable;
++
++	ret = pm_runtime_set_active(dev);
++	if (ret)
++		goto err_reset_assert;
++
++	pm_runtime_get_noresume(dev);
++	pm_runtime_enable(dev);
++
++	/* Keep the reference only if the PWM is already enabled. */
++	if (!(readl(ddata->base + OCPWM_CTRL) & OCPWM_CTRL_EN))
++		pm_runtime_put_sync(dev);
++
++	ret = devm_add_action_or_reset(dev, ocores_pwm_pm_disable, dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to add pm disable action\n");
++
++	ret = devm_pwmchip_add(dev, chip);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Could not register PWM chip\n");
++
++	return 0;
++
++err_reset_assert:
++	reset_control_assert(ddata->rst);
++err_clk_disable:
++	ocores_pwm_runtime_suspend(dev);
++	return dev_err_probe(dev, ret, "Failed to init pwm power\n");
++}
++
++static const struct of_device_id ocores_pwm_of_match[] = {
++	{ .compatible = "opencores,pwm-v1" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, ocores_pwm_of_match);
++
++static struct platform_driver ocores_pwm_driver = {
++	.probe = ocores_pwm_probe,
++	.driver = {
++		.name = "ocores-pwm",
++		.of_match_table = ocores_pwm_of_match,
++		.pm = pm_ptr(&ocores_pwm_pm_ops),
++	},
++};
++module_platform_driver(ocores_pwm_driver);
++
++MODULE_AUTHOR("Jieqin Chen");
++MODULE_AUTHOR("Hal Feng <hal.feng@starfivetech.com>");
++MODULE_DESCRIPTION("OpenCores PTC PWM driver");
++MODULE_LICENSE("GPL");
 -- 
 2.43.2
 
