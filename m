@@ -2,117 +2,129 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2034A606A69A
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BC2606A68C
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4l8+/P55;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=loEB2Ibj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vG4qwWLB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=z8v8cUuz7BS7MCH8tNjT2CwJUfRwLcbkcOM6YYVdBd8=; b=4l8+/P55fGennA1cIWyDlIP0TD
-	IAz6F79+5hsq5T8TCTudXsLQrW0Sj/pGdscFBeODnvPx3c9uhTf7qk8ygX5j606Szk2BySNkufbxZ
-	L6KZ1fogWOmlCGrlDPQwM8XhD/SJ/hL7lKAsTRePoNXisml3reCNWwW7o/5HB9zgAfJT+FgmW1jd7
-	t1Ibix2IMNczlv7H0yTnY0ttm5VahVLqoNZLidSEtqdtfhN4ad5hpGa7vSp0C/TOgcOu3kp5ogtq9
-	wgs7seStFeHiZs8sAKnbeW9C51ZFW3g9LBWTjISCmnBl7qliiwa8K7xxS1KOnibZ/FvoIv2Kk3HUf
-	qcgrPUiQ==;
+	bh=0p1tImZg/DmzfdVGxSWwrfrSN3bxcrVx+UtYQNTQVTs=; b=vG4qwWLBRr+nSu3KkG9PaTY/F9
+	94BT55EtBeggMl3qI8ovFwV78BElKDtyjXELWB24/NWWP05HmEZZDvMCKb50+cxptKyVDGo0CZbUq
+	2+E8L2bMOx1pl5nXQgvLDaDSCZpsdAQ29r1qjy4jbQe78y/5YTh5wiIwu6p2Dr0x7pdBN4ZCisiFL
+	48lErcMmWf+Gmrd3oUVpGAzXfD/eOFvtgXLzp355z+GHiF6BeXVzisc5AW/3rGFrBubpAOF8CpVGl
+	8dAYAIiReoIMlrq5XhU/8rv6KAryMPNd5TfEx3as35n08fqT4afmspUgFQHwHbmX//eU+xNoi8sje
+	jNaBPvmQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqeX-00000008W5m-3tJY;
-	Tue, 08 Dec 2026 08:34:25 +0000
-Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
+	id 1xaqgW-00000008WYw-0Ruv;
+	Tue, 08 Dec 2026 08:36:28 +0000
+Received: from mail-bjschn02on20714.outbound.protection.partner.outlook.cn ([2406:e500:4440:2::714] helo=CHN02-BJS-obe.outbound.protection.partner.outlook.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqeV-00000008W3v-3YlL;
-	Tue, 08 Dec 2026 08:34:25 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=P3pOsh04LfD24piKzBQ/A/p/m8r2iQgyfaAAN9fYCZg=; t=1796718863; x=1797582863; 
-	b=loEB2IbjlLXN/YfqwC3yHDnwDcekVD7uOgznsWsRUARriAVXjWpypzMP6iEtMae3lQdPMAehC95
-	X8H9C+QEEP6TRcDCwOn5OtVUpYaHcivVDG6Ij6EgxFSkGqG+v77P48LyfSXZ0WrgnlnaXui57d/cW
-	bRxDI9DnjMUGH6PLcn8F2dapVaHszNmpzM8glmu5+rnqgKhx6q3nr0LYCNWxCSzTuCVhcsFtdBypj
-	3L59+WOFwGX1kmtEe1NpHKQGBkyJWC14N2rYM9fyWJGHJOP1e2ejXZZb0uub9MF7TW0XQxT4cPGD9
-	jKn+NKxG1qFcEXVd+p2dBNxOic6GBZa1AufA==;
-Received: from [167.220.238.219] (helo=[127.0.1.1])
-	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.95)
-	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xaqeC-005w1B-Oq;
-	Tue, 08 Dec 2026 03:34:05 -0500
-From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Tue, 08 Dec 2026 13:47:33 +0530
-Subject: [PATCH v2 15/15] cpuidle/s390, cpu/hotplug: Update teardown
- callback to match its hotplug state
+	id 1xaqgS-00000008WVG-0hM9
+	for linux-riscv@lists.infradead.org;
+	Tue, 08 Dec 2026 08:36:26 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=g9nsbpo2mBrTLdfK5ZXkI82P9rtmXWUaZF1nvN94pDd9JYVYm/bjP4GuxpDUcFHVZaW7ewKAk4T1LXk2TPSNojbshc3vBLNBfjN8nMZkscRVQzdWGVrtBr7mBXBhry+GJ6dOZZ3Rnyu3MFe0ZaHklZ+DGwBmJnN1E/O3IYDVzHGcv2TGeVKiY/rrEnKxs1oamm/k8ouiQfAvm8HIIrqyQyncSc9l3nJWtXqc4a6CEKiS9QJ1AfrfT5eMteTFp6W/d4etBuh1ySbrDIBfSn6K5peFTBnsIX3k9LWZp3owCx4UPElzN7XcsVqdRGRNBgzGsrih+113rJTAfL//mm96KA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gr1moW9Uahg5ByHEVjIls76MhAErXZQ1Wit6sjlwgVc=;
+ b=KrNX7enxHK8QQoZwW5xufdDOP7ta8OX5xLmB+is5U+BF/+7K0JN0qOXJbx+leZf77oAE7l/bnC0e7fCLR10SmRrWAsRh+LKviqNihQYRMQOgo7TquzhazoOrmxRm8RqGlbQEMKgyzIatK3F0Lazp8/qVKrUw+gq8fJ8zOGKhbKnFRcKmPvHjh9IG5W8uEW1Iu6s8Cw4md/s3St5udnH9CHmyLCqUevorqR8esE+EJg69s18gNhUOUr2M09qjwBKTCEi2fA3hpPC8zk4RweD+UHKVUuLJy2qk8c1BHCJBjvFHt/4HIW8UtTA59lSyQ6iAO4Z50BirC05ol47y6NuKiA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11) by BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 08:36:05 +0000
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ ([fe80::d75f:eae6:f1d7:efe9]) by
+ BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%6])
+ with mapi id 15.21.0688.013; Tue, 8 Dec 2026 08:36:05 +0000
+From: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Tony Luck <tony.luck@intel.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-edac@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+Subject: [PATCH 0/2] EDAC: Add StarFive JHB100 RERI driver
+Date: Tue,  8 Dec 2026 16:35:56 +0800
+Message-Id: <20261208083558.2658-1-lianfeng.ouyang@starfivetech.com>
+X-Mailer: git-send-email 2.34.1
+X-ClientProxiedBy: BJSPR01CA0021.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:c::33) To BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261208-fix-cpuhp-state-names-v2-15-c358f263e6de@csail.mit.edu>
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
-In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
-To: Jassi Brar <jassisinghbrar@gmail.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
- Anup Patel <apatel@ventanamicro.com>, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Caleb James DeLisle <cjd@cjdns.fr>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Herve Codina <herve.codina@bootlin.com>, 
- Chris Packham <chris.packham@alliedtelesis.co.nz>, 
- Markus Stockhausen <markus.stockhausen@gmx.de>, 
- Sander Vanheule <sander@svanheule.net>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Christian Loehle <christian.loehle@arm.com>, 
- Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
- =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
- Sumit Garg <sumit.garg@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Christian Borntraeger <borntraeger@linux.ibm.com>, 
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
- coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
- "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
- Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, 
- Thara Gopinath <tgopinath@linux.microsoft.com>
-X-Mailer: b4 0.13.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BJSPR01MB0756:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8f1287af-25f3-4551-df1b-08df55064c97
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|52116014|18002099003|38350700014|10067099003|261028144727099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|5023799004;
+X-Microsoft-Antispam-Message-Info: m5Dll0iMPc+l8aka7YYZpP2jKqIS55kInvXPsA2DC8f5i05IfYYFZpMU2RQVVuH93zdjSzA4huu/HtJNsVCncBBWxShkL2wDDEfq+k5KuaicCPddkqOlz0X227vnCe3FmYHw2LYRhzzZPHqaroQHu16EguofQF4m465v3LmSlb23nd1lHGivrGPcUyLuPI+Njg8frTQG9f+47lSxSHGhj250ekufZeMaRE+gCxwyq/R4l1EWbOyh7sVGTIVrEHE9d3MxAJQxECvah80RyM/7Bx+u5x7OTVDJJ/F5mpmpfAznKnJ2MZ3Mb+AXn9he37mfOm3pj4NLiYVX87uq/2CmOoRvBX5D8HqJWMhQnuuXi2S3qMukSB84M9hySD7rm/fTsJUrVXOS91gOw/hI3ExxTrKaPqdtO09Nn+69l/I9rZHE1RkN3bBlVUKGZVi2bcm38KSIgljt24F+xK9/1ezbyNnuX+Yu8oGmRbZQ//w088wSnRbftQy6Pib3lupGyhwQDrhAotzQwqnkrWxMRxGpRftB5opN4duw92QnF6RSm+vL843+gioBrNuiPAFZg6rd
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(52116014)(18002099003)(38350700014)(10067099003)(261028144727099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(5023799004);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?R7wOPAc2woMgAn5HoS/7Ikoyp+OZVhwm+RqmW1TvPhZUBEof/jBGU/Wyizw8?=
+ =?us-ascii?Q?b5YAN1N7ZCt+Lim2s/YEWF9efGp9H5zyRq8K4gErNhfkqQeFcv7aKuLh3yxn?=
+ =?us-ascii?Q?ahPQ6AJaQGnMucwlfB+XMkTVj3XCPJWHutNdDH+ULgRkvEujbPN7fFDqM/rF?=
+ =?us-ascii?Q?XUtq2XSFDMaRhoUkQyUp+jv7xp4xCboM9y6DLi8Opbxqhz5N0Lh/nwH5fNfU?=
+ =?us-ascii?Q?B9Ph0sG11eS0OPM443hQ90UNUTwHX8zeF4W+j8b22Gg2/479vNwiB+goupcq?=
+ =?us-ascii?Q?FwHkZs1DlUndE5di/fvX6RB0eN3AO8Hn0+VNLSZtqrh3OmVKytjFe/+fx3Gh?=
+ =?us-ascii?Q?mloudQAfSCoZtxbiFypNC7emIquQTrw0mLk3w2yQ5lyACYktL2QityouMJxk?=
+ =?us-ascii?Q?/tWsxZTmY7WR1CESZnnaqNBlBGTV+Y2VsqKZVxxarz/vlLsR4CuAhNEN6IJD?=
+ =?us-ascii?Q?uUDDtv8TCU/RPXZj75rPyng3mNUndSGC7Y3ILtWMQMgg3FsPomJxBgEFX8Mw?=
+ =?us-ascii?Q?20R45rFQtVJ93TG0LOjZa7WqmSX1nwVfIO+gPEZz5FiwDxvOgVadHpjqg/CB?=
+ =?us-ascii?Q?aBsPCOJCrI3IAn3xjtb88xC6NS4F31Fy+uRSeuoik+FwVXgpeMc0IzfOZjrp?=
+ =?us-ascii?Q?JxBmvsCTBbEUZkLQK0wfralct7Wt2N1UdaHXFzeUMRYOFsieysRO7sm9hZKW?=
+ =?us-ascii?Q?PPQg/47b+t8VY15j6N6JmNSz2AgUjOhKqoHnNOcV/+62qe6dwKA3rtGUmaAf?=
+ =?us-ascii?Q?w4Cyhz006lc71JJDVU6A+DPtcNXLMcKVGd937pcTI00WSIgA0LH0rL4EnBqa?=
+ =?us-ascii?Q?meHB/DRXYu1xdWXdZedoj1EF73ggAHdmRACaU+dqyCZr/zZlSuPnvpSKVTzb?=
+ =?us-ascii?Q?6HfhjMdiHlpd3zNgeUzFQuWJ+RkKb4CF2L9+Wy2aSqWgE760x7iCAuVz79Hv?=
+ =?us-ascii?Q?vYDN1de1ThMoWvKvWEGdC6SWAE2J1apY33yFC5wUV/brO0KGLtD0ka6meCpA?=
+ =?us-ascii?Q?NOGXtOaok9KGwLJEBV+ju1JgUIZnJgs14Ad7N49L8DYREoE48tPLfljQFAaw?=
+ =?us-ascii?Q?+bFtIYJ90YgiNZAep3xjzDGfqhCP9EzeyYcmORqwQ9BAPQ27ZaAYeB6OOSGQ?=
+ =?us-ascii?Q?6avl7fZ/RnHKUKTugsVP8QLdWMpsbja1VnQdA2PqvzI9qrORa8f8dZVzBbdP?=
+ =?us-ascii?Q?zKFjGr+edJqLLsdppCMQdPJsuVnus1OqUtJ0IDHOjh7r2JeNtT5amsz5AUX4?=
+ =?us-ascii?Q?5B3WAyBn5AbkIhUdXewpH9zO35/u4OQCEDqeKggppGQrTK5X3HBdtSoAJ3H6?=
+ =?us-ascii?Q?YDi4p+IYtDFjCs2ZSKvOszE6L5mwbnH1soGKArWFgZJb6Ir4a37NTuveXJza?=
+ =?us-ascii?Q?1Oag0+z0QkLfxZRXcFwbmBmjhkaoDRADJg9rlMVba/TNbcWGFVbnZwAEzJj1?=
+ =?us-ascii?Q?Vvy+EoPFmYZq7179zLatNZNhhE4wpC9dIh9FOnESR1PLAJcyWi4vxyXgCh1+?=
+ =?us-ascii?Q?9CswkWy559ljAdb8EqF94ZYc/HiZiFWa1wt13lQVRbnFx6Y8WhivbLYU5ont?=
+ =?us-ascii?Q?WhKTWordjuMhTg+hKufc9COrx09ydPcOHePhZu5SX6gu43M3N/CfHwH/6wyP?=
+ =?us-ascii?Q?TBtTJ4g876sj+hbnn1TvnCGGOqIZFIgmnXoZGQJcqP5M/V6FQ55ujr3jUvRa?=
+ =?us-ascii?Q?TIpxb8YqbbyItH2eLhIWYpFdKstKMHCzqfjSKNrT1wFdGTyDeDncNqTMMslK?=
+ =?us-ascii?Q?4mLS6pDOrG5Dw0M+41UL+irb3Q1dNoV1zmmdVwi+Pmg7ez5A4pf6?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8f1287af-25f3-4551-df1b-08df55064c97
+X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 08:36:05.4924
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: /y53yn/KfAvwMZz0HVp26DbexL7M3NlpI/u5wKtaWfzkwkwNz0cACclDNSg5sFhFb9TFQkCFRv8AyTtckAgX26kqOhoC8cbSNLkpEPFhO3lvGlVC7VH6seWbgchrs/Pz
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0756
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_003424_045451_65B7C71A 
-X-CRM114-Status: GOOD (  13.17  )
+X-CRM114-CacheID: sfid-20261208_003624_212186_B7A3D710 
+X-CRM114-Status: GOOD (  13.00  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -128,50 +140,69 @@ Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The s390 cpuidle teardown callback is registered at CPUHP_AP_ONLINE_DYN,
-which belongs to the ONLINE section. However, its dead suffix suggests
-that it runs in the PREPARE section on a control CPU, rather than in the
-ONLINE section on the hotplugged CPU.
+From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
 
-Rename s390_cpuidle_cpu_dead() to s390_cpuidle_cpu_offline() to match
-the section where it runs.
+The StarFive JHB100 SoC collects the SRAM ECC and datapath parity errors
+of its partitions in five error banks that implement the RISC-V RAS
+Error-record Register Interface (RERI) [1]. Each error source of a
+partition is wired to one error record of its bank.
 
-No functional change intended.
+Patch 1 adds the DT binding for the error banks, patch 2 adds a driver
+that reports the errors logged in them through the EDAC device interface.
 
-Reviewed-by: Mete Durlu <meted@linux.ibm.com>
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
----
- drivers/cpuidle/cpuidle-s390.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+RERI error records can also be handled by firmware, which then reports
+the errors to the kernel through SSE and APEI/GHES, as proposed in [2].
+That depends on ACPI. This driver is for systems that boot with a
+devicetree and leave the error banks to the kernel.
 
-diff --git a/drivers/cpuidle/cpuidle-s390.c b/drivers/cpuidle/cpuidle-s390.c
-index 1d02a77ebce0..c07a42a7362d 100644
---- a/drivers/cpuidle/cpuidle-s390.c
-+++ b/drivers/cpuidle/cpuidle-s390.c
-@@ -55,7 +55,7 @@ static int s390_cpuidle_cpu_online(unsigned int cpu)
- 	return rc;
- }
- 
--static int s390_cpuidle_cpu_dead(unsigned int cpu)
-+static int s390_cpuidle_cpu_offline(unsigned int cpu)
- {
- 	struct cpuidle_device *dev = &per_cpu(cpuidle_dev, cpu);
- 
-@@ -104,7 +104,7 @@ static int __init s390_cpuidle_init(void)
- 	rc = cpuhp_setup_state_nocalls(CPUHP_AP_ONLINE_DYN,
- 				       "cpuidle/s390:online",
- 				       s390_cpuidle_cpu_online,
--				       s390_cpuidle_cpu_dead);
-+				       s390_cpuidle_cpu_offline);
- 	if (rc < 0) {
- 		cpuidle_unregister(&s390_cpuidle_driver);
- 		pr_err("Failed to allocate hotplug state: cpuidle/s390:online\n");
+The JHB100 devicetree is not upstream yet, so this series does not add
+the nodes for the error banks.
+
+The driver was developed with the help of an AI coding assistant. It
+proposed most of the code as diffs over several review rounds and
+drafted the changelogs. I reviewed, applied and built every change, and
+tested the result as described below.
+
+Tested on a JHB100 EVB1 board with CONFIG_EDAC_DEBUG=y. A corrected
+and an uncorrected error were injected through debugfs into each of the
+records 0 and 3 of the DDRSS error bank:
+
+  # echo 0 > /sys/kernel/debug/edac/reri-DDRSS/inject_ce
+  EDAC DEVICE0: CE: starfive-reri instance: reri-DDRSS0 block: DDRSS0 count: 1 'Manual Error Inject CE'
+  # echo 3 > /sys/kernel/debug/edac/reri-DDRSS/inject_ce
+  EDAC DEVICE0: CE: starfive-reri instance: reri-DDRSS0 block: DDRSS3 count: 1 'Manual Error Inject CE'
+  # echo 0 > /sys/kernel/debug/edac/reri-DDRSS/inject_ue
+  EDAC DEVICE0: UE: starfive-reri instance: reri-DDRSS0 block: DDRSS0 count: 1 'Manual Error Inject UEC'
+  # echo 3 > /sys/kernel/debug/edac/reri-DDRSS/inject_ue
+  EDAC DEVICE0: UE: starfive-reri instance: reri-DDRSS0 block: DDRSS3 count: 1 'Manual Error Inject UEC'
+
+Afterwards ce_count and ue_count were 1 for the block DDRSS0 and 2 for
+the instance reri-DDRSS0.
+
+The name attribute of DDRSS0 read "Port 0 Read SRAM ECC"
+
+[1] https://github.com/riscv-non-isa/riscv-ras-eri
+[2] https://lwn.net/Articles/1096717/
+
+Lianfeng Ouyang (2):
+  dt-bindings: edac: Add StarFive JHB100 RERI error bank
+  EDAC/starfive-reri: Add JHB100 RERI driver
+
+ .../testing/sysfs-devices-edac-starfive-reri  |   8 +
+ .../bindings/edac/starfive,jhb100-reri.yaml   |  68 ++
+ MAINTAINERS                                   |   8 +
+ drivers/edac/Kconfig                          |  15 +
+ drivers/edac/Makefile                         |   1 +
+ drivers/edac/starfive_reri_edac.c             | 654 ++++++++++++++++++
+ 6 files changed, 754 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-devices-edac-starfive-reri
+ create mode 100644 Documentation/devicetree/bindings/edac/starfive,jhb100-reri.yaml
+ create mode 100644 drivers/edac/starfive_reri_edac.c
 
 -- 
 2.43.0
