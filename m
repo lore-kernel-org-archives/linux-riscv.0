@@ -2,75 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D80606A31D
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 09:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFACE606A330
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 09:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=un0IerLL;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=WA2X/vep
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w5Dfkl9B;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpAzVSqR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5+oOWEgDGKSRXCQ7LG+i4eicmHyvYsLAqm/GkQ/4aVk=; b=un0IerLLBY1k8QErKKTzJQoNpz
-	4Vi2hjgllrjWQwwVA9NyXfF8Ul4ipTK6q/CRzHvkPkDTjxqZeDheXhppNbKLOmFIjcyatnRD0HVVp
-	tT/zpwwH49nrAb1rTygKk4v31J4tlTuMhMO66lMDGqXEXPreTUfaTR3L98Xnhjfhm0RljDT4+dy2U
-	+WJWxm4ZLDgfIB/hGuE89iVB6DAuteAQNnNUnUIO6H79W2WvmxOPtT0shP0jJb/S5pAmbwOKdPQGJ
-	L4V9TOSwVYoPoH2gXnBZfglAZphPHhPDtY3iFNBJZK0MWFt3gj92whBoRHhrojTMw6vtUpaia7E16
-	1kxVjnuw==;
+	bh=54w5s1lxNt4jcnfDHRCU5N1mEEdhxk4klvyqMZxg5ig=; b=w5Dfkl9B+l6dMp/bBS3Ijsr00O
+	IQxiibxP8UiK9HqkgwmZuNe3vcuD6kWtgizxaiPERSE0Nnlj3LGy3p0nn1bQNwE0WinKWaXhFnupC
+	GVR3jPma9/PDZ98HpkjO3tJncgOVj+1Qg+cQ0q++WjAI2S16P9gRz0gPToCfOgS6hcGay9+vW7fik
+	wVpQtA/vI8PrkkYJr5gSYWnAUhYgQqlCy6t3LMsx+fLIKzzWZTgiB09l2jkxwoAOXSPCZDK1AFNeA
+	UYzjcM3raxNM4Q0OdaZ3ucrS6gw3okE1WDr7VgTtw7kwU2jaVNNb5djlmfhdi9caVlLoCiOmgfS2U
+	XUpoVjQw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarJx-00000008b5K-2w3I;
-	Tue, 08 Dec 2026 09:17:13 +0000
-Received: from sender5-op-o15.zoho.com ([165.173.182.15])
+	id 1xariY-00000008eAF-42mJ;
+	Tue, 08 Dec 2026 09:42:38 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarJu-00000008b3n-2S9u;
-	Tue, 08 Dec 2026 09:17:12 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796721385; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=afwuDPXC1nIBepN08H5ip7TFRfdDVz53eLqoAnZZyJN78D1znpMRRIxF3+2ZSU9nMot8GD1GHUzqAE/A5KwxVmArWXTMrtczmWBtO8IQrclRuG8TqhR9DHZ9Rv9qbP8bs9HF7JUaFa5zAxOcQSQubD+VziaBefSX8GbAK1QWcGY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796721385; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=FT7ZxcNc97m65n0NbgmavCeZqDfxwI5y4+LHBQmV+i0=; 
-	b=jxKFwF/oDoXPJCV0QlgZttpBL2i5QfSnqzWPEnUT496KydPKzWfKY69giCxhWMhqpgl9ANdJ9D2yDWoKrGuWMak0k4OGprd1dPH+X2nqMc7C5JPfPZHdvARzjf7arXYH0qhwzeqaixzcFr5ipI5rCOzJEIZYSyyQqMIumUOrbG8=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=pigmoral.tech;
-	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
-	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
-DKIM-Signature: a=rsa-sha256; b=WA2X/vepaejfiMvrppxFi9fJIuEV1saD+kAObRcw88dSiAwAMCrKm1alp6McQ4U5QZ9QA8OscqAmvirw5rSgFhvQEnHlC4fwnpkk+5EFqe0ReEyt1c+bC8XBQf107gK1epmIcqMNXGUWXn211mfptbUDIIwMyJiLmlSFZnChClI=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=FT7ZxcNc97m65n0NbgmavCeZqDfxwI5y4+LHBQmV+i0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796721382159618.4521390737586;
-	Tue, 8 Dec 2026 01:16:22 -0800 (PST)
+	id 1xariY-00000008e9a-0Whn
+	for linux-riscv@lists.infradead.org;
+	Tue, 08 Dec 2026 09:42:38 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 26EA760D65;
+	Tue,  8 Dec 2026 09:42:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 505B91F00A06;
+	Tue,  8 Dec 2026 09:42:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796722956;
+	bh=qaMXVJF5L4QSdmHICzu+N5aoYomGNbNyGxYSVuQkJWc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EpAzVSqRHRi/KA9UrvnIlG7v0Xu9+yRduCgxWHoEH7Kc/H6P8iVNBxCMNI3Q5UNhh
+	 YH6eossIV1zUSBe9HViqcrtUygAQB/PUJZg3rNBa3WoO76IGda9A5c+uhrw1ab/WKW
+	 sBCXvVGybfsfaDRyDLWC/nDfex8MbaWuFPPJBQAnOw6WxlaUi5+29dbRG0voIxE9tt
+	 qtTwWUmBUdvLcJgsjFXMh7/OmLtPLhIxO2TAStDIfJ6mEc+3jfROkTmRo7sSrXuBpg
+	 t/R/GRGalnWB2V+tJHMWI7LYg6RwKdkRsA4kgPRwa93YsGfzTopf47rdW9XPDa0VFG
+	 LIHFHBECLwPrA==
+Date: Tue, 8 Dec 2026 09:42:28 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Nick Desaulniers <ndesaulniers@google.com>
+Cc: David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Nathan Chancellor <nathan@kernel.org>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, 
+	linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
+	Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Subject: Re: [PATCH 1/2] mm/vma: fix mk_vma_flags() failing to constant-fold
+Message-ID: <axfPeEoRWCmwMRpN@gremlin>
+References: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
+ <20261207-fix-gcc-vma-flags-folding-v1-1-fe21254695c2@kernel.org>
+ <CAKwvOd=4jkM46z+=xG2g8XRjq+au3eUuyX-__2hvRsqBOK5bXw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Tue, 08 Dec 2026 17:15:47 +0800
-Message-Id: <DNF8K80AESL0.2NJQNOIOZ9NYL@pigmoral.tech>
-Subject: Re: [PATCH v2 07/17] dt-bindings: clock: sunxi-ng: document the
- Allwinner V861 CCUs
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: <gaohan@iscas.ac.cn>, "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt"
- <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre
- Ghiti" <alex@ghiti.fr>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Guo
- Ren" <guoren@kernel.org>, "Thomas Gleixner" <tglx@kernel.org>, "Radu
- Rendec" <radu@rendec.net>, "Samuel Holland" <samuel.holland@sifive.com>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Inochi Amaoto"
- <inochiama@outlook.com>, "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney"
- <bmasney+clk@redhat.com>, "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Chen-Yu Tsai" <wens@kernel.org>, "Jernej Skrabec"
- <jernej.skrabec@gmail.com>, "Samuel Holland" <samuel@sholland.org>,
- "Philipp Zabel" <p.zabel@pengutronix.de>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Maxime Ripard" <mripard@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
- <20261208-v861-v2-7-5f227d05c20a@iscas.ac.cn>
-In-Reply-To: <20261208-v861-v2-7-5f227d05c20a@iscas.ac.cn>
-X-ZohoMailClient: External
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_011711_136021_F8946C60 
-X-CRM114-Status: GOOD (  15.29  )
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <CAKwvOd=4jkM46z+=xG2g8XRjq+au3eUuyX-__2hvRsqBOK5bXw@mail.gmail.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,375 +76,43 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, Palmer Dabbelt <palmer@sifive.com>, linux-kernel@vger.kernel.org, Conor Dooley <conor@kernel.org>, linux-sunxi@lists.linux.dev, linux-csky@vger.kernel.org, Paul
- Walmsley <paul.walmsley@sifive.com>, linux-riscv@lists.infradead.org, Han Gao <rabenda.cn@gmail.com>, linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNWANTED_LANGUAGE_BODY autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Han,
-
-On Tue Dec 8, 2026 at 12:09 AM CST, Han Gao via B4 Relay wrote:
-> From: Han Gao <gaohan@iscas.ac.cn>
->
-> The V861 has a main CCU and a PRCM CCU. Add the binding and the clock
-> and reset indices for both.
->
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> ---
->  .../bindings/clock/allwinner,sun252i-v861-ccu.yaml |  87 ++++++++++++++
->  include/dt-bindings/clock/sun252i-v861-ccu.h       | 127 +++++++++++++++++++++
->  include/dt-bindings/clock/sun252i-v861-r-ccu.h     |  14 +++
->  include/dt-bindings/reset/sun252i-v861-ccu.h       |  55 +++++++++
->  include/dt-bindings/reset/sun252i-v861-r-ccu.h     |  12 ++
-
-I suggest renaming these header files to "allwinner,sun252i-v861-ccu.h"
-and "allwinner,sun252i-v861-r-ccu.h" to match their compatible strings.
-
-This keeps consistency with the recently introduced A733 CCU bindings [1]
-and other modern DT bindings.
-
-[1] https://lore.kernel.org/linux-sunxi/20261112-a733-clk-v7-1-db7c5451ffa2@pigmoral.tech/
-
-Best regards,
-Junhui Liu
-
->  5 files changed, 295 insertions(+)
->
-> diff --git a/Documentation/devicetree/bindings/clock/allwinner,sun252i-v861-ccu.yaml b/Documentation/devicetree/bindings/clock/allwinner,sun252i-v861-ccu.yaml
-> new file mode 100644
-> index 000000000000..d7df95c8541a
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/allwinner,sun252i-v861-ccu.yaml
-> @@ -0,0 +1,87 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/allwinner,sun252i-v861-ccu.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner V861 Clock Control Unit
-> +
-> +maintainers:
-> +  - Han Gao <gaohan@iscas.ac.cn>
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - allwinner,sun252i-v861-ccu
-> +      - allwinner,sun252i-v861-r-ccu
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    minItems: 3
-> +    items:
-> +      - description: High Frequency Oscillator (usually at 24MHz)
-> +      - description: Low Frequency Oscillator (usually at 32kHz)
-> +      - description: Internal Oscillator
-> +      - description: Peripherals PLL (200 MHz output)
-> +
-> +  clock-names:
-> +    minItems: 3
-> +    items:
-> +      - const: hosc
-> +      - const: losc
-> +      - const: iosc
-> +      - const: pll-periph
-> +
-> +  "#clock-cells":
-> +    const: 1
-> +
-> +  "#reset-cells":
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - "#clock-cells"
-> +  - "#reset-cells"
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: allwinner,sun252i-v861-ccu
-> +    then:
-> +      properties:
-> +        clocks:
-> +          maxItems: 3
-> +        clock-names:
-> +          maxItems: 3
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: allwinner,sun252i-v861-r-ccu
-> +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 4
-> +        clock-names:
-> +          minItems: 4
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    clock-controller@2001000 {
-> +        compatible = "allwinner,sun252i-v861-ccu";
-> +        reg = <0x02001000 0x1000>;
-> +        clocks = <&osc24M>, <&rtc 0>, <&rtc 2>;
-> +        clock-names = "hosc", "losc", "iosc";
-> +        #clock-cells = <1>;
-> +        #reset-cells = <1>;
-> +    };
-> +
-> +...
-> diff --git a/include/dt-bindings/clock/sun252i-v861-ccu.h b/include/dt-bindings/clock/sun252i-v861-ccu.h
-> new file mode 100644
-> index 000000000000..1123b894a493
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/sun252i-v861-ccu.h
-> @@ -0,0 +1,127 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
-> +/*
-> + * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
-> + */
-> +
-> +#ifndef _DT_BINDINGS_CLK_SUN252I_V861_CCU_H_
-> +#define _DT_BINDINGS_CLK_SUN252I_V861_CCU_H_
-> +
-> +#define CLK_PLL_DDR		0
-> +#define CLK_PLL_PERIPH0_4X	1
-> +#define CLK_PLL_PERIPH0_2X	2
-> +#define CLK_PLL_PERIPH0_800M	3
-> +#define CLK_PLL_PERIPH0_480M	4
-> +#define CLK_PLL_PERIPH0_600M	5
-> +#define CLK_PLL_PERIPH0_400M	6
-> +#define CLK_PLL_PERIPH0_300M	7
-> +#define CLK_PLL_PERIPH0_200M	8
-> +#define CLK_PLL_PERIPH0_160M	9
-> +#define CLK_PLL_PERIPH0_150M	10
-> +#define CLK_PLL_VIDEO_8X	11
-> +#define CLK_PLL_VIDEO_4X	12
-> +#define CLK_PLL_VIDEO_2X	13
-> +#define CLK_PLL_VIDEO_1X	14
-> +#define CLK_PLL_CSI_8X		15
-> +#define CLK_PLL_CSI_4X		16
-> +#define CLK_PLL_CSI_2X		17
-> +#define CLK_PLL_CSI_1X		18
-> +#define CLK_PLL_AUDIO		19
-> +#define CLK_PLL_AUDIO_DIV2	20
-> +#define CLK_PLL_AUDIO_DIV3	21
-> +#define CLK_PLL_AUDIO_DIV5	22
-> +#define CLK_PLL_AUDIO_4X	23
-> +#define CLK_PLL_AUDIO_1X	24
-> +#define CLK_PLL_NPU_8X		25
-> +#define CLK_PLL_NPU_4X		26
-> +#define CLK_PLL_NPU_2X		27
-> +#define CLK_PLL_NPU_1X		28
-> +#define CLK_AHB			29
-> +#define CLK_APB0		30
-> +#define CLK_APB1		31
-> +#define CLK_APB_UART		32
-> +#define CLK_DE			33
-> +#define CLK_BUS_DE		34
-> +#define CLK_G2D			35
-> +#define CLK_BUS_G2D		36
-> +#define CLK_CE			37
-> +#define CLK_BUS_CE		38
-> +#define CLK_BUS_CE_SYS		39
-> +#define CLK_VE			40
-> +#define CLK_BUS_VE		41
-> +#define CLK_NPU			42
-> +#define CLK_BUS_NPU		43
-> +#define CLK_BUS_SGDMA		44
-> +#define CLK_BUS_NDMA		45
-> +#define CLK_BUS_MSGBOX0		46
-> +#define CLK_BUS_MSGBOX1		47
-> +#define CLK_BUS_SPINLOCK	48
-> +#define CLK_BUS_HSTIMER		49
-> +#define CLK_AVS			50
-> +#define CLK_BUS_TIMER		51
-> +#define CLK_BUS_DBG		52
-> +#define CLK_BUS_PWM		53
-> +#define CLK_DRAM		54
-> +#define CLK_MBUS		55
-> +#define CLK_MBUS_DMA		56
-> +#define CLK_MBUS_VE		57
-> +#define CLK_MBUS_CE		58
-> +#define CLK_MBUS_CSI		59
-> +#define CLK_MBUS_ISP		60
-> +#define CLK_MBUS_G2D		61
-> +#define CLK_BUS_DRAM		62
-> +#define CLK_MMC0		63
-> +#define CLK_MMC1		64
-> +#define CLK_MMC2		65
-> +#define CLK_BUS_MMC0		66
-> +#define CLK_BUS_MMC1		67
-> +#define CLK_BUS_MMC2		68
-> +#define CLK_PSRAM		69
-> +#define CLK_BUS_PSRAM		70
-> +#define CLK_BUS_UART0		71
-> +#define CLK_BUS_UART1		72
-> +#define CLK_BUS_UART2		73
-> +#define CLK_BUS_UART3		74
-> +#define CLK_BUS_I2C0		75
-> +#define CLK_BUS_I2C1		76
-> +#define CLK_BUS_I2C2		77
-> +#define CLK_BUS_I2C3		78
-> +#define CLK_SPI0		79
-> +#define CLK_SPI1		80
-> +#define CLK_SPI2		81
-> +#define CLK_SPIF		82
-> +#define CLK_BUS_SPI0		83
-> +#define CLK_BUS_SPI1		84
-> +#define CLK_BUS_SPI2		85
-> +#define CLK_BUS_SPIF		86
-> +#define CLK_GMAC_25M		87
-> +#define CLK_BUS_GMAC		88
-> +#define CLK_BUS_GPADC		89
-> +#define CLK_BUS_THS		90
-> +#define CLK_I2S0		91
-> +#define CLK_BUS_I2S0		92
-> +#define CLK_AUDIO_CODEC_DAC	93
-> +#define CLK_AUDIO_CODEC_ADC	94
-> +#define CLK_BUS_AUDIO_CODEC	95
-> +#define CLK_USB_OHCI0		96
-> +#define CLK_BUS_OHCI0		97
-> +#define CLK_BUS_EHCI0		98
-> +#define CLK_BUS_OTG		99
-> +#define CLK_BUS_DPSS_TOP	100
-> +#define CLK_TCON_LCD		101
-> +#define CLK_BUS_TCON_LCD	102
-> +#define CLK_CSI			103
-> +#define CLK_CSI_MCLK0		104
-> +#define CLK_CSI_MCLK1		105
-> +#define CLK_CSI_MCLK2		106
-> +#define CLK_BUS_CSI		107
-> +#define CLK_FANOUT_24M		108
-> +#define CLK_FANOUT_12M		109
-> +#define CLK_FANOUT_16M		110
-> +#define CLK_FANOUT_25M		111
-> +#define CLK_FANOUT_27M		112
-> +#define CLK_FANOUT_PCLK		113
-> +#define CLK_FANOUT0		114
-> +#define CLK_FANOUT1		115
-> +#define CLK_FANOUT2		116
-> +
-> +#endif /* _DT_BINDINGS_CLK_SUN252I_V861_CCU_H_ */
-> diff --git a/include/dt-bindings/clock/sun252i-v861-r-ccu.h b/include/dt-bindings/clock/sun252i-v861-r-ccu.h
-> new file mode 100644
-> index 000000000000..41eaf8aab2c0
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/sun252i-v861-r-ccu.h
-> @@ -0,0 +1,14 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
-> +/*
-> + * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
-> + */
-> +
-> +#ifndef _DT_BINDINGS_CLK_SUN252I_V861_R_CCU_H_
-> +#define _DT_BINDINGS_CLK_SUN252I_V861_R_CCU_H_
-> +
-> +#define CLK_R_AHB		0
-> +#define CLK_R_APB0		1
-> +#define CLK_BUS_R_PPU		2
-> +#define CLK_BUS_R_RTC		3
-> +
-> +#endif /* _DT_BINDINGS_CLK_SUN252I_V861_R_CCU_H_ */
-> diff --git a/include/dt-bindings/reset/sun252i-v861-ccu.h b/include/dt-bindings/reset/sun252i-v861-ccu.h
-> new file mode 100644
-> index 000000000000..4e0245c6c99a
-> --- /dev/null
-> +++ b/include/dt-bindings/reset/sun252i-v861-ccu.h
-> @@ -0,0 +1,55 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
-> +/*
-> + * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
-> + */
-> +
-> +#ifndef _DT_BINDINGS_RST_SUN252I_V861_CCU_H_
-> +#define _DT_BINDINGS_RST_SUN252I_V861_CCU_H_
-> +
-> +#define RST_MBUS		0
-> +#define RST_BUS_DE		1
-> +#define RST_BUS_G2D		2
-> +#define RST_BUS_CE		3
-> +#define RST_BUS_CE_SYS		4
-> +#define RST_BUS_VE		5
-> +#define RST_BUS_NPU		6
-> +#define RST_BUS_SGDMA		7
-> +#define RST_BUS_NDMA		8
-> +#define RST_BUS_MSGBOX0		9
-> +#define RST_BUS_MSGBOX1		10
-> +#define RST_BUS_SPINLOCK	11
-> +#define RST_BUS_HSTIMER		12
-> +#define RST_BUS_TIMER		13
-> +#define RST_BUS_DBG		14
-> +#define RST_BUS_PWM		15
-> +#define RST_BUS_DRAM		16
-> +#define RST_BUS_MMC0		17
-> +#define RST_BUS_MMC1		18
-> +#define RST_BUS_MMC2		19
-> +#define RST_BUS_PSRAM		20
-> +#define RST_BUS_UART0		21
-> +#define RST_BUS_UART1		22
-> +#define RST_BUS_UART2		23
-> +#define RST_BUS_UART3		24
-> +#define RST_BUS_I2C0		25
-> +#define RST_BUS_I2C1		26
-> +#define RST_BUS_I2C2		27
-> +#define RST_BUS_I2C3		28
-> +#define RST_BUS_SPI0		29
-> +#define RST_BUS_SPI1		30
-> +#define RST_BUS_SPI2		31
-> +#define RST_BUS_SPIF		32
-> +#define RST_BUS_GMAC		33
-> +#define RST_BUS_GPADC		34
-> +#define RST_BUS_THS		35
-> +#define RST_BUS_I2S0		36
-> +#define RST_BUS_AUDIO_CODEC	37
-> +#define RST_USB_PHY0		38
-> +#define RST_BUS_OHCI0		39
-> +#define RST_BUS_EHCI0		40
-> +#define RST_BUS_OTG		41
-> +#define RST_BUS_DPSS_TOP	42
-> +#define RST_BUS_TCON_LCD	43
-> +#define RST_BUS_CSI		44
-> +
-> +#endif /* _DT_BINDINGS_RST_SUN252I_V861_CCU_H_ */
-> diff --git a/include/dt-bindings/reset/sun252i-v861-r-ccu.h b/include/dt-bindings/reset/sun252i-v861-r-ccu.h
-> new file mode 100644
-> index 000000000000..ed0f3063df49
-> --- /dev/null
-> +++ b/include/dt-bindings/reset/sun252i-v861-r-ccu.h
-> @@ -0,0 +1,12 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
-> +/*
-> + * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
-> + */
-> +
-> +#ifndef _DT_BINDINGS_RST_SUN252I_V861_R_CCU_H_
-> +#define _DT_BINDINGS_RST_SUN252I_V861_R_CCU_H_
-> +
-> +#define RST_BUS_R_PPU		0
-> +#define RST_BUS_R_RTC		1
-> +
-> +#endif /* _DT_BINDINGS_RST_SUN252I_V861_R_CCU_H_ */
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+T24gTW9uLCBEZWMgMDcsIDIwMjYgYXQgMDE6NDI6MThQTSAtMDgwMCwgTmljayBEZXNhdWxuaWVy
+cyB3cm90ZToKPiBPbiBNb24sIERlYyA3LCAyMDI2IGF0IDEyOjE04oCvUE0gTG9yZW56byBTdG9h
+a2VzIChBUk0pIDxsanNAa2VybmVsLm9yZz4gd3JvdGU6Cj4gPiBkaWZmIC0tZ2l0IGEvaW5jbHVk
+ZS9saW51eC9tbS5oIGIvaW5jbHVkZS9saW51eC9tbS5oCj4gPiBpbmRleCAzODI2ZTUxYjFiYzUu
+LmQwYjMwNGU2OWJjMyAxMDA2NDQKPiA+IC0tLSBhL2luY2x1ZGUvbGludXgvbW0uaAo+ID4gKysr
+IGIvaW5jbHVkZS9saW51eC9tbS5oCj4gPiBAQCAtMzksNiArMzksNyBAQAo+ID4gICNpbmNsdWRl
+IDxsaW51eC9pb21tdS1kZWJ1Zy1wYWdlYWxsb2MuaD4KPiA+ICAjaW5jbHVkZSA8bGludXgva2Nz
+YW4tY2hlY2tzLmg+Cj4gPiAgI2luY2x1ZGUgPGxpbnV4L3ZtZW1tYXAtb3B0aW1pemF0aW9uLmg+
+Cj4gPiArI2luY2x1ZGUgPGxpbnV4L3Vucm9sbC5oPgo+ID4KPiA+ICBzdHJ1Y3QgbWVtcG9saWN5
+Owo+ID4gIHN0cnVjdCBhbm9uX3ZtYTsKPiA+IEBAIC0xMDM0LDcgKzEwMzUsOCBAQCBzdGF0aWMg
+X19hbHdheXNfaW5saW5lIHZvaWQgdm1hX2ZsYWdzX3NldF9mbGFnKHZtYV9mbGFnc190ICpmbGFn
+cywKPiA+ICB7Cj4gPiAgICAgICAgIHVuc2lnbmVkIGxvbmcgKmJpdG1hcCA9IGZsYWdzLT5fX3Zt
+YV9mbGFnczsKPiA+Cj4gPiAtICAgICAgIF9fc2V0X2JpdCgoX19mb3JjZSBpbnQpYml0LCBiaXRt
+YXApOwo+ID4gKyAgICAgICAvKiB4ODYgYXJjaF9fX3NldF9iaXQoKSBpcyBpbmxpbmUgYXNtLCBw
+cmV2ZW50aW5nIGNvbnN0YW50LWZvbGRpbmcuICovCj4KPiBeIGl0J3MgcGVyaGFwcyB3b3J0aCBm
+aXhpbmcgdGhhdC4gV2UndmUgaGFkIGlzc3VlcyBpbiB0aGUgcGFzdCB3aGVyZQo+IGtlcm5lbCBk
+ZXZzIHRob3VnaHQgIkkgbmVlZCB0byBnbyBmYXN0LCBpbmxpbmUgYXNtIGlzIHRoZSByaWdodCB0
+b29sISIKPiB0aGVuIHBlc3NpbWl6ZWQgY29uc3RhbnQgZm9sZGluZyBhdCBjb21waWxlIHRpbWUg
+KExPTCkuICBXZSd2ZSBoYWQKPiBmaXhlcyBmb3IgdGhhdCBpbiB0aGUgcGFzdCAodGhleSB1c3Vh
+bGx5IGludm9sdmUgX19idWlsdGluX2NvbnN0YW50X3AuCj4gU29tZXRoaW5nIGxpa2UKPgo+IHZv
+aWQgZm9vIChpbnQgYmFyKToKPiAgIGlmIF9fYnVpbHRpbl9jb25zdGFudF9wKGJhcik6Cj4gICAg
+IC8vIHN0cmFpZ2h0Zm9yd2FyZCBjIGNvZGUKPiAgIGVsc2U6Cj4gICAgIC8vIGlubGluZSBhc20K
+ClRoaXMgZG9lcyBmaXggdGhhdCwgYW5kIEkgZG9uJ3QgdGhpbmsgaXQncyByZWFsbHkgd29ydGgg
+YWRkaW5nIGFkZGl0aW9uYWwKY29tcGxleGl0eSBoZXJlIGp1c3QgdG8gb3B0aW1pc2UgYW4gdW51
+c3VhbCBydW50aW1lIGVkZ2UgY2FzZS4KCldoYXQgd2UgYWN0dWFsbHkgY2FyZSBhYm91dCBpcyBj
+b25zdGFudC1mb2xkaW5nLCBhbmQgdXNpbmcgZ2VuZXJpY19fc2V0X2JpdCgpCnJlc29sdmVzIHRo
+ZSBpc3N1ZS4KCi0tCkNoZWVycywgTG9yZW56bwoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX18KbGludXgtcmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2
+QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9s
+aXN0aW5mby9saW51eC1yaXNjdgo=
