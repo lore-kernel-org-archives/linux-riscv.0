@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38261606A689
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 02:51:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF37606A31D
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 02:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UY363jvw;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=ALOUGaEI;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=beQ9nTCS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mNU3tiU+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IU/Hbskj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,80 +14,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vmQjYGYCq4vAgtEbfwpQR/OtRBR6GDLoU3m4IZ25Ga4=; b=UY363jvwXYE1WuaJkdegumrYVh
-	csm/TcBFP7EKJBSHBgvesZHTf41auZGh+30ZxYLdRBurTdZZs6uo5ghT+pc+ZpoyoXEyD/OqLk4Gf
-	5M8hj9HsiPRiiN1nrThCrItb+BMQZZ0HFvu9tjPfesG5/GAm8iDdrx65W88ieEnzjoncltjDoiLVz
-	NKiIf418lVoBaohRskrpprVz8LRVOo3ZMrRublvLmrlyI/VavplvNh+r9D/C8kIGg7pDvWjwgD6Oa
-	KlW95MgB9oX9h/CmXItvhEzhj/we3R3wBTqTuI3U/PaLO2UPTqES08/wUvL5gDGH6tFeG2ryCPsig
-	K2lxCd1Q==;
+	bh=t0kRh46Ern+5vUFKEK/OvEVtUgloVJiCSN3OdaOQgCs=; b=mNU3tiU+r5ikQjTrL0tRF2XFv3
+	na5PRg750nrYIXOCDrBRPsjGxKph2Hkty8u9jx/oVG/5uYjHNZIPJ0NiDm1UppXaV34eL30Wlg6z/
+	6yjkuIK89/ujDDLOG+dfhgE4pTkRfd4HuOqo3lYZc1uRQ/yIbCYAaN4GYFFppGQCR9OeZoY6lTJf8
+	6CceC3Zl53X6OjPMjqg/hUU3MfS1pxlASz5UDb7i7mbiMS4XuzsfCABmt/DLQHUWZeyv8KUNq1rxv
+	bn+M0NpnuBnYvmh+2FuKLAEQnfBK4hst2jxBULHOV2RyCxBjcSuUkXFNpFvO8mxPq5kxeoBIVcrkx
+	7/fM86Hg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalIf-000000082QO-26BG;
-	Tue, 08 Dec 2026 02:51:29 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xalIr-000000082e0-3Pl0;
+	Tue, 08 Dec 2026 02:51:41 +0000
+Received: from mail-pj2-x0b.google.com ([2607:f8b0:4864:39::b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalIe-000000082N2-0AnA
-	for linux-riscv@bombadil.infradead.org;
-	Tue, 08 Dec 2026 02:51:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=; b=ALOUGaEIlurZM7jF4qPF5/br+D
-	T3f73qA4h6kBBS1nDHHFQyb4yGNddS88XHpWeMQWREtQ0U9R1aQzYQD8HVgecQUkuoRhhSZC9r/dY
-	soSrub2cviaDcB/kY1ITDjThOZsWRLuFImHVm5aHQu+0BKOXLRFZTVSwxujbvn/JHqz1srUWzAbD6
-	eGOkR9YadsLLQN5sK9WEdm8VcFICcIltDFmEsVwYaFENVGRZBf++Hx9pDGXq3/5jb29+M0ju0qMSX
-	tQxUJ1s6638+tJ/Mx9h1HBIiZ3olqmLKlwL0FigW3pp/vx6bvlQMBy8Xa+eJU6aj4264nS7n2qf1/
-	QtmibC6Q==;
-Received: from mail-pj2-x0a.google.com ([2607:f8b0:4864:39::a])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalIZ-0000000H2ui-2HqJ
+	id 1xalIl-000000082Wu-1VD7
 	for linux-riscv@lists.infradead.org;
-	Tue, 08 Dec 2026 02:51:26 +0000
-Received: by mail-pj2-x0a.google.com with SMTP id 98e67ed59e1d1-3b50fdbb269so664662a91.1
-        for <linux-riscv@lists.infradead.org>; Mon, 07 Dec 2026 18:51:22 -0800 (PST)
+	Tue, 08 Dec 2026 02:51:40 +0000
+Received: by mail-pj2-x0b.google.com with SMTP id 98e67ed59e1d1-3b426133d98so1230766a91.1
+        for <linux-riscv@lists.infradead.org>; Mon, 07 Dec 2026 18:51:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796698281; x=1797303081; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796698294; x=1797303094; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=;
-        b=beQ9nTCSnNk1z+3QPWBrI+vALgNnRGeAU4DkkY4zCZck/JJkQBxPbF9Nv12ND2p3Un
-         Mmxijr/Hd9V9hso0lxjtAzdgNYEKPZ5+FCBEnIAuENxc+w35iI9mvEp37spKrv5wjAFk
-         u2k73Tfz3kyiH88vpDCl10TiePY15bqDNk5RA8ap5LEVJVVGUf2+bAfipokXVIu6pGqf
-         JHE/4qNkLe7Pt0cBie4I1+yR6cGMGecZYqkSR0beroWUZt9+CH1vj+jgF/fNn3D1BSC8
-         xDWhsCjcJD6ne5kS+HD+Ec3Ls6f6UYsnDR8HGxH/nAEUeXLIyN1Pg137PLix1hSaVyEn
-         cR7A==
+        bh=53F2uF5A3JUr1k9FdAInmIWxxLKUF++C+JgmrCes5GI=;
+        b=IU/Hbskj3XMw6Sjmtt7zBiaqur88eY8kHbGSXABNZF9UE19CU9pKBYDm96IlcyeYJf
+         hLDa4o6GNNe4QP5AWA59rVCQ+OULm1dwfhYAYusg5s34KMRN2wpc3xP3prXU7+fj+Vd/
+         EzNrQBBIx81EcIqCDwpQJihTxJTyxWOCVBKyU5LCTaVMX58Z3SLP1VGyLV5pb9Oz0ghZ
+         FFUcovpuyvzOuQhki5RcpK6InfV8c5GCQkE9i+NlDXy/C6GmOU8MH8ieDsErPSB0ZEwT
+         9AWw/pmaehZSYye6b3bjUTG6VJEmddju/pSvqOQqW4dqnOEGD0Jx2WJ3e/Dds2QngBiI
+         MLNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796698281; x=1797303081;
+        d=1e100.net; s=20260707; t=1796698294; x=1797303094;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G26wF26zCoqBM5gUaCNlhgr8DimLGxhaHHCpf9JDX+I=;
-        b=A2O6BOsdwuhuIHV21r6dYLXxG2RI15m1/vGn1ARxhOC5u40QZfuUu/vibcvd8acv6w
-         K6HfLcTw5c9YA/IcKusg7EnhiR/zuBTxXyqAXKMfUNvLn6q3LoEJgb/ze0ZQe1auDRDz
-         /3cdeyOc+psQrPUMhCVmsrfx9yB+x9LszAcHA3ln+X5iFxtV4Xh5FMd0+PRlkvr/vbaL
-         0as8I6q1lamQXjmlTmOJUeLHSPRhTTVYJwJPypcexNSaEPDfNAb3KXmzUS9eX6ogtZ9z
-         e0nfdY0wnyIspDNq85dtnFCl34/8GPJTiGlpyhA0UN8BQZwDY0IEIFZQVaTeXaTDAe5G
-         h6qw==
-X-Forwarded-Encrypted: i=1; AL+hErEbKmLRuzCfuzPoD3Z2JODzW/vHmM8X5UOj8XtzSMNmkRs8tVarTY5hMpwRb+tSdVQQUZNlVN6IOXWyng==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFkdBEqYJ7D1wFbK6WlkJV+EYb53uo/jZDQFNCzd5M52dmx80eV
-	oiT6QmhP7tKCv1YYv1ZOS+4B73IErALcAXXOtVDHsB1LrNfFxhK59jPm
-X-Gm-Gg: AZFdTZf5GmxwfK81RlOO0y08qSXTw2V/r/RKfFOv+ZETLful1iO816UIuN4tot/tVp6
-	hicKvm6GnnjFoFi1JmgvvUCRTBoGDmYjbqY3kc9huUgFe/4EGk7O3N7iHUydVL595CnjR47aFzI
-	AC0+FBoTy9HYLhp67l6gb/RMAqNKOdAr/WB6GctAcYk3VoF8VwuKVEwbnAJDAEhmSckkdvY4dsD
-	onPEQFmzZPd+YVzBdjEd2eZQwFUcIJHD23uLUG3Kgl2UYRvDwQ+nKQBG58vKEYIHcOBqj/21G1Z
-	bLs+G8ncrrEIiV28KS4GuFR/4P6GZ5vGgyF8EvgJ+qzB1Q1HqBj7fBygGGxgJgEPPDc4i/GiL4Y
-	AEqBpjjnTTXtqYd9/+VKkSHk0saQgOgV7z+CWUoLAje5vy0QwH3TTZMs/afR3zfAm6V7KYZ+kMI
-	oHjLqhPG8nfuK339ha9vDVc6gxJoet0F1DcCSRHY/5q+DGEnQWMhht+WJgEVha38D0K+CePSvzR
-	NWY33pb1HPfVcuoqtj5PVTqyfmbSZikj6E42QUrHkq3tlEN5T0YYDd6lPAblcisHGOjA7CB7Vsl
-	3DI+BBHVlhMmi2FeZ1qYv5N1E7szxrNo7oLbrp9QDw==
-X-Received: by 2002:a17:90b:578e:b0:3a0:516d:9f88 with SMTP id 98e67ed59e1d1-3b5e064cb37mr10708366a91.26.1796698280785;
-        Mon, 07 Dec 2026 18:51:20 -0800 (PST)
+        bh=53F2uF5A3JUr1k9FdAInmIWxxLKUF++C+JgmrCes5GI=;
+        b=0G/MOzztvgmuOekwMywLW6B52Ndgn0rSBDI/8tzxAOm9JZH+puMsHOhFvVYlSOToQc
+         p8S9c6V68hWG4LSXxuyBoaT3NFKce2Bc1Aes3WcCvaLdyYmuV92i0C20kTajLG2eRz3T
+         M1lzIKrJ41fS332pQVjIDVl6nHfEE/1DTkETANDsC9QhI9JB0maYr7wqYOfiTLRhbJF7
+         vn9eFmFbxwtlu+EUKlvcVD8L6JNdnR7C4C4qJer9aEDkEc9X1MbcMvKs2TDdue5meUvG
+         GMyfo7x8QBdWwrBoWewrAg4MVwGkw5cubHP3cRucyFOQq6hDDifnapkXL9ayfQAy/hky
+         EPSQ==
+X-Forwarded-Encrypted: i=1; AL+hErHMt3TEgGJJzVdGxJ+fAR5QXOXN9xVqE+5wNvMdPCqbRYbxBzCSReCgPF7o76I6ETNQ8llledspqHYr4g==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFGQWND5n+zcPjkrD9vRH5czXn90bFrWFZbM8E6AQ0VjIQoD1PH
+	zh23if7v+2xM+S4rZLpD+BBCweH/9qkhNrcbRTAfPgyIfe+9fDKMwR0m
+X-Gm-Gg: AZFdTZfgmRytvsVxdZpboConIzqcO6+71TbUWjPfJf9HNh0+kG0cxW8GSSqyVnOSqP+
+	YAy36biKps+iPNt3kBSEjQpDxWjx6HJR8l6rHaZ2/crktxRb5cBDDXJmV7tjOit0p3NHxQ0gZcg
+	bA+NUGmfBCkqiBY6THD0Wp9Y7nb/4FNf1WhdqQbIkXE5ydZ1C0hinPD52RSEsqNvxUUEz7rylLt
+	cp/xVm/x4JC7cUvepZPjK9SIJrGkFSuN9QK6mfsheBA86vKWmkJNtBc8EOw3UuORJV6A85yG7lj
+	KHNV3wwKPqPjJPGweuSx2FS7O8ql6HDSEOIj271YOe2iQhsVC2H2K186djtXT17sMLjenhBNx57
+	p+r8jHifWOGErrB6Rxw5dANPtafq9oFg4CrTCsikL1jHAC/+8YU+uuIt42zeT+T9rAoQJAeyuPK
+	uNv71ZsDai2Eqdi3zrscyK5aIe0CQL+lcQnM9gMOTCFqdjtyiGC61RNQ3RXVPxIRe6iuK+oJbqv
+	n4WQGsd50WQLiDzkCyL7IEJLvTuiOn1lY1pF2SQ/fSMX5MMQ/LZJK+yPYBG+P+SFll67NgGavVB
+	1yRHgaCqCTsw6aICh1Ga9VY5D1j7h8im+4GzwiJoSw==
+X-Received: by 2002:a17:90b:53ce:b0:3ad:eb15:aed9 with SMTP id 98e67ed59e1d1-3b5e0536f8bmr11213344a91.9.1796698294473;
+        Mon, 07 Dec 2026 18:51:34 -0800 (PST)
 Received: from intel.company.local ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.51.08
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.51.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 18:51:20 -0800 (PST)
+        Mon, 07 Dec 2026 18:51:33 -0800 (PST)
 From: Wandun Chen <chenwandun1@gmail.com>
 To: pjw@kernel.org,
 	palmer@dabbelt.com,
@@ -124,18 +108,19 @@ Cc: catalin.marinas@arm.com,
 	kexec@lists.infradead.org,
 	linux-mm@kvack.org,
 	iommu@lists.linux.dev
-Subject: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries with MEMBLOCK_NODUMP
-Date: Tue,  8 Dec 2026 10:49:31 +0800
-Message-ID: <20261208024932.2843062-8-chenwandun1@gmail.com>
+Subject: [PATCH v11 8/8] crash_core: skip MEMBLOCK_NODUMP regions when building vmcore ELF header
+Date: Tue,  8 Dec 2026 10:49:32 +0800
+Message-ID: <20261208024932.2843062-9-chenwandun1@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208024932.2843062-1-chenwandun1@gmail.com>
 References: <20261208024932.2843062-1-chenwandun1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_025124_108399_848374FD 
-X-CRM114-Status: GOOD (  14.27  )
-X-Spam-Score: 0.1 (/)
+X-CRM114-CacheID: sfid-20261207_185135_452632_693976B6 
+X-CRM114-Status: UNSURE (   8.86  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -158,70 +143,35 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Wandun Chen <chenwandun@lixiang.com>
 
-Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
-kdump can omit them from the vmcore.
+Reserve regions (for GPU, DSP, ...) carry no data useful for crash
+analysis. Exclude MEMBLOCK_NODUMP regions from the vmcore ELF header to
+reduce vmcore size and capture time. crash_should_skip_region() now also
+returns true for MEMBLOCK_NODUMP.
 
-The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
-or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
-ELF headers do not pay the cost of splitting memblock.memory entries
-at NODUMP boundaries.
-
-Mark the regions from an early initcall, after iomem resource
-registration, KASAN initialization, and arm64 pKVM setup have
-completed. This addresses the boot-time issues reported in [1].
-
-The main reason to use early_initcall() instead of any other initcalls
-is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
-to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
-which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
-as early as possible in the initcall sequence.
-
-Link: https://sashiko.dev/#/message/sashiko-outbox-238578%40kernel.org [1]
 Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
+Tested-by: Meijing Zhao <zhaomeijing@lixiang.com>
+Acked-by: Baoquan He <baoquan.he@linux.dev>
 ---
- drivers/of/of_reserved_mem.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ kernel/crash_core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/of/of_reserved_mem.c b/drivers/of/of_reserved_mem.c
-index a5cd8c2fffc3..4c1ae270814e 100644
---- a/drivers/of/of_reserved_mem.c
-+++ b/drivers/of/of_reserved_mem.c
-@@ -610,6 +610,35 @@ static void __init fdt_init_reserved_mem_node(unsigned long node, const char *un
- 	reserved_mem_count++;
+diff --git a/kernel/crash_core.c b/kernel/crash_core.c
+index 394a0bbcd01e..edb3947fc313 100644
+--- a/kernel/crash_core.c
++++ b/kernel/crash_core.c
+@@ -283,10 +283,10 @@ static struct crash_mem *alloc_cmem(unsigned int nr_ranges)
  }
  
-+static int __init fdt_mark_reserve_mem_nodump(void)
-+{
-+	struct reserved_mem *rmem;
-+	int i;
-+
-+	if (!IS_ENABLED(CONFIG_CRASH_DUMP))
-+		return 0;
-+
-+	if (!IS_ENABLED(CONFIG_KEXEC_FILE) && !IS_ENABLED(CONFIG_CRASH_HOTPLUG))
-+		return 0;
-+
-+	if (reserved_mem_reserve_failed)
-+		return 0;
-+
-+	for (i = 0; i < reserved_mem_count; i++) {
-+		rmem = &reserved_mem[i];
-+		if (!rmem->size || rmem->dumpable)
-+			continue;
-+
-+		if (PFN_UP(rmem->base) >= PFN_DOWN(rmem->base + rmem->size))
-+			continue;
-+
-+		memblock_mark_nodump(rmem->base, rmem->size);
-+	}
-+
-+	return 0;
-+}
-+early_initcall(fdt_mark_reserve_mem_nodump);
-+
- struct rmem_assigned_device {
- 	struct device *dev;
- 	struct reserved_mem *rmem;
+ #ifdef CONFIG_ARCH_KEEP_MEMBLOCK
+-/* Exclude NOMAP regions from the vmcore. */
++/* Exclude NOMAP and NODUMP regions from the vmcore. */
+ static bool crash_should_skip_region(struct memblock_region *reg)
+ {
+-	return memblock_is_nomap(reg);
++	return memblock_is_nomap(reg) || memblock_is_nodump(reg);
+ }
+ 
+ unsigned int __weak arch_get_system_nr_ranges(void)
 -- 
 2.43.0
 
