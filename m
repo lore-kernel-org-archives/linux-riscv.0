@@ -2,113 +2,149 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD325606A31D
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 15:05:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80EC6606A68D
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 15:21:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wLVI9rDx;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=DI9YbvVC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W7qlAwkV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xx+JMb9h
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+geA1CDC/y+J96YqFP4vEM9XqFzuNy2hRM6Kex3aWb0=; b=wLVI9rDxFjZZm89Hvx9AVkfqB1
-	rDkSIeLeCEgI2yTM59FRT6efiEqF8DC/Db568l86O4iO0quPSR1eaVbVyVEDBpHg4yYZ6JV9buEGZ
-	/ZdF09RwdcIZkj/s+LgpvKGh6SrbMVADC7iXQ6XTDb8YYRUVctnXlKzzrGd/zsVzUCrVFWnWtHN3Z
-	bG6Y+2UlS0sNZ8xEW4ugEeS50iKMBESRxuCYdsVDyZNwFHSqZQm4AgCfMuLmqkJ01Pa7+MoonDoWx
-	qtioyXKFZV4k0Y2l3hKIQz5PapcefGAlptaROOVnNs2L95by7C23oB2YOL9R3XbqXpdureLhl85D1
-	QZQH8NwQ==;
+	bh=ihiaymWi+nTzK5aIcporK81Oq3WV6er6FYvyv2u77t0=; b=W7qlAwkVlwl3NJvwGDpFShiOAD
+	zMtZ7OOmuaQ67dGTtC/WpOe94hKLiKA4EjxIe0yZtsrVBmy94l3zJqK9TmvvpFrWsqvjxujLDASRY
+	0swIhMcb08Qo+mLABBgXp7uTiTzBB3+9ZUhBGHcnw92ysL2p/uPMrYeLhae31kOkzUWQJ7bHTCHJO
+	UY+6vTC8S9NfV1S6RIzKiGFMDltK7TrVkb5aiP5uv/C/0Sb4e9w0Wl8fYu+cfChuDwWnp88W5uiy+
+	FDEd52go3tbDmyJpYC/3DekRPl3gvGrS9px9+OjPIJwA2F+lcLXPSUftt8FYuRePfXCRJ5G+fouC/
+	NnVIcUBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawkV-00000009L6W-1zN7;
-	Tue, 08 Dec 2026 15:04:59 +0000
-Received: from mail-lf1-x132.google.com ([2a00:1450:4864:20::132])
+	id 1xax0V-00000009N3t-0yfA;
+	Tue, 08 Dec 2026 15:21:31 +0000
+Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawkO-00000009L4h-1OJn
+	id 1xax0R-00000009N1b-0Zrj
 	for linux-riscv@lists.infradead.org;
-	Tue, 08 Dec 2026 15:04:56 +0000
-Received: by mail-lf1-x132.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso1680144e87.2
-        for <linux-riscv@lists.infradead.org>; Tue, 08 Dec 2026 07:04:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796742290; cv=none;
-        d=google.com; s=arc-20260327;
-        b=S7N33aAfU3L33HFtFT2UOwTt1czi6/CD5oJ/fYwGC5T6zvCLQhhk8zz/sNR9D0uUSS
-         cVc9VXEqZLkLR+UbBR9Gvra7d4+aCZY8aWLWbnsjGWSGO8nFF60/uZK23X0DpGFfJole
-         uXJszJn3zsudEPhNgHI/jhYuoNll6MnCIxBT3tyP58kez/Xdqbf00C1pl/Gf7Lxc7Lqp
-         WDtVaJ/6uG77450KDcjnWzZ+0vKrZrJV2ScA0BUxVwmkttRnSM+b6BnuZRv/wNIWDiGn
-         vuAMmhJUvjTPBGetzEskXmlTJmkR9Jic7BKnptDUPHvoV2z8b/RPSlY0XpuopR89RiPD
-         halg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HgK0jiQ4oNdlwzaSYEUjzrFod2YP+CDwVxUUKRVUr9Y=;
-        fh=fHcZDOhAnuZergbx3uPK2jFKZ/PuRaQg9KTgFXenUBw=;
-        b=pDd2leMHnnfNroHqPw2mq3tUMM5bzSCgl20FYyFGf0azliRCHBWRJQJmLBJ50BiqnF
-         rMJlvTQdZB9oLd4MkWjtTwK0AttFA73TxBhNjh4PyhYM+F8wajIm6SIRFp2pXjVQspU/
-         Ffwk/QX+1QiqHEPHbkvVftNn7R2Wj16Ms3gdro4kqsEfr3Tud6n4DVq3eP1goy7QT/y+
-         zSK1ex5vXm+hZhlo+Ze/t0B/PxTgXZ8eov9O5fzL5qhTKne5Vq2CAs6AS80amPAX6Vmm
-         3u+By643R4BCJ4CBfflGT4FO75VIE1r2cmYQ5OSoLrHKoB0QZOeI+UhT/xWlV9rODh6P
-         pbtw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Tue, 08 Dec 2026 15:21:30 +0000
+Received: by mail-pf1-x42b.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so2999357b3a.1
+        for <linux-riscv@lists.infradead.org>; Tue, 08 Dec 2026 07:21:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1796742290; x=1797347090; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HgK0jiQ4oNdlwzaSYEUjzrFod2YP+CDwVxUUKRVUr9Y=;
-        b=DI9YbvVCtTNa0g/Nwg8iPptpDZAivw8dCgfo6j0SkaXMKEuANghIvAAGACvPXS/izA
-         YNY4FKO5cvlsyY12dudTMEIVzkN6vNHbc0QjQiBfFlCIAib2/j2DJ11NcFYSZ15OZI0J
-         C9e3mwLPaUnwLl/N+HUZS7+77FjydaA7TZ2FuUBBotcjgy94jebvnMJTjtMom7zXaGYK
-         KFc86CQt93hO4eQRM9oiClDaqBTD7szsRmlKPPr3Nf5TfbwszyaJvsDKcGSJ3ucGYCSa
-         HoN02jcmOYDKsa9m8B63P9pr02TWxIlXdjI1PRWQo4XeTwbVDcFUEXorCF8CJJOTU8pQ
-         LtvQ==
+        d=gmail.com; s=20260707; t=1796743286; x=1797348086; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bCZy5xcUUxERp1p+MURyD/Mb+vIbk9r+qEd38JvR3cs=;
+        b=Xx+JMb9h3nWOT6x5+qWy9W3cluglPv5vrBc33L4f2IVtVTaYWBvbOYAV1F/kw2hS9h
+         ZPb/tJ9ipnu/uZzJAJ3cm0MjD0N57wSfSTfa9VlXjR+Fy39vcvCeqXdsLsn3CuVjuLS/
+         LzrD6MorOtT0qqs/etACx47rVEsx9o6nulaalDxEjNqHa6YO+jOGde+ol9FDzV2nk8+3
+         qA2KcI1ar7boHKfO8m3DuSaPoP0lS8beipnVp9tptW0S502l5joX3525TmONAeEcY2in
+         Pkra0P0PG4W0l65uK6fgYkplSPHs2o65clZEIJt7WUzgg1FNVl5QA5EneZjJKCnXDTlL
+         PNFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796742290; x=1797347090;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HgK0jiQ4oNdlwzaSYEUjzrFod2YP+CDwVxUUKRVUr9Y=;
-        b=CDI/wRoZ3X4DBWSDWHQhKY6pAX+D8HR3/HqB7+ss2ZVHxGnq4H/mRCZorOq/B4f/i9
-         MJD2A+gXt1zRURJd9Z16hRy05wWLGVvKFO5TTeOwrZF+j0zsL7wKxOqvfO1aRucWPzw8
-         tFQ91vKeCdVfzWZ4dKxBoUIc6+JkoWT6P47NGWengg3fSi0A2XqoDjIi4ifJ6kZtB6Zy
-         N3Fj9JcJQ1h4CBbkJvJ5opMpUBZ4187nHRlJzbjkvNXraLYSwKroYCdFKnEUb+I8gCiu
-         puo0v64EKXkSVdefndkZF16KaPIqf2HKEuNVfrEchAVluM7C8CPF/cPGKKPUIHmFdfio
-         2nsA==
-X-Forwarded-Encrypted: i=1; AL+hErF4cAxMZ8LrE0HgTCdYEs/WznmNGcTly60ywwb7KCoiwCXIjs8dvHhptzj/hEbF7q70oDrqp/kCRGnYPw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEqOMoY9opj0qIXswr3FxWTkYX3zi882wIagrI8xMKTAxK6NyNd
-	PMQe8hrYqiPKkCnCmPkhgA9OeAPqbVYcn+tgMHcvTK7fn0i8QKFxTrYjEfMP5bS5nl+CSO9+Qri
-	pxqJg+3QAPhJFUvPdpO5229wgLxmBknB3ksB2bsq1jw==
-X-Gm-Gg: AZFdTZff+NEZ8rekEoUaxyrev2P1jbMTO5iJM3y26fNVeZuXI7tpPiori1aQ4lcrzSf
-	HbQoO4bhCHy2PuxHOtnmt3tYUZyh+DuzWhAZf6jzfzrblJIuP2Xa491IsPi56RCOEcOMbQOHCSS
-	LRD3R8wB4kSS3myUHHq369t1v0zHkHumeew8AF6p/I3y+KdD280FejRqhTIcvHu+guWR6m91WET
-	uTsUKRAziVwlsRvqDjTF1YhwCYUzNFe0eY7JbKgmYtFEqv/7YyVkuyrp++9qmbk8by1enG0ErOX
-	IfTLFaZW9UgD8koREt5Rv74feidyfVOurI4hC8Ey/lqSmsUpNQC0aWNKWh/TlRq3jA4E1nVcKl6
-	ZuOnLFckt4SsT1YP7mdvBVbrlgUk8gQluIIYX4/tRKzwv4EbELANeLaDodnSehcg2qaaHFIwJD6
-	6L0Goz60EEl85+fECZY63zIQ/pNMPtBb+PA9Ci8lbmb2RgaMCP3GI1Uk4z
-X-Received: by 2002:ac2:4e07:0:b0:5c3:a467:93b8 with SMTP id
- 2adb3069b0e04-5c3a46794f6mr1408508e87.45.1796742289838; Tue, 08 Dec 2026
- 07:04:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796743286; x=1797348086;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bCZy5xcUUxERp1p+MURyD/Mb+vIbk9r+qEd38JvR3cs=;
+        b=NXGB9o5KL8++kzkkA7FRrLBnBEArQsF9uTadhL2t4InXnjO0zUtdQfa5EKbkaG3sfs
+         aoYPaHzTcDvR+wYruNnkpfKHs0W+eyLI9kPe84wYgw/O48TAiE5NQbIKb8wWG5yrEkEw
+         J5L2yZBCQhCHj779SZxUaGdd/d5Jic09PCXp1QOW6HGLaHcOG/irAD9yYNrfkJjLdPDL
+         z4hhw54p7hCdcPHjVh4r6HmCPo06S4XaXTJMj0OiflUfrTPEGq0ABz9EzMemqr42TXqs
+         RqGbT5/smnzCj4YXh5DfFNMR+zMjo/kHS9ZUNaUQJS72Fny2kM5NtMDpFYRib+hsFEnK
+         Yeig==
+X-Forwarded-Encrypted: i=1; AL+hErGmjNDrZfbpoDNhTZCZLt1i9D4ABERHEoiiKLH3+ESpe2pYswIi/d+7bbnQqobdatztNpHLhU4+5QkfjQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGzx0sFoIN+TQOXLtwtPAH3kXBC9qDxdS/7rChjU9wZL4SXlE2o
+	hQnucHozwypYyQxki+vzXhLYLERD4EKOVNjuUR9qJPFHXjk92rv14FkF
+X-Gm-Gg: AZFdTZfJBNh4KqU9VTx0Lzt/RZ+p+sViipDIobolsbXdWeoMWJwEHTTkRlADwsmcy08
+	bR1qFEPMdhPFF//k5qEbMj75BCfsxh+ZxA3k8MEsGyIxijrnx2DGoEyeI9Cp17v4YVhvK9iC8SR
+	fzcpT7ig3UYavjwYQs6G+3qGAaQOV8khI5H6920XipiyoNfapHNNsrk4LAUP0Y9fXHWEIyrwBTq
+	ky97sjVkGdnaqm5HVyLd4yQbgrx7yeDKstqsKndD4WyHyGbfwR5f65qvCzOIu9ovaqThrsaLVzC
+	VUEt6WJ8HBnHvZQFn1uqAToFj/bS15JQe779GbTt8Q8OFcmXLIN7vErUfAhQsG761Gsv9UbeQaF
+	bzdwYk4J+JkCegfoo0D+BMTvfttJrIbf7OvKPCJ4NFHeKhgG4UK5Lo+fgAZwu2VuUHa6yteukJz
+	jz0lc5JmPHbyxmKbYdm+txib/DUYPL/JHYMsu2/Pg0N5PCHswViKGV6bkwbrAvQnlcxt39/FSQo
+	2Svx46Mu8uigrxqAJRlmxldp84N/BLrQ0JWdt71Ri0zvpoSCHL9eHs3neDKWYJVvY+ooOgGoBTM
+	VU0voJW5lZ7oLaKbbh4/uR2Inhnfgl0=
+X-Received: by 2002:a17:90b:3986:b0:3b4:a90:7f3b with SMTP id 98e67ed59e1d1-3b5e06a884cmr13779212a91.56.1796743285721;
+        Tue, 08 Dec 2026 07:21:25 -0800 (PST)
+Received: from cryptic.lan ([2001:569:7077:be00:9ec1:8c50:6c3c:d1d2])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f821229sm2396735a91.2.2026.12.08.07.21.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:21:25 -0800 (PST)
+From: Allen Pais <allen.lkml@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Allen Pais <allen.lkml@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Ludovic Desroches <ludovic.desroches@microchip.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>,
+	Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Lars-Peter Clausen <lars@metafoo.de>,
+	Paul Cercueil <paul@crapouillou.net>,
+	Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Zhou Wang <wangzhou1@hisilicon.com>,
+	Longfang Liu <liulongfang@huawei.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Keguang Zhang <keguang.zhang@gmail.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	=?UTF-8?q?Andreas=20F=C3=A4rber?= <afaerber@suse.de>,
+	Daniel Mack <daniel@zonque.org>,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>,
+	Paul Walmsley <pjw@kernel.org>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Orson Zhai <orsonzhai@gmail.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Chunyan Zhang <zhang.lyra@gmail.com>,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Laxman Dewangan <ldewangan@nvidia.com>,
+	Jon Hunter <jonathanh@nvidia.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>,
+	Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>,
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+	Guangshuo Li <lgs201920130244@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-mediatek@lists.infradead.org,
+	linux-actions@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-tegra@vger.kernel.org
+Subject: [PATCH v5 01/30] dmaengine: add tasklet-backed channel BH helpers
+Date: Tue,  8 Dec 2026 07:19:18 -0800
+Message-ID: <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796741955.git.allen.lkml@gmail.com>
+References: <cover.1796741955.git.allen.lkml@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261207121017.2781650-1-anup.patel@oss.qualcomm.com> <20261207121017.2781650-2-anup.patel@oss.qualcomm.com>
-In-Reply-To: <20261207121017.2781650-2-anup.patel@oss.qualcomm.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Tue, 8 Dec 2026 20:34:37 +0530
-X-Gm-Features: Aa3M54r3J4axYTi4J2IwV0Ao8I9-tR9AbGrm51wQlP7k1OP3xFPig8_ALvPfoIU
-Message-ID: <CAAhSdy0Lgk-f7t5vrJdKA3Z-Kn-RX5VtVZTpuu=zRTNjK4bjWA@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] RISC-V: KVM: Use cond_resched_rwlock_write() in kvm_riscv_gstage_unmap_all()
-To: Anup Patel <anup.patel@oss.qualcomm.com>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
-	Atish Patra <atish.patra@linux.dev>, Andrew Jones <andrew.jones@linux.dev>, 
-	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, kvm-riscv@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Clement Leger <clement.leger@linux.dev>, Can Qi <qican5708@163.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_070452_415075_DF8832A8 
-X-CRM114-Status: GOOD (  22.34  )
+X-CRM114-CacheID: sfid-20261208_072127_211425_2F9DC006 
+X-CRM114-Status: GOOD (  17.66  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,119 +155,791 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gTW9uLCBEZWMgNywgMjAyNiBhdCA1OjQw4oCvUE0gQW51cCBQYXRlbCA8YW51cC5wYXRlbEBv
-c3MucXVhbGNvbW0uY29tPiB3cm90ZToKPgo+IFRoZSBrdm1fcmlzY3ZfZ3N0YWdlX3VubWFwX2Fs
-bCgpIG1heSB0YWtlIGxvbmdlciB0aW1lIHdoZW4gY2xlYXJpbmcgYQo+IGxhcmdlIEctc3RhZ2Ug
-cGFnZSB0YWJsZSBzbyBhbGxvdyBrdm1fcmlzY3ZfZ3N0YWdlX3VubWFwX2FsbCgpIHRvIGRyb3AK
-PiBtbXVfbG9jayBhbmQgeWllbGQgKGp1c3QgbGlrZSBrdm1fcmlzY3ZfZ3N0YWdlX3VubWFwX3Jh
-bmdlKCkpLgo+Cj4gQWxzbywgZGV0YWNoIGt2bS0+YXJjaC5wZ2QgYW5kIGt2bS0+YXJjaC5wZ2Rf
-cGh5cyB1bmRlciBtbXVfbG9jayBiZWZvcmUKPiB1bm1hcHBpbmcgYW5kIHlpZWxkaW5nIHRvIGF2
-b2lkIGEgdXNlLWFmdGVyLWZyZWUgb24gcGdkLgo+Cj4gRml4ZXM6IGU5YmY0OWJiYzQyMiAoIlJJ
-U0MtVjogS1ZNOiBGaXggRy1zdGFnZSBwYWdlIHRhYmxlIG1lbW9yeSBsZWFrIG9uIFZNIGRlc3Ry
-b3kiKQo+IFJldmlld2VkLWJ5OiBDbGVtZW50IExlZ2VyIDxjbGVtZW50LmxlZ2VyQGxpbnV4LmRl
-dj4KPiBDby1kZXZlbG9wZWQtYnk6IENhbiBRaSA8cWljYW41NzA4QDE2My5jb20+Cj4gU2lnbmVk
-LW9mZi1ieTogQ2FuIFFpIDxxaWNhbjU3MDhAMTYzLmNvbT4KPiBTaWduZWQtb2ZmLWJ5OiBBbnVw
-IFBhdGVsIDxhbnVwLnBhdGVsQG9zcy5xdWFsY29tbS5jb20+CgpRdWV1ZWQgdGhpcyBwYXRjaCBm
-b3IgTGludXgtNy41CgpSZWdhcmRzLApBbnVwCgo+IC0tLQo+IENoYW5nZXMgc2luY2UgdjI6Cj4g
-IC0gTm8gbmVlZCB0byBkbyBjYWxsX3JjdSgpIGluIGt2bV9yaXNjdl9tbXVfZnJlZV9wZ2QoKQo+
-ICAgIHdpdGggTU1VIHdyaXRlIGxvY2sgaGVsZC4KPiAgLSBBdm9pZCB1c2UtYWZ0ZXItZnJlZSBv
-biBwZ2QgaW4ga3ZtX3Jpc2N2X21tdV9mcmVlX3BnZCgpLgo+IENoYW5nZXMgc2luY2UgdjE6Cj4g
-IC0gQWRkcmVzcyBzYXNoaWtvJ3MgY29tbWVudCBieSBkb2luZyBjYWxsX3JjdSgpIGluCj4gICAg
-a3ZtX3Jpc2N2X21tdV9mcmVlX3BnZCgpIHdpdGggTU1VIHdyaXRlIGxvY2sgaGVsZC4KPiAgLSBB
-ZGRyZXNzIHNhY2hpa28ncyBjb21tZW50IGJ5IGFkZGluZyB5aWVsZCB0bwo+ICAgIGt2bV9yaXNj
-dl9nc3RhZ2VfdW5tYXBfYWxsKCkuCj4gLS0tCj4gIGFyY2gvcmlzY3YvaW5jbHVkZS9hc20va3Zt
-X2dzdGFnZS5oIHwgIDQgKysrLQo+ICBhcmNoL3Jpc2N2L2t2bS9nc3RhZ2UuYyAgICAgICAgICAg
-ICB8IDE4ICsrKysrKysrKysrKysrKystLQo+ICBhcmNoL3Jpc2N2L2t2bS9tbXUuYyAgICAgICAg
-ICAgICAgICB8ICA4ICsrKy0tLS0tCj4gIDMgZmlsZXMgY2hhbmdlZCwgMjIgaW5zZXJ0aW9ucygr
-KSwgOCBkZWxldGlvbnMoLSkKPgo+IGRpZmYgLS1naXQgYS9hcmNoL3Jpc2N2L2luY2x1ZGUvYXNt
-L2t2bV9nc3RhZ2UuaCBiL2FyY2gvcmlzY3YvaW5jbHVkZS9hc20va3ZtX2dzdGFnZS5oCj4gaW5k
-ZXggOWEyMGJkNzk1MTU5Li5hYTIxYzFmOWVmOWMgMTAwNjQ0Cj4gLS0tIGEvYXJjaC9yaXNjdi9p
-bmNsdWRlL2FzbS9rdm1fZ3N0YWdlLmgKPiArKysgYi9hcmNoL3Jpc2N2L2luY2x1ZGUvYXNtL2t2
-bV9nc3RhZ2UuaAo+IEBAIC0xNiw2ICsxNiw3IEBAIHN0cnVjdCBrdm1fZ3N0YWdlIHsKPiAgICAg
-ICAgIHVuc2lnbmVkIGxvbmcgdm1pZDsKPiAgICAgICAgIHBnZF90ICpwZ2Q7Cj4gICAgICAgICB1
-bnNpZ25lZCBsb25nIHBnZF9sZXZlbHM7Cj4gKyAgICAgICB2b2lkICgqZmx1c2hfdGxicykoc3Ry
-dWN0IGt2bSAqa3ZtKTsKPiAgICAgICAgIHZvaWQgKCpmbHVzaF90bGJzX3JhbmdlKShzdHJ1Y3Qg
-a3ZtICprdm0sIGdmbl90IGdmbiwgdTY0IG5yX3BhZ2VzKTsKPiAgICAgICAgIHZvaWQgKCp5aWVs
-ZCkoc3RydWN0IGt2bSAqa3ZtKTsKPiAgfTsKPiBAQCAtODUsNyArODYsNyBAQCBib29sIGt2bV9y
-aXNjdl9nc3RhZ2Vfb3BfcHRlKHN0cnVjdCBrdm1fZ3N0YWdlICpnc3RhZ2UsIGdwYV90IGFkZHIs
-Cj4gIGJvb2wga3ZtX3Jpc2N2X2dzdGFnZV91bm1hcF9yYW5nZShzdHJ1Y3Qga3ZtX2dzdGFnZSAq
-Z3N0YWdlLAo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBncGFfdCBzdGFydCwg
-Z3BhX3Qgc2l6ZSwgYm9vbCBtYXlfYmxvY2spOwo+Cj4gLWJvb2wga3ZtX3Jpc2N2X2dzdGFnZV91
-bm1hcF9hbGwoc3RydWN0IGt2bV9nc3RhZ2UgKmdzdGFnZSk7Cj4gK2Jvb2wga3ZtX3Jpc2N2X2dz
-dGFnZV91bm1hcF9hbGwoc3RydWN0IGt2bV9nc3RhZ2UgKmdzdGFnZSwgYm9vbCBtYXlfYmxvY2sp
-Owo+Cj4gIGJvb2wga3ZtX3Jpc2N2X2dzdGFnZV93cF9yYW5nZShzdHJ1Y3Qga3ZtX2dzdGFnZSAq
-Z3N0YWdlLCBncGFfdCBzdGFydCwgZ3BhX3QgZW5kKTsKPiAgYm9vbCBrdm1fcmlzY3ZfZ3N0YWdl
-X2FnZV9yYW5nZShzdHJ1Y3Qga3ZtX2dzdGFnZSAqZ3N0YWdlLCBncGFfdCBzdGFydCwKPiBAQCAt
-MTIwLDYgKzEyMSw3IEBAIHN0YXRpYyBpbmxpbmUgdm9pZCBrdm1fcmlzY3ZfZ3N0YWdlX2luaXQo
-c3RydWN0IGt2bV9nc3RhZ2UgKmdzdGFnZSwgc3RydWN0IGt2bSAqCj4gICAgICAgICBnc3RhZ2Ut
-PnZtaWQgPSBSRUFEX09OQ0Uoa3ZtLT5hcmNoLnZtaWQudm1pZCk7Cj4gICAgICAgICBnc3RhZ2Ut
-PnBnZCA9IFJFQURfT05DRShrdm0tPmFyY2gucGdkKTsKPiAgICAgICAgIGdzdGFnZS0+cGdkX2xl
-dmVscyA9IGt2bS0+YXJjaC5wZ2RfbGV2ZWxzOwo+ICsgICAgICAgZ3N0YWdlLT5mbHVzaF90bGJz
-ID0gTlVMTDsKPiAgICAgICAgIGdzdGFnZS0+Zmx1c2hfdGxic19yYW5nZSA9IE5VTEw7Cj4gICAg
-ICAgICBnc3RhZ2UtPnlpZWxkID0gTlVMTDsKPiAgfQo+IGRpZmYgLS1naXQgYS9hcmNoL3Jpc2N2
-L2t2bS9nc3RhZ2UuYyBiL2FyY2gvcmlzY3Yva3ZtL2dzdGFnZS5jCj4gaW5kZXggYzk2NDFjZjVk
-NjJlLi44YWJhNDI2YTMyOTAgMTAwNjQ0Cj4gLS0tIGEvYXJjaC9yaXNjdi9rdm0vZ3N0YWdlLmMK
-PiArKysgYi9hcmNoL3Jpc2N2L2t2bS9nc3RhZ2UuYwo+IEBAIC01MDcsNyArNTA3LDcgQEAgYm9v
-bCBrdm1fcmlzY3ZfZ3N0YWdlX3VubWFwX3JhbmdlKHN0cnVjdCBrdm1fZ3N0YWdlICpnc3RhZ2Us
-Cj4gICAqIGt2bV9yaXNjdl9nc3RhZ2VfdW5tYXBfcmFuZ2UoKSBvbmx5IGNsZWFycyBsZWFmIFBU
-RXMgYW5kIGxlYXZlcyB0aGUKPiAgICogcGFnZSB0YWJsZXMgaW4gcGxhY2UsIHNvIGl0IGNhbm5v
-dCBiZSB1c2VkIHRvIHRlYXIgZG93biBhIEctc3RhZ2UuCj4gICAqLwo+IC1ib29sIGt2bV9yaXNj
-dl9nc3RhZ2VfdW5tYXBfYWxsKHN0cnVjdCBrdm1fZ3N0YWdlICpnc3RhZ2UpCj4gK2Jvb2wga3Zt
-X3Jpc2N2X2dzdGFnZV91bm1hcF9hbGwoc3RydWN0IGt2bV9nc3RhZ2UgKmdzdGFnZSwgYm9vbCBt
-YXlfYmxvY2spCj4gIHsKPiAgICAgICAgIHUzMiBsZXZlbCA9IGdzdGFnZS0+cGdkX2xldmVscyAt
-IDE7Cj4gICAgICAgICBwdGVfdCAqcGdkID0gKHB0ZV90ICopZ3N0YWdlLT5wZ2Q7Cj4gQEAgLTUx
-Nyw5ICs1MTcsMjMgQEAgYm9vbCBrdm1fcmlzY3ZfZ3N0YWdlX3VubWFwX2FsbChzdHJ1Y3Qga3Zt
-X2dzdGFnZSAqZ3N0YWdlKQo+ICAgICAgICAgaWYgKGdzdGFnZV9sZXZlbF90b19wYWdlX3NpemUo
-Z3N0YWdlLCBsZXZlbCwgJnBhZ2Vfc2l6ZSkpCj4gICAgICAgICAgICAgICAgIHJldHVybiBmYWxz
-ZTsKPgo+IC0gICAgICAgZm9yIChpID0gMDsgaSA8IGt2bV9yaXNjdl9nc3RhZ2VfcGdkX3NpemUg
-LyBzaXplb2YocHRlX3QpOyBpKyspCj4gKyAgICAgICBmb3IgKGkgPSAwOyBpIDwga3ZtX3Jpc2N2
-X2dzdGFnZV9wZ2Rfc2l6ZSAvIHNpemVvZihwdGVfdCk7IGkrKykgewo+ICAgICAgICAgICAgICAg
-ICBmbHVzaCB8PSBrdm1fcmlzY3ZfZ3N0YWdlX29wX3B0ZShnc3RhZ2UsIGkgKiBwYWdlX3NpemUs
-ICZwZ2RbaV0sCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIGxldmVsLCBHU1RBR0VfT1BfQ0xFQVIpOwo+ICsgICAgICAgICAgICAgICBpZiAoZ3N0YWdl
-LT5mbHVzaF90bGJzICYmIGdzdGFnZS0+eWllbGQgJiYgbWF5X2Jsb2NrICYmCj4gKyAgICAgICAg
-ICAgICAgICAgICAobmVlZF9yZXNjaGVkKCkgfHwgcndsb2NrX25lZWRicmVhaygmZ3N0YWdlLT5r
-dm0tPm1tdV9sb2NrKSkpIHsKPiArICAgICAgICAgICAgICAgICAgICAgICBpZiAoZmx1c2gpIHsK
-PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGdzdGFnZS0+Zmx1c2hfdGxicyhnc3Rh
-Z2UtPmt2bSk7Cj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBmbHVzaCA9IGZhbHNl
-Owo+ICsgICAgICAgICAgICAgICAgICAgICAgIH0KPiArICAgICAgICAgICAgICAgICAgICAgICBn
-c3RhZ2UtPnlpZWxkKGdzdGFnZS0+a3ZtKTsKPiArICAgICAgICAgICAgICAgfQo+ICsgICAgICAg
-fQo+ICsKPiArICAgICAgIGlmIChmbHVzaCAmJiBnc3RhZ2UtPmZsdXNoX3RsYnMpIHsKPiArICAg
-ICAgICAgICAgICAgZ3N0YWdlLT5mbHVzaF90bGJzKGdzdGFnZS0+a3ZtKTsKPiArICAgICAgICAg
-ICAgICAgZmx1c2ggPSBmYWxzZTsKPiArICAgICAgIH0KPgo+ICAgICAgICAgcmV0dXJuIGZsdXNo
-Owo+ICB9Cj4gZGlmZiAtLWdpdCBhL2FyY2gvcmlzY3Yva3ZtL21tdS5jIGIvYXJjaC9yaXNjdi9r
-dm0vbW11LmMKPiBpbmRleCAxZjg2ZjgwZGFjOWIuLmMyYTE1MTk3NDE2NiAxMDA2NDQKPiAtLS0g
-YS9hcmNoL3Jpc2N2L2t2bS9tbXUuYwo+ICsrKyBiL2FyY2gvcmlzY3Yva3ZtL21tdS5jCj4gQEAg
-LTgzMiwxMiArODMyLDEyIEBAIHZvaWQga3ZtX3Jpc2N2X21tdV9mcmVlX3BnZChzdHJ1Y3Qga3Zt
-ICprdm0pCj4gIHsKPiAgICAgICAgIHN0cnVjdCBrdm1fZ3N0YWdlIGdzdGFnZTsKPiAgICAgICAg
-IHZvaWQgKnBnZCA9IE5VTEw7Cj4gLSAgICAgICBib29sIGZsdXNoID0gZmFsc2U7Cj4KPiAgICAg
-ICAgIHdyaXRlX2xvY2soJmt2bS0+bW11X2xvY2spOwo+ICAgICAgICAgaWYgKGt2bS0+YXJjaC5w
-Z2QpIHsKPiAgICAgICAgICAgICAgICAga3ZtX3Jpc2N2X2dzdGFnZV9pbml0KCZnc3RhZ2UsIGt2
-bSk7Cj4gLSAgICAgICAgICAgICAgIGZsdXNoID0ga3ZtX3Jpc2N2X2dzdGFnZV91bm1hcF9hbGwo
-JmdzdGFnZSk7Cj4gKyAgICAgICAgICAgICAgIGdzdGFnZS5mbHVzaF90bGJzID0ga3ZtX2ZsdXNo
-X3JlbW90ZV90bGJzOwo+ICsgICAgICAgICAgICAgICBnc3RhZ2UueWllbGQgPSByaXNjdl9tbXVf
-cmVzY2hlZF9yd2xvY2tfd3JpdGU7Cj4gICAgICAgICAgICAgICAgIHBnZCA9IFJFQURfT05DRShr
-dm0tPmFyY2gucGdkKTsKPiAgICAgICAgICAgICAgICAgLyoKPiAgICAgICAgICAgICAgICAgICog
-S2VlcCBwZ2RfbGV2ZWxzIHVuY2hhbmdlZCBmb3IgbG9ja2xlc3Mgd2Fsa2VycyB0aGF0IGFscmVh
-ZHkKPiBAQCAtODQ1LDEyICs4NDUsMTAgQEAgdm9pZCBrdm1fcmlzY3ZfbW11X2ZyZWVfcGdkKHN0
-cnVjdCBrdm0gKmt2bSkKPiAgICAgICAgICAgICAgICAgICovCj4gICAgICAgICAgICAgICAgIFdS
-SVRFX09OQ0Uoa3ZtLT5hcmNoLnBnZCwgTlVMTCk7Cj4gICAgICAgICAgICAgICAgIGt2bS0+YXJj
-aC5wZ2RfcGh5cyA9IDA7Cj4gKyAgICAgICAgICAgICAgIGt2bV9yaXNjdl9nc3RhZ2VfdW5tYXBf
-YWxsKCZnc3RhZ2UsIHRydWUpOwo+ICAgICAgICAgfQo+ICAgICAgICAgd3JpdGVfdW5sb2NrKCZr
-dm0tPm1tdV9sb2NrKTsKPgo+IC0gICAgICAgaWYgKGZsdXNoKQo+IC0gICAgICAgICAgICAgICBr
-dm1fZmx1c2hfcmVtb3RlX3RsYnMoa3ZtKTsKPiAtCj4gICAgICAgICBpZiAocGdkKQo+ICAgICAg
-ICAgICAgICAgICBjYWxsX3JjdSgmdmlydF90b19wYWdlKHBnZCktPnJjdV9oZWFkLCBrdm1fcmlz
-Y3ZfbW11X2ZyZWVfcGdkX3JjdSk7Cj4gIH0KPiAtLQo+IDIuNDMuMAo+CgpfX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1yaXNjdiBtYWlsaW5nIGxp
-c3QKbGludXgtcmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFk
-Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
+DMAengine drivers commonly use a per-channel tasklet to invoke client
+callbacks. Add helpers that initialize, schedule, and kill a channel
+bottom half, with an initial tasklet-backed implementation that preserves
+the existing execution context.
+
+Convert virt-dma to the new API and remove its private tasklet. Update all
+drivers that directly kill or override that tasklet in the same change so
+no stale users remain. While touching the completion handler, avoid forming
+a result pointer from a NULL cyclic descriptor.
+
+This establishes a backend-independent API before changing how channel
+bottom halves are dispatched.
+
+Signed-off-by: Allen Pais <allen.lkml@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+---
+ drivers/dma/amlogic-dma.c                     |  4 +-
+ drivers/dma/at_hdmac.c                        |  2 +-
+ drivers/dma/bcm2835-dma.c                     |  2 +-
+ drivers/dma/dma-axi-dmac.c                    | 10 +++--
+ drivers/dma/dma-jz4780.c                      |  2 +-
+ drivers/dma/dmaengine.c                       | 42 +++++++++++++++++++
+ .../dma/dw-axi-dmac/dw-axi-dmac-platform.c    |  2 +-
+ drivers/dma/dw-edma/dw-edma-core.c            |  2 +-
+ drivers/dma/fsl-edma-common.c                 |  2 +-
+ drivers/dma/fsl-qdma.c                        |  2 +-
+ drivers/dma/hisi_dma.c                        |  2 +-
+ drivers/dma/hsu/hsu.c                         |  2 +-
+ drivers/dma/idma64.c                          |  4 +-
+ drivers/dma/img-mdc-dma.c                     |  2 +-
+ drivers/dma/imx-sdma.c                        |  4 +-
+ drivers/dma/k3dma.c                           |  2 +-
+ drivers/dma/loongson/loongson1-apb-dma.c      |  2 +-
+ drivers/dma/mediatek/mtk-cqdma.c              |  2 +-
+ drivers/dma/mediatek/mtk-hsdma.c              |  2 +-
+ drivers/dma/mediatek/mtk-uart-apdma.c         |  4 +-
+ drivers/dma/owl-dma.c                         |  2 +-
+ drivers/dma/pxa_dma.c                         |  2 +-
+ drivers/dma/qcom/bam_dma.c                    |  4 +-
+ drivers/dma/qcom/qcom_adm.c                   |  4 +-
+ drivers/dma/sa11x0-dma.c                      |  2 +-
+ drivers/dma/sf-pdma/sf-pdma.c                 |  2 +-
+ drivers/dma/sprd-dma.c                        |  2 +-
+ drivers/dma/st_fdma.c                         |  2 +-
+ drivers/dma/sun6i-dma.c                       |  2 +-
+ drivers/dma/tegra186-gpc-dma.c                |  2 +-
+ drivers/dma/tegra210-adma.c                   |  2 +-
+ drivers/dma/ti/edma.c                         |  2 +-
+ drivers/dma/ti/k3-udma.c                      | 12 +++---
+ drivers/dma/ti/omap-dma.c                     |  2 +-
+ drivers/dma/virt-dma.c                        | 12 +++---
+ drivers/dma/virt-dma.h                        |  7 ++--
+ include/linux/dmaengine.h                     | 28 +++++++++++++
+ 37 files changed, 128 insertions(+), 57 deletions(-)
+
+diff --git a/drivers/dma/amlogic-dma.c b/drivers/dma/amlogic-dma.c
+index 684121d13fcab..4a14b2f777c64 100644
+--- a/drivers/dma/amlogic-dma.c
++++ b/drivers/dma/amlogic-dma.c
+@@ -707,10 +707,10 @@ static void aml_dma_remove(struct platform_device *pdev)
+ 	for (i = 0; i < MAX_CHAN_ID; i++) {
+ 		aml_chan = aml_dma->aml_rch[i];
+ 		if (aml_chan)
+-			tasklet_kill(&aml_chan->vchan.task);
++			dmaengine_kill_bh(&aml_chan->vchan.chan);
+ 		aml_chan = aml_dma->aml_wch[i];
+ 		if (aml_chan)
+-			tasklet_kill(&aml_chan->vchan.task);
++			dmaengine_kill_bh(&aml_chan->vchan.chan);
+ 	}
+ 	destroy_workqueue(aml_dma->free_wq);
+ }
+diff --git a/drivers/dma/at_hdmac.c b/drivers/dma/at_hdmac.c
+index 3fedc907db638..7cfc6b8d08529 100644
+--- a/drivers/dma/at_hdmac.c
++++ b/drivers/dma/at_hdmac.c
+@@ -1944,7 +1944,7 @@ static void at_dma_cleanup_channels(struct at_dma *atdma)
+ 			device_node) {
+ 		/* Disable interrupts */
+ 		atc_disable_chan_irq(atdma, i++);
+-		tasklet_kill(&to_at_dma_chan(chan)->vc.task);
++		dmaengine_kill_bh(chan);
+ 		list_del(&chan->device_node);
+ 	}
+ }
+diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
+index 06d830d368822..c8add249dbfbb 100644
+--- a/drivers/dma/bcm2835-dma.c
++++ b/drivers/dma/bcm2835-dma.c
+@@ -829,7 +829,7 @@ static void bcm2835_dma_free(struct bcm2835_dmadev *od)
+ 	list_for_each_entry_safe(c, next, &od->ddev.channels,
+ 				 vc.chan.device_node) {
+ 		list_del(&c->vc.chan.device_node);
+-		tasklet_kill(&c->vc.task);
++		dmaengine_kill_bh(&c->vc.chan);
+ 	}
+ 
+ 	dma_unmap_page_attrs(od->ddev.dev, od->zero_page, PAGE_SIZE,
+diff --git a/drivers/dma/dma-axi-dmac.c b/drivers/dma/dma-axi-dmac.c
+index d47ff27e1408f..d245d04c3a27d 100644
+--- a/drivers/dma/dma-axi-dmac.c
++++ b/drivers/dma/dma-axi-dmac.c
+@@ -1195,9 +1195,11 @@ static int axi_dmac_detect_caps(struct axi_dmac *dmac, unsigned int version)
+ 	return 0;
+ }
+ 
+-static void axi_dmac_tasklet_kill(void *task)
++static void axi_dmac_kill_bh(void *data)
+ {
+-	tasklet_kill(task);
++	struct dma_chan *chan = data;
++
++	dmaengine_kill_bh(chan);
+ }
+ 
+ static void axi_dmac_free_dma_controller(void *of_node)
+@@ -1302,8 +1304,8 @@ static int axi_dmac_probe(struct platform_device *pdev)
+ 	 * Put the action in here so it get's done before unregistering the DMA
+ 	 * device.
+ 	 */
+-	ret = devm_add_action_or_reset(&pdev->dev, axi_dmac_tasklet_kill,
+-				       &dmac->chan.vchan.task);
++	ret = devm_add_action_or_reset(&pdev->dev, axi_dmac_kill_bh,
++				       &dmac->chan.vchan.chan);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/drivers/dma/dma-jz4780.c b/drivers/dma/dma-jz4780.c
+index ac2094e65ecf3..8e7b9f33c2fb4 100644
+--- a/drivers/dma/dma-jz4780.c
++++ b/drivers/dma/dma-jz4780.c
+@@ -1019,7 +1019,7 @@ static void jz4780_dma_remove(struct platform_device *pdev)
+ 	free_irq(jzdma->irq, jzdma);
+ 
+ 	for (i = 0; i < jzdma->soc_data->nb_channels; i++)
+-		tasklet_kill(&jzdma->chan[i].vchan.task);
++		dmaengine_kill_bh(&jzdma->chan[i].vchan.chan);
+ }
+ 
+ static const struct jz4780_dma_soc_data jz4740_dma_soc_data = {
+diff --git a/drivers/dma/dmaengine.c b/drivers/dma/dmaengine.c
+index 7eb8d53b48638..cbc1c9192e282 100644
+--- a/drivers/dma/dmaengine.c
++++ b/drivers/dma/dmaengine.c
+@@ -1466,6 +1466,48 @@ static void dmaengine_destroy_unmap_pool(void)
+ 	}
+ }
+ 
++static void dma_chan_bh_entry(struct tasklet_struct *tasklet)
++{
++	struct dma_chan *chan = from_tasklet(chan, tasklet, bh_tasklet);
++	dmaengine_bh_work_fn fn = READ_ONCE(chan->bh_work_fn);
++
++	if (fn)
++		fn(chan);
++}
++
++void dmaengine_init_bh(struct dma_chan *chan, dmaengine_bh_work_fn fn)
++{
++	if (WARN_ON(!fn))
++		return;
++
++	if (WARN_ON(chan->bh_work_initialized))
++		return;
++
++	chan->bh_work_fn = fn;
++	tasklet_setup(&chan->bh_tasklet, dma_chan_bh_entry);
++	chan->bh_work_initialized = true;
++}
++EXPORT_SYMBOL_GPL(dmaengine_init_bh);
++
++bool dmaengine_schedule_bh(struct dma_chan *chan)
++{
++	if (WARN_ON(!chan->bh_work_initialized))
++		return false;
++
++	tasklet_schedule(&chan->bh_tasklet);
++	return true;
++}
++EXPORT_SYMBOL_GPL(dmaengine_schedule_bh);
++
++void dmaengine_kill_bh(struct dma_chan *chan)
++{
++	if (!chan->bh_work_initialized)
++		return;
++
++	tasklet_kill(&chan->bh_tasklet);
++}
++EXPORT_SYMBOL_GPL(dmaengine_kill_bh);
++
+ static int __init dmaengine_init_unmap_pool(void)
+ {
+ 	int i;
+diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+index 7520c78f55ccf..2b0561d021505 100644
+--- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
++++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+@@ -1658,7 +1658,7 @@ static void dw_remove(struct platform_device *pdev)
+ 	list_for_each_entry_safe(chan, _chan, &dw->dma.channels,
+ 				 vc.chan.device_node) {
+ 		list_del(&chan->vc.chan.device_node);
+-		tasklet_kill(&chan->vc.task);
++		dmaengine_kill_bh(&chan->vc.chan);
+ 	}
+ }
+ 
+diff --git a/drivers/dma/dw-edma/dw-edma-core.c b/drivers/dma/dw-edma/dw-edma-core.c
+index b08bb31657c9e..25569755dbfc2 100644
+--- a/drivers/dma/dw-edma/dw-edma-core.c
++++ b/drivers/dma/dw-edma/dw-edma-core.c
+@@ -1505,7 +1505,7 @@ int dw_edma_remove(struct dw_edma_chip *chip)
+ 	dma_async_device_unregister(&dw->dma);
+ 	list_for_each_entry_safe(chan, _chan, &dw->dma.channels,
+ 				 vc.chan.device_node) {
+-		tasklet_kill(&chan->vc.task);
++		dmaengine_kill_bh(&chan->vc.chan);
+ 		list_del(&chan->vc.chan.device_node);
+ 	}
+ 
+diff --git a/drivers/dma/fsl-edma-common.c b/drivers/dma/fsl-edma-common.c
+index 513b0f4e5be21..85cc8791659d1 100644
+--- a/drivers/dma/fsl-edma-common.c
++++ b/drivers/dma/fsl-edma-common.c
+@@ -1158,7 +1158,7 @@ void fsl_edma_cleanup_vchan(struct dma_device *dmadev)
+ 	list_for_each_entry_safe(chan, _chan,
+ 				&dmadev->channels, vchan.chan.device_node) {
+ 		list_del(&chan->vchan.chan.device_node);
+-		tasklet_kill(&chan->vchan.task);
++		dmaengine_kill_bh(&chan->vchan.chan);
+ 	}
+ }
+ 
+diff --git a/drivers/dma/fsl-qdma.c b/drivers/dma/fsl-qdma.c
+index df843fad0ece5..b0ace8bad4987 100644
+--- a/drivers/dma/fsl-qdma.c
++++ b/drivers/dma/fsl-qdma.c
+@@ -1255,7 +1255,7 @@ static void fsl_qdma_cleanup_vchan(struct dma_device *dmadev)
+ 	list_for_each_entry_safe(chan, _chan,
+ 				 &dmadev->channels, vchan.chan.device_node) {
+ 		list_del(&chan->vchan.chan.device_node);
+-		tasklet_kill(&chan->vchan.task);
++		dmaengine_kill_bh(&chan->vchan.chan);
+ 	}
+ }
+ 
+diff --git a/drivers/dma/hisi_dma.c b/drivers/dma/hisi_dma.c
+index c751a2e49e6dc..5056225ac5f78 100644
+--- a/drivers/dma/hisi_dma.c
++++ b/drivers/dma/hisi_dma.c
+@@ -720,7 +720,7 @@ static void hisi_dma_disable_qps(struct hisi_dma_dev *hdma_dev)
+ 
+ 	for (i = 0; i < hdma_dev->chan_num; i++) {
+ 		hisi_dma_disable_qp(hdma_dev, i);
+-		tasklet_kill(&hdma_dev->chan[i].vc.task);
++		dmaengine_kill_bh(&hdma_dev->chan[i].vc.chan);
+ 	}
+ }
+ 
+diff --git a/drivers/dma/hsu/hsu.c b/drivers/dma/hsu/hsu.c
+index f62d60d7bc6b7..315d0ebecd57f 100644
+--- a/drivers/dma/hsu/hsu.c
++++ b/drivers/dma/hsu/hsu.c
+@@ -500,7 +500,7 @@ int hsu_dma_remove(struct hsu_dma_chip *chip)
+ 	for (i = 0; i < hsu->nr_channels; i++) {
+ 		struct hsu_dma_chan *hsuc = &hsu->chan[i];
+ 
+-		tasklet_kill(&hsuc->vchan.task);
++		dmaengine_kill_bh(&hsuc->vchan.chan);
+ 	}
+ 
+ 	return 0;
+diff --git a/drivers/dma/idma64.c b/drivers/dma/idma64.c
+index 657629b100fa9..2be664a87a536 100644
+--- a/drivers/dma/idma64.c
++++ b/drivers/dma/idma64.c
+@@ -611,14 +611,14 @@ static void idma64_remove(struct idma64_chip *chip)
+ 
+ 	/*
+ 	 * Explicitly call devm_request_irq() to avoid the side effects with
+-	 * the scheduled tasklets.
++	 * scheduled BH work.
+ 	 */
+ 	devm_free_irq(chip->dev, chip->irq, idma64);
+ 
+ 	for (i = 0; i < idma64->dma.chancnt; i++) {
+ 		struct idma64_chan *idma64c = &idma64->chan[i];
+ 
+-		tasklet_kill(&idma64c->vchan.task);
++		dmaengine_kill_bh(&idma64c->vchan.chan);
+ 	}
+ }
+ 
+diff --git a/drivers/dma/img-mdc-dma.c b/drivers/dma/img-mdc-dma.c
+index a3192d49b6c86..e9a1b360dc793 100644
+--- a/drivers/dma/img-mdc-dma.c
++++ b/drivers/dma/img-mdc-dma.c
+@@ -1031,7 +1031,7 @@ static void mdc_dma_remove(struct platform_device *pdev)
+ 
+ 		devm_free_irq(&pdev->dev, mchan->irq, mchan);
+ 
+-		tasklet_kill(&mchan->vc.task);
++		dmaengine_kill_bh(&mchan->vc.chan);
+ 	}
+ 
+ 	pm_runtime_disable(&pdev->dev);
+diff --git a/drivers/dma/imx-sdma.c b/drivers/dma/imx-sdma.c
+index b8a91a0343b58..50afd71c3e20d 100644
+--- a/drivers/dma/imx-sdma.c
++++ b/drivers/dma/imx-sdma.c
+@@ -2390,11 +2390,11 @@ static void sdma_remove(struct platform_device *pdev)
+ 	int i;
+ 
+ 	devm_free_irq(&pdev->dev, sdma->irq, sdma);
+-	/* Kill the tasklet */
++	/* Kill the channel BH */
+ 	for (i = 0; i < MAX_DMA_CHANNELS; i++) {
+ 		struct sdma_channel *sdmac = &sdma->channel[i];
+ 
+-		tasklet_kill(&sdmac->vc.task);
++		dmaengine_kill_bh(&sdmac->vc.chan);
+ 		sdma_free_chan_resources(&sdmac->vc.chan);
+ 	}
+ 
+diff --git a/drivers/dma/k3dma.c b/drivers/dma/k3dma.c
+index e84f197fea76f..3d73b391e42e2 100644
+--- a/drivers/dma/k3dma.c
++++ b/drivers/dma/k3dma.c
+@@ -976,7 +976,7 @@ static void k3_dma_remove(struct platform_device *op)
+ 
+ 	list_for_each_entry_safe(c, cn, &d->slave.channels, vc.chan.device_node) {
+ 		list_del(&c->vc.chan.device_node);
+-		tasklet_kill(&c->vc.task);
++		dmaengine_kill_bh(&c->vc.chan);
+ 	}
+ 	tasklet_kill(&d->task);
+ 	clk_disable_unprepare(d->clk);
+diff --git a/drivers/dma/loongson/loongson1-apb-dma.c b/drivers/dma/loongson/loongson1-apb-dma.c
+index e62ab26c83275..091344e6b8e0b 100644
+--- a/drivers/dma/loongson/loongson1-apb-dma.c
++++ b/drivers/dma/loongson/loongson1-apb-dma.c
+@@ -552,7 +552,7 @@ static void ls1x_dma_chan_remove(struct ls1x_dma *dma)
+ 
+ 		if (chan->vc.chan.device == &dma->ddev) {
+ 			list_del(&chan->vc.chan.device_node);
+-			tasklet_kill(&chan->vc.task);
++			dmaengine_kill_bh(&chan->vc.chan);
+ 		}
+ 	}
+ }
+diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
+index 80791e30aec24..7b44d3358cdad 100644
+--- a/drivers/dma/mediatek/mtk-cqdma.c
++++ b/drivers/dma/mediatek/mtk-cqdma.c
+@@ -895,7 +895,7 @@ static void mtk_cqdma_remove(struct platform_device *pdev)
+ 		vc = &cqdma->vc[i];
+ 
+ 		list_del(&vc->vc.chan.device_node);
+-		tasklet_kill(&vc->vc.task);
++		dmaengine_kill_bh(&vc->vc.chan);
+ 	}
+ 
+ 	/* disable interrupt */
+diff --git a/drivers/dma/mediatek/mtk-hsdma.c b/drivers/dma/mediatek/mtk-hsdma.c
+index 27cb370106c77..c85efc513f3d4 100644
+--- a/drivers/dma/mediatek/mtk-hsdma.c
++++ b/drivers/dma/mediatek/mtk-hsdma.c
+@@ -1032,7 +1032,7 @@ static void mtk_hsdma_remove(struct platform_device *pdev)
+ 		vc = &hsdma->vc[i];
+ 
+ 		list_del(&vc->vc.chan.device_node);
+-		tasklet_kill(&vc->vc.task);
++		dmaengine_kill_bh(&vc->vc.chan);
+ 	}
+ 
+ 	/* Disable DMA interrupt */
+diff --git a/drivers/dma/mediatek/mtk-uart-apdma.c b/drivers/dma/mediatek/mtk-uart-apdma.c
+index f74e9a3285887..7b34e6367e4d2 100644
+--- a/drivers/dma/mediatek/mtk-uart-apdma.c
++++ b/drivers/dma/mediatek/mtk-uart-apdma.c
+@@ -312,7 +312,7 @@ static void mtk_uart_apdma_free_chan_resources(struct dma_chan *chan)
+ 
+ 	free_irq(c->irq, chan);
+ 
+-	tasklet_kill(&c->vc.task);
++	dmaengine_kill_bh(&c->vc.chan);
+ 
+ 	vchan_free_chan_resources(&c->vc);
+ 
+@@ -463,7 +463,7 @@ static void mtk_uart_apdma_free(struct mtk_uart_apdmadev *mtkd)
+ 			struct mtk_chan, vc.chan.device_node);
+ 
+ 		list_del(&c->vc.chan.device_node);
+-		tasklet_kill(&c->vc.task);
++		dmaengine_kill_bh(&c->vc.chan);
+ 	}
+ }
+ 
+diff --git a/drivers/dma/owl-dma.c b/drivers/dma/owl-dma.c
+index 9dc88d804a2e4..e66308efa9c17 100644
+--- a/drivers/dma/owl-dma.c
++++ b/drivers/dma/owl-dma.c
+@@ -1050,7 +1050,7 @@ static inline void owl_dma_free(struct owl_dma *od)
+ 	list_for_each_entry_safe(vchan,
+ 				 next, &od->dma.channels, vc.chan.device_node) {
+ 		list_del(&vchan->vc.chan.device_node);
+-		tasklet_kill(&vchan->vc.task);
++		dmaengine_kill_bh(&vchan->vc.chan);
+ 	}
+ }
+ 
+diff --git a/drivers/dma/pxa_dma.c b/drivers/dma/pxa_dma.c
+index 4f0d1d531f010..8f4527be76d1c 100644
+--- a/drivers/dma/pxa_dma.c
++++ b/drivers/dma/pxa_dma.c
+@@ -1216,7 +1216,7 @@ static void pxad_free_channels(struct dma_device *dmadev)
+ 	list_for_each_entry_safe(c, cn, &dmadev->channels,
+ 				 vc.chan.device_node) {
+ 		list_del(&c->vc.chan.device_node);
+-		tasklet_kill(&c->vc.task);
++		dmaengine_kill_bh(&c->vc.chan);
+ 	}
+ }
+ 
+diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+index f67a93a37d48c..f2740b5faf320 100644
+--- a/drivers/dma/qcom/bam_dma.c
++++ b/drivers/dma/qcom/bam_dma.c
+@@ -1389,7 +1389,7 @@ static int bam_dma_probe(struct platform_device *pdev)
+ 	free_irq(bdev->irq, bdev);
+ err_bam_channel_exit:
+ 	for (i = 0; i < bdev->num_channels; i++)
+-		tasklet_kill(&bdev->channels[i].vc.task);
++		dmaengine_kill_bh(&bdev->channels[i].vc.chan);
+ err_tasklet_kill:
+ 	tasklet_kill(&bdev->task);
+ err_disable_clk:
+@@ -1416,7 +1416,7 @@ static void bam_dma_remove(struct platform_device *pdev)
+ 
+ 	for (i = 0; i < bdev->num_channels; i++) {
+ 		bam_dma_terminate_all(&bdev->channels[i].vc.chan);
+-		tasklet_kill(&bdev->channels[i].vc.task);
++		dmaengine_kill_bh(&bdev->channels[i].vc.chan);
+ 
+ 		if (!bdev->channels[i].fifo_virt)
+ 			continue;
+diff --git a/drivers/dma/qcom/qcom_adm.c b/drivers/dma/qcom/qcom_adm.c
+index 07fbe32d31fa4..13f5ca8ff8084 100644
+--- a/drivers/dma/qcom/qcom_adm.c
++++ b/drivers/dma/qcom/qcom_adm.c
+@@ -918,8 +918,8 @@ static void adm_dma_remove(struct platform_device *pdev)
+ 		/* mask IRQs for this channel/EE pair */
+ 		writel(0, adev->regs + ADM_CH_RSLT_CONF(achan->id, adev->ee));
+ 
+-		tasklet_kill(&adev->channels[i].vc.task);
+-		adm_terminate_all(&adev->channels[i].vc.chan);
++		dmaengine_kill_bh(&achan->vc.chan);
++		adm_terminate_all(&achan->vc.chan);
+ 	}
+ 
+ 	devm_free_irq(adev->dev, adev->irq, adev);
+diff --git a/drivers/dma/sa11x0-dma.c b/drivers/dma/sa11x0-dma.c
+index a6fa431530e3d..e14566fa2d74f 100644
+--- a/drivers/dma/sa11x0-dma.c
++++ b/drivers/dma/sa11x0-dma.c
+@@ -891,7 +891,7 @@ static void sa11x0_dma_free_channels(struct dma_device *dmadev)
+ 
+ 	list_for_each_entry_safe(c, cn, &dmadev->channels, vc.chan.device_node) {
+ 		list_del(&c->vc.chan.device_node);
+-		tasklet_kill(&c->vc.task);
++		dmaengine_kill_bh(&c->vc.chan);
+ 		kfree(c);
+ 	}
+ }
+diff --git a/drivers/dma/sf-pdma/sf-pdma.c b/drivers/dma/sf-pdma/sf-pdma.c
+index 6f79cc28703e6..a08ca355dadb2 100644
+--- a/drivers/dma/sf-pdma/sf-pdma.c
++++ b/drivers/dma/sf-pdma/sf-pdma.c
+@@ -602,7 +602,7 @@ static void sf_pdma_remove(struct platform_device *pdev)
+ 		devm_free_irq(&pdev->dev, ch->txirq, ch);
+ 		devm_free_irq(&pdev->dev, ch->errirq, ch);
+ 		list_del(&ch->vchan.chan.device_node);
+-		tasklet_kill(&ch->vchan.task);
++		dmaengine_kill_bh(&ch->vchan.chan);
+ 		tasklet_kill(&ch->done_tasklet);
+ 		tasklet_kill(&ch->err_tasklet);
+ 	}
+diff --git a/drivers/dma/sprd-dma.c b/drivers/dma/sprd-dma.c
+index 60b3067a00994..f2984aa392b2a 100644
+--- a/drivers/dma/sprd-dma.c
++++ b/drivers/dma/sprd-dma.c
+@@ -1233,7 +1233,7 @@ static void sprd_dma_remove(struct platform_device *pdev)
+ 	list_for_each_entry_safe(c, cn, &sdev->dma_dev.channels,
+ 				 vc.chan.device_node) {
+ 		list_del(&c->vc.chan.device_node);
+-		tasklet_kill(&c->vc.task);
++		dmaengine_kill_bh(&c->vc.chan);
+ 	}
+ 
+ 	of_dma_controller_free(pdev->dev.of_node);
+diff --git a/drivers/dma/st_fdma.c b/drivers/dma/st_fdma.c
+index 35dbff5f9f1ab..a29c18a14ca50 100644
+--- a/drivers/dma/st_fdma.c
++++ b/drivers/dma/st_fdma.c
+@@ -733,7 +733,7 @@ static void st_fdma_free(struct st_fdma_dev *fdev)
+ 	for (i = 0; i < fdev->nr_channels; i++) {
+ 		fchan = &fdev->chans[i];
+ 		list_del(&fchan->vchan.chan.device_node);
+-		tasklet_kill(&fchan->vchan.task);
++		dmaengine_kill_bh(&fchan->vchan.chan);
+ 	}
+ }
+ 
+diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
+index cf06cd9bb385e..708a3c63176df 100644
+--- a/drivers/dma/sun6i-dma.c
++++ b/drivers/dma/sun6i-dma.c
+@@ -1136,7 +1136,7 @@ static inline void sun6i_dma_free(struct sun6i_dma_dev *sdev)
+ 		struct sun6i_vchan *vchan = &sdev->vchans[i];
+ 
+ 		list_del(&vchan->vc.chan.device_node);
+-		tasklet_kill(&vchan->vc.task);
++		dmaengine_kill_bh(&vchan->vc.chan);
+ 	}
+ }
+ 
+diff --git a/drivers/dma/tegra186-gpc-dma.c b/drivers/dma/tegra186-gpc-dma.c
+index e76c58f213d84..79c0c2e682048 100644
+--- a/drivers/dma/tegra186-gpc-dma.c
++++ b/drivers/dma/tegra186-gpc-dma.c
+@@ -1284,7 +1284,7 @@ static void tegra_dma_free_chan_resources(struct dma_chan *dc)
+ 	tegra_dma_terminate_all(dc);
+ 	synchronize_irq(tdc->irq);
+ 
+-	tasklet_kill(&tdc->vc.task);
++	dmaengine_kill_bh(&tdc->vc.chan);
+ 	tdc->config_init = false;
+ 	tdc->slave_id = -1;
+ 	tdc->sid_dir = DMA_TRANS_NONE;
+diff --git a/drivers/dma/tegra210-adma.c b/drivers/dma/tegra210-adma.c
+index 21a381d022cfb..c917af3bfc2ab 100644
+--- a/drivers/dma/tegra210-adma.c
++++ b/drivers/dma/tegra210-adma.c
+@@ -811,7 +811,7 @@ static void tegra_adma_free_chan_resources(struct dma_chan *dc)
+ 
+ 	tegra_adma_terminate_all(dc);
+ 	vchan_free_chan_resources(&tdc->vc);
+-	tasklet_kill(&tdc->vc.task);
++	dmaengine_kill_bh(&tdc->vc.chan);
+ 	free_irq(tdc->irq, tdc);
+ 	pm_runtime_put(tdc2dev(tdc));
+ 
+diff --git a/drivers/dma/ti/edma.c b/drivers/dma/ti/edma.c
+index 5254ce7b85146..8808cad94aa6e 100644
+--- a/drivers/dma/ti/edma.c
++++ b/drivers/dma/ti/edma.c
+@@ -2560,7 +2560,7 @@ static void edma_cleanupp_vchan(struct dma_device *dmadev)
+ 	list_for_each_entry_safe(echan, _echan,
+ 			&dmadev->channels, vchan.chan.device_node) {
+ 		list_del(&echan->vchan.chan.device_node);
+-		tasklet_kill(&echan->vchan.task);
++		dmaengine_kill_bh(&echan->vchan.chan);
+ 	}
+ }
+ 
+diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
+index 78a67cb9d6e00..14cf34dbe279c 100644
+--- a/drivers/dma/ti/k3-udma.c
++++ b/drivers/dma/ti/k3-udma.c
+@@ -4042,12 +4042,12 @@ static void udma_desc_pre_callback(struct virt_dma_chan *vc,
+ }
+ 
+ /*
+- * This tasklet handles the completion of a DMA descriptor by
++ * This BH handles the completion of a DMA descriptor by
+  * calling its callback and freeing it.
+  */
+-static void udma_vchan_complete(struct tasklet_struct *t)
++static void udma_vchan_complete(struct dma_chan *chan)
+ {
+-	struct virt_dma_chan *vc = from_tasklet(vc, t, task);
++	struct virt_dma_chan *vc = to_virt_chan(chan);
+ 	struct virt_dma_desc *vd, *_vd;
+ 	struct dmaengine_desc_callback cb;
+ 	LIST_HEAD(head);
+@@ -4112,7 +4112,7 @@ static void udma_free_chan_resources(struct dma_chan *chan)
+ 	}
+ 
+ 	vchan_free_chan_resources(&uc->vc);
+-	tasklet_kill(&uc->vc.task);
++	dmaengine_kill_bh(&uc->vc.chan);
+ 
+ 	bcdma_free_bchan_resources(uc);
+ 	udma_free_tx_resources(uc);
+@@ -5627,8 +5627,8 @@ static int udma_probe(struct platform_device *pdev)
+ 		if (!uc->name)
+ 			return -ENOMEM;
+ 		vchan_init(&uc->vc, &ud->ddev);
+-		/* Use custom vchan completion handling */
+-		tasklet_setup(&uc->vc.task, udma_vchan_complete);
++		/* Override the default vchan completion handler */
++		uc->vc.chan.bh_work_fn = udma_vchan_complete;
+ 		init_completion(&uc->teardown_completed);
+ 		INIT_DELAYED_WORK(&uc->tx_drain.work, udma_check_tx_completion);
+ 	}
+diff --git a/drivers/dma/ti/omap-dma.c b/drivers/dma/ti/omap-dma.c
+index 55ece7fd0d99a..899c5eeeac88a 100644
+--- a/drivers/dma/ti/omap-dma.c
++++ b/drivers/dma/ti/omap-dma.c
+@@ -1521,7 +1521,7 @@ static void omap_dma_free(struct omap_dmadev *od)
+ 			struct omap_chan, vc.chan.device_node);
+ 
+ 		list_del(&c->vc.chan.device_node);
+-		tasklet_kill(&c->vc.task);
++		dmaengine_kill_bh(&c->vc.chan);
+ 		kfree(c);
+ 	}
+ }
+diff --git a/drivers/dma/virt-dma.c b/drivers/dma/virt-dma.c
+index 7961172a780dd..d407af6cc1daa 100644
+--- a/drivers/dma/virt-dma.c
++++ b/drivers/dma/virt-dma.c
+@@ -77,12 +77,12 @@ struct virt_dma_desc *vchan_find_desc(struct virt_dma_chan *vc,
+ EXPORT_SYMBOL_GPL(vchan_find_desc);
+ 
+ /*
+- * This tasklet handles the completion of a DMA descriptor by
+- * calling its callback and freeing it.
++ * This bottom-half handler completes a DMA descriptor by invoking its
++ * callback and freeing it.
+  */
+-static void vchan_complete(struct tasklet_struct *t)
++static void vchan_complete(struct dma_chan *chan)
+ {
+-	struct virt_dma_chan *vc = from_tasklet(vc, t, task);
++	struct virt_dma_chan *vc = to_virt_chan(chan);
+ 	struct virt_dma_desc *vd, *_vd;
+ 	struct dmaengine_desc_callback cb;
+ 	LIST_HEAD(head);
+@@ -98,7 +98,7 @@ static void vchan_complete(struct tasklet_struct *t)
+ 	}
+ 	spin_unlock_irq(&vc->lock);
+ 
+-	dmaengine_desc_callback_invoke(&cb, &vd->tx_result);
++	dmaengine_desc_callback_invoke(&cb, vd ? &vd->tx_result : NULL);
+ 
+ 	list_for_each_entry_safe(vd, _vd, &head, node) {
+ 		dmaengine_desc_get_callback(&vd->tx, &cb);
+@@ -131,7 +131,7 @@ void vchan_init(struct virt_dma_chan *vc, struct dma_device *dmadev)
+ 	INIT_LIST_HEAD(&vc->desc_completed);
+ 	INIT_LIST_HEAD(&vc->desc_terminated);
+ 
+-	tasklet_setup(&vc->task, vchan_complete);
++	dmaengine_init_bh(&vc->chan, vchan_complete);
+ 
+ 	vc->chan.device = dmadev;
+ 	list_add_tail(&vc->chan.device_node, &dmadev->channels);
+diff --git a/drivers/dma/virt-dma.h b/drivers/dma/virt-dma.h
+index abf2ae737c30c..8e7c0ca8623a6 100644
+--- a/drivers/dma/virt-dma.h
++++ b/drivers/dma/virt-dma.h
+@@ -21,7 +21,6 @@ struct virt_dma_desc {
+ 
+ struct virt_dma_chan {
+ 	struct dma_chan	chan;
+-	struct tasklet_struct task;
+ 	void (*desc_free)(struct virt_dma_desc *);
+ 
+ 	spinlock_t lock;
+@@ -111,7 +110,7 @@ static inline void vchan_cookie_complete(struct virt_dma_desc *vd)
+ 		 vd, cookie);
+ 	list_add_tail(&vd->node, &vc->desc_completed);
+ 
+-	tasklet_schedule(&vc->task);
++	dmaengine_schedule_bh(&vc->chan);
+ }
+ 
+ /**
+@@ -142,7 +141,7 @@ static inline void vchan_cyclic_callback(struct virt_dma_desc *vd)
+ 	struct virt_dma_chan *vc = to_virt_chan(vd->tx.chan);
+ 
+ 	vc->cyclic = vd;
+-	tasklet_schedule(&vc->task);
++	dmaengine_schedule_bh(&vc->chan);
+ }
+ 
+ /**
+@@ -239,7 +238,7 @@ static inline void vchan_synchronize(struct virt_dma_chan *vc)
+ 	LIST_HEAD(head);
+ 	unsigned long flags;
+ 
+-	tasklet_kill(&vc->task);
++	dmaengine_kill_bh(&vc->chan);
+ 
+ 	spin_lock_irqsave(&vc->lock, flags);
+ 
+diff --git a/include/linux/dmaengine.h b/include/linux/dmaengine.h
+index 805668fbe4376..b0d69e3083d6f 100644
+--- a/include/linux/dmaengine.h
++++ b/include/linux/dmaengine.h
+@@ -12,6 +12,7 @@
+ #include <linux/scatterlist.h>
+ #include <linux/bitmap.h>
+ #include <linux/types.h>
++#include <linux/interrupt.h>
+ #include <asm/page.h>
+ 
+ /**
+@@ -295,6 +296,10 @@ enum dma_desc_metadata_mode {
+ 	DESC_METADATA_ENGINE = BIT(1),
+ };
+ 
++struct dma_chan;
++
++typedef void (*dmaengine_bh_work_fn)(struct dma_chan *chan);
++
+ /**
+  * struct dma_chan_percpu - the per-CPU part of struct dma_chan
+  * @memcpy_count: transaction counter
+@@ -337,6 +342,9 @@ struct dma_router {
+  * @router: pointer to the DMA router structure
+  * @route_data: channel specific data for the router
+  * @private: private data for certain client-channel associations
++ * @bh_tasklet: bottom-half tasklet stored per-channel
++ * @bh_work_fn: callback executed when @bh_tasklet runs
++ * @bh_work_initialized: indicates whether @bh_tasklet has been initialized
+  */
+ struct dma_chan {
+ 	struct dma_device *device;
+@@ -375,6 +383,9 @@ struct dma_chan {
+ 	void *route_data;
+ 
+ 	void *private;
++	struct tasklet_struct bh_tasklet;
++	dmaengine_bh_work_fn bh_work_fn;
++	bool bh_work_initialized;
+ };
+ 
+ #define DMA_CHAN_ID_STATIC	BIT(30)
+@@ -1970,6 +1981,9 @@ struct dma_chan *devm_dma_request_chan(struct device *dev, const char *name);
+ 
+ void dma_release_channel(struct dma_chan *chan);
+ int dma_get_slave_caps(struct dma_chan *chan, struct dma_slave_caps *caps);
++void dmaengine_init_bh(struct dma_chan *chan, dmaengine_bh_work_fn fn);
++bool dmaengine_schedule_bh(struct dma_chan *chan);
++void dmaengine_kill_bh(struct dma_chan *chan);
+ #else
+ static inline struct dma_chan *dma_find_channel(enum dma_transaction_type tx_type)
+ {
+@@ -2017,6 +2031,20 @@ static inline int dma_get_slave_caps(struct dma_chan *chan,
+ {
+ 	return -ENXIO;
+ }
++
++static inline void dmaengine_init_bh(struct dma_chan *chan,
++				     dmaengine_bh_work_fn fn)
++{
++}
++
++static inline bool dmaengine_schedule_bh(struct dma_chan *chan)
++{
++	return false;
++}
++
++static inline void dmaengine_kill_bh(struct dma_chan *chan)
++{
++}
+ #endif
+ 
+ static inline int dmaengine_desc_set_reuse(struct dma_async_tx_descriptor *tx)
+-- 
+2.43.0
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
