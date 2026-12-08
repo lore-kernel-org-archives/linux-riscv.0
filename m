@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72461606A695
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:33:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8787606A689
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 08:33:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jjnuo4fT;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=llRSWH4M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aLiT7uqa;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=iV1RhUxT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,45 +14,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5RtDbQYWw8QXuxFOdWdwQAfmH7LS1iyLIxjiZT8V9lk=; b=Jjnuo4fTxph8gnA5cUAcVVaBF3
-	6hA9qufwL9B6megSY4l6441dUYX8EQnr5HeFhHi9RXmn8gSwCXKUZ5Z2NwQllmL/mkltUJesK8g6I
-	v9vDenD2GD89uymEqNuRw+RToJRjeotqtHEXfxZrE6bFA2inpXf2Zz6kQa9xrL/pLeNudC+BoOxpS
-	8FCqhqUrqjh02ILi2Y4+qhE/XrKfo30jzH/JYSXDljRB7RNrCP2ILgTCw7MDn2BjvbXAz/i1y3ahF
-	ojMLdGcAeW+zrC8Qcj+9qOCf8Dq+EDytiIQqZ1TelL+S42mCfCDvhAnC/6vcrJtcorfLIgfPv6A+e
-	kFRiQ8ug==;
+	bh=cqaKR7ZqydpoSFQIHHEPFTZpmTQ0qiX8VgsHptQoD0Y=; b=aLiT7uqaZSslV0Khz8zSqsbUds
+	pKtpQVKSMvZNTuaTu81K0P7axWZiZh7RNNdWoOn+GW/fD9zyKOQQyxXbbwzgkEKMet+z0kf98GdaC
+	CGHjUWTJ/ofi2zmvgO50r7fupSuxh9GCxHfS2TjCXnM3bXMfvNYBOqc5a/FXY39NoLOve7oGsWi31
+	/OvfmtEYbXUVKoGwqbg1eu5ogj7xwzbh+oDzU5GPUNckAUa85bNxj54Y8nxvGMVbAM/+lQedecvbF
+	Yoi5WhCbrAc0cBkKYaEoBufQCtTipfzEBKfygcGA4ncoY5vxXMdRNgCkNvKjs/BChJ/CvlK/Fu7MI
+	2dfsBt5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqd5-00000008VQp-16Db;
-	Tue, 08 Dec 2026 08:32:55 +0000
+	id 1xaqdH-00000008VWq-0RYm;
+	Tue, 08 Dec 2026 08:33:07 +0000
 Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqcv-00000008VNl-2kx2;
-	Tue, 08 Dec 2026 08:32:53 +0000
+	id 1xaqdE-00000008VUo-1b9r;
+	Tue, 08 Dec 2026 08:33:06 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=c+iB25QhR+8paC4yRtJt8E+Dn3H9g+jISRo/x752hgU=; t=1796718765; x=1797582765; 
-	b=llRSWH4Mad9eWQ79aG2zaL/tS2WSHGwkVJBJdaNJoTRfsG0fhiossMUyr00oMHVbVp7yMbV6Yx2
-	T/9fsxNAR68VZiDsd331FpOGjWpHAIj0WvDA+oSfwpTzEJmPhI+cK9zsOj8Kf+stHmDMcJTUTjdEN
-	6Ptdh3TZQUU9FS57pF3IRMwJ8W7uy12UH4t/6G7YZxVShZYVKDiQqXVrf+bdtCs5k6OWfWEWlLm14
-	agSkxUJAbZ+Kil9Ime5+8bH2V6lYMumjUK0Hg/3S4uojmavmWW4US+KyI8DzwlQCfBPfLVKcaPnSH
-	htEznDZSwhAn8GvOXGhXhrzsETrD/SHha2WQ==;
+	bh=847r3u4ctIBwJakf3kve6UzBUN8tBZQJEiSRHtXBUF0=; t=1796718784; x=1797582784; 
+	b=iV1RhUxTDou/Xb30u+vhuLHq4O445M/EOuQXKIvmuIT7+LIDl4pDlVNJwxCytr0ZQgWH1JvDvQv
+	KBryGWbUapiOJ+13L69YFWA3FP6sxxZ8uOu4qeh7yMOlU9gUviwNzxPMPQxrhzqHsAUN3Ifa/ABw/
+	Nhh8sD85guALVGpcVauVhBkfN2meuOMSmbCD0Oxm2t2DYM7FuNgOuXDduR+wm9BL8MYdv/Vww8YYm
+	UuOqWQFHeQEMOlhGBrxi1a1w89UVDWuZcSYbMcDOlYhy31KrsvKhwK/zuDWBHzNlbZIIaHS8hXuCy
+	UxlcCio6OU9U6wQ1sGV3WlbqdmY6arBlH3tA==;
 Received: from [167.220.238.219] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xaqcd-005w1B-7E;
-	Tue, 08 Dec 2026 03:32:27 -0500
+	id 1xaqcx-005w1B-AV;
+	Tue, 08 Dec 2026 03:32:47 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Tue, 08 Dec 2026 13:47:28 +0530
-Subject: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
- callbacks to match their hotplug states
+Date: Tue, 08 Dec 2026 13:47:29 +0530
+Subject: [PATCH v2 11/15] powercap/dtpm_cpu, hotplug: Update name &
+ callback to match the hotplug state
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
+Message-Id: <20261208-fix-cpuhp-state-names-v2-11-c358f263e6de@csail.mit.edu>
 References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>, 
@@ -111,8 +111,8 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_003248_169454_BBDF07F7 
-X-CRM114-Status: GOOD (  13.73  )
+X-CRM114-CacheID: sfid-20261208_003304_438530_CAF2C5F2 
+X-CRM114-Status: GOOD (  14.36  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -133,16 +133,17 @@ X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The CPU LED trigger registers its CPU hotplug callbacks at
-CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
-This is misleading because the 'starting' suffix denotes the earlier,
-interrupts-disabled STARTING section, and not the ONLINE section.
+The powercap dtpm_cpu driver registers a CPU hotplug teardown callback
+at CPUHP_AP_DTPM_CPU_DEAD, but names the state "dtpm_cpu:offline". This
+is misleading because the 'offline' suffix denotes the (teardown-only
+state within the) ONLINE section, and not the PREPARE section where this
+callback actually runs.
 
-Rename it to "leds/trigger:online", following the naming convention
-documented in Documentation/core-api/cpu_hotplug.rst.
+Rename it to "dtpm_cpu:dead", following the naming convention documented
+in Documentation/core-api/cpu_hotplug.rst.
 
-Also, rename the registered CPU hotplug startup and teardown callbacks
-to match the states that they are associated with.
+Also, rename the registered CPU hotplug teardown callback to match the
+state that it is associated with.
 
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
@@ -150,40 +151,33 @@ which gets reflected in sysfs output and instrumentation.
 Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/powercap/dtpm_cpu.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
-index 679323c2ccda..5e3cb6c98843 100644
---- a/drivers/leds/trigger/ledtrig-cpu.c
-+++ b/drivers/leds/trigger/ledtrig-cpu.c
-@@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
- 	.ops = &ledtrig_cpu_syscore_ops,
+diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
+index 21355db6419d..39dd07bf0380 100644
+--- a/drivers/powercap/dtpm_cpu.c
++++ b/drivers/powercap/dtpm_cpu.c
+@@ -167,7 +167,7 @@ static struct dtpm_ops dtpm_ops = {
+ 	.release	 = pd_release,
  };
  
--static int ledtrig_online_cpu(unsigned int cpu)
-+static int ledtrig_cpu_online(unsigned int cpu)
+-static int cpuhp_dtpm_cpu_offline(unsigned int cpu)
++static int cpuhp_dtpm_cpu_dead(unsigned int cpu)
  {
- 	ledtrig_cpu(CPU_LED_START);
- 	return 0;
- }
+ 	struct dtpm_cpu *dtpm_cpu;
  
--static int ledtrig_prepare_down_cpu(unsigned int cpu)
-+static int ledtrig_cpu_offline(unsigned int cpu)
- {
- 	ledtrig_cpu(CPU_LED_STOP);
- 	return 0;
-@@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
- 
- 	register_syscore(&ledtrig_cpu_syscore);
- 
--	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
--				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
-+	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
-+				ledtrig_cpu_online, ledtrig_cpu_offline);
+@@ -292,8 +292,8 @@ static int dtpm_cpu_init(void)
+ 	 * callbacks at different moments when the CPU online mask is
+ 	 * consistent with the power numbers we want to update.
+ 	 */
+-	ret = cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:offline",
+-				NULL, cpuhp_dtpm_cpu_offline);
++	ret = cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:dead",
++				NULL, cpuhp_dtpm_cpu_dead);
  	if (ret < 0)
- 		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
- 		       ret);
+ 		return ret;
+ 
 
 -- 
 2.43.0
