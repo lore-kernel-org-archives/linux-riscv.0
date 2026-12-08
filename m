@@ -2,42 +2,42 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B89606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C6C606A6B8
 	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 06:54:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HlkAvs3G;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=mdpBdxBI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZFwu3lI2;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wgPxf+FH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Km/rmOKH6KT1Mie7BOm6FCOkpiMG5GxuckQjEUiQ6zg=; b=HlkAvs3Gg+bAFwQQc9sxNwhZGs
-	K4EZsghnmNT6fJ8lC/iwQWOU/w4MpvLH78+JHNyKaDazlKYUXPC3L8x0/Ojio+RDFGWDm8ds/K4XP
-	2+XOvgM5zK1WEFxwD39JCEmn+BVxBbX16c/xmdvKIF8+srV5K8w2fLUoTjl6HE8YUrdVET1IBTh11
-	kHSAhQ0Yk+Y68XsBYomO5CsqG2L5WilKvNB1hKKLRC7fer4zzjx1h5Utrv/s0fQHFHZrv+V7g0XOT
-	mDKKSu17mV6n3U5XDSV1MeVyNt+Ii0IBhBIqSJAvGlvSNG813xU+NkH01d9+boEok+L27T0MQQqJa
-	HrsfxPnA==;
+	bh=WUOD6UwJAo4HW8TbI1qzu2/As0hANiO8wR9Bws8w07I=; b=ZFwu3lI2RDp4t1Y3UQobrr6lRu
+	EnzJkr2gjlMRWmclnaTHAtIukxunZQQHyuSs9yVU+CH7ZLUWcFJGH85ibsVhN3v9mndKi5Fy9/SWe
+	GMZ1tnJ6kIzTJuR9qcvSjnECAzRj15yqkDKgKAjGT2muYHqNB7+kCeMgIYIlUE4jRqDx8BU5tJ+Tn
+	qMFskp68hGBCwJ7ao6nLkD/hMaAAS79ziMiZKDx/qIIzDl5tgH6/OJAYRwqyEMg1s4HLBpt3oAPCB
+	WfCdzT28Hq6WEoKbKvxoChVQEvmCIgPuTaOyLsixcyOy7e1DdFmLIuhul55irxhiJAR8yEPvQ5eAm
+	hZUNeMYg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xap5H-00000008KWu-3yh6;
-	Tue, 08 Dec 2026 06:53:55 +0000
-Received: from out30-124.freemail.mail.aliyun.com ([115.124.30.124])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xap5E-00000008KVd-2t6Y
-	for linux-riscv@lists.infradead.org;
+	id 1xap5G-00000008KWM-3YnA;
 	Tue, 08 Dec 2026 06:53:54 +0000
+Received: from out30-133.freemail.mail.aliyun.com ([115.124.30.133])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xap5D-00000008KVZ-4Akh
+	for linux-riscv@lists.infradead.org;
+	Tue, 08 Dec 2026 06:53:53 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796712830; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=sx2VmraKS1zjxH1i9eFiGtyna37jYRvsYrPOd0OgLbI=;
-	b=mdpBdxBISR3jvIJTX9+gPVQwCvdLQaji8ChTawKdUOY2qX3DHXsxTNW5iDvXYef0Frdcx8yuanNqoh2u9z3Y73yooBpxky7z5aXXzbg8R6SF8L3UFpjLskDqlVO9uyuL+jtwXMV0beKqznX60P0gxETfcnDMBXD36/bTASUlnKM=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R591e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJP3_1796712827;
-Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJP3_1796712827 cluster:ay36)
+	t=1796712826; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=GJWNrAhTuCfRRU2TMKhT1PP0seR5F2FBGx3mazQ44Sk=;
+	b=wgPxf+FH8j9AIfr0LcYJgJM6JdWhFMAQUCYolYd05bTNON4O3Vj767ZfwKbA/sh6zsaAfw6UKCgYzi0FiccnrT+5Qu7cxcoJcCaPOVVJ4yDbCwbM7g3noCZi3xzWdbljxAjcTaLW6mJ831pSxkjRUHtx+i0AzsMCUxgYMaRchkw=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R911e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJDh_1796712804;
+Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJDh_1796712804 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 08 Dec 2026 14:53:48 +0800
+          Tue, 08 Dec 2026 14:53:44 +0800
 From: Shuai Xue <xueshuai@linux.alibaba.com>
 To: Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
@@ -66,17 +66,15 @@ Cc: Steven Rostedt <rostedt@goodmis.org>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 02/13] riscv: Add KUnit test for stack trace start frames
-Date: Tue,  8 Dec 2026 14:53:12 +0800
-Message-ID: <20261208065323.35358-3-xueshuai@linux.alibaba.com>
+Subject: [PATCH v8 00/13] riscv: Add reliable stack unwinding for livepatch
+Date: Tue,  8 Dec 2026 14:53:10 +0800
+Message-ID: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
-References: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_225353_143187_1FBA8BD4 
-X-CRM114-Status: GOOD (  17.71  )
+X-CRM114-CacheID: sfid-20261207_225352_378839_97E0F6FD 
+X-CRM114-Status: GOOD (  14.26  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,224 +88,190 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+Hi,
 
-stack_trace_save() and return_address() depend on the first frame reported
-by arch_stack_walk(), but no test checks their frame numbering.
+This is v8 of the RISC-V reliable stack unwinding series for livepatch.
 
-Add a test that calls both through a chain of three noinline functions
-and compares the symbol of the result with the function expected for
-each skip count or level.
+The series starts with three standalone fixes for the existing stack
+walkers: Karl Mehltretter's fix for arch_stack_walk() reporting the
+walker's own frame, its KUnit test, and a fix for the function-graph
+return-address cookie.  It then adds explicit frame-record metadata,
+preserves the frame pointer and builds valid frame records across
+dynamic ftrace and rethook trampolines, adds late livepatch module
+relocation support, replaces the open-coded stack walker with a
+conservative frame-pointer based unwinder, enables the RISC-V livepatch
+capability, and adds the syscall-wrapper selftest prefix.
 
-Require FRAME_POINTER because the stack-scanning walker cannot provide an
-exact start frame.
+Changes since v7:
 
-Depend on KUNIT=y rather than KUNIT so the boolean test cannot be built
-into vmlinux when CONFIG_KUNIT=m (such as under allmodconfig), which
-would fail to link against kunit.ko.  Building the test as a module
-would also append " [stacktrace_test]" to sprint_symbol_no_offset()
-results.
+* Rebase onto the current riscv/for-next (based on 7.4-rc4).
 
-Link: https://lore.kernel.org/r/20261010132712.46931-2-kmehltretter@gmail.com
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-[Shuai Xue: depend on KUNIT=y to avoid link failure with CONFIG_KUNIT=m]
-Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
-Tested-by: Shuai Xue <xueshuai@linux.alibaba.com>
-Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>
----
- arch/riscv/kernel/tests/Kconfig.debug     |  12 ++
- arch/riscv/kernel/tests/Makefile          |   1 +
- arch/riscv/kernel/tests/stacktrace_test.c | 142 ++++++++++++++++++++++
- 3 files changed, 155 insertions(+)
+* Note Karl Mehltretter's confirmation on v7 [1] that folding his two
+  patches (1/13 and 2/13) into this series is fine.
+
+* Address all Sashiko AI review findings on v7:
+
+  - Patch 01/13: initialize pc to 0 instead of walk_stackframe in the
+    !CONFIG_FRAME_POINTER path of __walk_stackframe() so the placeholder
+    is filtered out and return_address() (now level + 2) does not stop
+    one caller too early.
+
+  - Patch 02/13: change RISCV_STACKTRACE_KUNIT_TEST to depend on KUNIT=y
+    instead of KUNIT to prevent vmlinux link failures when CONFIG_KUNIT=m
+    (e.g. allmodconfig) and keep symbol names free of module suffixes.
+
+  - Patch 04/13: use "call handle_bad_stack" instead of "tail
+    handle_bad_stack" in handle_kernel_stack_overflow() so
+    handle_bad_stack()'s prologue does not pair the overflow pt_regs
+    frame pointer with a stale pre-overflow ra.
+
+  - Patch 07/13 (new): maintain valid callsite and trampoline frame
+    records in ftrace_caller() (modelled on arm64) so unwinding from
+    ftrace callbacks no longer skips the traced function and its caller;
+    drop the bogus s0 adjustment in return_to_handler()'s
+    SAVE_RET_ABI_STATE that pointed s0 above uninitialized stack words,
+    and export return_to_handler_end.
+
+  - Patch 08/13 (new): initialize PT_EPC and a FRAME_META_TYPE_PT_REGS
+    metadata frame record in arch_rethook_trampoline() so unwinding from
+    arch_rethook_trampoline_callback() preserves the probed function's
+    caller in normal traces and is rejected as unreliable by
+    arch_stack_walk_reliable().
+
+  - Patch 09/13 (new): support late livepatch relocations in
+    arch/riscv/kernel/module{,-sections}.c by storing section indices
+    (shndx) instead of freed info->sechdrs pointers (fixing UAF), routing
+    writes on formed modules through patch_insn_write() under text_mutex
+    with flush_icache_all() (fixing store page faults under
+    CONFIG_STRICT_MODULE_RWX), and implementing clear_relocate_add() with
+    GOT/PLT slot reuse for target module unload/reload.
+
+  - Patch 11/13: reinstate leaf-function unwinding from pt_regs and
+    __kernel_text_address() filtering in arch_kunwind_consume_entry(),
+    reject frames inside [return_to_handler, return_to_handler_end) in
+    arch_reliable_kunwind_consume_entry(), remove the now-unused
+    walk_stackframe() wrapper and extern declaration, and fix the
+    metadata type offset comment (at fp rather than fp + 16).
+    Martin Kaiser's Reviewed-by/Tested-by tags were dropped on this
+    patch due to the substantial v8 changes.
+
+Testing:
+
+Fresh v8 build and QEMU TCG verification:
+
+* Built with riscv64-unknown-linux-gnu-gcc 16.2.0 and binutils 2.46 on
+  top of riscv/for-next:
+  - Per-patch incremental builds across all 13 patches for both
+    CONFIG_FRAME_POINTER=y and CONFIG_FRAME_POINTER=n.
+  - Additional config matrix builds: CONFIG_KUNIT=m,
+    CONFIG_RELOCATABLE=y/n (CONFIG_MODULE_SECTIONS=y/n),
+    CONFIG_LIVEPATCH=y/n, CONFIG_FUNCTION_GRAPH_TRACER=n &
+    CONFIG_KPROBES=n, and rv32_defconfig.
+* QEMU 11.1.1, rv64 virt, 4 CPUs (CONFIG_RELOCATABLE=y,
+  CONFIG_MODULE_SECTIONS=y, CONFIG_STRICT_MODULE_RWX=y,
+  CONFIG_LIVEPATCH=y, CONFIG_FUNCTION_GRAPH_TRACER=y,
+  CONFIG_KRETPROBES=y):
+  - KUnit riscv-stacktrace-skip (2/13): 5/5 passed;
+    !CONFIG_FRAME_POINTER boots and its backtrace unwinds cleanly
+    without a bogus walk_stackframe entry.
+  - Verified W+X page check passes ("no W+X pages found").
+  - Runtime test modules verified ftrace_caller reliable unwinding
+    (retaining both traced function and caller), return_to_handler
+    unwinding (reliable inside traced function, clean normal unwind and
+    -EINVAL reliable unwind inside ftrace_return_to_handler),
+    arch_rethook_trampoline unwinding (preserving caller in normal
+    unwind and -EINVAL in reliable unwind), leaf-function pt_regs
+    unwinding, and late .klp.rela.<module>.* relocations
+    (R_RISCV_GOT_HI20, R_RISCV_CALL_PLT, R_RISCV_64 on .srodata) across
+    3 target-module load/unload cycles.
+  - Upstream livepatch selftest modules (livepatch, mod_patch/mod_target,
+    syscall, callbacks, shadow_vars, state, atomic_replace, kprobe) all
+    passed with no BUG, WARNING, or Oops.
+
+Prior coverage carried over on unchanged/lightly adjusted patches:
+
+* Patches 1-2/13 were previously tested by Karl with the KUnit suite on
+  QEMU virt (clang 22 / LLVM=1 and GCC 15.2) and on BeagleV Ahead
+  (TH1520), where all five cases passed (v8 only adjusts the !FP
+  placeholder and KUNIT=y Kconfig dependency).
+* Unchanged patches carried over from v6/v7 (04-06, 10, 12-13) retain
+  Martin Kaiser's Reviewed-by/Tested-by (rv64 QEMU and rv64 CHERI).
+
+Base:
+riscv/for-next commit 9606889b9da7 ("riscv: smp: Report an unusable boot CPU node")
+
+Previous versions:
+v7: https://lore.kernel.org/r/20261110013750.36800-1-xueshuai@linux.alibaba.com
+v6: https://lore.kernel.org/r/20260914092648.51254-1-xueshuai@linux.alibaba.com
+v5: https://lore.kernel.org/r/20260804103626.2803112-1-wanghan@linux.alibaba.com
+v4 RESEND: https://lore.kernel.org/r/20260629072713.3273743-1-wanghan@linux.alibaba.com
+v3: https://lore.kernel.org/r/cover.194d76e3a15b.v3.riscv-livepatch.wanghan@linux.alibaba.com
+v2: https://lore.kernel.org/r/20260528082310.1994388-1-wanghan@linux.alibaba.com
+v1: https://lore.kernel.org/r/20260527123530.2593918-1-wanghan@linux.alibaba.com
+
+[1] https://lore.kernel.org/r/avK6oydgmtsa_Sjg@gmail.com
+
+Karl Mehltretter (2):
+  riscv: stacktrace: do not report the walker's own frame from
+    arch_stack_walk()
+  riscv: Add KUnit test for stack trace start frames
+
+Shuai Xue (4):
+  riscv: ftrace: use the frame pointer as the function graph
+    return-address cookie
+  riscv: ftrace: maintain valid frame records in ftrace_caller and
+    return_to_handler
+  riscv: rethook: add metadata frame record in arch_rethook_trampoline
+  riscv: module: support late livepatch relocations
+
+Wang Han (7):
+  riscv: stacktrace: Add frame record metadata
+  riscv: stacktrace: disable KASAN and KCOV instrumentation for
+    stacktrace.o
+  riscv: ftrace: always preserve s0 in dynamic ftrace register frame
+  riscv: stacktrace: introduce stack-bound tracking helpers
+  riscv: stacktrace: switch to frame-pointer based unwinder
+  riscv: Kconfig: enable HAVE_RELIABLE_STACKTRACE and HAVE_LIVEPATCH
+  selftests/livepatch: Add RISC-V syscall wrapper prefix
+
+ arch/riscv/Kconfig                            |   4 +
+ arch/riscv/include/asm/ftrace.h               |   4 +
+ arch/riscv/include/asm/module.h               |  38 +-
+ arch/riscv/include/asm/ptrace.h               |   9 +
+ arch/riscv/include/asm/stacktrace.h           |  69 +-
+ arch/riscv/include/asm/stacktrace/common.h    | 159 +++++
+ arch/riscv/include/asm/stacktrace/frame.h     |  53 ++
+ arch/riscv/kernel/Makefile                    |   6 +
+ arch/riscv/kernel/asm-offsets.c               |   6 +
+ arch/riscv/kernel/entry.S                     |  41 +-
+ arch/riscv/kernel/ftrace.c                    |   6 +-
+ arch/riscv/kernel/head.S                      |  23 +
+ arch/riscv/kernel/mcount-dyn.S                |  28 +-
+ arch/riscv/kernel/mcount.S                    |   2 +-
+ arch/riscv/kernel/module-sections.c           | 139 ++--
+ arch/riscv/kernel/module.c                    | 292 +++++---
+ arch/riscv/kernel/perf_callchain.c            |   2 +-
+ arch/riscv/kernel/probes/rethook_trampoline.S |  16 +
+ arch/riscv/kernel/process.c                   |  33 +-
+ arch/riscv/kernel/return_address.c            |   2 +-
+ arch/riscv/kernel/stacktrace.c                | 630 +++++++++++++++---
+ arch/riscv/kernel/tests/Kconfig.debug         |  12 +
+ arch/riscv/kernel/tests/Makefile              |   1 +
+ arch/riscv/kernel/tests/stacktrace_test.c     | 142 ++++
+ .../livepatch/test_modules/test_klp_syscall.c |   2 +
+ 25 files changed, 1458 insertions(+), 261 deletions(-)
+ create mode 100644 arch/riscv/include/asm/stacktrace/common.h
+ create mode 100644 arch/riscv/include/asm/stacktrace/frame.h
  create mode 100644 arch/riscv/kernel/tests/stacktrace_test.c
 
-diff --git a/arch/riscv/kernel/tests/Kconfig.debug b/arch/riscv/kernel/tests/Kconfig.debug
-index 40f8dafffa0ab..9622f2dc96300 100644
---- a/arch/riscv/kernel/tests/Kconfig.debug
-+++ b/arch/riscv/kernel/tests/Kconfig.debug
-@@ -42,6 +42,18 @@ config RISCV_KPROBES_KUNIT
- 
-          If unsure, say N.
- 
-+config RISCV_STACKTRACE_KUNIT_TEST
-+	bool "KUnit tests for RISC-V stack trace start frames"
-+	depends on KUNIT=y && STACKTRACE && FRAME_POINTER && KALLSYMS
-+	help
-+	  Check that stack_trace_save() starts at its caller and skips exactly
-+	  the requested number of frames through a known call chain, and that
-+	  ftrace_return_address(), which CALLER_ADDR1 and up are built on,
-+	  returns the caller it was asked for. This catches a stack walker
-+	  that exposes its own implementation frames to its users.
-+
-+	  If unsure, say N.
-+
- endif # RUNTIME_TESTING_MENU
- 
- endmenu # "arch/riscv/kernel runtime Testing"
-diff --git a/arch/riscv/kernel/tests/Makefile b/arch/riscv/kernel/tests/Makefile
-index 407e7e6c28dcb..9ca4135bffb50 100644
---- a/arch/riscv/kernel/tests/Makefile
-+++ b/arch/riscv/kernel/tests/Makefile
-@@ -1,2 +1,3 @@
- obj-$(CONFIG_RISCV_MODULE_LINKING_KUNIT)	+= module_test/
- obj-$(CONFIG_RISCV_KPROBES_KUNIT)		+= kprobes/
-+obj-$(CONFIG_RISCV_STACKTRACE_KUNIT_TEST)	+= stacktrace_test.o
-diff --git a/arch/riscv/kernel/tests/stacktrace_test.c b/arch/riscv/kernel/tests/stacktrace_test.c
-new file mode 100644
-index 0000000000000..bb299a1067732
---- /dev/null
-+++ b/arch/riscv/kernel/tests/stacktrace_test.c
-@@ -0,0 +1,142 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Check where stack_trace_save() and ftrace_return_address() start. */
-+#include <kunit/test.h>
-+#include <linux/ftrace.h>
-+#include <linux/kallsyms.h>
-+#include <linux/module.h>
-+#include <linux/stacktrace.h>
-+
-+#define RISCV_STACKTRACE_DEPTH 16
-+
-+static noinline unsigned int
-+riscv_stacktrace_leaf(unsigned long *entries, unsigned int skip)
-+{
-+	unsigned int count = stack_trace_save(entries, RISCV_STACKTRACE_DEPTH, skip);
-+
-+	barrier();
-+	return count;
-+}
-+
-+static noinline unsigned int
-+riscv_stacktrace_middle(unsigned long *entries, unsigned int skip)
-+{
-+	unsigned int count = riscv_stacktrace_leaf(entries, skip);
-+
-+	barrier();
-+	return count;
-+}
-+
-+static noinline unsigned int
-+riscv_stacktrace_outer(unsigned long *entries, unsigned int skip)
-+{
-+	unsigned int count = riscv_stacktrace_middle(entries, skip);
-+
-+	barrier();
-+	return count;
-+}
-+
-+static void riscv_stacktrace_check_skip(struct kunit *test, unsigned int skip)
-+{
-+	static const char * const expected[] = {
-+		"riscv_stacktrace_leaf",
-+		"riscv_stacktrace_middle",
-+		"riscv_stacktrace_outer",
-+	};
-+	unsigned long entries[RISCV_STACKTRACE_DEPTH];
-+	char symbol[KSYM_SYMBOL_LEN];
-+	unsigned int count;
-+
-+	count = riscv_stacktrace_outer(entries, skip);
-+	KUNIT_ASSERT_GT(test, count, 0U);
-+	sprint_symbol_no_offset(symbol, entries[0]);
-+	kunit_info(test, "skip=%u first=%s count=%u\n", skip, symbol, count);
-+	KUNIT_EXPECT_STREQ(test, symbol, expected[skip]);
-+}
-+
-+static void riscv_stacktrace_skip_zero(struct kunit *test)
-+{
-+	riscv_stacktrace_check_skip(test, 0);
-+}
-+
-+static void riscv_stacktrace_skip_one(struct kunit *test)
-+{
-+	riscv_stacktrace_check_skip(test, 1);
-+}
-+
-+static void riscv_stacktrace_skip_two(struct kunit *test)
-+{
-+	riscv_stacktrace_check_skip(test, 2);
-+}
-+
-+static noinline void *riscv_return_address_leaf(unsigned int level)
-+{
-+	void *addr = (void *)ftrace_return_address(level);
-+
-+	barrier();
-+	return addr;
-+}
-+
-+static noinline void *riscv_return_address_middle(unsigned int level)
-+{
-+	void *addr = riscv_return_address_leaf(level);
-+
-+	barrier();
-+	return addr;
-+}
-+
-+static noinline void *riscv_return_address_outer(unsigned int level)
-+{
-+	void *addr = riscv_return_address_middle(level);
-+
-+	barrier();
-+	return addr;
-+}
-+
-+/*
-+ * ftrace_return_address(n) is what CALLER_ADDRn expands to. Like
-+ * __builtin_return_address(n), level 0 is the caller of the function that
-+ * uses it.
-+ */
-+static void riscv_return_address_check(struct kunit *test, unsigned int level)
-+{
-+	static const char * const expected[] = {
-+		"riscv_return_address_middle",
-+		"riscv_return_address_outer",
-+	};
-+	char symbol[KSYM_SYMBOL_LEN];
-+	void *addr;
-+
-+	addr = riscv_return_address_outer(level);
-+	KUNIT_ASSERT_NOT_NULL(test, addr);
-+	sprint_symbol_no_offset(symbol, (unsigned long)addr);
-+	kunit_info(test, "level=%u caller=%s\n", level, symbol);
-+	KUNIT_EXPECT_STREQ(test, symbol, expected[level]);
-+}
-+
-+static void riscv_return_address_level_zero(struct kunit *test)
-+{
-+	riscv_return_address_check(test, 0);
-+}
-+
-+static void riscv_return_address_level_one(struct kunit *test)
-+{
-+	riscv_return_address_check(test, 1);
-+}
-+
-+static struct kunit_case riscv_stacktrace_cases[] = {
-+	KUNIT_CASE(riscv_stacktrace_skip_zero),
-+	KUNIT_CASE(riscv_stacktrace_skip_one),
-+	KUNIT_CASE(riscv_stacktrace_skip_two),
-+	KUNIT_CASE(riscv_return_address_level_zero),
-+	KUNIT_CASE(riscv_return_address_level_one),
-+	{}
-+};
-+
-+static struct kunit_suite riscv_stacktrace_suite = {
-+	.name = "riscv-stacktrace-skip",
-+	.test_cases = riscv_stacktrace_cases,
-+};
-+
-+kunit_test_suite(riscv_stacktrace_suite);
-+
-+MODULE_LICENSE("GPL");
 -- 
 2.39.3
 
