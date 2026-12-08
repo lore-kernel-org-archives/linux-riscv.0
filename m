@@ -2,78 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A24B606A31D
-	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 05:28:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A42BB606A32D
+	for <linux-riscv@archiver.kernel.org>; Tue,  8 Dec 2026 06:41:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SMDfSfpb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WUlNGsvT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0G/ol7B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2D5dwbiFmdXJxPltXac6DQoHhqT/Wz8l3bYyjgDjgTM=; b=SMDfSfpbm2UjCEoYibiuF2uCr7
-	PV+PzmjTr3J7MrND+R2x57lueGVcBPvNUP9xrDWtmDewWeVcyQBAZaay9MPljdblywNR1k93ug6JQ
-	fMJ+B2uu8x4R/ik2kUPnkR75jXtasrZYA1pzmjbd4n0Co5Bhj3hj+2Xxbc7eEcJ62w1pnaXiPm9X7
-	UluJDuyGDQYy6VmQhnROPeWTpmn+X3uGnY7biJ+i58fjLqPE+UgqFRA+M76WWGBrhALc8VWDmupEI
-	9Jxe4bZgub++PdRKfPE6Je7qRG4EHB5ARVkT2+kKTD5p820NVtYqRoQa79derV4Hd6ZIKiX6IEXbM
-	FhIhiJMA==;
+	bh=/60oVnF8n1oXmblpatOZM8L+jSUGxl+xx0cJXwlKbl4=; b=WUlNGsvTZxSt8wjvzGjz7Gm6g2
+	5OmDpBtnypTNW96LfRgmf/JoNtKic/mj4vts9u3FfbKP7gJhpI39aurcQ5FRKrLRUIgEa3zB9DBdJ
+	6voJQpVX1UCQZIUyRNhgUUDvaB7nWOadFsYG7p4CzyLG079qOVQlvsU61SmHUbDqjIooG5xWztxAj
+	+zRpziXQ5x5Hr1S8eMcbL+LbKnWZ6ImoQyJrK4c3wGpWdhz4QbW5htN7LBxwm4eUw6llVQJUwYcZx
+	SH4wpiyHweXDiP1fEm20UnyHUFH3dWwxiH6BXLYbJBFuXh5jGbjyheMbSPhe7DUlzGGFTlp51gX1U
+	x+orCksg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xankN-00000008E8q-2ai1;
-	Tue, 08 Dec 2026 05:28:15 +0000
-Received: from smtp25.cstnet.cn ([159.226.251.25] helo=cstnet.cn)
+	id 1xaosd-00000008J73-3OQA;
+	Tue, 08 Dec 2026 06:40:51 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xankI-00000008E80-3JJZ;
-	Tue, 08 Dec 2026 05:28:14 +0000
-Received: from k3-03 (unknown [159.226.43.8])
-	by APP-05 (Coremail) with SMTP id zQCowAA30rdalRdrvxXRAg--.28152S2;
-	Tue, 08 Dec 2026 13:27:55 +0800 (CST)
-From: Tan Chi <tanchi25@mails.ucas.ac.cn>
-To: anup@brainfault.org
-Cc: atish.patra@linux.dev,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	andrew.jones@linux.dev,
-	radim.krcmar@oss.qualcomm.com,
-	nutty.liu@hotmail.com,
-	tjytimi@163.com,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	Tan Chi <tanchi25@mails.ucas.ac.cn>
-Subject: [PATCH v2] RISC-V: KVM: Fix CSR restore after vCPU migration
-Date: Tue,  8 Dec 2026 13:27:52 +0800
-Message-ID: <20261208052752.615644-1-tanchi25@mails.ucas.ac.cn>
-X-Mailer: git-send-email 2.53.0
+	id 1xaosc-00000008J6j-1LdT;
+	Tue, 08 Dec 2026 06:40:50 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9AE0A4161F;
+	Tue,  8 Dec 2026 06:40:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CF621F0092B;
+	Tue,  8 Dec 2026 06:40:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796712049;
+	bh=Y8ItjsHL4DMShyA8sHD6lby4wBnXWFz+K03I2fan3aU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=j0G/ol7BPobwclH3/Lz5Z5KNI4bh7LyS1p6j/Js4vTFbNnbkFh9lG8ZwLdnRiB52x
+	 mlC8c11fO8SkNZip+O8AT+WJn/n+xaEq0lglHFM3grn+V3SZ2VxZ06RWKZDZNqWt0F
+	 slSoDkZE1kPY5NQONp3qMsQjTv2fziTmCnWSQDdBuDhT80KnekD8Sf5YqseznwEpVj
+	 Zr4LDjrv0hvzFzODgzFFjbzvS1uQe0BRBj0IrKpWJ40Qa+mZQj1eY7KMyiAPoTt+ZE
+	 /3V6esQlOgXBKH4b4BLDeumk7VbSGgix34xkLpUqzuZI10ESdpCKa2wtOSzZ8Kmjyh
+	 I7pB8kchjKdKQ==
+Message-ID: <eefbe298-44f4-4be9-a866-8ca61df206df@kernel.org>
+Date: Tue, 8 Dec 2026 07:40:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: zQCowAA30rdalRdrvxXRAg--.28152S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxArW5CryUAw1fXry3XFWDArb_yoWrJFW8pF
-	ZrCrn09r4rJFWfCa1xKr4v9r4YgrZYg3WaqryUX3yrtr4Yyry0yr4kKa4UAF98WF4kZFyI
-	vFy0gF1FkFn8ZwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUP014x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
-	CE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r4j6F
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
-	648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67
-	AK6r4rMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAF
-	wI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc4
-	0Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AK
-	xVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr
-	1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VUjHUDPUU
-	UUU==
-X-CM-SenderInfo: pwdquxrlsvqzpdlo2hpxfd2hldfou0/
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_212811_286109_9682A574 
-X-CRM114-Status: GOOD (  12.45  )
-X-Spam-Score: -1.9 (-)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>, linux-mm@kvack.org,
+ =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
+ <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ David Hildenbrand <david@kernel.org>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+ Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com> <axF9BESVLl_aMnLm@kernel.org>
+ <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+ <axasUJOknSdOWZfc@kernel.org>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axasUJOknSdOWZfc@kernel.org>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,121 +89,51 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The CSR restore fast path uses last_exit_cpu, which tracks the
-last guest exit rather than the last CSR restore.
-
-Consider the following sequence:
-
-1. A VCPU exits the guest on CPU0.
-2. Userspace modifies a CSR via KVM_SET_ONE_REG.
-3. The VCPU is loaded on CPU1, restoring CSRs and clearing
-   csr_dirty, but returns before guest entry due to a pending signal.
-4. The VCPU is reloaded on CPU0 with no other VCPU loaded on CPU0
-   in between.
-
-Since last_exit_cpu still points to CPU0 and csr_dirty is clear,
-CSR restoration is incorrectly skipped. The stale CSR values
-are then saved back to the VCPU context, losing the userspace
-update.
-
-Track the last CSR restore CPU separately using last_csr_cpu
-and invalidate it on VCPU reset. Mark CSRs dirty when initializing
-the VCPU configuration, since KVM_PRE_FAULT_MEMORY may load
-the VCPU before its first KVM_RUN.
-
-Tested on QEMU TCG with two harts. Without this fix, both the
-guest and KVM_GET_ONE_REG observe the stale VSSCRATCH value
-(0x100) instead of the value set by userspace (0x200).
-With this fix, both observe the expected value (0x200).
-
-Fixes: 1323a5cfe52c ("KVM: riscv: Skip CSR restore if VCPU is reloaded on the same core")
-Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
----
-Changes in v2:
-- Mark CSRs dirty in kvm_riscv_vcpu_config_ran_once() to ensure
-  config CSRs are restored when userspace calls KVM_PRE_FAULT_MEMORY
-  before the first KVM_RUN (Sashiko).
-
- arch/riscv/include/asm/kvm_host.h | 3 +++
- arch/riscv/kvm/vcpu.c             | 6 +++++-
- arch/riscv/kvm/vcpu_config.c      | 2 ++
- 3 files changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/kvm_host.h
-index bdce08ca4b1..521157a8eb5 100644
---- a/arch/riscv/include/asm/kvm_host.h
-+++ b/arch/riscv/include/asm/kvm_host.h
-@@ -184,6 +184,9 @@ struct kvm_vcpu_arch {
- 	/* Last Host CPU on which Guest VCPU exited */
- 	int last_exit_cpu;
- 
-+	/* Last Host CPU on which Guest CSRs were restored */
-+	int last_csr_cpu;
-+
- 	/* ISA feature bits (similar to MISA) */
- 	DECLARE_BITMAP(isa, RISCV_ISA_EXT_MAX);
- 
-diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
-index 1fe48918f52..def627cfdf2 100644
---- a/arch/riscv/kvm/vcpu.c
-+++ b/arch/riscv/kvm/vcpu.c
-@@ -107,6 +107,8 @@ static void kvm_riscv_reset_vcpu(struct kvm_vcpu *vcpu, bool kvm_sbi_reset)
- 
- 	vcpu->arch.last_exit_cpu = -1;
- 
-+	vcpu->arch.last_csr_cpu = -1;
-+
- 	cpumask_clear(&vcpu->arch.tlb_sanitize_mask);
- 
- 	kvm_riscv_vcpu_context_reset(vcpu, kvm_sbi_reset);
-@@ -601,7 +603,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
- 	 */
- 	if (vcpu != __this_cpu_read(kvm_former_vcpu))
- 		__this_cpu_write(kvm_former_vcpu, vcpu);
--	else if (vcpu->arch.last_exit_cpu == cpu && !vcpu->arch.csr_dirty)
-+	else if (vcpu->arch.last_csr_cpu == cpu && !vcpu->arch.csr_dirty)
- 		goto csr_restore_done;
- 
- 	vcpu->arch.csr_dirty = false;
-@@ -640,6 +642,8 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
- 
- 	kvm_riscv_vcpu_aia_load(vcpu, cpu);
- 
-+	vcpu->arch.last_csr_cpu = cpu;
-+
- csr_restore_done:
- 	kvm_riscv_vcpu_timer_restore(vcpu);
- 
-diff --git a/arch/riscv/kvm/vcpu_config.c b/arch/riscv/kvm/vcpu_config.c
-index 9b8e4f1f12f..cad430da0de 100644
---- a/arch/riscv/kvm/vcpu_config.c
-+++ b/arch/riscv/kvm/vcpu_config.c
-@@ -71,6 +71,8 @@ void kvm_riscv_vcpu_config_ran_once(struct kvm_vcpu *vcpu)
- 		cfg->hedeleg &= ~BIT(EXC_BREAKPOINT);
- 
- 	kvm_riscv_vcpu_sbi_validate(vcpu);
-+
-+	vcpu->arch.csr_dirty = true;
- }
- 
- void kvm_riscv_vcpu_config_load(struct kvm_vcpu *vcpu)
-
-base-commit: ffdc855900a894034a63a46d699e0326dea3c991
--- 
-2.43.0
-
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+CgpMZSAwNy8xMi8yMDI2IMOgIDEzOjUzLCBNaWtlIFJhcG9wb3J0IGEgw6ljcml0wqA6Cj4gT24g
+RnJpLCBEZWMgMDQsIDIwMjYgYXQgMTA6NDA6NThBTSArMDEwMCwgQ2hyaXN0b3BoZSBMZXJveSAo
+Q1MgR1JPVVApIHdyb3RlOgo+Pgo+Pgo+PiBMZSAwMy8xMi8yMDI2IMOgIDE1OjMwLCBNaWtlIFJh
+cG9wb3J0IGEgw6ljcml0wqA6Cj4+PiBPbiBUaHUsIERlYyAwMywgMjAyNiBhdCAxMTo0OToyNUFN
+ICswMTAwLCBIZWlrbyBDYXJzdGVucyB3cm90ZToKPj4+PiBPbiBUaHUsIE5vdiAyNiwgMjAyNiBh
+dCAwMToxNDo1OVBNICswMjAwLCBNaWtlIFJhcG9wb3J0IChNaWNyb3NvZnQpIHdyb3RlOgo+Pj4+
+PiBzZXRfbWVtb3J5X3J3bngoKSBoYXMgbm8gdXNlcnMgc2luY2UgY29tbWl0IDMzYmQ4ZDE1M2Mz
+MyAoInMzOTA6IEtlZXAKPj4+Pj4gaW5pdHRleHQgc2VjdGlvbiB3cml0YWJsZSIpLgo+Pj4+Pgo+
+Pj4+PiBSZW1vdmUgaXQuCj4+Pj4+Cj4+Pj4+IFNpZ25lZC1vZmYtYnk6IE1pa2UgUmFwb3BvcnQg
+KE1pY3Jvc29mdCkgPHJwcHRAa2VybmVsLm9yZz4KPj4+Pj4gLS0tCj4+Pj4+ICAgIGFyY2gvczM5
+MC9pbmNsdWRlL2FzbS9zZXRfbWVtb3J5LmggfCAxIC0KPj4+Pj4gICAgMSBmaWxlIGNoYW5nZWQs
+IDEgZGVsZXRpb24oLSkKPj4+Pgo+Pj4+IEknZCByYXRoZXIga2VlcCBpdCwgc2luY2UgaXQgd291
+bGQgYmUgdXNlZnVsIGZvciBleGVjbWVtX2ZvcmNlX3J3KCksIHdoaWNoCj4+Pj4gaXMgZG9pbmcg
+c2V0X21lbW9yeV9ueCgpICsgc2V0X21lbW9yeV9ydygpLCB3aGljaCBjb3VsZCBiZSByZXBsYWNl
+ZCB3aXRoCj4+Pj4gc2V0X21lbW9yeV9yd254KCkuCj4+Pj4KPj4+PiBzZXRfbWVtb3J5KigpIGNh
+bGxzIGFyZSBxdWl0ZSBleHBlbnNpdmUgb24gczM5MCAoSSBndWVzcyB0aGF0J3MgdHJ1ZSBmb3Ig
+YWxsCj4+Pj4gYXJjaGl0ZWN0dXJlcykuIENvbGxhcHNpbmcgY2FsbHMgZG9lc24ndCBzZWVtIHRv
+IGJlIHRoZSB3b3JzdCBpZGVhLgo+Pj4KPj4+IEkgYWdyZWUgdGhhdCBpdCBtYWtlcyBzZW5zZS4g
+cmlzY3YgYWxzbyBoYXMgc2V0X21lbW9yeV9yd254KCkgYW5kIGl0IGNhbiBiZQo+Pj4gYWRkZWQg
+b24geDg2IGFuZCBtYXliZSBvdGhlcnMgYXMgd2VsbC4KPj4+Cj4+PiBTaW5jZSB0aGUgcmV3b3Jr
+IGlzIGdvaW5nIHRvIGJlIHNsb3csIEkgY2FuIHRha2UgaXQgZnJvbSBoZXJlIGFuZCBwb3N0Cj4+
+PiBhIG1vcmUgZ2VuZXJhbCBwYXRjaCB0aGF0IHVwZGF0ZXMgb3RoZXIgYXJjaGl0ZWN0dXJlcyB0
+b28uCj4+Cj4+IFJJU0NWIG5hbWVzIGl0IHNldF9tZW1vcnlfcndfbngoKSBub3Qgc2V0X21lbW9y
+eV9yd254KCkuCj4gCj4gVHJ1ZSwgYnV0IHRoZSBlc3NlbmNlIGlzIHRoZSBzYW1lIDopCj4gQW5k
+IEkgbGlrZSBSSVNDViBuYW1lIGJldHRlci4KPiAgIAo+Pj4+IFNvbWV0aGluZyBsaWtlIHRoZSBi
+ZWxvdyBtYXliZT8KPj4KPj4gWWVzIHdvdWxkIGJlIG5pY2UgdG8ganVzdCBkbyBsaWtlIGZvciBz
+ZXRfbWVtb3J5X3JveCgpLCB3aXRoIGEgZmFsbGJhY2sgaW4KPj4gaW5jbHVkZS9saW51eC9zZXRf
+bWVtb3J5LmgKPiAKPiBJJ20gcmF0aGVyIHRoaW5raW5nIHRoYXQgYWxsIGFyY2hpdGVjdHVyZXMg
+dGhhdCBzdXBwb3J0IHNldF9tZW1vcnkgc2hvdWxkCj4gaGF2ZSBvbmUtc3RlcCBzZXRfbWVtb3J5
+X3JveCgpIGFuZCBzZXRfbWVtb3J5X3J3X254KCkgYW5kIHRoZSBzdHViIGluCj4gaW5jbHVkZS9s
+aW51eC9zZXRfbWVtb3J5Lmggd2lsbCBiZSBlbXB0eS4KCkZvciBwb3dlcnBjIEknbSBmaW5lIGFk
+ZGluZyBzZXRfbWVtb3J5X3J3X254KCkgLCBpdCBhbHJlYWR5IGhhcyAKc2V0X21lbW9yeV9yb3go
+KSBhbnl3YXkuIE1ha2UgZmFpbHVyZSBoYW5kbGluZyBlYXNpZXIsIGF2b2lkaW5nIHBhcnRpYWwg
+CmNoYW5nZXMuCgpDaHJpc3RvcGhlCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX18KbGludXgtcmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3Rz
+LmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5m
+by9saW51eC1yaXNjdgo=
