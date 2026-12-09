@@ -2,100 +2,130 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA9C2606A335
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 06:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B621606A687
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 06:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c6s+7Pqb;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=odaWFDNN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JJHaFgNY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=FdT+afk0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=uTZWD9r9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:References:Message-Id:
-	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References:Message-ID
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cfjmPvBH+1wtGYidbsOzQtRBu8DQihhV6WPc9btPUMQ=; b=c6s+7PqbU9aRBDArtOXJCyfe+8
-	jVhCp6Vr8MampEuZa9tI0FuT9R2M24py5E3t4ffGhdDNJ4/Hub8G/KbUZjTXEaAaHPQQ/uFg/qJj+
-	uF0wmTEQSJhHVTczRsoOLc/Kf/T5oFODdKe/Vf1Ia6YH5+QX6k6C1F6DBnTL8rn2KUlLVr24LTAyN
-	rBzTfsYN53cNDwPO7db3F1Slj+Fj/0Vm7cQGkx75arcmTsROYfeEmG7i9JS6ijYOQ6peScdv/zb0C
-	cSFKxz2pknx8q4I7AiVKrVzsCCDEXZb3azrrR8yixHBbBZ0TVV+p95QDgHPSk4pUKQKDHrn34jQEl
-	WbOWE1Ug==;
+	bh=Y2IJDtw9HlajscQnPf8vuvzQt5+g7r79GlSUkc0ylpA=; b=JJHaFgNYmbHKahyI71jmbGBNAK
+	TP9lwbSVJF8NgEkpAVKTWaPMcENrJeWu0LijkdqMK41phZBiwW+yLr9BBf+yWNR9KneMk1mJyVGtv
+	oEG8pE/RoBWq9MNhjrNPlJPbAeYwWShbci3GTZXnFBan+MVwBvja0zhVL3xQlw9J+PWR5LqypDRn4
+	JM/QGQpbCyAatWAzFA82E6uc1s5rSBu86QN2F4TgwbYT6ocsSV0XxuEUI32WcwL0kYqhKTsCfP3E1
+	8ftWwnts/fhUerOvEOiYOtk0sSksldbI7dHaWADPbs2huw3pu5SuaYCBH9MzXAwPN5ax+jMTyEujt
+	2RhpYyhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbAwK-0000000AwMz-1ZiD;
-	Wed, 09 Dec 2026 06:14:08 +0000
-Received: from smtpbgau2.qq.com ([54.206.34.216])
+	id 1xbBE7-0000000AySa-2NCe;
+	Wed, 09 Dec 2026 06:32:31 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbAvq-0000000AwGv-0czp
+	id 1xbBE4-0000000AyQe-1ayj
+	for linux-riscv@bombadil.infradead.org;
+	Wed, 09 Dec 2026 06:32:30 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=CC:To:In-Reply-To:References:
+	Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=3Ysrn+Y3Jo2eLxH2vTvsnW7NJwKaKRWqTXPBT0RdrvI=; b=FdT+afk0OcHpTyDvabkWp8aYS0
+	w2UfcEgprvz3LUH8v5HqCVUkDHiIpqEJzj18ce95tUDqoRYruVU2gxoD8mSMRn1uWFCFKK+TOFqwt
+	M4x7cceZazKjX/nvpetB6T89EeBO6VZvsgVMorFM4QJqfyoijrCIPLqe+M3D+SrsG+bd24QwVtmcc
+	oLQcE3Hl22fwJWkJUOvj0DrleXxL5U9QEZlr5M8B87tmey7N0xv3COA9uYTqepS0AN6ERaWoehhO+
+	5ODOC0yHG3RHQgYgVYxrB9PS9aZ6bnnKH4IwKf5DZA2ZyHDRdaZnptUKEJCMAFwFAvSbeknSo/JdP
+	GYe+Cbgg==;
+Received: from mx08-00376f01.pphosted.com ([91.207.212.86])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbBE0-00000000Qef-3w3U
 	for linux-riscv@lists.infradead.org;
-	Wed, 09 Dec 2026 06:13:59 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796796775;
-	bh=ayIzo2Wc3g5fJllmFwMCP1Xy4j9c1Op2bdvU5ix+oQo=;
-	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=odaWFDNNIBupxKC5rsGHd+K81RHYMi4059N8aEgQbRigtt2f1LflhE+qB55u7/KUw
-	 2otQSxHsguSrVBJWhbAbCp7wpyfNhHEWIsNddEmuaqqfcnDJrNQLsSlT4ZX/AgVhF6
-	 YZvjFxPjfITP6tCjcBiy7FkyGrnY4qV+cQvCL860=
-X-QQ-mid: zesmtpgz5t1796796774t2f258afc
-X-QQ-Originating-IP: x7EmivKHr4x3zL8dKaF9fYRipd2TInG8msR2u4asljc=
-Received: from = ( [183.48.245.196])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 09 Dec 2026 14:12:50 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 14186793048291445957
-EX-QQ-RecipientCnt: 18
-From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Date: Wed, 09 Dec 2026 06:12:45 +0000
-Subject: [PATCH v6 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+	Wed, 09 Dec 2026 06:32:26 +0000
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B961Ob1830481;
+	Wed, 9 Dec 2026 06:32:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=3
+	Ysrn+Y3Jo2eLxH2vTvsnW7NJwKaKRWqTXPBT0RdrvI=; b=uTZWD9r9ZKUOf+GeT
+	6YqF3Kqz6ZUqDMbSjpQ1B5BEl45Mdu+JSxDcvlFS3Oww/xZ5N6H1pOw/RXZyZSir
+	EnxxjmzcVv8nHT+bLlHH5KY1vCFb5TuU92s9v+2BuHTzvbbrQnqxyVDdfIZVj6ev
+	Ymj0gcdyvGT9S/KHqtw6l0jD03ECT8uL1tRwC/pa+BqLnBEoaVMK884cW4sBI4TO
+	Ul2u7krkB3C3drwXtin8Z3YR9T+na1/BmLAKnogFRbOztNT3oy3l0Ii188ugHEul
+	c4Z5XXY8vxwXQ825Va9bFmyclJRqWuqTtcNlOCXonGN3m+34It2K0iCsQlp9nmVB
+	teDiQ==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ff16bx-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Wed, 09 Dec 2026 06:32:00 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 06:31:58 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Date: Wed, 9 Dec 2026 08:31:20 +0200
+Subject: [PATCH v5 4/6] drm/imagination: Release firmware after init
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-spacemit-soc-timer-v6-1-88c540359468@linux.spacemit.com>
-References: <20261209-spacemit-soc-timer-v6-0-88c540359468@linux.spacemit.com>
-In-Reply-To: <20261209-spacemit-soc-timer-v6-0-88c540359468@linux.spacemit.com>
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3236;
- i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
- bh=RaLkPYeH5LWPT3SSaVjK01hMY+f0mpwOacYJ0+Ek80I=;
- b=owGbwMvMwCU2g/N9w09jE33G02pJDNkSH2MN3nc6XqxXcLx9JMhM09ruwe7yey+fhCkv3pcf5
- nerdQZvRykLgxgXg6yYIkv3A55tBT5RtgUChb4wc1iZQIYwcHEKwERuNzEyvE8V/X7qT9REDY+A
- l/W8901D1Z/MnCW+U33BUYdV1n8iZRkZzrR1XZIwsZucbsgZodsV57xf2jH2oOQrJbebFW8+zax
- lAAA=
-X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
- fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: OZOAzr6jUwl4cUjvJYJYq8V+pCB+de97BfASDnzEBBHD4N8lCBUYGRqj
-	wX7cTi/jbZrnYhhUCYGryqty9Rq4zWwSb6CvbwzqnRphHV5PiWimuD3fjV9veZsBJhoP/x4
-	p9X2tcyU8aL0NhW8+4+kiLDw2oo9+VpcXHxlniq1kIX6pk8N9dx8RorIVSyvU8amo+L6WjD
-	b4POH8vQISLmDzqcvszOBdcouYi/srFGdU1fqwQvj62yKX3gtFNqDCi1WezjxnwTY7WMgIC
-	UOUp7zwwuecczrUSautEV0oFu34xRZHHyV/KOC9Q203iHrCnIpSHzS5YQ14vX/na7Pef3Wl
-	Vnqb2M9Cw+YuofXfJTQuuTCm4r5ka5L5jy/jHN6c0Uk9BVNtR+hzaPfNe67Xsb8TRLnlE7N
-	mwFW3RDSGQXmttCRx0iBTpmJZmYylkLpfpUOM2LZ8pLwsQajxdo5Ak4TOEiUrQ70b6EjV07
-	r/5bAMUx+FWTS0Pl0h32VnPJ9RTh322okCcmJJpM4h+YJE8FG8X30yRD9d2t1epWxDKIvrI
-	ejEQoCpkxaS2cLcgir6c14GJdpP34xzrG3g8TJqGCfVnJvfq6NUPbu0K1k2uUfDAUl+aWL6
-	E0mAgMUR3FPOPIEtXbk5K9wKk3boTNo5c6E2Pqt0eJlmO3gmEIWvGoFq8fwD/ogsa3LJhDj
-	b/8TKJWDentl9lwIVzibagSMymBjwNlEZFilOjyUDQzoUQ90GScKNC0fnpgow04m+gnBR9e
-	RUS4KTCPPCCP2GjwFVxRCWjPgva+vz9XtkjVv/++hrCJzXSvqHXcHr8Fu9OWkyopsP+2K6X
-	pu9DVbvVSDXI7Lb4/8Ex7i5xKA7EIsddCoOukgSZsyH8JrG54XIzo0N1ar/CJSN+t12qgrs
-	cORJdUs/47l1HZ0KvccpEsbpWkH8IPHU+bwoBdCFdeJQWYva0qIrv2YLd0JuLlK1c1VhBpY
-	fQ8zVVkK7ESrTWeL5erjOY7Eym8mSK6uX/luFkOEx8v4m/oEMt1TtzwfGB7Y5cs3P1A5XtZ
-	RO4lNVaV7XnZKdKKaITn8NVqCulUdQTz1eHCYqVowYWEXf9eL6HeAQNOFbRcpXtB6b3N6kK
-	I3sQH5ENxVRY6NGywI9iTTxszmH29l2f4iJ4K0JwjIICBMRbEUxu3k=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-QQ-RECHKSPAM: 0
+Message-ID: <20261209-b4-commonize-fw-segment-loading-v5-4-baa12b04ed20@imgtec.com>
+References: <20261209-b4-commonize-fw-segment-loading-v5-0-baa12b04ed20@imgtec.com>
+In-Reply-To: <20261209-b4-commonize-fw-segment-loading-v5-0-baa12b04ed20@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Paul Walmsley <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>,
+        Kees Cook <kees@kernel.org>,
+        "Gustavo A. R. Silva"
+	<gustavoars@kernel.org>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+        <linux-hardening@vger.kernel.org>,
+        Alexandru Dadu
+	<alexandru.dadu@imgtec.com>,
+        Matt Coster <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796797910; l=15719;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=jxQdygv9HjSE/gdo/H97KjidML1kYGEvzaFcVOivDt0=;
+ b=luDaKV3ngFqRNz+t/ozRM5aoCzqMY1ty7NhmcBkDnzqeh7IZxfZt9psStOzuk3pae35h761Zn
+ PqYjQchSppgAbFt+7HpREJOt882T/qMHVIkcSwHWvI2pMGAZRo9zW7F
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Authority-Analysis: v=2.4 cv=dtZOmFg4 c=1 sm=1 tr=0 ts=6b18f5e0 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=lS121WGtQZ6s-174XoMA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMiBTYWx0ZWRfX88JNXXHI1KTt
+ oyzZAmht4YS1OxWBla1FRZfOhpet2EFsQFP47yWt4msvCBxz0363T0Pigtj2Z+RDXB+9T8yglk+
+ 74L5kPAa8O89TT2FSXeRf9hlDlBJoa0IZuVpclwefF0J9NViR1DDvgzL+0I/9/uak/xoawFd8Yj
+ DE0K3Dly9zmoGxlMxD2r0/7vIm6rHexH5Bm+TIuQUOVQ+lzua/F+hwQa8JUyCrZCyA92flp964E
+ nAOsYpEEtHQZWvC3Gi+VEvbb8mP44qEPP5Fc7Alk1GixDRrvSiL/jOHAk7mqkZ15RudUxGu75GS
+ 77kSEG7GMGW/FsdTqcd/CBUI56y02J+Zt4V1BTBFUyoI5IhqmFT/MdZvxJPsLuHDo2LwvdxXFj7
+ rfPQEqJsLc0Ha1Luis87iqF3road6ClC+/Areqqdvjldb1zWcfxB8SprQGR5aoZFKW3fjVIobNQ
+ WIozzokiLO2jbh0G8cw==
+X-Proofpoint-GUID: aoJlwE9Pdmg77SGQEd-Xm4v6rNW-qJDj
+X-Proofpoint-ORIG-GUID: aoJlwE9Pdmg77SGQEd-Xm4v6rNW-qJDj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMiBTYWx0ZWRfXzbSh9wcxxGEc
+ 9imjsDS6rteGVA59kA0sI/nCy6Wed6/vJAJV/brwJFiMcXvu8y0A+FRawamQz8nSHArVlOq/K7M
+ rIqbYNWRz/xS0DajAFZcbw9jr+9yltQ=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_221350_029700_67785C0E 
-X-CRM114-Status: GOOD (  10.19  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261209_063225_296600_475AAF21 
+X-CRM114-Status: GOOD (  24.06  )
+X-Spam-Score: -0.9 (/)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,7 +135,6 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, Iker Pedrosa <ikerpedrosam@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
@@ -116,113 +145,422 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SpacemiT timer block provides three 32-bit counters with identical
-registers, each with three match comparators and an interrupt output.
-Describe its register range, counter selection, interrupt, functional
-and bus clocks, and reset.
+From: Matt Coster <matt.coster@imgtec.com>
 
-Each counter has its own interrupt output, and the three match
-comparators of a counter share it. Let a node select the counter it uses
-with spacemit,counter, so the node has exactly one interrupt. K1 and K3
-use counter 0.
+There's no need to keep a struct firmware instance around after the
+initial firmware load, as we've already copied everything we need out of
+there during processing.
 
-K3 uses the same register interface, so describe its timer with a
-SoC-specific compatible followed by the K1 fallback.
-
-Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
-Reviewed-by: Anand Moon <linux.amoon@gmail.com>
-Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Signed-off-by: Matt Coster <matt.coster@imgtec.com>
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
 ---
- .../bindings/timer/spacemit,k1-timer.yaml          | 78 ++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
+ drivers/gpu/drm/imagination/pvr_device.c   | 61 ++++++++++++++++--------------
+ drivers/gpu/drm/imagination/pvr_fw.c       | 11 +++---
+ drivers/gpu/drm/imagination/pvr_fw.h       | 15 ++++----
+ drivers/gpu/drm/imagination/pvr_fw_info.c  | 11 +++---
+ drivers/gpu/drm/imagination/pvr_fw_meta.c  | 13 ++++---
+ drivers/gpu/drm/imagination/pvr_fw_mips.c  |  5 ++-
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c |  4 +-
+ 7 files changed, 66 insertions(+), 54 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml b/Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
-new file mode 100644
-index 000000000000..9ff4768e93bd
---- /dev/null
-+++ b/Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
-@@ -0,0 +1,78 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/timer/spacemit,k1-timer.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/gpu/drm/imagination/pvr_device.c b/drivers/gpu/drm/imagination/pvr_device.c
+index 0c4832d2cce1..aa9a117c0038 100644
+--- a/drivers/gpu/drm/imagination/pvr_device.c
++++ b/drivers/gpu/drm/imagination/pvr_device.c
+@@ -350,14 +350,6 @@ pvr_build_firmware_filename(struct pvr_device *pvr_dev, const char *base,
+ 			 gpu_id->v, gpu_id->n, gpu_id->c, major);
+ }
+ 
+-static void
+-pvr_release_firmware(void *data)
+-{
+-	struct pvr_device *pvr_dev = data;
+-
+-	release_firmware(pvr_dev->fw_dev.firmware);
+-}
+-
+ /**
+  * pvr_request_firmware() - Load firmware for a PowerVR device
+  * @pvr_dev: Target PowerVR device.
+@@ -365,11 +357,11 @@ pvr_release_firmware(void *data)
+  * See pvr_build_firmware_filename() for details on firmware file naming.
+  *
+  * Return:
+- *  * 0 on success,
++ *  * A pointer to the loaded firmware on success,
+  *  * Any error returned by pvr_build_firmware_filename(), or
+  *  * Any error returned by request_firmware().
+  */
+-static int
++static const struct firmware *
+ pvr_request_firmware(struct pvr_device *pvr_dev)
+ {
+ 	struct drm_device *drm_dev = &pvr_dev->base;
+@@ -380,7 +372,7 @@ pvr_request_firmware(struct pvr_device *pvr_dev)
+ 	filename = pvr_build_firmware_filename(pvr_dev, "powervr/rogue",
+ 					       PVR_FW_VERSION_MAJOR);
+ 	if (!filename)
+-		return -ENOMEM;
++		return ERR_PTR(-ENOMEM);
+ 
+ 	/*
+ 	 * This function takes a copy of &filename, meaning we can free our
+@@ -396,14 +388,12 @@ pvr_request_firmware(struct pvr_device *pvr_dev)
+ 	drm_info(drm_dev, "loaded firmware %s\n", filename);
+ 	kfree(filename);
+ 
+-	pvr_dev->fw_dev.firmware = fw;
+-
+-	return devm_add_action_or_reset(drm_dev->dev, pvr_release_firmware, pvr_dev);
++	return fw;
+ 
+ err_free_filename:
+ 	kfree(filename);
+ 
+-	return err;
++	return ERR_PTR(err);
+ }
+ 
+ /**
+@@ -701,40 +691,55 @@ pvr_device_info_validate(struct pvr_device *pvr_dev)
+ static int
+ pvr_device_gpu_init(struct pvr_device *pvr_dev)
+ {
++	const struct firmware *firmware;
+ 	int err;
+ 
+ 	err = pvr_load_gpu_id(pvr_dev);
+ 	if (err)
+ 		return err;
+ 
+-	err = pvr_request_firmware(pvr_dev);
+-	if (err)
+-		return err;
++	firmware = pvr_request_firmware(pvr_dev);
++	if (IS_ERR(firmware))
++		return PTR_ERR(firmware);
+ 
+-	err = pvr_fw_load_metadata_and_device_info(pvr_dev);
++	err = pvr_fw_load_metadata_and_device_info(pvr_dev, firmware);
+ 	if (err)
+-		return err;
++		goto out_release_firmware;
+ 
+-	if (PVR_HAS_FEATURE(pvr_dev, meta))
++	if (PVR_HAS_FEATURE(pvr_dev, meta)) {
+ 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_META;
+-	else if (PVR_HAS_FEATURE(pvr_dev, mips))
++	} else if (PVR_HAS_FEATURE(pvr_dev, mips)) {
+ 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_MIPS;
+-	else if (PVR_HAS_FEATURE(pvr_dev, riscv_fw_processor))
++	} else if (PVR_HAS_FEATURE(pvr_dev, riscv_fw_processor)) {
+ 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_RISCV;
+-	else
+-		return -EINVAL;
++	} else {
++		err = -EINVAL;
++		goto out_release_firmware;
++	}
+ 
+ 	err = pvr_device_info_validate(pvr_dev);
+ 	if (err)
+-		return err;
++		goto out_release_firmware;
+ 
+ 	pvr_stream_create_musthave_masks(pvr_dev);
+ 
+ 	err = pvr_set_dma_info(pvr_dev);
+ 	if (err)
+-		return err;
++		goto out_release_firmware;
 +
-+title: SpacemiT K1 timer
++	err = pvr_fw_init(pvr_dev, firmware);
++	if (err)
++		goto out_release_firmware;
 +
-+maintainers:
-+  - Troy Mitchell <troy.mitchell@linux.spacemit.com>
++	err = 0;
 +
-+description:
-+  The timer block contains three 32-bit up counters, each with three match
-+  comparators and an interrupt output. Each counter can use the functional
-+  clock or the internal 32.768 kHz clock and supports free-running and
-+  periodic operation.
++out_release_firmware:
++	if (err)
++		pvr_fw_free_metadata_and_device_info(pvr_dev);
 +
-+properties:
-+  compatible:
-+    oneOf:
-+      - const: spacemit,k1-timer
-+      - items:
-+          - const: spacemit,k3-timer
-+          - const: spacemit,k1-timer
++	release_firmware(firmware);
+ 
+-	return pvr_fw_init(pvr_dev);
++	return err;
+ }
+ 
+ /**
+diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagination/pvr_fw.c
+index 2a5dcd9aeed7..4e082f83cff0 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw.c
++++ b/drivers/gpu/drm/imagination/pvr_fw.c
+@@ -466,6 +466,7 @@ pvr_fw_destroy_structures(struct pvr_device *pvr_dev)
+  * pvr_fw_process() - Process firmware image, allocate FW memory and create boot
+  *                    arguments
+  * @pvr_dev: Device pointer.
++ * @firmware: Firmware to process
+  *
+  * Returns:
+  *  * 0 on success, or
+@@ -473,11 +474,10 @@ pvr_fw_destroy_structures(struct pvr_device *pvr_dev)
+  *  * Any error returned by pvr_fw_object_create_and_map().
+  */
+ static int
+-pvr_fw_process(struct pvr_device *pvr_dev)
++pvr_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware)
+ {
+ 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
+ 	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
+-	const u8 *fw = pvr_dev->fw_dev.firmware->data;
+ 	const struct pvr_fw_section_desc *private_data;
+ 	u8 *fw_code_ptr;
+ 	u8 *fw_data_ptr;
+@@ -572,7 +572,7 @@ pvr_fw_process(struct pvr_device *pvr_dev)
+ 		goto err_free_kdata;
+ 	}
+ 
+-	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, fw,
++	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, firmware,
+ 					       fw_mem->code, fw_mem->data, fw_mem->core_code,
+ 					       fw_mem->core_data, fw_mem->core_code_alloc_size);
+ 
+@@ -743,6 +743,7 @@ pvr_fw_heap_info_init(struct pvr_device *pvr_dev, u32 log2_size, u32 reserved_si
+ /**
+  * pvr_fw_init() - Initialise and boot firmware
+  * @pvr_dev: Target PowerVR device
++ * @firmware: Firmware to load
+  *
+  * On successful completion of the function the PowerVR device will be
+  * initialised and ready to use.
+@@ -754,7 +755,7 @@ pvr_fw_heap_info_init(struct pvr_device *pvr_dev, u32 log2_size, u32 reserved_si
+  *  * -%ETIMEDOUT if firmware processor fails to boot or on register poll timeout.
+  */
+ int
+-pvr_fw_init(struct pvr_device *pvr_dev)
++pvr_fw_init(struct pvr_device *pvr_dev, const struct firmware *firmware)
+ {
+ 	static const struct pvr_fw_defs *fw_defs[PVR_FW_PROCESSOR_TYPE_COUNT] = {
+ 		[PVR_FW_PROCESSOR_TYPE_META] = &pvr_fw_defs_meta,
+@@ -783,7 +784,7 @@ pvr_fw_init(struct pvr_device *pvr_dev)
+ 	if (err)
+ 		goto err_mm_takedown;
+ 
+-	err = pvr_fw_process(pvr_dev);
++	err = pvr_fw_process(pvr_dev, firmware);
+ 	if (err)
+ 		goto err_mm_takedown;
+ 
+diff --git a/drivers/gpu/drm/imagination/pvr_fw.h b/drivers/gpu/drm/imagination/pvr_fw.h
+index 51acefde73ee..45b38d9072a1 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw.h
++++ b/drivers/gpu/drm/imagination/pvr_fw.h
+@@ -18,6 +18,9 @@ struct pvr_file;
+ /* Forward declaration from "pvr_vm.h". */
+ struct pvr_vm_context;
+ 
++/* Forward declaration from <linux/firmware.h> */
++struct firmware;
 +
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: Functional clock
-+      - description: APB bus clock
-+
-+  clock-names:
-+    items:
-+      - const: func
-+      - const: bus
-+
-+  spacemit,counter:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    enum: [0, 1, 2]
-+    description:
-+      Counter used by this node. The block contains three identical counters;
-+      each counter has its own interrupt output, and the three match
-+      comparators of a counter share that output.
-+
-+  interrupts:
-+    maxItems: 1
-+    description: Interrupt output of the counter selected by spacemit,counter.
-+
-+  resets:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - spacemit,counter
-+  - interrupts
-+  - resets
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/spacemit,k1-syscon.h>
-+
-+    timer@d4014000 {
-+        compatible = "spacemit,k1-timer";
-+        reg = <0xd4014000 0x100>;
-+        clocks = <&syscon_apbc CLK_TIMERS1>,
-+                 <&syscon_apbc CLK_TIMERS1_BUS>;
-+        clock-names = "func", "bus";
-+        spacemit,counter = <0>;
-+        interrupts = <23>;
-+        resets = <&syscon_apbc RESET_TIMERS1>;
-+    };
+ #define ROGUE_FWIF_FWCCB_NUMCMDS_LOG2 5
+ 
+ #define ROGUE_FWIF_KCCB_NUMCMDS_LOG2_DEFAULT 7
+@@ -169,7 +172,7 @@ struct pvr_fw_defs {
+ 	 *
+ 	 * Load and process firmware image.
+ 	 * @pvr_dev: Target PowerVR device.
+-	 * @fw: Pointer to firmware image.
++	 * @firmware: Pointer to firmware image.
+ 	 * @fw_code_ptr: Pointer to firmware code section.
+ 	 * @fw_data_ptr: Pointer to firmware data section.
+ 	 * @fw_core_code_ptr: Pointer to firmware core code section. May be %NULL.
+@@ -182,7 +185,7 @@ struct pvr_fw_defs {
+ 	 *  * 0 on success, or
+ 	 *  * Any appropriate error on failure.
+ 	 */
+-	int (*fw_process)(struct pvr_device *pvr_dev, const u8 *fw,
++	int (*fw_process)(struct pvr_device *pvr_dev, const struct firmware *firmware,
+ 			  u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr,
+ 			  u8 *fw_core_data_ptr, u32 core_code_alloc_size);
+ 
+@@ -357,9 +360,6 @@ struct pvr_fw_mem {
+ };
+ 
+ struct pvr_fw_device {
+-	/** @firmware: Handle to the firmware loaded into the device. */
+-	const struct firmware *firmware;
+-
+ 	/** @metadata: Metadata loaded from firmware headers. */
+ 	const struct pvr_fw_metadata *metadata;
+ 
+@@ -456,7 +456,7 @@ extern const struct pvr_fw_defs pvr_fw_defs_meta;
+ extern const struct pvr_fw_defs pvr_fw_defs_mips;
+ extern const struct pvr_fw_defs pvr_fw_defs_riscv;
+ 
+-int pvr_fw_init(struct pvr_device *pvr_dev);
++int pvr_fw_init(struct pvr_device *pvr_dev, const struct firmware *firmware);
+ void pvr_fw_fini(struct pvr_device *pvr_dev);
+ 
+ int pvr_wait_for_fw_boot(struct pvr_device *pvr_dev);
+@@ -560,7 +560,8 @@ pvr_fw_obj_get_object_size(struct pvr_fw_object *fw_obj)
+  * between the types defined above (and in pvr_device_info.h) and the ABI types
+  * defined in pvr_fw_info.h.
+  */
+-int pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev);
++int pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev,
++					 const struct firmware *firmware);
+ void pvr_fw_free_metadata_and_device_info(struct pvr_device *pvr_dev);
+ 
+ /* Util functions defined in pvr_fw_util.c. These are intended for use in pvr_fw_<arch>.c files. */
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_info.c b/drivers/gpu/drm/imagination/pvr_fw_info.c
+index 6a177548594b..06a9a8b78153 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_info.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_info.c
+@@ -232,9 +232,9 @@ pvr_fw_info_header_validate(struct pvr_device *pvr_dev,
+ }
+ 
+ static const struct pvr_fw_metadata *
+-pvr_fw_load_metadata(struct pvr_device *pvr_dev, size_t *device_info_offset_out)
++pvr_fw_load_metadata(struct pvr_device *pvr_dev, const struct firmware *firmware,
++		     size_t *device_info_offset_out)
+ {
+-	const struct firmware *firmware = pvr_dev->fw_dev.firmware;
+ 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
+ 	const struct pvr_fw_layout_entry *layout_entries;
+ 	const struct pvr_fw_info_header *header;
+@@ -317,6 +317,7 @@ pvr_fw_get_device_info(struct pvr_device *pvr_dev, const void *device_info_ptr)
+  * pvr_fw_load_metadata_and_device_info() - Load firmware metadata and
+  * initialise device information
+  * @pvr_dev: Target PowerVR device.
++ * @firmware: Firmware to load from.
+  *
+  * This function must be called before querying device information.
+  *
+@@ -325,13 +326,13 @@ pvr_fw_get_device_info(struct pvr_device *pvr_dev, const void *device_info_ptr)
+  *  * -%EINVAL if firmware validation fails.
+  */
+ int
+-pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev)
++pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev,
++				     const struct firmware *firmware)
+ {
+-	const struct firmware *firmware = pvr_dev->fw_dev.firmware;
+ 	const struct pvr_fw_metadata *metadata;
+ 	size_t device_info_offset = 0;
+ 
+-	metadata = pvr_fw_load_metadata(pvr_dev, &device_info_offset);
++	metadata = pvr_fw_load_metadata(pvr_dev, firmware, &device_info_offset);
+ 	if (IS_ERR(metadata))
+ 		return PTR_ERR(metadata);
+ 
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+index 9cbeb226527a..8b231df27a60 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+@@ -239,7 +239,7 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
+  * process_ldr_command_stream() - Process LDR firmware image and populate
+  *                                firmware sections
+  * @pvr_dev: Device pointer.
+- * @fw: Pointer to firmware image.
++ * @firmware: Pointer to firmware image.
+  * @fw_code_ptr: Pointer to FW code section.
+  * @fw_data_ptr: Pointer to FW data section.
+  * @fw_core_code_ptr: Pointer to FW coremem code section.
+@@ -251,16 +251,18 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
+  *  * -EINVAL on any error in LDR command stream.
+  */
+ static int
+-process_ldr_command_stream(struct pvr_device *pvr_dev, const u8 *fw, u8 *fw_code_ptr,
++process_ldr_command_stream(struct pvr_device *pvr_dev,
++			   const struct firmware *firmware, u8 *fw_code_ptr,
+ 			   u8 *fw_data_ptr, u8 *fw_core_code_ptr,
+ 			   u8 *fw_core_data_ptr, u32 **boot_conf_ptr)
+ {
+ 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
++	const u8 *fw = firmware->data;
+ 	struct rogue_meta_ldr_block_hdr *ldr_header =
+ 		(struct rogue_meta_ldr_block_hdr *)fw;
+ 	struct rogue_meta_ldr_l1_data_blk *l1_data =
+ 		(struct rogue_meta_ldr_l1_data_blk *)(fw + ldr_header->sl_data);
+-	const u32 fw_size = pvr_dev->fw_dev.firmware->size;
++	const u32 fw_size = firmware->size;
+ 	int err;
+ 
+ 	u32 *boot_conf = boot_conf_ptr ? *boot_conf_ptr : NULL;
+@@ -438,7 +440,7 @@ configure_meta_caches(u32 **boot_conf_ptr)
+ }
+ 
+ static int
+-pvr_meta_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
++pvr_meta_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
+ 		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
+ 		    u32 core_code_alloc_size)
+ {
+@@ -455,7 +457,8 @@ pvr_meta_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
+ 	configure_seg_mmu(pvr_dev, &boot_conf);
+ 
+ 	/* Populate FW sections from LDR image. */
+-	err = process_ldr_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr, fw_core_code_ptr,
++	err = process_ldr_command_stream(pvr_dev, firmware, fw_code_ptr,
++					 fw_data_ptr, fw_core_code_ptr,
+ 					 fw_core_data_ptr, &boot_conf);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips.c b/drivers/gpu/drm/imagination/pvr_fw_mips.c
+index 619bc844447b..db89a9bc50a9 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_mips.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_mips.c
+@@ -9,6 +9,7 @@
+ #include "pvr_vm_mips.h"
+ 
+ #include <linux/err.h>
++#include <linux/firmware.h>
+ #include <linux/types.h>
+ 
+ #define ROGUE_FW_HEAP_MIPS_BASE 0xC0000000
+@@ -30,7 +31,7 @@ pvr_mips_fini(struct pvr_device *pvr_dev)
+ }
+ 
+ static int
+-pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
++pvr_mips_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
+ 		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
+ 		    u32 core_code_alloc_size)
+ {
+@@ -44,7 +45,7 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
+ 	dma_addr_t dma_addr;
+ 	int err;
+ 
+-	err = pvr_fw_process_elf_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr,
++	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
+ 						fw_core_code_ptr, fw_core_data_ptr);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_riscv.c b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
+index c59716870677..a88a2b87f61e 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_riscv.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
+@@ -69,7 +69,7 @@ struct rogue_riscv_fw_boot_data {
+ };
+ 
+ static int
+-pvr_riscv_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
++pvr_riscv_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
+ 		     u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
+ 		     u32 core_code_alloc_size)
+ {
+@@ -78,7 +78,7 @@ pvr_riscv_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
+ 	struct rogue_riscv_fw_boot_data *boot_data;
+ 	int err;
+ 
+-	err = pvr_fw_process_elf_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr,
++	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
+ 						fw_core_code_ptr, fw_core_data_ptr);
+ 	if (err)
+ 		goto err_out;
 
 -- 
-2.56.0
+2.43.0
 
 
 _______________________________________________
