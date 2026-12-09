@@ -2,104 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2816C606A32D
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 10:40:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380EE606A32F
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 11:13:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ODaQyad2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=aupt3wQR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EtA+WdPc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5LLDL+v
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
+	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=exEPpd+gKUlMuA0P5uNVbRHhXh+LnUQzZc7AxWj4UVg=; b=ODaQyad2Zf5oZaStY8ro8CzhlW
-	NlW+i/B72PTdr9ww+pi8ukGV1TfGIf+NKZqDHliGPH4O2YhgXVijRrvzRPtMeQPP6S1x6e9dnrxIl
-	UcXmzBtZm4i5QYpTdDvhD7LzL2GHxHWVh41o1RFZQL/6zjnwOIbKFIke/MYDRF3r0842yMD84YnTO
-	ZYWNBBVEgD4FdZ7AF2gGz+CJ/cg1GIbuVe4t2Lt/sL4737iZWlZQj+x+mZivT17XQ0Z1wS1ecGhBn
-	aesizb3v2tu9q6vEP8y4m09nu8tDGXmZlSt35Qrf7qYSUucVzD1MTEIR8uNYR8cdMVotiMGSYlK2n
-	wywZ0vsg==;
+	bh=afaQEU2lkfFtiBuBvVJeZINXrHYJ1DiIITZBoxx9mbs=; b=EtA+WdPchnqTCBkfLMeE/GQDRh
+	vXEUovJvHLujJbZz+CeuvpTFz4KoQ73uJCIRnj6FEBCy8fsiUFQcN5bPew5Xm9h1GjIPGzDR7qjyL
+	+xBtzMUf7M0sis3EsB4wdpb1wXrvEJDtFZsTG2XbCi2aCdx947leE3DDw0XvZhUBDzgiCx6ayN5L7
+	rxug6FVjI6G/0IwdSkzFLht8ojzP3SDv2CpSRT0Z1fAjsTRvbIY4tS+B2TwjRLa3aMzcSVMInvhdJ
+	vr9tmFcgx8IcJkPoav5ssZiuEgadEhgcpY+wLNsqh9vNKzX03PGnvWXmVSuxKfjGpzp+O0VrAssy2
+	nqrElTyg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbF6I-0000000BbnB-3zNa;
-	Wed, 09 Dec 2026 10:40:42 +0000
-Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
+	id 1xbFbz-0000000BjxB-2w2u;
+	Wed, 09 Dec 2026 11:13:27 +0000
+Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbF6E-0000000Bbj4-2tDk
+	id 1xbFbu-0000000BjwK-1OZ6
 	for linux-riscv@lists.infradead.org;
-	Wed, 09 Dec 2026 10:40:41 +0000
-Received: by mail-pf1-x431.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so401669b3a.3
-        for <linux-riscv@lists.infradead.org>; Wed, 09 Dec 2026 02:40:36 -0800 (PST)
+	Wed, 09 Dec 2026 11:13:25 +0000
+Received: by mail-ej1-x630.google.com with SMTP id a640c23a62f3a-c5198302d38so118653766b.0
+        for <linux-riscv@lists.infradead.org>; Wed, 09 Dec 2026 03:13:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1796812836; x=1797417636; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ye/1lxo8ap271nq8PZRvNpWap3J2zTr40lhY9WPhxCs=;
-        b=aupt3wQRYMtXE1/xJjOa08IXySCh8Eel6lp6m0Fq8QPbcxpWCEi22UkdanMEx0KHW5
-         RnpxjGQZDv8axjdBZ9PmzAhDZoAOUd8mZ7zpOaYWhlIbVOgO3ue+0ys4tMorN7AhKGY0
-         QwO3sQgMX5neJKAO6nvSM0/rg09kGDTXxeIoQOBchuJGHbAm0r/fXDsJkUEvTmcre3Ap
-         LujHpmr08umY4jFmVicUIn7tM378S6PlGAA65pvLefj7djlQQNxsw2P5wloFMxf7BFFR
-         XuhitwRDgA6+MjQigItFhcYKbrcgGSK97izAGVV0SUcz2I/CB0VWki1SsiLjIReI8rIi
-         i9ig==
+        d=gmail.com; s=20260707; t=1796814798; x=1797419598; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NZCkT3QPCssoP75UH8gUTGSqdqvX1+5iVKl2qUY4uRo=;
+        b=S5LLDL+vl43NUiIbA5rJMNuLfZE8a4PtUlP/AmU2hRYwPjvatzbaECzToGcd8TC/m4
+         xmYLFQPpkaCPQNTwxiaCUCqvY+2yM58PApRor1LxCVP6+e28LpGmysJLBpHADNfm8DwX
+         a7TrbiClLUh4qGIq1Raq1FVeALoK4AK6BKIVJGLsLnhgsfY3pK2dwQeGIfbCCkI/fW1D
+         JkzrbHDvql2oWvd0GFHTHneu+QVe+Pf7Vcq0M4/SojV6jS8YIn4OIrB8qcXsfmBA44C8
+         jLajonzM6FjRZuW/TABajCG6aSMsYypn9/WWQkBCQD7OatrXPGSEYWLynegN7DawrNnA
+         lH6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796812836; x=1797417636;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ye/1lxo8ap271nq8PZRvNpWap3J2zTr40lhY9WPhxCs=;
-        b=BLo+3nPBBQ7MXIwncnKLeUxhQGKFExqS5BZreBPnLKWMM4y1E4VI1HdFN5+Vc28MaG
-         a0IHYMppADCFT7Ixkjy0Zd3MhGc4hFoa06u1HAkz/u7LtKBbvYZR756j2grOL4lWPbaf
-         2JlfjBdE+sERM3ghKTY81iaP6Lco1MMRTp1QgBh9qyN+eP7ZEQbKKnCydoZ0gPWuUR3X
-         R+3xJMcWDKcF8zIppXXYQBubCICNeD4RftJCfZc7a7lwFN+3TGNfkRhPEnoSpfH6j3Sl
-         dr4i8VhjUd9qRC/p9j6Btl24LQ64szDNuwbfjzB5kY63zIuShDP0GuGmix7+VXCo04mh
-         wYzQ==
-X-Forwarded-Encrypted: i=1; AL+hErGJFGT0vXMzd1yfE17PKmq17fCPgaDFfrRc8eytH4cW0Xw7RwlSeoNfMMisYeFU5khhfd4K58gDKBryLQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEC8ECSOEnmo9xz7QEaKJcqUJPEIO4s5P8Y1Q9Gtcx8tqDj+utC
-	fAdlrIAA777vM6OiNHQ7Oq2AuXu9ZGp/pSsgzgObo8aQWtE2hRAn4O98+aLxWPxCOWY=
-X-Gm-Gg: AZFdTZc/dvPajnCnd5CMlwmg3/lMOg0aeYGrHHVfJOFhc2G6VjnBg9uGcLetOS1B3vK
-	28po1j0rVxPrIKQX5Ix6aRm0g1AxTSLoXSLBagFqHmEqLQHOsnMb8k8SAXDneKbBrraF/CfzL9c
-	98cscd0AzDzTNfATHzhDJ9vKcZO7xzTE99R20+gnRvyC9+9hNcddIwKOQVgng9UjP1m4UgX43LM
-	eJ0JOvJs5RAWz7yJOTD+aSbBVwCQyz9H82Z7lAMEsE8zH7KqSPeHFutGG0naEdXP1rX/rQGTzOc
-	8vCr1sucIfq9lk4YHUvAvfXbXgkm3clnqgHuaS01aEKuMOgAVAGbVb/BsfYCkSlQuweTNhspI16
-	Eprz0JPgWOOhKb7kKotDCPsmhUvDgqyozpAxLOg+ST4Jx3TTqX8JikRwt/NSC/1u2X32fyRZXRG
-	OBYN2en3bUs9c/iUZDBPUXVPH+/82mOGh7XloNUPiBKqdyMSQsTyKBAvWSgVK5myoHxKkYwV4aU
-	Y6ZBuVWQIslHrbnD2t/FHnwUNJEJOPVPObQ17kC+AnBYArkuTVmjg0abawjoy3TPMubfzvpd5BC
-	SZgqoPzjm3HmiwXSWVX5la2gPBk=
-X-Received: by 2002:a05:6a00:92a6:b0:8e0:5374:19a8 with SMTP id d2e1a72fcca58-8e4ff0fa9efmr2871446b3a.9.1796812835773;
-        Wed, 09 Dec 2026 02:40:35 -0800 (PST)
-Received: from localhost ([136.226.240.181])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc378a16sm1395339b3a.39.2026.12.09.02.40.35
+        d=1e100.net; s=20260707; t=1796814798; x=1797419598;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=NZCkT3QPCssoP75UH8gUTGSqdqvX1+5iVKl2qUY4uRo=;
+        b=Uyhni/NogA0MadZm7i6Fs6NHDUZLmQMXxPLs8yRQ3fzQxaCwsnGUDM8uysnY1S1Ut/
+         feG1cBEzWtBtyemzdP/gMhqUW6LZFw8JwQtULv8a1G9rC9fHZiR3ENXh6OFSBQje7YJi
+         sM0uQfsK1UKcmEDAgP0Hy/VsQijCYSIraPW+MKFGDK5bfF58cjhoLJQmjJYdM+G0mLfn
+         6aW0SEnKR/NhggwvYKwbRIWCOvk69PBQPdVy3XWPyXlbvwj0RAORp10D594ZTZZJ3AjQ
+         tGTHbMOBHRYuqTNdLOI9EzF4J6mI7y34OXQOM6YKyF1Jja7QnEzEg1Wf/G25kFQEN6hW
+         x8Wg==
+X-Forwarded-Encrypted: i=1; AL+hErGE1d0hGYuWZNshOZKxTygwzJ/HejrBoiMgGhIdf9bvOA/L+prqD75MKKO6bB+Nm2oM8IL+QOlffFTzDw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHT94u+GlrQm3vvoo/UgvvHALCz4v/O0wrGrpqKiS/wdibrxQwR
+	VpyHBE62kCZwYqoE6W8AJv1XHhwPbM2tyIYd7uQ09bipNck14VZYSGdy
+X-Gm-Gg: AZFdTZfnTgskvJq/P27IpHHqEcsAgyO9+LK9PPwhJEE49HVzGldGqgbFoz1Exxe5Xm1
+	7+PjFRNSa1XOlrAyLpHZBzINwU2qf887RBLc09K7pMcTPhiu+0UrP9J0yYC7lv+Jhb4f4Z9XYuy
+	OREzoSR41+X7UEdQmGhOz73EIU51YIgKqQBHk2kDuBeBiUp/X4e5GgZdsjkvvv/D+Ypqbk6MVGD
+	ILEMQ0fCkgQPVsoUK7wZ6Ml7rMweOrMvlcANF9YFQrR00gl+GUL/CxzFHpJetNbknyEC34jK4ec
+	vX/0KDLtr2/L6rQJJ1MZBsG5xcM6qtT1xXaHxXHLvxxCpqbN/GGFGMV/yCKWVFQ6oZg0aO7NSkk
+	sfr4OiPuB8g92qBEBjQ72b58pwKhG0yDpcNEb+U5UAK8OWBBwqFrtG2Yfqx1UIC3yOcKlpgffP1
+	rP8J6F7rPrjP+maxgHHW2sBxNY9kdPqxFuPWdYq4mxuEtnFsao/qN4UYTsvhfGhcVYrfEVOAbPV
+	eNBZQeeQ84/SgLP2p67lkdNaD7DKiKDHrVH+ehv57wdeKLQ8Gf35RFp7P4V9wMIoP1jTotqKOid
+	ueiC4QPWpbvy39TL0Z8+K/wZBWu0j8ff7kWP8bWi50cgrRPbwaoeVnjI1haEsyE=
+X-Received: by 2002:a17:907:1610:b0:c51:37ec:380f with SMTP id a640c23a62f3a-c5595e02372mr194961666b.0.1796814797848;
+        Wed, 09 Dec 2026 03:13:17 -0800 (PST)
+Received: from [127.0.1.1] (89-65-152-218.dynamic.play.pl. [89.65.152.218])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c52d36sm69047966b.61.2026.12.09.03.13.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:40:35 -0800 (PST)
-From: Yu-Chien Peter Lin <peter.lin@sifive.com>
-To: devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	pjw@kernel.org,
-	samuel.holland@sifive.com,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	peter.lin@sifive.com,
-	jim.shu@sifive.com,
-	zong.li@sifive.com,
-	greentime.hu@sifive.com,
-	robin.randhawa@sifive.com,
-	raymond.mao@riscstar.com,
-	anup@brainfault.org
-Subject: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard Checker
-Date: Wed,  9 Dec 2026 18:40:31 +0800
-Message-Id: <20261209104031.190581-1-peter.lin@sifive.com>
-X-Mailer: git-send-email 2.34.1
+        Wed, 09 Dec 2026 03:13:17 -0800 (PST)
+From: Roman 'Hedin' Storozhenko <romeusmeister@gmail.com>
+Date: Wed, 09 Dec 2026 12:13:06 +0100
+Subject: [PATCH RESEND v8] riscv: mm: Trace TLB flush requests
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Message-Id: <20261209-tlb_tracepoint-v8-1-c724fb68536a@gmail.com>
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Jisheng Zhang <jszhang@kernel.org>, 
+ =?utf-8?q?Radim_Kr=C4=8Dm=C3=A1=C5=99?= <rkrcmar@ventanamicro.com>, 
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, 
+ Drew Fustini <fustini@kernel.org>, 
+ Roman 'Hedin' Storozhenko <romeusmeister@gmail.com>
+X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_024040_037593_72C8BE3D 
-X-CRM114-Status: GOOD (  14.95  )
+X-CRM114-CacheID: sfid-20261209_031322_653476_252126A7 
+X-CRM114-Status: GOOD (  26.38  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,227 +110,516 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add binding for the SiFive wgChecker, a programmable access controller
-integrated in the interconnect fabric of RISC-V Worlds-capable SoCs.
+Make RISC-V TLB flush requests observable together with the
+architecture-specific context available when the request reaches
+the RISC-V implementation.
 
-At this initial stage, the binding is designed for M-mode firmware
-to configure wgChecker partitions during platform initialization.
-Linux typically runs as an untrusted World and does not require a
-wgChecker driver; instead, it operates within the constraints enforced
-by firmware-configured partitions.
+The generic tlb:tlb_flush event provides reason and page-count
+information. At the RISC-V implementation level, additional
+context is available, including the invalidation range and stride,
+ASID, target CPU mask, and invalidation scope.
 
-wgChecker acts as an access-controllers provider, with consumers
-(protected devices) referencing it via the standard access-controllers
-phandle to declare their access requirements.
+This context is useful for debugging and workload analysis. The
+target CPU mask shows the address-space CPU footprint involved in
+an invalidation, while range and stride distinguish requests at
+different mapping granularities. The ASID and scope help correlate
+requests with MM, scheduler, IPI, and firmware activity.
 
-Link: https://github.com/riscvarchive/security/blob/main/papers/worldguard%20proposal.pdf
-Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
+Add riscv_tlb:riscv_tlb_flush_request in flush_tlb_all() and
+__flush_tlb_range(). Record start, size, stride, ASID (or the
+no-ASID sentinel), whether an mm is associated with the request,
+the target CPU mask and its weight, and the derived scope.
+
+Record the complete target mask because CPU identity cannot be
+reconstructed from a count. Calculate its weight from the recorded
+bitmap so both fields agree even if mm_cpumask() changes during
+recording.
+
+The event describes an invalidation request before dispatch. It
+does not report whether a remote flush uses SBI RFENCE or Linux
+cross-CPU coordination, since that choice is effectively established
+during initialization rather than made for each request.
+
+The address field (start) may contain kernel virtual addresses
+for flushes involving kernel mappings. Require perf tracepoint
+permissions even for counting-only events, since perf filters
+could otherwise reveal address information through event counts.
+
+Tested on QEMU virt with OpenSBI using local and shared-mm
+mprotect()/munmap() workloads, exercising single, range, and
+address-space invalidations. A MADV_PAGEOUT reclaim workload
+exercised global flushes. All four scope values were observed.
+
+Confirmed that trace-cmd records the event and that perf can count
+it with sufficient privileges. With perf_event_paranoid=0,
+unprivileged attempts to count the event using perf were denied,
+as intended.
+
+Document the event fields, request semantics, limitations, and
+usage through tracefs and userspace tracing tools.
+
+Tested local and shared-mm invalidations with
+CONFIG_UBSAN_ALIGNMENT=y on QEMU virt without tracepoint-related
+alignment warnings.
+
+Built with and without CONFIG_PERF_EVENTS.
+
+Built and verified the RISC-V HTML documentation.
+
+Signed-off-by: Roman 'Hedin' Storozhenko <romeusmeister@gmail.com>
 ---
-Note: This patch is split from the RISC-V Worlds and SiFive WorldGuard DT
-bindings series v3 [1]. It is submitted separately so that the pending
-RV-Worlds ISA DT bindings do not block the review and integration of this
-SiFive wgChecker binding.
+Add a RISC-V tracepoint for observing TLB invalidation requests
+before they are dispatched by the architecture-specific
+implementation.
 
-[1] https://lore.kernel.org/linux-devicetree/20260812122131.1534906-1-peter.lin@sifive.com/
+The generic tlb:tlb_flush event describes TLB flush activity using
+reason and page-count information. The RISC-V event records
+additional context, including the invalidation range and stride,
+ASID, target CPU mask and its weight, and derived request scope.
+
+This context helps correlate TLB invalidation activity with MM,
+scheduler, IPI, and firmware activity. The event describes the
+request rather than the execution backend. SBI RFENCE versus Linux
+cross-CPU coordination is effectively determined at initialization
+rather than selected independently for each request.
+
+The target CPU mask weight is derived from the recorded bitmap to
+keep both fields consistent under concurrent mm_cpumask() updates.
+Since the address field (start) may contain kernel virtual
+addresses, the event requires perf tracepoint permissions even
+for counting-only access.
+
+Tested on QEMU virt with OpenSBI using local and shared-mm
+mprotect()/munmap() workloads. A MADV_PAGEOUT reclaim workload
+on QEMU virt with APLIC+IMSIC exercised global flushes. All four
+scope values -- single, range, address-space, and all -- were
+observed.
+
+Confirmed trace-cmd recording and privileged perf counting.
+With perf_event_paranoid=0, unprivileged attempts to count the
+event using perf were denied, as intended. The kernel was built
+with and without CONFIG_PERF_EVENTS.
+
+Tested local and shared-mm invalidations with
+CONFIG_UBSAN_ALIGNMENT=y on QEMU virt without tracepoint-related
+alignment warnings.
 ---
- .../access-controllers/sifive,wgchecker2.yaml | 178 ++++++++++++++++++
- 1 file changed, 178 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
+Changes in v8:
+- Rebase on the current RISC-V for-next branch (c9b3feb61e61)
+- Add documentation describing the trace event fields, request
+  semantics, limitations, and usage.
+- Link to v7: https://lore.kernel.org/r/20261019-tlb_tracepoint-v7-1-4cc3e99d387a@gmail.com
 
-diff --git a/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml b/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
+Changes in v7:
+- Rename the tracepoint header to asm/tlb_trace.h to make its
+  purpose explicit, as suggested by Steven Rostedt.
+- Link to v6: https://lore.kernel.org/r/20261018-tlb_tracepoint-v6-1-14476427870f@gmail.com
+
+Changes in v6:
+- Change the scope field from u8 to u32 to ensure the dynamic
+  CPU mask is properly aligned for bitmap operations.
+- Verify local and shared-mm TLB flush tracing with
+  CONFIG_UBSAN_ALIGNMENT=y on QEMU virt.
+- Link to v5: https://lore.kernel.org/r/20261017-tlb_tracepoint-v5-1-256fb5393a7f@gmail.com
+
+Changes in v5:
+- Move the architecture-specific trace event definition under
+  arch/riscv/, as requested by Steven Rostedt.
+- Calculate target_mask_weight from the recorded CPU mask to
+  keep both fields consistent under concurrent updates.
+- Require perf tracepoint permissions for counting-only access,
+  since the event may expose kernel virtual addresses.
+- Link to v4: https://lore.kernel.org/r/20261015-tlb_tracepoint-v4-1-f238a2bd8f7e@gmail.com
+
+Changes in v4:
+- Drop unrelated whitespace-only changes in arch/riscv/mm/tlbflush.c.
+- Link to v3: https://lore.kernel.org/all/20261015-tlb_tracepoint-v3-1-eef305a3bb63@gmail.com/
+
+Changes in v3:
+- Rebase on current RISC-V for-next.
+- Thanks to Jisheng Zhang for pointing out that SBI RFENCE versus Linux
+  cross-CPU coordination is effectively a system-wide choice established
+  during initialization rather than a per-request decision.
+- Drop the local/SBI RFENCE/cross-CPU path field.
+- Rename the event from riscv_tlb_flush_path to
+  riscv_tlb_flush_request and refocus it on the semantic TLB
+  invalidation request.
+- Emit one request event independently of the mechanism subsequently
+  used to perform the invalidation.
+- Address checkpatch.pl --strict alignment issues.
+- Link to v2: https://lore.kernel.org/r/20260830-tlb_tracepoint-v2-1-e3c88c24df5b@gmail.com
+
+Changes in v2:
+- Use trace_call__riscv_tlb_flush_path() after the explicit
+  trace_riscv_tlb_flush_path_enabled() check to avoid a second
+  tracepoint static-key test, as suggested by Steven Rostedt.
+- Link to v1: https://lore.kernel.org/r/20260829-tlb_tracepoint-v1-1-dfdaede7e741@gmail.com
+---
+ Documentation/arch/riscv/index.rst     |   1 +
+ Documentation/arch/riscv/tlb-trace.rst | 137 +++++++++++++++++++++++++++++++++
+ arch/riscv/include/asm/tlb_trace.h     | 103 +++++++++++++++++++++++++
+ arch/riscv/mm/tlbflush.c               |  45 ++++++++++-
+ 4 files changed, 282 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/arch/riscv/index.rst b/Documentation/arch/riscv/index.rst
+index ac535c52d509..a5450811e4af 100644
+--- a/Documentation/arch/riscv/index.rst
++++ b/Documentation/arch/riscv/index.rst
+@@ -9,6 +9,7 @@ RISC-V architecture
+     boot
+     boot-image-header
+     vm-layout
++    tlb-trace
+     hwprobe
+     patch-acceptance
+     uabi
+diff --git a/Documentation/arch/riscv/tlb-trace.rst b/Documentation/arch/riscv/tlb-trace.rst
 new file mode 100644
-index 000000000000..a43dc737bfeb
+index 000000000000..c664df20d7ef
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
-@@ -0,0 +1,178 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+# Copyright (C) 2026 SiFive, Inc.
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/access-controllers/sifive,wgchecker2.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/Documentation/arch/riscv/tlb-trace.rst
+@@ -0,0 +1,137 @@
++.. SPDX-License-Identifier: GPL-2.0
 +
-+title: SiFive WorldGuard Checker
++========================
++RISC-V TLB Flush Tracing
++========================
 +
-+maintainers:
-+  - Yu-Chien Peter Lin <peter.lin@sifive.com>
++Overview
++========
 +
-+description: |
-+  The RISC-V Worlds ISA extension defines World IDs (WIDs) as architectural
-+  identifiers that tag each system transaction with its originating context.
-+  System integrators assign WIDs to execution contexts such as privilege
-+  modes, trusted execution environments, or other isolation boundaries.
++The RISC-V Linux kernel provides the
++``riscv_tlb:riscv_tlb_flush_request`` trace event to observe TLB
++invalidation requests at the architecture-specific implementation.
++The event records the virtual address range, stride, ASID, target CPU
++mask, and derived request scope.
 +
-+  The SiFive WorldGuard Checker is a hardware firewall positioned in the
-+  system interconnect fabric. It supports up to 32 WIDs and inspects every
-+  transaction, evaluating the WID against access control policies encoded
-+  in checker slots for each protected resource. Transactions from
-+  unauthorized WIDs are blocked and reported as bus errors, interrupts, or
-+  both.
++This information can help correlate TLB invalidation requests with
++memory management, scheduler, IPI, and firmware activity. The event
++reports the request before dispatch; it does not identify the mechanism
++used to carry it out or confirm that a particular hart invalidated its
++TLB. In particular, it does not distinguish SBI RFENCE from Linux
++cross-CPU coordination.
 +
-+  This enables spatial partitioning of memory regions and memory-mapped
-+  devices across execution contexts. Different address ranges can enforce
-+  distinct policies, allowing isolated workloads to coexist with
-+  hardware-enforced protection.
++Event fields
++============
 +
-+  The wgChecker acts as an access-controller provider as defined in the
-+  access-controllers framework. Protected devices are consumers that
-+  declare their access policy via the access-controllers property.
++``start``
++    Starting virtual address supplied with the invalidation request.
++    It is not a meaningful range boundary for a full global flush.
++    Requests involving kernel mappings may contain kernel virtual
++    addresses.
 +
-+allOf:
-+  - $ref: /schemas/access-controllers/access-controllers.yaml#
++``size``
++    Size of the requested range in bytes. ``FLUSH_TLB_MAX_SIZE``
++    denotes a full-range invalidation.
 +
-+properties:
-+  compatible:
-+    items:
-+      - enum:
-+          - qemu,wgchecker2
-+      - const: sifive,wgchecker2
++``stride``
++    Invalidation granularity supplied to the RISC-V implementation.
++    It may be zero for a full global flush.
 +
-+  reg:
-+    maxItems: 1
++``asid``
++    Address-space identifier, or ``FLUSH_TLB_NO_ASID`` when no ASID
++    is specified. ASIDs can be reused and must not be treated as
++    persistent identifiers of address spaces.
 +
-+  interrupts:
-+    maxItems: 1
-+    description:
-+      Interrupt line asserted when a WID access violation is detected and
-+      interrupt reporting is enabled in the slot configuration (IR or IW
-+      bits set).
++``has_mm``
++    Whether the request is associated with an ``mm_struct``.
 +
-+  "#access-controller-cells":
-+    const: 1
-+    description:
-+      Specifies the partition identifier to reference a partition child
-+      node that defines the access control region, WID permissions, and
-+      access failure configuration. The special ID 0xFFFFFFFF indicates
-+      that the consumer is not associated with any partition. No partition
-+      applies to it and no access is granted.
++``target_cpus``
++    CPU mask associated with the request. For an mm-associated
++    request, it reflects the relevant address-space CPU mask;
++    for a global request, it reflects the online CPU mask supplied
++    at the tracepoint. It does not prove which CPUs or harts
++    actually performed an invalidation.
 +
-+  "#address-cells":
-+    const: 1
++``target_mask_weight``
++    Number of CPUs in the recorded ``target_cpus`` bitmap.
 +
-+  "#size-cells":
-+    const: 0
++``scope``
++    Derived invalidation scope:
 +
-+patternProperties:
-+  "^partition@[0-9a-f]+$":
-+    type: object
-+    additionalProperties: false
++    * ``single``: a range no larger than one stride.
++    * ``range``: a range larger than one stride.
++    * ``address-space``: a full-range request with an associated
++      ``mm_struct``.
++    * ``all``: a full-range request without an associated
++      ``mm_struct``.
 +
-+    properties:
-+      reg:
-+        maximum: 0xFFFFFFFE
-+        description:
-+          Partition identifier. Must be unique within the wgChecker node.
-+          The value 0xFFFFFFFF is reserved and must not be used.
++Using the event
++===============
 +
-+      sifive,wg-region:
-+        $ref: /schemas/types.yaml#/definitions/uint32-array
-+        description:
-+          Protected memory region encoded as a base address and size.
-+        items:
-+          - description: Upper 32 bits of the base address
-+          - description: Lower 32 bits of the base address
-+          - description: Upper 32 bits of the region size
-+          - description: Lower 32 bits of the region size
++The event is available through tracefs when kernel event tracing is
++configured. The commands below assume tracefs is mounted at
++``/sys/kernel/tracing`` and are run with sufficient privileges.
 +
-+      sifive,slot-permissions:
-+        $ref: /schemas/types.yaml#/definitions/uint64
-+        description: |
-+          64-bit WID permission bitmap. Each WID N uses two consecutive bits:
-+            - bit[2*N]  : Read  permission for WID N
-+            - bit[2*N+1]: Write permission for WID N
-+          Set bits grant access.
++Inspect the available event fields::
 +
-+      sifive,slot-config:
-+        $ref: /schemas/types.yaml#/definitions/uint32
-+        maximum: 0x1F
-+        description: |
-+          Access failure configuration flags for this slot:
-+            bit[0] (ER): report read  violations as bus errors
-+            bit[1] (EW): report write violations as bus errors
-+            bit[2] (IR): report read  violations via interrupt
-+            bit[3] (IW): report write violations via interrupt
-+            bit[4] (L) : lock this slot against further modification
-+          Bits[5:31] are reserved and must be zero.
++    # cat /sys/kernel/tracing/events/riscv_tlb/riscv_tlb_flush_request/format
 +
-+    required:
-+      - reg
-+      - sifive,wg-region
-+      - sifive,slot-permissions
-+      - sifive,slot-config
++To record requests, clear the current trace buffer and enable the event::
 +
-+required:
-+  - compatible
-+  - reg
-+  - "#address-cells"
-+  - "#size-cells"
-+  - "#access-controller-cells"
++    # cd /sys/kernel/tracing
++    # echo > trace
++    # echo 1 > events/riscv_tlb/riscv_tlb_flush_request/enable
 +
-+additionalProperties: false
++Run a workload that changes memory mappings or permissions, for example
++one using ``munmap()`` or ``mprotect()``. Then disable the event and
++read the buffer::
 +
-+examples:
-+  - |
-+    // Example 1: Peripheral device protection
++    # echo 0 > events/riscv_tlb/riscv_tlb_flush_request/enable
++    # cat trace
 +
-+    access-controller@c1000 {
-+        compatible = "qemu,wgchecker2", "sifive,wgchecker2";
-+        reg = <0xc1000 0x1000>;
-+        #access-controller-cells = <1>;
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+        interrupts = <80 4>;
++``trace_pipe`` can be used instead of ``trace`` to consume events as
++they occur. Clearing ``trace`` affects the current tracing instance;
++avoid doing so while another tracing session is using it.
 +
-+        partition@0 {
-+            reg = <0>;
-+            sifive,wg-region = <0x0 0x000c0000 0x0 0x00001000>;
-+            sifive,slot-permissions = <0x0 0x000000c3>;
-+            sifive,slot-config = <0x0f>;
-+        };
-+    };
++Example output
++==============
 +
-+  - |
-+    // Example 2: DRAM partitioning with multiple regions
++The following lines were captured in separate QEMU ``virt`` test runs.
++Addresses, ASIDs, CPU masks, and timestamps depend on the workload and
++system configuration::
 +
-+    access-controller@40000000 {
-+        compatible = "qemu,wgchecker2", "sifive,wgchecker2";
-+        reg = <0x40000000 0x1000>;
-+        #access-controller-cells = <1>;
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+        interrupts = <82 4>;
++    tlb_workload-ri-290 [000] ...5. 748.436198: riscv_tlb_flush_request: start=0xfffffffffff000 size=0x1000 stride=0x1000 asid=0x158 has_mm=1 target_mask_weight=1 target_cpus=00000000,00000001 scope=single
++    tlb_workload-ri-290 [000] ...1. 748.580051: riscv_tlb_flush_request: start=0x7fff891e2000 size=0x20000 stride=0x1000 asid=0x158 has_mm=1 target_mask_weight=2 target_cpus=00000000,00000003 scope=range
++    tlb_scope_all-r-309 [000] ...1. 986.214468: riscv_tlb_flush_request: start=0 size=0xffffffffffffffff stride=0x1000 asid=0xffffffffffffffff has_mm=0 target_mask_weight=3 target_cpus=0-2 scope=all
 +
-+        partition@0 {
-+            reg = <0>;
-+            sifive,wg-region = <0x0 0x80000000 0x0 0x40000000>;
-+            sifive,slot-permissions = <0x0 0x000000cf>;
-+            sifive,slot-config = <0x0f>;
-+        };
++The first request covers one 4 KiB stride. The second covers a 128 KiB
++range and records two target CPUs (mask ``0x3``). The last is an
++mm-independent full-range request; its target mask includes CPUs 0-2.
++The different CPU-mask representations reflect tracing output options.
 +
-+        partition@1 {
-+            reg = <1>;
-+            sifive,wg-region = <0x0 0xc0000000 0x0 0x01000000>;
-+            sifive,slot-permissions = <0x0 0x000000cc>;
-+            sifive,slot-config = <0x0f>;
-+        };
++Userspace tools
++---------------
 +
-+        partition@2 {
-+            reg = <2>;
-+            sifive,wg-region = <0x0 0xc1000000 0x0 0x3f000000>;
-+            sifive,slot-permissions = <0x0 0x000000cf>;
-+            sifive,slot-config = <0x0f>;
-+        };
-+    };
++The event may also be recorded with the external ``trace-cmd`` tool::
++
++    # trace-cmd record -e riscv_tlb:riscv_tlb_flush_request ./workload
++    # trace-cmd report
++
++It is also accessible to perf and other tools supporting kernel trace
++events, subject to access permissions. For general tracefs usage and
++event filtering, see ``Documentation/trace/events.rst``.
++
++Limitations
++===========
++
++This event describes a Linux TLB invalidation request, not hardware TLB
++state, the execution path within firmware, or completion of remote
++invalidation operations.
++
++The recorded CPU mask and its weight agree, but copying a concurrently
++changing mask does not provide an atomic snapshot of all CPU or
++address-space state.
++
++Since the event can contain kernel virtual addresses, access to its
++trace data must be appropriately restricted. Perf access permissions
++also apply to counting-only use of this event.
+diff --git a/arch/riscv/include/asm/tlb_trace.h b/arch/riscv/include/asm/tlb_trace.h
+new file mode 100644
+index 000000000000..60b48eb0d355
+--- /dev/null
++++ b/arch/riscv/include/asm/tlb_trace.h
+@@ -0,0 +1,103 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM riscv_tlb
++
++#if !defined(_TRACE_RISCV_TLB_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_RISCV_TLB_TRACE_H
++
++#include <linux/cpumask.h>
++#include <linux/tracepoint.h>
++#include <linux/perf_event.h>
++
++#ifndef _TRACE_RISCV_TLB_ENUMS
++#define _TRACE_RISCV_TLB_ENUMS
++
++enum riscv_tlb_flush_scope {
++	RISCV_TLB_FLUSH_SCOPE_SINGLE,
++	RISCV_TLB_FLUSH_SCOPE_RANGE,
++	RISCV_TLB_FLUSH_SCOPE_ADDRESS_SPACE,
++	RISCV_TLB_FLUSH_SCOPE_ALL,
++};
++
++#endif /* _TRACE_RISCV_TLB_ENUMS */
++
++TRACE_DEFINE_ENUM(RISCV_TLB_FLUSH_SCOPE_SINGLE);
++TRACE_DEFINE_ENUM(RISCV_TLB_FLUSH_SCOPE_RANGE);
++TRACE_DEFINE_ENUM(RISCV_TLB_FLUSH_SCOPE_ADDRESS_SPACE);
++TRACE_DEFINE_ENUM(RISCV_TLB_FLUSH_SCOPE_ALL);
++
++#define show_riscv_tlb_flush_scope(scope) \
++	__print_symbolic(scope, \
++		{ RISCV_TLB_FLUSH_SCOPE_SINGLE,        "single" }, \
++		{ RISCV_TLB_FLUSH_SCOPE_RANGE,         "range" }, \
++		{ RISCV_TLB_FLUSH_SCOPE_ADDRESS_SPACE, "address-space" }, \
++		{ RISCV_TLB_FLUSH_SCOPE_ALL,           "all" })
++
++/*
++ * Record the invalidation request received by the RISC-V architecture code
++ *
++ * The target CPU mask represents the CPUs Linux intends to cover for the
++ * request. It can be correlated with per-CPU activity, but does not describe
++ * which harts ultimately performed an invalidation.
++ *
++ * The ASID is hardware-visible and may be reused. It must not be treated as a
++ * persistent identifier for an mm.
++ *
++ * The stride describes the invalidation granularity supplied to the RISC-V
++ * implementation.
++ *
++ * The event records the invalidation request before it is dispatched. It does
++ * not describe the mechanism used to execute the request.
++ *
++ */
++TRACE_EVENT(riscv_tlb_flush_request,
++	    TP_PROTO(unsigned long start, unsigned long size,
++		     unsigned long stride, unsigned long asid, bool has_mm,
++		     const struct cpumask *cmask,
++		     enum riscv_tlb_flush_scope scope),
++
++	TP_ARGS(start, size, stride, asid, has_mm, cmask, scope),
++
++	TP_STRUCT__entry(__field(unsigned long, start)
++		__field(unsigned long, size)
++		__field(unsigned long, stride)
++		__field(unsigned long, asid)
++		__field(bool, has_mm)
++		__field(unsigned int, target_mask_weight)
++		__cpumask(target_cpus)
++		__field(u32, scope)
++	),
++
++	TP_fast_assign(__entry->start = start;
++		__entry->size = size;
++		__entry->stride = stride;
++		__entry->asid = asid;
++		__entry->has_mm = has_mm;
++		__assign_cpumask(target_cpus, cpumask_bits(cmask));
++		__entry->target_mask_weight = cpumask_weight((const struct cpumask *)
++						     __get_cpumask(target_cpus));
++		__entry->scope = scope;
++	),
++
++	TP_printk("start=%#lx size=%#lx stride=%#lx asid=%#lx has_mm=%d target_mask_weight=%u target_cpus=%s scope=%s",
++		  __entry->start, __entry->size, __entry->stride,
++		  __entry->asid, __entry->has_mm,
++		  __entry->target_mask_weight, __get_cpumask(target_cpus),
++		  show_riscv_tlb_flush_scope(__entry->scope))
++);
++
++#ifdef CONFIG_PERF_EVENTS
++TRACE_EVENT_PERF_PERM(riscv_tlb_flush_request,
++		      perf_allow_tracepoint());
++#endif
++
++#endif /* _TRACE_RISCV_TLB_TRACE_H */
++
++#undef TRACE_INCLUDE_PATH
++#undef TRACE_INCLUDE_FILE
++
++#define TRACE_INCLUDE_PATH asm
++#define TRACE_INCLUDE_FILE tlb_trace
++
++/* This part must be outside protection. */
++#include <trace/define_trace.h>
+diff --git a/arch/riscv/mm/tlbflush.c b/arch/riscv/mm/tlbflush.c
+index a74a7d5258aa..815867c34e18 100644
+--- a/arch/riscv/mm/tlbflush.c
++++ b/arch/riscv/mm/tlbflush.c
+@@ -9,6 +9,9 @@
+ #include <asm/mmu_context.h>
+ #include <asm/cpufeature.h>
+ 
++#define CREATE_TRACE_POINTS
++#include <asm/tlb_trace.h>
++
+ #define has_svinval()	riscv_has_extension_unlikely(RISCV_ISA_EXT_SVINVAL)
+ 
+ /*
+@@ -63,6 +66,32 @@ void local_flush_tlb_kernel_range(unsigned long start, unsigned long end)
+ 	local_flush_tlb_range_asid(start, end - start, PAGE_SIZE, FLUSH_TLB_NO_ASID);
+ }
+ 
++static enum riscv_tlb_flush_scope
++riscv_tlb_get_flush_scope(unsigned long size, unsigned long stride, bool has_mm)
++{
++	if (size == FLUSH_TLB_MAX_SIZE)
++		return has_mm ? RISCV_TLB_FLUSH_SCOPE_ADDRESS_SPACE :
++			RISCV_TLB_FLUSH_SCOPE_ALL;
++
++	return size <= stride ? RISCV_TLB_FLUSH_SCOPE_SINGLE :
++		RISCV_TLB_FLUSH_SCOPE_RANGE;
++}
++
++static __always_inline void
++riscv_tlb_trace_flush_request(const struct cpumask *cmask, unsigned long start,
++			      unsigned long size, unsigned long stride,
++			      unsigned long asid, bool has_mm)
++{
++	enum riscv_tlb_flush_scope scope;
++
++	if (!trace_riscv_tlb_flush_request_enabled())
++		return;
++
++	scope = riscv_tlb_get_flush_scope(size, stride, has_mm);
++	trace_call__riscv_tlb_flush_request(start, size, stride, asid, has_mm,
++					    cmask, scope);
++}
++
+ static void __ipi_flush_tlb_all(void *info)
+ {
+ 	local_flush_tlb_all();
+@@ -70,12 +99,18 @@ static void __ipi_flush_tlb_all(void *info)
+ 
+ void flush_tlb_all(void)
+ {
+-	if (num_online_cpus() < 2)
++	riscv_tlb_trace_flush_request(cpu_online_mask, 0,
++				      FLUSH_TLB_MAX_SIZE, 0,
++				      FLUSH_TLB_NO_ASID, false);
++
++	if (num_online_cpus() < 2) {
+ 		local_flush_tlb_all();
+-	else if (riscv_use_sbi_for_rfence())
+-		sbi_remote_sfence_vma_asid(NULL, 0, FLUSH_TLB_MAX_SIZE, FLUSH_TLB_NO_ASID);
+-	else
++	} else if (riscv_use_sbi_for_rfence()) {
++		sbi_remote_sfence_vma_asid(NULL, 0, FLUSH_TLB_MAX_SIZE,
++					   FLUSH_TLB_NO_ASID);
++	} else {
+ 		on_each_cpu(__ipi_flush_tlb_all, NULL, 1);
++	}
+ }
+ 
+ struct flush_tlb_range_data {
+@@ -105,6 +140,8 @@ static void __flush_tlb_range(struct mm_struct *mm,
+ 
+ 	cpu = get_cpu();
+ 
++	riscv_tlb_trace_flush_request(cmask, start, size, stride, asid, !!mm);
++
+ 	/* Check if the TLB flush needs to be sent to other CPUs. */
+ 	if (cpumask_any_but(cmask, cpu) >= nr_cpu_ids) {
+ 		local_flush_tlb_range_asid(start, size, stride, asid);
+
+---
+base-commit: c9b3feb61e6134d61656e5ec2516de82ea0d0f27
+change-id: 20260829-tlb_tracepoint-844105ab5092
+
+Best regards,
 -- 
-2.43.7
+Roman 'Hedin' Storozhenko <romeusmeister@gmail.com>
 
 
 _______________________________________________
