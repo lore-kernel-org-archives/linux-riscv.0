@@ -2,94 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6F8606A31D
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 11:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAE9606A31D
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 11:57:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M7oBuFlL;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=oChUB2u1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ai7vH0Ti;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=P+UgCFGF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YkP4AnP5HigOOCM/VSQsMz6Djt4JCrsXfuBVPzONi0o=; b=M7oBuFlLJDdpLe+bzDJHrHhPr3
-	vQF1Q7hWwyjpYObOsD2Cz4cCjm+G6sGqR1VMS5PQl+x2wlDLPlGjR3n05z/uQwwAfhpeCzwlnFlva
-	MhVt0BNgZ4H0d5GTvi9uCNnvFXW6ovx89F2adseSeNECDX0NtTIsgpDnroAqqczcilSLfbzIYUZoK
-	dtu6pHHZn1jUs8AlOwy0TH0w3OGrEKYMfUKi0QPZBLJC4EQWJ6mGtmmnPxYalTXtOdM/HgZqy19/Z
-	E5iuodpYwZuvnUmdqsGvK0F0KImcluFi2oRnYqIBr23/TjTe73+oPDBDLpiJobN6Avaue05FgTN4/
-	9dC+DOng==;
+	bh=3zycipk53N/xdIEsovoJsPWDUBxO93n5rDM2UoQLs+8=; b=ai7vH0TielRDzeQFQsqrYXafvK
+	bWwJVs0f8tDhkvjEdpmGczOEhNMTNb6p4e5LGuMWoIdDfK+QQYv8qopuQUG4jTYPFI/yQjWL5t1NL
+	IysALJQzibU66O6uPsKTr0u46ZB9ssIThdJXooBeDE0QIABbRdgDD8Pr+ii+ARYJxvyottvGI3KkL
+	HxxB2hMeZnoBHjd7oWIaNbPfi+NrAI/iD7nCC81KPuKnqx4AUJURFSCtQnoceQ16F87yuwSYroGYL
+	9X4LM+yTh1X2BzvyiYlkRt5aj4ehGa+OrWH974YRbrQICXFUZocxCvuyCvkKW1QdMpCtNGo6GY3D9
+	yDK0inow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbG57-0000000Bthw-2SB6;
-	Wed, 09 Dec 2026 11:43:34 +0000
-Received: from smtpbgbr1.qq.com ([54.207.19.206])
+	id 1xbGIW-0000000BvZ1-2Upu;
+	Wed, 09 Dec 2026 11:57:24 +0000
+Received: from mail-oo1-xc2e.google.com ([2607:f8b0:4864:20::c2e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbG53-0000000Btet-3h3a
+	id 1xbGIS-0000000BvYD-2qph
 	for linux-riscv@lists.infradead.org;
-	Wed, 09 Dec 2026 11:43:32 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796816528;
-	bh=O5pR+ckX3AP2Tw8iE8qdDBLO+FU+WeMEx+Cof6Cfmrc=;
-	h=From:To:Subject:Date:Message-Id:MIME-Version;
-	b=oChUB2u1qkymv2rdTXoDGHMW4GOPH9kySTiR1Jz+pjEigqZPLkqoVoj+ZvJFWy/8m
-	 RLLJKRIJ9rw/PGMFmRwNbRfA2NEJ8QfHdA1026DQsPudkWbPeSSyQ9u7gtBlos3cm8
-	 1iMbm4bk9RwsspEujmnjJlwVOg5BeWpoiDVEb4+o=
-X-QQ-mid: zesmtpgz9t1796816521tfd94dfba
-X-QQ-Originating-IP: Eu5fnGlLyEHGOwaJPK3peiv+UkeRx3m71+EtqC7kKGU=
-Received: from snode5.dc.com ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 09 Dec 2026 19:41:59 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 15538986689890869039
-EX-QQ-RecipientCnt: 14
-From: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>
-To: Yixun Lan <dlan@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>
-Cc: spacemit@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] riscv: dts: spacemit: sort K1/K3 pinctrl configs alphabetically
-Date: Wed,  9 Dec 2026 19:31:16 +0800
-Message-Id: <20261209113116.1460442-1-chunyan.zhang@linux.spacemit.com>
-X-Mailer: git-send-email 2.34.1
+	Wed, 09 Dec 2026 11:57:22 +0000
+Received: by mail-oo1-xc2e.google.com with SMTP id 006d021491bc7-71ad5f20016so481823eaf.1
+        for <linux-riscv@lists.infradead.org>; Wed, 09 Dec 2026 03:57:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796817439; cv=none;
+        d=google.com; s=arc-20260327;
+        b=tDYHteNjBvadP12p7ykMEDjqz6PsoU6Pm8TipjoeInQcNVFD20Tt5acicSPrB/VbGk
+         nIcp0dmJ6o1T55LLRkiUAQFqPWoTqHBXVYh/0wFuBKoJrkCpETYmQx2KhcdO8kxUXPI+
+         JyQE0TijDE62GWYHHbgdUvL6Q8cRsV+k9HTBhsVW4lRf4goV3O8GHC8n99NcFNnoM1a6
+         AD3osEZVnwmizi/vC+NWRLmmoM76MraxKEleo7dj6JOzTmGsGsfxCiRS36P0Zg1FBYty
+         XMp0kqi3CPdaTmli7Fun0BExHm9Kik6LNSSh0uA/7RLSzCANNGJSO+TuUzeV0tAze68G
+         E+rg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
+        fh=x15es4ZfzIZgttCNFKmTOVCKuTmNnfs342tQl92y0ww=;
+        b=R7OpfN832wEyFEHcaRPTw+l6u59+cTOS6znMZ8SwHA4Bditphjb3zjcVsHVJz/dIie
+         6RDmd9qZAoU+tF1tshZc9AGwpDeYrtRqPeuebPQZ76luxbMtEvjX3YL4y4ZhE9niEVZA
+         NIXtiK/sEGxm49glOaJPE/XxaksvWKUrQYCtylGZk25HQ+X8/5mOeFvIFPMjOk/EnGBH
+         7KfCnNsotsfWnVFQPDffFx0KBygj8q8LolC67xR8EwY/Sr/GKLB41ZfKFijgFu9BUf9L
+         WFhmG8KxL6nI23581SQVh1Ogqp0wh+AVLGGaxYer45iIni/1lVYsxqimvW8/islK7e7Y
+         TxGg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796817439; x=1797422239; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
+        b=P+UgCFGFDsDs4arFC4oe0/10iDyOwimuodblUrQgrRglhFm/cCHWedt7uz0YuCFtHY
+         5oKncxY/8ep/uGQkslKwYZlcAtOSK0lAJa/RpnvvsS6mgYlDg6j/5ZFr+zUHGjv83xC9
+         CgpP9CfTdfmmjBTh18x/f6GNC46txHDQAdG72YaxJ6LHBUrHAkUrMQ0nHB8motB7Kpem
+         I7vaM7805oc17xQbiXMjX8BLySw2BfX3f38VVghvdw/aPtBs40LQHG6ttzj98MouSzqb
+         UZgpY12ZdqzjLoeMvCU+iMXqa63XC8k0qixH4umdQvUoYBt78jvVOkB+0A/+duO5KYdc
+         uvCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796817439; x=1797422239;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
+        b=grbpaU/P87sRLiFpDZ4NSi3GQUbvAgam3gMM9LUUzGrUD1Va6AX4lsFMyjeScri3Ei
+         gYaX+Gf4wwL60c7+OzkiHlf+/NrEhkiRRZnUqmy0Fj5jdGdIOOjqBxekonKEqgdKqHXz
+         39NH6FpUQofoGgbHQYIBDojWH+DAYxBL9Ks9koej7eMQLiopBerX9LWgyesCF3NyGPDr
+         sMESvgvOHMelGsRX0HfMrY5ABXR6dyQEZjPdj17Ewl/RoSbAJjgjE03jyOsIvmfpBhbZ
+         QzTqqW+cvkMok/8e5tRio7zVpAlRwlbK8M3HuekBZ2ziSm2VWKGMa9ShtuS/Md7asrhu
+         Dvnw==
+X-Forwarded-Encrypted: i=1; AL+hErH5hPEwPnEFSK4Zxep2GhlJuJji4p7YGilzWQJzC7/+uM+nlQ46hMuCb4ycGV5VHRRMhIWI8+J8VZNjBA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9QlrWNIjis7Wtre4x/6Yx451E4NH04yV1BMkM90o5lEB6EX+0m
+	Z/rM6STCfidJZrppLI7J4CtskxTLKo4w/Py3i0scWgDXmvkPaNcpeRpOCcQeudgG8udMEmMsihw
+	OwFcw/ENXTNZVg8t9p9aD47i5rM6blShJ+kp63AgBSw==
+X-Gm-Gg: AZFdTZft0b1xr/cpzLoz6XIfpsK/2sYHe9qyr/9Pn6HF1sH0nzIILpcdoUa06wsURp7
+	9dQehX5qFtj5X5Pu7cLqYkcuF/CabJH+N+TvGOPOV69XdJigIQ2rnZHT+EPiutQJv/gSc4NOJN+
+	B0Eq3AWvIh72AkADv5HOaGvRtFFEVym8FLxvtna9SUmBGSpObooO3I3RrOSJp4BLuY6QgE0C6xX
+	4B+uKoDJBTgOUbhhSu0DGAZqYkFj3FThL3pgwe8rwsiAjubH/AK6d2Qu0e9KSSYKKVgFOGQySJy
+	2FJtC2eP9yQ3st1Qa2qMPutxVZlzdbS2AIbxE6HbR1dvCr1ZfBfd6BQJGLzrsEWEf8TRcoc6koA
+	yqirQc2T2ANuI8Rv/NuEzw4oqvWTn6ehNo226YYfaPvjUFw2uFDUhedBpC85m
+X-Received: by 2002:a05:6820:61e:b0:71a:f900:5348 with SMTP id
+ 006d021491bc7-71c299e08c8mr1724891eaf.32.1796817439250; Wed, 09 Dec 2026
+ 03:57:19 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: NtG03y8e8tphi6w86hPBIksCN45NNG3PbnZFYYfWig6Dk77kx9hwtNY/
-	WRadI34fMUM2nyHiltAj4c1b8cYLxUyFOp+wiIK8c6b2/xNhwatDhAjaC5XqDJeZp+uL6S1
-	jODyIUenh33Kh3qZYdwXWRNfTxhoV8lXkV+qVDo6I64hwgux4Kp9g/Z0de8ly/3E1T4qosX
-	0WcCQtK0gwtxVXJ2sdDLQ02u2pWqrH0dpZIVvZcemfVMJaxOeSX/LjQxJTKAlKKi3zuRsND
-	anVCIY21yfSnfuZyBanU+GOfPGiPZ2/Sh89WxVw5NyL6XMcPatuxWgg3PrI3mIaOvDb5pKa
-	gVlM88kVpsUj5BvC9elY4N2UdeHTtjZ98av2JQveEfitDhPLNkmXAkFXS8WUCABZwn49Gla
-	HHBhFqGI5MRD7cCFZROLrMYxsCJyftQJBtLtpye2QAQaGuxkzM7C200c49hkoL3lSNQ0BK1
-	s2slLS8Cdec4VCdwsVSYX3f7EKUWADwyVdq237fk6lrgT8K4DlNrh2jQZzjHc0b71Zicuhi
-	FOLsQwD2lDsQQl8cF35bfffr+v0okAgEfDSoFXCqUDskbhorhrZY037zGxKqbTXxluOvtqX
-	ijf0mdr5rrlReYTknvoWDsjLD56DOYny3rmnsPAzz6xcntpoZEGDrCxgYScniIgN4HTKwwD
-	KmIaRDfd4hbYlsVnCR8X1x/RK57dYlPTxraK8K88RbtE5+jCv++Zz34U/sJZQHs0gRZZdrK
-	JhkbvUtiz7N1juBIxPYxS0a36sCCPchwTbNzkpRqsQZenKDQuBz1XPuCawaVjoPw7k7EzgH
-	mUJ7HnbNZq3Cjpih49iRnsNt+KUCi7lRuPomDOm0+Ip5QKuGmoWJx4EZg5Yi4qOrz91FuIp
-	koVC2j0ATl1JMH8XY+RkxgFBe1JLypN0ge78O5x7cEM/f+AOAewRUmZy0AVcNOmHKXrac9+
-	JUwnjlO3Wphgiyn0kqALR9oSZmhrkPyN/7uWRs1S7hJRIBc9Wr/NSqIw5HGzZTv2KQHr/+J
-	j3E5jaW/OeeCGYB6cno1J5U1VmJzXy+BZF2JO6+lMboWeQZWB1/GWenwxbmw8=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-X-QQ-RECHKSPAM: 0
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
+ <20260807-counter_delegation-v9-14-58658104e487@meta.com> <af832d45-c73f-8ccc-45a5-d9e2633ef7da@kernel.org>
+In-Reply-To: <af832d45-c73f-8ccc-45a5-d9e2633ef7da@kernel.org>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Wed, 9 Dec 2026 19:57:07 +0800
+X-Gm-Features: Aa3M54ql2QF5YK8pEuQSQgGpE-MHkRCmDJbsMaX-RCltfi2gVtSn3wbr5PFkGMs
+Message-ID: <CAEEQ3wm7LxfJMXkeGfuLc5u1Ni5a__2wOUV4kJZxCAJ2JGCxHA@mail.gmail.com>
+Subject: Re: [External] Re: [PATCH v9 14/20] RISC-V: perf: Implement
+ supervisor counter delegation support
+To: Paul Walmsley <pjw@kernel.org>
+Cc: Atish Patra <atish.patra@linux.dev>, Will Deacon <will@kernel.org>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Anup Patel <anup@brainfault.org>, Ian Rogers <irogers@google.com>, 
+	Rob Herring <robh@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, James Clark <james.clark@linaro.org>, 
+	Namhyung Kim <namhyung@kernel.org>, linux-riscv@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, Conor Dooley <conor@kernel.org>, 
+	linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	devicetree@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_034331_007767_5692ADAF 
-X-CRM114-Status: UNSURE (   8.10  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261209_035721_710174_A8F2B36D 
+X-CRM114-Status: GOOD (  25.74  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,361 +123,50 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sort the pin configuration nodes alphabetically in the K1 and K3
-pinctrl files.
-
-No functional change.
-
-Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>
----
- arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi | 202 +++++++++----------
- arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi |  88 ++++----
- 2 files changed, 145 insertions(+), 145 deletions(-)
-
-diff --git a/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-index 8c57ca05dabd..5cf245703bdf 100644
---- a/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-@@ -89,6 +89,87 @@ i2c8-0-pins {
- 		};
- 	};
- 
-+	mmc1_cfg: mmc1-cfg {
-+		mmc1-data-cmd-pins {
-+			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
-+				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
-+				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
-+				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
-+				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
-+			bias-pull-up = <1>;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+
-+		mmc1-clk-pins {
-+			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
-+			bias-pull-down = <1>;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+	};
-+
-+	mmc1_uhs_cfg: mmc1-uhs-cfg {
-+		mmc1-data-cmd-pins {
-+			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
-+				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
-+				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
-+				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
-+				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
-+			bias-pull-up = <1>;
-+			drive-strength = <42>;
-+			power-source = <1800>;
-+		};
-+
-+		mmc1-clk-pins {
-+			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
-+			bias-pull-down = <1>;
-+			drive-strength = <42>;
-+			power-source = <1800>;
-+		};
-+	};
-+
-+	pcie0_3_cfg: pcie0-3-cfg {
-+		pcie0-3-pins {
-+			pinmux = <K1_PADCONF(54, 3)>,	/* PERST# */
-+				 <K1_PADCONF(55, 3)>,	/* WAKE# */
-+				 <K1_PADCONF(53, 3)>;	/* CLKREQ# */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+		};
-+	};
-+
-+	pcie1_3_cfg: pcie1-3-cfg {
-+		pcie1-3-pins {
-+			pinmux = <K1_PADCONF(59, 4)>,	/* PERST# */
-+				 <K1_PADCONF(60, 4)>,	/* WAKE# */
-+				 <K1_PADCONF(61, 4)>;	/* CLKREQ# */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+		};
-+	};
-+
-+	pcie2_4_cfg: pcie2-4-cfg {
-+		pcie2-4-pins {
-+			pinmux = <K1_PADCONF(62, 4)>,	/* PERST# */
-+				 <K1_PADCONF(112, 3)>,	/* WAKE# */
-+				 <K1_PADCONF(117, 4)>;	/* CLKREQ# */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+		};
-+	};
-+
-+	pwm14_1_cfg: pwm14-1-cfg {
-+		pwm14-1-pins {
-+			pinmux = <K1_PADCONF(44, 4)>;
-+			bias-pull-up = <0>;
-+			drive-strength = <32>;
-+		};
-+	};
-+
- 	qspi_cfg: qspi-cfg {
- 		qspi-pins {
- 			pinmux = <K1_PADCONF(98, 0)>,    /* QSPI_DATA3 */
-@@ -110,6 +191,26 @@ qspi-cs1-pins {
- 		};
- 	};
- 
-+	ssp3_0_cfg: ssp3-0-cfg {
-+		ssp3-0-pins {
-+			pinmux = <K1_PADCONF(75, 2)>,	/* SCLK */
-+				 <K1_PADCONF(77, 2)>,	/* MOSI  */
-+				 <K1_PADCONF(78, 2)>;	/* MISO */
-+
-+			bias-disable;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+
-+		ssp3-0-frm-pins {
-+			pinmux = <K1_PADCONF(76, 2)>;	/* FRM (frame) */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+	};
-+
- 	/omit-if-no-ref/
- 	uart0_0_cfg: uart0-0-cfg {
- 		uart0-0-pins {
-@@ -545,105 +646,4 @@ uart9-2-pins {
- 			drive-strength = <32>;
- 		};
- 	};
--
--	pcie0_3_cfg: pcie0-3-cfg {
--		pcie0-3-pins {
--			pinmux = <K1_PADCONF(54, 3)>,	/* PERST# */
--				 <K1_PADCONF(55, 3)>,	/* WAKE# */
--				 <K1_PADCONF(53, 3)>;	/* CLKREQ# */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--		};
--	};
--
--	pcie1_3_cfg: pcie1-3-cfg {
--		pcie1-3-pins {
--			pinmux = <K1_PADCONF(59, 4)>,	/* PERST# */
--				 <K1_PADCONF(60, 4)>,	/* WAKE# */
--				 <K1_PADCONF(61, 4)>;	/* CLKREQ# */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--		};
--	};
--
--	pcie2_4_cfg: pcie2-4-cfg {
--		pcie2-4-pins {
--			pinmux = <K1_PADCONF(62, 4)>,	/* PERST# */
--				 <K1_PADCONF(112, 3)>,	/* WAKE# */
--				 <K1_PADCONF(117, 4)>;	/* CLKREQ# */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--		};
--	};
--
--	pwm14_1_cfg: pwm14-1-cfg {
--		pwm14-1-pins {
--			pinmux = <K1_PADCONF(44, 4)>;
--			bias-pull-up = <0>;
--			drive-strength = <32>;
--		};
--	};
--
--	ssp3_0_cfg: ssp3-0-cfg {
--		ssp3-0-pins {
--			pinmux = <K1_PADCONF(75, 2)>,	/* SCLK */
--				 <K1_PADCONF(77, 2)>,	/* MOSI  */
--				 <K1_PADCONF(78, 2)>;	/* MISO */
--
--			bias-disable;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--
--		ssp3-0-frm-pins {
--			pinmux = <K1_PADCONF(76, 2)>;	/* FRM (frame) */
--
--			bias-pull-up = <0>;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--	};
--
--	mmc1_cfg: mmc1-cfg {
--		mmc1-data-cmd-pins {
--			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
--				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
--				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
--				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
--				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
--			bias-pull-up = <1>;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--
--		mmc1-clk-pins {
--			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
--			bias-pull-down = <1>;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--	};
--
--	mmc1_uhs_cfg: mmc1-uhs-cfg {
--		mmc1-data-cmd-pins {
--			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
--				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
--				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
--				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
--				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
--			bias-pull-up = <1>;
--			drive-strength = <42>;
--			power-source = <1800>;
--		};
--
--		mmc1-clk-pins {
--			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
--			bias-pull-down = <1>;
--			drive-strength = <42>;
--			power-source = <1800>;
--		};
--	};
- };
-diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-index cb4f4f4e33af..daa7cedeb5c3 100644
---- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-@@ -123,6 +123,50 @@ i2c8-pins {
- 		};
- 	};
- 
-+	mmc1_cfg: mmc1-cfg {
-+		mmc1-data-cmd-pins {
-+			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
-+				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
-+				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
-+				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
-+				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <25>;
-+			power-source = <3300>;
-+		};
-+
-+		mmc1-clk-pins {
-+			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
-+
-+			bias-pull-down;
-+			drive-strength = <25>;
-+			power-source = <3300>;
-+		};
-+	};
-+
-+	mmc1_uhs_cfg: mmc1-uhs-cfg {
-+		mmc1-uhs-data-cmd-pins {
-+			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
-+				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
-+				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
-+				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
-+				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+			power-source = <1800>;
-+		};
-+
-+		mmc1-uhs-clk-pins {
-+			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
-+
-+			bias-pull-down;
-+			drive-strength = <21>;
-+			power-source = <1800>;
-+		};
-+	};
-+
- 	/omit-if-no-ref/
- 	pwm0_0_cfg: pwm0-0-cfg {
- 		pwm0-0-pins {
-@@ -744,48 +788,4 @@ uart0-0-pins {
- 			drive-strength = <25>;
- 		};
- 	};
--
--	mmc1_cfg: mmc1-cfg {
--		mmc1-data-cmd-pins {
--			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
--				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
--				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
--				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
--				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
--
--			bias-pull-up = <0>;
--			drive-strength = <25>;
--			power-source = <3300>;
--		};
--
--		mmc1-clk-pins {
--			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
--
--			bias-pull-down;
--			drive-strength = <25>;
--			power-source = <3300>;
--		};
--	};
--
--	mmc1_uhs_cfg: mmc1-uhs-cfg {
--		mmc1-uhs-data-cmd-pins {
--			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
--				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
--				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
--				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
--				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--			power-source = <1800>;
--		};
--
--		mmc1-uhs-clk-pins {
--			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
--
--			bias-pull-down;
--			drive-strength = <21>;
--			power-source = <1800>;
--		};
--	};
- };
--- 
-2.34.1
-
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+SGkgUGF1bCwKCk9uIFdlZCwgRGVjIDksIDIwMjYgYXQgNDoxOeKAr1BNIFBhdWwgV2FsbXNsZXkg
+PHBqd0BrZXJuZWwub3JnPiB3cm90ZToKPgo+IE9uIEZyaSwgNyBBdWcgMjAyNiwgQXRpc2ggUGF0
+cmEgd3JvdGU6Cj4KPiA+IEZyb206IEF0aXNoIFBhdHJhIDxhdGlzaHBAcml2b3NpbmMuY29tPgo+
+ID4KPiA+IFRoZXJlIGFyZSBmZXcgbmV3IFJJU0MtViBJU0EgZXhlbnNpb25zIChzc2NjZmcsIHNz
+Y3NyaW5kLCBzbWNudHJwbWYpIHdoaWNoCj4gPiBhbGxvd3MgdGhlIGhwbWNvdW50ZXIvaHBtZXZl
+bnRzIHRvIGJlIHByb2dyYW1tZWQgZGlyZWN0bHkgZnJvbSBTLW1vZGUuIFRoZQo+ID4gaW1wbGVt
+ZW50YXRpb24gZGV0ZWN0cyB0aGUgSVNBIGV4dGVuc2lvbiBhdCBydW50aW1lIGFuZCB1c2VzIHRo
+ZW0gaWYKPiA+IGF2YWlsYWJsZSBpbnN0ZWFkIG9mIFNCSSBQTVUgZXh0ZW5zaW9uLiBTQkkgUE1V
+IGV4dGVuc2lvbiB3aWxsIHN0aWxsIGJlCj4gPiB1c2VkIGZvciBmaXJtd2FyZSBjb3VudGVycyBp
+ZiB0aGUgdXNlciByZXF1ZXN0cyBpdC4KPiA+Cj4gPiBUaGUgY3VycmVudCBsaW51eCBkcml2ZXIg
+cmVsaWVzIG9uIGV2ZW50IGVuY29kaW5nIGRlZmluZWQgYnkgU0JJIFBNVQo+ID4gc3BlY2lmaWNh
+dGlvbiBmb3Igc3RhbmRhcmQgcGVyZiBldmVudHMuIEhvd2V2ZXIsIHRoZXJlIGFyZSBubyBzdGFu
+ZGFyZAo+ID4gZXZlbnQgZW5jb2RpbmcgYXZhaWxhYmxlIGluIHRoZSBJU0EuIEluIHRoZSBmdXR1
+cmUsIHdlIG1heSB3YW50IHRvCj4gPiBkZWNvdXBsZSB0aGUgY291bnRlciBkZWxlZ2F0aW9uIGFu
+ZCBTQkkgUE1VIGNvbXBsZXRlbHkuIEluIHRoYXQgY2FzZSwKPiA+IGNvdW50ZXIgZGVsZWdhdGlv
+biBzdXBwb3J0ZWQgcGxhdGZvcm1zIG11c3QgcmVseSBvbiB0aGUgZXZlbnQgZW5jb2RpbmcKPiA+
+IGRlZmluZWQgaW4gdGhlIHBlcmYganNvbiBmaWxlIG9yIGluIHRoZSBwbXUgZHJpdmVyLgo+ID4K
+PiA+IEZvciBmaXJtd2FyZSBldmVudHMsIGl0IHdpbGwgY29udGludWUgdG8gdXNlIHRoZSBTQkkg
+UE1VIGVuY29kaW5nIGFzCj4gPiBvbmUgY2FuIG5vdCBzdXBwb3J0IGZpcm13YXJlIGV2ZW50IHdp
+dGhvdXQgU0JJIFBNVS4KPiA+Cj4gPiBTaWduZWQtb2ZmLWJ5OiBBdGlzaCBQYXRyYSA8YXRpc2hw
+QHJpdm9zaW5jLmNvbT4KPiA+IFJldmlld2VkLWJ5OiBDaGFybGllIEplbmtpbnMgPHRoZWNoYXJs
+ZXNqZW5raW5zQGdtYWlsLmNvbT4KPiA+IFRlc3RlZC1ieTogQ2hhcmxpZSBKZW5raW5zIDx0aGVj
+aGFybGVzamVua2luc0BnbWFpbC5jb20+Cj4KPiBUaGFua3MsIHF1ZXVlZCBmb3IgdjcuNS4gIEFz
+IHdpdGggc29tZSBvZiB0aGUgcHJldmlvdXMgcGF0Y2hlcywgSSBoYWQgdG8KPiBtYWtlIHNvbWUg
+Y2hhbmdlcyBpbiBvcmRlciB0byBhcHBseSBpdCwgc28gSSdkIGFwcHJlY2lhdGUgaXQgaWYgeW91
+IGNvdWxkCj4gdGFrZSBhIGxvb2sgYXQgd2hhdCB3YXMgYXBwbGllZC4KCkluIHRoZSBhcHBsaWVk
+IGQwMzA1OWQyNjgsIGNpbmZvIGlzIGEgbG9jYWwgdW5pb24gdGhhdCBpcyBuZXZlcgppbml0aWFs
+aXplZCwgeWV0IGNpbmZvLnR5cGUgaXMgcmVhZCBkaXJlY3RseToKCnVuaW9uIHNiaV9wbXVfY3Ry
+X2luZm8gY2luZm87Ci4uLgppZiAocmV0LmVycm9yKQogICAgICAgIGNvbnRpbnVlOwoKaWYgKGNp
+bmZvLnR5cGUgPT0gU0JJX1BNVV9DVFJfVFlQRV9GVykgewoKVGhlIHY5IHBhdGNoIGhhZCAiY2lu
+Zm8udmFsdWUgPSByZXQudmFsdWU7IiBiZWZvcmUgdGhlIHR5cGUgY2hlY2s7IGl0CndhcyBkcm9w
+cGVkIHdoZW4gdGhlIG1hc2tzIHdlcmUgc3dpdGNoZWQgdG8gREVDTEFSRV9CSVRNQVAuIFRoZQpz
+dXJyb3VuZGluZyBjb2RlIHN0aWxsIHJlYWRzIGNpbmZvLCBzbyB0aGUgYXBwbGllZCB2ZXJzaW9u
+IHVzZXMgYW4KdW5pbml0aWFsaXplZCBsb2NhbC4KClRoYW5rcywKWXVuaHVpCgo+Cj4KPiAtIFBh
+dWwKPgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGlu
+dXgtcmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0
+cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yaXNjdgo=
