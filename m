@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A12AB606A33E
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 08:23:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AD2606A31D
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 08:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hlFk7Pol;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAzFEXPg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1EjnUpoM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeD77rZr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	In-Reply-To:Subject:cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FOVA+97c7s2oWmnpoNgRk9QTcDeMUnvayX6WqK0cU/c=; b=hlFk7PolqMbtZ/qrwmGdUO6MkF
-	0jE+96sbcHSq/nDLBdk1UQqFJQOU+qyo8z3wooGU8PIr+kX1VrGtFsGpySVIywvUG/ZaSCPH9WnxO
-	8UQHLhk84pjYrWRvtvLpR47I2MHW79QR4FtfMrocpjaMORfd/wlMIqiSB/dGQtQGLpN4NGWtCMFhG
-	bM/4V2vgaJPrqRY0MmR7cNCOoCjshExMr472jfY34zWh45khhuKzHIZY7v+tFUneFfyuwvlgN2+GT
-	9qIniynWC2aBUewpf3trPR/3JxnrupdcQKQh6F0t8TWaBRvgDMiXhpPYY8i27keLfpATWTm+9qTT1
-	3tozc/7g==;
+	bh=+bSKH3V+xMj1wtMhr5awIOU6V4Z6fXcQKtwzPerS0cw=; b=1EjnUpoML9vlRk+bIX6GAUvk5w
+	+IGNrJBAkqvFe34IrUbjWS+JHYSnRQ+096gAHlBIpXU0rgl4BCZnkvEPb/4LQ7UYmwX791wVkcAbt
+	7on60U7draDMTx3rGLCsPq6ECQDQCZhc42isCKazP3fRSpc3VyREU6aTddiYiuF+qce31kP89AQA2
+	MP+URdtcFGq5L2puGSRmWWU+XDOJNswGkuuLBDmYd1e1aKPPAW+w254bdVudY3bqeG9mPDq+rJt47
+	A6UEp3hWnyi1fVCk+xEPeBL/qdC4Fk4hTbZtBPyopsX1EBCxP9Tc76vsmjhE/jouu/qoRb3QqCZ7m
+	k/Gu2nxw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCxE-0000000BDev-3Dal;
-	Wed, 09 Dec 2026 08:23:12 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbCyt-0000000BEIW-2gMo;
+	Wed, 09 Dec 2026 08:24:55 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCwC-0000000BDGl-302J;
-	Wed, 09 Dec 2026 08:22:17 +0000
+	id 1xbCy7-0000000BDzG-27rH;
+	Wed, 09 Dec 2026 08:24:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 355C1403C2;
-	Wed,  9 Dec 2026 08:22:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13C7A1F0092B;
-	Wed,  9 Dec 2026 08:22:07 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EDF0862065;
+	Wed,  9 Dec 2026 08:24:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A45741F00A04;
+	Wed,  9 Dec 2026 08:24:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804528;
-	bh=FInGvUw9SKastPdx2te7OzxCfOLMUafBpciNYAuCwpg=;
+	s=k20260515; t=1796804646;
+	bh=OxBXTR9l1gj4d6Vdmt+h81jK/XnADvbxZwUyX5pTIjU=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=BAzFEXPg2A5v3nkr+CuwoxpkcF2kBdthOMemu7COfUXtPaIB1k/hvwCSFnTiRnXrP
-	 XfhYSJEKNlONrYQ8/uzjY+M9chYgJSBAGyVYFQYQGxqarfkzWgIFA+YD0UmX5jPGrb
-	 lhdveRYLWJaNyQ3xyLAUfcmATzQVbBPGJLv0UxxRhz9PewsyFzIwwWoYUXYq26K4h1
-	 Roy82ZuIoSVFIeOU0x7yF70gCEFIZEBZD+eq1/tEdlMLlUbOXjIByKAU/QDnNSQN5i
-	 Yk7vIErqfmyeaHiHBkuEAEil/Ez53QGoKaqhHq0HTX4MAHigrGySw+hzhFr4heCxwk
-	 UryyQm5c96MqQ==
-Date: Wed, 9 Dec 2026 01:22:05 -0700 (MST)
+	b=aeD77rZrVI4lNMLRuchajo/PxzY/M0V9d+gJ/uMdVBczwIA5YBDysGtn+7eD/QSXa
+	 TH0cfCYjaxw5M7WAN99m/FttTCZFya4n9lO90nv7I/e3gc8XZfUM9GztTiwQEJ517X
+	 LH7RpZ1Kw/4NTxLx50zam9dWZQrpHDIKVc5K/Sue554oXaj/RUaFfeK33PPUfmeh3e
+	 dnby6k8Dgwrok5YZft8i+2u6i9N/PolQr7KDfUdL9pG1lA1vZfNyi5m1S6zdPWlzcm
+	 yy8RZvFF+XSxMX/bcSV9gchTrFWwmHjq1SIw/QRAg4yTV2+Z6bU+GaNUPIfUB622tv
+	 zrSq0ONbL27tA==
+Date: Wed, 9 Dec 2026 01:24:04 -0700 (MST)
 From: Paul Walmsley <pjw@kernel.org>
 To: Atish Patra <atish.patra@linux.dev>
 cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -55,11 +55,11 @@ cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>,
     linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
     Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
     linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 17/20] RISC-V: perf: Add legacy event encodings via
- sysfs
-In-Reply-To: <20260807-counter_delegation-v9-17-58658104e487@meta.com>
-Message-ID: <d895c1f4-712d-b700-5e86-814c39c69f39@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-17-58658104e487@meta.com>
+Subject: Re: [PATCH v9 19/20] tools/perf: Support event code for arch standard
+ events
+In-Reply-To: <20260807-counter_delegation-v9-19-58658104e487@meta.com>
+Message-ID: <8cf2b647-b57a-60fd-c0c6-7fcccc3bcc60@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-19-58658104e487@meta.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -85,15 +85,13 @@ On Fri, 7 Aug 2026, Atish Patra wrote:
 
 > From: Atish Patra <atishp@rivosinc.com>
 > 
-> Define sysfs details for the legacy events so that any tool can
-> parse these to understand the minimum set of legacy events
-> supported by the platform. The sysfs entry will describe both event
-> encoding and corresponding counter map so that an perf event can be
-> programmed accordingly.
+> RISC-V relies on the event encoding from the json file. That includes
+> arch standard events. If event code is present, event is already updated
+> with correct encoding. No need to update it again which results in losing
+> the event encoding.
 > 
 > Signed-off-by: Atish Patra <atishp@rivosinc.com>
-> Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
-> Tested-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
+> Reviewed-by: Ian Rogers <irogers@google.com>
 
 Thanks, queued for v7.5.
 
