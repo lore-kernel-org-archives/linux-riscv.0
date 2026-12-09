@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EF0606A31D
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 08:12:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ECD0606A32F
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 08:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1CWVWjZL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEyNyN/y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I8akX8nc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atyFPNZw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	In-Reply-To:Subject:cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FO0vdJ7so7K1fzQ4PKbF2VKkzSmCnyd9ZP/eH0s8XuY=; b=1CWVWjZL8Bhnq/K2WOVfO3snv5
-	kI08vD/LVFPszZUMsjYjQWiP/GbeHMZZq5J2y94WAlhvbIa/8LZcoWwlknVnclRsDtzGHaFyYG2Wi
-	/A4teFhnvpLCOzP/Qdl2hwdFqI4F9fxPGw2PLCW+Qq/bZ3wpMsxt/q1TNG8zQEWsoas4qioX0Ougg
-	0N1EWaYigK2ZwXv/umrPc7oRf1Ck1NVP2nal12X3guZIGPVJDVi1IwdKneb4JsEsJEFKExxrD1tc3
-	YiJPyjQJXcXUi/H/X7DrM0XYyMgv143o4Srof/i9lD6LD7erb89lnFXs1j3iD8ep7Tp8mPVgd5/CR
-	V1f3WE8w==;
+	bh=RlAdZI+QH24fsTeILDLpnxUd9vcvdwodk0qINT573NU=; b=I8akX8ncLFjwuM9ANr2MQhv6HM
+	ZbYIo6mWcTuHIS/GgxGBE/jUzUaL33o3xgcSAY8Rz0JVvFe7+2wpeA+XWNRHOB4dxJtc8YKrI/fSH
+	ccG69hwTliBzKr4pv0+d51AyYKr1xuCDSgcnVPyrrPDHFCQRvxFOijE61TU075XGYdevzvQcvKjM7
+	tTd15CUaTHun0wNwq2/wD4TPH/R/HqpcK2a6cLZE3ZqGOwyyuM6BrJXyFQ/yeuLyirkWei9JUDnv3
+	d0KYarnkyLsVije54d6hlBD7RolPagnoW4Yf2m6ZassKiWTy5zXHcMLhqnfPrBJceSsnj1VRT44SF
+	DC3IZWkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCmh-0000000BBdR-1c4h;
-	Wed, 09 Dec 2026 08:12:19 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbCrc-0000000BCQR-2Qja;
+	Wed, 09 Dec 2026 08:17:24 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCmY-0000000BBc3-2Nrg;
-	Wed, 09 Dec 2026 08:12:17 +0000
+	id 1xbCrA-0000000BCKw-12wk;
+	Wed, 09 Dec 2026 08:17:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0B5F740AE2;
-	Wed,  9 Dec 2026 08:12:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24DB1F00936;
-	Wed,  9 Dec 2026 08:12:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AECF544EA5;
+	Wed,  9 Dec 2026 08:16:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856431F00A07;
+	Wed,  9 Dec 2026 08:16:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796803929;
-	bh=OETnjmqbS7QjQUuLFqDb4H4Ne1ANjfMZzDauUc0PzF4=;
+	s=k20260515; t=1796804215;
+	bh=W2NAHQo19BMhHQuDLpYtri2l2QsYGk9Ks27/eAoaDRs=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=PEyNyN/ybqL+TGDVEdGE9aiGaz5A0EhpVOPk/YvehtQAYgm2nYh/05hpVfyHFVdOT
-	 S2z4PQMtGz/iH6DiD+2YQTMXYbPAuZ1ezHqAlCdRKKab0nGMftROjhMs662OnOReVQ
-	 ZQfYo2RW8e1hn2Nl8AIMIjCT8Br5m5l1VruTNAvLAxOdPVOt7QpAH91TSMQZi6wg1s
-	 0IJWD8PVdPDwSSosw6VcoW1ys7VYKIos6C6l+E7y/3WrkS7JI9WnUVADokMmFDAOfY
-	 +SQSZrCOV3mjpMtLq3w3RXEgxXh/3P1nGbXR1RIBq+LMT7LlubzLWYnlBlQp77VQGd
-	 5E5SrZ0vEvOnA==
-Date: Wed, 9 Dec 2026 01:12:02 -0700 (MST)
+	b=atyFPNZwSYlB28bZZ/2OrrfasNVG4Hxz6P4ZaHvHAaVAGhIYYL6fuWB1ZUlLMSP8p
+	 FYc8vcz4CWzOswLiP/VMmLv/wcb/RnPcGeFD/jo7YHbHjMgsYu6Y/lCc6k9UyrlJ2L
+	 z96vuPGIUupASjZdBPvlwdnDFzlG0Mfin2GTBLU/NnppmaL3nfwRj/cvP4+9rxKP1U
+	 NqxS+RcaHfvEDwMme5NWYOP5AR6WDpzhLGXsmLfJZJAxPrvhZTalVs3I2FpjRAKIyh
+	 5oa/ruRfAq11QWyqiV4VPfX1/GyPIHqG/0ZFjMMD7JJOZSMczxX8VeMsC6vAV0QjE3
+	 chXYNrPDJve2g==
+Date: Wed, 9 Dec 2026 01:16:52 -0700 (MST)
 From: Paul Walmsley <pjw@kernel.org>
 To: Atish Patra <atish.patra@linux.dev>
 cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -55,10 +55,11 @@ cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>,
     linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
     Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
     linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 11/20] RISC-V: perf: Restructure the SBI PMU code
-In-Reply-To: <20260807-counter_delegation-v9-11-58658104e487@meta.com>
-Message-ID: <4b351dd5-6452-f2c1-bda7-0eac1f46a4d4@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-11-58658104e487@meta.com>
+Subject: Re: [PATCH v9 13/20] RISC-V: perf: Add a mechanism to defined legacy
+ event encoding
+In-Reply-To: <20260807-counter_delegation-v9-13-58658104e487@meta.com>
+Message-ID: <408a90ca-9544-1247-0505-180d9dbe6515@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-13-58658104e487@meta.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -84,19 +85,17 @@ On Fri, 7 Aug 2026, Atish Patra wrote:
 
 > From: Atish Patra <atishp@rivosinc.com>
 > 
-> With Ssccfg/Smcdeleg, supervisor mode can program and access the
-> hpmcounters and events directly, without the SBI PMU extension. The SBI
-> PMU extension is still required for firmware counters. Restructure the
-> existing SBI PMU code so the hpmcounter/event helpers can be shared
-> between the SBI and the counter delegation paths that follow.
+> RISC-V ISA doesn't define any standard event encodings or specify
+> any event to counter mapping. Thus, event encoding information
+> and corresponding counter mapping fot those events needs to be
+> provided in the driver for each vendor.
 > 
-> The driver, file, module and Kconfig names are intentionally kept
-> unchanged to avoid backport churn and userspace breakage (module listings,
-> udev rules, cmdline options).
-> 
-> No functional change intended.
+> Add a framework to support that. The individual platform events
+> will be added later.
 > 
 > Signed-off-by: Atish Patra <atishp@rivosinc.com>
+> Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
+> Tested-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
 
 Thanks, queued for v7.5.
 
