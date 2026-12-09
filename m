@@ -2,66 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4334C606A31D
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 10:27:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2816C606A32D
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 10:40:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kJzfQ43p;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvqqRRyD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ODaQyad2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=aupt3wQR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YZTanPzGKvgiXgEE9kt6Dzme91A1fg3eJZGvzjGmPTw=; b=kJzfQ43poy6XkJDu/B1DfVkCcF
-	lHpz8RWYHcdi/KOF+9jmFJjSJ/ExINlLJ7m+Kb8jYYdc7sfiHQhnBB5kKTIPRsik0zVWZ4CeLQVmN
-	JXDpoWzJMe8wmgA5DpPMhnfpYsh5dmHJAZtXUzgJzFQbYSmErX6GkIEoHWzUsTRnOHu8PZYKH5bD0
-	UnXHiNJQhFa26AUTsJe+3ySs1Od5wbE8XqvUsjiedd0EyMLqgip9PDi3z53YnGSAXhIOjyZlsFh4O
-	vBxs/63U9cNjBZIIbGu+mLbxu+dIVgj5CBJ589fqV0n0zcDYjRdI3FxSOHrTskQz5SkzJlspfIGzw
-	lOo78E+Q==;
+	bh=exEPpd+gKUlMuA0P5uNVbRHhXh+LnUQzZc7AxWj4UVg=; b=ODaQyad2Zf5oZaStY8ro8CzhlW
+	NlW+i/B72PTdr9ww+pi8ukGV1TfGIf+NKZqDHliGPH4O2YhgXVijRrvzRPtMeQPP6S1x6e9dnrxIl
+	UcXmzBtZm4i5QYpTdDvhD7LzL2GHxHWVh41o1RFZQL/6zjnwOIbKFIke/MYDRF3r0842yMD84YnTO
+	ZYWNBBVEgD4FdZ7AF2gGz+CJ/cg1GIbuVe4t2Lt/sL4737iZWlZQj+x+mZivT17XQ0Z1wS1ecGhBn
+	aesizb3v2tu9q6vEP8y4m09nu8tDGXmZlSt35Qrf7qYSUucVzD1MTEIR8uNYR8cdMVotiMGSYlK2n
+	wywZ0vsg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbEt3-0000000BYRr-1tyg;
-	Wed, 09 Dec 2026 10:27:03 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbF6I-0000000BbnB-3zNa;
+	Wed, 09 Dec 2026 10:40:42 +0000
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbErU-0000000BYN4-47wp
+	id 1xbF6E-0000000Bbj4-2tDk
 	for linux-riscv@lists.infradead.org;
-	Wed, 09 Dec 2026 10:27:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 55B8E611DD;
-	Wed,  9 Dec 2026 10:25:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7E2981F00936;
-	Wed,  9 Dec 2026 10:25:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796811924;
-	bh=Fxq+XChAFrmWAAOYIePPHlFGeQJVR2aIM4sbp/Kfp0s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NvqqRRyDzsN4t0TX0tTxKJ4suMSVwgdWUIGub7GH9tGZwmMPov7p/aEGDLwhgSUst
-	 IU1kCJGpSaTOwgp8HGsLls3TDSZq3+43XGfvPIch01rhgvvvhfzhuSyXbHFREMtz+J
-	 vouYHZYmUAW6qpd+jXXZQDbOdutqUCoAAqhdnd/7v9elZDHqP23cDvV6dK2ClrmyjT
-	 1ipeCSA/pS2Ij7xDTmxAr20pggFuaDKlkaLdv+NcJKP5/3QChriDB5nswsDtA/T+o1
-	 o5R1dRhss55HBlZXBlIIkDzz0RXpLV0ofRIvvKCTm8VG2SFRtUesQPzFIP3UOlX1aa
-	 JRPVTvAuu4MNQ==
-Date: Wed, 9 Dec 2026 11:25:21 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Priya Bala Govindasamy <pgovind2@uci.edu>
-Cc: m.wilczynski@samsung.com, fustini@kernel.org, guoren@kernel.org, 
-	wefu@redhat.com, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
-	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, 
-	tmgross@umich.edu, dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, 
-	acourbot@nvidia.com, work@onurozkan.dev, elle@weathered-steel.dev, 
-	linux-riscv@lists.infradead.org, linux-pwm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	ardalan@uci.edu, zhiyunq@cs.ucr.edu, dzueck@uci.edu
-Subject: Re: [PATCH 1/1] rust: pwm: track the owner module when registering
- `Chip`
-Message-ID: <axksG7KySasz9PFB@monoceros>
-References: <cover.1793150685.git.pgovind2@uci.edu>
- <f9cf8f0d897f22888134b2b17f1b0f86bcda311a.1793150685.git.pgovind2@uci.edu>
+	Wed, 09 Dec 2026 10:40:41 +0000
+Received: by mail-pf1-x431.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so401669b3a.3
+        for <linux-riscv@lists.infradead.org>; Wed, 09 Dec 2026 02:40:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1796812836; x=1797417636; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ye/1lxo8ap271nq8PZRvNpWap3J2zTr40lhY9WPhxCs=;
+        b=aupt3wQRYMtXE1/xJjOa08IXySCh8Eel6lp6m0Fq8QPbcxpWCEi22UkdanMEx0KHW5
+         RnpxjGQZDv8axjdBZ9PmzAhDZoAOUd8mZ7zpOaYWhlIbVOgO3ue+0ys4tMorN7AhKGY0
+         QwO3sQgMX5neJKAO6nvSM0/rg09kGDTXxeIoQOBchuJGHbAm0r/fXDsJkUEvTmcre3Ap
+         LujHpmr08umY4jFmVicUIn7tM378S6PlGAA65pvLefj7djlQQNxsw2P5wloFMxf7BFFR
+         XuhitwRDgA6+MjQigItFhcYKbrcgGSK97izAGVV0SUcz2I/CB0VWki1SsiLjIReI8rIi
+         i9ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796812836; x=1797417636;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ye/1lxo8ap271nq8PZRvNpWap3J2zTr40lhY9WPhxCs=;
+        b=BLo+3nPBBQ7MXIwncnKLeUxhQGKFExqS5BZreBPnLKWMM4y1E4VI1HdFN5+Vc28MaG
+         a0IHYMppADCFT7Ixkjy0Zd3MhGc4hFoa06u1HAkz/u7LtKBbvYZR756j2grOL4lWPbaf
+         2JlfjBdE+sERM3ghKTY81iaP6Lco1MMRTp1QgBh9qyN+eP7ZEQbKKnCydoZ0gPWuUR3X
+         R+3xJMcWDKcF8zIppXXYQBubCICNeD4RftJCfZc7a7lwFN+3TGNfkRhPEnoSpfH6j3Sl
+         dr4i8VhjUd9qRC/p9j6Btl24LQ64szDNuwbfjzB5kY63zIuShDP0GuGmix7+VXCo04mh
+         wYzQ==
+X-Forwarded-Encrypted: i=1; AL+hErGJFGT0vXMzd1yfE17PKmq17fCPgaDFfrRc8eytH4cW0Xw7RwlSeoNfMMisYeFU5khhfd4K58gDKBryLQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEC8ECSOEnmo9xz7QEaKJcqUJPEIO4s5P8Y1Q9Gtcx8tqDj+utC
+	fAdlrIAA777vM6OiNHQ7Oq2AuXu9ZGp/pSsgzgObo8aQWtE2hRAn4O98+aLxWPxCOWY=
+X-Gm-Gg: AZFdTZc/dvPajnCnd5CMlwmg3/lMOg0aeYGrHHVfJOFhc2G6VjnBg9uGcLetOS1B3vK
+	28po1j0rVxPrIKQX5Ix6aRm0g1AxTSLoXSLBagFqHmEqLQHOsnMb8k8SAXDneKbBrraF/CfzL9c
+	98cscd0AzDzTNfATHzhDJ9vKcZO7xzTE99R20+gnRvyC9+9hNcddIwKOQVgng9UjP1m4UgX43LM
+	eJ0JOvJs5RAWz7yJOTD+aSbBVwCQyz9H82Z7lAMEsE8zH7KqSPeHFutGG0naEdXP1rX/rQGTzOc
+	8vCr1sucIfq9lk4YHUvAvfXbXgkm3clnqgHuaS01aEKuMOgAVAGbVb/BsfYCkSlQuweTNhspI16
+	Eprz0JPgWOOhKb7kKotDCPsmhUvDgqyozpAxLOg+ST4Jx3TTqX8JikRwt/NSC/1u2X32fyRZXRG
+	OBYN2en3bUs9c/iUZDBPUXVPH+/82mOGh7XloNUPiBKqdyMSQsTyKBAvWSgVK5myoHxKkYwV4aU
+	Y6ZBuVWQIslHrbnD2t/FHnwUNJEJOPVPObQ17kC+AnBYArkuTVmjg0abawjoy3TPMubfzvpd5BC
+	SZgqoPzjm3HmiwXSWVX5la2gPBk=
+X-Received: by 2002:a05:6a00:92a6:b0:8e0:5374:19a8 with SMTP id d2e1a72fcca58-8e4ff0fa9efmr2871446b3a.9.1796812835773;
+        Wed, 09 Dec 2026 02:40:35 -0800 (PST)
+Received: from localhost ([136.226.240.181])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc378a16sm1395339b3a.39.2026.12.09.02.40.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:40:35 -0800 (PST)
+From: Yu-Chien Peter Lin <peter.lin@sifive.com>
+To: devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	pjw@kernel.org,
+	samuel.holland@sifive.com,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	peter.lin@sifive.com,
+	jim.shu@sifive.com,
+	zong.li@sifive.com,
+	greentime.hu@sifive.com,
+	robin.randhawa@sifive.com,
+	raymond.mao@riscstar.com,
+	anup@brainfault.org
+Subject: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard Checker
+Date: Wed,  9 Dec 2026 18:40:31 +0800
+Message-Id: <20261209104031.190581-1-peter.lin@sifive.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <f9cf8f0d897f22888134b2b17f1b0f86bcda311a.1793150685.git.pgovind2@uci.edu>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_024040_037593_72C8BE3D 
+X-CRM114-Status: GOOD (  14.95  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,91 +110,233 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============7216870006417430891=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Add binding for the SiFive wgChecker, a programmable access controller
+integrated in the interconnect fabric of RISC-V Worlds-capable SoCs.
 
---===============7216870006417430891==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="uywe5a5omj2r56kg"
-Content-Disposition: inline
+At this initial stage, the binding is designed for M-mode firmware
+to configure wgChecker partitions during platform initialization.
+Linux typically runs as an untrusted World and does not require a
+wgChecker driver; instead, it operates within the constraints enforced
+by firmware-configured partitions.
 
+wgChecker acts as an access-controllers provider, with consumers
+(protected devices) referencing it via the standard access-controllers
+phandle to declare their access requirements.
 
---uywe5a5omj2r56kg
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 1/1] rust: pwm: track the owner module when registering
- `Chip`
-MIME-Version: 1.0
+Link: https://github.com/riscvarchive/security/blob/main/papers/worldguard%20proposal.pdf
+Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
+---
+Note: This patch is split from the RISC-V Worlds and SiFive WorldGuard DT
+bindings series v3 [1]. It is submitted separately so that the pending
+RV-Worlds ISA DT bindings do not block the review and integration of this
+SiFive wgChecker binding.
 
-Hello,
+[1] https://lore.kernel.org/linux-devicetree/20260812122131.1534906-1-peter.lin@sifive.com/
+---
+ .../access-controllers/sifive,wgchecker2.yaml | 178 ++++++++++++++++++
+ 1 file changed, 178 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
 
-On Wed, Oct 28, 2026 at 10:28:40PM +0000, Priya Bala Govindasamy wrote:
-> `UnregisteredChip::register` calls the C function `__pwmchip_add`
-> to register a PWM chip with the PWM core.
-> `__pwmchip_add` documents that its `owner` argument is supposed to
-> be `THIS_MODULE`, but `UnregisteredChip::register` passes
-> `core::ptr::null_mut()`. This is acceptable for built-in drivers.
->=20
-> However, for loadable drivers, registering the chip with a null owner
-> prevents the PWM core from taking a reference to the owner module when
-> a PWM is requested or its character device is opened.
-> This means that the owner module can be unloaded while references to the
-> chip remain. This can lead to use-after-free and
-> kernel panic.
->=20
-> Fix this by marking PwmOps as a `#[vtable]` trait so each implementation
-> exposes its actual OwnerModule, then pass that to `__pwmchip_add()`.
->=20
-> Fixes: d8046cd50879 ("rust: pwm: Add complete abstraction layer")
-> Reported-by: Dylan Zueck <dzueck@uci.edu>
-> Assisted-by: LLM
-> Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
+diff --git a/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml b/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
+new file mode 100644
+index 000000000000..a43dc737bfeb
+--- /dev/null
++++ b/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
+@@ -0,0 +1,178 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++# Copyright (C) 2026 SiFive, Inc.
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/access-controllers/sifive,wgchecker2.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SiFive WorldGuard Checker
++
++maintainers:
++  - Yu-Chien Peter Lin <peter.lin@sifive.com>
++
++description: |
++  The RISC-V Worlds ISA extension defines World IDs (WIDs) as architectural
++  identifiers that tag each system transaction with its originating context.
++  System integrators assign WIDs to execution contexts such as privilege
++  modes, trusted execution environments, or other isolation boundaries.
++
++  The SiFive WorldGuard Checker is a hardware firewall positioned in the
++  system interconnect fabric. It supports up to 32 WIDs and inspects every
++  transaction, evaluating the WID against access control policies encoded
++  in checker slots for each protected resource. Transactions from
++  unauthorized WIDs are blocked and reported as bus errors, interrupts, or
++  both.
++
++  This enables spatial partitioning of memory regions and memory-mapped
++  devices across execution contexts. Different address ranges can enforce
++  distinct policies, allowing isolated workloads to coexist with
++  hardware-enforced protection.
++
++  The wgChecker acts as an access-controller provider as defined in the
++  access-controllers framework. Protected devices are consumers that
++  declare their access policy via the access-controllers property.
++
++allOf:
++  - $ref: /schemas/access-controllers/access-controllers.yaml#
++
++properties:
++  compatible:
++    items:
++      - enum:
++          - qemu,wgchecker2
++      - const: sifive,wgchecker2
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++    description:
++      Interrupt line asserted when a WID access violation is detected and
++      interrupt reporting is enabled in the slot configuration (IR or IW
++      bits set).
++
++  "#access-controller-cells":
++    const: 1
++    description:
++      Specifies the partition identifier to reference a partition child
++      node that defines the access control region, WID permissions, and
++      access failure configuration. The special ID 0xFFFFFFFF indicates
++      that the consumer is not associated with any partition. No partition
++      applies to it and no access is granted.
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++patternProperties:
++  "^partition@[0-9a-f]+$":
++    type: object
++    additionalProperties: false
++
++    properties:
++      reg:
++        maximum: 0xFFFFFFFE
++        description:
++          Partition identifier. Must be unique within the wgChecker node.
++          The value 0xFFFFFFFF is reserved and must not be used.
++
++      sifive,wg-region:
++        $ref: /schemas/types.yaml#/definitions/uint32-array
++        description:
++          Protected memory region encoded as a base address and size.
++        items:
++          - description: Upper 32 bits of the base address
++          - description: Lower 32 bits of the base address
++          - description: Upper 32 bits of the region size
++          - description: Lower 32 bits of the region size
++
++      sifive,slot-permissions:
++        $ref: /schemas/types.yaml#/definitions/uint64
++        description: |
++          64-bit WID permission bitmap. Each WID N uses two consecutive bits:
++            - bit[2*N]  : Read  permission for WID N
++            - bit[2*N+1]: Write permission for WID N
++          Set bits grant access.
++
++      sifive,slot-config:
++        $ref: /schemas/types.yaml#/definitions/uint32
++        maximum: 0x1F
++        description: |
++          Access failure configuration flags for this slot:
++            bit[0] (ER): report read  violations as bus errors
++            bit[1] (EW): report write violations as bus errors
++            bit[2] (IR): report read  violations via interrupt
++            bit[3] (IW): report write violations via interrupt
++            bit[4] (L) : lock this slot against further modification
++          Bits[5:31] are reserved and must be zero.
++
++    required:
++      - reg
++      - sifive,wg-region
++      - sifive,slot-permissions
++      - sifive,slot-config
++
++required:
++  - compatible
++  - reg
++  - "#address-cells"
++  - "#size-cells"
++  - "#access-controller-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    // Example 1: Peripheral device protection
++
++    access-controller@c1000 {
++        compatible = "qemu,wgchecker2", "sifive,wgchecker2";
++        reg = <0xc1000 0x1000>;
++        #access-controller-cells = <1>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++        interrupts = <80 4>;
++
++        partition@0 {
++            reg = <0>;
++            sifive,wg-region = <0x0 0x000c0000 0x0 0x00001000>;
++            sifive,slot-permissions = <0x0 0x000000c3>;
++            sifive,slot-config = <0x0f>;
++        };
++    };
++
++  - |
++    // Example 2: DRAM partitioning with multiple regions
++
++    access-controller@40000000 {
++        compatible = "qemu,wgchecker2", "sifive,wgchecker2";
++        reg = <0x40000000 0x1000>;
++        #access-controller-cells = <1>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++        interrupts = <82 4>;
++
++        partition@0 {
++            reg = <0>;
++            sifive,wg-region = <0x0 0x80000000 0x0 0x40000000>;
++            sifive,slot-permissions = <0x0 0x000000cf>;
++            sifive,slot-config = <0x0f>;
++        };
++
++        partition@1 {
++            reg = <1>;
++            sifive,wg-region = <0x0 0xc0000000 0x0 0x01000000>;
++            sifive,slot-permissions = <0x0 0x000000cc>;
++            sifive,slot-config = <0x0f>;
++        };
++
++        partition@2 {
++            reg = <2>;
++            sifive,wg-region = <0x0 0xc1000000 0x0 0x3f000000>;
++            sifive,slot-permissions = <0x0 0x000000cf>;
++            sifive,slot-config = <0x0f>;
++        };
++    };
+-- 
+2.43.7
 
-I dropped the Assisted-by tag, added the review tags by Michal and Gary
-and applied this patch to
-
-https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git pwm/for-=
-next
-
-Thanks
-Uwe
-
---uywe5a5omj2r56kg
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsZLI0ACgkQj4D7WH0S
-/k4nKgf/R58gckG8ealOamjFqLeuZYyQbMbKoee03qi9U+Tj8ZAxrFSluPlqQ8gG
-NC9HmQ3Xqs/iJLXsKd4l8RpBEHxdHmJmdPeyWsfbkSiwpeHvLHs/vlCbaRP4DGek
-FL0hmd/TfVVX4u4BLemXlAsniocpSonukl8b5tyAWHSkj/mYVzt8Q8vvGUQVyT+7
-QLOOkjHhQ9dRvYdJUwd5fzU16jcDGgmCBgg/xJtO2YfU2n089EFxNnuE6B3LHKHM
-NXoeyOjBN4Fq2NHlthrKKSLh2sYSr6azdVfXLWCQLwfnZtwJUDDimIEbKN+lKSuO
-+7HMXUSYj/NNGzqa05jraYUmLKXplQ==
-=+Bq/
------END PGP SIGNATURE-----
-
---uywe5a5omj2r56kg--
-
-
---===============7216870006417430891==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
-
---===============7216870006417430891==--
-
