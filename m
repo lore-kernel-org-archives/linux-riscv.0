@@ -2,89 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA627606A31D
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 21:31:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F67606A31A
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 21:31:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YPtc9DTY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kGBZ3uBx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PO5B+hAk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Osg8ys4+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=14LDr1NNeq7x7TOhmyNHQkil2el6XDKBTIpNSqSCSJI=; b=YPtc9DTYfddD25b5Id2Hr8MhQT
-	zzL8QLM6SLZwZo8XYNZoZTw0NIBQyyyqMlKv9BFiGT1gHo/4MZ5m22oI54tHI5H0/6Eipe9IECDkn
-	rmhLMuiaG6OWBmJuccM7kSFGLRHY1q5srahCp8M036n6mG2zQkzYJhxJDCBaCv5FpZ57dcn8Q2P+3
-	zhfr3tzd1blNj2778ASq2qxVQN8GHzmq16FcK41HVNeGdQV3Ff7u9SuhctSSZUJ4wWg9grouJpDxT
-	1cd0TGAR1CF1c1z5Nj3A/7RIbI2AmdOMxVRtDp9FqlBmaLbqehfL5lBEesTdrM3KplVI8TnuKnid3
-	qizbpAYg==;
+	bh=3++dsoe7TrHxQ6gsgqe4BjL1SUwE04TxVU32uQul/ms=; b=PO5B+hAkBYz7XGi0er3sZE5xc7
+	k1hBo3RDaTjZwM0Z4Hv1PuvS4ItJEB+9Uwkk7X8sKsjqn6zpabSueiIr4WPGgt3I1GqVlWnqtyz+W
+	UkjNpOarH8/AFO2A9Z/FKA6cmRShQuDrYtaVCP+hUBSpaRi/nt9IT5dYBWcynfE/+wgQ5fSfbwtDb
+	k4XRkkRdCdmFdaDblWekS2um7qOCd6IH7n2eCPjqs1HSLgnG30MK9Ijmo3QP4pRPiHQdVzlfFs3GS
+	6+/9FP1Jl0JYua3hFjrqV6eZeHx3tKha3coLhEK+rtmqW4SP3FI12e1V/Bw6QGP+0UDGGcP9+Tvhi
+	jEULvFsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbPGB-0000000DL4q-1kSO;
-	Wed, 09 Dec 2026 21:31:35 +0000
-Received: from mout-p-103.mailbox.org ([80.241.56.161])
+	id 1xbPGQ-0000000DL6x-2BIw;
+	Wed, 09 Dec 2026 21:31:50 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbPG8-0000000DL4A-36e9
+	id 1xbPGP-0000000DL6b-2F78
 	for linux-riscv@lists.infradead.org;
-	Wed, 09 Dec 2026 21:31:34 +0000
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jl8Cz0gMBzKmk7;
-	Wed, 09 Dec 2026 22:31:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796851887;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BqSYRs2f5VRXMpg2qRxJlvbydcpasncl2tpAsLuInbA=;
-	b=kGBZ3uBxMRjlluvlUIG7KgGQ1P/B277mMA/L/c6iw9WX7csiiQShkcHNg+JwY4Q9pHQhcr
-	0cAem4ybIcVxFn5DDloHJVOufUI+yPq7+hItdwgL1qRzQz3N/hIDKzU/gfyhjjlSaca5RZ
-	/Jg6Ypkz6S7EVgbAvpAz8Ld6QjAesn51TSTqxWcdQ1vsYfEEaqos52Y87Ip0lQJkeidyJK
-	MV4M911ojE+Rs8gB6pd1SDoDQ9G1uckfm6iBMiPPZ/rvs6ujDc19aS7/utqTZpVsXDCrMY
-	H09SP4jUU3SKPrQmpftB/Zg4DIUMogl0wEWM5hibGWf9mDBxqhEzpPtFb5Xqzw==
+	Wed, 09 Dec 2026 21:31:49 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id BEB2560E62;
+	Wed,  9 Dec 2026 21:31:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9850B1F00936;
+	Wed,  9 Dec 2026 21:31:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796851908;
+	bh=NfDRpPE6F0nzavgxhziuZ5hlC5ZbVWcHUO91NDc4DNk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Osg8ys4+U/4oahpxkp8FP3DbQn/SFFKLIM6Eec/CSGFTxN8+GPbPQ/e0uku6tp4+z
+	 G/Wj1rJRiaT0YtQCi3vnql+3L7tX0XBu1gLGqpMtjNVLLBHp3Vik14LSFcOMpBOoUy
+	 21Lazd+JCFpsAal0YmKv6A4F+0rKYf6Bb59xn7Qs/zk/sH14E6Sp0JMi5uU/UPhQRV
+	 G9MpByFcwocC7dk1eqCPwTZRhxlmC/7OXzOya/NxAsLAqN+HYHLQknHXl/9XR8LbPg
+	 9kH+3htrdIK6p0LCiO6IvVoe3lTrIRGKTiLi4swgIqP9+OejhwWoJHEM5Upe6p30Ru
+	 rWlTjfbYSgZ9g==
+Date: Wed, 9 Dec 2026 22:31:44 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Alice Ryhl <aliceryhl@google.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Michal Wilczynski <m.wilczynski@samsung.com>, Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
+	Fu Wei <wefu@redhat.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-riscv@lists.infradead.org, linux-pwm@vger.kernel.org, linux-clk@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, Boris Brezillon <boris.brezillon@collabora.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Maurice Hieronymus <mhi@mailbox.org>
+Subject: Re: [PATCH v6 0/7] Clk improvements
+Message-ID: <axnIcLTCWlAEI06O@monoceros>
+References: <20261013-clk-type-state-v6-0-a5e9977b3509@collabora.com>
+ <DNB8D5A0ZM53.2164PNQMVDKD2@kernel.org>
+ <179682705202.3916230.191731446262150517.b4-reply@b4>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Wed, 09 Dec 2026 22:31:21 +0100
-Message-Id: <DNGITYM44AOC.13HRWP5CDE3ZP@mailbox.org>
-Cc: <linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linux-riscv@lists.infradead.org>,
- <linux-pwm@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, "Boris Brezillon"
- <boris.brezillon@collabora.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>, "Maurice Hieronymus" <mhi@mailbox.org>
-Subject: Re: [PATCH v7 5/5] rust: clk: add `ExclusiveClk`
-From: "Maurice Hieronymus" <mhi@mailbox.org>
-To: "Daniel Almeida" <daniel.almeida@collabora.com>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Viresh Kumar" <viresh.kumar@linaro.org>, "Danilo
- Krummrich" <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David
- Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Michal
- Wilczynski" <m.wilczynski@samsung.com>, "Drew Fustini"
- <fustini@kernel.org>, "Guo Ren" <guoren@kernel.org>, "Fu Wei"
- <wefu@redhat.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Tamir Duberstein" <tamird@kernel.org>, "Alexandre Courbot"
- <acourbot@nvidia.com>
-X-Mailer: aerc 0.22.0
-References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
- <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
-In-Reply-To: <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
-X-MBO-RS-ID: 7e2778fc09fc7b3429c
-X-MBO-RS-META: 4hbewites4sgoqop1kckpp4rxz4zfqop
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_133133_108213_80F749F0 
-X-CRM114-Status: UNSURE (   4.55  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+MIME-Version: 1.0
+In-Reply-To: <179682705202.3916230.191731446262150517.b4-reply@b4>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,32 +79,69 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============3859728129893848771=="
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed Dec 9, 2026 at 7:58 PM CET, Daniel Almeida wrote:
-> Based on a patch by Maurice Hieronymus.
 
-Sorry, your question on v6 got lost in my inbox. I'm happy with the
-Co-developed-by, so feel free to restore it:
+--===============3859728129893848771==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4rvog7lz4i5zfsvq"
+Content-Disposition: inline
 
-Co-developed-by: Maurice Hieronymus <mhi@mailbox.org>
-Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 
-If it goes in as is, the "Based on a patch by" line is fine with me too.
-Thanks for carrying this forward.
+--4rvog7lz4i5zfsvq
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v6 0/7] Clk improvements
+MIME-Version: 1.0
 
-Best,
-Maurice
+Hey Jerome,
+
+On Wed, Dec 09, 2026 at 03:37:32PM +0100, Jerome Brunet wrote:
+> Daniel, would you mind resending without devres and pwm change please ?
+> I'd prefer to apply the series as whole, with its cover letter.
+
+If you provide a stable branch (or tag), I'll merge that into the PWM
+tree and apply the pwm patch on top. Otherwise I'd appreciate a ping
+when the preconditions for the PWM patch landed.
+
+Best regards
+Uwe
+
+--4rvog7lz4i5zfsvq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsZyL4ACgkQj4D7WH0S
+/k58HQgAthFKWhCTw62AWYb4dZv9YRcGgsQOUldpPAdpC7OVk/u9ySo4xVAmrBmL
+g1tBOteocMW5BsGSRDQV59I/RUT3hnCn07KR/ZUzqUGUVV+iRwNze4VRSFw8G2Zk
+MqNopRpJ6amBERaO9Y+l/p1WtLxvYBekciORtsPxylZ7gYd48gwHeJJ4IrIVh8NL
+wgGpa4aradxBq9FzHQm+KbmSYZ84zAPDIGvwv7CVS4G3cdpR9B3nP1Gq9UaCFBfw
+kBhuv6/5Xv+WX/SwLYfZhPIs7ZyMLZZKnaQRmHDtF71WA9AqR6fPdnVS2jf0HHUw
+AspPATEvz3+FJ3m9qnwwqXxVClTiTg==
+=ZHnB
+-----END PGP SIGNATURE-----
+
+--4rvog7lz4i5zfsvq--
+
+
+--===============3859728129893848771==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
+
+--===============3859728129893848771==--
+
