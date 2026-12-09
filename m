@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97597606A339
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 08:23:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E2A7606A31D
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 08:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SWS1cQ2F;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIvPfALb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lu0ZzYhK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biq6mxja
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	In-Reply-To:Subject:cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RGxdVh3FTIgEmviWLXUPyYKOfHRYaDvchCJH/gVc0Pw=; b=SWS1cQ2FomUN580ConX1+ryLeu
-	KjuvR4znVkHQ+/JbHXMKmDGPfm7IJnrHi3SszQd+JNKkKgmBTVIYvkHq0XTJB9xxByzr1QLPBYKHu
-	pM9388YJNbdMycgvALapDvglETwH8IKMs/92WLA8mfHv8G6R0HMzgKwAxY5TuroLBimfBLxpAQASU
-	asMSrXSI26APmbav1RE+XHX/phPj+IT1kKCSED1HPuxgNxWuEcG52Ls7D/C8y/oOB/ferOBTeqMXf
-	lz3SvFooxflbYUqltPK+SyH2h12Z7+WrdGmz0N2jyQuzZf2HIWucyg/ZhuyxE06+bQdp03xwbKKSW
-	rAfjou/A==;
+	bh=CsKwNA5J+o3sr0PpNQLpsAKW6iD4CdNIl843CXeL3Yg=; b=lu0ZzYhK8U8iBpp7Y9BdqFgwc6
+	5aydGNfKTtiFcr2IAajO5ty0Nyx54/5cPWYwsaPMNZEO7TZkIsbz2T/DCc3Lc7jJGP6+Cmb4cBe6n
+	Xns9w/PR0dP6auWatIixPX8i6V8Q7ALWFkS13CHuSY++6RgjJD4nNvr2cqPlFTcmo4DTavS0EOJ8A
+	qJknAQFipi6NtV4iKE5UZZF7R/3IID+UYswWHSnWdrK4j7BhKcBq2zfpYCGGrhhnzUpKU7PVXgYjM
+	SBUc3BWP1vFhOEv1WlUhNwKg18C0nJUV9LlmsW+I672Bac4QqTD7C/iBNBqKdARhS6xyy9BMLQj4n
+	9+Y2ndaw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCxE-0000000BDek-1d0E;
-	Wed, 09 Dec 2026 08:23:12 +0000
+	id 1xbCyj-0000000BEBN-1571;
+	Wed, 09 Dec 2026 08:24:45 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCvk-0000000BDGM-0lIZ;
-	Wed, 09 Dec 2026 08:22:17 +0000
+	id 1xbCxN-0000000BDjS-0LFX;
+	Wed, 09 Dec 2026 08:23:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9EB2E60DB4;
-	Wed,  9 Dec 2026 08:21:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573F71F0092B;
-	Wed,  9 Dec 2026 08:21:38 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6D9FE618E1;
+	Wed,  9 Dec 2026 08:23:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18AE81F0092B;
+	Wed,  9 Dec 2026 08:23:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804499;
-	bh=ANhi8GcM8wRy1QvVlCXGMLRgm8iLWskXyQCH2Xqe/jA=;
+	s=k20260515; t=1796804600;
+	bh=gIMkxMO3QmYGdh0Pg+Il1paCx0EFsLmCtA0xbIyNY5M=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=IIvPfALbUBBrVopYa85LTquKoPun/1TTRZE5PXygOQ0ujtpyMpIFsaF8YtBHXTCwv
-	 LkzXYbEGQoBn5Q7xZYsSJy4/zjeC9LlynqS/3vWnCd9764tx8ufwPCD/KWSleFhtYw
-	 tNVZuhrxLfb2DzZM8ZP3ph7dSDw4YQJt5vmzqo+aOB43ZDVqYFALusMZ9fwczy0M0e
-	 R4gy9fG1pt4Eun/kNwr13ZzZBIYbCvUr/Fsy113QeET8XDaEGPIgBcgS/RrT/dEj78
-	 SZyFjMTwb1sVrG8I0Azb6c1xoXe7d4SmxiWgs2re2BMpqRTM/IGpnNWon74HWWh+zD
-	 R52qL5QP9aD7w==
-Date: Wed, 9 Dec 2026 01:21:36 -0700 (MST)
+	b=biq6mxjaK7XAiaUrcuwUKSG8DltRx5hv1iHqH7bOpSahh8Dg54ZLm72OGM6N7Uia1
+	 eTNCyoZqz7dD+kph3MMYgrPEyw9Po82GjfSq2nKEZBRxCah1isxo4lhGE5MkYnrJII
+	 vEpDDfKz4LRRHR6iRJRH5Gfoya69NX5ZyLsM1hxGR0FeWRl9I6ZFsZbv2Tcc7lKWEX
+	 8yLb0L2z44j1tHt4UL7u/gP4ifhrIcJLGRAC1+gynwY9PIgorHrL4gt33zYFZIprfz
+	 C5TNuCzaD+OQHKPKwa2D0tNkYZr5/X4ha2PxqEF9DJ1XXy68SQnaQbQ7SXWQP9bosz
+	 5p3keHmmUmHyA==
+Date: Wed, 9 Dec 2026 01:23:15 -0700 (MST)
 From: Paul Walmsley <pjw@kernel.org>
 To: Atish Patra <atish.patra@linux.dev>
 cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -55,11 +55,10 @@ cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>,
     linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
     Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
     linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 16/20] RISC-V: perf: Use config2/vendor table for
- event to counter mapping
-In-Reply-To: <20260807-counter_delegation-v9-16-58658104e487@meta.com>
-Message-ID: <ea180188-1bdb-6cc3-8f31-ce81eeb34553@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-16-58658104e487@meta.com>
+Subject: Re: [PATCH v9 18/20] RISC-V: perf: Add Qemu virt machine events
+In-Reply-To: <20260807-counter_delegation-v9-18-58658104e487@meta.com>
+Message-ID: <538e0bc4-bbc2-c419-4845-66820c05bb00@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-18-58658104e487@meta.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -74,10 +73,10 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
@@ -85,18 +84,16 @@ On Fri, 7 Aug 2026, Atish Patra wrote:
 
 > From: Atish Patra <atishp@rivosinc.com>
 > 
-> The counter restriction specified in the json file is passed to
-> the drivers via config2 paarameter in perf attributes. This allows
-> any platform vendor to define their custom mapping between event and
-> hpmcounters without any rules defined in the ISA.
+> Qemu virt machine supports a very minimal set of legacy perf events.
+> Add them to the vendor table so that users can use them when
+> counter delegation is enabled.
 > 
-> For legacy events, the platform vendor may define the mapping in
-> the driver in the vendor event table.
-> The fixed cycle and instruction counters are fixed (0 and 2
-> respectively) by the ISA and maps to the legacy events. The platform
-> vendor must specify this in the driver if intended to be used while
-> profiling. Otherwise, they can just specify the alternate hpmcounters
-> that may monitor and/or sample the cycle/instruction counts.
+> Qemu is identified by its marchid. Older Qemu reports all-zero
+> mvendorid/marchid/mimpid, while newer Qemu reports the marchid 0x2a (42)
+> allocated to it in the RISC-V ISA manual [1]. Register the events for
+> both ids so they are available across Qemu versions.
+> 
+> [1] https://github.com/riscv/riscv-isa-manual/blob/main/marchid.md
 > 
 > Signed-off-by: Atish Patra <atishp@rivosinc.com>
 > Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
