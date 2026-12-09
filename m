@@ -2,118 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E42606A31D
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 06:32:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAC6606A31D
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 06:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mRDSkjB7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=W5WsmH+z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R8zVxZyZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5cxa5QV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:CC:To:MIME-Version:Message-ID:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CZRE0HM8afy0mnAY4U1VBrda5b0MaPfefh/hcgGmz0I=; b=mRDSkjB7mIluNSs+IAnSsQjX6H
-	//L8hQ/P9DeTm5l9Nyzx0d+3UNuVspkxgZt6TNn7dXf3nv1OrvBU1qUDuzqkEzjIBlleFIK7M7h6a
-	pDEEidzD03vx1L1qdcoQ+5/dnZbSD4O3XoTwjoLgrKrer/kXqo/c56hSKoFmiDloxmjUvopVg7gdJ
-	kcP9YHm/4wWOmA4dCYR8bIJYkLUKTGhqKvxVfasw8mH0TgPpyhcLU2kVUDUtWxFAsKPDy+kZ40Lqd
-	UvQgpS3PwAmsMhztRGmNLRP2BEvhbHXxBAX9c/Xt3Em2jjAfFSQu9+CL+SdBD9Xn4bawxkRb97b37
-	JgKr68yg==;
+	bh=RRrFoi7AfunBidq40RqXDl7ejYJApLRAqrdYXHIy56A=; b=R8zVxZyZBj+rwNhP57aW/jEgt7
+	A0e77sMTPruFwJV7TvUV6L9b0eijx3JA+LSs2gcpDs5grZGsgdhKy1mYZdlXifozo7d69bw1bAwY1
+	YVoJ5QIezMQ94xtadIkCiwUEcPJEcTuwhW2d5DxqfsylnGYJVaVtF34pF76qT7F1HudMLnlSoKPyL
+	tEUXSN7z5BcgZ3LdEl1f4Nihf4QcAi47284r+wQgPEUF/vVIz+MjThLpB8rmTR75Vz2POfbXcc41F
+	9faq/B9wEgcX9GsQhvAWMNjJOOYM9THt2PkQ0FFzwvSXnOZORuL3dMv30LmDL7ifPgdigpl6UIxyS
+	loTPYSkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBEF-0000000AyYG-3v3m;
-	Wed, 09 Dec 2026 06:32:40 +0000
-Received: from mx07-00376f01.pphosted.com ([185.132.180.163])
+	id 1xbBGs-0000000AzGf-32V7;
+	Wed, 09 Dec 2026 06:35:25 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBE2-0000000AyOp-2n9M
+	id 1xbBGn-0000000AzFP-3bdY
 	for linux-riscv@lists.infradead.org;
-	Wed, 09 Dec 2026 06:32:35 +0000
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
-	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B95nw9I931121;
-	Wed, 9 Dec 2026 06:31:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=dk201812; bh=zHjsAPgma+qnH4o90UfkWPt
-	KOlBt1II3/aepQeqr+Zg=; b=W5WsmH+zSWgExlfhStiXArpQJTLeUW3nPoOFRpa
-	wj5qv+96f5fc4Q2x4WndXi9uA2vGpXo5FFqTH7nadf9XlD8qj58ZtU+pgQ3lzlGL
-	3ZV3o+9DECiG7MkZDz7affja7SVILarXnsoNrl6qjtYR/FL6ZOeStz4rgWLcedf8
-	guGGzWA4l3rj5rI1yRgVNcAhivK0wXOBl45DbXBNiSTMQ1lJBskuD5EHwVVWTI2i
-	mxITJFK/LPlPIxgiZMnAyegXRkSLGjZqQ946iqnOsfLQWn9LF0BrO7Pu+XJSgCei
-	QJIBUlYi2IeDR/Plt31u7H0whJDE8Z391lM5B6M+EeTp5Kw==
-Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffhb1j-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Wed, 09 Dec 2026 06:31:54 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 06:31:50 +0000
-From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Subject: [PATCH v5 0/6] drm/imagination: Commonize firmware segment loading
-Date: Wed, 9 Dec 2026 08:31:16 +0200
-Message-ID: <20261209-b4-commonize-fw-segment-loading-v5-0-baa12b04ed20@imgtec.com>
+	Wed, 09 Dec 2026 06:35:18 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 83A8643D5A;
+	Wed,  9 Dec 2026 06:35:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6F941F00A11;
+	Wed,  9 Dec 2026 06:35:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796798117;
+	bh=+0xFa7N5GQ+O5cacnswKEtB6baWVmzH1JM2aKzvZBeY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=X5cxa5QV81PzBAwf+/BzFD03iQpydmeZd3LQqqZTpKJNDHAnl48ckHes749SwaDuy
+	 zgncG+oIwqkL/k6jeKVUBkuoPhFUdPr97E0H5al45vRqk/fU4Slim3HY4opDWbEXi7
+	 TmRzXCfI36tycj5/kwOUvMsrFZ/ul9ljkynPx/NIolALwstiIpR3bN+5Q9V1/2lT8K
+	 NoccrySSr1vhTGVl5ehsu39xyN9IbG+mHnf5IdBBzD/H0rUaVlf7PY4E0u18CHQhaO
+	 nRDkh76NQK5v/k6RnnMSpqSo3WoT8/Swqm+lJMEyLcL5PV0StH0X5LX78qCYLpil4f
+	 24ZKytg2LvY/w==
+Message-ID: <f05587b1-7906-441b-9f15-c7394dc9bf3e@kernel.org>
+Date: Wed, 9 Dec 2026 07:35:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIALT1GGsC/43OTU7EMAwF4KuMssaoSey2sOIeiEWTOh0jmqCml
- J9R7046LBg0i7Kx9STnezmpzJNwVveHk5p4kSwplkA3B+WPXRwYpC9ZmcrUWhsCh+DTOKYoXwz
- hHTIPI8cZXlLXSxxAt23fNiEQ+0YV5XXiIB/nhsenn5zf3DP7eWO3i6PkOU2f5y8serv7f9uio
- YL6rqYmdGQ6bx9kHGb2t+WV2uoW8wuWsQ+aAiKFnjRZX2F1BdpLEPdBW8AWHaKl4GqLVyBegs0
- +iAUkDMYha132H3Bd1293mxK01AEAAA==
-X-Change-ID: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
-To: Alessio Belle <alessio.belle@imgtec.com>,
-        Luigi Santivetti
-	<luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Paul Walmsley <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>,
-        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
- Ghiti" <alex@ghiti.fr>,
-        Kees Cook <kees@kernel.org>,
-        "Gustavo A. R. Silva"
-	<gustavoars@kernel.org>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
-        <linux-hardening@vger.kernel.org>,
-        Alexandru Dadu
-	<alexandru.dadu@imgtec.com>,
-        Matt Coster <opensource@mtcoster.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796797910; l=2804;
- i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=JGnDkYaLtIcpKFmrs6v7LZn0CIg6+hs39/tp/IMrZBI=;
- b=f5c6gRf1cXRXw++2BEVSXQola/5zUn0LTiHI0zSxSV5fU6llJpNpVU/8QBETihJHnceoyqJz8
- WPdB2TF2xKYCtJg14nKmtlidZaJmFUrC9ffgKIviZ2r8nc/br49FWNp
-X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
- pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-GUID: H_Gh8SAuonLqKdncd07O06N49dgoX-Os
-X-Proofpoint-ORIG-GUID: H_Gh8SAuonLqKdncd07O06N49dgoX-Os
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMiBTYWx0ZWRfX9u5tdhEa5ZsJ
- g1KbacMbuUDmZV+dfH2jJG7suUFzbDNtda7DpW8LiHpKi5WB9KFXmgD7tZPSLNErRZ+qnYUkE1L
- PfotMJtd1oAPZqTX+wS2f/yU65nWogLmg2S83CUQjGo6AuYY/vi/TfVi35VuAcLY34yNNi8koXD
- DirYmPV1bdWpX0ET5uSimpWt3iOKKn7ToOlEHL4MVeDw/ZUFSgj9PuxEm64Ll9LQORhaaG0MGe/
- BvBt0vI39jHPo1GO8TO9O6tDNQyJaKo+Ae+UCGS+aj9wUl+0Z1hmZflQI2la/MW9cA3HCn38V9E
- v0/Vjlw2sbp/XbMdFE5FOH9evpXgjOfarFv2h2Alsuq4XgSNd6CwioAf4ZcLtTxCVT93z7hCE+g
- f85F7R6q2xL0+U+u3N9zy0sHa/wA83Kmuun6ZZnqaTyPuPZHuMi3lpeTWVyCRFNOJh+0yfQR1qs
- 1jgIYAs1usX6znGbCiw==
-X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b18f5da cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=bY6A6RxI0ycB90LytJAA:9 a=QEXdDO2ut3YA:10
- a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMiBTYWx0ZWRfX9aMESdsEQauq
- mSFyz+pawEUe3e/JiTueTkQTob1HXUgjl5LS4I+wTpuAKr565iRrhL3PUdzyO6KOlqb7z8BMHs4
- BmwmY3hDFqqv3+pRg+DjnjMycVrnLCo=
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_223229_908298_38560247 
-X-CRM114-Status: UNSURE (   9.98  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
+To: patchwork-bot+bluetooth@kernel.org,
+ Thomas Gerner <thomas.gerner@muenchen-mail.de>
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com, fustini@kernel.org,
+ guoren@kernel.org, wefu@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, linux-bluetooth@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+ devicetree@vger.kernel.org
+References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
+ <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,76 +118,43 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-- Clean up and refactor the PowerVR firmware-loading path.
-- Remove duplications in segment-loading logic and removes the firmware 
-  blob after processing.
-- Save firmware metadata at runtime in a kernel-internal format.
-- Fix the sizes of firmware header fields.
-- Remove duplicate GPU-address helper function.
-- Implement a direct lookup when configureing the segment MMU.
+On 04/12/2026 17:10, patchwork-bot+bluetooth@kernel.org wrote:
+> Hello:
+> 
+> This series was applied to bluetooth/bluetooth-next.git (master)
+> by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+> 
+> On Mon, 30 Nov 2026 16:20:49 +0100 you wrote:
+>> The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
+>> and bluetooth. Wifi is already enabled for this board. The bluetooth
+>> module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
+>> interface is currently not used because of missing I2S drivers for the
+>> SOC and may be added with a later patch.
+>>
+>> This patch set enables bluetooth.
+>>
+>> [...]
+> 
+> Here is the summary with links:
+>   - [v3,1/2] Bluetooth: btbcm: disable read tx power for BeagleV-Ahead
+>     https://git.kernel.org/bluetooth/bluetooth-next/c/878acc0cafde
+>   - [v3,2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
+>     https://git.kernel.org/bluetooth/bluetooth-next/c/c682d192a77e
+> 
 
-Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
----
-Changes in v5:
-- Use an already existing function to decode firmware bvnc instead of PVR_GPU_ID_ macros.
-- Fix stray closing parenthesis in some pvr_fw_info.c drm_err() messages.
-- Make pvr_fw_segment_descs static and move the struct pvr_fw_segment_desc definition in the .c file.
-
-- Link to v4: https://patch.msgid.link/20261207-b4-commonize-fw-segment-loading-v4-0-54f2b4e114f2@imgtec.com
-
-Changes in v4:
-- Remove ID field from pvr_fw_segment until it's actually needed.
-- Restore the original order of the function calls in pvr_remove().
-- Link to v3: https://patch.msgid.link/20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com
-
-Changes in v3:
-- Unplug the DRM device before freeing firmware metadata (issue pointed by Sashiko).
-- Link to v2: https://patch.msgid.link/20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com
-
-Changes in v2:
-- Added small updates to target some Sashiko remarks.
-- Link to v1: https://patch.msgid.link/20261125-b4-commonize-fw-segment-loading-v1-0-69657fa52ac3@imgtec.com
-
----
-Alessio Belle (1):
-      drm/imagination: Avoid loop in configure_seg_mmu()
-
-Alexandru Dadu (2):
-      drm/imagination: Fix size of FW header members
-      drm/imagination: Save metadata from firmware
-
-Matt Coster (3):
-      drm/imagination: Remove get_fw_obj_gpu_addr()
-      drm/imagination: Release firmware after init
-      drm/imagination: Generalize FW segment loading
-
- drivers/gpu/drm/imagination/Makefile       |   1 +
- drivers/gpu/drm/imagination/pvr_device.c   |  64 ++--
- drivers/gpu/drm/imagination/pvr_device.h   |  15 -
- drivers/gpu/drm/imagination/pvr_fw.c       | 542 +++++++++--------------------
- drivers/gpu/drm/imagination/pvr_fw.h       | 184 ++++++----
- drivers/gpu/drm/imagination/pvr_fw_info.c  | 349 +++++++++++++++++++
- drivers/gpu/drm/imagination/pvr_fw_info.h  |  16 +-
- drivers/gpu/drm/imagination/pvr_fw_meta.c  | 124 +++----
- drivers/gpu/drm/imagination/pvr_fw_mips.c  |  50 +--
- drivers/gpu/drm/imagination/pvr_fw_riscv.c |  44 ++-
- drivers/gpu/drm/imagination/pvr_fw_util.c  |  17 +-
- 11 files changed, 770 insertions(+), 636 deletions(-)
----
-base-commit: c88084027d0e922dd925b96e5a0d184ba04a8f43
-change-id: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
+Please do not take DTS patches. This probably should not have been
+reviewed by Drew, but nevertheless, DTS is different subsystem and MUST
+stay independent of driver code.
 
 Best regards,
---  
-Alexandru Dadu <alexandru.dadu@imgtec.com>
-
+Krzysztof
 
 _______________________________________________
 linux-riscv mailing list
