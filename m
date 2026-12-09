@@ -2,113 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C5D4606A31D
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 14:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A61606A31D
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 14:37:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dLaEZl+l;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=J2LOM8jz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jktYQJMA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AETI/Bwd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
+	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Q2ae+7N/uHtog7WjD3al2ZbJr6qeXdl/zDDOjlmObNY=; b=dLaEZl+llD5uNTWtNrsP9YrZRe
-	Uvt+N4Zq9ctU7/XZEPpviTBk6G6GfPkNAxQgzszPnSh5E/UJ89RLEnCEMe4pi+3j/gb95skEiW2UB
-	tfUhir2pEtNQDlTO/z37NvpCCvs+lVl6VitHTWGwQtWJXG2cdrd9uisH7gNDiujyaFtbGWHn46o62
-	IwFK93wEWThAU6GWFktcxIEuK8i4udQqwI1mw4v5+Fdp1GDtvaqJy0Svaeafop09Gzi+3AVfO5Suj
-	ae90VzmJqADtiVs8uRN53mEzeM7A+mVT5yvEdboKmOhyBeLgNHnIMmSuv3JJpcCC4Ky8wLFIjVNOt
-	8yPC7TJA==;
+	bh=Us8DBkTmt5m3XBYYcTnpNh8kENCmcK/nHm0y2NzET4E=; b=jktYQJMA/0CtCFPpD+BXD/0elE
+	KPOKNCROb3WE4uoid8yywtPbgjfvtfypPEYTGCftKM8q6l0YyFQixdJ4JEDc3JhLsurCQspp1EES4
+	yFXmjMtf2RMIZYuy/5M8ToIov3VsKnT5vsXXCLHu1DAn62cwbC4MtCmroj2h0WK+kyNmjNmmIwNVo
+	8x73ifzCQk5alCJlIFTNpGVy/B8hrllik65ZGYQcaiMLAJxxMFfa2X+tJWOxtB96or/BYKwHYmrw0
+	B0gH9awSxHCOvh7ermRgNFkUjpT5dmOgOLi9AFDydik0XJsxO2Cz7/zbsZweoCamzwHRa3BP7VNUo
+	41D94WPg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIWQ-0000000CElA-3pD6;
-	Wed, 09 Dec 2026 14:19:54 +0000
-Received: from smtpbgeu2.qq.com ([18.194.254.142])
+	id 1xbInb-0000000CIkx-2yXp;
+	Wed, 09 Dec 2026 14:37:39 +0000
+Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIWJ-0000000CEjG-1BK4
+	id 1xbInX-0000000CIka-2zsY
 	for linux-riscv@lists.infradead.org;
-	Wed, 09 Dec 2026 14:19:53 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796825965;
-	bh=W4nA5tLvCUcgrMPUagCypqsx5Rza9uiUI7vV1v+Ol20=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=J2LOM8jzXI1ICubP+UZdR7yuj97Hz5WeGqiX3uBmjLXl1m6/PcRujkpke20K9s3tw
-	 FHhU+fPzNYQu5QIBQ7ylAfa1WrzdheP9hM7pbBx3TSKfjyZImLxV6/4txUkYDs5Use
-	 CPbSbN54D+2qubDEP7qpJOesuzo18VgtU0QYmLrk=
-X-QQ-mid: zesmtpgz3t1796825963t542bcf41
-X-QQ-Originating-IP: 0VK9kuBCwRDVNOVNR8W5hB12m9V2sAri2TkA1sa6Et8=
-Received: from work.tailfc8e48.ts.net ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 09 Dec 2026 22:19:20 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 16740004421753303775
-EX-QQ-RecipientCnt: 31
-From: Gou Min <goumin@linux.spacemit.com>
-To: Krishnamoorthi M <krishnamoorthi.m@amd.com>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	Mark Brown <broonie@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>
-Cc: linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	chrome-platform@lists.linux.dev,
-	linux-acpi@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org,
-	openbmc@lists.ozlabs.org,
-	spacemit@lists.linux.dev,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor@kernel.org>,
-	Aurelien Jarno <aurelien@aurel32.net>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	YH Chung <yh_chung@aspeedtech.com>,
-	YC Hsieh <yc_hsieh@aspeedtech.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Akshata MukundShetty <akshata.mukundshetty@amd.com>,
-	Maciej Lawniczak <maciej.lawniczak@intel.com>,
-	Wang Yang <yang.wang@deepcomputing.io>,
-	Yixun Lan <dlan@kernel.org>,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Subject: Re: [RFC PATCH 0/4] espi: introduce eSPI bus framework
-Date: Wed,  9 Dec 2026 22:19:20 +0800
-Message-ID: <9FBAA501C911673B+20261209141920.770591-1-goumin@linux.spacemit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260804115259.4065638-1-krishnamoorthi.m@amd.com>
-References: <20260804115259.4065638-1-krishnamoorthi.m@amd.com>
+	Wed, 09 Dec 2026 14:37:38 +0000
+Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso590151f8f.1
+        for <linux-riscv@lists.infradead.org>; Wed, 09 Dec 2026 06:37:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796827054; x=1797431854; darn=lists.infradead.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UTPZSdddn8M3GVs/7fTq6uCSVbaOB9kVHIod/nsRoN4=;
+        b=AETI/BwdGuXHkVLwC0D1Cj86jc6b5gvdx/+MAJO4JUI5KriHGVDOIZG8MLT5B8TPlL
+         bVH8JettRxojVgOCLETCa3jb5NLNAfprGUMdvXI1ghhgRjBOnhWD3k6HgFYdZCe0Rzy9
+         c/WiNalVRBLnQKg5W4uHVS8j8G149ekOc9PKCLrVK09qPNPgkXKr0/Xd74srXkdUCU9k
+         BnCA9YRBO2nLkudymxtU23512dHeALTOCkwJ7AsX2byLbsZfOwzIdg/4hvLYIH+Y+bfR
+         zLpOlfW360QHl9/nOEhWgB4/bAKbP+bdVFROcXYWvs5KKh9fenRYDnSF0VV05N4prxyJ
+         rlrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796827054; x=1797431854;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UTPZSdddn8M3GVs/7fTq6uCSVbaOB9kVHIod/nsRoN4=;
+        b=fIxgmxf51VcM1FnCVqBr3ohJuTBDxAhyCRxZXAxN5ZmYoTzXwAZuEtrwvOsPiU3fwN
+         zWMOMtfCgg9/+dTQ2vzSHHhBBLi+T5WOe101jDZLPjuu6xZZ6k+wBdnvnVElNDztF4rD
+         xAK7Qgs4PVCbNa/9+mMfa77lqmcETM2mg9D/oHH3lBwzr9VUniDe+MLsOfFA6zFqqAE7
+         REOZOcsYVhaaHJUU8jGvHqU6EfOG2Ew2CTlHmMiwrdoPWAx/qIKxAcNWOs9Ol6upCh/r
+         0idk05yJ43ehJsToPBrk29Mis8SZ+Wn5cRFKWM+/V5Fng3+FoodbxeIfqbSA9GOHq+qY
+         9t7w==
+X-Forwarded-Encrypted: i=1; AL+hErFM11gJmtaxAc+ptoYxm0u9PmCZflcNUYeil7aI+CKcQ/L9I/yFuoo/vwQo33RpD3qjuXaeXFOfhmtiqw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEgFrBNrFrlXGg0TR7znG1CQgZXSxQFvs+NZTrPpatKHPeMXjDU
+	rgyMuY1xEX6Iw/dxRDqMxHcOhl+BXXW0G1NKwgnu7e3Cz5y14eTgd5mZTpqjCg1fs7w=
+X-Gm-Gg: AZFdTZdt31KoyrmlEb+9/xWD/5RdEPirroeL0vBh6cJiBjQTwYYMGrx4SC8Ma0dJOqG
+	HbDqhSGLUcNByrjgRvWm9YwCtt5U9N5/mZoX0CsaTaFmnjy6yQJfmj8EVe4g2Ou4SdSE2ZZyn8f
+	whiAGgyqkJ8QCJpKEsT5b6WxDaFtjSoMMQiQFiwuD2KQnisndBJRp2BMUkycgdRPcAm7Btq0hvq
+	ljbEO4wnfQggmRarj6aCDOke6vs85pUsDlz0m57J2C8c8iR+Rt8WT2tLc4INGm1xPMJ5rnDPQZp
+	RlXvwGu6ZyEcDKOAxTlp3KMnO2kJr4qRpoLFUj2JBwTaAVEjoC8S6pRv++7xt0pVm9aHetpeP9R
+	1z6qsamZO4dDryhXtAgRYY1+LL0ihsFiOpgE3iDW5oIy6fYt/V6hybYyH2IIT7RbfuV9Md8+Bx9
+	d8XTJtcqp5zgvz4S1gk3XqLVyV86CRwN/WFrQAN2gozEm0YzMn5l3aix7wcb02ytG2tMWEABimz
+	C97/ZGpp1oPtfrnNRSK74Y0pRzPXnpF4cjrUaGWwbdh6VhIr6SExyrxd9JYqjC9kps5E1blJAZ8
+	rBvQkgDsO3gaOzPpatYaGNHKpOqGURK0eXK5Y906odbaIXdc
+X-Received: by 2002:a5d:5c84:0:b0:4a7:b8ab:df86 with SMTP id ffacd0b85a97d-4e04c9b4bcfmr5061938f8f.38.1796827053694;
+        Wed, 09 Dec 2026 06:37:33 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a521b70sm7080997f8f.58.2026.12.09.06.37.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:37:33 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: M97/F4U2QmVQHypbC1i8pIWGC+VeaAIE+FixYxncir5xaf+nXpcVrJeS
-	m9dGAJefczPL2k14eHiFSSNafo0ayrwUh7QRkX0mTsk3kAHplkoSdvSqvynkSnw0sT/y1Ut
-	hXx2sEwoGv8km+VI6r5KQyFouqkPDGeieMFVUVVwaSaqqW2gFWufVLQs7XNx50Or0u+nUG5
-	RckjeG4kuxBocDvwluLXQzjjmsInWEhTm3pyhFDM0xmuSSV7SA+KRfgXiJS9gf4x82hbL0X
-	kbjYNIib+xRr6TdOTrIUyUwF0OuQIaoiknd2XlTZScGRRfQwrgxgubPM4M5rFxcYnoCypmS
-	mDnEMXarSOR/gj/qsHzsd4ypB1IeS/7H1fW/0xguU0Gx9UKDt17OjHqCnWebzpNq8Lwm1RI
-	uOjWpw9IA1Hfszq0ADLjzdjpQIy4oXGx0RYAPsokN/4U1vHUtepRr44DhPDTRnEJD4aIo+f
-	71rUXQwe9Gtq6VjdE27DLMF9Vj6dP0DBYqJcOgTizYid2QwCZuq4+sls0sfh6F/Yf+iI1Nd
-	nghQRlehHvqMMm/fo2lxdZFDJu2QP9NbEa3oeqs46ohhnS44rooYeC5VTY20jBTtrp1HR2J
-	vCMPWJGXmgpsoB+JWdgHa2QCZH1bMuVtym+932K9JLnuGPJjKTjVzZ++G7Wn9H1z8vv3AHG
-	CxGYuNIk8QCnk5lMNRtPPNBIern/0pY0IOIdJFDmpbsiytR3XZJ+hsHJ8t58GM+q5s4Kkpi
-	jgUSmXlfab3st/tbaqddfkPcZA/8AAFSYlN3Vp/OJBCbYcwmjWBgfHSI08rIZn/j7EwJLWt
-	LgAr4NqTLxIVfrvZo/vMtmuSjU/MA2XWfpaeMr9A1y0LZ/b31D5PW4nfZO7TPZ0Wi78HHeW
-	1ph1NTcrO2+uAm4laXlsV94rMwhbyBR1NXXIecmmGSfwZhwkZUjbK3o+eF+R0KFbs8KY8jH
-	vRhtphscIkFfaMfeYLDvwDNsYekW9L2if3tHnXPvJJOFOPew+rFdqb8DJ0fCrDvHH98qGwv
-	AOk1cobavYkX0r/NVGgGVCxPXPUH8VEYXX3FoPxb+r9TcUVPlPICBeYuxHoQ3ZzacNy4wws
-	k84lDJ5a4LiXi4cJQKQyWizCkhQEgbVi3jK0QPapSQO
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+Subject: Re: [PATCH v6 0/7] Clk improvements
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Daniel Almeida <daniel.almeida@collabora.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Michal Wilczynski <m.wilczynski@samsung.com>, 
+ Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
+ Fu Wei <wefu@redhat.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-riscv@lists.infradead.org, linux-pwm@vger.kernel.org, 
+ linux-clk@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Maurice Hieronymus <mhi@mailbox.org>, Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <DNB8D5A0ZM53.2164PNQMVDKD2@kernel.org>
+References: <20261013-clk-type-state-v6-0-a5e9977b3509@collabora.com>
+ <DNB8D5A0ZM53.2164PNQMVDKD2@kernel.org>
+Date: Wed, 09 Dec 2026 15:37:32 +0100
+Message-Id: <179682705202.3916230.191731446262150517.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1847; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=/uK84nH/wBunmLFWMTCL296BRpwQ3gLPJS0xc3Hg39I=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmS6WsmMVx+orbztPjOpA3B1+81HzLZlLZr9ocmxlV6J
+ 3R/iwjd6ihlYRDjYpAVU2Sp4a4Wfyep9WXWdJ3bMHNYmUCGMHBxCsBEzk9lZNgkelbwU1TX5IO2
+ szabzIzxmLll6QG7iYZZX/fOD5+5WX8BI8NhyYhd1b85hE/NDuJvOLP8rcUtl4C1GxVu5v6apur
+ T95UZAA==
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_061948_349541_83285833 
-X-CRM114-Status: GOOD (  20.92  )
+X-CRM114-CacheID: sfid-20261209_063735_774137_9E3D16E1 
+X-CRM114-Status: GOOD (  18.88  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,177 +132,57 @@ Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Aug 04, 2026 at 05:22:55PM +0530, Krishnamoorthi M wrote:
-> Feedback Requested
-> ==================
->
->   1. We chose a dedicated bus_type for the reasons described above
->      (capability negotiation, four independent channels, asynchronous
->      ALERT#). Does the community agree this is the right direction, or
->      is there a strong preference to extend the SPI subsystem instead?
->   2. Is the blocking notifier chain the right mechanism for event
->      delivery to slave drivers?
->   3. Any concerns with the ops table design or the -EOPNOTSUPP fallback?
->   4. Naming and structure of the public API in include/linux/espi/espi.h.
+On 2026-12-03 17:15 +0100, Danilo Krummrich wrote:
+> On Tue Oct 13, 2026 at 7:07 PM CEST, Daniel Almeida wrote:
+> > This series contains a few improvements that simplify clock handling for
+> > drivers.
+> >
+> > Patch 1 converts clk.rs to the kernel-vertical style for imports.
+> >
+> > Patch 2 replaces OptionalClk with Clk::get_optional(). There is no struct
+> > optional_clk in C, and Clk already allows a NULL pointer.
+> >
+> > Patch 3 implements the same typestate pattern that has been used
+> > successfully for Regulators. This is needed because otherwise drivers
+> > will be responsible for unpreparing and disabling clocks themselves and
+> > ultimately handling the reference counts on their own. This is
+> > undesirable. The patch automatically encodes this information using the
+> > type system so that no misuse can occur.
+> >
+> > Patch 4 adds guards that prepare and/or enable a clock for the lifetime
+> > of the guard without consuming the Clk, so that a driver can keep a
+> > long-lived Clk<Prepared> and enable it for scoped sections.
+> >
+> > Patch 5 makes things more convenient by offering devres-managed APIs. This
+> > lets drivers set clock parameters once and forget about lifetime
+> > management.
+> >
+> > Patch 6 adds ExclusiveClk<T>, which holds rate exclusivity over a Clk<T>
+> > in any state until it is dropped.
+> >
+> > Patch 7 uses it in pwm-th1520 to lock the clock rate for the lifetime of
+> > the driver data.
+> 
+> Except for the devres one,
+> 
+> Acked-by: Danilo Krummrich <dakr@kernel.org>
+> 
+> Constraining the driver facing types with the Device<Bound> lifetime is fine for
+> me to address in a follow up series.
+> 
 
-Hi Krishnamoorthi, and maintainers,
+Daniel, would you mind resending without devres and pwm change please ?
+I'd prefer to apply the series as whole, with its cover letter.
+Thanks
 
-Thank you very much for posting this drivers/espi/ bus framework RFC.
+-- 
+Jerome
 
-I work on the eSPI support at SpacemiT. During recent community review of
-the EC keyboard series for a laptop built on our RISC-V K3 SoC ([1]),
-Conor and Aurelien kindly pointed us to your Host-side RFC as well as the
-ASPEED BMC Target-side eSPI series ([2]).
-
-After reading through the threads, we would very much like to align
-SpacemiT's upstream support with a shared community framework rather than
-maintaining a vendor-specific driver under drivers/bus/. Because an eSPI
-link typically connects to a multi-function system companion (such as an
-EC, BMC, or Super I/O) spanning several existing kernel subsystems, I
-wanted to share two real hardware cases we encounter on RISC-V, note a
-few practical differences we saw when trying to map K3 onto this RFC, and
-ask for your guidance on three questions.
-
-1. Two practical use cases on our RISC-V platforms
---------------------------------------------------
-(a) Client case (SpacemiT K3 + Chipsea CSCE2010 EC, Host Linux owns eSPI):
-    Alongside its configuration and command registers, the K3 eSPI Host
-    controller decodes Peripheral memory and I/O spaces in hardware into
-    local CPU-accessible MMIO apertures (with hardware rules such as not
-    crossing 64-byte boundaries in a single transfer and strict access
-    alignment).
-    Above the controller, we have explored two upper-layer paths:
-    - Device Tree path (on the public K3 Pico-ITX board and the partner
-      FML13V05 laptop): running the ChromeOS EC protocol and feeding
-      existing mainline drivers including pwm-cros-ec (cooling fan),
-      i2c-cros-ec-tunnel (smart battery, etc.), cros_ec_keyb (keyboard),
-      and cros_ec_dev MFD cells.
-    - ACPI path: exposing the same EC as a legacy PNP0C09 ACPI EC (ports
-      0x62/0x66) and PNP0303 i8042 keyboard (ports 0x60/0x64), handled by
-      drivers/acpi/ec.c and the input/serio stack.
-
-(b) Server case (SpacemiT V100 server BMC model, firmware owns the link):
-    On our server platform, low-level platform firmware completes early
-    link initialization and hardware decode window setup during boot, and
-    UEFI exposes standard IPI0001 (IPMI KCS) and 16550-compatible virtual
-    UART devices directly as pure MMIO (QWordMemory) resources in ACPI
-    tables, while display runs over independent PCIe. Under this setup,
-    Host Linux does not load any eSPI controller driver and simply uses
-    mainline ipmi_si, acpi_ipmi, and 8250 over MMIO, while the peer BMC
-    chip runs its own independent OpenBMC Linux stack on the Target side.
-    We mention this mainly to note that a generic framework would ideally
-    allow such "firmware-managed link, no Host OS eSPI driver" server
-    platforms to coexist naturally.
-
-2. Practical differences seen when mapping K3 onto the current RFC
-------------------------------------------------------------------
-Comparing our K3 controller and upper EC drivers against the structures
-and espi_controller_ops in [RFC PATCH 1/4], we noticed three areas where
-we were unsure how best to fit them into the current interface:
-
-  [ACPI EC / i8042 / SIO]   [Generic CrOS EC]   [IRQ / GPIO / MCTP / MTD]
-     | (atomic inb/outb)      | (sleepable)                |
-     v                        v                            v
-  +------------------+   +------------------+   +-----------------------+
-  | logic_pio ports  |   | Window / IO API  |   | Shared alert / status |
-  +------------------+   +------------------+   +-----------------------+
-              \                   |                       /
-               v                  v                      v
-            +-----------------------------------------------+
-            | drivers/espi/ Host core (controller / device) |
-            +-----------------------------------------------+
-                          /                   \
-                         v                     v
-          [Command Host: regs + FIFO]   [Window Host: MMIO aperture]
-
-- Hardware MMIO decode windows vs. command-register interfaces:
-  periph_mem_read/write in the current RFC primarily targets controllers
-  that issue each transaction via command/FIFO registers. Window-based
-  controllers like K3 translate CPU accesses to a local MMIO aperture
-  into Peripheral cycles directly, subject to 64-byte boundary limits and
-  becoming inaccessible while clocks are gated or a link reset is active.
-  Handing a raw MMIO pointer to upper drivers would neither work on
-  command-based controllers nor enforce boundary and reset safety, so a
-  lightweight controlled-access wrapper in the core (that does not block
-  background link reset recovery while an upper driver sleeps awaiting an
-  EC interrupt response) may be helpful.
-
-- Coexistence with existing drivers on other buses behind one Target:
-  On Device Tree builds, once a generic drivers/espi/ exists, ChromeOS EC
-  fits naturally as a SoC-agnostic transport reusing the shared
-  cros_ec_lpc protocol helpers extracted in recent patches. On ACPI
-  builds, however, PNP0C09 (ACPI EC) and PNP0303 (i8042) are already
-  enumerated directly in the ACPI namespace and issue atomic inb()/outb()
-  calls with interrupts disabled. Beyond binding dedicated espi_driver
-  modules, espi_device may therefore also need to act as a background
-  resource provider (supplying logic_pio port mapping, irq_domain, and
-  optional gpio_chip resources) without duplicating devices already
-  enumerated via ACPI.
-
-- Shared alert handling and post-reset re-negotiation across channels:
-  When Virtual Wire interrupts, EC events, and future OOB/Flash traffic
-  share one Target chip, status registers often carry read-to-clear side
-  effects, and IN_BAND_RESET or system suspend/resume resets negotiated
-  target parameters back to defaults. Coordinating single-point status
-  reads and post-reset re-configuration in the core would make multi-
-  driver operation much safer.
-
-3. Three questions where we would appreciate community guidance
----------------------------------------------------------------
-Since our familiarity with other architectures is limited, we would really
-value thoughts from maintainers and patch authors on three points:
-
-(1) Follow-up collaboration around drivers/espi/:
-    From our use cases, converging on a shared drivers/espi/ subsystem
-    makes upper-layer reuse much cleaner than keeping vendor controllers
-    scattered under drivers/bus/, and we would be happy to test and
-    validate the core on RISC-V K3 (window-based Host + EC) as a second
-    architecture. How do maintainers view continuing in the drivers/espi/
-    direction? Also, Krishnamoorthi, do you currently have plans for an
-    RFC v2, and would it be convenient for us to collaborate on top of
-    your series?
-
-(2) Coexistence between espi_device Targets and existing bus drivers:
-    Earlier discussion in this thread explored creating four per-channel
-    child devices under each chip-select Target. Given ACPI platforms
-    where PNP0C09, PNP0303, or IPI0001 are already declared on existing
-    buses rather than bound as espi_driver instances, does allowing
-    espi_device to act either as a parent for sub-drivers or purely as a
-    background resource provider (while keeping Host and BMC Target driver
-    models separate, sharing only wire-protocol definitions similar to PCI
-    controller/endpoint) seem reasonable, or is another model preferred?
-
-(3) Supporting legacy I/O ports on non-x86 ACPI platforms:
-    On ACPI platforms without native port I/O instructions such as RISC-V
-    (where mainline CONFIG_INDIRECT_PIO is currently ARM64-only, RISC-V
-    ins*/outs* helpers bypass logic_pio, borrowing a real PCI0 I/O window
-    risks low-port BAR overlap, and an ECAM-less virtual PCI root bridge
-    fails with -ENODEV in pci_acpi_scan_root()), getting legacy 0x62/0x66
-    and 0x60/0x64 working cleanly seems to point toward enabling
-    CONFIG_INDIRECT_PIO on RISC-V and extending the indirect-I/O host
-    matching in drivers/acpi/scan.c (currently used for HiSilicon LPC
-    HISI0191) to cover eSPI hosts. Do architecture, logic_pio, and ACPI
-    maintainers view this direction favorably, or would exploring MMIO
-    resource support on the driver side be preferred?
-
-These are just preliminary observations from our hardware bring-up, and
-any corrections or suggestions are very welcome. Thank you for your time!
-
-(Note: For anyone interested in more detailed cross-subsystem background
-and diagrams, we also put together an illustrated companion note at [3];
-all key points for discussion are included above.)
-
-Best regards,
-Gou Min
-
-[1] https://lore.kernel.org/all/20261204042112.2985112-1-yang.wang@deepcomputing.io/
-[2] https://lore.kernel.org/all/20260313-upstream_espi-v1-0-9504428e1f43@aspeedtech.com/
-[3] https://github.com/gou-min/linux-espi-architecture-notes/blob/main/linux-espi-ecosystem-and-subsystem-notes.md
 
 _______________________________________________
 linux-riscv mailing list
