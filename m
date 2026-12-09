@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322FD606A31D
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 07:18:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0D2606A32D
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 07:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SlbxQfXB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k34uCfCv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4ebB2w/b;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HvKZOZ00
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -14,48 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9Vg7iMVre7W0+lC+xu7eMfY2z8pXxzUsvzlKNRxlhP4=; b=SlbxQfXBvhlhGcZeTcUopI22ni
-	2SYyin1Ptalc3ESqJRSbs0E1L+PiZcpMcnLxntXgFW992yo0HA0Bb9aiFo+mTQ1qkNwkqhqnIXVzX
-	lovc2oUR7HRd7CbUL4r8DmxeWXwSfP1SRb4iz05f1h7NliDuAw2CmA0eSMUlkOxbCYG+a/vgOEkrC
-	14pom1RDvKu20ZKzM4rfP5HDxKzjKdJdEzbj4/pq3APhq46sqS77XlY3sWf80TzMjuLPYUGQsMuE4
-	hbORTPtHwxhESL39YDzPkwWdpOco/WkNxACTsbf5ZPDHz1KZXDX4scDsgnWAlBo0Jrj6g1NdTdF2O
-	tcmwA75Q==;
+	bh=4MTeqgHsvxWR/mESmCxsXLyMnsLwG9YSG1oMKJhc30c=; b=4ebB2w/bZia25eulC5mSdjAf16
+	JXQhvvlRA8+iZ1RO6EgkQ07Wt2kgn9xiqIcX6rXPzpfNoiUn3F5Lzb1vO7ENJ9Q9V9bCd1D5Lhcg1
+	CTovUv14y3d7rie0H8OOZlNQL3Z9BqECoRoBsGK2n6uHkKWAy6/qcovIWxHEMXpH6QHyWIv+4SHUi
+	aXad5IXMlS6IahLYZJYjkeyetDALcGr2mvr5Sy28Dk1BntsF5MDoCIKfj7QWFOrL3k6BCwumEvgNI
+	CjhflYwTe/ajf+Uf4hEaU63OfSm0THes5iZjZvTOdl/5xRKp5OzCV8PfM6Vzilj5gxJ5OeiyK5Z5L
+	U8fyfGAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBwi-0000000B3Kw-2Zlr;
-	Wed, 09 Dec 2026 07:18:36 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbC0f-0000000B3tp-2q3b;
+	Wed, 09 Dec 2026 07:22:41 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBbg-0000000B13y-3sHc
+	id 1xbC0b-0000000B3sy-1ECV
 	for linux-riscv@lists.infradead.org;
-	Wed, 09 Dec 2026 06:57:29 +0000
+	Wed, 09 Dec 2026 07:22:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BEEED6021C;
-	Wed,  9 Dec 2026 06:56:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC6011F00A1C;
-	Wed,  9 Dec 2026 06:56:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6442D618B6;
+	Wed,  9 Dec 2026 07:22:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9695B1F0092B;
+	Wed,  9 Dec 2026 07:22:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799411;
-	bh=OcYFxeqNb572QZHkaXRgRMe7/RGKqL29OBRLaHmrI3E=;
+	s=k20260515; t=1796800956;
+	bh=mf16HQiUudMmdNgeZmlr9ty1Uw0rImjVXSlGmPK4n0M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k34uCfCvY8ot5BFNqaGCKyAOgdrm51pho78iOsdVbOHlJhO8vX1HEbT+XlI5zFxmR
-	 KatCC9IhTAqcKOixgbONiBHJgHJRkl1BoJnpAG4K8HceNTfXSJHkk8T1FhnBf3H6e2
-	 ltegC6mYkVJAIXrlS9y7aqNQivOydCLIYSmhUrUkAawJBZxT7uh21DaNTmXXRYEe3b
-	 GOveOI7y5FgEkALeLi4i4H0uhNWm7F+zzX8Q8UO5XPWtmoJ48lUSG4IIxDstkbmFkZ
-	 3XFc3/xyMKRBnw8CN+F14KT/G5P1WQWrlEvMFTXCTZn8BmCmDmsGyrhCDmEAMYsJth
-	 ElDM8fVPdwb2g==
-Date: Wed, 9 Dec 2026 06:56:44 +0000
+	b=HvKZOZ00LQKKhKwWRYMIHlfBdsXhU+c5b/la8m5b1SD1WR52F+urZ2X5IiTWUCxYJ
+	 p8QTzQSf+WA+v0ts5rIHkv6PgoA10plWjQ5+cqiHqjifXX5cA0RqBil3qPjwa4EfvD
+	 +QMyJhAqKD2Iorj8uRJKYSXa6HjioxfWXxO8NeqgwgqqXtm/5+pVBTGMn7q+V63tLk
+	 lly4gWxN5+VxRWV6V1Mr56hXGWhCbL3JrmSe+EiIFSjtSxxiMKL7gQoYOZoCJvq4X1
+	 i4Y1fmv30uq/p+9z5fWZtfYEFbceGPw8RQJCepTi3NH6iiKmYPl7TXSCXoINCaNtyk
+	 rfbVudSqYgnvw==
+Date: Wed, 9 Dec 2026 07:22:33 +0000
 From: Yixun Lan <dlan@kernel.org>
-To: Stefan =?utf-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
 Subject: Re: [PATCH] pmdomain: core: connect consumer with supplier via
  device link
-Message-ID: <20261209065644-GKB92780@kernel.org>
+Message-ID: <20261209072233-GKC92780@kernel.org>
 References: <20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org>
- <GeX11p9TRk6WFUNHgqnoWg@gmail.com>
+ <CAPx+jO9+5r-1Qes+euXM+vJY8MhT0dMhw-vYj=Z59KONjj0f2Q@mail.gmail.com>
+ <DNBPPXJ9EX1J.KI844SAGT596@linux.spacemit.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <GeX11p9TRk6WFUNHgqnoWg@gmail.com>
+In-Reply-To: <DNBPPXJ9EX1J.KI844SAGT596@linux.spacemit.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,9 +66,9 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, spacemit@lists.linux.dev, linux-riscv@lists.infradead.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: Albert Ou <aou@eecs.berkeley.edu>, Ulf Hansson <ulf.hansson@oss.qualcomm.com>, Alexandre Ghiti <alex@ghiti.fr>, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, spacemit@lists.linux.dev, linux-riscv@lists.infradead.org
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -76,55 +77,43 @@ X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgU3RlZmFuLAoKT24gMjI6MzMgVHVlIDAxIERlYyAgICAgLCBTdGVmYW4gRMO2c2luZ2VyIHdy
-b3RlOgo+IEhpLAo+IAo+IEFtIERvbm5lcnN0YWcsIDEyLiBOb3ZlbWJlciAyMDI2LCAxMDo0NTo0
-MyBPc3RhZnJpa2FuaXNjaGUgWmVpdCBzY2hyaWViIFlpeHVuIAo+IExhbjoKPiA+IENvbm5lY3Qg
-ZG93bnN0cmVhbSBQb3dlciBEb21haW4gY29uc3VtZXIgd2l0aCB0aGUgc3VwcGxpZXIgdGhyb3Vn
-aAo+ID4gdGhlIGRldmljZSBsaW5rIEFQSSwgU28gd2hlbiB0aGUgcG1kb21haW4gZHJpdmVyIGlz
-IHVubG9hZGVkIG9yIHVuYmluZGVkLAo+ID4gdGhlIGNvbnN1bWVyIGNhbiBiZSBhdXRvbWF0aWNh
-bGx5IG5vdGlmaWVkIGFuZCBwdXJnZWQgZ3JhY2VmdWxseS4KPiAKPiBJIHJhbiBpbnRvIHRoZSBz
-YW1lIGlzc3VlIHdpdGggdGhlIHp4Mjk3NTIwdjMgcG1kb21haW4gZHJpdmVyIEkgc3VibWl0dGVk
-IFswXS4KPiAKTm8sIGl0J3Mgbm90IHRoZSBzYW1lIGlzc3VlLi4KClRoZSBwcm9ibGVtIEknbSBm
-YWNpbmcgaXMgdGhlIHBtZG9tYWluIGFjdCBhcyBhIHByb3ZpZGVyIGFuZCB0aGUgb3RoZXIgZGV2
-aWNlcywKbGlrZSBHUFUsIERpc3BsYXkgYXMgY29uc3VtZXIuIFdoaWxlIHlvdXIgY2FzZSBoZXJl
-IGlzIHBhcmVudC9jaGlsZCByZWxhdGlvbnNoaXAsCnRoZSBwbWRvbWFpbiBhY3QgYXMgYSBjb25z
-dW1lci4uCgo+IFRoZSBpc3N1ZSBoYXBwZW5zIHdoZW4gdGhlIHBtIGRvbWFpbiBkZXZpY2UgaXMg
-YW4gTUZEIGNoaWxkIHJlZ2lzdGVyZWQgd2l0aCAKPiBtZmRfYWRkX2RldmljZXMoKSBhbmQgdGhl
-ICNwb3dlci1kb21haW4tY2VsbHMgcm9sbGVkIGludG8gdGhlIE1GRCBwYXJlbnQncyBEVFMgCj4g
-bm9kZS4gSW4gdGhpcyBjYXNlIGZyb20gdGhlIERUUydzIHBvaW50IG9mIHZpZXcgdGhlIHByb3Zp
-ZGVyIGlzIHRoZSBNRkQgCj4gcGFyZW50LCB3aGVyZWFzIHRoZSBydW50aW1lIHByb3ZpZGVyIGlz
-IHRoZSBNRkQgY2hpbGQuCj4gCllvdXIgY2FzZSBoZXJlIGlzIHZlcnkgc2ltaWxhciB0byBUcm95
-J3MgY29tbWVudCB3aGljaCByYWlzZWQgaW4gdGhpcyBzYW1lIHRocmVhZAppbXgtcGdjIHBvd2Vy
-IGRvbWFpbiBkZXZpY2UgaXMgYSBjaGlsZCBvZiBpbXgtZ3BjIGNvbnRyb2xsZXIgcGxhdGZvcm0g
-ZGV2aWNlLgoKPiBMaW5raW5nIHRoZSBjb25zdW1lciB0byB0aGUgTUZEIGNoaWxkIHRoYXQgYWN0
-dWFsbHkgcHJvdmlkZXMgdGhlIHBtZG9tYWluIAo+IG1ha2VzIHN1cmUgdGhhdCB0aGUgY29uc3Vt
-ZXIgZ2V0cyB1bmJvdW5kIHdoZW4gdGhlIE1GRCBjaGlsZCBnZXRzIHVuYm91bmQuCj4gCkkgdGhp
-bmsgYm90aCBjYXNlIHNob3VsZCBtYWludGFpbiBpdHMgb3duIGRldmljZSBsaW5rIHNlcGFyYXRl
-bHkuCgpTdGVmYW4sIGNhbiB5b3UgY29uZmlybSB0aGF0IHRoZSBwYXRjaCBJIHN1Ym1pdHRlZCBo
-ZXJlIHdpbGwgX05PVF8gCnNvbHZlIHlvdXIgcHJvYmxlbSwgSSB0aGluayBpdCdzIHR3byBkaWZm
-ZXJlbnQgaXNzdWVzLgoKPiBXaHkgbm90IG1ha2UgdGhlIHBtZG9tYWluIGNoaWxkIGEgRFRTIG5v
-ZGU/IHdyaXRpbmctYmluZGluZ3MucnN0IGV4cGxpY2l0bHkgCj4gZGlzY291cmFnZXMgaXQ6Cj4g
-Cj4gPiAtIERPTidUIGNyZWF0ZSBub2RlcyBqdXN0IGZvciB0aGUgc2FrZSBvZiBpbnN0YW50aWF0
-aW5nIGRyaXZlcnMuIE11bHRpLQo+ID4gZnVuY3Rpb24gZGV2aWNlcyBvbmx5IG5lZWQgY2hpbGQg
-bm9kZXMgd2hlbiB0aGUgY2hpbGQgbm9kZXMgaGF2ZSB0aGVpciBvd24KPiA+IERUIHJlc291cmNl
-cy4gQSBzaW5nbGUgbm9kZSBjYW4gYmUgbXVsdGlwbGUgcHJvdmlkZXJzIChlLmcuIGNsb2NrcyBh
-bmQKPiA+IHJlc2V0cykuCj4gCj4gSW4gbXkgY2FzZSBLcnp5c3p0b2YgS296bG93c2tpIHJlaXRl
-cmF0ZWQgdGhhdCBpbiBbMV0uCj4gCj4gVGhlIGNsayBzdWJzeXN0ZW0gdGFrZXMgZXh0cmEgY2Fy
-ZSB0byBoYW5kbGUgcHJvdmlkZXIgcmVnaXN0cmF0aW9uIGZyb20gYSBNRkQgCj4gY2hpbGQgLSBz
-ZWUgZGV2X29yX3BhcmVudF9vZl9ub2RlKCkuCj4gCj4gSSBkb24ndCBkZWVwbHkgY2FyZSBhYm91
-dCBiZWluZyBhYmxlIHRvIHVuYmluZCBteSBwbWRvbWFpbiBkcml2ZXIgYW5kL29yIGJ1aWxkIAo+
-IGl0IGFzIG1vZHVsZSBhbmQgdW5sb2FkIGl0LiBJIGltcGxlbWVudGVkIGl0IGJlY2F1c2UgQnJp
-YW4gTWFzbmV5IGFza2VkIG1lIHRvIAo+IGJ1aWxkIHRoZSBjbGsgZHJpdmVycyB0aGlzIHdheVsy
-XS4gT24gbXkgaGFyZHdhcmUgdGhlIHBtZG9tYWluIGlzIGVhc3kgdG8gc2h1dCAKPiBkb3duIHdp
-dGhvdXQgY3Jhc2hpbmcvcG93ZXJpbmcgb2ZmIHRoZSBib2FyZCwgc28gSSBtaWdodCBhcyB3ZWxs
-LiBBbmQgdG8gbWUgCj4gYmVpbmcgYWJsZSB0byB1bndpbmQgYSBkZXZpY2UgcmVnaXN0cmF0aW9u
-IGlzIGEgZ29vZCBjaGVjayB0aGF0IHRoZSBkZXZpY2UgCj4gcmVnaXN0cmF0aW9uIGl0c2VsZiBp
-cyBidWlsdCB0aGUgcmlnaHQgd2F5Lgo+IAo+IENoZWVycywKPiBTdGVmYW4KPiAKPiAwOiBodHRw
-czovL2xvcmUua2VybmVsLm9yZy9saW51eC1hcm0ta2VybmVsLzIwMjYxMTIwLXp4Mjl1c2ItdjEt
-My1iMDQzMzI1OGU1MWJAZ21haWwuY29tLwo+IDE6IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2xp
-bnV4LWFybS1rZXJuZWwvMjAyNjA3MTctdW5jb3ZlcmVkLWZlYXRoZXJlZC1ncm91bmRob2ctZWFi
-MTZlQHF1b2xsLwo+IDI6IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2xpbnV4LWFybS1rZXJuZWwv
-YW5QRC1JOUdEeU9aU0RPN0ByZWRoYXQuY29tLwoKCgotLSAKWWl4dW4gTGFuIChkbGFuKQoKX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtcmlzY3Yg
-bWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3Rz
-LmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yaXNjdgo=
+Hi Troy,
+
+On 05:51 Fri 04 Dec     , Troy Mitchell wrote:
+> Hi Ulf,
+> 
+> On Wed, 2 Dec 2026 17:09:44 +0100, Ulf Hansson wrote:
+> > > +       device_link_add(dev, &pd->dev, DL_FLAG_AUTOREMOVE_CONSUMER);
+> >
+> > To properly track the consumer, we need to use base_dev instead of
+> > dev, as dev may be the virtual device that is created when attaching
+> > by genpd_dev_pm_attach_by_id().
+> 
+> base_dev makes sense, but the consumer is then unbound from
+> device_del(&pd->dev) in of_genpd_del_provider(), under gpd_list_lock.
+> A consumer that is itself a genpd provider takes that lock again in its
+> remove, e.g. imx8m_blk_ctrl_remove() (disp_blk_ctrl consumes
+> pgc_dispmix on imx8mm), so unbinding imx-pgc deadlocks.
+> 
+The problem here: imx-pgc creates another device link between its parent.
+But I've not checked further about this deadlock, as I can not test for
+imx-pgc platform. But even it's true, that I believe it should be solved
+in device link core framework..
+
+Speak for K3 platform, we should not encounter this deadlock issue,
+because the pmdomain act as provider only.
+
+> The return value of device_link_add() is also ignored.
+> 
+I checked comments from drivers/core/base.c, if flag DL_FLAG_AUTOREMOVE_CONSUMER
+is used, the core will handle removal of link automatically, so the
+return value is only checked to indicate if the link is created or not,
+ which is not that useful in my opinion.
+
+-- 
+Yixun Lan (dlan)
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
