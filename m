@@ -2,98 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE36606A31D
-	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 19:49:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA627606A31D
+	for <linux-riscv@archiver.kernel.org>; Wed,  9 Dec 2026 21:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W81F4Qjl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9S/oVAV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YPtc9DTY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kGBZ3uBx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Subject:References:In-Reply-To:
-	Message-Id:Cc:To:From:Date:MIME-Version:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=cHQlhQ/LZj2eWhIR+EBvThkaYwsJSKA8YVg3S5jsMqU=; b=W81F4Qjle+lH0LGwruVb6jLq5h
-	lCf+mP8w2lID03g551dFcX2alIs5VANzBZHIhKXg9nVawbylrH7gk8S6l90AAORbp70FoVP2q9GrO
-	mlAi4ozu2aBJ35T9D9ZNZsqRSfb2dTazgR5LjlNXCpqgH2bs+xbVUjnmuM9mJqt/Nh9P+ePOJwJWY
-	5hfxMQQIVfRtEmhAuC1mLpHN837uK0ar8MX2RzI045kJK6gNmv7brEbR+4UAn/Uw4EV1uOqfh/+9H
-	kI+CKVqN0qXK71uB/Ni/5zXcNbDvX7G7/0YRqhG0qXimVE04SJZ+rDPXvpNQOXBOPY+XDJbirNLxl
-	LzAzUVFg==;
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
+	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=14LDr1NNeq7x7TOhmyNHQkil2el6XDKBTIpNSqSCSJI=; b=YPtc9DTYfddD25b5Id2Hr8MhQT
+	zzL8QLM6SLZwZo8XYNZoZTw0NIBQyyyqMlKv9BFiGT1gHo/4MZ5m22oI54tHI5H0/6Eipe9IECDkn
+	rmhLMuiaG6OWBmJuccM7kSFGLRHY1q5srahCp8M036n6mG2zQkzYJhxJDCBaCv5FpZ57dcn8Q2P+3
+	zhfr3tzd1blNj2778ASq2qxVQN8GHzmq16FcK41HVNeGdQV3Ff7u9SuhctSSZUJ4wWg9grouJpDxT
+	1cd0TGAR1CF1c1z5Nj3A/7RIbI2AmdOMxVRtDp9FqlBmaLbqehfL5lBEesTdrM3KplVI8TnuKnid3
+	qizbpAYg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbNf0-0000000DBd7-1maD;
-	Wed, 09 Dec 2026 19:49:06 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbPGB-0000000DL4q-1kSO;
+	Wed, 09 Dec 2026 21:31:35 +0000
+Received: from mout-p-103.mailbox.org ([80.241.56.161])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbNez-0000000DBcQ-0yHw;
-	Wed, 09 Dec 2026 19:49:05 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 750E54559C;
-	Wed,  9 Dec 2026 19:49:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A028A1F00A11;
-	Wed,  9 Dec 2026 19:49:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845744;
-	bh=OPC4ml6Vvk5KXxHr567smFWjAwP7oV8vUpwHpIpAtTY=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=d9S/oVAV/iX5rbw6Op6uDnqDlnuJjhbTzfpOhYQ/4G6xTFiCXV6tRn1qCFrqlpjyU
-	 1ctR+oXSt7Hu1ykfFpk3qqaWZ3tf8cnsZ9mvK+KoqeaeNjYXXkOfs79Dd5tHHPtZQF
-	 VGXMtZegYmHhdnqU2JAY/zRIvdF+M4DTtFmRutoNnHGAZBTkpQMxfLBT7DfTgq9uIi
-	 9zlIcOrr0QTaQvHZYw+u2ETSrSk8Xsy/OefR5xHsOdqwV3DpwvESCE+gydzITX1ipn
-	 Sd0X3PQWvRwKPBHw9taasKb/god7xQNUQURYhieQeprjyw5Fl0HHh/YSO+X7i8/Ur4
-	 KU3zhtC9PloNA==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 33253780043;
-	Wed,  9 Dec 2026 14:49:03 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 14:49:03 -0500
-X-ME-Sender: <xms:rrAZa6YGAGAfBeWbLEkPFhaJKOUjI7aEoKbLIf0-4tCFY4vZicYa0w>
-    <xme:rrAZa4PMktYxfICuNcCcjdEhuDQYzQJh58B9jbDvJkRn_sUBhoR1cTrF2Pu6CPN4B
-    1rSa6Pwaiy5BTAixYudR5mEsJxspjOe4oBqJCbzQp2HvltQ1UFNSRU2>
-X-ME-Proxy-Cause: dmFkZTEXC6Mt2DnNE2e55gqLp6C4UjlShKFe4AhdCtgCermjHR9LRALYF/qmH0NAFPyvhb
-    7T6ZYsxWjbOvYeXoGVZJczoLE2SFriPdnddndUM2D5EIOz+4AXC8Fp2XVVgn7fenUjFz/t
-    wBXZPLir8wWX+UfdJPc0jzgie5GUJFOeGaMzmjNGC7nsvSmiLsXZyrDmlWAoVThx+USCM9
-    Jd+beMjBdGPJqA4BnQmSYH9pCIxc34wsA+zWpLxXHrgJ1hMs8PN6Rx4jHh3tQU6yZTtABn
-    vYgSTyEmzX9SYGh2La5sBRUTwICQljoyzbkQaIrJQq+9oPzdTrocI6qiXzh+KAAuPBTWPM
-    ecQg8l2PYbJ1UU7/sIwGBPymwFQP3XhE2D61wUlDSYiWoJhldiZ6aQ1ijKAyJI54EbebUw
-    I6S1SgM+sToHgKzAD+11y8K6Jyb3xcC98h8TMlkpPqGQ/Ap77+ug4S3lUDz4eV/W5vqHJX
-    zf0sZxm2PYTm96LpuaFX7+VjSqEkTvg6E13YExRtRHH9kLjEZSNnMITeSsbBJr9pjy9vOo
-    YWFEl33+QdhGV44WefoH9OzWGmoXh2fjvpym5RSl7I2xtsGEQ6Tj5gX/B244cq9Fht4CDy
-    ItiBIYXgs3YPhGKyUAhqGV3HJ3LaNJMwJHmtiEfPNEMZtan/Pr0vluRlL1GQ
-X-ME-Proxy: <xmx:r7AZa53qxyR4G1PttsprKlB0iqIIn2G2yhjt0XnjsbHt1Sxj7X8t3A>
-    <xmx:r7AZa-vmUyXvWCNBeuB5aSeNvEO9fVJqNseZ7aqT_M1sJ_ceVfM__g>
-    <xmx:r7AZa5gDjzVYpqxaqneiiXQYXv6KrGfsy9DaQfTHQfXmt0oPoa6c6Q>
-    <xmx:r7AZa9B4yOsrgNAQ7o38M_2eGxWo7wnzuDGKjzeb52UWKvIYXOTqHg>
-    <xmx:r7AZaxXoTHB9xl_XNhbyBi7OmPbBRc9rR2nTD3ljT6eawrOVug7qONCH>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id E4611F60088; Wed,  9 Dec 2026 14:49:02 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	id 1xbPG8-0000000DL4A-36e9
+	for linux-riscv@lists.infradead.org;
+	Wed, 09 Dec 2026 21:31:34 +0000
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jl8Cz0gMBzKmk7;
+	Wed, 09 Dec 2026 22:31:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796851887;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BqSYRs2f5VRXMpg2qRxJlvbydcpasncl2tpAsLuInbA=;
+	b=kGBZ3uBxMRjlluvlUIG7KgGQ1P/B277mMA/L/c6iw9WX7csiiQShkcHNg+JwY4Q9pHQhcr
+	0cAem4ybIcVxFn5DDloHJVOufUI+yPq7+hItdwgL1qRzQz3N/hIDKzU/gfyhjjlSaca5RZ
+	/Jg6Ypkz6S7EVgbAvpAz8Ld6QjAesn51TSTqxWcdQ1vsYfEEaqos52Y87Ip0lQJkeidyJK
+	MV4M911ojE+Rs8gB6pd1SDoDQ9G1uckfm6iBMiPPZ/rvs6ujDc19aS7/utqTZpVsXDCrMY
+	H09SP4jUU3SKPrQmpftB/Zg4DIUMogl0wEWM5hibGWf9mDBxqhEzpPtFb5Xqzw==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-ThreadId: ARGbHQpDctHN
-Date: Wed, 09 Dec 2026 14:48:41 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: rostedt@goodmis.org, mhiramat@kernel.org,
- linux-trace-kernel@vger.kernel.org
-Cc: mathieu.desnoyers@efficios.com, jolsa@kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org, catalin.marinas@arm.com, will@kernel.org,
- mark.rutland@arm.com, chenhuacai@kernel.org, kernel@xen0n.name,
- maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
- chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
- pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, tglx@kernel.org,
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
- hpa@zytor.com, arnd@arndb.de, linux-arm-kernel@lists.infradead.org,
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-arch@vger.kernel.org
-Message-Id: <20261208213303.15984-3-mason@kernel.org>
-In-Reply-To: <20261208213303.15984-1-mason@kernel.org>
-References: <20261208213303.15984-1-mason@kernel.org>
-Subject: [PATCH v3 2/2] fprobe: Remove asm/fprobe.h
+Mime-Version: 1.0
+Date: Wed, 09 Dec 2026 22:31:21 +0100
+Message-Id: <DNGITYM44AOC.13HRWP5CDE3ZP@mailbox.org>
+Cc: <linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-riscv@lists.infradead.org>,
+ <linux-pwm@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, "Boris Brezillon"
+ <boris.brezillon@collabora.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, "Maurice Hieronymus" <mhi@mailbox.org>
+Subject: Re: [PATCH v7 5/5] rust: clk: add `ExclusiveClk`
+From: "Maurice Hieronymus" <mhi@mailbox.org>
+To: "Daniel Almeida" <daniel.almeida@collabora.com>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Viresh Kumar" <viresh.kumar@linaro.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David
+ Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Michal
+ Wilczynski" <m.wilczynski@samsung.com>, "Drew Fustini"
+ <fustini@kernel.org>, "Guo Ren" <guoren@kernel.org>, "Fu Wei"
+ <wefu@redhat.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Tamir Duberstein" <tamird@kernel.org>, "Alexandre Courbot"
+ <acourbot@nvidia.com>
+X-Mailer: aerc 0.22.0
+References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
+ <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
+In-Reply-To: <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
+X-MBO-RS-ID: 7e2778fc09fc7b3429c
+X-MBO-RS-META: 4hbewites4sgoqop1kckpp4rxz4zfqop
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_133133_108213_80F749F0 
+X-CRM114-Status: UNSURE (   4.55  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,171 +97,27 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These headers encode fprobe pointers for the shadow stack, and nothing
-uses them now that it has IDs instead.
+On Wed Dec 9, 2026 at 7:58 PM CET, Daniel Almeida wrote:
+> Based on a patch by Maurice Hieronymus.
 
-Signed-off-by: Chris Mason <mason@kernel.org>
----
- arch/arm64/include/asm/Kbuild       |  1 -
- arch/loongarch/include/asm/fprobe.h | 12 --------
- arch/powerpc/include/asm/fprobe.h   | 12 --------
- arch/riscv/include/asm/Kbuild       |  1 -
- arch/s390/include/asm/fprobe.h      | 10 -------
- arch/x86/include/asm/Kbuild         |  1 -
- include/asm-generic/fprobe.h        | 46 -----------------------------
- 7 files changed, 83 deletions(-)
- delete mode 100644 arch/loongarch/include/asm/fprobe.h
- delete mode 100644 arch/powerpc/include/asm/fprobe.h
- delete mode 100644 arch/s390/include/asm/fprobe.h
- delete mode 100644 include/asm-generic/fprobe.h
+Sorry, your question on v6 got lost in my inbox. I'm happy with the
+Co-developed-by, so feel free to restore it:
 
-diff --git a/arch/arm64/include/asm/Kbuild b/arch/arm64/include/asm/Kbuild
-index 31441790b8082..5af30d772a8d0 100644
---- a/arch/arm64/include/asm/Kbuild
-+++ b/arch/arm64/include/asm/Kbuild
-@@ -8,7 +8,6 @@ syscall-y += unistd_32.h
- syscall-y += unistd_compat_32.h
- 
- generic-y += early_ioremap.h
--generic-y += fprobe.h
- generic-y += mcs_spinlock.h
- generic-y += mmzone.h
- generic-y += qrwlock.h
-diff --git a/arch/loongarch/include/asm/fprobe.h b/arch/loongarch/include/asm/fprobe.h
-deleted file mode 100644
-index 7af3b3126caf1..0000000000000
---- a/arch/loongarch/include/asm/fprobe.h
-+++ /dev/null
-@@ -1,12 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_LOONGARCH_FPROBE_H
--#define _ASM_LOONGARCH_FPROBE_H
--
--/*
-- * Explicitly undef ARCH_DEFINE_ENCODE_FPROBE_HEADER, because loongarch does not
-- * have enough number of fixed MSBs of the address of kernel objects for
-- * encoding the size of data in fprobe_header. Use 2-entries encoding instead.
-- */
--#undef ARCH_DEFINE_ENCODE_FPROBE_HEADER
--
--#endif /* _ASM_LOONGARCH_FPROBE_H */
-diff --git a/arch/powerpc/include/asm/fprobe.h b/arch/powerpc/include/asm/fprobe.h
-deleted file mode 100644
-index d64bc28fb3d3c..0000000000000
---- a/arch/powerpc/include/asm/fprobe.h
-+++ /dev/null
-@@ -1,12 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_PPC_FPROBE_H
--#define _ASM_PPC_FPROBE_H
--
--#include <asm-generic/fprobe.h>
--
--#ifdef CONFIG_64BIT
--#undef FPROBE_HEADER_MSB_PATTERN
--#define FPROBE_HEADER_MSB_PATTERN	(PAGE_OFFSET & ~FPROBE_HEADER_MSB_MASK)
--#endif
--
--#endif /* _ASM_PPC_FPROBE_H */
-diff --git a/arch/riscv/include/asm/Kbuild b/arch/riscv/include/asm/Kbuild
-index 7721b63642f41..38d204ad0e1a5 100644
---- a/arch/riscv/include/asm/Kbuild
-+++ b/arch/riscv/include/asm/Kbuild
-@@ -4,7 +4,6 @@ syscall-y += syscall_table_64.h
- 
- generic-y += early_ioremap.h
- generic-y += flat.h
--generic-y += fprobe.h
- generic-y += kvm_para.h
- generic-y += mmzone.h
- generic-y += mcs_spinlock.h
-diff --git a/arch/s390/include/asm/fprobe.h b/arch/s390/include/asm/fprobe.h
-deleted file mode 100644
-index 5ef600b372f4b..0000000000000
---- a/arch/s390/include/asm/fprobe.h
-+++ /dev/null
-@@ -1,10 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_S390_FPROBE_H
--#define _ASM_S390_FPROBE_H
--
--#include <asm-generic/fprobe.h>
--
--#undef FPROBE_HEADER_MSB_PATTERN
--#define FPROBE_HEADER_MSB_PATTERN 0
--
--#endif /* _ASM_S390_FPROBE_H */
-diff --git a/arch/x86/include/asm/Kbuild b/arch/x86/include/asm/Kbuild
-index 47ef8cb482e3b..8414d0124381c 100644
---- a/arch/x86/include/asm/Kbuild
-+++ b/arch/x86/include/asm/Kbuild
-@@ -11,7 +11,6 @@ generated-y += xen-hypercalls.h
- generated-y += cpufeaturemasks.h
- 
- generic-y += early_ioremap.h
--generic-y += fprobe.h
- generic-y += mcs_spinlock.h
- generic-y += mmzone.h
- generic-y += ring_buffer.h
-diff --git a/include/asm-generic/fprobe.h b/include/asm-generic/fprobe.h
-deleted file mode 100644
-index 8659a4dc6eb6c..0000000000000
---- a/include/asm-generic/fprobe.h
-+++ /dev/null
-@@ -1,46 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-only */
--/*
-- * Generic arch dependent fprobe macros.
-- */
--#ifndef __ASM_GENERIC_FPROBE_H__
--#define __ASM_GENERIC_FPROBE_H__
--
--#include <linux/bits.h>
--
--#ifdef CONFIG_64BIT
--/*
-- * Encoding the size and the address of fprobe into one 64bit entry.
-- * The 32bit architectures should use 2 entries to store those info.
-- */
--
--#define ARCH_DEFINE_ENCODE_FPROBE_HEADER
--
--#define FPROBE_HEADER_MSB_SIZE_SHIFT (BITS_PER_LONG - FPROBE_DATA_SIZE_BITS)
--#define FPROBE_HEADER_MSB_MASK					\
--	GENMASK(FPROBE_HEADER_MSB_SIZE_SHIFT - 1, 0)
--
--/*
-- * By default, this expects the MSBs in the address of kprobe is 0xf.
-- * If any arch needs another fixed pattern (e.g. s390 is zero filled),
-- * override this.
-- */
--#define FPROBE_HEADER_MSB_PATTERN				\
--	GENMASK(BITS_PER_LONG - 1, FPROBE_HEADER_MSB_SIZE_SHIFT)
--
--#define arch_fprobe_header_encodable(fp)			\
--	(((unsigned long)(fp) & ~FPROBE_HEADER_MSB_MASK) ==	\
--	 FPROBE_HEADER_MSB_PATTERN)
--
--#define arch_encode_fprobe_header(fp, size)			\
--	(((unsigned long)(fp) & FPROBE_HEADER_MSB_MASK) |	\
--	 ((unsigned long)(size) << FPROBE_HEADER_MSB_SIZE_SHIFT))
--
--#define arch_decode_fprobe_header_size(val)			\
--	((unsigned long)(val) >> FPROBE_HEADER_MSB_SIZE_SHIFT)
--
--#define arch_decode_fprobe_header_fp(val)					\
--	((struct fprobe *)(((unsigned long)(val) & FPROBE_HEADER_MSB_MASK) |	\
--			   FPROBE_HEADER_MSB_PATTERN))
--#endif /* CONFIG_64BIT */
--
--#endif /* __ASM_GENERIC_FPROBE_H__ */
+Co-developed-by: Maurice Hieronymus <mhi@mailbox.org>
+Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
+
+If it goes in as is, the "Based on a patch by" line is fine with me too.
+Thanks for carrying this forward.
+
+Best,
+Maurice
 
 _______________________________________________
 linux-riscv mailing list
