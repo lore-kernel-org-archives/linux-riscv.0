@@ -2,59 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A86F606A31A
-	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 03:28:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D832606A31A
+	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 03:28:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X/sMnjBs;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=K7NAPz/A
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=41oDH1Cd;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=llbtUpKg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Cc:To:Subject:Mime-Version:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Subject:Cc:To:References:
+	Mime-Version:Message-Id:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2BOfJfZ/06xxNAXy+fV3fJtdmyHneyq+FlqBc8hoThQ=; b=X/sMnjBsmLHF8yjO9a1BC57CbE
-	6GTaezb4TmYBNiYVCAzMpONu9NavOwPthlqGDElwCF6VHY3ylpM/LJ4XHXnQIamPlEO0QCwK+m+xx
-	KXVvoCQHz9TCV8dWCSjoHNih7NjVTvipc4GTbws4qARaGTuUghAzWuYFqTZn8SnIA7LIidPib1bpR
-	tHs/LMUay/XKvp9vQUNK7ufsjugmm/J6/A1CrouEgczsrUGqYb0YwjNUFOne1gf/6kO9uHxmTH9MX
-	xz4Q4MIk5UCuAovFZo04WnlRCmijPLclmR2voQ/Cw8hKYo+xeHZPVkrVdxx7WvkiCDWSnKoAACy8T
-	Y2TRD1fw==;
+	bh=9jT3Fz2ATWEUSpFYkOaaBq8UWyb2k92VzFtUoPMw2EI=; b=41oDH1CdYhlYmoG4HqA1uzp/OG
+	//2X0WZ7nYPMrzMpUj04Yt5pHZbFc7j0tageS4lXK1itUhY6LtPfY/GhhgaEDJ6CnYNhaIbpeCaWA
+	37MULNtQkn+PEtxEUdlhxfM1Mw8z4g99b5B7WecwHE3K0qz7c29rPxjCT/5oeTL+Dj6Xi+9fW10oS
+	6bMHWmHxTjYViRCoROWEZja8Dg/70XpE5UKPygd7SclOv2wSfOQHpem49bushmY4wusVbA6u/8AL/
+	qaNuAoypuc6MR8TwVqI5jxIJW8AoDiruOZG2YNpaHJ1mBIZXs2Zdl6/49mP+u/oeUD9691+EMYPag
+	7iW54Bkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUp2-0000000Dn4h-0uV4;
-	Thu, 10 Dec 2026 03:27:56 +0000
-Received: from va-2-115.ptr.blmpb.com ([209.127.231.115])
+	id 1xbUps-0000000DnDb-2xYW;
+	Thu, 10 Dec 2026 03:28:48 +0000
+Received: from va-2-43.ptr.blmpb.com ([209.127.231.43])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUoy-0000000Dn47-03Mj
+	id 1xbUpl-0000000DnAD-270f
 	for linux-riscv@lists.infradead.org;
-	Thu, 10 Dec 2026 03:27:54 +0000
+	Thu, 10 Dec 2026 03:28:43 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796873262; h=from:subject:
+ s=feishu2604151535; d=picoheart.com; t=1796873310; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=62GN4Psaj/B9SLeniYuRPF512awwlUlFiML4FAfQ2Ws=;
- b=K7NAPz/ArKnz+1seb/rhvlJ5XN9lLxHp/Kh2Fr4Uw1Xmfnwmy7A82XU+3HKqML2uK+/it8
- JEK9hmFyYGJJHYQ8CSzLWC/tHM9A2IxBc0QKRBTQ3Jk+tifUCsZUEEQH4nE1PiM3e0+DBy
- MbOfzzI3gwNaKa/+JcNlw+mjpKAeMutUVte0IfrXVkv5nJe0LZeaoby7239yueoqHVq6t2
- OxwJjtMJHzVVuMQYSYAp/lBjuQxC2dHNFsnpRAS8noG66zECeWIM9eDOAX3MPm/C4X6cuh
- H7HNn7NoyaGukGMjaokpflQ3eMPgWzJJzVIZa0qS+lUBpuC2jh9CrhA7Ra9NqA==
-From: "Rui Qi" <qirui.001@bytedance.com>
-Date: Thu, 10 Dec 2026 11:27:27 +0800
+ bh=XY8mUzlUIkGp907P4yX3nNzVS2YC9zZVdEez9eVKhpE=;
+ b=llbtUpKgQ9FfTtrrYDjO+18anLJmuhh85JO3gIcylUlsi1Gz5FrsR//4gMiuSFR8ywJf9o
+ JdoNGRJn5Mc/N6aWh9tWrXxLx/u0Hj3Q+6ts6dt/70pQSUrJRh3lJ9s+afNCbagDkAUwif
+ tSSDlRLplcv9UCZGkHnxbA7rr5OxXywBFCUFzXxz2/T8kNzCZ8NrmmJQGJWu9/bQR+pscz
+ QQJUxwaFunJEzwLmxsiSjw0P2LcSPD34/BHdcI7oEtMR8f89VpvUrFz3rCPhpD0dJiwNa7
+ e+rEAJSFflLCcib/hvzd8DdyRCyZ6ChbyPa/EeZKnRqb9LXYD4EO+Fw+NWEbFg==
+From: "Huisong Li" <lihuisong@picoheart.com>
+User-Agent: Mozilla Thunderbird
+Date: Thu, 10 Dec 2026 11:28:23 +0800
+Message-Id: <7e356202-a39d-4e12-b275-6969fe7afcb6@picoheart.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-Subject: [PATCH] riscv: uaccess: Align the clear_user word loop to 32 bytes
-X-Lms-Return-Path: <lba+26b1a1c2c+ef71d5+lists.infradead.org+qirui.001@bytedance.com>
-To: "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, 
-	"Albert Ou" <aou@eecs.berkeley.edu>
-Cc: "Alexandre Ghiti" <alex@ghiti.fr>, "Andy Chiu" <tchiu@tenstorrent.com>, 
-	<linux-riscv@lists.infradead.org>
-X-Original-From: Rui Qi <qirui.001@bytedance.com>
-Message-Id: <20261210032726.33036-2-qirui.001@bytedance.com>
-X-Mailer: git-send-email 2.52.0
+References: <20261115084218.951411-1-anup.patel@oss.qualcomm.com> <20261115084218.951411-2-anup.patel@oss.qualcomm.com>
+To: "Anup Patel" <anup.patel@oss.qualcomm.com>, 
+	"Sunil V L" <sunilvl@oss.qualcomm.com>, 
+	"Rafael J . Wysocki" <rafael@kernel.org>, 
+	"Atish Patra" <atish.patra@linux.dev>
+Cc: "Palmer Dabbelt" <palmer@dabbelt.com>, 
+	"Paul Walmsley" <paul.walmsley@sifive.com>, 
+	"Alexandre Ghiti" <alex@ghiti.fr>, "Len Brown" <lenb@kernel.org>, 
+	"Anup Patel" <anup@brainfault.org>, "Will Deacon" <will@kernel.org>, 
+	"Mark Rutland" <mark.rutland@arm.com>, <linux-acpi@vger.kernel.org>, 
+	<linux-riscv@lists.infradead.org>, <linux-kernel@vger.kernel.org>, 
+	"Anup Patel" <apatel@ventanamicro.com>, 
+	"Sunil V L" <sunilvl@ventanamicro.com>, 
+	"Andrew Jones" <ajones@ventanamicro.com>, 
+	"Atish Patra" <atishp@rivosinc.com>, "Nutty Liu" <nutty.liu@hotmail.com>
+Subject: Re: [PATCH v8 1/1] RISC-V: Add common csr_read_num() and csr_write_num() functions
+Received: from [100.86.208.25] ([58.250.106.103]) by smtp.feishu.cn with ESMTPS; Thu, 10 Dec 2026 11:28:27 +0800
+In-Reply-To: <20261115084218.951411-2-anup.patel@oss.qualcomm.com>
+Content-Language: en-US
+X-Lms-Return-Path: <lba+26b1a1c5c+6e7b66+lists.infradead.org+lihuisong@picoheart.com>
+X-Original-From: Huisong Li <lihuisong@picoheart.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_192752_430742_CB17634B 
-X-CRM114-Status: UNSURE (   5.48  )
+X-CRM114-CacheID: sfid-20261209_192841_744969_68B47613 
+X-CRM114-Status: UNSURE (   7.80  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -66,55 +80,36 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MSGID_FROM_MTA_HEADER,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The word-at-a-time loop in __clear_user is hot in /dev/zero reads and
-preads. Changes in preceding kernel text can move this short loop across
-instruction-fetch boundaries and cause PH2001 performance regressions
-without changing the clearing code.
-
-Align the loop entry to 32 bytes to keep the store, pointer update and
-back-edge branch within an aligned 32-byte region. This reduces
-instruction-fetch boundary sensitivity. PH2001 testing shows that the
-affected read/pread performance regressions no longer reproduce with this
-alignment.
-
-Place the directive before label 1 so that the loop back edge and
-byte-alignment path jump directly to the store, without executing alignment
-padding on every iteration. The clearing operations and exception fixup
-semantics remain unchanged.
-
-Signed-off-by: Rui Qi <qirui.001@bytedance.com>
----
- arch/riscv/lib/uaccess.S | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/arch/riscv/lib/uaccess.S b/arch/riscv/lib/uaccess.S
-index ad1457e789fb..ed970c914941 100644
---- a/arch/riscv/lib/uaccess.S
-+++ b/arch/riscv/lib/uaccess.S
-@@ -241,6 +241,7 @@ SYM_FUNC_START(__clear_user)
- 	 */
- 	bgeu t0, t1, 2f
- 	bltu a0, t0, 4f
-+	.balign 32
- 1:
- 	fixup REG_S, zero, (a0), 11f
- 	addi a0, a0, SZREG
-
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
--- 
-2.52.0
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+5ZyoIDIwMjYvMTEvMTUgMTY6NDIsIEFudXAgUGF0ZWwg5YaZ6YGTOgo+IEZyb206IEFudXAgUGF0
+ZWwgPGFwYXRlbEB2ZW50YW5hbWljcm8uY29tPgo+Cj4gSW4gUklTQy1WLCB0aGVyZSBpcyBubyBD
+U1IgcmVhZC93cml0ZSBpbnN0cnVjdGlvbiB3aGljaCB0YWtlcyBDU1IKPiBudW1iZXIgdmlhIHJl
+Z2lzdGVyIHNvIGFkZCBjb21tb24gY3NyX3JlYWRfbnVtKCkgYW5kIGNzcl93cml0ZV9udW0oKQo+
+IGZ1bmN0aW9ucyB3aGljaCBhbGxvdyBhY2Nlc3NpbmcgY2VydGFpbiBDU1JzIGJ5IHBhc3Npbmcg
+Q1NSIG51bWJlcgo+IGFzIHBhcmFtZXRlci4gVGhlc2UgY29tbW9uIGZ1bmN0aW9ucyB3aWxsIGJl
+IGZpcnN0IHVzZWQgYnkgdGhlCj4gQUNQSSBDUFBDIGRyaXZlciBhbmQgUklTQy1WIFBNVSBkcml2
+ZXIuCj4KPiBBbHNvLCB0aGUgUklTQy1WIEFDUEkgRkZIIHNwZWNpZmljYXRpb24gYWxsb3dzIGFy
+Yml0cmFyeSBDU1IgbnVtYmVyCj4gYXMgQ1BQQyByZWdpc3RlciBhbmQgdGhlIFJJU0MtViBTQkkg
+c3BlY2lmaWNhdGlvbiBhbGxvd3MgYXJiaXRyYXJ5Cj4gQ1NSIG51bWJlciBhcyBQTVUgaGFyZHdh
+cmUgY291bnRlci4gVGhpcyBtZWFucyBBQ1BJIENQUEMgZHJpdmVyIGFuZAo+IFJJU0MtViBQTVUg
+ZHJpdmVyIG5vIGxvbmdlciBuZWVkIHRvIGRvIHNhbml0eSBjaGVja3Mgb24gQ1NSIG51bWJlcgo+
+IHdoaWNoIGFyZSBub3cgZG9uZSBieSB0aGUgY29tbW9uIGNzcl9yZWFkX251bSgpIGFuZCBjc3Jf
+d3JpdGVfbnVtKCkKPiBmdW5jdGlvbnMuCj4KPiBTaWduZWQtb2ZmLWJ5OiBBbnVwIFBhdGVsIDxh
+cGF0ZWxAdmVudGFuYW1pY3JvLmNvbT4KPiBSZXZpZXdlZC1ieTogU3VuaWwgViBMIDxzdW5pbHZs
+QHZlbnRhbmFtaWNyby5jb20+Cj4gUmV2aWV3ZWQtYnk6IEFuZHJldyBKb25lcyA8YWpvbmVzQHZl
+bnRhbmFtaWNyby5jb20+Cj4gUmV2aWV3ZWQtYnk6IEF0aXNoIFBhdHJhIDxhdGlzaHBAcml2b3Np
+bmMuY29tPgo+IFJldmlld2VkLWJ5OiBOdXR0eSBMaXUgPG51dHR5LmxpdUBob3RtYWlsLmNvbT4K
+PiAtLS0KCkxHVE0sCgpBY2tlZC1ieTogSHVpc29uZyBMaSA8bGlodWlzb25nQHBpY29oZWFydC5j
+b20+CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51
+eC1yaXNjdiBtYWlsaW5nIGxpc3QKbGludXgtcmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRw
+Oi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
