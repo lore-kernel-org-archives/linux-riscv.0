@@ -2,88 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C59D2606A329
-	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 15:30:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A5C3606A31D
+	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 16:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rTJ4yA6s;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zipq6PT0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nn1eAwY+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VKVB6qcnw4la4XPwfNApgs8RcpI6w66D1q0mjH1yGNg=; b=rTJ4yA6sKiloqewbgpQ6cFqamn
-	fD+oQMB8ndEc7e16TVNW3/NR1OffRq/usYmjIttlWO/AvwjNC0zY28snPT56WI0LAHO2OR5yiYato
-	NDRUd+/xFpL+A+Qxfyg5R8KtQ+CTtO35ojgrtzeAX9YllOTG9CjTOXByTpxaGTDbS0OsruTN+Z2ZO
-	/IVNzAn7UHG3hdzCY0ueNXICZ+Qu4g4t0fhxAZKItx2ZwsJKZD9BfEbT9DMdxdgfY7L8rUSlQj24D
-	z3X7bDuStiVM6XKO13tZG5s/966aaFddFERNtAINkasuixG21P+vvtrjfinlh/10Ukba7RGCt3tWG
-	/DMPUNYw==;
+	bh=PFNYQuG+C95OdSoni1CjRND0CiyIiJkhXVzv2u1t4Mk=; b=Zipq6PT0x9i+xsuaornBMmN4N6
+	a7VmXyKNFO/gcFQopkVDPmbYEPMW3ZZ2tgOWVyGqkH7d1cLB1qgIDGjzZcBp17GuZ4VjdhItBr1T3
+	rQHuNM2do6v+CzpX3yvc6PbHcJwcyfN/lUcKIR7YSQMGZyX8niOJZUIo46Ge8RYcCaHTDkNy+KXqO
+	fFmLFGkGIfkYLRAayMaft7DCGwM2cUsf9qe2z/GGdZkQTCaeFgiNz8/k0HECYyTGk2LladuwQkgEg
+	uhcxiVoiuVXk3lE50eR4ZrN28KEwUgttfyfJpluSO6mFSR9ixvbCIjYchscxWh78YSQaaMLAz1BEv
+	64rhQqlQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbg6E-0000000Fkci-0CoK;
-	Thu, 10 Dec 2026 15:30:26 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbgl3-0000000FuiN-2nB1;
+	Thu, 10 Dec 2026 16:12:37 +0000
+Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbg6C-0000000FkbI-1pNM;
-	Thu, 10 Dec 2026 15:30:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9FA6F62E7D;
-	Thu, 10 Dec 2026 15:30:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9381F0092B;
-	Thu, 10 Dec 2026 15:30:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916623;
-	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jC7ckYc0+7qm5TqtnDP72V+S+V6J7r1cHLELziKXSTFKT6/Afj3MgbeKq2ncH2bwq
-	 4wiG1JFrj+bDxjE1NIfl3WAwZYBv94xd/4atmcpo5Ene+FIzMfI1XDeEvN6rYXVgV8
-	 zU8Lm6fh/Pj/9Vdovlgd7qw53yVdNyyff5Hn/JnDgibxpnCrBPQzb3SWbkFCQuX+ZG
-	 pJwsoa1Ymahpf4zePQnuJL+O+5sZJ3UzfRZZcQ2iwArNaKdEmCyE00nBBaPCQn5521
-	 7n4iZ2KZ+EfdT4xPy0jPB15I6fxnShgHOhPwDQZAJRczQQLEET8CGNwSJSD/co1lOI
-	 iW0MK8YJpvIhA==
-Date: Thu, 10 Dec 2026 15:30:00 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axq_lF4hftlq50IK@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
+	id 1xbgl0-0000000Fui1-0VpD
+	for linux-riscv@lists.infradead.org;
+	Thu, 10 Dec 2026 16:12:35 +0000
+Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso560258f8f.1
+        for <linux-riscv@lists.infradead.org>; Thu, 10 Dec 2026 08:12:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796919152; x=1797523952; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=y2Kc/EaJHcbhXPxYMqgsytmBxy8hWoFhwwFxUu/mcOw=;
+        b=Nn1eAwY+3GH1mMkSMdW1yVQCd1Ugf/Ftd+G6j+yEyKJVRv8KNtFvZzFYBaXYt4HoLo
+         /kj9X11dvtk5OAiVeeC6daiq0y0ZJqUZ1kh4/QWj+xc0WWxQBEhZwJuw9K9ut3td7d2v
+         Pwm1WA2ZYttn/nyhC9vlgR5GCNl6fKwnib2+r/uw65D/h0nG4UfIEmgMaMxuR7sZ+Led
+         +LezkWrRQqHho6hnJckVAxdT5H4r3LBaVzu+M8JsZXUEH+svG3IBGgz472oUg+WGR9jG
+         npFZ0n9uwLXda7s6Gmfs6+Bvq1PEkNW5w1o5nXFzc6l54pXOgs+jJ8gH+C7FKrjYCShu
+         Q8Uw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796919152; x=1797523952;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y2Kc/EaJHcbhXPxYMqgsytmBxy8hWoFhwwFxUu/mcOw=;
+        b=jzkqzU5cqze5J5Um9ohwH+1fiA9pz/FGmvKLah3O5itw4YcL0MCVtvcIRmxUA1Kjof
+         OSDQhbMt/KyoDOaW5LI8iMHS39O0GegAKDeZaCbdyCTNKNUv444rcsrsa+VJEkUq8VPf
+         l6tAVvibQu8IV3bsdfzmAfgg/hatRne1ZvaOMt3VMkfYzjQF2W2qUH/no1a8Iuy4H7Un
+         TEZlry6n/EGIowFOYaJ7wLrhfDkKwvEtmFgZV2yObp9HlzQhK4UHrAT6Fm2+aFcAlbNi
+         5j6mVxZy/U4GvkJhqJuuwmpUWs6+HaGIkOOdh4fKFehkxjWjdpsRqPxZUcJ9JlWs0nCv
+         rQoQ==
+X-Forwarded-Encrypted: i=1; AL+hErFPFQgq/ju+31ByuSVXeE7qA+ugzp3bAPJ/ethRjKZsp4txbWBCy8LNH0B3/sLcMOUXCSu9Tu8csFJHmw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGtURcGir5j/ggzcLUTCQNM05ubpDOdp33m3W5Q9z5OjAc4/ucg
+	IZfyNFinYmQQ4+tMtsq7f94lEaqMyGitJtprfnPvM89G9m0Q/TN4/3BM
+X-Gm-Gg: AZFdTZewhazJd3IhlznBN1nhvtP5XJA2p+55/FHTFckAS4RWfVnFY7WwFxqgICOnVBe
+	O1tpvNuBrAh1W5AA4jD8r/HuBb9LDg5efMGFUQqPcHO9796ei78dy05nSv6CC3JeXWptdjWhiMf
+	xt/FpI3gS+yMg/rVrm5tAl9gX4qZ+iwx2a/kbuXpmqZRFLK/TwNwzN+G3EEhCVyGipZk78z71s0
+	u/fJa3WKpxmQeArd+pFE+JmjII5jJWNZYcXRwwUMzVTnQ7u3oKuagKTk56+lQsMW1S/pnQ5gN7U
+	hN5FA+wdKECUJLzaDWVN4wTjrKV+RmQdXBL/klwB3JP5gikm3TFoBoed7TfeelW22v4U7pGvJM1
+	UU/lV44LJ2Y/IrBz02g7Ep43I9u622wcUBdbT1wkeAoZ4Qad5CXXDDK8LwNFSQS1GCnrW4lvzFl
+	5Zwm0AaKVYYEORAxBrfkohLpLEFKhRjZ58sZ5/MXOd7g7eltaZd790N60RAWLTgwCDYZd9O2CT4
+	crFs6rayTh7DOqahwKInPaRNTf8nI5sFXPga++wyFaiTJ45/jLpur2i/09PU2iLddSO4NKLlwkK
+	X60buboyRbxULE0n3txKM+K9Ro56epcqUBM=
+X-Received: by 2002:a05:6000:454f:b0:4a4:6f81:ca15 with SMTP id ffacd0b85a97d-4e045b74f20mr9097973f8f.15.1796919151688;
+        Thu, 10 Dec 2026 08:12:31 -0800 (PST)
+Received: from hp-z640.fritz.box ([165.65.54.149])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be57c3sm13019773f8f.20.2026.12.10.08.12.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:12:31 -0800 (PST)
+From: OOHehir <oo.hehir@gmail.com>
+To: Hal Feng <hal.feng@starfivetech.com>
+Cc: Owen O'Hehir <oo.hehir@gmail.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-rtc@vger.kernel.org,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Emil Renner Berthing <kernel@esmil.dk>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	Conor Dooley <conor@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	E Shattow <e@freeshell.de>
+Subject: Re: [PATCH v3 3/4] MAINTAINERS: Add entry for the StarFive JH7110 RTC driver
+Date: Thu, 10 Dec 2026 16:12:28 +0000
+Message-ID: <20261210161228.4067042-1-oo.hehir@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <NT0PR01MB11026EF2F797389FDE68F517E6542@NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn>
+References: <20261109154501.63762-1-oo.hehir@gmail.com> <20261109154501.63762-4-oo.hehir@gmail.com> <NT0PR01MB11026EF2F797389FDE68F517E6542@NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_081234_188103_6089EF38 
+X-CRM114-Status: UNSURE (   7.63  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,145 +119,25 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-TL;DR - (IMO...) Boris is right. Steven is confused.
+From: Owen O'Hehir <oo.hehir@gmail.com>
 
-On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> On Wed, 9 Dec 2026 17:59:21 -0800
-> Borislav Petkov <bp@alien8.de> wrote:
+On Thu, Dec 10, 2026 at 10:02:10AM +0000, Hal Feng wrote:
+> Thank you for upstreaming the JH7110 RTC driver.
+> Could you please also add me as a maintainer? Thanks for your great work.
 >
-> > People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
-> > yeah, it does find a lot of sh*t but sometimes it is just way off.
->
-> Yep. But it does help in the review workload for me. When I see sashiko
-> responses to new patches, I'll read them before reading the patch to make
-> sure that sashiko's reviews are not bogus, and let the author know if they
-> are. But if sashiko's reviews are fine, I just wait for another version
-> before even looking at the patches. I'll read the change log to see if the
-> work is useful or not, so the author doesn't do too much work fixing
-> sashiko issues when I'll nak it anyway ;-)
+> M:	Hal Feng <hal.feng@starfivetech.com>
 
-Since we're chatting on a series I'm maintainer for, let me be clear - no
-to this concept :)
+Thanks, Hal. I'll add you in v4, with your Reviewed-by on 1/4 and 4/4.
 
-Based on my experience (and I'm getting exasperated trying to talk on AI threads
-based on actual experience to what feels like a brick wall) this isn't the case.
-
-People send total crap we don't want. They get a sashiko report. They respin
-it. They respin it again. Sashiko gets stuff wrong. They respin it wrong. It
-gets stuff right, they respin it using a crap solution.
-
-And that can go on FOREVER by the way. And don't get me started on the 'not this
-patch but' stuff.
-
-Now you have 10x the amount of mail to get through/mark read/figure out,
-the code has expanded significantly and the whole thing is total nonsense
-anyway.
-
-Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
-
->
-> >
-> > No matter what, the only thing that holds true is that a human needs to look
-> > over. So yeah, it sure does help with review but at the end, one needs to
-> > review the review. I am sorry but this is the experience I'm making in recent
-> > months.
->
-> Agreed, but I've been of the mind set that the human looks at the code
-> *after* AI has finished the review. A human should look at the AI comments
-> to make sure they are not bogus, but when the AI has comments, that patch
-> falls to the bottom of my priority list until those comments are addressed.
-
-I mean I'm glad that works for you, as above absolutely the complete opposite in
-my experience.
-
-You end up with MORE to review, MORE volume, and I find the people are more
-difficult to deal with because they just respan 7 times (or more likely
-their LLM did) for sashiko.
-
-My inbox is already a disaster and I dropped all my reviewerships over this
-AI flood (I simply don't have the bandwidth or sanity for that), and yet
-there is more and more.
-
->
-> >
-> > Because even if it says "all good", it still doesn't have the creative
-> > thinking to actually even question a patch and say: why are you even doing
-> > this?!? This is a totally stupid thing to do, you should do it this way
-> > instead, or, no, don't bother doing this at all, this is not going to happen.
->
-> Agreed. But I have stopped having to tell people to fix the stupid things,
-> which AI has been good at telling them about. But at the end, it is a human
-> that makes the final decision.
-
-Honestly, your recent posts sound like you just woke up yesterday and
-noticed the AI slop problem.
-
-I would suggest listening to those of us who've been dealing with this for
-months and months and are somewhat at the end of our tether with it.
-
-And again, I'm glad that somehow works for you, but all my experience of
-this is the complete, diametric opposite.
-
-Sashiko is good at finding the bugs people don't notice. It serves a
-purpose. But that comes AFTER we decide whether or not we want the thing.
-
-We explicitly have an embargo in mm because of this.
-
->
-> >
-> > Unless we decide to relinquish control and we all can go shopping and let AI
-> > do everything. I pity the humans who would do that...
->
-> One thing I've started noticing is the AI code tends to be harder to
-> maintain. One specific thing it loves to do is to duplicate code all over
-> the place. I guess it could be taught not to do that, but for AI, duplicate
-> code is not an issue. But for us humans, if we make a change, we need to
-> know where those duplicates are. Having helper functions is much better.
-
-It's so much more than it is duplicative, in general it _can't write kernel
-code to save its life_.
-
-Not unless it's _entirely_ mechanical.
-
-BTW I don't know why you write this in a tone like you're trying to save
-the LLM's feelings though? 'But for us humans'? What?
-
-Either kernel code is upstreamable or it's not, end of discussion.
-
->
-> That is just one example. I'm sure there's more where AI's code generation
-> is great for the current environment, but it may not be best for adapting
-> for later changes (unless a human tells it to).
-
-Absolutely ludicrous. Whose feelings are you trying to save here Steven,
-it's an algorithm??
-
-'It may not be best for adapting for later changes' IT ISN'T
-UPSTREAMABLE. It's crap.
-
-The human pass is critical, a human brain is critical.
-
-	AI + SKEPTICAL expert = force multiplier.
-	AI + anything else = complete f-ing disaster.
-
-I deal day-to-day with this crap, banging my head against the wall
-wondering why I'm having to put up with it.
-
-Then I try to give input to AI threads where I have to SHOUT to even be
-heard while people pontificate about AI this and AI that.
-
-And then I come to a thread on something I maintain here
-and... yeah. Really looking forward to some time off quite honestly.
-
---
-Cheers, Lorenzo
+Owen
 
 _______________________________________________
 linux-riscv mailing list
