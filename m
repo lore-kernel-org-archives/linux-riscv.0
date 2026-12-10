@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 697F860A5BC4
-	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 10:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93A960A2638
+	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 10:02:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RZzMTYj4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V3+Z3pXm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,28 +13,28 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vO7GfmbOMvkacSLBeVkJHWuuuDZNDVf7fmweabzP1mM=; b=RZzMTYj4ghfNJlmzoF6CQO9oS3
-	YvpXk21rUoI9+ZzijC8TsN07QDaEFX0OvtGRg0t7dklPUhnYm+ysMU2cmuzHNYqfKm3BGAddRsQ/L
-	iMHg5ocvBhKkcquAicx352AZkb6q1fHD21h/RkTkIbmilP/v50sgbvRo0EeG8Qig+8uNGsUYyzItu
-	FGxZbTruDZ9d1HqtKOlBDbedFD0JxjFBoksERJBecSecKJd97mR2M8gtkZQ+lzdBSucx6f2yiRMfd
-	+gm9PAytL3CtqZNZSKn3H24EqrEAnTZ476g2JaXN/ds1rhDcK/An4eHZ7frbpDUd5luCY2qJplBon
-	vngYOOTg==;
+	bh=MGy2SCmJcC4eBTXYWsHoseR9PAmUDG7UX//yjjCxZOE=; b=V3+Z3pXmXRc6oyJaXAqQwODm1v
+	UqZnCoMsKUt4AbX0ynIsCkE1Osj0LcPnId3Lx/gHHYHs75bA27YVFfEXIqsppr67Q7cuIyIj1WcKX
+	Qbm1fiWVAbUBTUYbajhTHVtkDHxW03bX0rJ3UOaDnSxL8bDOrSEWdw+Afen1CKDlmYe5cRzODWfiI
+	kBqHFLsqLo6Tj6vzJqvOIi6yIVJE86AIUCHB4ftzgX1YccMN8v8mrUnbiZyLHe6cHWq2Z/1Jr96q6
+	7LJNmWpYy/r6RXFof8y2DZc0tywyLc9zW+3c7XHCW+JrxZPYCYV2I9tvqgWu0wUPQdzL6nxtsGfWz
+	oMjI6vCQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbayS-0000000ESXU-3WzL;
-	Thu, 10 Dec 2026 10:02:05 +0000
+	id 1xbayb-0000000ESkx-0zqC;
+	Thu, 10 Dec 2026 10:02:13 +0000
 Received: from atcsqr.andestech.com ([220.128.198.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbayD-0000000ESAN-2t8e
+	id 1xbayF-0000000ESCY-29vP
 	for linux-riscv@lists.infradead.org;
-	Thu, 10 Dec 2026 10:01:54 +0000
-Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
-	by Atcsqr.andestech.com with ESMTPS id 6BAA0e8k065768
+	Thu, 10 Dec 2026 10:01:57 +0000
+Received: from mail.andestech.com (atcpcs53.andestech.com [10.0.1.153])
+	by Atcsqr.andestech.com with ESMTPS id 6BAA0eRr065767
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
 	Thu, 10 Dec 2026 18:00:40 +0800 (+08)
 	(envelope-from randolph@andestech.com)
-Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
- (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs53.andestech.com
+ (10.0.1.153) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
  2026 18:00:40 +0800
 Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
@@ -58,9 +58,9 @@ CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
         <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
         Mina Hui-Min Chou <minachou@andestech.com>,
         Randolph Lin <randolph@andestech.com>
-Subject: [PATCH v3 10/16] cache: andes_llcache: register cache ops only when the errata needs them
-Date: Thu, 10 Dec 2026 18:00:02 +0800
-Message-ID: <20261210100008.3628967-11-randolph@andestech.com>
+Subject: [PATCH v3 09/16] cache: andes_llcache: write the full physical address for CCTL
+Date: Thu, 10 Dec 2026 18:00:01 +0800
+Message-ID: <20261210100008.3628967-10-randolph@andestech.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
 References: <20261210100008.3628967-1-randolph@andestech.com>
@@ -68,13 +68,13 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
  ATCPCS34.andestech.com (10.0.1.134)
-X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
+X-DKIM-Results: atcpcs53.andestech.com; dkim=none;
 X-DNSRBL: 
 X-SPAM-SOURCE-CHECK: pass
-X-MAIL: Atcsqr.andestech.com 6BAA0e8k065768
+X-MAIL: Atcsqr.andestech.com 6BAA0eRr065767
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_020150_010625_D4BC1D6E 
-X-CRM114-Status: GOOD (  24.62  )
+X-CRM114-CacheID: sfid-20261210_020151_912859_6DA9AD38 
+X-CRM114-Status: GOOD (  11.74  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,141 +97,45 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mina Hui-Min Chou <minachou@andestech.com>
 
-The driver registers its CCTL-based cache ops whenever
-riscv_cbom_block_size is non-zero. On Andes cores with Zicbom, it holds
-the Zicbom block size, so the CCTL ops would override the standard
-Zicbom CMO.
+The CCTL access line registers are 64 bits wide and hold the physical
+address for PA-type CCTL operations, but the driver writes them with
+writel(). On RV64, a physical address above 4 GiB loses its upper 32
+bits, and the LLC operates on the wrong line.
 
-The Andes errata sets riscv_cbom_block_size to 1, which is not a real
-block size, when the core needs CCTL-based cache maintenance. Name this
-value ANDES_CBOM_CCTL_MARKER in a new linux/soc/andes/cache.h, with
-andes_set_cctl_cmo_needed() for the errata to set it and
-andes_cctl_cmo_needed() for the driver to check it, and only register
-the cache ops when andes_cctl_cmo_needed() is true.
+Write the register with writeq(), using the lo-hi helper on RV32, so
+that the whole physical address is always written.
 
-Do this check before looking up the LLC node, so the driver does
-nothing on platforms that do not need it.
-
-When the errata needs the CCTL ops but the devicetree has no available
-LLC node, the driver cannot register them, and non-coherent DMA runs
-without cache maintenance. The errata has already called
-riscv_noncoherent_supported() by then, so arch_setup_dma_ops() does not
-warn about it either. Warn in the driver instead.
+RZ/Five has its DRAM below 4 GiB, so it is not affected. QiLai has its
+DRAM at 16 GiB and needs this change before it can use the driver.
 
 Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
-[randolph@andestech.com: name the marker, warn on a missing LLC node]
-Co-developed-by: Randolph Lin <randolph@andestech.com>
 Signed-off-by: Randolph Lin <randolph@andestech.com>
 ---
- arch/riscv/errata/andes/errata.c |  8 ++++++--
- drivers/cache/andes_llcache.c    | 18 +++++++-----------
- include/linux/soc/andes/cache.h  | 27 +++++++++++++++++++++++++++
- 3 files changed, 40 insertions(+), 13 deletions(-)
- create mode 100644 include/linux/soc/andes/cache.h
+ drivers/cache/andes_llcache.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/arch/riscv/errata/andes/errata.c b/arch/riscv/errata/andes/errata.c
-index dcc9d1ee5ffd..015a07aef413 100644
---- a/arch/riscv/errata/andes/errata.c
-+++ b/arch/riscv/errata/andes/errata.c
-@@ -9,6 +9,7 @@
- 
- #include <linux/memory.h>
- #include <linux/module.h>
-+#include <linux/soc/andes/cache.h>
- 
- #include <asm/alternative.h>
- #include <asm/cacheflush.h>
-@@ -57,8 +58,11 @@ static void errata_probe_iocp(unsigned int stage, unsigned long arch_id, unsigne
- 	if (!ax45mp_iocp_sw_workaround())
- 		return;
- 
--	/* Set this just to make core cbo code happy */
--	riscv_cbom_block_size = 1;
-+	/*
-+	 * riscv_noncoherent_supported() needs a non-zero riscv_cbom_block_size,
-+	 * which andes_set_cctl_cmo_needed() sets.
-+	 */
-+	andes_set_cctl_cmo_needed();
- 	riscv_noncoherent_supported();
- }
- 
 diff --git a/drivers/cache/andes_llcache.c b/drivers/cache/andes_llcache.c
-index 117e2fba474b..0b22a4e833c1 100644
+index 003c7e5ef2ec..117e2fba474b 100644
 --- a/drivers/cache/andes_llcache.c
 +++ b/drivers/cache/andes_llcache.c
-@@ -11,6 +11,7 @@
- #include <linux/io-64-nonatomic-lo-hi.h>
+@@ -8,6 +8,7 @@
+ #include <linux/cacheflush.h>
+ #include <linux/cacheinfo.h>
+ #include <linux/dma-direction.h>
++#include <linux/io-64-nonatomic-lo-hi.h>
  #include <linux/of_address.h>
  #include <linux/of_platform.h>
-+#include <linux/soc/andes/cache.h>
  #include <linux/soc/andes/csr.h>
+@@ -72,7 +73,8 @@ static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
+ 		csr_write(ANDES_CSR_UCCTLCOMMAND, l1_op);
  
- #include <asm/dma-noncoherent.h>
-@@ -176,25 +177,20 @@ static int __init andes_cache_init(void)
- 	struct resource res;
- 	int ret;
- 
-+	if (!andes_cctl_cmo_needed())
-+		return 0;
-+
- 	struct device_node *np __free(device_node) =
- 		of_find_matching_node(NULL, andes_cache_ids);
--	if (!of_device_is_available(np))
-+	if (!of_device_is_available(np)) {
-+		pr_warn("No Andes LLC node, non-coherent DMA has no cache maintenance\n");
- 		return -ENODEV;
-+	}
- 
- 	ret = of_address_to_resource(np, 0, &res);
- 	if (ret)
- 		return ret;
- 
--	/*
--	 * If IOCP is present on the Andes core riscv_cbom_block_size
--	 * will be 0 for sure, so we can definitely rely on it. If
--	 * riscv_cbom_block_size = 0 we don't need to handle CMO using SW any
--	 * more so we just return success here and only if its being set we
--	 * continue further in the probe path.
--	 */
--	if (!riscv_cbom_block_size)
--		return 0;
--
- 	andes_priv.llc_base = ioremap(res.start, resource_size(&res));
- 	if (!andes_priv.llc_base)
- 		return -ENOMEM;
-diff --git a/include/linux/soc/andes/cache.h b/include/linux/soc/andes/cache.h
-new file mode 100644
-index 000000000000..486ddf06e764
---- /dev/null
-+++ b/include/linux/soc/andes/cache.h
-@@ -0,0 +1,27 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (C) 2026 Andes Technology Corporation.
-+ */
-+#ifndef __LINUX_SOC_ANDES_CACHE_H
-+#define __LINUX_SOC_ANDES_CACHE_H
-+
-+#include <linux/cacheflush.h>
-+#include <linux/types.h>
-+
-+/*
-+ * riscv_cbom_block_size value that marks a core that needs the CCTL cache
-+ * ops of the Andes LLC driver. It is not a real block size.
-+ */
-+#define ANDES_CBOM_CCTL_MARKER	1
-+
-+static inline void andes_set_cctl_cmo_needed(void)
-+{
-+	riscv_cbom_block_size = ANDES_CBOM_CCTL_MARKER;
-+}
-+
-+static inline bool andes_cctl_cmo_needed(void)
-+{
-+	return riscv_cbom_block_size == ANDES_CBOM_CCTL_MARKER;
-+}
-+
-+#endif /* !__LINUX_SOC_ANDES_CACHE_H */
+ 		pa = virt_to_phys((void *)start);
+-		writel(pa, base + ANDES_LLC_REG_CCTL_ACC_OFFSET_BY_CORE(mhartid));
++		/* The access line register is 64 bits; written lo-hi on RV32 */
++		writeq(pa, base + ANDES_LLC_REG_CCTL_ACC_OFFSET_BY_CORE(mhartid));
+ 		writel(llc_op, base + ANDES_LLC_REG_CCTL_CMD_OFFSET_BY_CORE(mhartid));
+ 		while ((andes_cpu_llc_get_cctl_status() &
+ 			ANDES_LLC_CCTL_STATUS_MASK_BY_CORE(mhartid)) !=
 -- 
 2.34.1
 
