@@ -2,114 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974CE606A684
-	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 14:26:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C59D2606A329
+	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 15:30:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gLh7sfz8;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=xIIxv9gl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rTJ4yA6s;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References:Message-ID
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5xL7Vz9u5pVOWRnfbO/YdpJD05qcW34unFKJurCWXng=; b=gLh7sfz8d83ZyO0eTGWtbwp51t
-	eRUXWI/6chGOXHI0Fj4h6pm2KiJrdUPf4QFpzJRThLxcdO+L6zOL+oTpl9KSK4tkQ5mxj2m6krcmu
-	oF4N5og+ZhYmZ0ei45+me1zJ/GkyHgVQFS5qsRASZ5kit8VAbSPNowp1DLTxfx2XZmtNyGK4pSTxy
-	MdQi5Wxi8Fgx2Bna7lglQ5ojg+lmrVVtknLMsHySdX1yrLICr1kwdGycIejs/o6YcKxrCYOvJrdit
-	Sv73f2QuaCFreMBvCGITKfXm4QGHeGAKV4q1wGaL/1iCMm3+ktPEpKmXyU3iQZhriFkAlO//WYLM2
-	fNCuOO1g==;
+	bh=VKVB6qcnw4la4XPwfNApgs8RcpI6w66D1q0mjH1yGNg=; b=rTJ4yA6sKiloqewbgpQ6cFqamn
+	fD+oQMB8ndEc7e16TVNW3/NR1OffRq/usYmjIttlWO/AvwjNC0zY28snPT56WI0LAHO2OR5yiYato
+	NDRUd+/xFpL+A+Qxfyg5R8KtQ+CTtO35ojgrtzeAX9YllOTG9CjTOXByTpxaGTDbS0OsruTN+Z2ZO
+	/IVNzAn7UHG3hdzCY0ueNXICZ+Qu4g4t0fhxAZKItx2ZwsJKZD9BfEbT9DMdxdgfY7L8rUSlQj24D
+	z3X7bDuStiVM6XKO13tZG5s/966aaFddFERNtAINkasuixG21P+vvtrjfinlh/10Ukba7RGCt3tWG
+	/DMPUNYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf68-0000000FVOk-3qDv;
-	Thu, 10 Dec 2026 14:26:16 +0000
-Received: from mx07-00376f01.pphosted.com ([185.132.180.163])
+	id 1xbg6E-0000000Fkci-0CoK;
+	Thu, 10 Dec 2026 15:30:26 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf62-0000000FVKa-3aNx
-	for linux-riscv@lists.infradead.org;
-	Thu, 10 Dec 2026 14:26:13 +0000
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
-	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BA6ulkI3725076;
-	Thu, 10 Dec 2026 14:25:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=6
-	LkyCLxlADR7QneOmt6PIqJqfFCpGJv/gzMc/PhCfX0=; b=xIIxv9gl7DC06SbIj
-	wbq0REalqRyFaL6UoMXvR7Y23+CzHewYx9kqgDcDrrWGWoSFr8qms2M+4FfUT8YZ
-	XxsF1k06TVJayKboqsatq/jrd98jSWJ1Rm/xYkpHovPKoHzTsz1VJynZxfPnTzTB
-	KKCRRQVhivL+ewSD5MkU8UoK9zq23vYG4qz+yOdFKUvbJ8+ea8ZITMTakGUPUi4d
-	TSkFDL2GjLUX6/kkkwWg44/AzjhLZH+7InSUKobSZwrKiAC8Qim/bUNxtjUWXMh2
-	vD9z3Qen/jqC2+Y9CMjYANHk6qDMO9AMbZfYpKAIV29DobJGn6RSKQeRhC0DfCYr
-	J0Zhg==
-Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffjjx0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Thu, 10 Dec 2026 14:25:45 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 14:25:42 +0000
-From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Thu, 10 Dec 2026 16:25:20 +0200
-Subject: [PATCH v6 2/6] drm/imagination: Fix size of FW header members
+	id 1xbg6C-0000000FkbI-1pNM;
+	Thu, 10 Dec 2026 15:30:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9FA6F62E7D;
+	Thu, 10 Dec 2026 15:30:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9381F0092B;
+	Thu, 10 Dec 2026 15:30:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916623;
+	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jC7ckYc0+7qm5TqtnDP72V+S+V6J7r1cHLELziKXSTFKT6/Afj3MgbeKq2ncH2bwq
+	 4wiG1JFrj+bDxjE1NIfl3WAwZYBv94xd/4atmcpo5Ene+FIzMfI1XDeEvN6rYXVgV8
+	 zU8Lm6fh/Pj/9Vdovlgd7qw53yVdNyyff5Hn/JnDgibxpnCrBPQzb3SWbkFCQuX+ZG
+	 pJwsoa1Ymahpf4zePQnuJL+O+5sZJ3UzfRZZcQ2iwArNaKdEmCyE00nBBaPCQn5521
+	 7n4iZ2KZ+EfdT4xPy0jPB15I6fxnShgHOhPwDQZAJRczQQLEET8CGNwSJSD/co1lOI
+	 iW0MK8YJpvIhA==
+Date: Thu, 10 Dec 2026 15:30:00 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <axq_lF4hftlq50IK@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID: <20261210-b4-commonize-fw-segment-loading-v6-2-0fa295634bfc@imgtec.com>
-References: <20261210-b4-commonize-fw-segment-loading-v6-0-0fa295634bfc@imgtec.com>
-In-Reply-To: <20261210-b4-commonize-fw-segment-loading-v6-0-0fa295634bfc@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>,
-        Luigi Santivetti
-	<luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Paul Walmsley <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>,
-        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
- Ghiti" <alex@ghiti.fr>,
-        Kees Cook <kees@kernel.org>,
-        "Gustavo A. R. Silva"
-	<gustavoars@kernel.org>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
-        <linux-hardening@vger.kernel.org>,
-        Alexandru Dadu
-	<alexandru.dadu@imgtec.com>,
-        Matt Coster <opensource@mtcoster.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912739; l=1243;
- i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=+c5DDJ6ClVo04VIdkn9uEl9I1KHJFMMNvZH3MIrXgWA=;
- b=/otJsXkF4aYBnrys8bHmsoMujbSXVqRk1Z4DwvkfG8TdD6qZwT4/3f6RWp4jXlzf0sxNbmZQ0
- DqvJhIIWvjUCSrrXi3bRVdgTF3UNBwy4W1TiF0W3LrmXXEm8wHf2r9z
-X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
- pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-GUID: 0XRzmnIlzor2GLta4Z7YH_X_6T-9q0XY
-X-Proofpoint-ORIG-GUID: 0XRzmnIlzor2GLta4Z7YH_X_6T-9q0XY
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1NyBTYWx0ZWRfX7i9YCQIsZkwe
- P1PIILz1MlmHP6ixJQSCn7Og26yn+E71Wn5RWwoHKP7IG6+Ctejl0aE1DaFfgN4st3ignnM4pp8
- hWhPjezxS4l7yjlkqok/6SG4WmtST8asi1pbHXw5rOOmnUMjyF47G/1IIJcVZjaF3eQoBA8+2uy
- z/G19D25K8PpHYMdFXYmZoOYYWmr7P93xYQ07l7uBXjBUGfxZ686s7NIZy0NsWtGsvl7JjEU8dC
- 4pXlAs58F4pi7lKzkGrNys2zu61iIZK9P1WPEmuHALsaFBAkc//QfD8f587KSTs0IYRw1bDJtaw
- g1i3t49P5gmdYBX/t8PbQX1MvW/KWIpzuwZbewFh4rFhuYt2kMDTm86Crok9/K60kQLX0du2fqj
- /nAxQ1XHitr+uUOY4X0aNG/4iO/TAtk1r4zWhjWEVyxDrWvEiiNkkSqbObVPt0LOrc9HjEm21bD
- gwkPZ5oTwUycszYtANg==
-X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b1ab669 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=iNbrFeQbgqLfWq_HSDUA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1NyBTYWx0ZWRfX9EDnWz21yuNf
- by6xO0ebE4zhPpy+1ECKpY/CqjL6jmheuHS71DSX+U7zVcD+caTyvlmf0g6+62P4JIShgdHvRBa
- 8cSDdp84TQ8yZYcCwsD0kGl4W34YxYA=
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_062611_195515_C95A385D 
-X-CRM114-Status: GOOD (  10.48  )
-X-Spam-Score: -2.8 (--)
+Content-Disposition: inline
+In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,53 +96,145 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Don't use enum types directly in the FW header structures, since these are
-not guaranteed to be the required 32-bits.
+TL;DR - (IMO...) Boris is right. Steven is confused.
 
-Signed-off-by: Matt Coster <matt.coster@imgtec.com>
-Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
----
- drivers/gpu/drm/imagination/pvr_fw_info.h | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
+> On Wed, 9 Dec 2026 17:59:21 -0800
+> Borislav Petkov <bp@alien8.de> wrote:
+>
+> > People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
+> > yeah, it does find a lot of sh*t but sometimes it is just way off.
+>
+> Yep. But it does help in the review workload for me. When I see sashiko
+> responses to new patches, I'll read them before reading the patch to make
+> sure that sashiko's reviews are not bogus, and let the author know if they
+> are. But if sashiko's reviews are fine, I just wait for another version
+> before even looking at the patches. I'll read the change log to see if the
+> work is useful or not, so the author doesn't do too much work fixing
+> sashiko issues when I'll nak it anyway ;-)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_info.h b/drivers/gpu/drm/imagination/pvr_fw_info.h
-index c3639440610e..3ad79c59d5b1 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_info.h
-+++ b/drivers/gpu/drm/imagination/pvr_fw_info.h
-@@ -104,10 +104,18 @@ struct pvr_fw_info_header {
-  *                              section of the firmware image
-  */
- struct pvr_fw_layout_entry {
--	/** @id: Section ID. */
--	enum pvr_fw_section_id id;
--	/** @type: Section type. */
--	enum pvr_fw_section_type type;
-+	/**
-+	 * @id: Section ID.
-+	 *
-+	 * Values are given by enum pvr_fw_section_id.
-+	 */
-+	u32 id;
-+	/**
-+	 * @type: Section type.
-+	 *
-+	 * Values are given by enum pvr_fw_section_type.
-+	 */
-+	u32 type;
- 	/** @base_addr: Base address of section in FW address space. */
- 	u32 base_addr;
- 	/** @max_size: Maximum size of section, in bytes. */
+Since we're chatting on a series I'm maintainer for, let me be clear - no
+to this concept :)
 
--- 
-2.43.0
+Based on my experience (and I'm getting exasperated trying to talk on AI threads
+based on actual experience to what feels like a brick wall) this isn't the case.
 
+People send total crap we don't want. They get a sashiko report. They respin
+it. They respin it again. Sashiko gets stuff wrong. They respin it wrong. It
+gets stuff right, they respin it using a crap solution.
+
+And that can go on FOREVER by the way. And don't get me started on the 'not this
+patch but' stuff.
+
+Now you have 10x the amount of mail to get through/mark read/figure out,
+the code has expanded significantly and the whole thing is total nonsense
+anyway.
+
+Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
+
+>
+> >
+> > No matter what, the only thing that holds true is that a human needs to look
+> > over. So yeah, it sure does help with review but at the end, one needs to
+> > review the review. I am sorry but this is the experience I'm making in recent
+> > months.
+>
+> Agreed, but I've been of the mind set that the human looks at the code
+> *after* AI has finished the review. A human should look at the AI comments
+> to make sure they are not bogus, but when the AI has comments, that patch
+> falls to the bottom of my priority list until those comments are addressed.
+
+I mean I'm glad that works for you, as above absolutely the complete opposite in
+my experience.
+
+You end up with MORE to review, MORE volume, and I find the people are more
+difficult to deal with because they just respan 7 times (or more likely
+their LLM did) for sashiko.
+
+My inbox is already a disaster and I dropped all my reviewerships over this
+AI flood (I simply don't have the bandwidth or sanity for that), and yet
+there is more and more.
+
+>
+> >
+> > Because even if it says "all good", it still doesn't have the creative
+> > thinking to actually even question a patch and say: why are you even doing
+> > this?!? This is a totally stupid thing to do, you should do it this way
+> > instead, or, no, don't bother doing this at all, this is not going to happen.
+>
+> Agreed. But I have stopped having to tell people to fix the stupid things,
+> which AI has been good at telling them about. But at the end, it is a human
+> that makes the final decision.
+
+Honestly, your recent posts sound like you just woke up yesterday and
+noticed the AI slop problem.
+
+I would suggest listening to those of us who've been dealing with this for
+months and months and are somewhat at the end of our tether with it.
+
+And again, I'm glad that somehow works for you, but all my experience of
+this is the complete, diametric opposite.
+
+Sashiko is good at finding the bugs people don't notice. It serves a
+purpose. But that comes AFTER we decide whether or not we want the thing.
+
+We explicitly have an embargo in mm because of this.
+
+>
+> >
+> > Unless we decide to relinquish control and we all can go shopping and let AI
+> > do everything. I pity the humans who would do that...
+>
+> One thing I've started noticing is the AI code tends to be harder to
+> maintain. One specific thing it loves to do is to duplicate code all over
+> the place. I guess it could be taught not to do that, but for AI, duplicate
+> code is not an issue. But for us humans, if we make a change, we need to
+> know where those duplicates are. Having helper functions is much better.
+
+It's so much more than it is duplicative, in general it _can't write kernel
+code to save its life_.
+
+Not unless it's _entirely_ mechanical.
+
+BTW I don't know why you write this in a tone like you're trying to save
+the LLM's feelings though? 'But for us humans'? What?
+
+Either kernel code is upstreamable or it's not, end of discussion.
+
+>
+> That is just one example. I'm sure there's more where AI's code generation
+> is great for the current environment, but it may not be best for adapting
+> for later changes (unless a human tells it to).
+
+Absolutely ludicrous. Whose feelings are you trying to save here Steven,
+it's an algorithm??
+
+'It may not be best for adapting for later changes' IT ISN'T
+UPSTREAMABLE. It's crap.
+
+The human pass is critical, a human brain is critical.
+
+	AI + SKEPTICAL expert = force multiplier.
+	AI + anything else = complete f-ing disaster.
+
+I deal day-to-day with this crap, banging my head against the wall
+wondering why I'm having to put up with it.
+
+Then I try to give input to AI threads where I have to SHOUT to even be
+heard while people pontificate about AI this and AI that.
+
+And then I come to a thread on something I maintain here
+and... yeah. Really looking forward to some time off quite honestly.
+
+--
+Cheers, Lorenzo
 
 _______________________________________________
 linux-riscv mailing list
