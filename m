@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84973606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE1C8606A334
 	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 00:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R2v9cTIP;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=SK3uoM4A
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dTcMTi5y;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=M5yLl6f0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:In-Reply-To:Message-ID:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=GvEpB7xO4Q7BaOjBg1v11VEWs7Rvh3ExYxEPn20bVm4=; b=R2v9cTIPxGKLUiPV5OImQnqikH
-	p/OLqt/VcbGLY05uEkSti8YRLa8mSypQxTZfMVffIzWScxkOScX6la8SW3aoKJTiLSoUn2nb1616b
-	QuR0epxIYyi4eZDiKKNDVNQD1iaOElsHLTitleE8ILJXZedlzGqydOSkRJrlpvjjtowY/eCGrzJ4F
-	44rqpdiqqxC+fWoAwkaxOPTKOwSeeSSzwrCbhvMVt5PuVJ+HI9830fRygD6YAWTKLNFjsD0KFjYWm
-	ckGW9s8rUHGqLye+g9TDoYeTtg5i1SY3WCG0t2VchMOSjoTP2OiFXfAO3KMQIYueg0DEvsMVs7wcx
-	x8uReaLg==;
+	bh=CO2/1w/gb3/D+VXLMrSqhiZ9mTtWRjN4MVe0u8VPMms=; b=dTcMTi5yJx+q2cIe3U0lsiSlxN
+	2YJBUF/JmOf8gvm78/MNCTVlWSiIxLR5QBtVc4OabPkgZ4zDNP029nZRKJJQ9lgsKNZ4sPXTuhpqw
+	tRs6iE/WDhp12HOd/TP/RcXh52URMc3ED36LPoEg8+YHB82HiI++3MLjfCXqmAoLMIlNZxJBCWWwr
+	cTqod2em1zYY6u6VLee4tGqoebpUtMAFJJaFYNhy4cTa4XWybOlSaHVpBI5Zdr6IhFnKrkJI+hBGB
+	pB8RuwOTd5c9Dq1HHJ5bdzZK31RRNlx171/UgUzsq57klR5z+9PMY3ctYLTSnFDzTCDqWn221ffbX
+	1btQEGKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbS5v-0000000DY6u-1MWN;
-	Thu, 10 Dec 2026 00:33:11 +0000
-Received: from mail-yw1-x1129.google.com ([2607:f8b0:4864:20::1129])
+	id 1xbS5s-0000000DY4R-1szw;
+	Thu, 10 Dec 2026 00:33:08 +0000
+Received: from mail-yw1-x1130.google.com ([2607:f8b0:4864:20::1130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbS5o-0000000DY1D-3GDh
+	id 1xbS5l-0000000DXyj-0vfU
 	for linux-riscv@lists.infradead.org;
-	Thu, 10 Dec 2026 00:33:07 +0000
-Received: by mail-yw1-x1129.google.com with SMTP id 00721157ae682-8b4f4095a7aso16135437b3.0
-        for <linux-riscv@lists.infradead.org>; Wed, 09 Dec 2026 16:33:04 -0800 (PST)
+	Thu, 10 Dec 2026 00:33:03 +0000
+Received: by mail-yw1-x1130.google.com with SMTP id 00721157ae682-8b4f4095a7aso16134887b3.0
+        for <linux-riscv@lists.infradead.org>; Wed, 09 Dec 2026 16:33:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796862783; x=1797467583; darn=lists.infradead.org;
+        d=chrisdown.name; s=google; t=1796862780; x=1797467580; darn=lists.infradead.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=HrwGb+2z3qiE35JPGn3FnEMoGk9xMSpVLLEICpf6evs=;
-        b=SK3uoM4A/X5SKiwPAumBwKiDWZfiQMj359jlcvg40RB8IRpFnctG9TMhaIlwkNVdKh
-         p7HHjZVYZ/Dp1tLxMDK7u2xgFspR6wL47qaUyowAGIcqL4oU12TmoBxnotg8mCM1cyOw
-         hdyQMce1NbFq/cYzEXhiRceUMpj2yHf2+mOyA=
+        bh=7NjPNRx7XIg7YbH7Qt7rbaESD/o1PdtVyodUccB6GHU=;
+        b=M5yLl6f0ieBeNPDoxUgcx0cZ/EP1gzXFi+SyPWyPhUTaH84aks5aSN8PzXNGzvYet9
+         Cdk3MvpPLu40yRX2LliZADjFODPSLiBrJ9RQpXRhndJiANfQtiatOi4XK9l7w+E1HIME
+         kDf8avLBWeX17XtH3MAj5nLR3U23ZrPHmkQsw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862783; x=1797467583;
+        d=1e100.net; s=20260707; t=1796862780; x=1797467580;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HrwGb+2z3qiE35JPGn3FnEMoGk9xMSpVLLEICpf6evs=;
-        b=U5oxvshV7r1QIEMeZZV/RZhIyKcd2sYU72i3KRqKAjrLi+0pRMvpi9rLCDhUudDniE
-         /xQM2Map95wMOD8ekwA36ZTjA1j01+9YoFDV/HZ9FBexQVfjQPc+BwFoGK2qPSjudA66
-         PGbOaQePEoBqV6rfzmzQqo1uyB/dSBUnfgSn4YGEfVfcUL0e5CMWXSPQ/T8pBbr0xIxS
-         xJlPSHRIpJBwqlTivx6ECtvY7vqBjJ5CmjX4vLtzT24roY8Mp0QWomjw3PmtX6hjLPYt
-         l80M56HmvnFImZpzDU/L3qwtYulOkYXVS1d9El5MTeDXJLiEDXF+y7j9W8DDV2eXo3su
-         U82w==
-X-Forwarded-Encrypted: i=1; AL+hErH4QGbUANEZx6/AWyLW9qY2536dbts7XaacR9+jCQ/7VnX4iawl8A/1RL8kQs7Fqh3GiHGsfoFW7C3xlA==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9EQyLsamHeMUjt5J33lj+BjlLOfmbhFFPCkhlf62VrSP7ccp8h
-	GgAiISDyQw1UJHiyiHEb2V94aWDEa8Sgti2on0VtA71dbRBJ5iI90xU0os5MJwb0aNQ=
-X-Gm-Gg: AZFdTZd7eOqfDuOkW5BBzyvsyPf9gmoDsREpSMQ7LwXteLjoRp1utivKYILITMzI7Lj
-	S6V7/fUJaVHTunT7LacE4+FdHz1XrDocsHD2CW4ad5UWRGDubIZhzox5c0ZU39+UphFtoyv6LoH
-	h1IbCdwcUYa0hVUZpLIqV/hDSoKUZIjUbFL4g/DdFs6JsjMMOJBJdPtY9JYOQVXX4GPie00z55i
-	Xu/5x8M1vXaj++dS26Iy1eY302po+zo7T991IlbTzwKtD6JuaRR6U7TwaPUZbU3fCa5zoX5t4Ol
-	eIIoDHs4gKG6gkaw2nOIsb+75gRcINnliJFVTSol0fzfjdu13oLxgQceMibfnHG6h22Hjf9k2S4
-	XGshL0WSkOSWnoXDOISIjtubJ0FsfVzEw19sZ9IIU1qTe+oGdbwCtt/E/+Cbl1BByVmMSAoUe+M
-	6FMOxoJ1CkCe2P1fJIwmOezyOWzYVLGBbyI0W6xEeiKObAsL0KNOfYt0e3ChgCEgn5fkUPGPuO1
-	Pk5TPwZ4OwnYSykk2bhDbZKBaq/3vHe9Lc7MEqz8UWc0uVBht4MXbZzFWu7fes+PlhgScUlQtJC
-	YTtL78wWa0uVY2BzVnBbZAuHPW5+Ttedv9s9uiGdYHiTLSBiMcqfbxwZjmk79BtJpRb09O2mYe7
-	r/Q47kW98tKonsGe1wPfuZOx9e+V43qtFz3jcDnDSQ3V0uuXaG/rphjZOiq5WWvdkwYSXsjDGFN
-	SSrQaSzzjyskfLRRx87Bglm4h1CIfaLpiY+Q5zCQS7eGtmfRS4wpYrvGoeWwTkwXwaj/y1Upfya
-	oEd85B2QSQQPyo2WbpF
-X-Received: by 2002:a05:690c:a20e:10b0:8b4:c8c5:6b11 with SMTP id 00721157ae682-8b735a8a32dmr19325097b3.36.1796862783251;
-        Wed, 09 Dec 2026 16:33:03 -0800 (PST)
+        bh=7NjPNRx7XIg7YbH7Qt7rbaESD/o1PdtVyodUccB6GHU=;
+        b=bf1XR4wYxgh3wuhjGrlXUFjm7sM08RUG7r7FDMY5tMAogk744fEW399XOtseDQmxoL
+         vsO6NMeUo130hlDPQkzI848YfxCOtCal3hbKssY4/x56/3VPQW4tfjBmKsz5W7UOpyuv
+         wOYCtBCdJmO/fWMMibitTqdit++03QWSAIZq0j2FN7C8WA4lvcqLu/42kj7jJ85XwdI+
+         4A4sVNDYBfNmY/PXMRIwAFHinwTOOBeRbZ33Ww4aJCAbZw/axjnkpHkK35jyDJxiZC1X
+         q6PLkartKxD9fRWmtQRwShSYRaOkAsi4YaIhtWeKaAP3rXbmQEg4+srJtY5GlErJ4yTY
+         yo+Q==
+X-Forwarded-Encrypted: i=1; AL+hErGoo4H1MvwBp6bberMWSwPbxBx7j9o1sqYSqCqL4xxBsBzhewWQR6VW2lhQqml1Ugr4YHHZqPLfuFBssA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8YSSkCcPaCC9wUjDd6Af6Q+QGqprH9ILxclP1ymgozHbSxe/Jm
+	RWSCpGcD2xAO3n9YkwMLcRrDs4HZbCZcMU4gQtbzS5uCXkfiujibJvLzv4W2dhIyPTo=
+X-Gm-Gg: AZFdTZeolCYjFL4/TqMy4PihANSFYwgZArRELAgM8XS2iIkyJmNJwqZz21EYxNfrnUy
+	dF/iUjTR7xpy/lslFbLBFEp5TFglqZZNYJ8R/UHzJHfoxv3BnNtb2PDBgiEIvGQiVyYRyZkgOuP
+	8s/m7VFul7SPtACa4C82trS73sAy9KLODYij7YcJK+PY/gM+1C7NQuW/rleAbewdkhxLduw4DHA
+	Q9C+2QzXEdfeUPaQveAbB5muCBPmAXEqG/LKtJI8MYYf7tW4YuaV08g1pSsB6C90Cd4sFHI66IE
+	ee1fZxQlENe8lroBA6tj2i0NnhWUHLPxZq770akWZHt5OQcDnyabj7d0c8ulR1/gulJ0dTCKmfd
+	KYS8dCaR7irRC5fsyMdnnZLkF+70sl9U63Cbc7vZPlKCzBV74rQTfSKtmvgx7yzvNQZDmlpGr55
+	vmycIuP4GNMz4L0yMd1lQYBlf1Yb7v3Pgb5Use9lh79jUfexIg0Bv6pjZ3pcIQ0rjzxEJaZ5H+4
+	zFp7gV+Sw3S6B1ObLMGrs/WgXgFXCnzCHfyVh5qbG90j5Vx8WXrAHkPiZSKVMaiSM1fAAZFsn7O
+	WzJLNlzT3yWLq4IN2siNnXYL2h7XgTjVyQUQCzSHuCSaiEUhKbSL0/bbHMM2q1VlSGxja/HqKE8
+	GcSLhafoQtjpB2Gxi5wv2wEE7lzVYHn/Zgvf/u0MFfZetUlum4au61oAnf8fZ0vvVYxNteSPT85
+	tgDmDLf5ctAu9HGZvwojQ7v/cwXmEE5GCPUVCVGcVQS2+ICFJjokFODT9y0DL0BAXljTQwAUKrk
+	keEVuc77Yt4pzIQC1UOwT8mD56pQ8DWvTbO9qU5
+X-Received: by 2002:a05:690c:ec3:b0:8b3:33cf:1fdf with SMTP id 00721157ae682-8b7359e5589mr28250257b3.14.1796862779898;
+        Wed, 09 Dec 2026 16:32:59 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73666793esm17524147b3.14.2026.12.09.16.33.00
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73681f308sm17151857b3.45.2026.12.09.16.32.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:33:01 -0800 (PST)
-Date: Wed, 09 Dec 2026 19:32:59 -0500
-Message-ID: <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
+        Wed, 09 Dec 2026 16:32:59 -0800 (PST)
+Date: Wed, 09 Dec 2026 19:32:57 -0500
+Message-ID: <a3b06d7b21b13b61fad5d3e36079f4871842e8ed.1796862702.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796862702.git.chris@chrisdown.name>
 References: <cover.1796862702.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v4 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
+Subject: [PATCH v4 3/4] mm/mseal: remove VM_SEALED_SYSMAP
 To: Andrew Morton <akpm@linux-foundation.org>,
     "Liam R. Howlett" <liam@infradead.org>,
     Lorenzo Stoakes <ljs@kernel.org>
@@ -145,8 +145,8 @@ MIME-Version: 1.0
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_163305_190621_9405D168 
-X-CRM114-Status: GOOD (  25.16  )
+X-CRM114-CacheID: sfid-20261209_163301_324068_92A2D3D7 
+X-CRM114-Status: GOOD (  14.66  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -168,171 +168,164 @@ X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CONFIG_MSEAL_SYSTEM_MAPPINGS seals each process' system mappings, such
-as the vDSO, when they are created. These are read-only or execute-only
-mappings which every process trusts, so sealing them means that a memory
-corruption bug which can pass a bad pointer to mprotect(), mremap() or
-munmap() can't be used to make them writable, or to move or replace
-them.
+__install_special_mapping() now seals system mappings itself, so
+passing VM_SEALED_SYSMAP to _install_special_mapping() no longer does
+anything. Let's remove it from the callers, and remove its definition.
 
-However, sealing can only be chosen at build time, and it breaks
-software which moves or modifies these mappings. This is not ideal,
-since hosts which want sealing and hosts which run such software then
-can't share a kernel.
+No functional change.
 
-For example, at Meta, we build sealing into the kernel for our VM hosts,
-and we'd like it on as much of the rest of the fleet as possible. The
-problem is that the rest of the fleet also runs things which it breaks.
-As one example among many, Reverie (which our deterministic execution
-tool, Hermit, is built on) patches the vDSO of the processes it traces
-by injecting an mprotect() [0]. So right now the hosts which want
-sealing need their own kernel image, and this option is one of the
-things which forces that.
-
-So, to improve this, let's add no_mseal_sys_mappings. That way one
-kernel can be built with CONFIG_MSEAL_SYSTEM_MAPPINGS=y, keep sealing on
-by default, and turn it off only on the hosts which need it. Kernels
-built without the option are unchanged.
-
-Since sealing can now be turned off at boot, MSEAL_SYSTEM_MAPPINGS also
-no longer needs to depend on !CHECKPOINT_RESTORE. The option is off by
-default and already documents that it breaks CRIU, so let's drop the
-dependency. For the same reason, the documentation no longer needs to
-say that it can't be enabled universally.
-
-Link: https://docs.rs/reverie-core/latest/reverie/vdso/index.html [0]
 Reviewed-by: Jeff Xu <jeffxu@google.com>
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- Documentation/admin-guide/kernel-parameters.txt |  7 +++++++
- Documentation/userspace-api/mseal.rst           |  9 +++++----
- mm/mseal.c                                      | 12 ++++++++++++
- mm/vma.h                                        |  5 ++++-
- security/Kconfig                                | 12 ++++++++----
- 5 files changed, 36 insertions(+), 9 deletions(-)
+ arch/arm64/kernel/vdso.c     | 9 +++------
+ arch/loongarch/kernel/vdso.c | 3 +--
+ arch/riscv/kernel/vdso.c     | 2 +-
+ arch/s390/kernel/vdso.c      | 2 +-
+ arch/x86/entry/vdso/vma.c    | 5 ++---
+ include/linux/mm.h           | 6 ------
+ kernel/events/uprobes.c      | 2 +-
+ lib/vdso/datastore.c         | 2 +-
+ 8 files changed, 10 insertions(+), 21 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 62868c746143..95f6a2eaa840 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -4606,6 +4606,13 @@ Kernel parameters
+diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
+index 50596dab23f9..542adc47cd02 100644
+--- a/arch/arm64/kernel/vdso.c
++++ b/arch/arm64/kernel/vdso.c
+@@ -127,8 +127,7 @@ static int __setup_additional_pages(enum vdso_abi abi,
+ 	mm->context.vdso = (void *)vdso_base;
+ 	ret = _install_special_mapping(mm, vdso_base, vdso_text_len,
+ 				       VM_READ|VM_EXEC|gp_flags|
+-				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC|
+-				       VM_SEALED_SYSMAP,
++				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC,
+ 				       vdso_info[abi].cm);
+ 	if (IS_ERR(ret))
+ 		goto up_fail;
+@@ -254,8 +253,7 @@ static int aarch32_kuser_helpers_setup(struct mm_struct *mm)
+ 	 */
+ 	ret = _install_special_mapping(mm, AARCH32_VECTORS_BASE, PAGE_SIZE,
+ 				       VM_READ | VM_EXEC |
+-				       VM_MAYREAD | VM_MAYEXEC |
+-				       VM_SEALED_SYSMAP,
++				       VM_MAYREAD | VM_MAYEXEC,
+ 				       &aarch32_vdso_maps[AA32_MAP_VECTORS]);
  
- 	nomodule	Disable module load
+ 	return PTR_ERR_OR_ZERO(ret);
+@@ -278,8 +276,7 @@ static int aarch32_sigreturn_setup(struct mm_struct *mm)
+ 	 */
+ 	ret = _install_special_mapping(mm, addr, PAGE_SIZE,
+ 				       VM_READ | VM_EXEC | VM_MAYREAD |
+-				       VM_MAYWRITE | VM_MAYEXEC |
+-				       VM_SEALED_SYSMAP,
++				       VM_MAYWRITE | VM_MAYEXEC,
+ 				       &aarch32_vdso_maps[AA32_MAP_SIGPAGE]);
+ 	if (IS_ERR(ret))
+ 		goto out;
+diff --git a/arch/loongarch/kernel/vdso.c b/arch/loongarch/kernel/vdso.c
+index 1edc8fb720de..c9ffc124bfb1 100644
+--- a/arch/loongarch/kernel/vdso.c
++++ b/arch/loongarch/kernel/vdso.c
+@@ -109,8 +109,7 @@ int arch_setup_additional_pages(struct linux_binprm *bprm, int uses_interp)
+ 	vdso_addr = data_addr + VVAR_SIZE;
+ 	vma = _install_special_mapping(mm, vdso_addr, info->size,
+ 				       VM_READ | VM_EXEC |
+-				       VM_MAYREAD | VM_MAYWRITE | VM_MAYEXEC |
+-				       VM_SEALED_SYSMAP,
++				       VM_MAYREAD | VM_MAYWRITE | VM_MAYEXEC,
+ 				       &info->code_mapping);
+ 	if (IS_ERR(vma)) {
+ 		ret = PTR_ERR(vma);
+diff --git a/arch/riscv/kernel/vdso.c b/arch/riscv/kernel/vdso.c
+index 5666cec180ac..4213de6afb9a 100644
+--- a/arch/riscv/kernel/vdso.c
++++ b/arch/riscv/kernel/vdso.c
+@@ -140,7 +140,7 @@ static int __setup_additional_pages(struct mm_struct *mm,
  
-+	no_mseal_sys_mappings
-+			[KNL,EARLY] With CONFIG_MSEAL_SYSTEM_MAPPINGS, don't
-+			seal system mappings such as the vDSO. Sealing them
-+			breaks software which moves, unmaps or modifies them,
-+			such as CHECKPOINT_RESTORE (CRIU), UML, gVisor and rr.
-+			See Documentation/userspace-api/mseal.rst.
-+
- 	nonmi_ipi	[X86] Disable using NMI IPIs during panic/reboot to
- 			shutdown the other cpus.  Instead use the REBOOT_VECTOR
- 			irq.
-diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
-index 060c9829306b..0efdc5469085 100644
---- a/Documentation/userspace-api/mseal.rst
-+++ b/Documentation/userspace-api/mseal.rst
-@@ -143,12 +143,13 @@ Use cases
+ 	ret =
+ 	   _install_special_mapping(mm, vdso_base, vdso_text_len,
+-		(VM_READ | VM_EXEC | VM_MAYREAD | VM_MAYWRITE | VM_MAYEXEC | VM_SEALED_SYSMAP),
++		(VM_READ | VM_EXEC | VM_MAYREAD | VM_MAYWRITE | VM_MAYEXEC),
+ 		vdso_info->cm);
  
-   If supported by an architecture (CONFIG_ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS),
-   the CONFIG_MSEAL_SYSTEM_MAPPINGS seals all system mappings of this
--  architecture.
-+  architecture. The ``no_mseal_sys_mappings`` kernel command line parameter
-+  turns this off.
+ 	if (IS_ERR(ret))
+diff --git a/arch/s390/kernel/vdso.c b/arch/s390/kernel/vdso.c
+index a905f989f910..a9dd3876e7fd 100644
+--- a/arch/s390/kernel/vdso.c
++++ b/arch/s390/kernel/vdso.c
+@@ -65,7 +65,7 @@ static int map_vdso(unsigned long addr, unsigned long vdso_mapping_len)
+ 	vdso_text_start = vvar_start + VDSO_NR_PAGES * PAGE_SIZE;
+ 	/* VM_MAYWRITE for COW so gdb can set breakpoints */
+ 	vma = _install_special_mapping(mm, vdso_text_start, vdso_text_len,
+-				       VM_READ|VM_EXEC|VM_SEALED_SYSMAP|
++				       VM_READ|VM_EXEC|
+ 				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC,
+ 				       &vdso_mapping);
+ 	if (IS_ERR(vma)) {
+diff --git a/arch/x86/entry/vdso/vma.c b/arch/x86/entry/vdso/vma.c
+index 4bd3b22beea9..e49d4e4d7b67 100644
+--- a/arch/x86/entry/vdso/vma.c
++++ b/arch/x86/entry/vdso/vma.c
+@@ -178,8 +178,7 @@ static int map_vdso(const struct vdso_image *image, unsigned long addr)
+ 				       text_start,
+ 				       image->size,
+ 				       VM_READ|VM_EXEC|
+-				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC|
+-				       VM_SEALED_SYSMAP,
++				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC,
+ 				       &vdso_mapping);
  
-   WARNING: This feature breaks programs which rely on relocating
--  or unmapping system mappings. Known broken software at the time
--  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--  this config can't be enabled universally.
-+  or unmapping system mappings. Software known to break with it
-+  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+  and rr.
+ 	if (IS_ERR(vma)) {
+@@ -198,7 +197,7 @@ static int map_vdso(const struct vdso_image *image, unsigned long addr)
+ 				       VDSO_VCLOCK_PAGES_START(addr),
+ 				       VDSO_NR_VCLOCK_PAGES * PAGE_SIZE,
+ 				       VM_READ|VM_MAYREAD|VM_IO|VM_DONTDUMP|
+-				       VM_PFNMAP|VM_SEALED_SYSMAP,
++				       VM_PFNMAP,
+ 				       &vvar_vclock_mapping);
  
- When not to use mseal
- =====================
-diff --git a/mm/mseal.c b/mm/mseal.c
-index 7a8ac66dc215..271b44e628c5 100644
---- a/mm/mseal.c
-+++ b/mm/mseal.c
-@@ -7,6 +7,7 @@
-  *  Author: Jeff Xu <jeffxu@chromium.org>
-  */
+ 	if (IS_ERR(vma)) {
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 94fe03e968d6..f55316b14974 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -569,12 +569,6 @@ enum {
+ /* Temporary until VMA flags conversion complete. */
+ #define VM_STACK_FLAGS vma_flags_to_legacy(VMA_STACK_FLAGS)
  
-+#include <linux/init.h>
- #include <linux/mempolicy.h>
- #include <linux/minmax.h>
- #include <linux/mman.h>
-@@ -16,6 +17,17 @@
- #include <linux/sched.h>
- #include "internal.h"
+-#ifdef CONFIG_MSEAL_SYSTEM_MAPPINGS
+-#define VM_SEALED_SYSMAP	VM_SEALED
+-#else
+-#define VM_SEALED_SYSMAP	VM_NONE
+-#endif
+-
+ /* VMA basic access permission flags */
+ #define VM_ACCESS_FLAGS (VM_READ | VM_WRITE | VM_EXEC)
+ #define VMA_ACCESS_FLAGS mk_vma_flags(VMA_READ_BIT, VMA_WRITE_BIT, VMA_EXEC_BIT)
+diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+index 6015289fd92c..e1d08f68f646 100644
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@ -1729,7 +1729,7 @@ static int xol_add_vma(struct mm_struct *mm, struct xol_area *area)
  
-+#ifdef CONFIG_MSEAL_SYSTEM_MAPPINGS
-+bool mseal_system_mappings_disabled __ro_after_init;
-+
-+static int __init early_no_mseal_sys_mappings(char *buf)
-+{
-+	mseal_system_mappings_disabled = true;
-+	return 0;
-+}
-+early_param("no_mseal_sys_mappings", early_no_mseal_sys_mappings);
-+#endif
-+
- static bool range_contains_unmapped(unsigned long start, unsigned long end)
+ 	vma = _install_special_mapping(mm, area->vaddr, PAGE_SIZE,
+ 				VM_EXEC|VM_MAYEXEC|VM_DONTCOPY|
+-				VM_MIXEDMAP|VM_SEALED_SYSMAP,
++				VM_MIXEDMAP,
+ 				&xol_mapping);
+ 	if (IS_ERR(vma)) {
+ 		ret = PTR_ERR(vma);
+diff --git a/lib/vdso/datastore.c b/lib/vdso/datastore.c
+index 1426bf4e0c12..e8933ff44aa4 100644
+--- a/lib/vdso/datastore.c
++++ b/lib/vdso/datastore.c
+@@ -124,6 +124,6 @@ struct vm_area_struct *vdso_install_vvar_mapping(struct mm_struct *mm, unsigned
  {
- 	VMA_ITERATOR(vmi, current->mm, start);
-diff --git a/mm/vma.h b/mm/vma.h
-index 5107c29e92e8..bcd7fa5e2b21 100644
---- a/mm/vma.h
-+++ b/mm/vma.h
-@@ -799,9 +799,12 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
+ 	return _install_special_mapping(mm, addr, VDSO_NR_PAGES * PAGE_SIZE,
+ 					VM_READ | VM_MAYREAD | VM_DONTDUMP |
+-					VM_MIXEDMAP | VM_SEALED_SYSMAP,
++					VM_MIXEDMAP,
+ 					&vdso_vvar_mapping);
  }
- #endif
- 
-+extern bool mseal_system_mappings_disabled;
-+
- static inline bool mseal_system_mappings(void)
- {
--	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
-+	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS) &&
-+	       !mseal_system_mappings_disabled;
- }
- 
- #if defined(CONFIG_STACK_GROWSUP)
-diff --git a/security/Kconfig b/security/Kconfig
-index a773985726a3..3af1b94665fb 100644
---- a/security/Kconfig
-+++ b/security/Kconfig
-@@ -53,7 +53,6 @@ config MSEAL_SYSTEM_MAPPINGS
- 	bool "mseal system mappings"
- 	depends on 64BIT
- 	depends on ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
--	depends on !CHECKPOINT_RESTORE
- 	help
- 	  Apply mseal on system mappings.
- 	  The system mappings includes vdso, vvar, vvar_vclock,
-@@ -64,13 +63,18 @@ config MSEAL_SYSTEM_MAPPINGS
- 	  No specific hardware features from the CPU are needed.
- 
- 	  WARNING: This feature breaks programs which rely on relocating
--	  or unmapping system mappings. Known broken software at the time
--	  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--	  this config can't be enabled universally.
-+	  or unmapping system mappings. Software known to break with it
-+	  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+	  and rr.
-+
-+	  With this configuration option set, the feature can be disabled
-+	  with the no_mseal_sys_mappings boot parameter.
- 
- 	  For complete descriptions of memory sealing, please see
- 	  Documentation/userspace-api/mseal.rst
- 
-+	  If unsure, say N.
-+
- config SECURITY
- 	bool "Enable different security models"
- 	depends on SYSFS
 -- 
 2.56.1
 
