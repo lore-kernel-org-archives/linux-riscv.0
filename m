@@ -2,84 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E613C606A31D
-	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 10:27:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D453606A338
+	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 11:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cfZ2cleZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=szlIKjlS;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjlw4ig6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qgHwJvGV+u89wGz/Rumn5qQZG2etEEuvOkLR43kujA4=; b=cfZ2cleZTYV/0no3wCHJtZUsFs
-	OoS1yTdrxIR6un4FNO4sgSjYWEIFMKJeUjU/g/vAw68Z91Wu1yY0bHAYuUpOzfsxv9HfzvBMLEsWW
-	coNvYIsqTHkuKdnRzmbTU0EHe3VqHhMnYqYC/NJ4YwEym1jM3ykJJaE1Dd98MLKgnXBOa1Vpo7mbL
-	JUqdjLUG8Pjss0nm56UdbjmEuwallVPx027EGL9U7iPo7z/ExpAqwi66mJ4hN9EK1+MRZOXbKOJ0p
-	Oqlg1iyah0pTZ7/bdbYo3ngVdg68MF4TArTi+DdGxfB+ALm7PAq6fcy5SQ1DzPq7WbiYM9cvbhCdI
-	rAVC5vHA==;
+	bh=MvvxoaWRW8THAyLl8EFxd4fOy7dty3qSZr4hc6BSnTM=; b=szlIKjlSo5CngwjEXynwcojRt0
+	GkWSZ8LTN+M1WEQf6SVXrAoL4IFQsQo2ksr7vQfsWI8C8HtytPtKarBbjZYyibPC/3RXYNWwtU0iW
+	k5kUr9Yuhnbh2rWepnMZ62hV2iyNaMbZhXLOMWSj5tf72KDTdcdEgUCFQN4ccRIXHvHXfDo6Pdoe5
+	xGnKO0FPU6ADot1CvDJssRWi2w3M7e5byRtAo77b5adjclzx1Py9LOmH80lQn9wXwJQT038lvY94W
+	vlmdOzIyPAOZPiHq4uPetfqfNLv2j9+1z7azuwFft3jjxKmN8IvKT94/bj4RNm+2jNULaXKVa69TT
+	fhxHzsgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbMf-0000000EYWx-1I3M;
-	Thu, 10 Dec 2026 10:27:05 +0000
-Received: from atcsqr.andestech.com ([220.128.198.184])
+	id 1xbbzA-0000000EekX-0cme;
+	Thu, 10 Dec 2026 11:06:52 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbMc-0000000EYVn-2Gto
+	id 1xbbz8-0000000EejG-3Jh3
 	for linux-riscv@lists.infradead.org;
-	Thu, 10 Dec 2026 10:27:04 +0000
-Received: from Atcsqr.andestech.com (localhost [127.0.0.2] (may be forged))
-	by Atcsqr.andestech.com with ESMTP id 6BAA2NfB070392
-	for <linux-riscv@lists.infradead.org>; Thu, 10 Dec 2026 18:02:23 +0800 (+08)
-	(envelope-from randolph@andestech.com)
-Received: from mail.andestech.com (atcpcs54.andestech.com [10.0.1.154])
-	by Atcsqr.andestech.com with ESMTPS id 6BAA0flt065771
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 10 Dec 2026 18:00:41 +0800 (+08)
-	(envelope-from randolph@andestech.com)
-Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs54.andestech.com
- (10.0.1.154) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
- 2026 18:00:41 +0800
-Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
- (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 10 Dec
- 2026 18:00:41 +0800
-From: Randolph Lin <randolph@andestech.com>
-To: Conor Dooley <conor@kernel.org>
-CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-        Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-        Geert Uytterhoeven
-	<geert+renesas@glider.be>,
-        Magnus Damm <magnus.damm@gmail.com>,
-        Lad Prabhakar
-	<prabhakar.mahadev-lad.rj@bp.renesas.com>,
-        Randolph Lin
-	<randolph.sklin@gmail.com>,
-        <linux-riscv@lists.infradead.org>, <devicetree@vger.kernel.org>,
-        <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        Mina Hui-Min Chou <minachou@andestech.com>,
-        Randolph Lin <randolph@andestech.com>
-Subject: [PATCH v3 13/16] riscv: errata: andes: allow ERRATA_ANDES_CMO on all Andes SoCs
-Date: Thu, 10 Dec 2026 18:00:05 +0800
-Message-ID: <20261210100008.3628967-14-randolph@andestech.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
-References: <20261210100008.3628967-1-randolph@andestech.com>
+	Thu, 10 Dec 2026 11:06:50 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 873BC40BBB;
+	Thu, 10 Dec 2026 11:06:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5701C1F00936;
+	Thu, 10 Dec 2026 11:06:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796900810;
+	bh=gslX8uo8bmDEVHGJhH797mnlU1SfJPxIJFPw2w3H85c=;
+	h=From:Subject:Date:To:Cc;
+	b=mjlw4ig6ou/8h3S8XFDt+DsM5uHZ6HFCLsxVoZRgkwAuFfadmW5OkABny83+62y0F
+	 7no6KmTR5nxhLTAE3TdkkbG8vTnZJZxQ/Bc9MMwuxB5aa+6ckSMSqHVBusJJ749Rq/
+	 TeklIBba3SJSOTzv9+22t2ii53shZPtN2/wzKrPTpMfPzmTbBRKLpoDQLlKyx8GiLO
+	 qGFtFhyfcqr0bh34a2nPEEpWKQ02i+9JUOqukXEwnitp7taOtyoRaSmw1VIyfpI+5Y
+	 547T/kfaKKQxI49ve6jJRWs6Q+FtFoFowG5CG8ErSVIq5dzfRORYDS8ewe/8SDhJOO
+	 ic+5H4XJdLciQ==
+From: Yixun Lan <dlan@kernel.org>
+Subject: [PATCH v11 0/2] Add UFS Host driver support for SpacemiT K3 SoC
+Date: Thu, 10 Dec 2026 11:06:30 +0000
+Message-Id: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
- ATCPCS34.andestech.com (10.0.1.134)
-X-DKIM-Results: atcpcs54.andestech.com; dkim=none;
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL: Atcsqr.andestech.com 6BAA2NfB070392
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_022702_861325_503B2179 
-X-CRM114-Status: GOOD (  11.91  )
-X-Spam-Score: -1.9 (-)
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23SS27DIBAA0KtEXpdqPphPV71H1QUYSNxWcWQnV
+ qsody9OpNoVLAdmHsPAtZni2MepedldmzHO/dQPxxwgPu2a7uCO+yj6kBcaAlKgoBVgxCeLS5r
+ EdDmdhvEsOuMZTJTYRmpy3WmMqf++o2/vj3i6+I/YnRdoyTj003kYf+6nzrjkPXwNVPFnFCDQK
+ enYeSSTXj/jeIxfz8O4b5YDZtoQVGtxzq6QLbBy5EiiKQheCQOqRnAmgHXyTOS64AtCroTN9RV
+ CZiIXO/LB6sAl0W4IrHbRLrNIbdCYEEiHglAbgrBGZFew1FYr44isLQj9RyDUX0Rnwnu2ADol6
+ 2JBmJXA+kXygERkT62ymkKQBWE3BFXHaTMR8gyiB6sCll0grAYBV/8WLIjO2x59ZIZ/yO12+wX
+ rwTs1IwMAAA==
+X-Change-ID: 20260605-08-k3-ufs-support-c8b308e415e2
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Avri Altman <avri.altman@sandisk.com>, Bart Van Assche <bvanassche@acm.org>, 
+ Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
+ Aurelien Jarno <aurelien@aurel32.net>, 
+ Jennifer Berringer <jberring@redhat.com>, 
+ Trevor Gamblin <tgamblin@baylibre.com>, linux-scsi@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Yixun Lan <dlan@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5258; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=6PpQEBgn/Gk/27YCFXiXdarAzhw36FGrLA9DDOVgrGI=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrGoe7wjUQIGjBHwH6Q2v/cBjofQmUTv7dsYt9B
+ kSBJVQvmlSJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaxqHuxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
+ maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
+ QACgkQMarqR1lNu+29TQ/8DvlbXLAqjzBAQJn9/WPT75IkwWht1T4LypmGf9SuqC4vqbwiaJv8H
+ jnaS6zUOFbnOzdHwYjoOMMRC6BQ2etya3hEmYlm71D9FQL9ICNayrFo6VVx+tXIJUUJxLg62qkF
+ jhsuEZ2b3jIeZp/qJR+iQJY7sYWGt2uuz9FV/31zZR/c/W6ChbEAFIjL43fIIES8SpQZt0HZFzd
+ mWR4FJKA03qOOBuRTIpx8eUlPu3V5Ie2z56HdeKbbC/28VgoGMTqTQbJq9zM6FFxU6hy1RVBNdJ
+ vJmpTq5kDmtnReIVfHymCjwJQkxAY7b4K6LTcqmtOG7CFjveeZ18+A4plfqxVU8xfs7eiTKeoRd
+ OEXJDf4EZh6oO0G7lWQA4jCjj2OPMb5x/0mGxAWtI+oCmUTH26LDw5UlRmKaFM2PtgfCqENw/uL
+ fMWBAAzJ2i0nTaTn5Pzi1TkVFn/G4D7e2bmjc94g3yk+GlchwDRU9mGSUpK2SAuuqgVvOLJD3Js
+ aup6OfBKcaxeiZUGGbsRqf7VEqOc/Oh5u7+umtTc6ERj5kr6HthdMJ61TC3Ogplj56OlevIfpfP
+ UX9KBUfniWRp0c7+8ESM8o2sOm+XsFra+2EpZnbxyJWGfmCxq8yg37a3nK61SFSL8f5uvi1rsml
+ MtRfJqNlyyFTPNzZppASL9XaYt4yA8=
+X-Developer-Key: i=dlan@kernel.org; a=openpgp;
+ fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,57 +113,130 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mina Hui-Min Chou <minachou@andestech.com>
+This series try to add UFS support for SpacemiT K3 SoC, the controller
+components consists of System Bus Interface Unit, UFS Host Controller
+Interface, UFS Transport Protocol Layer, UFS Host Registers, Device
+Management Entity (DME), Transport Layer, Network Layer, Data Link
+Layer, PHY Adapter Layer, and M-PHY Interface. A more detail functional
+block diagram can be found in SpacemiT website, chapter 9.7.3 [1]
 
-ERRATA_ANDES_CMO depends on ARCH_R9A07G043, so it can only be enabled
-for RZ/Five, although other Andes SoCs, such as those using the A27L2,
-need it too.
+The DTS patch has been set in this series [2], Please grab and apply
+if want to test.
 
-Drop the dependency, and select ANDES_LLCACHE and CACHEMAINT_FOR_DMA
-from ERRATA_ANDES_CMO instead of ARCH_R9A07G043, so that the errata
-always comes with its cache driver.
+Enable UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND,
+This allows the device auto-bkops to be always enabled except
+during suspend (both runtime and suspend), with this feature,
+the BKOPS interrupt (log below) isn't reported anymore.
 
-As ERRATA_ANDES_CMO is default y, it is now also enabled in the riscv
-defconfig. It only acts on Andes cores, so other platforms are not
-affected.
+[  806.710763] ufshcd-spacemit c0e00000.ufshc: ufshcd_bkops_exception_event_handler: device raised urgent BKOPS exception for bkops status 1
 
-Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
-Signed-off-by: Randolph Lin <randolph@andestech.com>
+Link: https://spacemit.com/community/document/info?nodepath=hardware/key_stone/k3/k3_docs/k3_usermanual/09_memory_storage.md&lang=en [1]
+Link: https://patch.msgid.link/20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org [2]
+Signed-off-by: Yixun Lan <dlan@kernel.org>
 ---
- arch/riscv/Kconfig.errata   | 4 +++-
- drivers/soc/renesas/Kconfig | 2 --
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Changes in v11:
+- depend RESET_CONTROLLER
+- use warn limited print
+- handle return value of ufshcd_dme_set()
+- drop ufs_spacemit_host which not used
+- make ufs_spacemit_dme_attr_val as vendor specific
+- rework ufs_spacemit_pwr_change_notify() for configuring M-PHY
+- rework ufs_spacemit_check_hibern8(), use jiffies time delay
+- Link to v10: https://patch.msgid.link/20261203-08-k3-ufs-support-v10-0-d7120b1be330@kernel.org
 
-diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
-index 4f77b3c6d7fd..3c43e065aa01 100644
---- a/arch/riscv/Kconfig.errata
-+++ b/arch/riscv/Kconfig.errata
-@@ -12,7 +12,9 @@ config ERRATA_ANDES
- 
- config ERRATA_ANDES_CMO
- 	bool "Apply Andes cache management errata"
--	depends on ERRATA_ANDES && ARCH_R9A07G043
-+	depends on ERRATA_ANDES
-+	select ANDES_LLCACHE
-+	select CACHEMAINT_FOR_DMA
- 	select RISCV_DMA_NONCOHERENT
- 	default y
- 	help
-diff --git a/drivers/soc/renesas/Kconfig b/drivers/soc/renesas/Kconfig
-index 0649bd03bbce..1cdc6347e879 100644
---- a/drivers/soc/renesas/Kconfig
-+++ b/drivers/soc/renesas/Kconfig
-@@ -464,8 +464,6 @@ config ARCH_R9A07G043
- 	depends on !RISCV_ISA_ZICBOM
- 	depends on RISCV_SBI
- 	select ARCH_RZG2L
--	select ANDES_LLCACHE
--	select CACHEMAINT_FOR_DMA
- 	select DMA_GLOBAL_POOL
- 	select ERRATA_ANDES
- 	select ERRATA_ANDES_CMO
--- 
-2.34.1
+Changes in v10:
+- clean up some unncessary documentation comments
+- fix check of ufs_spacemit_uniprov1p6_init()
+- drop header files and macros
+- drop a duplicate tag
+- Link to v9: https://patch.msgid.link/20261128-08-k3-ufs-support-v9-0-d27deb096d1e@kernel.org
+
+Changes in v9:
+- return check of ufs_spacemit_dme_set()
+- drop spacemit_ufs_set_dev_cap()
+- log ->saved_err 
+- sort macro definition
+- Link to v8: https://patch.msgid.link/20261116-08-k3-ufs-support-v8-0-e3b256972dd4@kernel.org
+
+Changes in v8:
+- enable UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND
+- rename to "ref_clk", see explanation in patch
+- add delay between enable clk & deassert reset
+- respect bRefClkGatingWaitTime, add wait delay
+- drop comment of ufs_hba_spacemit_vops, which got CI complaint
+- rebase to v7.4-rc1
+- Link to v7: https://patch.msgid.link/20261002-08-k3-ufs-support-v7-0-bb39007ff9ae@kernel.org
+
+Changes in v7:
+- check err return value of ufs_spacemit_quirk_host_pa_saveconfigtime()
+- Link to v6: https://patch.msgid.link/20260921-08-k3-ufs-support-v6-0-3479768a2299@kernel.org
+
+Changes in v6:
+- drop unused macro and dev_req_params
+- use global PX_xx macros
+- fix axi clock name
+- drop dts patch
+- collect tags
+- Link to v5: https://patch.msgid.link/20260916-08-k3-ufs-support-v5-0-1f5d71f1027d@kernel.org
+
+Changes in v5:
+- adjust clock names
+- add runtime power support
+- collect tags
+- Link to v4: https://patch.msgid.link/20260908-08-k3-ufs-support-v4-0-22aa2bd97d3b@kernel.org
+
+Changes in v4:
+- fix clock and reset settings
+- drop function which retrieve value of tx_lanes
+- propagate return error of ufs_spacemit_dme_set()
+- check return value ufs_spacemit_check_hibern8()
+- drop call to ufshcd_vops_phy_initialization()
+- handle compiling warning if CONFIG_OF not enabled
+ add __maybe_unused to ufs_spacemit_of_match
+- Link to v3: https://patch.msgid.link/20260806-08-k3-ufs-support-v3-0-037fb322acdb@kernel.org
+
+Changes in v3:
+- collect tags
+- fix dt-binding warning reported-by sashiko
+- fix low freq in opp-2 table
+- fix err checking in check_hibern8()
+- propagate err code in link_startup_notify()
+- update documents for event_notify()
+- ufs clock driver is merged into v7.3-rc1, update cover letter
+- Link to v2: https://patch.msgid.link/20260725-08-k3-ufs-support-v2-0-45036a2a2418@kernel.org
+
+Changes in v2:
+- fix missing interrupts property
+- move ufs node to k3-com260.dtsi
+- convert freq-table-hz to operating-points-v2
+- rework reset_control, fix header and drop global variable
+- drop dump_host_regs() debug interface
+- converge and refactor dme_set() operations
+- massive reduce of busy delay() loops
+- drop vendor specific hce_enable_notify(), fallback to default
+- drop unused member from struct ufs_spacemit_host
+- add COMPILE_TEST support to Kconfig
+- comment style fix
+- Link to v1: https://patch.msgid.link/20260702-08-k3-ufs-support-v1-0-1a64a3ab128f@kernel.org
+
+---
+Yixun Lan (2):
+      scsi: ufs: spacemit: dt-bindings: Add UFS controller for K3 SoC
+      scsi: ufs: spacemit: k3: Add UFS Host Controller driver
+
+ .../devicetree/bindings/ufs/spacemit,k3-ufshc.yaml |  56 ++
+ drivers/ufs/host/Kconfig                           |  13 +
+ drivers/ufs/host/Makefile                          |   1 +
+ drivers/ufs/host/ufs-spacemit.c                    | 610 +++++++++++++++++++++
+ drivers/ufs/host/ufs-spacemit.h                    |  52 ++
+ 5 files changed, 732 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260605-08-k3-ufs-support-c8b308e415e2
+
+Best regards,
+--  
+Yixun Lan <dlan@kernel.org>
 
 
 _______________________________________________
