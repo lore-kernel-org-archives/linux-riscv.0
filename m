@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4C2606A31D
-	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 11:29:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48329606A336
+	for <linux-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 11:50:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dzwi9upo;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g/Rj7Dz/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4YQjHxkA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njC9Dk8k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,48 +14,81 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ACd6qUwQABWZlpcObTMFDkcnpjmYK9KzIHuzlBAd5eo=; b=dzwi9upoKvw6Z/rJ6IFpE4Z9yJ
-	nMPg+9s4LesqYyKUhTnesYmiX+vQNnVJcBuZhJHs7xA8D0lCR0BF0LzYuNGUDJuv1ZO4omFa7PSWV
-	IW7bPvCXRTSMHSF8mqjbS79bzBJvX8oYIYEq1ZHuSrP4a4rP9S/M1PQ1DsD0vOYWlLDN7QnqrdM8e
-	zDE+aS0bQ+NnJpxrIieO4iaroyyoG7XMVfk3Bxrs6fzBXJF6Pt0J6sKAjBoXF+vTHCZkvAPdXkZ1x
-	p3rOiikjuIZiHe2n4lzbdHVPwgs2ezy9VRfZ+fjrgWmIR9aSnZs/sWp4fDwt2XiuSxqVyzLZhLWpw
-	b2DTxpEA==;
+	bh=UJGDd5UMHu8Y7N5V7KYNZP1jn09td0EgEAn3cUwSOpI=; b=4YQjHxkACRo7F8OhZgrlmtjF2M
+	5d3G2K0XVfpC/WCz+JrqgJnj6u2TN/Ofnd+WxO4pzfBI/iwK8GgtDDonp7IBLRFDDdpR9xwZuLwQj
+	x3z+6GbM2827shci7Uxumk7CUNXg1WW/8MW0SCtdIa31hgYAfzZPLr5BqgZggdktQUl40gLUP0LgQ
+	CvYjqla10u0hNVBDLGRjVyHMRkoudcYSycPjGhvIh0S8n76UTI5kf9hDPP510XJpTvJZ2K9ucV4VL
+	VVXxALtfiJIh0o9QXEd5tKQwJ4xEe6PRiqFx9vhen9eubqRuyUn7YyI0y3+zzYv63bSfcNNY6PY9S
+	bjVAa2Kw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcKs-0000000Emfs-2qfp;
-	Thu, 10 Dec 2026 11:29:18 +0000
+	id 1xbcf2-0000000EqFs-27AM;
+	Thu, 10 Dec 2026 11:50:08 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcKq-0000000Emfm-3Gbk
-	for linux-riscv@lists.infradead.org;
-	Thu, 10 Dec 2026 11:29:16 +0000
+	id 1xbcf0-0000000EqFB-1wrr;
+	Thu, 10 Dec 2026 11:50:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8540342D67;
-	Thu, 10 Dec 2026 11:29:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4371F0092B;
-	Thu, 10 Dec 2026 11:29:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 08AD5433BB;
+	Thu, 10 Dec 2026 11:50:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB1A1F0092B;
+	Thu, 10 Dec 2026 11:49:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902156;
-	bh=q5k1cZiLeXTJUcPmUa/RmpRnAlV5OaqmcRJgKRlcW4U=;
+	s=k20260515; t=1796903405;
+	bh=u/PsGcH0Cwtkh6H8meWVzV8LNg9gkD/DicRtuG6oLuw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=g/Rj7Dz/ulQGgs0Q3I2aCSci6niosy1AkT6llUsAH8ZUyBWowZdq9iSDZCrm2xaNe
-	 dJQNyG1dFfrTTbo29nibV7Bpgi/NIR4ZwhrUvnnhzDE3wbykX+ZS5ZrMoztPmQSNXR
-	 4BcZLrfZef2rB1lGLRzccRToNacu+opl3xgMmpz17b4BkOCfqczqBGjmUsquiGKhRW
-	 haOMjfvuU2yMOK4OFpRgOkQrT0wePfJe2H8xcooGomFbWdSp1wRViCnlMSGirfXYpH
-	 PeDanglUplKZxn+Kyg86bz5RC0TFMfbtyUOX7Bi1iIOqI3G1jJrACzvvdlaa6/G1l9
-	 GCRhAToKD0wfg==
-Message-ID: <1c4a3331-05f7-4540-8017-d9e57f58c2d4@kernel.org>
-Date: Thu, 10 Dec 2026 12:29:10 +0100
+	b=njC9Dk8k8xW7oWMAB7M5yuyFNUJjcpC4cvmCdK3yqpSlVCdDf1CTkJB4WCcj049Fl
+	 mtPcroXgByeae9/5y6DQ04X+ub0c16qYDN7MJvzcr7xHBvmD6Cowpfk9MohEMfwrB4
+	 orRf01gC66h0lOkKvEzbvx8O2kuLVehXs1jUjW3kK7dKLtrpn34Gu0eoVGov2Tf/qA
+	 R9X9zej21gbV9yFRDEhQ0dQGAcIQbxrNS8JB1ddZ9ucArUYZOYG186eY0hL64OAyJN
+	 F+tzGIKy2tsDVBckEDOxhRpaoCtP/qiAbK5msF+5KMi/UZazrCgTiOcA6GVUqsGrRA
+	 4ubGi81VPxukQ==
+Message-ID: <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
+Date: Thu, 10 Dec 2026 12:49:45 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND] riscv: mm: make pud_leaf() only care about the
- leaf bits
-To: Jingyi Sun <1045704958@qq.com>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+To: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+ Andrey Vagin <avagin@gmail.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+ Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra
+ <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Andy Lutomirski <luto@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Vincenzo Frascino <vincenzo.frascino@arm.com>,
+ Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
+ Jiri Olsa <olsajiri@gmail.com>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin> <axoVBuk0ugHqkcgv@chrisdown.name>
+ <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -102,7 +135,7 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
+In-Reply-To: <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,76 +148,37 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 12:23, Jingyi Sun wrote:
-> Since commit c3cc2a4a3a23 ("riscv: Add support for PUD THP"), riscv can
-> map huge PUDs, e.g. 1G pfnmaps of VFIO BARs. mprotect(PROT_NONE) on such
-> a mapping goes through change_huge_pud(), which writes back
-> pud_modify(pud, PAGE_NONE). PAGE_NONE does not have _PAGE_PRESENT, and
-> pud_leaf() requires pud_present(), so afterwards pud_leaf() and
-> pud_trans_huge() return false for an entry that still maps 1G.
+On 12/10/26 04:06, Borislav Petkov wrote:
+> On Wed, Dec 09, 2026 at 09:57:10PM -0500, Chris Down wrote:
+>> Anyway I think I've found my first kata, and it mostly involves sitting on
+>> my hands for a week and staying away from the send button :-P
 > 
-> Core mm then treats the leaf entry as a pointer to a PMD table:
+> Oh, look, someone is sitting on his hands. How about you do some code review?
 > 
-> - munmap(): zap_pud_range() skips zap_huge_pud(), and
->   pud_none_or_clear_bad() reports "bad pud 00000001000001e2." and clears
->   the entry.
+> Just find a patchset on lkml - there's no shortage of them.
 > 
-> - mprotect() back to PROT_READ|PROT_WRITE: change_pud_range() calls
->   change_pmd_range(), which uses the physical address of the 1G mapping
->   as a PMD table. For a BAR that address is not in the linear map, so
->   the kernel takes a paging fault at 0xff60000380000000 (the linear map
->   alias of the BAR) and oopses:
+> Good code review is the rarest thing to get in the community, the most valued
+> one by maintainers who are drowning in patches and the most unthankful and
+> most important work at the same time.
 > 
->     epc : change_protection+0x498/0xf74
->      ra : change_protection+0x2e4/0xf74
->     [<ffffffff80263f4e>] change_protection+0x498/0xf74
->     [<ffffffff80264c18>] mprotect_fixup+0x1ee/0x32c
->     [<ffffffff80264f96>] __riscv_sys_mprotect+0x240/0x344
+> But maintainers appreciate it a lot and reviewers learn a lot while doing so.
 > 
-> pmd_present() already treats _PAGE_PROT_NONE as present, so PMD-sized
-> mappings are fine. x86 had the same problem with PUDs and fixed it in
-> commit 144bb0aee33a ("mm/x86: make pud_leaf() only care about PSE bit"):
-> PROT_NONE entries must still be reported as leaves. Do the same for
-> riscv and only check _PAGE_LEAF in pud_leaf(). pud_present() is left
-> alone, so pud_access_permitted() and GUP-fast still reject PROT_NONE
-> PUDs.
+> I wonder why no one wants to do it but they all send patches and constantly
+> ping when the handful of drowning maintainers will review theirs.
 > 
-> Reproduced in QEMU (riscv64 virt, Sv57) on v7.3-rc2 and on mainline as
-> of 2026-11-19 (v7.4-rc3+), with an ivshmem-plain device (2G BAR) bound
-> to vfio-pci in no-IOMMU mode. The reproducer mmaps the first 1G of BAR2
-> at a 1G-aligned address and touches it; vfio-pci dynamic debug shows
-> vfio_pci_mmap_huge_fault() with order 18 returning VM_FAULT_NOPAGE.
-> Then:
+> Now imagine if all submitters would review too...
 > 
-> - mprotect(PROT_NONE) + munmap(): "bad pud" in 3/3 runs, 0/3 with this
->   patch;
-> - mprotect(PROT_NONE) + mprotect(PROT_READ|PROT_WRITE) + access: oops in
->   3/3 runs, 0/3 with this patch (the data is read back and written
->   normally);
-> - mprotect(PROT_READ) + munmap(): no "bad pud" (control).
+> One can dream...
 > 
-> x86_64 with the same reproducer shows neither problem.
-> 
-> The issue was found with a research static analyzer for
-> cross-architecture inconsistencies and confirmed with the QEMU
-> reproducer described above.
-> 
-> Fixes: c3cc2a4a3a23 ("riscv: Add support for PUD THP")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
-> ---
-> Resending after two weeks with no feedback; no changes from the original
-> posting, and pud_leaf() in arch/riscv/include/asm/pgtable-64.h is still
-> unchanged on v7.4-rc6 / riscv fixes / linux-next.
 
-I'm afraid risc-v maintainers are not responsive these days.
+Amen
 
 -- 
 Cheers,
