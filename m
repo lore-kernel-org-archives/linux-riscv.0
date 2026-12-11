@@ -2,63 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA878606A32F
-	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 00:57:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0199606A31A
+	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 01:10:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V2V8/Yor;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OOUIJti6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1kLOvnlM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=diaOhQJF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:Message-ID:
-	In-Reply-To:Subject:cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Date:
+	Message-Id:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=//WfG3A1Up7xv/A/sG9EjjQkXtIc8xhF40wAVTHYMWc=; b=V2V8/Yorj/lVEW/w9/Ad4oXuii
-	DkclSg3CRIS8emnkzHvth6GsBen8KARI7p4LN1Kp8jnZXfI2VrO2wuCecEAcDA8SFWf+CTIk414vP
-	Vtv0IhtXIlKbkpwtITpyNrU1tjnNApxVnddJhoNdeZjsA/oyqlGh3I6HnIibL23elRhUzEUCIluPo
-	FKn34JmCBeH+b2Spub/+uY5k5kZMxqIiuWOJe+r6Y2iBKJqpCp4BoQ+IW/ZixyBMftS/Jysr93few
-	JiMP/8OwDAMrNcUUgb14z0pmj6Pwo5Cl6pqmv95yqFEV3M7i25+S4xZfxTeb1FpQyeHX68RkmXVHv
-	5pWWm9MQ==;
+	bh=NWgiacd9jJRGDyB8Rhzs+mDlHlXzvqn91pbuYX30I4A=; b=1kLOvnlMYAkT81Vm0kLOLKfUjp
+	qTlqg1C1XvCcDRXAnd8W3ze/RU/Uwf+hTvJSZP7HTd8kJyQ85AMoHfI1tNMOQ5MB6D+vo0m6CiXFp
+	YZooJb3FTIUrR5CVz5dlKgsxZwfCLH3yQyzxRZDp0x4TTfK6a6uUp2gAEg+MaHeG4a2sOJuQ8bpuB
+	QOidUvTOo3DrOkHZoR2n43lw1RexOr8lVLoURvHONNaYmKa+iTN/h37a1Hvd+okqamXuvtEZECGva
+	gZGqpUPZtSdq2ZtO7oic75ilI+VPqgeaC0YNo4H22e+tXblwGSrt5S3Mm/Wbvo7EoRidQHFSwQd/a
+	daAfnH4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbowN-0000000Gx3j-15SO;
-	Fri, 11 Dec 2026 00:56:51 +0000
+	id 1xbp9F-0000000Gyog-0Qgp;
+	Fri, 11 Dec 2026 01:10:09 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbowM-0000000Gx3P-0TRE
+	id 1xbp9D-0000000GyoZ-3Q9m
 	for linux-riscv@lists.infradead.org;
-	Fri, 11 Dec 2026 00:56:50 +0000
+	Fri, 11 Dec 2026 01:10:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3BCF96188B;
-	Fri, 11 Dec 2026 00:56:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B8711F00A14;
-	Fri, 11 Dec 2026 00:56:48 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EC0FD62285;
+	Fri, 11 Dec 2026 01:10:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F6171F0092B;
+	Fri, 11 Dec 2026 01:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796950608;
-	bh=+bHaxLtTnyRpaYWUmKTzMi7R74CIM4YtG1XoUbn2CT0=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=OOUIJti64NlZUjWCPkyOjLkGLtvcNXiAJHWjFAHreXmL2Xn5cy+qDrATaDWgbDjQj
-	 z6R0JhiMzYSVBEuIJWjC3c2aB+GGFG4PKYKWspHF46G/LJDCXtbyyKnElxIUQpkKzu
-	 efB8ynmAnjl674U8NkfK7oDeHfD1Spkzuxq2TaauYvCmZlqWhUUvfoS8oYLS1ad6xA
-	 WfK5U0l3nWHheJPZSfRpYJL4PQLD+ki6Z1irzhI13EzJ/ardRk63HGrl5hEVLvnwn+
-	 96ZFQ9UK3XmcixHDTTLymgYgInKkTXWxdx9MneBVyJLLfdPtuYu+fNw02C8rIWvuLG
-	 RitU78LCx729A==
-Date: Thu, 10 Dec 2026 17:56:47 -0700 (MST)
-From: Paul Walmsley <pjw@kernel.org>
-To: Pengpeng Hou <pengpeng@iscas.ac.cn>
-cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
-    Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-    Alexandre Ghiti <alex@ghiti.fr>, Paul Walmsley <pjw@kernel.org>, 
-    Samuel Holland <samuel.holland@sifive.com>, 
-    linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] cache: sifive_ccache: create debugfs after driver
- registration
-In-Reply-To: <20261203034051.61193-1-pengpeng@iscas.ac.cn>
-Message-ID: <a7bf96f9-5314-e73f-df0f-290a8e5badc8@kernel.org>
-References: <20261203034051.61193-1-pengpeng@iscas.ac.cn>
+	s=k20260515; t=1796951406;
+	bh=XnBhp3Wk8zVa6UsS7OEExQEJ1ssCTx+8oJD+LhdRYts=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=diaOhQJFeWYQ3vZZCMSsWOI14d4sQf2YhXfncLrZkiW1OOwkahAhJ0hFBKmZ/+z/Z
+	 zVQyfCe3iUQJg7yG3bkHVFwRdaSUVHvvoUIOJ6CF54ciGxyzrKrn6SL61RmqIIYiIQ
+	 wZXLNoy9uSZQlyKIcI3e+/sjwGhjzkkjB6MyjNyPjubIMWvkpGMbGXJPHt/LZ6EtrW
+	 Obxu+h/XIURy1mk+kgToPVAe4q5C1ZpvCLXuYALgVK/GhgmJQ1VfejHEsO0FH/7SBu
+	 HoyQ7P+eOE8wb1lrnOTEex+pkb6yuTKWCRW1T0PYxBxwpmujjO23+j7dU9JqXgl804
+	 wcf+/WKEiynag==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96AEE3804CB8;
+	Fri, 11 Dec 2026 01:10:06 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Subject: Re: [PATCH v2] cache: sifive_ccache: skip disabled device tree nodes
+From: patchwork-bot+linux-riscv@kernel.org
+Message-Id: <179695140515.3979165.3316284054689516803.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 01:10:05 +0000
+References: <20261117142317.1679285-2-thnkslprpt@gmail.com>
+In-Reply-To: <20261117142317.1679285-2-thnkslprpt@gmail.com>
+To: Avi Weiss <thnkslprpt@gmail.com>
+Cc: linux-riscv@lists.infradead.org, conor@kernel.org, jic23@kernel.org,
+ pjw@kernel.org, samuel.holland@sifive.com, linux-kernel@vger.kernel.org
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,26 +72,38 @@ Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026, Pengpeng Hou wrote:
+Hello:
 
-> sifive_ccache_init() creates the debugfs injection file before
-> registering the driver. If registration fails, the error path unmaps the
-> controller but leaves the file behind. Create the file only after
-> registration succeeds. This avoids adding a conditional remove path;
-> the existing guard on setup is unchanged.
+This patch was applied to riscv/linux.git (for-next)
+by Paul Walmsley <pjw@kernel.org>:
+
+On Tue, 17 Nov 2026 16:23:17 +0200 you wrote:
+> sifive_ccache_init() uses of_find_matching_node_and_match(), which may
+> return a device tree node marked disabled. The driver can then map and
+> access registers of a cache controller that the device tree marks
+> unavailable.
 > 
-> Fixes: c90847bcbfb6 ("cache: sifive_ccache: Partially convert to a platform driver")
-> Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+> Check the selected node's availability before accessing its registers.
+> Return -ENODEV for a disabled node, releasing the reference through the
+> existing error path.
+> 
+> [...]
 
-Thanks, queued for v7.5.
+Here is the summary with links:
+  - [v2] cache: sifive_ccache: skip disabled device tree nodes
+    https://git.kernel.org/riscv/c/e0d7b913e59b
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
-- Paul
 
 _______________________________________________
 linux-riscv mailing list
