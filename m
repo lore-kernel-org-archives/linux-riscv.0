@@ -2,120 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F43606A31A
-	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 04:18:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52F7606A330
+	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 06:09:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kDd3cCJg;
-	dkim=fail reason="signature verification failed" (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=amiNVFrc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1Y+GQQlh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
+	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RVGZqh7p3Zqthvm7jHEuVed1FsE6tav6keLQjV9jXcE=; b=kDd3cCJgNDElVZYQuR+GxnVPjh
-	5ErxPn2NGXRbbGKuXEKMtA5jQt5NvX8qwoAOshMRQlEQK4oTRdyukm7T8bD3+BIvxpOhiU6mshIIZ
-	3g5hZc5zmCQA8g8Hadgt6ad2hDVHUv5hu6a6XJoe6f/YzV1nvhBs7xWL+HUf+o5CmVNlA3Z3Umxe+
-	g4emv9e7f6YVduwKNNYvqbKAiI7G9PSJXWkPHqMEljDbeFE3crmUPst1CexNujXoN6oOK5jzGXGqX
-	D75cyJrgBxrKi9r1gWO7oRweig14Ua7Jkov9N5PJSAbj/TtkZJ0wYwFxGMiopz286BAkkxQaHVnQT
-	V02yosIA==;
+	bh=JnuV4VI7/tNQWNXM+aQNhZAltXJXVUoyPgqnQFNysd4=; b=1Y+GQQlhVWvmqlV9XzluZPb9RQ
+	BTByzYpbe8dVgPSSRVdsGyRiASqagH8idMDGckwyXHwRFRLbo+spiLIHRzjTUMVMgvcF6c6hU1z4A
+	YFyaDKl+BVW95azTUCZj/y2ilK/bUxt3/snfKYnoNgFbPnGuOjRnb/Kjxbfk4RO7CrQpvMBrj04LU
+	yIzMT13DT9s5c6CY4zfqMKbZ2L3jmemlIukxqF6Fho2fqgAKpfZWcsRL81VlkrKdetHUIBnCzDfwL
+	YzLTRSSL/N2V4dE80dau9ZtKxPquboYgejUb4V3u9j2dQtGMeMuotvnmzO0O+Fo6kM072zCdevR/D
+	x08uW+ng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbs5K-0000000HFWE-2guI;
-	Fri, 11 Dec 2026 04:18:18 +0000
-Received: from mail.alien8.de ([2a01:4f9:3051:3f93::2])
+	id 1xbtop-0000000HNRz-4B5Z;
+	Fri, 11 Dec 2026 06:09:24 +0000
+Received: from mail-bjschn02on2122.outbound.protection.partner.outlook.cn ([139.219.17.122] helo=CHN02-BJS-obe.outbound.protection.partner.outlook.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbs5G-0000000HFVI-3SCT;
-	Fri, 11 Dec 2026 04:18:16 +0000
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id E877640E0232;
-	Fri, 11 Dec 2026 04:18:07 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id jH-p6NjME3n5; Fri, 11 Dec 2026 04:18:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796962684; bh=duIPwc5EpkkHpss7Cwzm0fEH3lKsD7Gp31weqOw3X7Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=amiNVFrcU4vOHNyuKyHDf7CJ4ZlLNYrhSQ56nVdn1JBdIqqNrkMUe2HqfnAGhPtL8
-	 OGRq0DEOtmpKPnH5MSnwS2jtbkNxNGKwynuqIw/Bi+gQ0H161yZcUeiHKQwzkytKrU
-	 EPS5LAhLglN+2fKhgIu24OdsGE7ezdgLZDYZ02jkXVw0AVCrEHTFN2IbdKjzcAkUga
-	 W8kF2TBAQxo5U4WrnQS3AR42+xJV8dl+q/TTj/RUVGIaBUq7zzm5NOQjamuaJKPgCP
-	 jcgqBdiS8eCxRbjq58uSLVLK16Ckcb40wW/2jUXn/lZFDhiGOYM6jOPyCcYlle+MwX
-	 4hlShW4LTdS9IHWIZpqF7OMzHkE20JFdtZd3A7goI+xiiA20A6Zhdjtrkk4p5ru1gg
-	 1qqmbBdLVbJhh0Xzfyke0PZXk+MgIc+U7hPB4QMwxL1o9sLcKMfrQVIMfw985gUL6l
-	 FKS7h9HJ95g1JIrCTkrlRm+U+vv3qSKpWJUabquVS+09F03G55beR34FIBgZPnQ30b
-	 BOPynvoBcUZVCh0cqnmTTDeo/mOqUaq9qsyt3IJsursbOi/mw50lPkwDYooXrk001v
-	 B3lfyC6upxfeE7Sn125EmAkG7rhhKR2u6+WK8iebbuO9RssDxLk4HnJyUuHTSYJB9D
-	 cisZDjkqn/4y2YRpsyWzWgSA=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5BDF640E0219;
-	Fri, 11 Dec 2026 04:17:02 +0000 (UTC)
-Date: Thu, 10 Dec 2026 20:16:59 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
+	id 1xbtom-0000000HNR1-3UbN
+	for linux-riscv@lists.infradead.org;
+	Fri, 11 Dec 2026 06:09:23 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=V7FKR7Xx8V12X0PXea0d0mKDRN4zG1JjpPnKobNZ3y9CNcNEu+pxrBLJUQogxye5fzz8HEQLX0fLnDdj9M5u7fj2F2nhnuCDADvnhsy2YQVGvr1lCVRQd8IkWRkoS4OZJFUFS6RSa7qNApv9HcvmQ5VnIOxUODwW/Rf8tjObUD5cF+t41w1YdwxK482YgoJ1WZJjHib9HizmKG8d6C8qcmlG0dPnBvTpn7/QUmuN/+S7wWCzxfI9n2E6urn9QYwRZ3QA5oBMlYYnoffpKLdb6aHz4/He4tPMPkCsZclR+O4Vmn3uJtoRLWhZIH0CVTzuIGa/fmDYLRN5JOQx6Cayeg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oeGQlkfhJvF/eAjtLxdWAREU1q6fZSdPNDde0dOLvzk=;
+ b=CENEfpPLsj36GILsNXtW4omom++7uibHZEDzOqNkgloPI8cVaHrfL5w9GzhgC1Dz3WTHY6Q7AwSr/povS6CqMwq00jprSeeH5pM0cmVOIsPace6lBiZsolGRN+9WMZfWGA80W29U+ZRunRg5Mtsi2XhsKwvpBs+4taQ65BUhlTcAzZhGsCR8AK0ujJta1qEyO4gPbFheLEOxetrJCE4TtM51s8bryy5R8mAv7yTqYUQhpgFqaIjAAwyaMdK2zXL9VwR0FZneUtMPxys1jIPOOP+PTHJdtJUBl93apIKsbmkuAWU/e4U4f3Un8/omGX7aXtp6nw4okNrFDXuX2T7zDA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c510:7::10) by NT0PR01MB1216.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c510:11::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 06:08:52 +0000
+Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
+ ([fe80::be4a:d29e:5188:b37e]) by
+ NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn ([fe80::be4a:d29e:5188:b37e%6])
+ with mapi id 15.21.0688.013; Fri, 11 Dec 2026 06:08:52 +0000
+From: Hal Feng <hal.feng@starfivetech.com>
+To: Owen O'Hehir <oo.hehir@gmail.com>, Alexandre Belloni
+	<alexandre.belloni@bootlin.com>, "linux-rtc@vger.kernel.org"
+	<linux-rtc@vger.kernel.org>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Emil Renner Berthing <kernel@esmil.dk>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
+ Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Philipp Zabel
+	<p.zabel@pengutronix.de>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-riscv@lists.infradead.org"
+	<linux-riscv@lists.infradead.org>, Conor Dooley <conor@kernel.org>,
+	=?iso-8859-1?Q?Uwe_Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>, E Shattow
+	<e@freeshell.de>
+Subject: RE: [PATCH v3 2/4] rtc: Add StarFive JH7110 RTC driver
+Thread-Topic: [PATCH v3 2/4] rtc: Add StarFive JH7110 RTC driver
+Thread-Index: AQHdcGFR1Exio6BXykW59hvmSCMbc7dXVMtw
+Date: Fri, 11 Dec 2026 06:08:51 +0000
+Message-ID: <NT0PR01MB1102B753CC836A14B4D8E834E6532@NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn>
+References: <20261109154501.63762-1-oo.hehir@gmail.com>
+ <20261109154501.63762-3-oo.hehir@gmail.com>
+In-Reply-To: <20261109154501.63762-3-oo.hehir@gmail.com>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: NT0PR01MB1102:EE_|NT0PR01MB1216:EE_
+x-ms-office365-filtering-correlation-id: 109443f0-03b8-4e12-2764-08df574d3ad8
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|38070700021|261022113327099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|261102123227099003|261021121427099003|261021135927099003|10067099003|261028144727099003|261026121527099003|56012099006|4143699003|6133799003;
+x-microsoft-antispam-message-info: 8Wcu9LEanEz8YDUYMEH/nJjzwHcqJn4uoLMLPVklfr2BZecz7MTIZrzktpOpMicE7ySCBkA3GwEpQAE6w3I2LnlxJ8Wqi2JSwzkftOsvCl+8zI7iBbnevLEtCBOkLbEt2hO8/CVrAiYUdDCyT0jiTPxe0lXuj8G2s6QFaUKlmQ0zucOIX503boaYKJKPR8ZEThO7dCLWxRZB4T5l67ZOR1LoNAnx60+j38WL5hB7hZSpg7REHi1Yu1iLh9A/R1uEFLVqT/CAvjStn0bPDIc23x0dOOuBDvSEUa7OnxQJNueMYrsVlFORcVt0H29dfp+SZutT5RBjcYWbKk3Zy1oJ/KdmOAfy6ZRvSMLn3rGADdYD3H1g14bgte3z2xa2f/B/mLLibPZQPOEQfklZ4geUb4qzVJyw+25x6NfyPrMAr8acueZT/WP5LGpdarqnU0LUVkO/KlxY9ffVEzypnsjh/MtnYAJDfLUk4Yj2wSBmpvFpNAP5YMIbolB2InsO/8qg+pYllTzrGj4R9xvgFfHZMnLX0puhS2VDsWOqP1L35Dsvqun+CCCPkWVQLjcX/ud/
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(38070700021)(261022113327099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(261102123227099003)(261021121427099003)(261021135927099003)(10067099003)(261028144727099003)(261026121527099003)(56012099006)(4143699003)(6133799003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?s5eSHfrF37CzQhAwGnKeaT/gOrcRpHMV2Ay2Erb83zmuJLrHUuGpvZgIUC?=
+ =?iso-8859-1?Q?mwQDqLEIlA70cw9kvyPM+KRomeQWxzQrmnUFDwjCGj+uOvitSh+h0FjMWj?=
+ =?iso-8859-1?Q?q5BvJpzvOTK89VOvKiFkZSuHTHfvL5ry9wk/QJL0NDzgUCKs7oqT7m2hW0?=
+ =?iso-8859-1?Q?z8ua4H6bxqbG8gdW5q0rApsXG7euWnJzGJT/VTiE5UOLQ4l+cMq92EVqJA?=
+ =?iso-8859-1?Q?0c91qXGB31PV85vOAJsJfq9bzZ0Myeu9isa85WfRBPS/ghpSC+FOKFGl8d?=
+ =?iso-8859-1?Q?k5DUMC+z34dCU2AHm3ZdiKw52RCjstbso8N36l32kXcS91Qq9V/5V9hRfb?=
+ =?iso-8859-1?Q?eivww9ZjnPRUFocdQ7grBInGEWLRtbF79aHNp2vy9nHUQbN6siKgfkPT6H?=
+ =?iso-8859-1?Q?sdqKAbymffFQgkrxCVqbAmSFA2YAWzBw4d0eluPhP3OHy7jGLrNPsUBN+S?=
+ =?iso-8859-1?Q?HdQb2EQwD4MrG6BXPct2SctrEyHud9D7VpwR2Rw8WmgNtYmkxraosj529Q?=
+ =?iso-8859-1?Q?WUOMJi7IeGaBSEy9FBK/Sq29st+qUDAiSnxGYCZFFNAAzNq0pCFIAXNsSQ?=
+ =?iso-8859-1?Q?09Of673GTeQse9td9BQvuOg2lCidcVqk9NJOwMgaHPn6P4Do/VJ3AD3X7P?=
+ =?iso-8859-1?Q?W8+Nxdy+ERp3WpWbgwvxuXsGtUQEdHEGgW5ZvPlOQUeHlZ3//TZHkXcWbV?=
+ =?iso-8859-1?Q?P9B+be7on3M2UlirOCmy/qSHwbx1l04oXyqDxUb+xidOzdQ0gi1uIeZtfb?=
+ =?iso-8859-1?Q?pCLArikmFzyD/TMgP322mm9W8gBdXA2Xzopd+zysDoNT770XS0nCUsocYl?=
+ =?iso-8859-1?Q?O0n8T32MvApaFqX0IshXyUEU8+fruYQt/47N97jXp0ap/bbfa1YHPF8hpE?=
+ =?iso-8859-1?Q?DYvwy8WRXMFK5YdTCDATsr+n1TMbmOLQGEnhkrUtkXT/jt3D1+K7gfD6lo?=
+ =?iso-8859-1?Q?srERBmlKq31Y6GhdtP3SBolvIBd89rj/LNPRtZXEWhNfZLUVUJn+AJAxQk?=
+ =?iso-8859-1?Q?MkzhBmSz83zsOOVEMyT63RK4UabvVsKQx4K5q6MztTpwg1nT4WZumi8kJT?=
+ =?iso-8859-1?Q?C7sI2C9bEYs9nsBWdJkAtrzkAaSwyQ5JbcvaV+z7fvQe5ZN664IOrMkHU4?=
+ =?iso-8859-1?Q?9kxp3tbtTEsXyT3ea+MZ3zKIqOPdTlZgSsGTDaKpJx+f6ib5R5s5ATRK1Z?=
+ =?iso-8859-1?Q?6PkSIx2N/vmcLBldFrXYAhS3+Bxm6UddfWb1gk7vEdOaLIo1+ZYQNFsyFY?=
+ =?iso-8859-1?Q?OVGl8HENkkH1Potn4JeUZHSjzBh5m6ithjd+OgPrlC/p4kXTRqy/fEh5jX?=
+ =?iso-8859-1?Q?42T40EJ4WePTsVqsfNIFm43SbkZSrD5rMNKUeFFnb9wHMUjjKidJucSM8c?=
+ =?iso-8859-1?Q?GeUYFcVdP1j15i91WYFbMJeAOnOpGE0BRPOx+pbuPD2OQpEZl8sHsAbndx?=
+ =?iso-8859-1?Q?7YgumCRYxgt9NciWxdfcsHloHheAhGrTpXk2Z/U2Ym0Nzf/dcZG4KJgwJy?=
+ =?iso-8859-1?Q?/KHFhgM6ZNSp39vgZI0gfHy7wAhgryep41TqDQkW8m6VyOGFGV2QEGY4MS?=
+ =?iso-8859-1?Q?eRcRpdXEqZ8aqaDcRQO0qNzQMEqztZZ0n/37AlGG8AiMnumMhNikLPUPai?=
+ =?iso-8859-1?Q?hYTjeW+8TEQUlvBaGvOj3H5/n0H0E41jns5mCh5dg5FCueysNa3Wf0nRi/?=
+ =?iso-8859-1?Q?aLHm4476UpVM674ZRKh9a2TFkhbhG71kSRyNR9nui3AFlphw4T5W+Am+2K?=
+ =?iso-8859-1?Q?UhUEwbdbY+T4S3ijTZ/BzEGK2OcUnGiFwxJnE1bCkXbx2YFZCqjarpKgsP?=
+ =?iso-8859-1?Q?3mj8lCTWEQ=3D=3D?=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: 109443f0-03b8-4e12-2764-08df574d3ad8
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 06:08:52.0293
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: bOBT0qA6TRqzrOdfC4h9hNS6Ejl0l/ewg1EliCdm6Job7fxIYDR9AXC51aDyIWK4gjmosmTT+XaVhuJuvAwD9iAhe7VOE9bUW4uSGrmNZQc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: NT0PR01MB1216
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_201815_033649_6204949E 
-X-CRM114-Status: GOOD (  30.29  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_220921_063860_3B73FEF0 
+X-CRM114-Status: GOOD (  28.47  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,81 +143,432 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> Yep. But it does help in the review workload for me. When I see sashiko
-> responses to new patches, I'll read them before reading the patch to make
-> sure that sashiko's reviews are not bogus, and let the author know if they
-> are. But if sashiko's reviews are fine, I just wait for another version
-> before even looking at the patches. I'll read the change log to see if the
-> work is useful or not, so the author doesn't do too much work fixing
-> sashiko issues when I'll nak it anyway ;-)
+> On 26.11.09 23:45, Owen O'Hehir wrote:
+> [PATCH v3 2/4] rtc: Add StarFive JH7110 RTC driver
+> 
+> From: "ziv.xu" <ziv.xu@starfivetech.com>
 
-Yap, same here. I do like Sashiko's reviews, even if they're wrong. Because
-people need to explain why they're wrong. Either way, it asks good questions
-which hopefully makes the author reflect on their code.
+Change the commit author to yourself.
 
-We have an internal Sashiko instance which lets people talk to it and do
-a back'n'forth with it until the patches are ready for human review. I'd like
-to have that for LKML too so that we don't need to pay attention to early
-submissions, where the silly stuff still needs cleaning up.
+> 
+> Add a driver for the RTC in the always-on domain of the StarFive JH7110 SoC.
+> It supports time, alarm with wakeup, and the frequency offset.
+> 
+> Signed-off-by: ziv.xu <ziv.xu@starfivetech.com>
+> Signed-off-by: Hal Feng <hal.feng@starfivetech.com>
+> [Owen: rework of the StarFive vendor driver for mainline: drop hardware
+> calibration & the default time set in probe, use the generic wake IRQ
+> helpers, wait for the update bit in set_time, re-read a time that rolls  over
+> during the read, round the offset to the nearest step & follow the  sysfs
+> offset sign, enable the 32k counter clock]
+> Co-developed-by: Owen O'Hehir <oo.hehir@gmail.com>
+> Signed-off-by: Owen O'Hehir <oo.hehir@gmail.com>
+> ---
+>  drivers/rtc/Kconfig      |  11 ++
+>  drivers/rtc/Makefile     |   1 +
+>  drivers/rtc/rtc-jh7110.c | 324
+> +++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 336 insertions(+)
+>  create mode 100644 drivers/rtc/rtc-jh7110.c
+> 
+> diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig index
+> 73ec9230e..332f2e022 100644
+> --- a/drivers/rtc/Kconfig
+> +++ b/drivers/rtc/Kconfig
+> @@ -1807,6 +1807,17 @@ config RTC_DRV_MPC5121
+>  	  This driver can also be built as a module. If so, the module
+>  	  will be called rtc-mpc5121.
+> 
+> +config RTC_DRV_JH7110
+> +	tristate "StarFive JH7110 RTC"
+> +	depends on ARCH_STARFIVE || COMPILE_TEST
+> +	help
+> +	  If you say yes here you get support for the RTC in the always-on
+> +	  domain of StarFive JH7110 SoCs, with alarm and frequency offset
+> +	  support.
+> +
+> +	  This driver can also be built as a module. If so, the module
+> +	  will be called rtc-jh7110.
+> +
+>  config RTC_DRV_JZ4740
+>  	tristate "Ingenic JZ4740 SoC"
+>  	depends on MIPS || COMPILE_TEST
+> diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile index
+> 46f1a0fc2..a5cddb8d8 100644
+> --- a/drivers/rtc/Makefile
+> +++ b/drivers/rtc/Makefile
+> @@ -82,6 +82,7 @@ obj-$(CONFIG_RTC_DRV_IMX_BBM_SCMI)	+=
+> rtc-imx-sm-bbm.o
+>  obj-$(CONFIG_RTC_DRV_ISL12022)	+= rtc-isl12022.o
+>  obj-$(CONFIG_RTC_DRV_ISL12026)	+= rtc-isl12026.o
+>  obj-$(CONFIG_RTC_DRV_ISL1208)	+= rtc-isl1208.o
+> +obj-$(CONFIG_RTC_DRV_JH7110)	+= rtc-jh7110.o
+>  obj-$(CONFIG_RTC_DRV_JZ4740)	+= rtc-jz4740.o
+>  obj-$(CONFIG_RTC_DRV_LOONGSON)	+= rtc-loongson.o
+>  obj-$(CONFIG_RTC_DRV_LP8788)	+= rtc-lp8788.o
+> diff --git a/drivers/rtc/rtc-jh7110.c b/drivers/rtc/rtc-jh7110.c new file mode
+> 100644 index 000000000..2dc9f64b1
+> --- /dev/null
+> +++ b/drivers/rtc/rtc-jh7110.c
+> @@ -0,0 +1,324 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * RTC driver for the StarFive JH7110 SoC
+> + *
+> + * Copyright (C) 2021 StarFive Technology Co., Ltd.
+> + * Copyright (C) 2026 Owen O'Hehir <oo.hehir@gmail.com>  */
+> +
+> +#include <linux/bcd.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/clk.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/io.h>
+> +#include <linux/iopoll.h>
+> +#include <linux/math64.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm_wakeirq.h>
+> +#include <linux/reset.h>
+> +#include <linux/rtc.h>
+> +
+> +#define JH7110_RTC_CFG			0x00
+> +#define JH7110_RTC_CFG_ENABLE		BIT(0)
+> +#define JH7110_RTC_CFG_CAL_SEL_HW	BIT(2)
+> +#define JH7110_RTC_CFG_HOUR_24H		BIT(3)
+> +#define JH7110_RTC_SW_CAL_VALUE		0x04
+> +#define JH7110_RTC_IRQ_EN		0x10
+> +#define JH7110_RTC_IRQ_EVENT		0x14
+> +#define JH7110_RTC_IRQ_ALARM		BIT(4)
+> +#define JH7110_RTC_IRQ_ALL		GENMASK(4, 0)
+> +#define JH7110_RTC_EVENT_UPDATE		BIT(31)
+> +#define JH7110_RTC_CAL_VALUE		0x24
+> +#define JH7110_RTC_CFG_TIME		0x28
+> +#define JH7110_RTC_CFG_DATE		0x2c
+> +#define JH7110_RTC_ACT_TIME		0x34
+> +#define JH7110_RTC_ACT_DATE		0x38
+> +#define JH7110_RTC_TIME			0x3c
+> +#define JH7110_RTC_DATE			0x40
+> +
+> +#define JH7110_RTC_TIME_SEC		GENMASK(6, 0)
+> +#define JH7110_RTC_TIME_MIN		GENMASK(13, 7)
+> +#define JH7110_RTC_TIME_HOUR		GENMASK(20, 14)
+> +#define JH7110_RTC_DATE_DAY		GENMASK(5, 0)
+> +#define JH7110_RTC_DATE_MON		GENMASK(10, 6)
+> +#define JH7110_RTC_DATE_YEAR		GENMASK(18, 11)
+> +
+> +#define JH7110_RTC_CAL_MASK		GENMASK(15, 0)
+> +#define JH7110_RTC_TICKS_PER_SEC	32768
+> +
+> +#define JH7110_RTC_SYNC_TIMEOUT_US	1000
+> +
+> +struct jh7110_rtc {
+> +	struct rtc_device *rtc;
+> +	void __iomem *base;
+> +};
+> +
+> +static void jh7110_rtc_reg2tm(struct rtc_time *tm, u32 time, u32 date)
+> +{
+> +	tm->tm_sec = bcd2bin(FIELD_GET(JH7110_RTC_TIME_SEC, time));
+> +	tm->tm_min = bcd2bin(FIELD_GET(JH7110_RTC_TIME_MIN, time));
+> +	tm->tm_hour = bcd2bin(FIELD_GET(JH7110_RTC_TIME_HOUR, time));
+> +	tm->tm_mday = bcd2bin(FIELD_GET(JH7110_RTC_DATE_DAY, date));
+> +	tm->tm_mon = bcd2bin(FIELD_GET(JH7110_RTC_DATE_MON, date)) - 1;
+> +	tm->tm_year = bcd2bin(FIELD_GET(JH7110_RTC_DATE_YEAR, date)) +
+> 100; }
+> +
+> +static u32 jh7110_rtc_tm2time(struct rtc_time *tm) {
+> +	return FIELD_PREP(JH7110_RTC_TIME_SEC, bin2bcd(tm->tm_sec)) |
+> +	       FIELD_PREP(JH7110_RTC_TIME_MIN, bin2bcd(tm->tm_min)) |
+> +	       FIELD_PREP(JH7110_RTC_TIME_HOUR,
+> bin2bcd(tm->tm_hour)); }
+> +
+> +static u32 jh7110_rtc_tm2date(struct rtc_time *tm) {
+> +	return FIELD_PREP(JH7110_RTC_DATE_DAY, bin2bcd(tm->tm_mday)) |
+> +	       FIELD_PREP(JH7110_RTC_DATE_MON, bin2bcd(tm->tm_mon +
+> 1)) |
+> +	       FIELD_PREP(JH7110_RTC_DATE_YEAR, bin2bcd(tm->tm_year -
+> 100)); }
+> +
+> +static int jh7110_rtc_read_time(struct device *dev, struct rtc_time
+> +*tm) {
+> +	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
+> +	u32 time, date;
+> +
+> +	/*
+> +	 * re-read if the time rolled over between reading TIME & DATE, since
+> +	 * that rollover can also change the date.
+> +	 */
+> +	do {
+> +		time = readl(jrtc->base + JH7110_RTC_TIME);
+> +		date = readl(jrtc->base + JH7110_RTC_DATE);
+> +	} while (time != readl(jrtc->base + JH7110_RTC_TIME));
+> +
+> +	jh7110_rtc_reg2tm(tm, time, date);
+> +
+> +	return 0;
+> +}
+> +
+> +static int jh7110_rtc_set_time(struct device *dev, struct rtc_time *tm)
+> +{
+> +	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
+> +	u32 val;
+> +
+> +	writel(jh7110_rtc_tm2time(tm), jrtc->base + JH7110_RTC_CFG_TIME);
+> +	writel(jh7110_rtc_tm2date(tm), jrtc->base + JH7110_RTC_CFG_DATE);
+> +
+> +	/*
+> +	 * The counter loads CFG_TIME & CFG_DATE on this pulse; the bit
+> appears
+> +	 * to read back as 1 until the load is done.
+> +	 */
+> +	writel(JH7110_RTC_EVENT_UPDATE, jrtc->base +
+> JH7110_RTC_IRQ_EVENT);
+> +
+> +	return readl_poll_timeout(jrtc->base + JH7110_RTC_IRQ_EVENT, val,
+> +				  !(val & JH7110_RTC_EVENT_UPDATE), 10,
+> +				  JH7110_RTC_SYNC_TIMEOUT_US);
+> +}
+> +
+> +static int jh7110_rtc_alarm_irq_enable(struct device *dev, unsigned int
+> +enabled) {
+> +	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
+> +	u32 val;
+> +
+> +	val = readl(jrtc->base + JH7110_RTC_IRQ_EN);
+> +	if (enabled)
+> +		val |= JH7110_RTC_IRQ_ALARM;
+> +	else
+> +		val &= ~JH7110_RTC_IRQ_ALARM;
+> +	writel(val, jrtc->base + JH7110_RTC_IRQ_EN);
+> +
+> +	return 0;
+> +}
+> +
+> +static int jh7110_rtc_read_alarm(struct device *dev, struct rtc_wkalrm
+> +*alrm) {
+> +	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
+> +
+> +	jh7110_rtc_reg2tm(&alrm->time, readl(jrtc->base +
+> JH7110_RTC_ACT_TIME),
+> +			  readl(jrtc->base + JH7110_RTC_ACT_DATE));
+> +	alrm->enabled = !!(readl(jrtc->base + JH7110_RTC_IRQ_EN) &
+> +JH7110_RTC_IRQ_ALARM);
 
-> Agreed, but I've been of the mind set that the human looks at the code
-> *after* AI has finished the review. A human should look at the AI comments
-> to make sure they are not bogus, but when the AI has comments, that patch
-> falls to the bottom of my priority list until those comments are addressed.
+Add
 
-Agreed. That's what I try to do too. I ask people to address the comments by
-either working them in if they agree or saying why they don't agree. And if
-you do that, you've pretty much taken care of review feedback.
+alarm->pending = !!(readl(jrtc->base + JH7110_RTC_IRQ_EVENT) & JH7110_RTC_IRQ_ALARM);
 
-> Agreed. But I have stopped having to tell people to fix the stupid things,
-> which AI has been good at telling them about. But at the end, it is a human
-> that makes the final decision.
+, but not necessary.
 
-Yap.
+> +
+> +	return 0;
+> +}
+> +
+> +static int jh7110_rtc_set_alarm(struct device *dev, struct rtc_wkalrm
+> +*alrm) {
+> +	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
+> +	u32 val;
+> +	int ret;
+> +
+> +	jh7110_rtc_alarm_irq_enable(dev, 0);
+> +	writel(jh7110_rtc_tm2time(&alrm->time), jrtc->base +
+> JH7110_RTC_ACT_TIME);
+> +	writel(jh7110_rtc_tm2date(&alrm->time), jrtc->base +
+> JH7110_RTC_ACT_DATE);
+> +	writel(JH7110_RTC_IRQ_ALARM, jrtc->base + JH7110_RTC_IRQ_EVENT);
+> +
+> +	ret = readl_poll_timeout(jrtc->base + JH7110_RTC_IRQ_EVENT, val,
+> +				 !(val & JH7110_RTC_IRQ_ALARM), 10,
+> +				 JH7110_RTC_SYNC_TIMEOUT_US);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return jh7110_rtc_alarm_irq_enable(dev, alrm->enabled); }
+> +
+> +/*
+> + * 1 sec for the RTC = CAL_VALUE + 1 cycles of the 32.768 kHz clock.
+> + * Default of 0x7fff = exactly one second.
+> + * Each step of CAL_VALUE changes the rate by 1/32768, about 30.5 ppm.
+> + */
+> +static int jh7110_rtc_read_offset(struct device *dev, long *offset) {
+> +	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
+> +	s64 ticks;
+> +
+> +	ticks = (readl(jrtc->base + JH7110_RTC_CAL_VALUE) &
+> JH7110_RTC_CAL_MASK) + 1;
+> +	*offset = DIV_S64_ROUND_CLOSEST((ticks - JH7110_RTC_TICKS_PER_SEC)
+> * NSEC_PER_SEC,
+> +					JH7110_RTC_TICKS_PER_SEC);
+> +
+> +	return 0;
+> +}
+> +
+> +static int jh7110_rtc_set_offset(struct device *dev, long offset) {
+> +	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
+> +	s64 ticks;
+> +	u32 val;
+> +
+> +	if (offset < -NSEC_PER_SEC || offset > NSEC_PER_SEC)
+> +		return -ERANGE;
+> +
+> +	ticks = JH7110_RTC_TICKS_PER_SEC +
+> +		DIV_S64_ROUND_CLOSEST((s64)offset *
+> JH7110_RTC_TICKS_PER_SEC, NSEC_PER_SEC);
+> +	if (ticks < 1 || ticks > JH7110_RTC_CAL_MASK + 1)
+> +		return -ERANGE;
+> +
+> +	writel(ticks - 1, jrtc->base + JH7110_RTC_SW_CAL_VALUE);
+> +	val = readl(jrtc->base + JH7110_RTC_CFG);
+> +	writel(val & ~JH7110_RTC_CFG_CAL_SEL_HW, jrtc->base +
+> JH7110_RTC_CFG);
+> +
+> +	return 0;
+> +}
+> +
+> +static irqreturn_t jh7110_rtc_irq(int irq, void *data) {
+> +	struct jh7110_rtc *jrtc = data;
+> +	u32 events, val;
+> +
+> +	events = readl(jrtc->base + JH7110_RTC_IRQ_EVENT) &
+> +		 readl(jrtc->base + JH7110_RTC_IRQ_EN) & JH7110_RTC_IRQ_ALL;
+> +	if (!events)
+> +		return IRQ_NONE;
+> +
+> +	writel(events, jrtc->base + JH7110_RTC_IRQ_EVENT);
+> +	if (readl_poll_timeout_atomic(jrtc->base + JH7110_RTC_IRQ_EVENT, val,
+> +				      !(val & events), 0,
+> JH7110_RTC_SYNC_TIMEOUT_US))
+> +		dev_warn_ratelimited(&jrtc->rtc->dev, "interrupt events 0x%x not
+> cleared\n",
+> +				     events);
+> +
+> +	if (events & JH7110_RTC_IRQ_ALARM)
+> +		rtc_update_irq(jrtc->rtc, 1, RTC_AF | RTC_IRQF);
+> +
+> +	return IRQ_HANDLED;
+> +}
+> +
+> +static const struct rtc_class_ops jh7110_rtc_ops = {
+> +	.read_time		= jh7110_rtc_read_time,
+> +	.set_time		= jh7110_rtc_set_time,
+> +	.read_alarm		= jh7110_rtc_read_alarm,
+> +	.set_alarm		= jh7110_rtc_set_alarm,
+> +	.alarm_irq_enable	= jh7110_rtc_alarm_irq_enable,
+> +	.read_offset		= jh7110_rtc_read_offset,
+> +	.set_offset		= jh7110_rtc_set_offset,
+> +};
+> +
+> +static int jh7110_rtc_probe(struct platform_device *pdev) {
+> +	struct device *dev = &pdev->dev;
+> +	struct reset_control *rst;
+> +	struct jh7110_rtc *jrtc;
+> +	struct clk *clk;
+> +	int irq, ret;
+> +	u32 val;
+> +
+> +	jrtc = devm_kzalloc(dev, sizeof(*jrtc), GFP_KERNEL);
+> +	if (!jrtc)
+> +		return -ENOMEM;
+> +
+> +	jrtc->base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(jrtc->base))
+> +		return PTR_ERR(jrtc->base);
+> +
+> +	clk = devm_clk_get_enabled(dev, "apb");
+> +	if (IS_ERR(clk))
+> +		return dev_err_probe(dev, PTR_ERR(clk), "failed to enable apb
+> +clock\n");
+> +
+> +	clk = devm_clk_get_enabled(dev, "cal");
+> +	if (IS_ERR(clk))
+> +		return dev_err_probe(dev, PTR_ERR(clk), "failed to enable cal
+> +clock\n");
+> +
+> +	clk = devm_clk_get_enabled(dev, "32k");
+> +	if (IS_ERR(clk))
+> +		return dev_err_probe(dev, PTR_ERR(clk), "failed to enable 32k
+> +clock\n");
+> +
+> +	/* Never asserted again, as that would stop the clock & lose the time */
+> +	rst = devm_reset_control_array_get_exclusive(dev);
+> +	if (IS_ERR(rst))
+> +		return dev_err_probe(dev, PTR_ERR(rst), "failed to get resets\n");
+> +
+> +	ret = reset_control_deassert(rst);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to deassert resets\n");
+> +
+> +	irq = platform_get_irq_byname(pdev, "rtc");
+> +	if (irq < 0)
+> +		return irq;
+> +
+> +	jrtc->rtc = devm_rtc_allocate_device(dev);
+> +	if (IS_ERR(jrtc->rtc))
+> +		return PTR_ERR(jrtc->rtc);
+> +
+> +	platform_set_drvdata(pdev, jrtc);
+> +
+> +	jrtc->rtc->ops = &jh7110_rtc_ops;
+> +	jrtc->rtc->range_min = RTC_TIMESTAMP_BEGIN_2000;
+> +	jrtc->rtc->range_max = RTC_TIMESTAMP_END_2099;
+> +
+> +	val = readl(jrtc->base + JH7110_RTC_CFG);
+> +	writel(val | JH7110_RTC_CFG_HOUR_24H | JH7110_RTC_CFG_ENABLE,
+> +	       jrtc->base + JH7110_RTC_CFG);
+> +
+> +	ret = devm_request_irq(dev, irq, jh7110_rtc_irq, 0, dev_name(dev), jrtc);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to request irq\n");
+> +
+> +	ret = devm_device_init_wakeup(dev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to init wakeup\n");
+> +
+> +	ret = devm_pm_set_wake_irq(dev, irq);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to set wake irq\n");
+> +
+> +	return devm_rtc_register_device(jrtc->rtc);
+> +}
+> +
+> +static const struct of_device_id jh7110_rtc_of_match[] = {
+> +	{ .compatible = "starfive,jh7110-rtc" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, jh7110_rtc_of_match);
+> +
+> +static struct platform_driver jh7110_rtc_driver = {
+> +	.driver = {
+> +		.name = "jh7110-rtc",
+> +		.of_match_table = jh7110_rtc_of_match,
+> +	},
+> +	.probe = jh7110_rtc_probe,
+> +};
+> +module_platform_driver(jh7110_rtc_driver);
+> +
+> +MODULE_AUTHOR("Samin Guo <samin.guo@starfivetech.com>");
 
-> One thing I've started noticing is the AI code tends to be harder to
-> maintain. One specific thing it loves to do is to duplicate code all over
-> the place.
+This email is invalid. Change it to
 
-Yah, that's the taste aspect lacking, I think.
+MODULE_AUTHOR("Samin Guo");
 
-> I guess it could be taught not to do that, but for AI, duplicate code is not
-> an issue. But for us humans, if we make a change, we need to know where
-> those duplicates are. Having helper functions is much better.
+> +MODULE_AUTHOR("Hal Feng <hal.feng@starfivetech.com>");
+> +MODULE_DESCRIPTION("StarFive JH7110 RTC driver");
+> +MODULE_LICENSE("GPL");
 
-It probably will learn over time. And if you have your own AI session where
-you keep telling it what exactly needs to do, it'll learn some design
-approaches over time when you keep asking it to do it this way or that way.
+Your code looks good and clear.
 
-> That is just one example. I'm sure there's more where AI's code generation
-> is great for the current environment, but it may not be best for adapting
-> for later changes (unless a human tells it to).
+Reviewed-by: Hal Feng <hal.feng@starfivetech.com>
 
-Yeah, same experience here.
-
-That's why I always say "pfff" to all those "coding is solved" chest-beaters.
-You do you if you think that, I will check everything AI does.
-
-In any case, AI does help in some cases but in others, it actually adds to the
-workload. And I certainly can't stomach all those submitters sending AI
-patches with a wall of bullsh*t text commit message which, after wading
-through, is fixing some stupid error handling corner case.
-
-Yeah, no.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Best regards,
+Hal
 
 _______________________________________________
 linux-riscv mailing list
