@@ -2,65 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1016606A325
-	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 13:27:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA2A606A325
+	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 13:45:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xLYO+Qqj;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YZNue3oN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w+rOQDza
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:To:Message-Id:MIME-Version:Subject:Date
+	:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=luEez4AzrIH/R073rHRcJfl0mLkM9KFbdQVHAAha/Ww=; b=xLYO+Qqj4nvnzqz6EVkyq8/9+J
-	wDFG4jJIP6Bb3OFS4JAVn9yF/oMS6TvaY4mv6Jtw/u4tAgtPSdKyuHNz3Ffu3J+CL9hmW8DnwaBNS
-	Ntfmsw1qxB3uagVend8QT6QwULcGUqjHOFVry6kxfLY1Ap03aW3t8kkAbaKLx6S9TgpHYct/NAANO
-	WEJb2pfhNXEmb0a6UDC5MA4I7JSS4MUv/rPZZ5r6hHQk3JBftbgfc8XiiwH9aMu6BkTdoRPvFxrgU
-	py4hJ5mzWvOuwwIJ7nkr6yz5myPqFSAZpxxvPH7husuNTX9V27HbBmHxTn4aDvlRQhbChRK4R+Hj0
-	r6PV4xew==;
+	bh=FTo13DmEOyIwhTZ7k/LmOt/3p2bRipcBY9EOekWn3iI=; b=w+rOQDza6OvVLahGmn/lVIKfIe
+	4IQ3VHZiUKKuzRWCb0KdIQ65Jq47sNVPndVBtCLTw8D3XzKjtmWqm24B94zPKRgKCFh3es1O83D8f
+	f4ZotlCnzQ3VkxXi5vKOTJevy45ADMyTq55p0fzWzfULw7ngocmamsK7niN5/f7nakruvQTPFd+3T
+	WlqWIZvpWjv2QgL8plQ3HE0yxbELFz4/nqERcXMY/bYk2vPNrFbQq8Z8xDiUfv9cSB+lENU9Fa3pO
+	XQhYsFxXUICRFXYpGI852lVl4etj62qaFHh1lK7g0OoBqLemGyiKCrpLLlQ4H3r/ZAWKBYrVxUTBs
+	ObtfIHyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0eK-00000000nWp-1wX5;
-	Fri, 11 Dec 2026 13:27:00 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xc0wH-00000000qDx-1ckb;
+	Fri, 11 Dec 2026 13:45:33 +0000
+Received: from smtp25.cstnet.cn ([159.226.251.25] helo=cstnet.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0eH-00000000nUi-2y9J
+	id 1xc0wD-00000000qDS-3dLl
 	for linux-riscv@lists.infradead.org;
-	Fri, 11 Dec 2026 13:26:58 +0000
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709cfd292;
-	Fri, 11 Dec 2026 21:26:54 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Paul Walmsley <pjw@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	dmaengine@vger.kernel.org
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: sf-pdma: initialize channels before requesting interrupts
-Date: Fri, 11 Dec 2026 21:26:51 +0800
-Message-ID: <20261211132652.1375352-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	Fri, 11 Dec 2026 13:45:32 +0000
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.100.186])
+	by APP-05 (Coremail) with SMTP id zQCowACXM7lf_htrnzIJAw--.46606S2;
+	Fri, 11 Dec 2026 21:45:04 +0800 (CST)
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Date: Fri, 11 Dec 2026 21:44:55 +0800
+Subject: [PATCH] perf symbols: skip local label names in RISC-V binaries
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa26549050603a1kunmd526e738dee53
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHh9CVh4YSUtOTUtLSx5NGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=YZNue3oNLC+EW51+zV0H+Wgd1PECF8kizXqgPzReKUsrL76Due4tbEyGzF4pAbEh75DOgS+ToJb+jXwCkQgS5ZMJWVfDoTdyY5AUFGErBp06rUJHJceizSD7HLy6aDMpreJnusCTQuCGzbxlatFEpUfa/yHfOnzNXxfKmHu6Ayc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=wPPkmPcTUF7rPnti4a3q6Ybn3WneIkbPEYd2em1cOSQ=;
-	h=date:mime-version:subject:message-id:from;
+Message-Id: <20261211-perf-rv-ignore-local-label-name-v1-1-f41cabe3c33b@iscas.ac.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNwQrCMAyA4VcZORtYAhP1VcRD26UzUtuRziGMv
+ btVj9/l/zeoYioVLt0GJqtWLbmBDh2Eu8uToI7NwD0fiYlwFotoK+qUiwmmElzC5LwkzO4peAr
+ nkT0PQ+wJWmU2ifr+Ha63v+vLPyQs3yzs+wdo9zWNgwAAAA==
+X-Change-ID: 20261211-perf-rv-ignore-local-label-name-8c9d2b255f01
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>
+X-Mailer: b4 0.15.0
+X-CM-TRANSID: zQCowACXM7lf_htrnzIJAw--.46606S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tw4DZw1DJr1kXF1DZr48tFb_yoW8GrW7pr
+	97CF4fGwn8XFyF9an0qF4rXFW7WrsxZrZ2kr1ay3yfCFn2vF1DXrZFqFnxWr1jvr4xZa10
+	yFWjqryYgwn7AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9j14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s
+	0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xII
+	jxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr
+	1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxa
+	n2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4
+	AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE
+	17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMI
+	IF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4l
+	IxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvf
+	C2KfnxnUUI43ZEXa7VUbGQ6JUUUUU==
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_052657_978066_9116EB98 
-X-CRM114-Status: GOOD (  10.53  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_054530_292244_78488D7B 
+X-CRM114-Status: GOOD (  10.75  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,6 +80,7 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Cc: linux-perf-users@vger.kernel.org, linux-riscv@lists.infradead.org, Icenowy Zheng <zhengxingda@iscas.ac.cn>, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
@@ -80,61 +91,46 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sf_pdma_probe() requests the done and error interrupts before
-sf_pdma_setup_chans() initializes chan->regs, the spinlocks and the
-tasklets, and before PDMA_CTRL is cleared. A pending interrupt left
-by firmware or a previous user fires as soon as the IRQ is enabled,
-and sf_pdma_done_isr()/sf_pdma_err_isr() dereference a NULL
-regs->ctrl.
+Kernel modules are partial linked object files, so many local label
+names starting with ".L" are present in them, pointing to addresses
+covered by other symbols (e.g. real function names).
 
-Initialize the channels first, then register the interrupt handlers.
+This fixes kernel-space callgraphs with a GNU addr2line (which would
+ignore local labels and report the correct function name) when code in
+modules are involved.
 
-The crash seen when the interrupt arrives during the window:
-
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- RIP: 0010:sf_pdma_done_isr+0x38/0x100 [sf_pdma]
- Call Trace:
-  <IRQ>
-  sf_pdma_done_isr+0x38/0x100 [sf_pdma]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-
-Fixes: 6973886ad58e ("dmaengine: sf-pdma: add platform DMA support for HiFive Unleashed A00")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 ---
- drivers/dma/sf-pdma/sf-pdma.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/perf/util/symbol-elf.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
-driver bound to a stub platform device and a memmap register page.
-Injecting the done interrupt right after devm_request_irq() crashes in
-sf_pdma_done_isr() on the NULL regs->ctrl (4/4 runs); with this change
-applied the same PoC produces no warning, because the controller is
-quiesced before the handler is registered. Both the unmodified and the
-patched module build with W=1 without new warnings; checkpatch
---strict is clean.
+diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
+index 1e2716c6af457..e3405d54e6081 100644
+--- a/tools/perf/util/symbol-elf.c
++++ b/tools/perf/util/symbol-elf.c
+@@ -1650,10 +1650,12 @@ dso__load_sym_internal(struct dso *dso, struct map *map, struct symsrc *syms_ss,
+ 				continue;
+ 		}
+ 
+-		/* Reject RISCV ELF "mapping symbols" */
++		/* Reject RISCV ELF "mapping symbols" and local labels */
+ 		if (ehdr.e_machine == EM_RISCV) {
+ 			if (elf_name[0] == '$' && strchr("dx", elf_name[1]))
+ 				continue;
++			if (elf_name[0] == '.' && elf_name[1] == 'L')
++				continue;
+ 		}
+ 
+ 		/* Reject kernel mapping symbols for kernel DSOs only */
 
-diff --git a/drivers/dma/sf-pdma/sf-pdma.c b/drivers/dma/sf-pdma/sf-pdma.c
-index 4770ec3470cb..bb98a6388b3e 100644
---- a/drivers/dma/sf-pdma/sf-pdma.c
-+++ b/drivers/dma/sf-pdma/sf-pdma.c
-@@ -531,12 +531,12 @@ static int sf_pdma_probe(struct platform_device *pdev)
- 	if (IS_ERR(pdma->membase))
- 		return PTR_ERR(pdma->membase);
- 
-+	sf_pdma_setup_chans(pdma);
-+
- 	ret = sf_pdma_irq_init(pdev, pdma);
- 	if (ret)
- 		return ret;
- 
--	sf_pdma_setup_chans(pdma);
--
- 	pdma->dma_dev.dev = &pdev->dev;
- 
- 	/* Setup capability */
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261211-perf-rv-ignore-local-label-name-8c9d2b255f01
+
+Best regards,
+--  
+Icenowy Zheng <zhengxingda@iscas.ac.cn>
+
 
 _______________________________________________
 linux-riscv mailing list
