@@ -2,110 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A938F606A31A
-	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 01:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72ECC606A681
+	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 02:49:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ySuYBBfu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+xQym74
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A4bETgJh;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=DYx4+eCm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:References:Message-Id:Cc:Mime-Version:
+	Subject:In-Reply-To:From:To:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=thDAUYiYsty6WCx1jAX0/KfAmS531EiEQnOnYDkIl5o=; b=ySuYBBfujU6IooMwWIsYjB08EL
-	uJ4N5AeYYXqqRWolntsawFiB+zUQ4KcIefDsMqbITytdsjc8d7GljepMlADMMlGLll57ExrHuUPQY
-	BtwGap96htOfXqVecgMuS0jqHCLOZDOxL/IXfKuPOuiS3KbFy+AX3TJPj7gE+yGjHudRPkhyS8lZL
-	EoHCODeDgU/mZZzWBvScqLqxtj3eRR3e984ug1skWzQWiBy+AYWm9ulO9ZJt0Z7JhJNSKgoMRMJnb
-	umx6AhpX3XUaH/sIar9R9nqtzfROxOBFMjaEOMEzZpa+Gtzrukxi3xmhyPZQm4s+jgGRhUH0ilstc
-	WLNASf2g==;
+	bh=sTXprWjrISGioYv9/e6W9k8yE28LADALMdSFpJ0Ifoo=; b=A4bETgJhZ+LHU8+qYDHeBb4CH+
+	Wi7yIAP0fd3kaSj7l8SkHXeRgriN7mCm9o0bYrNdRx2KOr0c72Rpu79/RSV5YctKXi2bS83a05E1l
+	+exAHBhcWtuDIglr8QEW44bWkgbe84xL0tI5Qsk18rXrXyn8FtbC4E43XqnhnZBHjaJK7eCCqZAKl
+	uDA0EJq/zSHLXJAwudKjT+PZ831/KlmryLMxsy5/Q7rUW+dd5mjfu/dVHGPfhXC9ie/Nye/L36ODO
+	zEazThkfnAqBatusa4sZbGSZvWVOvzvNpFYsq3+j+blgNn0P+Sc8wPVhqLFiFCfYr+fF8k2M6Zfpz
+	BcgGFJHQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpr6-0000000H44P-00tw;
-	Fri, 11 Dec 2026 01:55:28 +0000
-Received: from mail-qk1-x735.google.com ([2607:f8b0:4864:20::735])
+	id 1xbqhP-0000000H81b-1XFE;
+	Fri, 11 Dec 2026 02:49:31 +0000
+Received: from va-1-113.ptr.blmpb.com ([209.127.230.113])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpr3-0000000H43G-1xYI
+	id 1xbqhL-0000000H80o-1cAa
 	for linux-riscv@lists.infradead.org;
-	Fri, 11 Dec 2026 01:55:26 +0000
-Received: by mail-qk1-x735.google.com with SMTP id af79cd13be357-949589c1495so35852185a.3
-        for <linux-riscv@lists.infradead.org>; Thu, 10 Dec 2026 17:55:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796954124; x=1797558924; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BcN83Bf3SG8xbEFeIxRT+g5RRLqrw9Um3aKc+Gc0Sas=;
-        b=h+xQym74Z54rchQpIkG0b/SwEMOXqCH2n/dMU3EBaQ8pLGVb75w9iP8fvT0CxllKM9
-         eMcasoWOz24thpBBoRarekbQL3AXgbq6ttpsBbIJmHyn96Jf1fKHiXqbjnclwVkpgkp/
-         vVI34ZDW0gmGSNzb3emRUv6hy0jy4x2OH9humGGoEJ8oUnhwl5c8pIrAxnpnPwpEOqkE
-         d60zchOlq4Ieo2gAFwf5mYdBvv/J5AchYqguQ2sM9Mi9ZVvkoCuhh+pNWTwhysyORr/M
-         rSWhad7PWSNWa3PNEy3vQiKww6Ys5bO/ng0Gtkx7YUAdxH+3MUfg5YlXyqrapLGcBYgG
-         L8zQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796954124; x=1797558924;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BcN83Bf3SG8xbEFeIxRT+g5RRLqrw9Um3aKc+Gc0Sas=;
-        b=ZD58ywonM/Muz3uX865fYO2WQzwMlVmYUl7/5KobXLmHgTEA4uqGLq/ESgXCt1cz0V
-         fz08pVlOrdr2Oz2MAL2dw7u279DuLI9tY8juh/nXLUTui2h5uVOYR7l/QSST0Db/zUSe
-         fz1vn/lSKxJYMCSR2lOc4Nz8203wviwh+6qMt+1rbu2jVppLLH1sCq1olKR4nZN1HYpg
-         GJB8F/+CUFLkgIP0mWvIoFXBcF9Owv3sD+3qfW11z4iPW+4qljH8ddzB5hyn0GIpnhny
-         nl3GiEN7EpdJV/HQ6EvShL+y6yq09j7SvMbHcaknG/X+vxwI1wvRW1VTBtlO3lFkqrxM
-         d3iA==
-X-Forwarded-Encrypted: i=1; AL+hErFqG4DcKTkMAbtVBkHT0yWbdbAayUhiAwMY6bKownHj1SCaDPogu9ZnCgv3/03xgN/1cRfFKYSmlphSjw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9X3BXwpXRloQwe4i/Io38VlsLWkbhDKaJ70ygxt86RzINwRK2w
-	t/GOfBbGD8XAutgNhPY4/Goi58MXH/ZDMBt7A+1VygC5gAiVspxzMNZH
-X-Gm-Gg: AZFdTZfBffZhClK2d4MhDQxbJGWcjLlpy7X9bUIussLhpnwR5ooUlbEN+X5mYmcqb6/
-	5dF1Hd7r7QfViVNfUxk826i56Gw7mSttqGbHh6mmhu1B1ei527dqJCz1wJp+YN/GLQ76iN/1ysV
-	fYrE56W7f0n2eVNYz34zSmLk7kLbqYYtdxD5hU5SzaI+51VfMk+JkhbWDOV5BQ9kLCvjrpU+z+F
-	IH2EwuqVzgHQ3gOQtORQ/0xaXg++J+ijRgCrfQH83uXrtWSQDKVXh2WMfAr4zz3Hzby7mlZVeah
-	iIstNXkM2N5CoRqc+QJB0cZ/dzL2AQIwTT9JTweFaPHGorAQatmQqqUSGwWiTN7ie48ftKZrjZ6
-	Ovq4beB4raDITKlEZkJsvOcklfrmmDs1LVxW5HbdWypSrKVCBw7o/3vggrm0fDuZ7gDN/e5y8PM
-	nwSfAyQY3XJ83bcYBvBZrEi+Ybu0kMyOEevV9jNV4bbdk6FBO6tncz9qQuu4iEmOWG2YbTxot0+
-	cODl2VcZfy0XSSl8mb/9NVldQVAABJk3PWYiZroSmrbP+llBA/ME3xWuIHdlkfJuiFjmwlaCB/P
-	gB96cgoiQwCEPxrsK6VSihiv40dZi0DzTHoGLRkcvsX6xzYuSftJlH4eU1ATDtWXfk7N2YmMGdA
-	5SsjeZHV7V6/R9Xa46L8dotBl93pmnD5mXg==
-X-Received: by 2002:a05:620a:25c6:b0:949:bba7:5708 with SMTP id af79cd13be357-94ae6deed4fmr142698085a.56.1796954124070;
-        Thu, 10 Dec 2026 17:55:24 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c01c65sm106127685a.24.2026.12.10.17.55.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 17:55:23 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Masami Hiramatsu <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	x86@kernel.org,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH v3 2/2] rethook: link the node before replacing the return address
-Date: Thu, 10 Dec 2026 17:55:02 -0800
-Message-Id: <20261211015502.55084-3-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261211015502.55084-1-evanfengff@gmail.com>
-References: <20261211015502.55084-1-evanfengff@gmail.com>
+	Fri, 11 Dec 2026 02:49:29 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796957361; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=HMK6tPA2B5cuJQ4D8sPHUu2l6hjlli+LxJEMNil5Yag=;
+ b=DYx4+eCmHxbLY0jpqHD3iZ72pAEGLuVHZVlJV9LGRwmeb4heeQ6oGF2nzG8jVFbeCIbAZD
+ HsrivADf0YG4cBX+HRkhPRYNqOaD3OCZJE04wpZtyUsKpYyxsjlLM0JxjWTly+o3NyOPkR
+ brC+CCTw0XEwKRGPzIjeAE/10cf/fU/TKWDGWLrfPOHTM4Xm3LXFafYeOwG/Y3lGSZFW4E
+ flYtjwDQnJC/UwgXpeYQJxFTnpIJJYRS+JyBtXDTK2Bc+ULLz0WUhPFGXo/avEM4uJnGdH
+ HNN18LaeoXVlbUhhgoUWN7g4w1M/fGdT66+JS0ZrcKpmox3wvoLPYGZQ/PA+DA==
+Date: Fri, 11 Dec 2026 10:49:05 +0800
+X-Lms-Return-Path: <lba+26b1b64af+258998+lists.infradead.org+qirui.001@bytedance.com>
+To: "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, 
+	"Albert Ou" <aou@eecs.berkeley.edu>
+From: "Rui Qi" <qirui.001@bytedance.com>
+In-Reply-To: <20261210032726.33036-2-qirui.001@bytedance.com>
+X-Original-From: Rui Qi <qirui.001@bytedance.com>
+Subject: Re: [PATCH] riscv: uaccess: Align the clear_user word loop to 32 bytes
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: "Alexandre Ghiti" <alex@ghiti.fr>, "Andy Chiu" <tchiu@tenstorrent.com>, 
+	<linux-riscv@lists.infradead.org>
+Message-Id: <4a09ff6d-718d-40cc-b8c7-079e37069c30@bytedance.com>
+References: <20261210032726.33036-2-qirui.001@bytedance.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_175525_527399_7A054B8F 
-X-CRM114-Status: GOOD (  17.24  )
+X-CRM114-CacheID: sfid-20261210_184927_495056_2329E1C7 
+X-CRM114-Status: GOOD (  16.08  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -116,214 +67,93 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rethook_hook() replaces the return address of the probed function with
-arch_rethook_trampoline, and only then adds the node to
-current->rethooks.
-
-A stack unwinder that runs in between, from an interrupt or an NMI,
-finds the trampoline address on the stack but no node for it.
-rethook_find_ret_addr() returns 0 and the stack trace ends at the
-probed function.
-
-arch_rethook_prepare() does two things: it saves the return address and
-the frame of the probed function in the node, and it replaces the
-return address.  Move the second step into a new function,
-arch_rethook_set_return(), on the five architectures that have rethook,
-and let it store the trampoline address with WRITE_ONCE().
-
-rethook_hook() now fills the node in, adds it to the list with
-__llist_add_local(), and only then replaces the return address.  An
-unwinder asks for the node only when it finds the trampoline address,
-and by then the node is on the list.
-
-__rethook_find_ret_addr() walks the list for the unwinders.  Let it
-read the list pointers with READ_ONCE(), which __llist_add_local()
-requires from a reader that interrupts the writer.
-
-Fixes: 54ecbe6f1ed5 ("rethook: Add a generic return hook")
-Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
- arch/loongarch/kernel/rethook.c    |  8 ++++++--
- arch/powerpc/kernel/rethook.c      |  8 ++++++--
- arch/riscv/kernel/probes/rethook.c |  9 +++++++--
- arch/s390/kernel/rethook.c         |  8 ++++++--
- arch/x86/kernel/rethook.c          | 10 ++++++++--
- include/linux/rethook.h            |  1 +
- kernel/trace/rethook.c             |  9 +++++----
- 7 files changed, 39 insertions(+), 14 deletions(-)
-
-diff --git a/arch/loongarch/kernel/rethook.c b/arch/loongarch/kernel/rethook.c
-index db1c5f5024fd..0ae0714d2f46 100644
---- a/arch/loongarch/kernel/rethook.c
-+++ b/arch/loongarch/kernel/rethook.c
-@@ -18,11 +18,15 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
- {
- 	rhn->frame = 0;
- 	rhn->ret_addr = regs->regs[1];
-+}
-+NOKPROBE_SYMBOL(arch_rethook_prepare);
- 
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
-+{
- 	/* replace return addr with trampoline */
--	regs->regs[1] = (unsigned long)arch_rethook_trampoline;
-+	WRITE_ONCE(regs->regs[1], (unsigned long)arch_rethook_trampoline);
- }
--NOKPROBE_SYMBOL(arch_rethook_prepare);
-+NOKPROBE_SYMBOL(arch_rethook_set_return);
- 
- /* ASM function that handles the rethook must not be probed itself */
- NOKPROBE_SYMBOL(arch_rethook_trampoline);
-diff --git a/arch/powerpc/kernel/rethook.c b/arch/powerpc/kernel/rethook.c
-index 5f5f47ae82cf..70bbdf055549 100644
---- a/arch/powerpc/kernel/rethook.c
-+++ b/arch/powerpc/kernel/rethook.c
-@@ -32,11 +32,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
- {
- 	rh->ret_addr = regs->link;
- 	rh->frame = regs->gpr[1];
-+}
-+NOKPROBE_SYMBOL(arch_rethook_prepare);
- 
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
-+{
- 	/* Replace the return addr with trampoline addr */
--	regs->link = (unsigned long)arch_rethook_trampoline;
-+	WRITE_ONCE(regs->link, (unsigned long)arch_rethook_trampoline);
- }
--NOKPROBE_SYMBOL(arch_rethook_prepare);
-+NOKPROBE_SYMBOL(arch_rethook_set_return);
- 
- /* This is called from rethook_trampoline_handler(). */
- void arch_rethook_fixup_return(struct pt_regs *regs, unsigned long orig_ret_address)
-diff --git a/arch/riscv/kernel/probes/rethook.c b/arch/riscv/kernel/probes/rethook.c
-index 5c27c1f50989..b69c0dbf4242 100644
---- a/arch/riscv/kernel/probes/rethook.c
-+++ b/arch/riscv/kernel/probes/rethook.c
-@@ -19,9 +19,14 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
- {
- 	rhn->ret_addr = regs->ra;
- 	rhn->frame = regs->s0;
-+}
-+
-+NOKPROBE_SYMBOL(arch_rethook_prepare);
- 
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
-+{
- 	/* replace return addr with trampoline */
--	regs->ra = (unsigned long)arch_rethook_trampoline;
-+	WRITE_ONCE(regs->ra, (unsigned long)arch_rethook_trampoline);
- }
- 
--NOKPROBE_SYMBOL(arch_rethook_prepare);
-+NOKPROBE_SYMBOL(arch_rethook_set_return);
-diff --git a/arch/s390/kernel/rethook.c b/arch/s390/kernel/rethook.c
-index af10e6bdd34e..ce651b66eb4a 100644
---- a/arch/s390/kernel/rethook.c
-+++ b/arch/s390/kernel/rethook.c
-@@ -7,11 +7,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
- {
- 	rh->ret_addr = regs->gprs[14];
- 	rh->frame = regs->gprs[15];
-+}
-+NOKPROBE_SYMBOL(arch_rethook_prepare);
- 
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
-+{
- 	/* Replace the return addr with trampoline addr */
--	regs->gprs[14] = (unsigned long)&arch_rethook_trampoline;
-+	WRITE_ONCE(regs->gprs[14], (unsigned long)&arch_rethook_trampoline);
- }
--NOKPROBE_SYMBOL(arch_rethook_prepare);
-+NOKPROBE_SYMBOL(arch_rethook_set_return);
- 
- void arch_rethook_fixup_return(struct pt_regs *regs,
- 			       unsigned long correct_ret_addr)
-diff --git a/arch/x86/kernel/rethook.c b/arch/x86/kernel/rethook.c
-index 85e2f2d16a90..15ec718d4bea 100644
---- a/arch/x86/kernel/rethook.c
-+++ b/arch/x86/kernel/rethook.c
-@@ -120,8 +120,14 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
- 
- 	rh->ret_addr = stack[0];
- 	rh->frame = regs->sp;
-+}
-+NOKPROBE_SYMBOL(arch_rethook_prepare);
-+
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
-+{
-+	unsigned long *stack = (unsigned long *)regs->sp;
- 
- 	/* Replace the return addr with trampoline addr */
--	stack[0] = (unsigned long) arch_rethook_trampoline;
-+	WRITE_ONCE(stack[0], (unsigned long)arch_rethook_trampoline);
- }
--NOKPROBE_SYMBOL(arch_rethook_prepare);
-+NOKPROBE_SYMBOL(arch_rethook_set_return);
-diff --git a/include/linux/rethook.h b/include/linux/rethook.h
-index ba60962805f6..bf2f8e38c4ae 100644
---- a/include/linux/rethook.h
-+++ b/include/linux/rethook.h
-@@ -68,6 +68,7 @@ unsigned long rethook_find_ret_addr(struct task_struct *tsk, unsigned long frame
- 
- /* Arch dependent code must implement arch_* and trampoline code */
- void arch_rethook_prepare(struct rethook_node *node, struct pt_regs *regs, bool mcount);
-+void arch_rethook_set_return(struct pt_regs *regs, bool mcount);
- void arch_rethook_trampoline(void);
- 
- /**
-diff --git a/kernel/trace/rethook.c b/kernel/trace/rethook.c
-index 87a27f3aa4a6..b1cba17c2b40 100644
---- a/kernel/trace/rethook.c
-+++ b/kernel/trace/rethook.c
-@@ -197,7 +197,8 @@ NOKPROBE_SYMBOL(rethook_try_get);
- void rethook_hook(struct rethook_node *node, struct pt_regs *regs, bool mcount)
- {
- 	arch_rethook_prepare(node, regs, mcount);
--	__llist_add(&node->llist, &current->rethooks);
-+	__llist_add_local(&node->llist, &current->rethooks);
-+	arch_rethook_set_return(regs, mcount);
- }
- NOKPROBE_SYMBOL(rethook_hook);
- 
-@@ -209,9 +210,9 @@ static unsigned long __rethook_find_ret_addr(struct task_struct *tsk,
- 	struct llist_node *node = *cur;
- 
- 	if (!node)
--		node = tsk->rethooks.first;
-+		node = READ_ONCE(tsk->rethooks.first);
- 	else
--		node = node->next;
-+		node = READ_ONCE(node->next);
- 
- 	while (node) {
- 		rh = container_of(node, struct rethook_node, llist);
-@@ -219,7 +220,7 @@ static unsigned long __rethook_find_ret_addr(struct task_struct *tsk,
- 			*cur = node;
- 			return rh->ret_addr;
- 		}
--		node = node->next;
-+		node = READ_ONCE(node->next);
- 	}
- 	return 0;
- }
--- 
-2.39.3 (Apple Git-146)
-
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+T24gMTIvMTAvMjYgMTE6MjcgQU0sIFJ1aSBRaSB3cm90ZToKPiBUaGUgd29yZC1hdC1hLXRpbWUg
+bG9vcCBpbiBfX2NsZWFyX3VzZXIgaXMgaG90IGluIC9kZXYvemVybyByZWFkcyBhbmQKPiBwcmVh
+ZHMuIENoYW5nZXMgaW4gcHJlY2VkaW5nIGtlcm5lbCB0ZXh0IGNhbiBtb3ZlIHRoaXMgc2hvcnQg
+bG9vcCBhY3Jvc3MKPiBpbnN0cnVjdGlvbi1mZXRjaCBib3VuZGFyaWVzIGFuZCBjYXVzZSBQSDIw
+MDEgcGVyZm9ybWFuY2UgcmVncmVzc2lvbnMKPiB3aXRob3V0IGNoYW5naW5nIHRoZSBjbGVhcmlu
+ZyBjb2RlLgo+IAo+IEFsaWduIHRoZSBsb29wIGVudHJ5IHRvIDMyIGJ5dGVzIHRvIGtlZXAgdGhl
+IHN0b3JlLCBwb2ludGVyIHVwZGF0ZSBhbmQKPiBiYWNrLWVkZ2UgYnJhbmNoIHdpdGhpbiBhbiBh
+bGlnbmVkIDMyLWJ5dGUgcmVnaW9uLiBUaGlzIHJlZHVjZXMKPiBpbnN0cnVjdGlvbi1mZXRjaCBi
+b3VuZGFyeSBzZW5zaXRpdml0eS4gUEgyMDAxIHRlc3Rpbmcgc2hvd3MgdGhhdCB0aGUKPiBhZmZl
+Y3RlZCByZWFkL3ByZWFkIHBlcmZvcm1hbmNlIHJlZ3Jlc3Npb25zIG5vIGxvbmdlciByZXByb2R1
+Y2Ugd2l0aCB0aGlzCj4gYWxpZ25tZW50Lgo+IAo+IFBsYWNlIHRoZSBkaXJlY3RpdmUgYmVmb3Jl
+IGxhYmVsIDEgc28gdGhhdCB0aGUgbG9vcCBiYWNrIGVkZ2UgYW5kCj4gYnl0ZS1hbGlnbm1lbnQg
+cGF0aCBqdW1wIGRpcmVjdGx5IHRvIHRoZSBzdG9yZSwgd2l0aG91dCBleGVjdXRpbmcgYWxpZ25t
+ZW50Cj4gcGFkZGluZyBvbiBldmVyeSBpdGVyYXRpb24uIFRoZSBjbGVhcmluZyBvcGVyYXRpb25z
+IGFuZCBleGNlcHRpb24gZml4dXAKPiBzZW1hbnRpY3MgcmVtYWluIHVuY2hhbmdlZC4KPiAKPiBT
+aWduZWQtb2ZmLWJ5OiBSdWkgUWkgPHFpcnVpLjAwMUBieXRlZGFuY2UuY29tPgo+IC0tLQo+ICBh
+cmNoL3Jpc2N2L2xpYi91YWNjZXNzLlMgfCAxICsKPiAgMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0
+aW9uKCspCj4gCj4gZGlmZiAtLWdpdCBhL2FyY2gvcmlzY3YvbGliL3VhY2Nlc3MuUyBiL2FyY2gv
+cmlzY3YvbGliL3VhY2Nlc3MuUwo+IGluZGV4IGFkMTQ1N2U3ODlmYi4uZWQ5NzBjOTE0OTQxIDEw
+MDY0NAo+IC0tLSBhL2FyY2gvcmlzY3YvbGliL3VhY2Nlc3MuUwo+ICsrKyBiL2FyY2gvcmlzY3Yv
+bGliL3VhY2Nlc3MuUwo+IEBAIC0yNDEsNiArMjQxLDcgQEAgU1lNX0ZVTkNfU1RBUlQoX19jbGVh
+cl91c2VyKQo+ICAJICovCj4gIAliZ2V1IHQwLCB0MSwgMmYKPiAgCWJsdHUgYTAsIHQwLCA0Zgo+
+ICsJLmJhbGlnbiAzMgo+ICAxOgo+ICAJZml4dXAgUkVHX1MsIHplcm8sIChhMCksIDExZgo+ICAJ
+YWRkaSBhMCwgYTAsIFNaUkVHCj4gCj4gYmFzZS1jb21taXQ6IDE1OTA4ZTVhMzE0MzRkOGU0MDFm
+NzA1YTA2NWFkNTM0YzhhNmIyMmEKCkhpLAoKSSByZXRlc3RlZCB0aGUgY2FuZGlkYXRlIGNvbnRh
+aW5pbmcgdGhlIDMyLWJ5dGUgYWxpZ25tZW50IHBhdGNoIGZvcgp0aGUgUklTQy1WIF9fY2xlYXJf
+dXNlciB3b3JkIGxvb3Agb24gYSAzMi1jb3JlIFBpY29oZWFydCBzeXN0ZW0uCgpUaGUgb3JpZ2lu
+YWwgdjYuMTIuOTUuYnNrLjUtcGVyZnJjMSBzaG93ZWQgc3Vic3RhbnRpYWwgcmVncmVzc2lvbnMg
+aW4KbGlibWljcm8gcmVhZC9wcmVhZCBiZW5jaG1hcmtzIGFnYWluc3QgL2Rldi96ZXJvLCBjb21w
+YXJlZCB3aXRoCnY2LjEyLjk1LmJzay4zLiBXaXRoIHRoZSBwYXRjaGVkIGNhbmRpZGF0ZSwKdjYu
+MTIuOTUuYnNrLjUtcGVyZnJjMiwgdGhvc2UgcmVncmVzc2lvbnMgbm8gbG9uZ2VyIHJlcHJvZHVj
+ZWQuCgpFeHBsaWNpdCBhbGlnbm1lbnQgb2YgYXNzZW1ibHkgbG9vcHMgaXMgYWxyZWFkeSB1c2Vk
+IGVsc2V3aGVyZSBpbgp0aGUga2VybmVsLiBGb3IgZXhhbXBsZSwgdGhlIFJJU0MtViBpbXBsZW1l
+bnRhdGlvbnMgb2Ygc3RybGVuLApzdHJubGVuLCBzdHJjbXAgYW5kIHN0cm5jbXAgcGxhY2UgLnAy
+YWxpZ24gMyBpbW1lZGlhdGVseSBiZWZvcmUgdGhlaXIKbG9vcCBsYWJlbHMsIHByb3ZpZGluZyA4
+LWJ5dGUgYWxpZ25tZW50OgoKICBhcmNoL3Jpc2N2L2xpYi9zdHJsZW4uUzoxMDcKICBhcmNoL3Jp
+c2N2L2xpYi9zdHJubGVuLlM6MTU1CiAgYXJjaC9yaXNjdi9saWIvc3RyY21wLlM6NzEKICBhcmNo
+L3Jpc2N2L2xpYi9zdHJuY21wLlM6NzkKClRoZSBzdHJsZW4gaW1wbGVtZW50YXRpb24gZXhwbGlj
+aXRseSBkZXNjcmliZXMgdGhpcyBhcyBpdHMgY3JpdGljYWwKbG9vcC4gTWVtb3J5LWNsZWFyaW5n
+IGNvZGUgYWxzbyB1c2VzIHRoaXMgYXBwcm9hY2g6IGluCmFyY2gveDg2L2xpYi9jbGVhcl9wYWdl
+XzY0LlMsIF9fY2xlYXJfcGFnZXNfdW5yb2xsZWQgYW5kIHRoZQp1c2VyLWNsZWFyaW5nIGZhbGxi
+YWNrIHJlcF9zdG9zX2FsdGVybmF0aXZlIHBsYWNlIC5wMmFsaWduIDQgYmVmb3JlCnRoZWlyIGNs
+ZWFyaW5nLWxvb3AgbGFiZWxzLCBwcm92aWRpbmcgMTYtYnl0ZSBhbGlnbm1lbnQuCgpUaGlzIHBh
+dGNoIGZvbGxvd3MgdGhlIHNhbWUgYXBwcm9hY2ggZm9yIHRoZSBfX2NsZWFyX3VzZXIgd29yZCBs
+b29wLAp1c2luZyBhIDMyLWJ5dGUgYm91bmRhcnkgdG8gcmVkdWNlIHNlbnNpdGl2aXR5IHRvIHRo
+ZSBsb29wJ3MgcG9zaXRpb24KcmVsYXRpdmUgdG8gaW5zdHJ1Y3Rpb24tZmV0Y2ggYm91bmRhcmll
+cy4gVGhlIGRpcmVjdGl2ZSBpcyBwbGFjZWQKYmVmb3JlIHRoZSBsb29wIGxhYmVsLCBzbyB0aGUg
+YmFjay1lZGdlIGJyYW5jaCB0YXJnZXRzIHRoZSBmaXJzdApzdG9yZSBkaXJlY3RseSwgd2l0aG91
+dCBleGVjdXRpbmcgYWxpZ25tZW50IHBhZGRpbmcgb24gc3Vic2VxdWVudAppdGVyYXRpb25zLgoK
+VGhlIHRhYmxlIGJlbG93IGNvbXBhcmVzIHRoZSBvcmlnaW5hbCBjYW5kaWRhdGUgd2l0aCB0aGUg
+cGF0Y2hlZApjYW5kaWRhdGUsIHVzaW5nIGJzay4zIGFzIHRoZSBjb21tb24gYmFzZWxpbmUgdmVy
+c2lvbi4gQmVmb3JlIGFuZApBZnRlciBzaG93IHRoZSBjaGFuZ2UgaW4gbWVhbiB0aW1lIHBlciBj
+YWxsIHJlbGF0aXZlIHRvIGJzay4zOgpwb3NpdGl2ZSBtZWFucyBzbG93ZXIsIGFuZCBuZWdhdGl2
+ZSBtZWFucyBmYXN0ZXIuCgpCZW5jaG1hcmsgICAgICAgIEJlZm9yZSAgICAgIEFmdGVyICAgIFRp
+bWUgcmVkdWN0aW9uCnJlYWRfejEwMGsgICAgICAgKzc5Ljg5JSAgICAgLTAuMzklICAgICAgIDQ0
+LjYzJQpwcmVhZF96MTAwayAgICAgICs4MC4wMiUgICAgIC0wLjM0JSAgICAgICA0NC42NCUKcmVh
+ZF96dzEwMGsgICAgICArNzguODIlICAgICAtMC4yOSUgICAgICAgNDQuMjQlCnByZWFkX3p3MTAw
+ayAgICAgKzc4LjY5JSAgICAgLTAuMjQlICAgICAgIDQ0LjE3JQpyZWFkX3oxMGsgICAgICAgICs1
+OC40NyUgICAgIC0zLjE3JSAgICAgICAzOC45MCUKcHJlYWRfejEwayAgICAgICArNTguNTAlICAg
+ICAtMy40NiUgICAgICAgMzkuMDklCnJlYWRfejFrICAgICAgICAgKzExLjkxJSAgICAgLTguNjcl
+ICAgICAgIDE4LjM5JQpwcmVhZF96MWsgICAgICAgICsxMy45MiUgICAgIC04LjM5JSAgICAgICAx
+OS41OCUKCkJvdGggbWVhc3VyZW1lbnRzIHVzZWQgdGhyZWUgcnVucyBwZXIgY2FzZSBwZXIga2Vy
+bmVsIG9uIHRoZSBzYW1lCm1hY2hpbmUuIFRvIGFjY291bnQgZm9yIHNtYWxsIGRpZmZlcmVuY2Vz
+IGJldHdlZW4gdGhlIGJhc2VsaW5lCm1lYXN1cmVtZW50cywgVGltZSByZWR1Y3Rpb24gaXMgY2Fs
+Y3VsYXRlZCBmcm9tIHRoZSBjYW5kaWRhdGUtdG8tCmJhc2VsaW5lIHJhdGlvczoKCiAgcmVkdWN0
+aW9uID0gMSAtIChwYXRjaGVkIC8gYmFzZWxpbmVfYWZ0ZXIpCiAgICAgICAgICAgICAgICAgIC8g
+KG9yaWdpbmFsIC8gYmFzZWxpbmVfYmVmb3JlKQoKQm90aCBiYXNlbGluZV9iZWZvcmUgYW5kIGJh
+c2VsaW5lX2FmdGVyIHJlZmVyIHRvIGJzay4zLCBtZWFzdXJlZCBpbgp0aGVpciByZXNwZWN0aXZl
+IHRlc3QgcnVucy4KClRoZSAxMDAgS0IgY2FzZXMgcmVjb3ZlcmVkIGZyb20gYXBwcm94aW1hdGVs
+eSA3OeKAkzgwJSBoaWdoZXIgdGltZSBwZXIKY2FsbCB0byBlc3NlbnRpYWxseSBiYXNlbGluZSBw
+ZXJmb3JtYW5jZSwgY29ycmVzcG9uZGluZyB0byBhYm91dAo0NCUgbG93ZXIgbm9ybWFsaXplZCB0
+aW1lIHRoYW4gdGhlIG9yaWdpbmFsIGNhbmRpZGF0ZS4gVGhlIDEwIEtCCmNhc2VzIGltcHJvdmVk
+IGJ5IGFib3V0IDM5JSwgYW5kIHRoZSAxIEtCIGNhc2VzIGJ5IGFib3V0IDE44oCTMjAlLgpUaGUg
+cGF0Y2hlZCBjYW5kaWRhdGUgYWxzbyBvdXRwZXJmb3JtZWQgYnNrLjMgaW4gdGhlIDEwIEtCIGFu
+ZCAxIEtCCmNhc2VzIGJ5IGFwcHJveGltYXRlbHkgMy4y4oCTMy41JSBhbmQgOC404oCTOC43JSwg
+cmVzcGVjdGl2ZWx5LgoKVGhhbmtzLApSdWkKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdApsaW51eC1yaXNjdkBs
+aXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlz
+dGluZm8vbGludXgtcmlzY3YK
