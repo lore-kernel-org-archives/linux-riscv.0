@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B96A606A31A
-	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 09:11:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56814606A31A
+	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 09:11:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E0JgvvRf;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EAMfN9a3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BCzDbueC;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SLek34H6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,41 +14,40 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=M5DfLNmaNtZuVrYaLrfLRhyUXbY0qiOQElItiRlU0R4=; b=E0JgvvRfD7Gms5xT+ngKo2G8bV
-	EAD4Nlt7yRWpoWT/9k+j6RBoUqtTMK2fHy2Snycjs1FfMkGnL4ySxrUwr3BBReohQ2hqZQDg8wv/L
-	YRUtlVZ0M3LPrZCLP1whpDt8AGs+RiQASalXh8rL/NLuruJLTF6AwSFxtJ1mB2Jxqyva16FGCf4Qe
-	SCWEccFqlmY6efTJzPV/VTE6vYaSh7faORzG0cqUfIisrok0zzyQsltahNxTzfdypP7WvCNlV/hsp
-	yEg4wgwL6gibL2lefcimWHhmdt/+fCK/y8ZunV0MphJ+j0Ld0fHIx23CvANu+FSVhUgPGcMJIMU7W
-	aTcOVFSQ==;
+	bh=ND+vZ1CSdcTjgdQG8wvlPUTO/gixrN9FMnNuULuUiGE=; b=BCzDbueCkmXqu8THLg21NUq+/y
+	N3xojJb4GpMGoYI9447iTDaAhbyvhyiTEjQDsKHCR9d6zg26iQSlNGNZDC50dAZm2jjWgIzyX0t9Y
+	d2HAKiufTJEgj1njyRC6y0cnPWzsTJI1Jc7ATeR1qqBRFJ2y4chaiHVm6UTWNVoPzVnIJHcB1xSde
+	iTZX0VJxLxW+5OCDDlfDbTXgZnciTeDUxSwL0BM5UrCeuADYNUCFSVBmyxlX+L9xAoOHyqfQfP+kp
+	9c1JHTwCVN3UP600hpyo74e/qWwfsR9Kz6t6ZsXtdImUGEnVGCP45Yw1NoEMFL2PyiwKaoUH1eIpA
+	F0ukRJCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbweu-00000000AIA-2eAb;
-	Fri, 11 Dec 2026 09:11:20 +0000
-Received: from out-102.mta0.migadu.com ([2001:41d0:1004:224b::66] helo=mta0.migadu.com)
+	id 1xbwez-00000000AP6-11wb;
+	Fri, 11 Dec 2026 09:11:25 +0000
+Received: from out-47.mta1.migadu.com ([2001:41d0:203:375::2f] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbweW-000000009m0-1WLy
+	id 1xbwec-000000009sH-0ruy
 	for linux-riscv@lists.infradead.org;
-	Fri, 11 Dec 2026 09:10:58 +0000
+	Fri, 11 Dec 2026 09:11:07 +0000
 X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=Job49KsjOy3fxgZ7zEpdJd+ARQTOkrRtgg3m7xN8kRE=;
+DKIM-Signature: a=rsa-sha256; bh=f0UI100qBy3rsXlNJGqBmWPgmdaT82VjpUWJenJMiYI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796980254; v=1; x=1797585054;
- b=EAMfN9a3e2U0SMFxEJk496x9NMDO37TJAzHFaXFec/YHyykbAL3NcDRnNU0qFhhYoJ49lF6y
- KrYchosnItswyxY6Nwbe6PsmEmjpShJjDjfmp1z+dMJwE0Aup8s2bRlftjon9IfzZTSYfKNiCy9
- z3MPwafh+KpdDW3RuryYw0g0=
+ t=1796980260; v=1; x=1797585060;
+ b=SLek34H6S0Ii8jja38GE0t19vFabDIQRDreSiwuDKSS9Qz26ffxlcwpqIS18pmI0GOhNd5wd
+ hMR0FqSPX9ybH9IG4i/D6UStdIUrRKrjM7ymVn5QtyNSsQ+eOfDU7adcxhhoMjYC73qR24ZLywv
+ wY6T/5IWtcLAPaOxrD8hvn30=
 X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by mta12.migadu.com with ESMTPS id d0a5bfb69cc56382;
-	Fri, 11 Dec 2026 09:10:52 +0000
-X-Mizu-Trace-ID: d0a5bfb69cc56382
+Received: by mta11.migadu.com with ESMTPS id 4c24bbf9d4dd6bfb;
+	Fri, 11 Dec 2026 09:10:58 +0000
+X-Mizu-Trace-ID: 4c24bbf9d4dd6bfb
 X-Migadu-Flow: FLOW_OUT
 From: Atish Patra <atish.patra@linux.dev>
-Date: Fri, 11 Dec 2026 01:10:26 -0800
-Subject: [PATCH v10 06/10] RISC-V: perf: Use config2/vendor table for event
- to counter mapping
+Date: Fri, 11 Dec 2026 01:10:28 -0800
+Subject: [PATCH v10 08/10] RISC-V: perf: Add Qemu virt machine events
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261211-counter_delegation-v10-6-f1cf3eba83ab@meta.com>
+Message-Id: <20261211-counter_delegation-v10-8-f1cf3eba83ab@meta.com>
 References: <20261211-counter_delegation-v10-0-f1cf3eba83ab@meta.com>
 In-Reply-To: <20261211-counter_delegation-v10-0-f1cf3eba83ab@meta.com>
 To: Paul Walmsley <pjw@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -65,8 +64,8 @@ Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
  Charlie Jenkins <thecharlesjenkins@gmail.com>
 X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_011056_616689_4770F65A 
-X-CRM114-Status: GOOD (  29.35  )
+X-CRM114-CacheID: sfid-20261211_011102_468306_5DA5B633 
+X-CRM114-Status: GOOD (  11.40  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,199 +79,107 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The counter restriction specified in the json file is passed to
-the drivers via config2 paarameter in perf attributes. This allows
-any platform vendor to define their custom mapping between event and
-hpmcounters without any rules defined in the ISA.
+Qemu virt machine supports a very minimal set of legacy perf events.
+Add them to the vendor table so that users can use them when
+counter delegation is enabled.
 
-For legacy events, the platform vendor may define the mapping in
-the driver in the vendor event table.
-The fixed cycle and instruction counters are fixed (0 and 2
-respectively) by the ISA and maps to the legacy events. The platform
-vendor must specify this in the driver if intended to be used while
-profiling. Otherwise, they can just specify the alternate hpmcounters
-that may monitor and/or sample the cycle/instruction counts.
+Qemu is identified by its marchid. Older Qemu reports all-zero
+mvendorid/marchid/mimpid, while newer Qemu reports the marchid 0x2a (42)
+allocated to it in the RISC-V ISA manual [1]. Register the events for
+both ids so they are available across Qemu versions.
 
-A fixed counter counts cycles or instret whatever the event code is, so
-it is used only when the counter mask names nothing but the fixed
-counters. A mask that also allows programmable counters gets a
-programmable counter instead.
+[1] https://github.com/riscv/riscv-isa-manual/blob/main/marchid.md
 
 Signed-off-by: Atish Patra <atishp@rivosinc.com>
 Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
 Tested-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
 Signed-off-by: Atish Patra <atish.patra@linux.dev>
 ---
- drivers/perf/riscv_pmu_sbi.c   | 97 +++++++++++++++++++++++++++++++++++-------
- include/linux/perf/riscv_pmu.h |  2 +
- 2 files changed, 83 insertions(+), 16 deletions(-)
+ arch/riscv/include/asm/vendorid_list.h |  6 ++++++
+ drivers/perf/riscv_pmu_sbi.c           | 39 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 45 insertions(+)
 
+diff --git a/arch/riscv/include/asm/vendorid_list.h b/arch/riscv/include/asm/vendorid_list.h
+index 7f5030ee1fcf8..beaf9236dba7b 100644
+--- a/arch/riscv/include/asm/vendorid_list.h
++++ b/arch/riscv/include/asm/vendorid_list.h
+@@ -11,4 +11,10 @@
+ #define SIFIVE_VENDOR_ID	0x489
+ #define THEAD_VENDOR_ID		0x5b7
+ 
++#define QEMU_VIRT_VENDOR_ID		0x000
++#define QEMU_VIRT_IMPL_ID		0x000
++#define QEMU_VIRT_ARCH_ID		0x000
++/* Newer Qemu reports the spec-allocated marchid 0x2a (42) for non-vendor CPUs */
++#define QEMU_VIRT_ARCH_ID_SPEC		0x2a
++
+ #endif
 diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
-index 49091e60edc57..5f97451d2fb3c 100644
+index c88b53d09acc5..546f0912412af 100644
 --- a/drivers/perf/riscv_pmu_sbi.c
 +++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -82,6 +82,7 @@ static ssize_t __maybe_unused rvpmu_format_show(struct device *dev, struct devic
- 	RVPMU_ATTR_ENTRY(_name, rvpmu_format_show, (char *)_config)
+@@ -26,6 +26,7 @@
+ #include <asm/sbi.h>
+ #include <asm/cpufeature.h>
+ #include <asm/vendor_extensions.h>
++#include <asm/vendorid_list.h>
+ #include <asm/vendor_extensions/andes.h>
+ #include <asm/hwcap.h>
+ #include <asm/csr_indirect.h>
+@@ -488,7 +489,45 @@ struct riscv_vendor_pmu_events {
+ 	  .hw_event_map = _hw_event_map, .cache_event_map = _cache_event_map, \
+ 	  .attrs_events = _attrs },
  
- PMU_FORMAT_ATTR(firmware, "config:62-63");
-+PMU_FORMAT_ATTR(counterid_mask, "config2:0-31");
- 
- static bool sbi_v2_available;
- static bool sbi_v3_available;
-@@ -126,6 +127,7 @@ static const struct attribute_group *riscv_sbi_pmu_attr_groups[] = {
- static struct attribute *riscv_cdeleg_pmu_formats_attr[] = {
- 	RVPMU_FORMAT_ATTR_ENTRY(event, RVPMU_CDELEG_PMU_FORMAT_ATTR),
- 	&format_attr_firmware.attr,
-+	&format_attr_counterid_mask.attr,
- 	NULL,
++/* QEMU virt PMU events */
++static const struct riscv_pmu_event qemu_virt_hw_event_map[PERF_COUNT_HW_MAX] = {
++	PERF_MAP_ALL_UNSUPPORTED,
++	[PERF_COUNT_HW_CPU_CYCLES]		= {0x01, 0xFFFFFFF8},
++	[PERF_COUNT_HW_INSTRUCTIONS]		= {0x02, 0xFFFFFFF8}
++};
++
++static const struct riscv_pmu_event qemu_virt_cache_event_map[PERF_COUNT_HW_CACHE_MAX]
++						[PERF_COUNT_HW_CACHE_OP_MAX]
++						[PERF_COUNT_HW_CACHE_RESULT_MAX] = {
++	PERF_CACHE_MAP_ALL_UNSUPPORTED,
++	[C(DTLB)][C(OP_READ)][C(RESULT_MISS)]	= {0x10019, 0xFFFFFFF8},
++	[C(DTLB)][C(OP_WRITE)][C(RESULT_MISS)]	= {0x1001B, 0xFFFFFFF8},
++
++	[C(ITLB)][C(OP_READ)][C(RESULT_MISS)]	= {0x10021, 0xFFFFFFF8},
++};
++
++RVPMU_EVENT_CMASK_ATTR(cycles, cycles, 0x01, 0xFFFFFFF8);
++RVPMU_EVENT_CMASK_ATTR(instructions, instructions, 0x02, 0xFFFFFFF8);
++RVPMU_EVENT_CMASK_ATTR(dTLB-load-misses, dTLB_load_miss, 0x10019, 0xFFFFFFF8);
++RVPMU_EVENT_CMASK_ATTR(dTLB-store-misses, dTLB_store_miss, 0x1001B, 0xFFFFFFF8);
++RVPMU_EVENT_CMASK_ATTR(iTLB-load-misses, iTLB_load_miss, 0x10021, 0xFFFFFFF8);
++
++static struct attribute *qemu_virt_event_group[] = {
++	RVPMU_EVENT_ATTR_PTR(cycles),
++	RVPMU_EVENT_ATTR_PTR(instructions),
++	RVPMU_EVENT_ATTR_PTR(dTLB_load_miss),
++	RVPMU_EVENT_ATTR_PTR(dTLB_store_miss),
++	RVPMU_EVENT_ATTR_PTR(iTLB_load_miss),
++	NULL,
++};
++
+ static struct riscv_vendor_pmu_events pmu_vendor_events_table[] = {
++	RISCV_VENDOR_PMU_EVENTS(QEMU_VIRT_VENDOR_ID, QEMU_VIRT_ARCH_ID, QEMU_VIRT_IMPL_ID,
++				qemu_virt_hw_event_map, qemu_virt_cache_event_map,
++				qemu_virt_event_group)
++	RISCV_VENDOR_PMU_EVENTS(QEMU_VIRT_VENDOR_ID, QEMU_VIRT_ARCH_ID_SPEC, QEMU_VIRT_IMPL_ID,
++				qemu_virt_hw_event_map, qemu_virt_cache_event_map,
++				qemu_virt_event_group)
  };
  
-@@ -1570,24 +1572,88 @@ static int rvpmu_deleg_find_ctrs(void)
- 	return num_hw_ctr;
- }
- 
-+/*
-+ * The fixed counters count cycles/instret whatever the event code is. Thus, a
-+ * fixed counter is used only if the counter list in the json (or config2)
-+ * names nothing but counter 0 or counter 2. Otherwise, a programmable counter
-+ * is picked if available.
-+ */
- static int get_deleg_fixed_hw_idx(struct cpu_hw_events *cpuc, struct perf_event *event)
- {
--	return -EINVAL;
-+	bool guest_events = event->attr.config1 & RISCV_PMU_CONFIG1_GUEST_EVENTS;
-+	int idx;
-+
-+	/* event_base is 0 on the delegation path; match via the original perf attrs. */
-+	if (guest_events) {
-+		if (event->attr.type != PERF_TYPE_HARDWARE)
-+			return -EINVAL;
-+		if (event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
-+			idx = 0; /* CY counter */
-+		else if (event->attr.config == PERF_COUNT_HW_INSTRUCTIONS)
-+			idx = 2; /* IR counter */
-+		else
-+			return -EINVAL;
-+	} else if (event->attr.config2 & ~GENMASK_ULL(MAX_FIXED_HW_CTR_ID, 0)) {
-+		return -EINVAL;
-+	} else if (event->attr.config2 & RISCV_PMU_CYCLE_FIXED_CTR_MASK) {
-+		idx = 0; /* CY counter */
-+	} else if (event->attr.config2 & RISCV_PMU_INSTRUCTION_FIXED_CTR_MASK) {
-+		idx = 2; /* IR counter */
-+	} else {
-+		return -EINVAL;
-+	}
-+
-+	/* Take the fixed counter only if delegated and free, else fall back. */
-+	if (!(cmask[0] & BIT(idx)) || test_bit(idx, cpuc->used_hw_ctrs))
-+		return -EINVAL;
-+
-+	return idx;
- }
- 
- static int get_deleg_next_hpm_hw_idx(struct cpu_hw_events *cpuc, struct perf_event *event)
- {
--	unsigned long hw_ctr_mask = 0;
-+	u32 hw_ctr_mask = 0, temp_mask = 0;
-+	u32 type = event->attr.type;
-+	u64 config = event->attr.config;
-+	int ret;
- 
--	/*
--	 * TODO: Treat every hpmcounter can monitor every event for now.
--	 * The event to counter mapping should come from the json file.
--	 * The mapping should also tell if sampling is supported or not.
--	 */
-+	/* Select only available hpmcounters */
-+	hw_ctr_mask = cmask[0] & (~0x7) & ~(cpuc->used_hw_ctrs[0]);
-+
-+	switch (type) {
-+	case PERF_TYPE_HARDWARE:
-+		temp_mask = current_pmu_hw_event_map[config].counterid_mask;
-+		break;
-+	case PERF_TYPE_HW_CACHE:
-+		ret = cdeleg_pmu_event_find_cache(config, NULL, &temp_mask);
-+		if (ret)
-+			return ret;
-+		break;
-+	case PERF_TYPE_RAW:
-+		/*
-+		 * Mask off the counters that can't monitor this event (specified via json)
-+		 * The counter mask for this event is set in config2 via the property
-+		 * 'CounterIDMask' in the json file or manual configuration of config2. If the
-+		 * config2 is not set, it is assumed all the available hpmcounters can monitor
-+		 * this event.
-+		 * Note: This assumption may fail for virtualization use case where they hypervisor
-+		 * (e.g. KVM) virtualizes the counter. Any event to counter mapping provided by the
-+		 * guest is meaningless from a hypervisor perspective. Thus, the hypervisor doesn't
-+		 * set config2 when creating kernel counter and relies default host mapping.
-+		 */
-+		if (event->attr.config2)
-+			temp_mask = event->attr.config2;
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	if (temp_mask)
-+		hw_ctr_mask &= temp_mask;
-+
-+	if (!hw_ctr_mask)
-+		return -EINVAL;
- 
--	/* Select only hpmcounters */
--	hw_ctr_mask = cmask[0] & (~0x7);
--	hw_ctr_mask &= ~(cpuc->used_hw_ctrs[0]);
- 	return __ffs(hw_ctr_mask);
- }
- 
-@@ -1627,10 +1693,6 @@ static int rvpmu_deleg_ctr_get_idx(struct perf_event *event)
- 	u64 priv_filter;
- 	int idx;
- 
--	/*
--	 * TODO: We should not rely on SBI Perf encoding to check if the event
--	 * is a fixed one or not.
--	 */
- 	if (!is_sampling_event(event)) {
- 		idx = get_deleg_fixed_hw_idx(cpuc, event);
- 		if (idx == 0 || idx == 2) {
-@@ -1654,10 +1716,13 @@ static int rvpmu_deleg_ctr_get_idx(struct perf_event *event)
- 		goto out_err;
- found_idx:
- 	priv_filter = get_deleg_priv_filter_bits(event);
-+	if (test_and_set_bit(idx, cpuc->used_hw_ctrs))
-+		goto out_err;
- 	write_deleg_hpmevent(idx, hwc->config, priv_filter);
-+	return idx;
- skip_update:
--	if (!test_and_set_bit(idx, cpuc->used_hw_ctrs))
--		return idx;
-+	set_bit(idx, cpuc->used_hw_ctrs);
-+	return idx;
- out_err:
- 	return -ENOENT;
- }
-diff --git a/include/linux/perf/riscv_pmu.h b/include/linux/perf/riscv_pmu.h
-index 46000a13529d0..98888bca393e6 100644
---- a/include/linux/perf/riscv_pmu.h
-+++ b/include/linux/perf/riscv_pmu.h
-@@ -26,6 +26,8 @@
- #define RISCV_PMU_CONFIG1_GUEST_EVENTS 0x1
- 
- #define RISCV_PMU_DELEG_RAW_EVENT_MASK GENMASK_ULL(55, 0)
-+#define RISCV_PMU_CYCLE_FIXED_CTR_MASK 0x01
-+#define RISCV_PMU_INSTRUCTION_FIXED_CTR_MASK 0x04
- 
- struct cpu_hw_events {
- 	/* currently enabled events */
+ static const struct riscv_pmu_event *current_pmu_hw_event_map;
 
 -- 
 2.53.1-Meta
