@@ -2,90 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F14606A31A
-	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 18:19:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49A6606A31D
+	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 19:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5GNb4kNB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1WKKwYZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vvg/5Sf0;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Jwl4BPB7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UY+O6on4Nm5FbpMBc6tM0sd/CBT8FltcSj9i2bqUTjI=; b=5GNb4kNBmlxULVzglA3ABg8Nqc
-	ef7TyWhXD+kKUwj42AFNGdDj+OKDezSgXgiUszvMvUxnbzoSJE+FgZv9dtkev02aAoMLwFDAdRtJ4
-	NohwOW/PHxCai4JNpRRNbCEJEUFe+Q9O5CG+ioVD0w5RYEeBcO61QYf6IPrgWAW9RKEW8C064OIwg
-	NHZwyO8Zn2il0EcAFULwJdQoqH3VBSfAJZC8D9aUhmCdd+Zu6y5bDk+QB4kSD8u8i73YLzsclTeZa
-	xp+kqdyIuM6FtV+JFa/IWn9tE3Dp8O6gEwpw3gjPKI2aoi428q4kn/VMXkcOYl5EasSJYN2LOzsh4
-	pO79WIhA==;
+	bh=07vM9NLDTZlkL0pKTh1d5M0n4BQkgDAAlP/pdrIp15c=; b=Vvg/5Sf0jj8Ol6iFpZ/dxXpibX
+	YoEXfvhgw5amOEC2mKUxzlv1siIxLnQ8G20eKOCCXrhH2GBTR0xya5Hounp3eaWVafnfM3PJzK5GU
+	KdVyjrcKVwD/bujN6HNWCfB6bVHdSWEMvFEVp65RTwh9+aUbG+yAejrpDQYhY4hFNo0DBQZufshLX
+	aLBAN52SN6QnBwTHeEAJ9gI2H6B1lRDRYQC+27IR1D5IoR8TBthZM217lgJHsT8G4fxDpR2lpP6Ie
+	m6unVnUzBzZABiFsYfj9m1yQnkA0QYQXsiATMwblQG2tJa1ikdR/KxxaEOpxtQWTnN5Boh6IQ8EMf
+	mggpebqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5De-00000001cjg-2kcz;
-	Fri, 11 Dec 2026 18:19:46 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xc5xy-00000001kg9-1eXu;
+	Fri, 11 Dec 2026 19:07:38 +0000
+Received: from smtprelay0016.hostedemail.com ([216.40.44.16] helo=relay.hostedemail.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5Dc-00000001cjS-335s;
-	Fri, 11 Dec 2026 18:19:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4462645F0A;
-	Fri, 11 Dec 2026 18:19:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5C391F01562;
-	Fri, 11 Dec 2026 18:19:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797013184;
-	bh=ZeChLwZKmx0SjFlN0DekJSIC7aYMkyCBHDwRu82Vb40=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b1WKKwYZsbKBFLXuA2Oz8cADI5etH/eDiBmSggt+RJksKLlYPwJcPcsZcX5JTU+kw
-	 sBnpyWdDrfkozj071CTMGLrHltuQcGTR6eW53kfNxMMSLBNoYUmPIwLmLJQN9Tn+9+
-	 15WkyAgzQzEz+ozBVg7EBs/+SImZbqVyx91kF5oyWk4fFlkpKfJlXu42aXD51GmjwD
-	 foX5dtWO1SuKvyIS+YGdHUd8t4joEONZB/gOapPL2ohVyUUI4nV3frJA/0bp8hc9RF
-	 FExnSXRSR4cNf5ocqCocu+8UdOCUpJG62whi4xhzkvkUX+2G6ySlHscwy+QAO+u+uB
-	 +nKm7jAJOkaiw==
-Date: Fri, 11 Dec 2026 18:19:26 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+	id 1xc5xt-00000001kfD-3E2O;
+	Fri, 11 Dec 2026 19:07:35 +0000
+Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9249A160B40;
+	Fri, 11 Dec 2026 19:07:26 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id 5D9F718;
+	Fri, 11 Dec 2026 19:07:06 +0000 (UTC)
+Date: Fri, 11 Dec 2026 14:07:04 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>,
+ Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, David Hildenbrand
+ <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn
+ <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
+ <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
+ <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin
+ <avagin@gmail.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah
+ Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Jiri Olsa
+ <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+ <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
+ Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui
+ <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
+ <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
+ <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
+ <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian
+ Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
+ <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul
+ Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
+ Jiri Olsa <olsajiri@gmail.com>
 Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
  boot
-Message-ID: <axw2Y8yWLYpODdz-@gremlin>
+Message-ID: <20261211140704.755b7980@gandalf.local.home>
+In-Reply-To: <axw2Y8yWLYpODdz-@gremlin>
 References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
- <axq_lF4hftlq50IK@gremlin>
- <20261211114524.5ce24fe2@gandalf.local.home>
+	<20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+	<20261209203133.6942f991@robin>
+	<20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+	<20261210092313.78d1a4a0@gandalf.local.home>
+	<axq_lF4hftlq50IK@gremlin>
+	<20261211114524.5ce24fe2@gandalf.local.home>
+	<axw2Y8yWLYpODdz-@gremlin>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261211114524.5ce24fe2@gandalf.local.home>
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: 5D9F718
+X-Stat-Signature: squz6719pzgj1u3pqa4xjkam5j91bzcf
+X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+0fGlMXllk5FM2E1NuNzdbQ2Nn2uxi9Ec=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=c0WQAzZA9Bq4G2vjilRnU6wG1Y3riqgfLry96ijZqW8=; b=Jwl4BPB7tey2/9tEPttqPN5yWyiBepJvtdpgwctqaYQ7vSWGvhYgWyoUHKcBM+xh4P0YDWgvUo63IShpH3skMTmkwScGlH5svl2qChjpBWNkyDLkUoZdCkMo3kn0QfKjDOIAhd1628f0MuGmqO/sZyIM/2c52J8toTbpDBwwzZQ=
+X-HE-Tag: 1797016026-25317
+X-HE-Meta: U2FsdGVkX19gg7caFpWiDwEH1V8yn1RU7vHh6umHvunRRRVh5tQJC+r0BKBlhge6rq4kxErsg3aaI8uKnPzC6Cug2H92m57J0C9aa91j8rDjGoG0I0Gua8VDI423yDPfdV/gZ/nuxaRQ2izLpfjvblharhJ5/Agh1oT2E4EtVe1ilM7sfQ1E4rbRBdIukhdxSNR++V/KBZfkH6FzF/Xd3ocsmfFqrgbX0NoAI7a1ulSXmFEbjcNyZ3nHklUGLdH+GLoVXAHLxdTuJxJ5e5ULQW9nMEyH3y/acsHLl5GV9zd+zo619h7BcFAOa/VxCEU0qN0ESzRy7eqNI5hDQnL+TetR2QGm8qYd
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_110734_032534_AE0629DE 
+X-CRM114-Status: GOOD (  22.40  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,283 +110,50 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 11:45:24AM -0500, Steven Rostedt wrote:
-> On Thu, 10 Dec 2026 15:30:00 +0000
-> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
->
-> > TL;DR - (IMO...) Boris is right. Steven is confused.
->
-> Funny, because I thought Boris and I are in agreement ;-)
+On Fri, 11 Dec 2026 18:19:26 +0000
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 
-Well that's good then :). Sorry for being a bit... exasperated here.
+> > Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
+> > been a very good reviewer on those. Because what happens is that the bug
+> > fix being sent to me can cause another bug, and Sashiko usually catches
+> > that.  
+> 
+> Yeah that might explain some of the difference in experience
+> here. Obviously get plenty of those too in mm, but also feature series as
+> well.
 
-It's really aimed at the AI slop rather than you... :)
+mm is also a much bigger subsystem than tracing is so I can imagine you see
+a lot more crap than I do. I've been very lucky as it's basically 3 to 1
+signal to noise for me with the AI patches. The bugs they find are
+legitimate bugs. That's probably because there's a lot of rarely used
+tracing features that have a lot of bugs in them when used excessively.
+Specifically the histogram and synthetic events (which really need a full
+rewrite, and I may even use AI to do that! ;-)
 
-Also needing a holiday ;) clearly...
+I usually send Linus fixes in two or maybe three release candidates. Now I'm
+sending a list of fixes *every* rc release! That has never been the case
+before.
 
-> > On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> > Since we're chatting on a series I'm maintainer for, let me be clear - no
-> > to this concept :)
-> >
-> > Based on my experience (and I'm getting exasperated trying to talk on AI threads
-> > based on actual experience to what feels like a brick wall) this isn't the case.
->
-> I'm sure you and I probably have different experiences here. The above is
-> *my* workflow. I wasn't telling others what to do.
-
-Right, sure. And I'm not saying I have it somehow objectively right or
-something.
-
-> > Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
->
-> Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
-> been a very good reviewer on those. Because what happens is that the bug
-> fix being sent to me can cause another bug, and Sashiko usually catches
-> that.
-
-Yeah that might explain some of the difference in experience
-here. Obviously get plenty of those too in mm, but also feature series as
-well.
-
->
-> I haven't received many (any?) patches for new features. Where I can see
-> this being a completely different story. If you are receiving AI patches
-
-Yeah they're... quite something :)
-
-> for new features, I'm sure you are getting crap you don't want. It's likely
-> a "this feature handles my specific situation" where a real change would be
-> something that should be much more broad. But people using AI likely don't
-> know to do that.
->
-> Thus, for the onslaught of AI patches I'm getting, I like the full AI
-> review as I've had many more real bugs reported than "no that's not really
-> a bug".
-
-Well, the bug fixes have tended to be of very poor quality and thus increase
-workload by needing to be taken over + reworked.
-
-Have done several of those, some of which became unwanted rabbit holes :))
-
-I think those can best be dealt with by being triaged and deferred to a
-TODO queue.
-
-> I also use patchwork, and only look at patches that are in patchwork. I
-> ignore most the stuff in my INBOX. This makes it really nice for those that
-> send you 10 different versions in one day, because patchwork only shows you
-> the last version. All the other ones are marked "Superseded". You can look
-> at them if you want, but by default, they are hidden.
-
-Right, yeah. From next cycle VMA gets its own tree so myself + my
-co-maintainers can figure something out to help there :)
-
->
-> >
-> > My inbox is already a disaster and I dropped all my reviewerships over this
-> > AI flood (I simply don't have the bandwidth or sanity for that), and yet
-> > there is more and more.
->
-> Hence why I use patchwork. I tell people, if they don't Cc'
-> linux-trace-kernel, it doesn't exist for me. Now for the patches that don't
-> go there, I still have my internal patchwork that reads my INBOX and it too
-> only shows me the last version.
-
-One can also (ironically) schloppen scripts for finding missed stuff via
-lei :)
-
->
-> >
-> > >
-> > > >
-> > > > Because even if it says "all good", it still doesn't have the creative
-> > > > thinking to actually even question a patch and say: why are you even doing
-> > > > this?!? This is a totally stupid thing to do, you should do it this way
-> > > > instead, or, no, don't bother doing this at all, this is not going to happen.
-> > >
-> > > Agreed. But I have stopped having to tell people to fix the stupid things,
-> > > which AI has been good at telling them about. But at the end, it is a human
-> > > that makes the final decision.
-> >
-> > Honestly, your recent posts sound like you just woke up yesterday and
-> > noticed the AI slop problem.
->
-> No, I've been talking about this all year too. I'm the one that first
-> brought up that we need a tag to notify maintainers that a submission was
-> created by AI. My recent post was about me for the first time using AI for
-> a patch and realizing that it really did all the work. It had nothing about
-> being on the receiving end but everything to do with being on the sending
-> end.
-
-Sorry for putting it so bluntly, but it sounded like you had almost only
-just encountered this stuff. Perhaps I'm just jealous of somebody in that
-position :)
-
-Maybe you not having used them on the other side + having fewer or no
-non-fix series (though the fix series are also pretty much hideous, sadly).
+It does make my workload higher, but I actually like the fact that bugs are
+being fixed. Even if they are for rarely used features. I'm working on making
+them more known and using them more.
 
 
->
-> >
-> > I would suggest listening to those of us who've been dealing with this for
-> > months and months and are somewhat at the end of our tether with it.
-> >
-> > And again, I'm glad that somehow works for you, but all my experience of
-> > this is the complete, diametric opposite.
->
-> Perhaps its the tooling you are using. I've given up using my INBOX as a
-> patch receiver long ago. I'll still go through it and reply, but I skip a
-> lot unless I know the person sending the email. Which is why it hasn't
-> bothered me. Yeah, it's annoying going away from your desk and coming back
-> with over a 100 email patches. But I use claws-mail which has a quick
-> keyboard shortcut to select a thread as "read" and I move on. I'm told mutt
-> has similar features.
->
-> Masami used AI to create his own custom email client that does all sorts of
-> shortcuts. I need to get that from him.
+> > Please take some time off and relax. You deserve it. It really sounds like
+> > this is taking a toll on you and I do care about how *you* feel.  
+> 
+> Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
+> irate, but at the schloppers more than anything/anybody else...
 
-I've done a lot of this, and it doesn't change the volume problem.
+Hey no problem, I fully understand your frustration.
 
-We're changing how we work in mm that'll make ignoring easier, at least.
+BTW, completely off topic, but I did order your book and received the
+digital copy of it, but when am I supposed to get the hard copy?
 
-> Probably because mm gets many more patches that add enhancements than just
-> bug fixes. The tracing subsystem gets mostly bug fixes. I probably can
-> thank eBPF  for that, as when people want custom tracing, they most likely
-> just create a eBPF program to do it for them and they don't need to modify
-> the tracing subsystem.
-
-I mean, the fix patches I see are still usually appalling, unless entirely
-mechanical, really.
-
-So really all the same stuff applies there, and also they tend to be more
-duplicative, and you also get 'fixes' which are not fixes at all.
-
-In a way I find they're worse, because you don't want to ignore actual bug
-reports...
-
-
->
-> >
-> > >
-> > > >
-> > > > Unless we decide to relinquish control and we all can go shopping and let AI
-> > > > do everything. I pity the humans who would do that...
-> > >
-> > > One thing I've started noticing is the AI code tends to be harder to
-> > > maintain. One specific thing it loves to do is to duplicate code all over
-> > > the place. I guess it could be taught not to do that, but for AI, duplicate
-> > > code is not an issue. But for us humans, if we make a change, we need to
-> > > know where those duplicates are. Having helper functions is much better.
-> >
-> > It's so much more than it is duplicative, in general it _can't write kernel
-> > code to save its life_.
-> >
-> > Not unless it's _entirely_ mechanical.
-> >
-> > BTW I don't know why you write this in a tone like you're trying to save
-> > the LLM's feelings though? 'But for us humans'? What?
->
-> Heh, interesting take on my "tone". I have no care for an LLM's "feelings".
-> The point of the above is that AI can likely handle crappy design better
-> than humans can. But that's not an excuse to allow there to be crappy
-> design.
-
-Yeah sorry probably put it too bluntly, I mean to say 'for us humans' to me
-seems to be almost sympathetic, as if we should tolerate the LLM generating
-terrible code.
-
->
-> >
-> > Either kernel code is upstreamable or it's not, end of discussion.
->
-> My comment above did not in any way, shape, or form, disagree with the above
-> statement. So there's no discussion to be had. :-/
->
-> My discussion was pointing out what AI can handle and what humans can. It
-> was not saying that the Linux kernel should allow this shit because AI can
-> handle it. Because what's in the kernel should most definitely be something
-> a human can read.
-
-Right OK, then agreed.
-
->
-> >
-> > >
-> > > That is just one example. I'm sure there's more where AI's code generation
-> > > is great for the current environment, but it may not be best for adapting
-> > > for later changes (unless a human tells it to).
-> >
-> > Absolutely ludicrous. Whose feelings are you trying to save here Steven,
-> > it's an algorithm??
->
-> It's absolutely ludicrous that you think I'm talking about feelings! The
-> above is stating that AI can only learn when a *human* teaches it. I'm
-> using "human" to point out where humans are needed. It has nothing to do
-> with being *nice* to a bot. :-p
-
-:)) I mean I guess what I was saying was...
-
->
-> >
-> > 'It may not be best for adapting for later changes' IT ISN'T
-> > UPSTREAMABLE. It's crap.
->
-> Boy, you really are misreading what I'm talking about.
-
-... let's be blunt about the situation.
-
-The more constructive way to put it perhaps (sorry) is that this feels a
-little couched, letting this stuff off too lightly.
-
-So rather than saying 'well AI tends to do X, Y + Z' I rather we say 'it
-generates terrible code'. Of course, your experience might vary, but this
-is what I've found.
-
-I fear that being unclear risks kernel AI policy being itself unclear.
-
->
-> >
-> > The human pass is critical, a human brain is critical.
-> >
-> > 	AI + SKEPTICAL expert = force multiplier.
-> > 	AI + anything else = complete f-ing disaster.
-> >
-> > I deal day-to-day with this crap, banging my head against the wall
-> > wondering why I'm having to put up with it.
->
-> Unfortunately because it's here to stay. We need to come up with ways to
-> handle it. Banning it will only postpone the inevitable.
-
-I wasn't suggesting banning it :) I mean here I say AI + _skeptical_ expert
-= force multiplier.
-
-And yes I agree we have to deal with it, I've spent quite a bit of time
-engaging in AI threads with concrete proposals. I also (not sure if I said
-here but to repeat if I did) think we'll find our way through it, but it's
-going to be messy.
-
->
-> >
-> > Then I try to give input to AI threads where I have to SHOUT to even be
-> > heard while people pontificate about AI this and AI that.
-> >
-> > And then I come to a thread on something I maintain here
-> > and... yeah. Really looking forward to some time off quite honestly.
->
-> Please take some time off and relax. You deserve it. It really sounds like
-> this is taking a toll on you and I do care about how *you* feel.
-
-Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
-irate, but at the schloppers more than anything/anybody else...
-
---
-Cheers, Lorenzo
+-- Steve
 
 _______________________________________________
 linux-riscv mailing list
