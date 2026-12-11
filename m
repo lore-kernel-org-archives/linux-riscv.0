@@ -2,75 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA2A606A325
-	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 13:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2420F606A31D
+	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 14:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w+rOQDza
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J9w+ySwx;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=aHjcJbGT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:Message-Id:MIME-Version:Subject:Date
-	:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:CC:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FTo13DmEOyIwhTZ7k/LmOt/3p2bRipcBY9EOekWn3iI=; b=w+rOQDza6OvVLahGmn/lVIKfIe
-	4IQ3VHZiUKKuzRWCb0KdIQ65Jq47sNVPndVBtCLTw8D3XzKjtmWqm24B94zPKRgKCFh3es1O83D8f
-	f4ZotlCnzQ3VkxXi5vKOTJevy45ADMyTq55p0fzWzfULw7ngocmamsK7niN5/f7nakruvQTPFd+3T
-	WlqWIZvpWjv2QgL8plQ3HE0yxbELFz4/nqERcXMY/bYk2vPNrFbQq8Z8xDiUfv9cSB+lENU9Fa3pO
-	XQhYsFxXUICRFXYpGI852lVl4etj62qaFHh1lK7g0OoBqLemGyiKCrpLLlQ4H3r/ZAWKBYrVxUTBs
-	ObtfIHyw==;
+	bh=a+1u0qOEsTz5HkwyT+ztNCWwzX0UklLZhgugPbKJ9eE=; b=J9w+ySwxtG7Lp4QzA3mI1fgLUQ
+	atMpPNfkXJl048b61DqJn0r7rpwwfghoyJEbSuwLnfw7MY+1F3O/RpnWI6bJGFsSOXS6jInHwuuMU
+	fu373Ythz7VGew4PJnFGjOwhLsm+6yCT0RZDSSmjrx4NtODOZicVVQjsPSjqS5/HShdcCowP7xmf0
+	ap1kKN3W3q1rROLDkvcvviqKQC+dL+uLb3LGTcYNQ4nHMMVPFwHlAfpMoOOyjFJ139OKBm9Dkxe6+
+	OK7sIfbDQrrtwJa6R3OxmqYG3ZBzSudvizrhxlJKQn9IPFSX0w/JzP0bmRonwl8GMWlvZZte+GIvx
+	Wt/7OAJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0wH-00000000qDx-1ckb;
-	Fri, 11 Dec 2026 13:45:33 +0000
-Received: from smtp25.cstnet.cn ([159.226.251.25] helo=cstnet.cn)
+	id 1xc1Hi-00000000uxw-3bms;
+	Fri, 11 Dec 2026 14:07:42 +0000
+Received: from esa.microchip.iphmx.com ([68.232.154.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0wD-00000000qDS-3dLl
+	id 1xc1Hf-00000000ux0-365s
 	for linux-riscv@lists.infradead.org;
-	Fri, 11 Dec 2026 13:45:32 +0000
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.100.186])
-	by APP-05 (Coremail) with SMTP id zQCowACXM7lf_htrnzIJAw--.46606S2;
-	Fri, 11 Dec 2026 21:45:04 +0800 (CST)
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Date: Fri, 11 Dec 2026 21:44:55 +0800
-Subject: [PATCH] perf symbols: skip local label names in RISC-V binaries
+	Fri, 11 Dec 2026 14:07:41 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796998059; x=1828534059;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=jhs2zitvXYAnCMUkk8KejAWYoEcswr9vaWdaw3NVpTg=;
+  b=aHjcJbGTid2waLRqbAiA3Oz1lwuzzJ6AiXE+JmD4HdyufiY5ClWKCtJe
+   kIFsD2156YNoWz6G26RbOHdBDWQWMi7IIh+EToMezzL7fzrkERRuhTMlf
+   mAVpBCmSfaKuNDGwoOePJQkPcvf7zq3XR6k6FJ4S5TfVBDVYOVGo4/RIg
+   LWlUCKdmpa3vyEM6yNkd7X6rmIwGqpN2VAY+PbabwwJdj3gk3K7X0+09q
+   7XyL5BAKHE61DYQZbPYm38KyiCERsEvCQFlVn4iNFcO+qD3hiDC3ko4WE
+   vd1UnZQPhNBWLEYdjgqU+PwTO0xIyCkwfcPgu5htPXS8X4W8dAk8Jc8UR
+   A==;
+X-CSE-ConnectionGUID: 85cOiY4bQBqtVn/Ybvv3Qw==
+X-CSE-MsgGUID: VMtgXmeLT8KGVnRak+4rDw==
+X-IronPort-AV: E=Sophos;i="6.29,93,1794898800"; 
+   d="asc'?scan'208";a="66777080"
+X-Amp-Result: UNKNOWN
+X-Amp-Original-Verdict: FILE UNKNOWN
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:07:38 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
+ chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Fri, 11 Dec 2026 07:07:37 -0700
+Received: from wendy (10.10.85.11) by chn-vm-ex01.mchp-main.com (10.10.85.143)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Fri, 11 Dec 2026 07:07:35 -0700
+Date: Fri, 11 Dec 2026 14:07:26 +0000
+From: Conor Dooley <conor.dooley@microchip.com>
+To: Ze Huang <huang.ze@linux.dev>
+CC: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Ze Huang <18771902331@163.com>, Conor Dooley <conor@kernel.org>, Paul
+ Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	<linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>
+Subject: Re: [PATCH 1/4] dt-bindings: pinctrl: canaan,k230: Describe the APB
+ clock
+Message-ID: <20261211-party-puma-0287e137b79d@wendy>
+References: <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-0-1412e6c93649@linux.dev>
+ <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-1-1412e6c93649@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261211-perf-rv-ignore-local-label-name-v1-1-f41cabe3c33b@iscas.ac.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNwQrCMAyA4VcZORtYAhP1VcRD26UzUtuRziGMv
- btVj9/l/zeoYioVLt0GJqtWLbmBDh2Eu8uToI7NwD0fiYlwFotoK+qUiwmmElzC5LwkzO4peAr
- nkT0PQ+wJWmU2ifr+Ha63v+vLPyQs3yzs+wdo9zWNgwAAAA==
-X-Change-ID: 20261211-perf-rv-ignore-local-label-name-8c9d2b255f01
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>
-X-Mailer: b4 0.15.0
-X-CM-TRANSID: zQCowACXM7lf_htrnzIJAw--.46606S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7tw4DZw1DJr1kXF1DZr48tFb_yoW8GrW7pr
-	97CF4fGwn8XFyF9an0qF4rXFW7WrsxZrZ2kr1ay3yfCFn2vF1DXrZFqFnxWr1jvr4xZa10
-	yFWjqryYgwn7AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9j14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s
-	0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xII
-	jxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr
-	1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxa
-	n2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4
-	AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE
-	17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMI
-	IF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4l
-	IxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvf
-	C2KfnxnUUI43ZEXa7VUbGQ6JUUUUU==
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+In-Reply-To: <20261209-zehuang-k230-b4-pinctrl-iomux-clk-v1-1-1412e6c93649@linux.dev>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_054530_292244_78488D7B 
-X-CRM114-Status: GOOD (  10.75  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261211_060740_078020_D1201854 
+X-CRM114-Status: GOOD (  15.58  )
+X-Spam-Score: -5.2 (-----)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,59 +89,102 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Cc: linux-perf-users@vger.kernel.org, linux-riscv@lists.infradead.org, Icenowy Zheng <zhengxingda@iscas.ac.cn>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============8878087931981934488=="
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Kernel modules are partial linked object files, so many local label
-names starting with ".L" are present in them, pointing to addresses
-covered by other symbols (e.g. real function names).
+--===============8878087931981934488==
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="yvdgu+gkVr0NQrcL"
+Content-Disposition: inline
 
-This fixes kernel-space callgraphs with a GNU addr2line (which would
-ignore local labels and report the correct function name) when code in
-modules are involved.
+--yvdgu+gkVr0NQrcL
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
----
- tools/perf/util/symbol-elf.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+On Wed, Dec 09, 2026 at 03:05:35AM +0800, Ze Huang wrote:
+> Describe the clock used to access the IOMUX registers. Leave it
+> optional to allow existing DTBs without a clock specifier.
 
-diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
-index 1e2716c6af457..e3405d54e6081 100644
---- a/tools/perf/util/symbol-elf.c
-+++ b/tools/perf/util/symbol-elf.c
-@@ -1650,10 +1650,12 @@ dso__load_sym_internal(struct dso *dso, struct map *map, struct symsrc *syms_ss,
- 				continue;
- 		}
- 
--		/* Reject RISCV ELF "mapping symbols" */
-+		/* Reject RISCV ELF "mapping symbols" and local labels */
- 		if (ehdr.e_machine == EM_RISCV) {
- 			if (elf_name[0] == '$' && strchr("dx", elf_name[1]))
- 				continue;
-+			if (elf_name[0] == '.' && elf_name[1] == 'L')
-+				continue;
- 		}
- 
- 		/* Reject kernel mapping symbols for kernel DSOs only */
+Sounds required to me, without this the hardware won't work properly?
 
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261211-perf-rv-ignore-local-label-name-8c9d2b255f01
+Can be optional in the driver of course, but here I think it should be
+made required and have a fixes tag.
 
-Best regards,
---  
-Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Cheers,
+Conor.
 
+>=20
+> Signed-off-by: Ze Huang <huang.ze@linux.dev>
+> ---
+>  Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml | 7 +=
+++++++
+>  1 file changed, 7 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctr=
+l.yaml b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
+> index 0b462eb6dfe1..e7b7cdd3d872 100644
+> --- a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
+> +++ b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
+> @@ -21,6 +21,10 @@ properties:
+>    reg:
+>      maxItems: 1
+> =20
+> +  clocks:
+> +    description: APB clock for the IOMUX registers.
+> +    maxItems: 1
+> +
+>  patternProperties:
+>    '-pins$':
+>      type: object
+> @@ -108,9 +112,12 @@ additionalProperties: false
+> =20
+>  examples:
+>    - |
+> +    #include <dt-bindings/clock/canaan,k230-clk.h>
+> +
+>      pinctrl@91105000 {
+>          compatible =3D "canaan,k230-pinctrl";
+>          reg =3D <0x91105000 0x100>;
+> +        clocks =3D <&sysclk K230_SYSCTL_IOMUX_APB_GATE>;
+> =20
+>          uart2-pins {
+>              uart2-pins-cfg {
+>=20
+> --=20
+> 2.56.1
+>=20
+
+--yvdgu+gkVr0NQrcL
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxwDngAKCRB4tDGHoIJi
+0lQ9AQCVgmkNIpqzpdyO+05A4qKlt0qJSpEhxcL8C6/L/ZaDYQEAiG67bNtfk/RV
+FdrgDzdy/v+C0tsp/UfUd6PfGcjofA0=
+=/VON
+-----END PGP SIGNATURE-----
+
+--yvdgu+gkVr0NQrcL--
+
+
+--===============8878087931981934488==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
+
+--===============8878087931981934488==--
+
