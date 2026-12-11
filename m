@@ -2,110 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0303A606A31D
-	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 17:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274DA606A31A
+	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 18:13:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SsAu9Zd6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Z14LxF3U
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QviIaEb2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qBV5hX0p
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
-	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
+	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Q5Lc4+2ROi2vbmCWW1PJWRZagShDO+OYNWpAugzDYxA=; b=SsAu9Zd6Zmg+1rOai+anrdx3Mf
-	Y41+Mdx8ZG+hN4X8cd0zIIwVV5tmO0RLQLcMIaCcchuCsRPn/fmiIrADxncNaXXW1MOunovjyGCWy
-	ahKg631TSEJ0wlLwlXP1XcumXncfE1wVTzRupkb30NP2lDkDx1MvYXpr5XGsWaQG/7sdF/Mpmdj32
-	eAHPEflMOeE0/Dzg23sO7Sp9by+xCFYTxYtHK0ikwHHRpdPvM54g09Mp53P7f/TWtE1hbbm5Cfk+Z
-	Yeo82VXrB7ujaCxcvmZbPPovekCGzZCP0crQQJdIlveWKl0XhlRAF0IoCVs7mBlQNwl9aSgKicr0G
-	bmEvxf6Q==;
+	bh=RQ84jvQ6d9qnI2tnFgP55/I1a9OP3A4fr6fTN1Q+XIw=; b=QviIaEb24M0WFulxYVzk+mH62a
+	dLp6s0A9ldoAIdCvu1qv/NZoe+eaIhhwp4U8Qsz/ekpMu9Qz+8GFiGSqnwzKmElW5Oi5c92E7Ixji
+	ITzNRCCz7c0Qatyf6j7sr/zW8QpfFMfvI5Y44krcYiawNdFzQ3tSM7Hqbd2vZ8CZ/sKPSPe3R+OXf
+	cmYgO4n8g8ueD9NjKWoxfmwxaXb7UCprJVvqL0gaExBEphSVaHxgoUI8ccIEEOw+V8lNuZ1j1XdCo
+	Eu44jxc3sJULy08Q5w/UKRad0Fdzwt3QYuZAYKA3cfzo5B9rlB8eDV2ARsQ/jS/oNs3G2734nnCbh
+	eV4Kfhpg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4ZD-00000001UST-1nXa;
-	Fri, 11 Dec 2026 17:37:59 +0000
-Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
+	id 1xc57S-00000001ahG-2m41;
+	Fri, 11 Dec 2026 18:13:22 +0000
+Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4Z8-00000001URN-2mSY
+	id 1xc57O-00000001afj-2T9A
 	for linux-riscv@lists.infradead.org;
-	Fri, 11 Dec 2026 17:37:57 +0000
-Received: by mail-pg1-x529.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so424622a12.0
-        for <linux-riscv@lists.infradead.org>; Fri, 11 Dec 2026 09:37:54 -0800 (PST)
+	Fri, 11 Dec 2026 18:13:21 +0000
+Received: by mail-pl1-x636.google.com with SMTP id d9443c01a7336-2f03eeda984so7147535ad.2
+        for <linux-riscv@lists.infradead.org>; Fri, 11 Dec 2026 10:13:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797010674; x=1797615474; darn=lists.infradead.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9bMVlH+/aX2n5dTqP61reRo0SP2AAHj16MIJKHS13gs=;
-        b=Z14LxF3UYWKlMbSAKwFrD75svXyxnJdP4eq9Iqtit6suayveZPCZZFExcCzCT2RJ58
-         qE0ZqagYZCGPPXSF1dwpWdOmyRMb6uNwzGs5soKIO+TcuYrkVs4GUDs/OJPX+EEZxyqH
-         EUDVXhlV8XLbkplspTzQSm/cMgR4h9W2EHzquUJcyd1kH+g03MEOuDVneFogNeqaDNuR
-         urLMlAJ9fcxVUBdKh+p8M0w3xEdVkeBiwNrnhXICSPoxtlhhExJCCnUbPOlb48q2FNeq
-         7W5WLyjeE9d1wVlGvnZPWztH8EpFZBFMkN2Sm0/tySiQLOR03RybNw+KPiov7CfM3Q1U
-         InUQ==
+        d=google.com; s=20260707; t=1797012797; x=1797617597; darn=lists.infradead.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=MCOfG9ki+cMhpXmsZGj6AfW844sxz31EKmg/Taza5E0=;
+        b=qBV5hX0pFrl3keVNvIHXagD0g1aP+hxnxewR2JNXRaYWT3UusVSrUdrZAYGxE9dDhT
+         Ft6lxmLzkXo6Le/GL10SbtGdBHwSf84UGpzILjA4a/9rOBcBBl6gwZ/jQ3sqVL1VGe8N
+         C/OsHCJp0rASiNIJcBQL8tlWv/WLAk0a1YmPspLBffHV9iAL+Y09tPBp7DJJ5oQ00nmr
+         Ab5hyYdwMlpSV3OqtrTcXUN+LJEfUI+oq7brZ8Umv8KinzCcucxnm5XZQci0CEdDoS6U
+         Bje21k1vzSxjZ5TiRjIWS3N8Ti6AbdK+3VeDH4CfBQShS/Wr0SgbYteX4FeNSbGOwjWW
+         +Jvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797010674; x=1797615474;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9bMVlH+/aX2n5dTqP61reRo0SP2AAHj16MIJKHS13gs=;
-        b=vrxe8hJxJ+Gj8k4yKzMB9Q+mgGrx1M8AyhSNP8AaNdP2477L2JvDCgFQ1rQzjyHFm7
-         gDvAmJ19jt00LS53Cg0XBKb0PT9trwyqHcyGiSaakKUE32KZJlp/sbWwvmlzhs/zEs8W
-         kmJSdVgD/8DEGsu3RLblHETVe+Snxp5FcJjWFiTiBvEVT3mMZU8gqC77MtxZMcGCmfHO
-         4UpmawUL5w4buPrYz/q+Hfilv/LJ7S0VFhdqBI4sBGU/bF5H8tzAOoT97/VgaXamveEs
-         ODcXUZ9EmZiXDB/a8IlwUqfDRCXaF4CPKlB4YH92gfyqQ6V0v/xBhynAJ1ahJbCVI17F
-         qMEw==
-X-Forwarded-Encrypted: i=1; AL+hErHic1TiI88lBjLwC34i3jl9lOIszQOtxR6F3G521HZsqexKxfRgZMXbHF+x/QVqajK0KXzloyCzybgW0Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEC3BKEBVmSmSI1tTvAlL1i7YFBY64P+jJWD0nLksLiLpsReRoX
-	fKqHhDjkC672OYfUUZ/3g0yMg+8O71qHUS4qtaSqelQTbyyTTp5htF/LyQUeOLmq5DA=
-X-Gm-Gg: AZFdTZemH2wedgdTHJFzxldO7yNFJYd04sUPNzOl4pFEspxkxsLBFghoZ1yV9J/bW+b
-	T4lF5aopFANGfkuF/cvId3R25wx7KpHDjUcGoU5OQ6+NzwAlWU6fGQpd0+VexlBdMWbZW1pH0kP
-	GPMcw450fX0RdhbqjjAUV1eWG3wvU/X6RQvMN9ACa08Ox4Pz5YtucqeIey05m0F57y5nNm5bOO1
-	NYiCsBq11N3a/cJH8+X+mLIDfyKb7wjo8/EKWsqAeOqPacGkvXnQNcJX5HBjw0aDyefdtcf6+M5
-	693UehxHDFc1fulmb9LgWemm/D5x6gpfOcCeAapi6DEbfxR6R5/EGEibUNijrxt50xYv8lTAZ5k
-	uExSTqejauyvgltkJ9zQk1HgP4T/xKZ5xYwAKKQrRyH1dbIfmaB9U1EXivYt/z7kkmah/rGFEVe
-	htCsfrCXV+NgJB+aT6H+m3E64Qnz9Rjds6oByUecsM76ajBTA2lBgP8YnCxOQzDOQKdNqnu+3tM
-	bJtNECj8dSBXEq/ryX7Kvu4XwK9NG3pCidNmVF5LbHwg9noYHZLK8ZFOZ9wft5dAAdmlQCyerwY
-	lOlRyLp/yI06s0VfW5fFN17g/0feoCoFoX8jZPdyQnOzCqE=
-X-Received: by 2002:a17:90b:4fce:b0:3ac:adce:60ad with SMTP id 98e67ed59e1d1-3b8ba6e274dmr2479637a91.22.1797010673630;
-        Fri, 11 Dec 2026 09:37:53 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b8bf5542b7sm4625166a91.17.2026.12.11.09.37.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:37:53 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: Jiayu Du <duge1256@gmail.com>,
-	srini@kernel.org
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	dlan@kernel.org,
-	troy.mitchell@linux.spacemit.com,
-	me@ziyao.cc,
-	aurelien@aurel32.net,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	p.zabel@pengutronix.de,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Jiayu Du <duge1256@gmail.com>
-Subject: Re: [PATCH v4 0/3] Add read-only SpacemiT K3 eFuse support
-In-Reply-To: <20261129144250.3212056-1-duge1256@gmail.com>
-References: <20261129144250.3212056-1-duge1256@gmail.com>
-X-Rvlab-Draft: True
-Date: Fri, 11 Dec 2026 09:37:52 -0800
-Message-ID: <7h7bhfn2fj.fsf@baylibre.com>
+        d=1e100.net; s=20260707; t=1797012797; x=1797617597;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MCOfG9ki+cMhpXmsZGj6AfW844sxz31EKmg/Taza5E0=;
+        b=2qVJZu5S3wbQyApqGrA7mUMr5Z3cAzTa0F9byxqoe8F0q5zTpuNQBGDFVgN1tta3Bv
+         NnfaXzMHdZXbBx50uBbb/gbFt59F9j/q6/IHpqmj/UNBsM6YFDaCPDicF7OSlkUUiwZj
+         TNGsi/uS3rbR3K6tAkUnuBkflv2mgnA5p1mfh0ZVeO4yCzk5m1s5nABaVftDP2a4q6qz
+         NPbcb2QSPVHZiTOhhm7BkS6DaOneXhXgPlFoS1CfRcKlF81XrW7mlRrHAGN3AUD5+kKb
+         XhmTl3PNOXcZzFQi7mdTgxVZiQocxuYvV43JobAIkRhhtuVa7nSkFGFFtWDuqF0LuNZm
+         NcHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFI3Ir4qN9GBWgzIc6eiLfBghXeoz7wp3aI4bTibW5wzzsgulurLX5xEirguw5BeoaAmaaCZz+CH9Lubw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uE+VaiZlw8m4BXBi9mBtJl7l6GYOGUxmL8qNIg+P9kmKIB7niFI
+	URJ6eKuLvJ3p8ZEabMjqm4bbnbpPi4WeWIWsXP1vDPhPw1i8dT3CS2MituO1l2Qm8A==
+X-Gm-Gg: AZFdTZdvzbRDoQh3VbAByNOOnjgBo6fL9p0yVMztMXroQKLhE+8/WKhqxmygeH4JUOG
+	hNLdi4nWLOwkt4lhbOaUPCvD8l62zIjVQVXQzkGjY26aD1rd7IClZIpAORKyFxWd3RXIVfaE1Uw
+	i/SSAJThITWDW5857XxTl+gcckZnjQibSIP1gAAvWz7SWXwFVV10YYFyJu2S90I+gOmz/JfiDjd
+	8Y6/IFhFtlYPpb8iUjNeM2y49bDcyXq67fVfYNfoxGRoDmSqLGYUPzGqlKf/5gl6PR7hyKCUbVM
+	dgINdg9GPhCjmKFrKrqHNh59IWcXXX2D8bTec8Uv5JfQ2DJff06Fd7lh13wbGcwKZTBwlSqI0rO
+	FuTGSrsdYg3TWDanNdIuakmq4AW9h+5DWKnciS/M1fDjtir8tjGHFw4g4lNAXrfJl/f9mwWEywe
+	ctJyMM45oeN2m2sBi2VJawQvtGFkiNabIxWiDI13A1qz8FE6T/QjrQ0cFJGt+pdirYlw6/iHsd+
+	4jAqnCEvpJTelDsFqGJ7byIlltfT72gZVn2hR6/zK1dRNzGTrMQDhTSFFb98sKOQ2RqQgmTlcfT
+	Q/16w0v2MlYCRqLwUfmYzDf+YqsoYiBijLoXoYxnKPIi3s5QI5y6PnqzWspN5T33mJNo7wTPR9v
+	ftPBUeg4M8A==
+X-Received: by 2002:a17:903:2b0c:b0:2f0:4ebf:84e5 with SMTP id d9443c01a7336-2f47bc42876mr39937765ad.45.1797012796141;
+        Fri, 11 Dec 2026 10:13:16 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d8d0511sm23776465ad.5.2026.12.11.10.13.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 10:13:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+Date: Fri, 11 Dec 2026 10:13:14 -0800
+Message-Id: <DNI3VD8KKTYH.OUB0S41QAKTU@google.com>
+Cc: "David Matlack" <dmatlack@google.com>, <kexec@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-pci@vger.kernel.org>, <linux-riscv@lists.infradead.org>, "Albert Ou"
+ <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Alex
+ Williamson" <alex@shazbot.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
+ "Jacob Pan" <jacob.pan@linux.microsoft.com>, "Jason Gunthorpe"
+ <jgg@nvidia.com>, "Josh Hilke" <jrhilke@google.com>, "Lukas Wunner"
+ <lukas@wunner.de>, "Mike Rapoport" <rppt@kernel.org>, "Palmer Dabbelt"
+ <palmer@dabbelt.com>, "Parav Pandit" <parav@nvidia.com>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>, "Paul Walmsley" <pjw@kernel.org>, "Pranjal
+ Shrivastava" <praan@google.com>, "Samiullah Khawaja" <skhawaja@google.com>,
+ "Shuah Khan" <shuah@kernel.org>, "Vipin Sharma" <vipinsh@google.com>,
+ "kexec" <kexec-bounces@lists.infradead.org>
+Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
+From: "David Matlack" <dmatlack@google.com>
+To: "Christoph Hellwig" <hch@infradead.org>, "Pratyush Yadav"
+ <pratyush@kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261202003955.3607156-1-dmatlack@google.com>
+ <20261202003955.3607156-2-dmatlack@google.com>
+ <aw_GRSQ9qoLhShG4@infradead.org> <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
+ <axEgAvVcYmO606II@infradead.org> <2vxzzeumtyul.fsf@kernel.org>
+ <axwgO_o0CmKt5Tiu@infradead.org>
+In-Reply-To: <axwgO_o0CmKt5Tiu@infradead.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_093754_704260_E3EA57B0 
-X-CRM114-Status: UNSURE (   4.32  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_101318_755360_4812ED0F 
+X-CRM114-Status: GOOD (  14.17  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,26 +119,43 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 29 Nov 2026, Jiayu Du <duge1256@gmail.com> wrote:
-> This series adds read-only NVMEM access to bank 0 and bank 7 of the
-> SpacemiT K3 eFuse controller. These banks contain temperature calibration
-> parameters and other configuration data.
+On Fri Dec 11, 2026 at 8:09 AM PST, Christoph Hellwig wrote:
+> On Thu, Dec 03, 2026 at 10:58:26AM +0000, Pratyush Yadav wrote:
+>> >> it, since that's how drivers like vfio-pci are expected to preserve
+>> >
+>> > The main concert is adding it without a real user, which is a complete
+>> > no-go.  But even with a user like vfio-pci (which should have been part
+>> > of the series) this looks dangerous enough to not be exported globally.
+>> 
+>> Why do you say it is dangerous? What's so bad with modules being able to
+>> register with live update?
+>
+> That you can now persist arbitrary state for every piece of loadable
+> code.  This includes every bit of malware.
 
-Tested on a K3 Pico-ITX on top of riscv for-next (v7.4-rc4-26).  Unlike
-Iker's early unit, both banks on this board have data (16 nonzero bytes),
-the other banks read back as zeroes, and the contents are identical across
-re-reads and an unbind/rebind.  
+For this series, I'll drop this patch in v2 and make the test driver
+built-in instead, as drivers/pci/liveupdate_test.c behind a new
+CONFIG_PCI_LIVEUPDATE_TEST option, so the selftests won't need any new
+exports.
 
-Tested-by: Kevin Hilman <khilman@baylibre.com> # K3 Pico-ITX
+This patch is also part of the VFIO [1] and IOMMU [2] Live Update
+series, where vfio-pci and iommufd need these exports. Is your
+preference to use EXPORT_SYMBOL_FOR_MODULES() there?
 
-Kevin
+On the concern itself, couldn't a malicious module that is already
+loaded corrupt the next kernel with or without Live Update, e.g. by
+modifying the kexec image in memory? And that is a broader attack
+surface since it affects normal kexec (withou Live Update) as well.
+
+[1] https://lore.kernel.org/kvm/20261102153656.1431701-1-vipinsh@google.com/
+[2] https://lore.kernel.org/linux-iommu/20261123044949.3610702-1-skhawaja@google.com/
 
 _______________________________________________
 linux-riscv mailing list
