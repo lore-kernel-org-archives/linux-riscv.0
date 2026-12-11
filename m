@@ -2,117 +2,152 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D88606A325
-	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 07:26:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A63606A325
+	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 07:31:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OlXoqt8M;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=R7o4pvB8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ILOCmmkH;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=chPjV9/0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8kz6lI5G16JEIGtx74x32YekwpsBYuvk2+l2gk2j2zU=; b=OlXoqt8MADSgmcmir1pnQFpF6u
-	GvGLsbCtUy0cYI3oPAT73xyXfrqWKwN/xvFMw3J3pECe0f/lRIsJR9twVD62dz0woEIQSpa+3u9e1
-	oQJXt/HTNqjUZbzVjpf6g00jrsFxhkkfiQ6osrxEnfZ4RBKWswqvN/IGqHA2lIocTqif5/B7UWd+o
-	xphzQX0p+JxG0Lv6LHYW7erRmCCj0eY9DdXFuN6Z7FbXtIqaQO9tlogRCBAyRWsBoYbd1aI7fPssY
-	50dTC4WkOg0ddnJ3whEm7Mm7N6Chbhri64cYBpziAOq+0loQLPW1FrG1nL5VIsPmxA9GGgYvmLv+D
-	OAfKCpNw==;
+	bh=KhpLsNzMeXbai/6Tt/H4DRJF2Hyr+kkc6LBVaaooGRk=; b=ILOCmmkHmbgFPBG6ifa4pqSooi
+	jZPtojqZS/mYMOKld16xdwGRxheANwUv/znz31amVu8+qSBOFqa6Q0wk1/EZy+MLvo0cRp0fCwQ01
+	so+cLS4N3tqh5XJTR0yt+Zn7J72tSqKYmZ+j7P1EB1OBHyrHhA1NnBBUXDOg8etK/k2LFlEZ11mSa
+	OZ2LZcdjszXzFzeRNrCgAjZk9AyFGCXS8IRKWz8+aVbqK++72KnthpPpNh1pyp5048N3i/DvjRoQz
+	/B/qDtPaYN+Vo/jTsDu5D1LjHk+LOUcPqCnIzbfynrmYXx/oqdcIicBBzLVaZ8TK5WwnkDindIGl4
+	SORjJu6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbv10-0000000HXOp-2H3W;
-	Fri, 11 Dec 2026 07:26:02 +0000
-Received: from mail-ot1-x32c.google.com ([2607:f8b0:4864:20::32c])
+	id 1xbv5w-0000000HY7W-2f1c;
+	Fri, 11 Dec 2026 07:31:08 +0000
+Received: from mail-japaneastazolkn190130003.outbound.protection.outlook.com ([2a01:111:f403:d405::3] helo=TYDPR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbv0y-0000000HXNh-2MNV
-	for linux-riscv@lists.infradead.org;
-	Fri, 11 Dec 2026 07:26:01 +0000
-Received: by mail-ot1-x32c.google.com with SMTP id 46e09a7af769-8633b750a12so360113a34.2
-        for <linux-riscv@lists.infradead.org>; Thu, 10 Dec 2026 23:26:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796973959; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eEGePHr+Q8x8zNrU/5+Spa7LLSPYe5NmoZd3COVTuYgCVZ46iSri3lpuES47O6NPw5
-         r9JkIJRTd8Dx9tvjLlyICH1Nm1ET6G7UcfBzJdpl+rT2m0oqsN6eSd2tjoBho6T8QeKd
-         tPBWBwoOUlSpPoe+u2txTsOLKANwnUgt/WM4OdLyseD1unLHmRExeKjU0Xbu3XFXQtQ3
-         pp4vRHPOQxB9zkeIbvPmxv8YAFNMSR8/76phYn18NMOYTxlrRMerglxavX1J1AzUXjeB
-         tSFyyfKgUrSmiUEU7KXvkuxxszfpT3SXcAJKCTCID0G9ebYQNb8egFFueHjsXXP0Qy8N
-         6N4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4lmpKexhmUBUyr3dofm5QkpWTM5ekh/sQyHO0pZidvI=;
-        fh=0F6o+EE1tdGnRwt4QqOlNXwcbxse1xDfBTgzlucVqJA=;
-        b=Qh/UPfsDm6LW4qxiM+EPbUA6wPnoHNQou9H8E/qfdCu0WDsLfTsl51JfxXOFuaC99r
-         j+wNztBS1RuNbqhKAZrGOZ9rEALqErjTLYzXhe2miiqEWrIXi2hZCI5ankI3wgKrUeLV
-         jD5XX++8dkNqcw/neNRx56y/8+04oGqFFIGwAJufdSw6MNqacbqniWJD7sUCEyZ7Ifzb
-         HJ1KIRbWCDyb4xT/wbZW11t8U+LRH3UDsmp70t3l3ZC/e/MQ8k52GfsNGzwTyTaQiAzd
-         BaVl+Tktm+1ktyQ8XbqmPJhV4+e52OnoEzlpabzIh9xYtTQrvRgU37JQK+ljYkQUR+7k
-         LVmg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796973959; x=1797578759; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4lmpKexhmUBUyr3dofm5QkpWTM5ekh/sQyHO0pZidvI=;
-        b=R7o4pvB8rSCj92wpaRgH91BGZtSsCbsKgx7D4S49hbQWBnlrPA18GOEGsqkGMjhEp4
-         uYQzm+yRyp/CKE53mizi2jnEFLB8VOd1cXMcFzFx2xdeoNPapyvjmvYfebkacLb2I3TG
-         blRwEi6ML2PZaD5+Fqicz9y0JD+8gAonIB20x6239jwVdTJZe4r0vMErQlmSgsTlRGda
-         ftCDY7b2M2DJ30Sv3SsjTizII5fsFLn2YHLVcjht0bneBVkYL07slL2pxu9gZDIRBn2E
-         wawCbQHHE8lAk4vOirVyamRDQaF8TOCP6pWVl4T3y4Z13pG/gNipQ239fZxPI29Ykn94
-         eKyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796973959; x=1797578759;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4lmpKexhmUBUyr3dofm5QkpWTM5ekh/sQyHO0pZidvI=;
-        b=Q5L4VzCXrrrSU5OduBQ4kbRz1AmGt5z+QbPvXA7DXVTzcaejoEZxEk7kQiBbTVGWgu
-         5ua/PFy13p63HsohP3YWsjUXqysiJsGBYlsWE8dO4ZKazXxZ6sCq1QrJqEsCmgZnZQ91
-         qowbQeZSBnMSxwrtRKZVNgiKMyGMHs662Q3Mrmct/UNT9OGw4xHixseyNJZOCxbbPTt8
-         VGTytfsvWDWlZUmAiSh56wfoVFeVWEhGx5B+k7Om6knXZYtQ7+EdgQRzgcpWl5FYUplm
-         yPR251wXE9X+7Oa3BxNPhEIPnU3gdHIfcgbdHlvV76YLFBDLKrHZRD94kCWVbNo4yfeq
-         M/aQ==
-X-Forwarded-Encrypted: i=1; AL+hErGnX4iOpIdrAgKFrVTfgVl3uABHgThz3g7GetNcscmgnbKleLC4PzMue/hh/Udh7lImFAiIejq/LGFIiQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFkZbz7C+AX1IUvvDwqBuevS7xA03+P2Gpl1skU8comhN27mdvA
-	+1wcG3mpkNlNpUURiHEf971EX3eoI6cPj45y4vBWvNbafS9uryKY3LWmoik3bV9wA9qboVOZnfW
-	OxLISl9SASSLzmBofDEHzcXOFlJXdrySR2ECj866+dA==
-X-Gm-Gg: AZFdTZdAO33Bf3uYf1UkdAOahc6lJDHwicQvlShqXN7cES8gjD98zd1mKmKCR9iRx71
-	fEkfa/Rs3V4P+duNdxv7PA14ceSt6+QNCAt7JM7ngsCET11ODLNxjwZhb+R3V/bZIsFY92wiqFi
-	ZeD8wKnzYd/M+iTAnKyaoKWtb1mMrAl8cLex8eIArbnYiwh2BXuIP0CI7iUyuxuZaWp+TfdH0Ys
-	LGCFbcQF+NnhKJrx5Wd7LlYEj+E3RUmVgLPF2WqIGMx3E/EfgnR4Zs9V9OvW1SCu0Rmy0wOzNpo
-	R3ReFQZaxA0KC91WDW2Li+eNi+WGC1zt52XxroTUR/2x8OcUFX7eNVtAde6Hfg1awQHNfNo8HPj
-	lEE87gQdiihQJ/d2B+vGFMgpj5hniWl55U1q9U2E=
-X-Received: by 2002:a05:6808:23ce:b0:4f3:e98f:fa26 with SMTP id
- 5614622812f47-57fc63889a8mr1863064b6e.58.1796973959456; Thu, 10 Dec 2026
- 23:25:59 -0800 (PST)
+	id 1xbv5t-0000000HY70-1ng2;
+	Fri, 11 Dec 2026 07:31:07 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=H0pJ/Y3EfMOdMjjBe04gCMk8og24QUbuK20z3uLYdzQ5RCy+vBDyrIgprt8D5FtPO35QTOZgFFXfcttF68Wwla1rZqvQ9W0Ds3a9kMFTB0PCW6yqNqR7gCNGDbVQOODtoCnjEYPgPtHf0OY6XrPz8HlzQrOpqJDNJ94E8g+QAVmU0L48M7re+gssJanm8zya6hnZrW3pcxOOB2VacaflmTa8NrD67KJRQh/6H7VXKSKzJahnBFD2xfF0y745Y6yxulIlgY3bcT5n/hhA2ipGQ0KDSw1YDIC3vz6BbKtbsdRGVYpHaf8A+PULMAs0E5WaUloMjcSgySZPKLdkJ0oJfA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=unSKOHvkxEpY8GcAbGB3ft7TMDDFsexlwYXIe4JtpCc=;
+ b=mCAAU23GHufoWQQn/vasbijcIYBc/THU+SY2tc+UiG7w7qV/AZO8qHY42X/4hTvrX3hhXpDAu2YNbmYRe5rixw9qjSFbwfnlMv9oQmWaEOwddKnOBd/2fZuRFG0lMcSaUJZagl1x5Ng/Tz5I+yjPg3HP4ogP/tXKOxwNbP13mIAnOEI5OD22wyfe5WJWbykwMWqZhf2eZQlhX7jeLEm1vA/T3D5cxWOl/c8AK9X4k5qxeZZGp1qrY9UzdYmEq8f6Q/6JdV2VsQYdmc/2OSCOniKN0FYbAKAW2uE2OuJ/+N93wWuqrJZZv9uhJb27NFexLqcvSH6PeGOcQACY+Uidtg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=unSKOHvkxEpY8GcAbGB3ft7TMDDFsexlwYXIe4JtpCc=;
+ b=chPjV9/0lim87i2UwcKBUn5w3P9f2CNXK0UX2ZE1vwMlN0cB0TB6ldMz/DofDhlCIDnQc+GpBwyL7q9M+gquzn/n/tQvQrsMWTVsrfXXiRIyn698yToT5MtsAW4ZQVPc/IwOmE9ARZ53/YQKj3eX2SgplZ9iQnTRxJNOta6HK5fSGbT0TULfWaB8q43spXzGAO+t4W9DNHwtjm2za6p00RmGAlAB2r3CGW4N39cjG3RBCOLQ0yRaEPmoJ3H2FkafkTU2VtHyWq7S/B63sDvb4SoAR8rss5vJo8FqRMDIjgbgOqgOMEu3gNo52t54Lonx00nUZ/s+vUFD6bWBX88O2w==
+Received: from TYZPR04MB7491.apcprd04.prod.outlook.com (2603:1096:405:40::7)
+ by SEZPR04MB9577.apcprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 07:30:55 +0000
+Received: from TYZPR04MB7491.apcprd04.prod.outlook.com
+ ([fe80::a450:2576:3b21:6230]) by TYZPR04MB7491.apcprd04.prod.outlook.com
+ ([fe80::a450:2576:3b21:6230%3]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
+ 07:30:55 +0000
+Message-ID: <TYZPR04MB7491A66F071C6F66CB034F72F3532@TYZPR04MB7491.apcprd04.prod.outlook.com>
+Date: Fri, 11 Dec 2026 15:30:44 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] RISC-V: KVM: Fix CSR restore after vCPU migration
+To: Tan Chi <tanchi25@mails.ucas.ac.cn>, anup@brainfault.org
+Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, andrew.jones@linux.dev,
+ radim.krcmar@oss.qualcomm.com, tjytimi@163.com, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org
+References: <20261208052752.615644-1-tanchi25@mails.ucas.ac.cn>
+Content-Language: en-US
+From: "Nutty.Liu" <nutty.liu@hotmail.com>
+In-Reply-To: <20261208052752.615644-1-tanchi25@mails.ucas.ac.cn>
+X-ClientProxiedBy: SI2PR02CA0040.apcprd02.prod.outlook.com
+ (2603:1096:4:196::6) To TYZPR04MB7491.apcprd04.prod.outlook.com
+ (2603:1096:405:40::7)
+X-Microsoft-Original-Message-ID: <e3b623bc-b18f-4368-a61f-b63211d90aa1@hotmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210055041.60488-1-cuiyunhui@bytedance.com>
- <abd14d56-0293-430e-8492-cc45e4adbdd5@picoheart.com> <CAEEQ3w=HcSCqMh478WXYYc5YmmLPkx1QY-DJiYgi_4=1Sr8Avw@mail.gmail.com>
- <0f5989ae-1f0a-4652-bc06-55593f88b6f9@linux.dev>
-In-Reply-To: <0f5989ae-1f0a-4652-bc06-55593f88b6f9@linux.dev>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Fri, 11 Dec 2026 15:25:08 +0800
-X-Gm-Features: Aa3M54rfhPGEovD3H6YQcCnWTo6bbQ_XEdnr1Q9bMRwxiK7RmsQdn1aA0iUoLm4
-Message-ID: <CAEEQ3wm6+BDXFVJFQ2rP7VNHuZrouwPY5_z17_kLNBQ95mFd8Q@mail.gmail.com>
-Subject: Re: [External] Re: [PATCH] drivers/perf: riscv: Fix crash after PMU
- driver unbind/rebind
-To: Atish Patra <atish.patra@linux.dev>
-Cc: Yicong Yang <yang.yicong@picoheart.com>, anup@brainfault.org, will@kernel.org, 
-	mark.rutland@arm.com, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, thecharlesjenkins@gmail.com, 
-	linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: TYZPR04MB7491:EE_|SEZPR04MB9577:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: f286ff26-7f43-498e-988a-d6b471ca5b35
+request-id: 722cc348-c46e-4e8a-0ee3-08df5758afa7
+X-MS-Office365-Filtering-Correlation-Id: 722cc348-c46e-4e8a-0ee3-08df5758afa7
+X-MS-Exchange-SLBlob-MailProps: iS5pQZgsAQDZd5pLvsexcGXRgbvG27NWtkDZdHuz01dsyLxCcZQk73F7U1Af3XUHSPoddm3mYz0dAkYDv+Ef+8qODc4iUZkTkXPYy49jt4Wfh5fdQToI/rAdymrbkS8rcZAgr463BAlARSz8VUW+NC1zra/yTeafLaSSYfR/dTfmrZB8jTeMsiF4vhbVm//eYaZgbZrLdkJod1R+yzFVW8yut9XmokdD7/GSs2aG1BIWUHXI46eub1YTlN4sjEKgAgPyOfQ9NxmBe4wHU+pjAqo0Cz7TuC6arHDphJkiqr5vd6/GfdwQL3gGDSW9etErig0Hfep23XbNNaBAtsNdvi3RrZQwl8svUZyJbNs5rVTYiN/Uq7DydmdVze2H0PvdMIqM/gAckmTahdhrEZ/0jHSOpS0dtjhVI9aPUiBjE5IBMg2mFHn9QsPiq9QmwQz9oCYY28IkYNMSuPH4WqMOS3xwmsPzj531+IQfOFp+KzaSCfcdp1hZoqL8bUKFgN3Luder8ZCbTMxNosp+usqi4zgx1SdF4bb8/8RrbLzNX+lWpA1SeljJqzQP1GiWkfZ6UmoT/88BswPW7Qo+RI2EHD1gXL1G+BBcnJWrSx6sgSp0PnYL5mjZOb0BPDmBBeiE2h7xCaJh3C3MPOJGQfgU5UMaYPrm7SnXIVLOq14doL0TBa0UxK0N+1v1o+HEjgSD17SNgbrFM51nGZobs8hh6y0k9UWhP4rXocc6hj8V3fHv1m2wAHVZcBVhRDipXBfTkBZyjSJhzvAnnq17n0ma7yWDY3R+ROAheIsEK3scTShHDPYlMcxQzSYGo3qhypOb
+X-Microsoft-Antispam: BCL:0;ARA:14566002|23021999003|22091999003|24121999003|15080799012|55001999006|25010399006|19101099003|8060799015|19110799012|4140399003|6090799003|5072599009|52005399003|40105399003|3412199025|440099028;
+X-Microsoft-Antispam-Message-Info: =?utf-8?B?TGlQN2tKc283M0F6SytYQ2VxV3FwYmxGMW04eFZOak0waWIxN3RyeE1EWWc5?=
+ =?utf-8?B?RHhxbkN5SmRrUEdpQmhDdm42T2VBL2MwY2prbGUzc2RHNHBMN3JXeDdwQVpp?=
+ =?utf-8?B?Lzk3SG4vVWo4Y2ZTVFoxbmJqQXdDNGx0RVpEQjVjeGJCR0xDbksrLzNvakVk?=
+ =?utf-8?B?LzVFWEQ4TmFldzBJc1JHUHBUZnlPQUx5UzZFSkYzL2d0WlpMS3hvdXVvM2hB?=
+ =?utf-8?B?MlYwZWNaaVgxQ3hIWHhYb25BUk55TXdpdzhuYUVVRDgvT3pTODRySFNZVUdo?=
+ =?utf-8?B?OS92blVlZjZwU0Vpc3V1WWhNbFpzNExCNGlqUDFnWFl4SnhXdE5sZlBUdnV2?=
+ =?utf-8?B?WFIxQ1BqZm9qNEVNUFlvaHJFVE1ENmRnNTNYeGo2eTNGK25zNkFjVDc0S3Rq?=
+ =?utf-8?B?anhrTER2cFFjb2lxRFR0cUxLYUhrV0VxTXdacDZzbHNwU0FZRDhIZ1paWDRJ?=
+ =?utf-8?B?Ylk1ZU1ESFFBTUZqWmNSSndkR0tlSWxHOWNQb1E2TnV3M2dsOVRPU2F2ZGdM?=
+ =?utf-8?B?Vml4SS9HeGtNaGFGSmpjazRBQmRSNU5ibmowdk1ZdzFKckZYM0xQdTNQK1Nv?=
+ =?utf-8?B?RWxwdWlCb3BHRHRVV3hoUTVWZ2N2QWVKSGFLcXluK0pDODhSeDZyWVEvV1pv?=
+ =?utf-8?B?aHNkS2xEaHBZT2M4VWdjekt6S0dndzN2R0dZZ3N1UEg3bDkrQ292WXI0WVlG?=
+ =?utf-8?B?WFV4VUp1UXQ1dXl3ZVlGeVZ4cVJpZk1ybkZnUGlxN1lXamN2cHJ2NVBvNmM4?=
+ =?utf-8?B?UmlYSUlNd2FWUi9iS0Z0UStiQXZTcWU1OGsxYmV1RlNKdnFmYTFRRkdUNlFS?=
+ =?utf-8?B?Mnk0SEgzdGRNNjNZVEFqQUNTSWZvb21TYTNGeU9DdXRzV29wYUJIRnp6cUIz?=
+ =?utf-8?B?Y3kwbCsrR0drTXhIZWZSdVp2ckVySzk0Tk1sWXlXdDNZQnBlOXEyakhKRVF3?=
+ =?utf-8?B?ZEl6R1dOTVFPeWJ4NGhzY0E0UTc2L3RzZm11NTJ3YTlIYUJpNGh2aGtJL0No?=
+ =?utf-8?B?UGRBOGNKbmc5SUlvaHUzOGVBZDFhZk5RcmwxZ2hUdkN2bWs1UG1QNTVLblpD?=
+ =?utf-8?B?NGswd0pKenZ2bEFkNllIYU40TWIxejdJZ0QwT1NnUEpuNThpbVlPZWlnV1B0?=
+ =?utf-8?B?alcyeUMrL2ZaK3NHZmFSelRtK1ZyNVY5dEhmL3h4RmhjakNDUTFpdWhBcmNx?=
+ =?utf-8?B?V0VDWnMxbTJLUWQ4SXhYT3U0QzBueG8ralV4TDRkK2ZodnR3MzlqRCs3OUFl?=
+ =?utf-8?B?KzVVRjNTK3ZoYXlMMW85dTN6ZkhGQ0xaejFCWVhaVE5POTBpSnZkTjQrdHEy?=
+ =?utf-8?B?ZEcxdXFPVWZqRVUrY0w4cGJLT25jT0VZOUcxU3Z0VWxWcXZxdnprWEhOVEpJ?=
+ =?utf-8?B?aGgzbFpGTGprNkc5ZWtaa3FHRkQ3bXFBTG15TExBSmtMUDMyQ0dFNENINk9q?=
+ =?utf-8?Q?4NU8Zaq7?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WFJvVngrVkxneG1HS05uMjNEb0JiRzlRWHVQNnRUV1FqYmd1cTRNWTMyd0Nv?=
+ =?utf-8?B?U05DRFVQRXMreTlGK1JMVGVybW5ldXMzVGtRVktSdmRJb2VuNE9VYjZ4UHIw?=
+ =?utf-8?B?Z3JqR1ZOakUveHhRWjRtSExrZG1YUUptMU5iWWJuV0llKzVpT3Vac08yeXBH?=
+ =?utf-8?B?SjdaSllncWNGeXl1c24xSmo0ekFrcEVaVHJoL3lvUnI1VGlJUWFpUFoyRlc5?=
+ =?utf-8?B?NTNxbkRBOE9wcHJCZktsaFBkekdJeEduT3BZNytoMzNBZ3JGbnhNMGJ0d0tz?=
+ =?utf-8?B?bFJUWjlTWW1qNVYxYlkwVk9BNXVyUTRieWllT0x1WGp2VXhLY2dwWExxUDhS?=
+ =?utf-8?B?ZEhlZ0tTT0ZNYjR4b1lPbDQ3czZGR1p2TWN2NWtMcWpiZ1JSSDdxTWdDbDJl?=
+ =?utf-8?B?ODhvQUdQa3JlSVdwK0lmcFluM1M1bWI0Z21zZGFRaHJsZ1hjU2wybExPVTFp?=
+ =?utf-8?B?cmRsTVVsOG1XZ3ZtV3pHZC9sTTZ3UDMxQjNzL24xWGlqK3FlQnVMVmZVOGJE?=
+ =?utf-8?B?MEdwT1RIUDl5YUpuc1BWTEhQZmxnK3JieVJSckQwSUtRelovM2JFVGhyczhI?=
+ =?utf-8?B?TmM3REU2UnFQUjlxN1FmVFpIK3ZTQ2RVem0xeHQza1U3MWV6dDV6ZGRrejBa?=
+ =?utf-8?B?eXMyYTR5ZFFtZEY3NUtFenU2Wm9lelZ1ODdRR2FpS1liZm1wZ2xJSzNqOW5F?=
+ =?utf-8?B?YlJDY1FyQmQwZnlUWmhFeFpucWhoOXJOZ2FsQzhkcllNbXNxaGNBS0d1NXU0?=
+ =?utf-8?B?SDJ2djVIdTNFbW03ejJOVDV5VnFZVlRZTGlpYXB0SHk2R05hQmlITVBjTlNM?=
+ =?utf-8?B?WWhHODkrKzVrWEZ2ZnhJb2pPbFhZL3V0dmxaSmw1L2o0Wmpuc0hGb0l2a2pY?=
+ =?utf-8?B?MU9rbDNZYkFnaTdYWVVEOTFEM0kyOWhzb1JNSEM3VXNKN2tVajU4QXVpbWhV?=
+ =?utf-8?B?WUV0blBjM3JnZXFWL0kxTElpSVZyYWU0TmpaMTBUY3JnZjZIeDl4Mjd3Slhy?=
+ =?utf-8?B?YmJjRlZydnVTdi9uQTRLN3dQNUxwWGVNWmRKRWcydHZmMXhISFE1RWNGUTdF?=
+ =?utf-8?B?ellmTEZPNEZpS1FLYytndGd4RGtCNWRQZkRhemJ3VkEvNmt1VjdOQ2dpV2NV?=
+ =?utf-8?B?MzQ3WDRVVEh1dGNvSTViRnhmU2M0NXhYaXVqN21IWFoxT3pPSGlNcWlUb0tQ?=
+ =?utf-8?B?VllXdFFwS290U0N0VUpIeEVrQU5oOHZJc2FOK05oVFJhNXFjcks2SGVXblRS?=
+ =?utf-8?B?emdnbjZETDNJSkQ4Z21ZbzdKTk5Dc1hJVVoreEJCM2E3TEVIQXZzKzZsMi9q?=
+ =?utf-8?B?a09uSWJkdGpZbTM2eHRXdExNVm80NWh6SW1lUlpWTkErVDhjWjJPMGdUUkxM?=
+ =?utf-8?B?c1AzRmFEdFVrZlhwT2U3Y3lobkZIcHRBSEtaRW1zakxGNGU3L0kzT0o2KzJ5?=
+ =?utf-8?B?a3NoVk1DS3U1MnJkc041MlR5dUgrNVNqOVBKNXAyWi91V1VCY3NEN3V2L3Fm?=
+ =?utf-8?B?Mm01VCs2Mzg3dUZVNzY3TlRKRzBzUzE0cjJqdjBFVm9peXVwRXF5eUE2dExN?=
+ =?utf-8?B?S1g4ZWo1c0dybWEzWGVCcW1rTWpJdUV0UnoxQVhERXo2YVkyc0RjZGNadkpY?=
+ =?utf-8?B?bWhycFVpRVhOMEM2aUVZV0VOWUI1bWZvTU1wa1pDOTNnTERBNjVxUThneDZo?=
+ =?utf-8?B?bXFYM0w2RnR5eTBaOWh3ZHZ2Sms3U203aXNndnY1ZW9KV01rYXdDMy9JSVlv?=
+ =?utf-8?B?NURpU0RTSDFvU1Q1azJicC9ZVE5vcHB2UGtrdnhEN21QTXY1c3lEa2ZFUEtW?=
+ =?utf-8?B?NEVweXNpVlpFRXlpRm1nV3QxTktpTHhQU3F5VGxCV2I3MnBndHV3TStTWnhm?=
+ =?utf-8?Q?XYyQnzTm7MbOd?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-c3e7a.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 722cc348-c46e-4e8a-0ee3-08df5758afa7
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR04MB7491.apcprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:30:55.1043
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR04MB9577
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_232600_601601_129D7853 
-X-CRM114-Status: GOOD (  22.98  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_233105_503235_AF229ED1 
+X-CRM114-Status: GOOD (  23.19  )
+X-Spam-Score: -1.2 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,55 +157,126 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FORGED_HOTMAIL_RCVD2,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgQXRpc2gsCgpPbiBGcmksIERlYyAxMSwgMjAyNiBhdCAzOjIx4oCvUE0gQXRpc2ggUGF0cmEg
-PGF0aXNoLnBhdHJhQGxpbnV4LmRldj4gd3JvdGU6Cj4KPgo+IE9uIDEyLzEwLzI2IDc6NDYgUE0s
-IHl1bmh1aSBjdWkgd3JvdGU6Cj4gPiBIaSBZaWNvbmcsCj4gPgo+ID4gT24gVGh1LCBEZWMgMTAs
-IDIwMjYgYXQgNDo0NOKAr1BNIFlpY29uZyBZYW5nIDx5YW5nLnlpY29uZ0BwaWNvaGVhcnQuY29t
-PiB3cm90ZToKPiA+PiBPbiAyMDI2LzEyLzEwIDEzOjUwLCBZdW5odWkgQ3VpIHdyb3RlOgo+ID4+
-PiBBZnRlciB1bmJpbmRpbmcgdGhlIHJpc2N2LXBtdS1zYmkgZHJpdmVyIGFuZCBhdHRlbXB0aW5n
-IHRvIGJpbmQgaXQgYWdhaW4KPiA+Pj4gdGhyb3VnaCBzeXNmcywgYSBzdWJzZXF1ZW50IHBlcmZf
-ZXZlbnRfb3BlbigpIGRlcmVmZXJlbmNlcyBOVUxMIGluCj4gPj4+IHBtdV9zYmlfY3RyX2dldF93
-aWR0aCgpLgo+ID4+Pgo+ID4+PiBUaGUgYnVpbHQtaW4gZHJpdmVyIGluaXRpYWxpemVzIGEgc2lu
-Z2xlIFBNVSBhdCBib290IGFuZCBoYXMgbm8gcmVtb3ZlCj4gPj4+IGNhbGxiYWNrLiBVbmJpbmRp
-bmcgdGhlcmVmb3JlIGxlYXZlcyB0aGUgb3JpZ2luYWwgUE1VIHJlZ2lzdGVyZWQuCj4gPj4+IFJl
-YmluZGluZyBmYWlscyB3aXRoIC1FRVhJU1QsIGFuZCB0aGUgcHJvYmUgZmFpbHVyZSBwYXRoIGZy
-ZWVzIGFuZCBjbGVhcnMKPiA+Pj4gdGhlIGdsb2JhbCBwbXVfY3RyX2xpc3Qgc3RpbGwgdXNlZCBi
-eSB0aGUgb3JpZ2luYWwgUE1VLgo+ID4+Pgo+ID4+PiBDUFUgUE1VIGRyaXZlcnMgZ2VuZXJhbGx5
-IGRvIG5vdCBuZWVkIG1hbnVhbCBiaW5kaW5nIG9yIHVuYmluZGluZy4gU2V0Cj4gPj4+IHN1cHBy
-ZXNzX2JpbmRfYXR0cnMgdG8gZGlzYWJsZSB0aGVzZSBzeXNmcyBpbnRlcmZhY2VzLgo+ID4+Pgo+
-ID4+PiBGaXhlczogZTk5OTE0MzQ1OTZmICgiUklTQy1WOiBBZGQgcGVyZiBwbGF0Zm9ybSBkcml2
-ZXIgYmFzZWQgb24gU0JJIFBNVSBleHRlbnNpb24iKQo+ID4+PiBDYzogc3RhYmxlQHZnZXIua2Vy
-bmVsLm9yZwo+ID4+PiBTaWduZWQtb2ZmLWJ5OiBZdW5odWkgQ3VpIDxjdWl5dW5odWlAYnl0ZWRh
-bmNlLmNvbT4KPiA+Pj4gLS0tCj4gPj4+ICAgZHJpdmVycy9wZXJmL3Jpc2N2X3BtdV9zYmkuYyB8
-IDEgKwo+ID4+PiAgIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKQo+ID4+Pgo+ID4+PiAt
-LS0gYS9kcml2ZXJzL3BlcmYvcmlzY3ZfcG11X3NiaS5jCj4gPj4+ICsrKyBiL2RyaXZlcnMvcGVy
-Zi9yaXNjdl9wbXVfc2JpLmMKPiA+Pj4gQEAgLTE1ODcsNiArMTU4Nyw3IEBACj4gPj4+ICAgICAg
-ICAucHJvYmUgICAgICAgICAgPSBwbXVfc2JpX2RldmljZV9wcm9iZSwKPiA+Pj4gICAgICAgIC5k
-cml2ZXIgICAgICAgICA9IHsKPiA+Pj4gICAgICAgICAgICAgICAgLm5hbWUgICA9IFJJU0NWX1BN
-VV9TQklfUERFVl9OQU1FLAo+ID4+PiArICAgICAgICAgICAgIC5zdXBwcmVzc19iaW5kX2F0dHJz
-ID0gdHJ1ZSwKPiA+PiByZWFzb24gZm9yIG5vdCBmaXhpbmcgdGhlIGxlZ2FjeSBkcml2ZXIgYXMg
-d2VsbD8gdGhlCj4gPj4gaXNzdWUgYWxzbyBleGlzdHMgdGhlcmUuCj4gPiBJbiBteSBvcGluaW9u
-LCB0aGUgbGVnYWN5IGRyaXZlciBtYXkgYmUgY2xlYW5lZCB1cCBzZXBhcmF0ZWx5IGxhdGVyLgo+
-Cj4gSSB0aGluayBpdCdzIHRpbWUgdG8gcmVtb3ZlIHRoZSBsZWdhY3kgZHJpdmVyIGFsdG9nZXRo
-ZXIuIEl0IHdhcyBhZGRlZAo+IGJlY2F1c2UgdGhlcmUKPiB3ZXJlIG5vdCBtYW55IHBsYXRmb3Jt
-cyBzdXBwb3J0aW5nIGhwbWNvdW50ZXIgYXQgdGhhdCB0aW1lLgoKQWdyZWVkLCB0aGF0IGlzIHdo
-YXQgSSBtZWFudCBhcyB3ZWxsLgoKVGhhbmtz77yMCll1bmh1aQoKPgo+IEkgdGhpbmsgdGhlcmUg
-YXJlIGVub3VnaCBib2FyZHMgYXZhaWxhYmxlIG5vdy1hLWRheXMgaW4gUklTQy1WIHRoYXQgSQo+
-IGRvdWJ0IGlmIGxlZ2FjeQo+IGRyaXZlciBnZXRzIHVzZWQgYXQgYWxsLiBJIGFtIGFsbCBmb3Ig
-ZGVsZXRpbmcgaXQgY29tcGxldGVseS4KPgo+IEkgd2lsbCB0YWtlIGEgc3RhYiBhdCBpdCBvbmNl
-IHRoZSBjb3VudGVyIGRlbGVnYXRpb24gc2VyaWVzIGlzIG1lcmdlZCBpbgo+IDcuNSB1bmxlc3Mg
-c29tZW9uZQo+IG9iamVjdHMgdG8gaXQuCj4KPiA+IFRoYW5rcywKPiA+IFl1bmh1aQo+ID4KPiA+
-PiB0aGFua3MuCj4KCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdApsaW51eC1yaXNjdkBsaXN0cy5pbmZyYWRlYWQu
-b3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcmlz
-Y3YK
+
+On 12/8/2026 1:27 PM, Tan Chi wrote:
+> The CSR restore fast path uses last_exit_cpu, which tracks the
+> last guest exit rather than the last CSR restore.
+>
+> Consider the following sequence:
+>
+> 1. A VCPU exits the guest on CPU0.
+> 2. Userspace modifies a CSR via KVM_SET_ONE_REG.
+> 3. The VCPU is loaded on CPU1, restoring CSRs and clearing
+>     csr_dirty, but returns before guest entry due to a pending signal.
+> 4. The VCPU is reloaded on CPU0 with no other VCPU loaded on CPU0
+>     in between.
+>
+> Since last_exit_cpu still points to CPU0 and csr_dirty is clear,
+> CSR restoration is incorrectly skipped. The stale CSR values
+> are then saved back to the VCPU context, losing the userspace
+> update.
+>
+> Track the last CSR restore CPU separately using last_csr_cpu
+> and invalidate it on VCPU reset. Mark CSRs dirty when initializing
+> the VCPU configuration, since KVM_PRE_FAULT_MEMORY may load
+> the VCPU before its first KVM_RUN.
+>
+> Tested on QEMU TCG with two harts. Without this fix, both the
+> guest and KVM_GET_ONE_REG observe the stale VSSCRATCH value
+> (0x100) instead of the value set by userspace (0x200).
+> With this fix, both observe the expected value (0x200).
+>
+> Fixes: 1323a5cfe52c ("KVM: riscv: Skip CSR restore if VCPU is reloaded on the same core")
+> Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
+Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
+
+Thanks,
+Nutty
+> ---
+> Changes in v2:
+> - Mark CSRs dirty in kvm_riscv_vcpu_config_ran_once() to ensure
+>    config CSRs are restored when userspace calls KVM_PRE_FAULT_MEMORY
+>    before the first KVM_RUN (Sashiko).
+>
+>   arch/riscv/include/asm/kvm_host.h | 3 +++
+>   arch/riscv/kvm/vcpu.c             | 6 +++++-
+>   arch/riscv/kvm/vcpu_config.c      | 2 ++
+>   3 files changed, 10 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/kvm_host.h
+> index bdce08ca4b1..521157a8eb5 100644
+> --- a/arch/riscv/include/asm/kvm_host.h
+> +++ b/arch/riscv/include/asm/kvm_host.h
+> @@ -184,6 +184,9 @@ struct kvm_vcpu_arch {
+>   	/* Last Host CPU on which Guest VCPU exited */
+>   	int last_exit_cpu;
+>   
+> +	/* Last Host CPU on which Guest CSRs were restored */
+> +	int last_csr_cpu;
+> +
+>   	/* ISA feature bits (similar to MISA) */
+>   	DECLARE_BITMAP(isa, RISCV_ISA_EXT_MAX);
+>   
+> diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
+> index 1fe48918f52..def627cfdf2 100644
+> --- a/arch/riscv/kvm/vcpu.c
+> +++ b/arch/riscv/kvm/vcpu.c
+> @@ -107,6 +107,8 @@ static void kvm_riscv_reset_vcpu(struct kvm_vcpu *vcpu, bool kvm_sbi_reset)
+>   
+>   	vcpu->arch.last_exit_cpu = -1;
+>   
+> +	vcpu->arch.last_csr_cpu = -1;
+> +
+>   	cpumask_clear(&vcpu->arch.tlb_sanitize_mask);
+>   
+>   	kvm_riscv_vcpu_context_reset(vcpu, kvm_sbi_reset);
+> @@ -601,7 +603,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+>   	 */
+>   	if (vcpu != __this_cpu_read(kvm_former_vcpu))
+>   		__this_cpu_write(kvm_former_vcpu, vcpu);
+> -	else if (vcpu->arch.last_exit_cpu == cpu && !vcpu->arch.csr_dirty)
+> +	else if (vcpu->arch.last_csr_cpu == cpu && !vcpu->arch.csr_dirty)
+>   		goto csr_restore_done;
+>   
+>   	vcpu->arch.csr_dirty = false;
+> @@ -640,6 +642,8 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+>   
+>   	kvm_riscv_vcpu_aia_load(vcpu, cpu);
+>   
+> +	vcpu->arch.last_csr_cpu = cpu;
+> +
+>   csr_restore_done:
+>   	kvm_riscv_vcpu_timer_restore(vcpu);
+>   
+> diff --git a/arch/riscv/kvm/vcpu_config.c b/arch/riscv/kvm/vcpu_config.c
+> index 9b8e4f1f12f..cad430da0de 100644
+> --- a/arch/riscv/kvm/vcpu_config.c
+> +++ b/arch/riscv/kvm/vcpu_config.c
+> @@ -71,6 +71,8 @@ void kvm_riscv_vcpu_config_ran_once(struct kvm_vcpu *vcpu)
+>   		cfg->hedeleg &= ~BIT(EXC_BREAKPOINT);
+>   
+>   	kvm_riscv_vcpu_sbi_validate(vcpu);
+> +
+> +	vcpu->arch.csr_dirty = true;
+>   }
+>   
+>   void kvm_riscv_vcpu_config_load(struct kvm_vcpu *vcpu)
+>
+> base-commit: ffdc855900a894034a63a46d699e0326dea3c991
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
