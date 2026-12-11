@@ -2,85 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86046606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE25606A69F
 	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 06:17:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L8kypceJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJsorCs5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PMvn/gAR;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pmt0rCN4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KYNlkejLMggMf4kmgHgSWHFSoq1hbSXp4XTz5Lf9Zl4=; b=L8kypceJtj0YxANScG4ut64HK0
-	iVL1DRtY687atCe7pGEAw4LgxUPGLd4Fnjgr5H4I0nh6yg+zeYcRFqamg8DZ5iE8Vms2SzWydzi5y
-	GSpBQg2rNFH/b/iYKWBJXMLZWuaSzu54t5XAKO/3p8/q4Xe2aama+zEUHEM+efIECm2Mgu3k7BR9L
-	wnQrTkHcn14SQIJTefa6D5YLdVqOc9GFl5LuVsGdKa2oesVXASl04DX0NgPT/Kwqd8B2wcqMM+oKx
-	EFF7npgX4XgFwAYa2VwgWFW1oF7QWpXDDu8leRAblU1iV0VVDyCF/IN2Zo4HPnxkupZEKrw8KCWG9
-	PxN0ItHA==;
+	bh=sXcsv4FuigRcE7IycSZc9U2lV6TYQEgHeNgjz/4H+Us=; b=PMvn/gARhh6f/+IG34g7W3Rr3M
+	FkVnOi7SvoyG2alAvqLo+DfIO5Zd8U7PYq4wpHy345wpO9Dkax2VtvM5L8vzhe01PdP7Ay5k3GI8I
+	GLbwDTTDzMVGeF2NnlIJpFks11bKfPZrfHPggJl5Gq+SLyKprhlpZICoMNsDHGVIYidaBEfmDs2T1
+	IKaUj0NRcAjD3IdxWIqn3Xfpi+tKs9sh9lvUJiRao2S5CcJ0MbLhCgJjySEXJIuhTM8LhE+MeqifB
+	O7yRFc+aSnBUFyWVcprnj219eXwa9NNUBIDkHgMpqY/cliWk25Uiwp2ihHnVyzTRAHIykBZd48/ge
+	IRvJD2pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbtwU-0000000HQ3k-0VRE;
-	Fri, 11 Dec 2026 06:17:18 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbtwS-0000000HQ3C-42wA;
+	Fri, 11 Dec 2026 06:17:16 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbtwS-0000000HQ2p-2p1w;
+	id 1xbtwS-0000000HQ2o-1faN;
 	Fri, 11 Dec 2026 06:17:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E7EBB41545;
+	by sea.source.kernel.org (Postfix) with ESMTP id BA5AB446A6;
 	Fri, 11 Dec 2026 06:17:15 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796969835;
-	b=rU3tprSwiHBQg8OJy5XmW65I7cnpGOKPJFocRqItgC75GeD8T9XGoQT6gHEoyW3NLls1
-	 3R42aVhhi2ChHLZNOg/+UNvUagFMLi575UgXBjSVNM2rKNJzUSEZlJ0hiK7LF9ZnDO33T
-	 SYGXy529DOega8MEaGkDeqIg8KbG6y+vtJbe+Oq6ZTK1jmDZ7obveG9zZwb1Ytn5UdA6Y
-	 la3/+CLjzwFe0PhTnzoobH3d6JmZqzQQSPZMM8Dusqb4AwScqWgLKSYJTSUw0MPqAWfDD
-	 EoBmRcVEzExyALUpE2Od7t0Bu+9ENTpBDXDmQBTYwgoDcrn/3zW8v8e6Ke32lErEnWQ==
+	b=ug4Jm65CWkc84K0DKaznbvLc8ZXf8I7/al7ffAAOTDeTo819VUVLC9l5oiM5TsEf5bWp
+	 Vh99riZivBsAvB9HO6U9pBE6jF19/qthEK7DinAyJ+dhTzo9M4d9aeD3Vpzwn4/xX5xi/
+	 DzpN8FHJA3dDH1ez7YNV2rjZj0e7VOKR3p+PRPYHlboR/vAs1Gkbt0iaX3Mhs7dStcD8v
+	 RWXFvWgmJGUxfSlTQmTFda8pD14jlBXZpnXNc42lmvh3LO1X6kwltqSx2ikG/wieT11nY
+	 S4IPzRYkJhMAfCZCYMMkg0ZkzEyDqWDV85HTjM+tgKYXpbI1A764HSbSsWbE3yxlKdQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796969835;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HsafgIjOPPWgDIq6Qu8YiSRsVzUJkSmAcSWa+B9Wqmo=;
-	b=Iev541uvtyNdm+lbt9+KTzRenzX1xyI6dasLbVLOMTeyK/Bg07oJSRmnBweyMb/RR1PY
-	 M8M1c6Hgo1WHcDeHK/OedLA6ti8YcUrvnUcd+CnpYBC/r/gOsrDjy/hRWljDCJszQpZ+J
-	 XrZ169B7ZJS9gxiu1DG7UmTQDHF8mm0sA/xphRykVRIUis7uJSfbq7uERyN4S8wl6eRSO
-	 gEIDfa3OXf1EIh3gxlZpq9A7V70ZR1bzxvgp6dnqlK+jm4Jdgg1EaotqE7YIWI6vLZlV5
-	 v0EkBtxfQiU8OryJNJ0dzJ7ZopMIjH335lokTj7YyLfCRHLRnp2J5pU3QiVr4/Pvaig==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PyWeZ4tAjV1LLCRGh5bbS/NbW0yv9yPqXMXiQWSkpaE=;
+	b=kSwG65a6/pA4ZYaJxW+jdplll5VBXZLwLRYf49HB5MbEpAzMRJFcyuwTyaa66s1AHojy
+	 N6x/wKnCUacXVf14qlCE8KnDHKI+mP5mGIULxXWRyjKChzxOYvayRplT053X6PZcWIod9
+	 OLXzJGpWkQTgZn0OsNoAH+7Z7hpFflwjDw54rSB4cPJy7TUSN0wAuR2LTDavjdhc6AduU
+	 Fv03jaUTaahjp6DQBwXdU0cF/YP9y1fUbu0xYVQ5qTqj5T1avUi77KCi4yLSP1w4bX1zv
+	 90DBAki82c/bpCMiWlrk5MMHyjIsyCS/tOwVnpVm1PKloxPscFD2BD4tpLvNKNBHOkA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 29E441F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 063C51F00A04;
 	Fri, 11 Dec 2026 06:17:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796969835;
-	bh=HsafgIjOPPWgDIq6Qu8YiSRsVzUJkSmAcSWa+B9Wqmo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AJsorCs5JznA/yacUqx0ZVp8Hf23OGs4nmrSIg/Jm2UyJ2PwOLPlrbOR3mRH31olI
-	 BzysNEE8t2RZJuuRykWrTnAOULL93F5owpdADCYdyEZSUww1X1i3VMG1Q4IF4WotIK
-	 ZlBR1WZXu7wpf5CUOxxo+3n5vOzVQIIcL0U/LeOAkHBu6b79Dz8Ehe9OSf3zb/aIS4
-	 TD4ovo3nJyNP7EddHO/DxujuFaePOa/xhYVU7u/bYJdFE5suV7nqlL3N+jvpHc6Kej
-	 OjxRl9uaFlttngkhOOjYYfAxIYJFLC9YHZoiY7xYahFVDuPADI15DejNm2MNsVNOfJ
-	 NcCie87Swfx+w==
+	bh=PyWeZ4tAjV1LLCRGh5bbS/NbW0yv9yPqXMXiQWSkpaE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Pmt0rCN4/iARhMvZ9d+Oz1eodgJ2Krx8UVzZTf8yr0WB/EYGGF9nNGPp5517qBk6I
+	 nfV2h64ahZldLnkNPBJKJpdq+Iq3OxRsjXtaOMQPCi9rRTAKZAjriO5oOXAedksOTT
+	 9279usXCw+W0oFwlAQ3FcAYx4BGNo/1f2xzAvykv3VGwAmuSLOrPoiWiOKw1Jn1Pq0
+	 gdEl9RkljsCjGNWakTAL6PE4WqGL/JeGouqaS1CLqSGPZN56B8JrYdUX2IFvFKbeHk
+	 IEyzqE4AVaMIaF5jPLkpTNHv9mNvffg6jl2XsesxsHQyKKNC9w9Q2aF8HzZoO09WAF
+	 WCgoK7RGZsG8g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A35F25255B;
+	by lkml.kernel.org (Postfix) with ESMTP id 7383B52557;
 	Fri, 11 Dec 2026 06:17:14 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Fri, 11 Dec 2026 14:17:05 +0800
-Subject: [PATCH v2 1/2] riscv: kexec: Disable the MMU before walking the
- entry list
+Subject: [PATCH v2 0/2] riscv: kexec: fix kexec_file with CMA-backed
+ segments
+Date: Fri, 11 Dec 2026 14:17:04 +0800
+Message-Id: <20261211-riscv-kexec-cma-fixes-v2-0-839d5393018f@iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261211-riscv-kexec-cma-fixes-v2-1-839d5393018f@iscas.ac.cn>
-References: <20261211-riscv-kexec-cma-fixes-v2-0-839d5393018f@iscas.ac.cn>
-In-Reply-To: <20261211-riscv-kexec-cma-fixes-v2-0-839d5393018f@iscas.ac.cn>
+X-B4-Tracking: v=1; b=H4sIAGCVG2sC/yXM0QqCQBCF4VeRuW5ANzLXVwkv1umYk2ixoyKI7
+ 95Wlx+H/+xkiAqjOtspYlXT15TgThlJH6YHWO/J5HJXFrk7c1STlQdsEJYxcKcbjH0rpb/6Kly
+ ko9S+I35DSm/N37a0T8j8PaPj+AC0/2OweQAAAA==
+X-Change-ID: 20261023-riscv-kexec-cma-fixes-9bc69798a5cf
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
  Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
  Andrew Morton <akpm@linux-foundation.org>, Alexander Graf <graf@amazon.com>, 
@@ -95,11 +97,11 @@ Cc: linux-riscv@lists.infradead.org, llvm@lists.linux.dev,
  Han Gao <rabenda.cn@gmail.com>, stable@vger.kernel.org, 
  Kevin Hilman <khilman@baylibre.com>, Han Gao <gaohan@iscas.ac.cn>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796969833; l=2537;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796969833; l=1827;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=Hd6yoP5xmwpUMhFgKB/wNOxdIeh5/nnyNJWh46VZU+8=;
- b=oZvHyXdicSbd4SBl6Inc63Bh8cARJAnqKo82zqfF/n5zPripcF8Xo/XYI1E47qr7e14Ci38ZU
- vJrndtP7iQaCfzmaeT6rnVLPsYEF6UPUbMJxkkDIHVH2EabRQnmAKc/
+ bh=JavIJcK1fT1SpZ/bvr1Tl5ooUHXh5PPsLpDMWhllF1Q=;
+ b=K+ILK+ZhcUbApJo8PVGNFNe1oF0Ox8w3FWzr9PZbmXeeDafFrf8Bo6VdvNt8+w9I8sbmsP2Ln
+ 9hxBtrRUp8AA/pzfqpYzHPqLT/P70Ek1OEmv2KxYkeBFXP/Lgs56zEr
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -120,84 +122,54 @@ Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Han Gao <gaohan@iscas.ac.cn>
+I ran into these while doing kexec_file reboots in a loop on a Zhihe
+A210 board. Things mostly worked, but every few rounds the next kernel
+would hang or purgatory would spin, depending on where the segments and
+the DTB happened to land.
 
-riscv_kexec_relocate() only switches satp to Bare when it meets an
-IND_INDIRECTION entry. Since segments may be allocated from CMA at their
-destination, an image can have no indirection pages, and its list then
-holds only IND_DONE. The relocation code jumps to the physical entry
-point with the MMU still enabled and loops on instruction page faults.
+Patch 1 lets the RISC-V relocation code turn the MMU off even when the
+entry list has no indirection page, which is the normal case now that
+segments can be allocated from CMA. Patch 2 fixes the purgatory
+relocations, which assumed a PC-relative low part always sits right
+after its high part. Without patch 2, kexec_file is broken on every
+reboot with a clang-built kernel.
 
-Switch to Bare mode before reading the first entry, converting the list
-pointer from its linear-map address.
+The generic kexec patches from v1 have been applied to the kexec tree,
+and the DTB reservation patch is in mainline, so v2 only carries the
+two RISC-V patches.
 
-Fixes: 07d24902977e ("kexec: enable CMA based contiguous allocation")
-Cc: stable@vger.kernel.org
-Tested-by: Kevin Hilman <khilman@baylibre.com>
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- arch/riscv/kernel/kexec_relocate.S | 29 +++++++++++++----------------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+Changes in v2:
+- Drop "kexec_file: Honor the segment alignment for CMA allocations" and
+  "kexec_core: Clear the unused part of CMA segments", applied to the
+  kexec-7.5 branch of liveupdate/linux.git.
+- Drop "riscv: mm: Reserve the DTB before scanning reserved memory",
+  merged as fc91dacd0c2b.
+- Add Cc: stable to both patches.
+- Collect Tested-by from Kevin.
+- Rebase onto riscv for-next.
+- Link to v1: https://lore.kernel.org/r/20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn
 
-diff --git a/arch/riscv/kernel/kexec_relocate.S b/arch/riscv/kernel/kexec_relocate.S
-index de0a4b35d01efcc6b904fadb29eb8ae25da3df7c..419b566005507656deaec0f1a63c060fb6f5d590 100644
---- a/arch/riscv/kernel/kexec_relocate.S
-+++ b/arch/riscv/kernel/kexec_relocate.S
-@@ -34,24 +34,22 @@ SYM_CODE_START(riscv_kexec_relocate)
- 	csrw	CSR_SIP, zero
- 
- 	/*
--	 * When we switch SATP.MODE to "Bare" we'll only
--	 * play with physical addresses. However the first time
--	 * we try to jump somewhere, the offset on the jump
--	 * will be relative to pc which will still be on VA. To
--	 * deal with this we set stvec to the physical address at
--	 * the start of the loop below so that we jump there in
--	 * any case.
-+	 * Switch SATP.MODE to "Bare" before reading any entry. An image
-+	 * whose segments were allocated from CMA at their destination has
-+	 * no indirection pages, so its list may hold only IND_DONE.
-+	 *
-+	 * pc is still a VA here: set stvec to the physical address of the
-+	 * loop below, so that we get there even if the next instruction
-+	 * fetch faults. The entry list starts at image->head, in the
-+	 * linear mapping.
- 	 */
- 	la	s6, 1f
- 	sub	s6, s6, s4
-+	sub	s0, s0, s4
- 	csrw	CSR_STVEC, s6
--
--	/*
--	 * With C-extension, here we get 42 Bytes and the next
--	 * .align directive would pad zeros here up to 44 Bytes.
--	 * So manually put a nop here to avoid zeros padding.
--	*/
--	nop
-+	csrw	CSR_SATP, zero
-+	sfence.vma
-+	jr	s6
- 
- 	/* Process entries in a loop */
- .align 2
-@@ -70,8 +68,7 @@ SYM_CODE_START(riscv_kexec_relocate)
- 	andi	t1, t0, 0x2
- 	beqz	t1, 2f
- 	andi	s0, t0, ~0x2
--	csrw	CSR_SATP, zero
--	jr	s6
-+	j	1b
- 
- 2:
- 	/* IND_DONE entry ? -> jump to done label */
+---
+Han Gao (2):
+      riscv: kexec: Disable the MMU before walking the entry list
+      riscv: kexec_file: Pair PC-relative low parts with their high parts
 
+ arch/riscv/kernel/kexec_relocate.S     | 29 ++++++------
+ arch/riscv/kernel/machine_kexec_file.c | 84 ++++++++++++++++++++++++++--------
+ 2 files changed, 79 insertions(+), 34 deletions(-)
+---
+base-commit: cdd490c34b760202b36e0d855a5aaa847a036431
+change-id: 20261023-riscv-kexec-cma-fixes-9bc69798a5cf
+
+Best regards,
 -- 
-2.47.3
+Han Gao <gaohan@iscas.ac.cn>
 
 
 
