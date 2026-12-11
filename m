@@ -2,132 +2,129 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC4D606A31D
-	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 14:34:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 533F7606A31A
+	for <linux-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 15:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gbeuFPVL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Tot+kIpc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VeqzDM3T;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=htecgroup.com header.i=@htecgroup.com header.a=rsa-sha256 header.s=selector1 header.b=mQT94cA2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:CC
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qR1pFkldO1cFVb03wQYK5T7d2qa42+JOwdB2JktIE3U=; b=gbeuFPVLs9R7DY5kI9s5v/3fgD
-	uzAhplmDNyhszHPiK+udwlt2a/JyXTQTDwJDSbYyWsFyDwfGVLAEtIb0oPEvnCNSWovcoWRRXbiu0
-	W4d+D7mzAODpwZBrTD6orN4lP9d4fLvEyarOKZ1f2P9wWBEfunioXqGxPyL9b84MifOYawO2abMq5
-	kEDTQCqruqfDIdFTQ+fKLe17jMtZROp2HduMsxf7Iyl40UciE+Jgk79z5swrEiVzsXocVXI2WxxRi
-	Weu7VaONz8IJcjHxu2bU31AeH9od6YR3UVgHq2Wz6BSTXUlqGq+eI+3H/y/X+7OoKyzzHaRBrGqjO
-	NYnnlsBw==;
+	bh=Idg3nY9r7RaLe9iI7EewGJuuzxf8qP88hHL/guA23GA=; b=VeqzDM3T5s7r1BJ4z7Ovr0gmp/
+	ivVN/hev79YopZHZIo5xcoibEoKtCmoOAflWPAyukDVKVLVKlzlZpv0q3QzBW9su3cUlhdzOtGV3/
+	U8vQxzufirpa0S427EsdENBKNmbl61Bv5iwJFgqIScirioFASs2EN8ueRvgeZzxmpkYSDPvxRepUs
+	AxwP6oZ6Pe5Y3EnUxzlJBFcCneUPMMajbEdiNIN/UnqOWw1J67UfdRWdPaLNDJWNnav+50hTydPb5
+	B9yUPj20mEgTtHJ9hWd0iaSudxt6baxA4LX/E7Xvgut2Ph3b4FsiyErcyzYiEEngwK4EN6nGuAF+M
+	69UqZP1A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1h1-00000000ymB-3Tuy;
-	Fri, 11 Dec 2026 14:33:51 +0000
-Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
+	id 1xc27t-000000014or-3Sb3;
+	Fri, 11 Dec 2026 15:01:37 +0000
+Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1gy-00000000ylU-3qQU
+	id 1xc27q-000000014nZ-1HzL
 	for linux-riscv@lists.infradead.org;
-	Fri, 11 Dec 2026 14:33:50 +0000
+	Fri, 11 Dec 2026 15:01:35 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tlP9E2h224r8jPWWhjCuC5INp0bcW7b2gM2DKq4s+nqQD8HQvgWoIOcg/CUyGoRlunlYXAVI+X6tKQGMyJIU/TtRZVN6wHsLP5iq28cm3gIDYoo/30jy0LSII/cAIAnoVYFqGtUbt6EJfpfzLswu88ywi9P2T78dnpQNZ5zlBZe6/xvWV/9Ry+2DyFl7/nPbsY5NjCfnQLzAV2QDL7pF8yQsrHrBM5kTgIsVf7zalk30XOdUn2MK9/GWTgzfcpa17TNNKJmLRe09C+kHhB9I/i32H6Xi+sWSJZW2iYjm+HlrjJF9WUg64upzoA7/CQfif8ySvKMtoiZkacYD9VgEdg==
+ b=FlLIrKNFQx/jcvItvaK0fGVHHZzSWEOlreuqsR4/DaLo7nb4IQc8y8nVILDuqvmH68IkWrFWwfpIs9w9gG346jeb6C2EQ8pYJHaA9Y+2/3EyTiNxt/i7q9sNDAyOMfK8T3qiYWgQ40VF/bmyMD6rViQrtS9hHCfnPK77GtBZpqqaYJzx+GokxMzwK1JpNidUn29PZF4YYHT5rMs/X5re7TzY3OsugTzPpFiAgW25wfQW9gRklTfhXHZkqVVJjsfcpDQ45uYqVnSbkeWFeHTyR5DdjozVQx7WGji5HC+NXiR/wTAutoQH6d9FtBAsAZSBzC7nq2niw9ONvrDAKopAYA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XyulaXk+uV9/FhgVMsoTNaidX/BjZlSYdUpCBPdlxLc=;
- b=g0kpgjgz2OWYiUsJxiiMMMyObhnh81SoDmxHfFZmcxQgi4rwNfvXDbxfn72twzorzPikYfkO0KARFveBz0FZDSCjCOUK5TpiCvk6fK1XuYHqdX33VV4whlOPSdx8VuwkwHSWuxwwRpXKZRTekR9VNYOzb5zaoQauQA14kc5EcbrsOLxJ2lg+fcSlp8wdj8xwpNxpyVv3MwbZq1Z+1fgsPek84j/pqvt4tgNFl7XJCVPE5uffdByHBXSV10VQgFNQMNVBVHF0CjBMXeChqridMrZR4Wu2H7oHvURvPJ5u4F01i3qbZaxmcuB7tVFhcvlHnKu8i24YfsnSTc3YNrvclQ==
+ bh=KrMiER1DsInXlSBXaPrpz2/7DsBrpzC36sWh4skda+M=;
+ b=uasTnKH14kcgbhft8wVoKzko9CC/41Q+hHXrd2NzCCpq+YnC2e+13IpbDrZbevUHk11Ls7W5X9RsYDBsBxOmIAYe5CW84xMztq22BHV39GWabsk/SMWBbbcjgCL/sNWUiFDwv3k+L71xFebFBUi5BcLeZ4abZDOB3RCr4f/txWRmbmbEMN/MrQCcNv9K0uIzOC7GBQSp0vfcByJut7RXv+gjWJP4A4I45+ODTcg7+zIOpUo74Tr2kLRDPtKBhdwBhotkGEcKrDaIcEzWtZSXx++X+i3sEEmvZ6z+bAi6BRen0dIYooOXeQIH+k5G79Hj+Hov3QVdSZOEfkwr2XmRBw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
+ smtp.mailfrom=htecgroup.com; dmarc=pass action=none
+ header.from=htecgroup.com; dkim=pass header.d=htecgroup.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=htecgroup.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XyulaXk+uV9/FhgVMsoTNaidX/BjZlSYdUpCBPdlxLc=;
- b=Tot+kIpcCFM1IHC3DUk/BA9YL7GhJZvK/OZ3tJ2UIh1I60cUtfgB1lBd13a51GChIVoVWOSD+97N62Njcw9qLPPS9onQM9ha90VeSGyBwjeY0cse6snZ+93sY0L3Sef0QVBaW9mCSC0GmjSIvY30CvXvDYnAi0xoCxSc9Ug7TjmwpC84Jz2FLItrKUJMqfv0urcj7NL2ZWP8gECBKSnxCgXN9Bg7Fcca5r+HV6m44iJrWiVXTEYQbni4xeEkOQ9CZ54J6vz3l3cHdZ9+4qBxOA1snBvybu5hirIWoyH4/YOIAG7aYWCRfDdH8vdMeLOoGeecH5t1oM81Vdv2iKTykQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AMBPR04MB659109.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 14:33:43 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 14:33:43 +0000
-Date: Fri, 11 Dec 2026 08:33:35 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Paul Walmsley <pjw@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	dmaengine@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: sf-pdma: initialize channels before
- requesting interrupts
-Message-ID: <axwJv8nMUEAY8zlU@SMW015318>
-References: <20261211132652.1375352-1-yuanfuxie@stu.pku.edu.cn>
-Content-Disposition: inline
-In-Reply-To: <20261211132652.1375352-1-yuanfuxie@stu.pku.edu.cn>
-X-ClientProxiedBy: CPBP307CA0004.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:1::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+ bh=KrMiER1DsInXlSBXaPrpz2/7DsBrpzC36sWh4skda+M=;
+ b=mQT94cA2c0KuRRs0Cz5mFBz7FldCsJ5mSDfuXB8WWxvBvBsATpu5kL5LysIg5xCHhxs7m76g6WBWb0ifm31DYNDV2H9T7I8+rFj8/wYeB6xEa0moHhxoO78skyP9n3282jre3PwXk/xgJNBocRYC3vktMz4j5WxtAptzZuwsfUWr3lDkTZT+HWYWnSGccCt4QC0wEfdHm0209lqz7IIqeR/VR/3x8cYnF7bTAb/lWaY+JvUxZSQNcVIoJGRMKtbUDS/sNtKxeVbLn8LauX5n1/LL2PsL7YEueRx45dC9lH5wBi7Ft6ee7qWrxJGfzBxCxL2y9erGLzIFvMrMu4Hxbw==
+Received: from MMZPR09MB547520.eurprd09.prod.outlook.com
+ (2603:10a6:190:56::10) by PA2PR09MB7730.eurprd09.prod.outlook.com with HTTP
+ via P2P; Fri, 11 Dec 2026 15:01:25 +0000
+Received: from MMZPR09MB547520.eurprd09.prod.outlook.com
+ ([fe80::5b5:f191:1ccc:f9ee]) by MMZPR09MB547520.eurprd09.prod.outlook.com
+ ([fe80::5b5:f191:1ccc:f9ee%7]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
+ 15:01:25 +0000
+From: Aleksa Paunovic <aleksa.paunovic@htecgroup.com>
+To: "soc@lists.linux.dev" <soc@lists.linux.dev>, Arnd Bergmann <arnd@arndb.de>
+CC: Conor Dooley <conor@kernel.org>, "linux-riscv@lists.infradead.org"
+	<linux-riscv@lists.infradead.org>
+Subject: [GIT PULL] RISC-V MIPS devicetree for v7.5
+Thread-Topic: [GIT PULL] RISC-V MIPS devicetree for v7.5
+Thread-Index: AQHdiYB9Vg/1SzEA6ky/o8eEH3m8CQ==
+Date: Fri, 11 Dec 2026 15:01:25 +0000
+Message-ID: <20261211150110.4035296-1-aleksa.paunovic@htecgroup.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=htecgroup.com;
+x-ms-traffictypediagnostic: MMZPR09MB547520:EE_|PA2PR09MB7730:EE_
+x-ms-publictraffictype: Email
+client-request-id: eb8922da-50af-4c32-871e-178a7f541db9
+request-id: 2b086a74-3d99-4ccb-ded7-08df5797a046
+x-ms-office365-filtering-correlation-id: 2b086a74-3d99-4ccb-ded7-08df5797a046
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|18002099003|10067099003|38070700021|56012099006|261026121527099003|261028144727099003|261026140227099003|261021121427099003|261102123227099003|261022105027099003|261009223027099003|261009221227099003|11063799006;
+x-microsoft-antispam-message-info: EmTCQqhkaff/VUUFfrOubJuVAPHakIBwwLzD5hhEETQGYtw3eOmiYYdyXBODF9XsXWOME0wh2fbBFnHUBsRu7CMJ5rvZQUfJq/7PI/8dSpkpGfqyigZJO3g7LIyO353Ppel9h5ScGUUBTwOruGdgpjAFJk11FYEPOOvV9osJ/A5EXT4zXMmH7ZSrSMOgMCYQxHsOCd1Gx22KQ/6NJnT6DNOOlLEsMRjgIMdb6egPKTq3iJAsBq6VQKzTzL2usPuoVHVJovtWX8StboA+iZ6UNzcqzhBOBvyZPVFWIJe58rrcAhag/MUGyjIfSJVeSQt8VWMm0YaGMDzZF38VFqBnNmI6kFyAq6gYcMEDT/KWm64KyvRCKaf6jQEKwrFbSr40wuFdV1FhlgX1O5OupBShxFmnGkG4PqqW1AWCz1lrd8Fif4btbAvzN1mWnW5euV8jF8GypnSo/bpMmupaV+harYHDNh27CT5+mSlSJUClc758Yn9D05+PE8Bgsp9Wmx2a2qNWZM0g3ta5aXMpnJyrsGOhOPpPGL84YK5uYxLcbtdWuypUbhc5ZhE/fbo/+hnM6NSRe6TVLhwQ8OSvl89gtznmuvlVQVzOnTmT2+YgqCrRCIlRC9Bhak0HPK4t0zxdFPsLPvsDwxCyEkSqQ1SLMAdUrG98y5qb2IdEEvSQVpM=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(10067099003)(38070700021)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003)(261022105027099003)(261009223027099003)(261009221227099003)(11063799006);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?+ocpb8D4u9xDJxy86jIp+R+iT0JOmOiaBoPENXsfqz2cw312mgi29nNDcX?=
+ =?iso-8859-1?Q?BVnz04cqb3zzy0RdVVbBAl57+27FmKec3uLJryj7X+jcqPyIyqip22/PMa?=
+ =?iso-8859-1?Q?WBGnXxPJGb05ADW1F4RjvBbnSdq7Z1oJ+0TpoeeHjAxkRz5CHvqVmggdPF?=
+ =?iso-8859-1?Q?zKyfmQjHIIMqROZSxj613myC565rxdCDUINV/y+Yg5bhtWL2D08ftmTYhj?=
+ =?iso-8859-1?Q?dkATPexss99HxFa0eQiJNCV2RnOLou9cePxA1eXIJm+XpS10xPbwmR9wTL?=
+ =?iso-8859-1?Q?hyL9DCC21UNC1kkHunBfhZeiAePBd37Kd8yOmETanPPU05zsbFmVnhlx7x?=
+ =?iso-8859-1?Q?YWbjBEC4IMBnWEetH4/QUkyxd06D5grdICq20TG8gcL6uGPGX8LcKd7Auu?=
+ =?iso-8859-1?Q?v4AyYjLWTFcw1bgKYc319zYY4/9w1BEOFS/+GC5LtycejFs0xGcS4C0hCh?=
+ =?iso-8859-1?Q?W7Tqznd/RIpJdYdTYDZnvD6qMo4TF22nXkRbOuq+HdZ/6pVAN37Bu4kJqO?=
+ =?iso-8859-1?Q?1lurgMsY6Jtge9D6PiZq3CHJrYHxFAwlj7QYoqlEOkR7qiNSxrW9FSO6J+?=
+ =?iso-8859-1?Q?uvfs8oxxapvBPrlYFWMDA5ITzK5/ZOD/8ylSi3/3D0tfC55WT3qrAoKOs/?=
+ =?iso-8859-1?Q?5j2QlXPM9MEKIJz2H2LuV7NghHYzOTlhR4GpCpEhe5wJMLz80QjQczc+dp?=
+ =?iso-8859-1?Q?evFcuKTcPsLly9Ryjzo+GeF0xCa2ZEzg7OdpDvMvFCnhyCT875D9LV37aD?=
+ =?iso-8859-1?Q?E54obM9kj1Kn0q+ciXp8FUOwGg8G+/mOWtxeXOf3Bycel8GPY3/YejxWJK?=
+ =?iso-8859-1?Q?rloBzPcmTDl5ju6l8LQsnsTI5qr79mEgjF5MbbCB7Ez+R9p46Kdn4dRWxu?=
+ =?iso-8859-1?Q?Azweh7vHm6ITB8/pQwrZ0UXk8GfFaBDUL4w6DIZcP0dLZj6tkKnuop7pRr?=
+ =?iso-8859-1?Q?sksk96MdNXeHetQ/jJK/9lvQLWC4mI06m+rMI4IjazGaQCHjpl/lVZMrMe?=
+ =?iso-8859-1?Q?dQ8SEnbjaxaN6oEheIrAAvHDOKoObpE8UBgQ133qrJiPYjDJsBH8OV9U/V?=
+ =?iso-8859-1?Q?lrTW1O/R9/krvin3u6S62of1gRw0RHBHohsrUjsJasCokT5JGKe75vFkNM?=
+ =?iso-8859-1?Q?oGpDp6zATcsMuSVqJFEjLuAsylecTSXmjOsrKscZOam42fv72BspUkVviX?=
+ =?iso-8859-1?Q?UxM+3ju6sJ/JYO8veWURUkhRZKZgFAYbEfJrxTMIDC8u6hAL3U47fXfv5T?=
+ =?iso-8859-1?Q?T9ktyYX6euZjuJxQE7n7ehq53eKS+Zirowf4ZlMls8C7Yxp85+qvvSHRM/?=
+ =?iso-8859-1?Q?QiXyQ157ojHlpeh+XzErrpTc9KG1Zh4ZmJXVcEqEHS//xlVDSRN9+kpyeQ?=
+ =?iso-8859-1?Q?WvNEuxjKwaHQllpeROGEeiCvQ0HWN8iqs3p2lmQgIrBRoINDi9rUes3hvy?=
+ =?iso-8859-1?Q?NsOmqwEonwmvUs5zwO6ZCQyywOeBFcgeaZszXICZEqAV7ydZO1aN0NFLEE?=
+ =?iso-8859-1?Q?RSnzxjP4kfxOqiZH/kbMCIGRbac0PMS0Ym+Wc7pf760cbAwBVXQHXTJCFI?=
+ =?iso-8859-1?Q?Quxt5xDf/B/WCv9ewCtKTQaGh5OtCGbIBgK0skFJnKg/Q8QrioZvEwFnZC?=
+ =?iso-8859-1?Q?ohSSG787Zvxsj3lOeQcH+ptuZodEnXDiragHFCE6JG8otKp1VJAflkuxlH?=
+ =?iso-8859-1?Q?mYwLn5TG3gKSqU2rC69lAboUrbtjwOirUoXctqlDDb90hWTvzZRSK/7Qkk?=
+ =?iso-8859-1?Q?kru0spr0Ntn1M/FujTihE3dBsnL+tPkzPsEOB6wB0yy3cUeuYm0LE7egK5?=
+ =?iso-8859-1?Q?xgzs5NCKSMPqQL+gcTCJvTBI4A00hpDKg7UZjWaJPhCHV8fyBke+?=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AMBPR04MB659109:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 1573b6b1-c704-47c3-9f1f-0c26b8fef630
-request-id: ac231b21-44b9-414f-77de-08df5793c172
-X-MS-Office365-Filtering-Correlation-Id: ac231b21-44b9-414f-77de-08df5793c172
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|23010399003|366016|376014|1800799024|11063799006|261009223027099003|18002099003|22082099003|261102123227099003|261026140227099003|56012099006|10067099003|261021121427099003|261022105027099003|261021123027099003|261028144727099003|261022075727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: VrY+2fKSd+t4kKQbSM4bDh7vzQDEbsXHj/ID6SpkeX5qkT4VLX4Ba4jRi8hGAj+J08RtR21tNhYkV1TXkb1NZP62UD74XKaCC7pPFdDcwITzxGCiTzF+91nZWTAFQOag1LmQ7n1OJ7FJuR6+3CLspIAuxKhjyEFKir3dj5JCmSTXM+fl+gOaQOnYtSwgaDre5iZevbDfJfT8+YoOz0StCuLVAGN2f/8GwykiJiR5gY4g7HG1UHLww4EKw5cJk8LQsmrLxQKuANFwdMw7uxWD3QzGeojFd0Oa2799cySGBbPFm+idkVy7iOhQwUcd14/vUAXFvwuKX9JSl6XysQ66El7lrdQWOjgufst9fpilQokstB08vLsm8aHHdiFC7AzHBC4tcda/O4hWm0+3AM6Vdraaobx0fICOX300bzDFGzluMRFgBaRXuWe/tPjgh4MpypzFteSwYk0xz9KUGTOBdk5k11D+v86GLusCKJgGXN9/cY+OGPzsfskS+KiHFvsoosInMwHnb26FT/IBuow7p61af6PnQ5X5NGQlU/WmUUEFVDOJ+4XHzMGUu+h6OQxMzyc93TitX9qYZtei5tlawK3q0CB8HKwEnmnkTFWep+8ySXzMcBoGdo0+kfAyguhXRQ6I7pbbgNTODNyefiuMbld3AeuIZPPGqoQ/BT3n0H8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(376014)(1800799024)(11063799006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261026140227099003)(56012099006)(10067099003)(261021121427099003)(261022105027099003)(261021123027099003)(261028144727099003)(261022075727099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ndL9tUmL1x6seLryuWtGK9YgNzlqluxJHVG311jtU8DHaJnjjX73E0uKOFD0?=
- =?us-ascii?Q?9dCtU6bXuxB5QXGCv6ptxNFsT9mTzWFEftZO8S+UGZiA9tN+l/y62NK2Xs4p?=
- =?us-ascii?Q?qeGQLX+hONzfRk/7oOjMyGqKi3/BudWL2sbSmqoQa9m3ygzyIv+Hv71jUdNm?=
- =?us-ascii?Q?UbK/YgNhqJgnn8YRtBHyvIOo+y+BsUWn6iiawzCoQSuct1lU5MnZ0zppAqqd?=
- =?us-ascii?Q?SK6YCMJzL5dgezwgb2bUi6XIaI2va1hvo2g6aR6FF0z3XNy1qD71JGloqAcR?=
- =?us-ascii?Q?oMu76LwguZSDK+rMrafIrMPJrh0TUDUnwBsk2RQBs7WrIVGnMpoix71hGZwE?=
- =?us-ascii?Q?ksNR0cyowavzfzFOwoYoSWAVV47e8R+YskU5HJQXnvXULbnNa8ov2e4m/dv1?=
- =?us-ascii?Q?/b1KSR/s4yi58RGB0L8L0uhh0D2MQYu/D9+E0/Hh+UOOQmLs89afFk81RMbD?=
- =?us-ascii?Q?qUx+X2NZhLGZnZlwqrC3xEPmb8fkZqFzR3+jMGKBe8uwRqar5xIakjeX8dO6?=
- =?us-ascii?Q?EaKaaK0aqej2qaGMmsskG5SqLehraM3BobM4fRwldsaUEkbMTpSQdA5saZff?=
- =?us-ascii?Q?4j1DrE2+4+21QjMnUdX8q8ERW3V2U3fhx0NAZaS6w+qjAhUCrw3Q7ECtf/Vw?=
- =?us-ascii?Q?8yiwJpQz+mMjMCv+q9UbjB1VDAKfmSLa1pcTBnmwr9vP+2vI201BNFm0xhaX?=
- =?us-ascii?Q?+PzdB225UrHJi1JGQM61ggldxyu25UksZ+kgGYFPKSIseN66bosP2uziNizS?=
- =?us-ascii?Q?QZHMTIx63XCVeVk86/o/EIsEMXqKpYPoEhjcape3FnCENaMi2EctEhjMtwRs?=
- =?us-ascii?Q?UDxFp/aXG35eAehh1qc4JH/UNuIpTyS0GlupEpaBp0SRc+6yTkbDXYJvJkYg?=
- =?us-ascii?Q?B3TYUkbUBoEF1Yu1lGn4f9wTg8G2nyoBlShsjDm4YhLItCjv2IYZbDfoxHqO?=
- =?us-ascii?Q?+y8YrYZmyEVg1FCQEFc2R5u2FzkRdKnehub1QgYuuqb85p8gwmh57baD7rjh?=
- =?us-ascii?Q?dxPiTRJBh5kk40LVwLk2BPVsg6mSfl1pDI+Dukt/hU0BRtfKD+ZMs3ITQGqy?=
- =?us-ascii?Q?fx7k96cMxhT+wL3C2WMdaL803KqvsXu0e4P+LAuMcXAT/BGALIEtK3aHQy9j?=
- =?us-ascii?Q?NewzBRkFQO4QiWbOhd7jdrc887BJO+Rk4ByRPBb0ETYfiBq2Mu4j6QwWFCOC?=
- =?us-ascii?Q?1zDuloUebFl1a81OAvd0D65bg5pgSitmjsp3xJ5WXYSWiqVY4FFjYGKZ5fKn?=
- =?us-ascii?Q?Th25TIb1zmoyuxuD0HMmLYA/fywkitV8sdcHNWx36yMryDbQrDFbixElnzci?=
- =?us-ascii?Q?VEVOdARrCmPt3P4y9GeBZu7YZfIAFyOtPV8GfRG6AMop7EFPXLSBddOp/VEo?=
- =?us-ascii?Q?F5irwKA1kqb+sgNBj0jsavx/WpVzwFVS9YuVBLxko8cIDvzW0Augt4Px0w2t?=
- =?us-ascii?Q?Z3ZFRi/1cF3EEZSoi5aUJWOhQMjZiaT4N/YLuiYIEz4wMv0kPmw5OEjUoOWx?=
- =?us-ascii?Q?i9tNlMmlSyBVPYyxHJ3TB75/GyKu5lWHO7dViQF/X7EL0P1/6THRIgp4VLzr?=
- =?us-ascii?Q?1khWW7sWU4KYbJ8YMFhkJXqZhTr5fyc7WRSXJUA7Dzp3b30DAxPvCUrR02yl?=
- =?us-ascii?Q?Av2lTZKUQj63tJUfe1Y0dfuf/EEiHxFslgAGZynrn5Y04UXfU0L6665HFKHM?=
- =?us-ascii?Q?BvFJAd+i1hrN0PJNFU0TqNQxfdzF1ZHKS5Pp2WNs3pkNd1TrBneOomddf5cT?=
- =?us-ascii?Q?xBHW9r30W/SXqn3Tgm+Rug/Edfbi+b0ZmKR4+2oB4c9vCtNXooRA?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ac231b21-44b9-414f-77de-08df5793c172
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-OriginatorOrg: htecgroup.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 14:33:42.9646
+X-MS-Exchange-CrossTenant-AuthSource: MMZPR09MB547520.eurprd09.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2b086a74-3d99-4ccb-ded7-08df5797a046
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 15:01:25.0406
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: TbMGc86SyLH1BMv5ZZKTwcZ9M88QPQsjSmBIg5QBjjE84BPyEqlzzqzs8+A9koTUj1Ws2P9iYr3vSfSxxjErUGFD52VHjVQwXPC2ea0N5X7xItzc+IsW1pBtDKduxj/u
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB659109
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 9f85665b-7efd-4776-9dfe-b6bfda2565ee
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: r0f1tNftDwsEY0jHdMdrgpOzSHZoJ2oeLeN0VRytj7IRq7mYXQH+vm7irS77yRdiAGLVjcQUcg8cLB8nOYaSy5ChBl1TKUX9qvB3gwvXPks=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR09MB7730
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_063348_963369_58D6BB0B 
-X-CRM114-Status: GOOD (  19.46  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261211_070134_374905_3C493CBF 
+X-CRM114-Status: GOOD (  10.24  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -140,75 +137,80 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 09:26:51PM +0800, Yuanfu Xie wrote:
-> [You don't often get email from yuanfuxie@stu.pku.edu.cn. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> sf_pdma_probe() requests the done and error interrupts before
-> sf_pdma_setup_chans() initializes chan->regs, the spinlocks and the
-> tasklets, and before PDMA_CTRL is cleared. A pending interrupt left
-> by firmware or a previous user fires as soon as the IRQ is enabled,
-> and sf_pdma_done_isr()/sf_pdma_err_isr() dereference a NULL
-> regs->ctrl.
->
-> Initialize the channels first, then register the interrupt handlers.
->
-> The crash seen when the interrupt arrives during the window:
->
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  RIP: 0010:sf_pdma_done_isr+0x38/0x100 [sf_pdma]
->  Call Trace:
->   <IRQ>
->   sf_pdma_done_isr+0x38/0x100 [sf_pdma]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->
-> Fixes: 6973886ad58e ("dmaengine: sf-pdma: add platform DMA support for HiFive Unleashed A00")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
+Hi Arnd,
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Please pull these changes which add support for MIPS P8700 on
+the Boston board. All changes come from [1], which I posted.
+The binding patches were acked by Conor and I tested the series on the
+Boston board configured with a P8700 bitfile. In addition to the P8700
+dts and binding changes, a MAINTAINERS entry is added as well.
 
->  drivers/dma/sf-pdma/sf-pdma.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
-> driver bound to a stub platform device and a memmap register page.
-> Injecting the done interrupt right after devm_request_irq() crashes in
-> sf_pdma_done_isr() on the NULL regs->ctrl (4/4 runs); with this change
-> applied the same PoC produces no warning, because the controller is
-> quiesced before the handler is registered. Both the unmodified and the
-> patched module build with W=1 without new warnings; checkpatch
-> --strict is clean.
->
-> diff --git a/drivers/dma/sf-pdma/sf-pdma.c b/drivers/dma/sf-pdma/sf-pdma.c
-> index 4770ec3470cb..bb98a6388b3e 100644
-> --- a/drivers/dma/sf-pdma/sf-pdma.c
-> +++ b/drivers/dma/sf-pdma/sf-pdma.c
-> @@ -531,12 +531,12 @@ static int sf_pdma_probe(struct platform_device *pdev)
->         if (IS_ERR(pdma->membase))
->                 return PTR_ERR(pdma->membase);
->
-> +       sf_pdma_setup_chans(pdma);
-> +
->         ret = sf_pdma_irq_init(pdev, pdma);
->         if (ret)
->                 return ret;
->
-> -       sf_pdma_setup_chans(pdma);
-> -
->         pdma->dma_dev.dev = &pdev->dev;
->
->         /* Setup capability */
+Links:
+[1] https://lore.kernel.org/linux-riscv/20261202-p8700-dts-v5-0-9d8829ef4841@htecgroup.com/
 
+Thanks,
+Aleksa
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://github.com/aleksapaunovic-htec/linux.git tags/riscv-mips-dt-for-v7.5
+
+for you to fetch changes up to 4cf7b5c60435489b4123631381633913711159d4:
+
+  riscv: defconfig: Enable MIPS SoCs (2026-12-11 12:17:57 +0100)
+
+----------------------------------------------------------------
+RISC-V MIPS devicetree for v7.5
+
+Add initial support for the MIPS P8700 on the MIPS Boston FPGA board,
+configured with a single-core P8700 bitfile.
+Add bindings for the P8700 CPU, the P8700 APLIC, ACLINT MSWI and MTIMER,
+and the Boston board.
+Add the P8700 SoC dtsi and the Boston board dts. Add a MAINTAINERS entry.
+Enable ARCH_MIPS in the RISC-V defconfig.
+
+Signed-off-by: Aleksa Paunovic <aleksa.paunovic@htecgroup.com>
+
+----------------------------------------------------------------
+Aleksa Paunovic (8):
+      dt-bindings: riscv: cpus: add mips,p8700
+      dt-bindings: riscv: Add MIPS Boston board compatible
+      dt-bindings: interrupt-controller: Add MIPS P8700 APLIC
+      dt-bindings: interrupt-controller: Add MIPS P8700 ACLINT MSWI
+      dt-bindings: timer: Add MIPS P8700 ACLINT MTIMER
+      riscv: dts: mips: Initial support for the P8700 Boston board
+      MAINTAINERS: Add entry for MIPS RISC-V SoC support
+      riscv: defconfig: Enable MIPS SoCs
+
+ .../bindings/interrupt-controller/riscv,aplic.yaml |   1 +
+ .../thead,c900-aclint-mswi.yaml                    |  11 ++
+ Documentation/devicetree/bindings/riscv/cpus.yaml  |   1 +
+ Documentation/devicetree/bindings/riscv/mips.yaml  |  33 +++++
+ .../bindings/timer/thead,c900-aclint-mtimer.yaml   |  39 ++++++
+ MAINTAINERS                                        |   8 ++
+ arch/riscv/Kconfig.socs                            |   6 +
+ arch/riscv/boot/dts/Makefile                       |   1 +
+ arch/riscv/boot/dts/mips/Makefile                  |   2 +
+ arch/riscv/boot/dts/mips/p8700-boston.dts          | 141 +++++++++++++++++++++
+ arch/riscv/boot/dts/mips/p8700.dtsi                |  82 ++++++++++++
+ arch/riscv/configs/defconfig                       |   1 +
+ 12 files changed, 326 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/riscv/mips.yaml
+ create mode 100644 arch/riscv/boot/dts/mips/Makefile
+ create mode 100644 arch/riscv/boot/dts/mips/p8700-boston.dts
+ create mode 100644 arch/riscv/boot/dts/mips/p8700.dtsi
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
