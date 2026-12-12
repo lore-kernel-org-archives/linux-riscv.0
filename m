@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9D2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA8D606A325
 	for <linux-riscv@archiver.kernel.org>; Sat, 12 Dec 2026 03:13:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JPSQcDAj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USDaEZ7h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B/JT9jWM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6hzUtan
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,43 +14,42 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=92dUzmhpCxrfh9UBoPwBZtJ/+XvMvxsF1kmIU4l3kz0=; b=JPSQcDAjnekufnq3nbLKp/qwvu
-	NOm8P1V+KJ4SK/rFDvpX18KQhkYGaUVGQnV5dafj+gSjncSuzuAgohdO8oBCcMKFGL4JwkiExVFz9
-	up+ON2iEgFA+AU5se1H301oeVN29tjRonJBUuVohQabKrwGFcoD+igyOCSeYkdVdoskhkLJbxRZtQ
-	WT4MdY3zkmqcOETxTLmTz2uj/6YCP9T8VSl78dTGoQsuN53pBiHCUUbcTk1Hwht4D9D04rQtk3iiW
-	3gP7AteQq+hqs5wqBPjaLD5I2MXGBizAXAoAV1ABHPXlCGhjatyIp07xZA6Ppt+BHUeL2sK9a7TTN
-	m5Drj8Ig==;
+	bh=uXuiQyOmw0LuREHEMJ7xMSFt8XmqzPTfZT1x1jKRbOQ=; b=B/JT9jWM4lBunrtCYjh2B8yqr5
+	wX/ZlNpnma5xRGtNeLhuInxJIDuvdCXXHcbte79i1ovlgaU9EmoYlbgh6K42vvZjP2x27gKhNqdAG
+	uBTJhgNCHjUYTqjqWfUqzrVAgiiQJZro7EaJFHtGtWE9o7mEYtTeyZwkOEf/cjucO9NwqYIO8fdcs
+	iEKuCJusEI6hXFuIXf6c6LcPgG22yQ8cWRFf7orpJHuEu+RUmu0EKxATbyuSvSmchBHIgDtylpGqP
+	miU4qHAU8iVyhJ15s5K/ub5dIxjBIlbTczIa+voVz67w4W0g6IFD01b9V/EU5lL7jB2eUubxoSplX
+	oK55F6Vg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDYI-00000002Mln-1pqX;
-	Sat, 12 Dec 2026 03:13:38 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xcDYH-00000002MlP-2uRx;
+	Sat, 12 Dec 2026 03:13:37 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcDYA-00000002Mjv-3Qou
+	id 1xcDY9-00000002Mjj-33C1
 	for linux-riscv@lists.infradead.org;
 	Sat, 12 Dec 2026 03:13:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1C68561418;
-	Sat, 12 Dec 2026 03:13:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339AD1F01572;
+	by sea.source.kernel.org (Postfix) with ESMTP id 3794045CC4;
 	Sat, 12 Dec 2026 03:13:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DD0C1F01571;
+	Sat, 12 Dec 2026 03:13:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797045209;
-	bh=XkGIcc4dh8CEMrbkjM/HVEuUrEfoxDf55ad5/HTwMcE=;
+	bh=3nO4hVEp2VmNY7pa93lYwga8XF3htffpugig5H7DZYA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=USDaEZ7h3ZZiFd58N+sasYdHY2thbSGNtS3JmUQJa28iXZrhW92CigcunPUflokRw
-	 nbCXQXHeHWYszGavRk0j1zoemSVXcmd2Ykn67oXYCB8YVkOzRbIqlQpflYEfLSrQbJ
-	 VvE5A1hehCT6F7S7rBozPwAHzLJRtyeNDmck0bW8swq50DrCoTPUGdL55hZbLVEdfH
-	 Vtdh7QpjcAnlPmPyov34u9D8O401zrPuhRcwwC9pTlodSG3NxcHqYplcLbTU3Jk1kQ
-	 92Z4NcT8R5ZXP+S2+5gCtiNOs4gCImSvpJgbLNMN64wyZRv3a84VAvvWPpMkBYACUi
-	 +mnLqHGeszgzw==
+	b=E6hzUtan/nKd5KiNuc7hfjTaMhkB6EJeiTTeo5NtQ1J9JUHIwNDpUF6Y0Dx9FxKKX
+	 rg6oNBntk7gCJ42TrRaUlW2BTKz9Rt22PGWrr0hy+BmvaJP/BmA/j3MVMG8F/Mtqfq
+	 ZWduJVWlok5GzKUqq0pSSq1Cy6lAamME+HV+xJSVz3lXa7tdAwvQyFcutN3F7o1V47
+	 Fn5BuaQa4sczGHGcPu88YhPwMYH7i5bcEmQvXDS937ykHEBgLOUmV4RrePPdoCwgJw
+	 ThaC1HqGsPWonSlD84+znw3V8WaO0+lBW2dlzywfCOfW8Jn8ny05FEGlv0m+UbOOX6
+	 iKZrf9YCsT+Fg==
 From: "Drew Fustini (Tenstorrent)" <fustini@kernel.org>
-Date: Fri, 11 Dec 2026 19:13:19 -0800
-Subject: [PATCH v14 4/5] dt-bindings: cache: Add Tenstorrent Ascalon Shared
- Cache
+Date: Fri, 11 Dec 2026 19:13:18 -0800
+Subject: [PATCH v14 3/5] riscv_cbqri: Make RESCTRL_FS available on RISC-V
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
+Message-Id: <20261211-dfustini-atl-sc-cbqri-dt-v14-3-bd3fd85c9eff@kernel.org>
 References: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
 In-Reply-To: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
 To: Adrien Ricciardi <aricciardi@baylibre.com>, 
@@ -83,12 +82,12 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>,
  linux-riscv@lists.infradead.org, x86@kernel.org, devicetree@vger.kernel.org, 
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.16.1-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6361; i=fustini@kernel.org;
- h=from:subject:message-id; bh=JCjLMRy4xmIcW4oJQaqFZXZ0oaDRFZ3z0w/wZaSak78=;
- b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWTL7L72l9fqBd++h58TDeYX1kveXqq7yztk8TQ7vmWBx
- 2su20WWd5SyMIhxMciKKbJs+pB3YYlX6NcF819sg5nDygQyhIGLUwAmcm4Zw/+spNKqcMFHD7JD
- 87VmRVm/fHLr7POO3MdvetsuFp3LkrvP8D/2aNo3O82aY4v38/toG08L1Q0yXif1geVv/yuNwxz
- iQewA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1403; i=fustini@kernel.org;
+ h=from:subject:message-id; bh=tQUCopDsRbm9LEWqNesBCj/lz/AhP8QkykRZuZxeL9g=;
+ b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWTL7L62doJTOIOYvvex2EV7TIOuOexOkq5k+vd7h2dZs
+ ukZiYr6jlIWBjEuBlkxRZZNH/IuLPEK/bpg/ottMHNYmUCGMHBxCsBE4i0YGearCFupSKwJ73p9
+ wb5cbe7vFftutnWd5ivleKvl/+5jwk9Ghnlly39uiFvlpyEte+LEP8E6wzi9JzJ/ZP5KMkV2zJ3
+ uywYA
 X-Developer-Key: i=fustini@kernel.org; a=openpgp;
  fpr=1B6F948213EA489734F3997035D5CD577C1E6010
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -103,194 +102,46 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Tenstorrent Ascalon Shared Cache, the L2 cache shared by
-harts in an Ascalon cluster. Its register space contains a RISC-V CBQRI
-capacity controller, so the cache node carries the registers and lists
-riscv,cbqri-capacity-controller after its own compatible.
+Enough CBQRI support is now present to enable ARCH_HAS_CPU_RESCTRL.
+Have RISCV_CBQRI select it so that RESCTRL_FS can be enabled on
+RISC-V, and default RISCV_CBQRI to y. RISCV_ISA_SSQOSID is default n,
+so this only affects kernels where the user has already opted into
+Ssqosid, and on those the CBQRI support is what makes the extension
+useful.
 
-Describe the properties that CBQRI controllers have in common in
-riscv,cbqri.yaml for device bindings to reference. These are the reg
-entry named cbqri, riscv,cbqri-rcid and riscv,cbqri-mcid.
+This is a separate patch so that no commit makes RESCTRL_FS selectable
+before the resctrl glue it depends on exists. Enabling the resctrl
+filesystem itself stays a user choice under MISC_FILESYSTEMS.
 
-Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
-Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
+Tested-by: Chen Pei <cp0613@linux.alibaba.com>
+Tested-by: Zeng Heng <zengheng@picoheart.com>
+Reviewed-by: Zeng Heng <zengheng@picoheart.com>
+Reviewed-by: Sunil V L <sunilvl@oss.qualcomm.com>
 Signed-off-by: Drew Fustini (Tenstorrent) <fustini@kernel.org>
 ---
-Dropped the Reviewed-by tags from Conor and Zeng Heng in v14,
-since the binding was reworked.
----
- .../cache/tenstorrent,ascalon-shared-cache.yaml    | 76 ++++++++++++++++++++++
- .../devicetree/bindings/riscv/riscv,cbqri.yaml     | 58 +++++++++++++++++
- MAINTAINERS                                        |  2 +
- 3 files changed, 136 insertions(+)
+ drivers/resctrl/Kconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-cache.yaml b/Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-cache.yaml
-new file mode 100644
-index 000000000000..98243ef091ee
---- /dev/null
-+++ b/Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-cache.yaml
-@@ -0,0 +1,76 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/cache/tenstorrent,ascalon-shared-cache.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Tenstorrent Ascalon Shared Cache
-+
-+maintainers:
-+  - Drew Fustini <fustini@kernel.org>
-+
-+description:
-+  The Ascalon Shared Cache is the L2 cache that the Ascalon harts of a
-+  Tenstorrent SoC share. Its register space contains a RISC-V CBQRI capacity
-+  controller for the cache.
-+
-+select:
-+  properties:
-+    compatible:
-+      contains:
-+        const: tenstorrent,ascalon-shared-cache
-+
-+  required:
-+    - compatible
-+
-+allOf:
-+  - $ref: /schemas/cache-controller.yaml#
-+  - $ref: /schemas/riscv/riscv,cbqri.yaml#
-+
-+properties:
-+  compatible:
-+    items:
-+      - const: tenstorrent,ascalon-shared-cache
-+      - const: riscv,cbqri-capacity-controller
-+      - const: cache
-+
-+  reg:
-+    items:
-+      - description: Control, status and configuration registers
-+      - description: CBQRI capacity controller registers
-+      - description:
-+          All other registers, such as performance counters, debug and error
-+          reporting, and the registers of the other cache slices
-+
-+  reg-names:
-+    items:
-+      - const: ctrl
-+      - const: cbqri
-+      - const: misc
-+
-+  cache-level:
-+    const: 2
-+
-+required:
-+  - compatible
-+  - reg
-+  - cache-level
-+  - cache-unified
-+  - riscv,cbqri-rcid
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    cache-controller@a21a0000 {
-+        compatible = "tenstorrent,ascalon-shared-cache",
-+                     "riscv,cbqri-capacity-controller", "cache";
-+        reg = <0xa21a0000 0xc0>, <0xa21a00c0 0x30>, <0xa21a00f0 0xff10>;
-+        reg-names = "ctrl", "cbqri", "misc";
-+        cache-block-size = <64>;
-+        cache-level = <2>;
-+        cache-sets = <8192>;
-+        cache-size = <0xc00000>;
-+        cache-unified;
-+        riscv,cbqri-rcid = <16>;
-+    };
-diff --git a/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
-new file mode 100644
-index 000000000000..901699425bba
---- /dev/null
-+++ b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
-@@ -0,0 +1,58 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/riscv/riscv,cbqri.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: RISC-V Capacity and Bandwidth QoS Register Interface (CBQRI) common properties
-+
-+maintainers:
-+  - Drew Fustini <fustini@kernel.org>
-+
-+description: |
-+  The RISC-V CBQRI specification defines capacity-controller and
-+  bandwidth-controller register blocks that allocate cache capacity and memory
-+  bandwidth to resource-control IDs (RCIDs) and monitor usage per
-+  monitoring-counter ID (MCID):
-+  https://github.com/riscv-non-isa/riscv-cbqri/blob/main/riscv-cbqri.pdf
-+
-+  A CBQRI register block is part of the device whose resource it controls,
-+  such as a cache controller. The binding of that device references this
-+  schema for the properties that are common to CBQRI controllers. A device
-+  with a capacity controller lists riscv,cbqri-capacity-controller after its
-+  own compatible and names the reg entry of the CBQRI register block "cbqri".
-+
-+  Allocation and monitoring share one register block, and a controller may
-+  implement either or both. A driver discovers which at runtime from the
-+  capabilities register, so no property declares monitoring support.
-+
-+properties:
-+  reg: true
-+
-+  reg-names:
-+    description:
-+      The entry named "cbqri" is the CBQRI register block.
-+    contains:
-+      const: cbqri
-+
-+  riscv,cbqri-rcid:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    minimum: 1
-+    maximum: 4096
-+    description:
-+      The maximum number of RCIDs the controller supports. RCIDs are the
-+      resource-control IDs that allocation operations target.
-+
-+  riscv,cbqri-mcid:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    minimum: 1
-+    maximum: 4096
-+    description:
-+      The maximum number of MCIDs the controller supports. MCIDs are the
-+      monitoring-counter IDs that usage-monitoring operations target. Present
-+      on controllers that implement monitoring.
-+
-+required:
-+  - reg-names
-+
-+additionalProperties: true
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 1ba75a57c77b..f1f65bf15f57 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -24137,6 +24137,8 @@ M:	Drew Fustini <fustini@kernel.org>
- R:	yunhui cui <cuiyunhui@bytedance.com>
- L:	linux-riscv@lists.infradead.org
- S:	Supported
-+F:	Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-cache.yaml
-+F:	Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
- F:	arch/riscv/include/asm/qos.h
- F:	arch/riscv/include/asm/resctrl.h
- F:	arch/riscv/kernel/qos.c
+diff --git a/drivers/resctrl/Kconfig b/drivers/resctrl/Kconfig
+index 0d7ca2dec308..ed2e4bedb21b 100644
+--- a/drivers/resctrl/Kconfig
++++ b/drivers/resctrl/Kconfig
+@@ -35,6 +35,8 @@ config ARM64_MPAM_RESCTRL_FS
+ menuconfig RISCV_CBQRI
+ 	bool "RISC-V CBQRI support"
+ 	depends on RISCV && RISCV_ISA_SSQOSID
++	select ARCH_HAS_CPU_RESCTRL
++	default y
+ 	help
+ 	  Capacity and Bandwidth QoS Register Interface (CBQRI) support for
+ 	  RISC-V cache QoS resources. CBQRI exposes cache capacity
 
 -- 
 2.43.0
