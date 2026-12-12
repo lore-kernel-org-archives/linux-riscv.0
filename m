@@ -2,110 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A93606A329
-	for <linux-riscv@archiver.kernel.org>; Sat, 12 Dec 2026 13:41:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FFD606A31D
+	for <linux-riscv@archiver.kernel.org>; Sat, 12 Dec 2026 17:01:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GhA2sOlt;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jd+cd11h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=avNHeZZb;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=QZ705aOX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Cc:To:From:
+	Subject:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1OSA/TfXWz0YbSPq0+DOKB6xdvgtEmYDJw8iPACVNYY=; b=GhA2sOlt95umsinNMHmR9klnnx
-	3MH0Tq9i831EcnU7/zhHDTnb8O+GV/pnXgTwTjEdB5gI6J3wYKfr4KIjCzAaYeDz4tbaNwqvsm1hw
-	A9UYyWvBODuzupjmUj2mUT9zoRD1B3CMJT5idLWtmKZzZ4ybC81I8IUZoc4bvchfctHTPZzaw7ALM
-	9NZxUcV+kfT2w9sOftRFPHvI3yD3PNnArNvhVEpgXvZWGmzIfGJxs+m6FwqBt3bqwHFJ+wYniaS9X
-	mgtF8oQC5A02P8b5pnkfTUddR09F22uCZHX8ofoTKHCw4HjIZL7/TRFABSlqMFnNF1W8yfX0N+A+6
-	uizYYwgQ==;
+	bh=It3b9HOur6IA1Y4PqsVDV6tme/bvKcDViWXLu1pond8=; b=avNHeZZbEKVBVUC2hFqoVrWxTI
+	x0H3r6KDPWujIp502TZYGt187ykeeTsZS8J+2btibH2A+glEudyLd9A8DmvaJZc/JSapb5YHcnjRe
+	DQPspXAOsc2qu1X3pITO8923sypQuXwu5mwwBs3fl71uS77I2JCGItuygFEv2xwUT+6qD/lcrdldC
+	e691FOdBhfXNEt5g/g+2evtBejW7FypyLD+1zOVWldMVI/1VMACOaBiFdP7uj+37EoRNzNR/MsrKi
+	4pcYBahwwQHF3dI7Rn+0SeSD5tq4sLNtLfR3CTrsriVkkZduF4+XPKbDGFDDSoguIBtRMmAVFmaC3
+	/ldHBxBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcNLn-0000000382M-2j7z;
-	Sat, 12 Dec 2026 13:41:23 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xcQT4-00000003LaC-3cFl;
+	Sat, 12 Dec 2026 17:01:06 +0000
+Received: from sender5-op-o15.zoho.com ([165.173.182.15])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcNLk-0000000381w-3LGI
+	id 1xcQT1-00000003LYD-1MIF
 	for linux-riscv@lists.infradead.org;
-	Sat, 12 Dec 2026 13:41:21 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2EC72611B0;
-	Sat, 12 Dec 2026 13:41:20 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797082879;
-	b=VJmYoC6ABAOZ75AhHrMq70l4VfA0lDHuLdWkeFsru4rlpkej+wrZm5BiBVruhoNQnB4b
-	 TAVpzPeIFJyie+Oxf43TAkEoGhhevcyFMDuqWNjwblVIpHyD1SRiOz1mToUnmnjsZxM0k
-	 BbDuhf2hm2D9qkAl4gW4Rv6fUFtvp809uIDBxZwOdck/Pc4wpt2uJPEvBeT7+YN86aTml
-	 nEPtqX/8sMvsDCjIYSdIQIIRE8Q6lzpMNXs4tc4ZUpcsQF/w1/9joqKjL2oVyTicxsuFa
-	 jTLoVbgYrv16reWDejPw82kLBAwijbl8KCgbCWk4PMrW0mSE4+q17ts1NWijrA5u3RA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797082879;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=YsMgqlI3+zA9fQLxAu4Ui1DTnBK72UQZK4wgssc7V2c=;
-	b=1rWFylplv8/tN5zPUOmNUShqbw+vMPs+W8fVd0b0XvbFFuz9DK+AbJAl3C1ioprECEw/
-	 UtrprHRaOzaeMNR7j5qwHAP8KEIuU/PD08tB/s2jXnFbwRBuALKCuoqUyU55N0OD4rNwY
-	 Te4iaSf3xJlIqzimbkLkEly9qN/qCEX5Ugu4aSMb3xWracj/f0uMRQppRkV+q0BVoFHRp
-	 GKMV62Ok9qRMSur7WvWgNfAWXArS6NsEwoAH1L9Wl1wWh2CVDgQSWnNA1jgQFvYgtZd+2
-	 /PZHKovfXg0dX5sNCpkTEnOQVp72vCOdzTXOf1pe4G+B1DAzKHo1SdxgT17yvqy7EzA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E7E461F00936;
-	Sat, 12 Dec 2026 13:41:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797082879;
-	bh=YsMgqlI3+zA9fQLxAu4Ui1DTnBK72UQZK4wgssc7V2c=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=jd+cd11hWXYM2Uk+6WI5KUS0Rf0q2yLGKSmbKKo9zZ2RRUE0EPY4EbDdthWbIeokW
-	 yOuYWB5+3xu/qakY5ID2Q6ymFNnFhj8zjclnM9ySTicP8svDA8zdu71iFM5y8MrpOB
-	 uNLxUCI2HcymT39E3hkayEIvz/ywqaxp8KhYYoaxAsq+J8ns3PC9ZfW5t0+zowR5oD
-	 wN0YuF25JwFkB2HSy2myT2YvayqbiCtt0e1LxgX91IVILbp66WnDG5jYkayX+v4yVI
-	 9Gu/ReYpyR7uPgwb/v9YBt6WY1J5J0UuxAUTQnTKSiPTaZGTNtwBbWQUcvNBp8PIHM
-	 zAKpv8315lOhA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4960D52E9C;
-	Sat, 12 Dec 2026 13:41:18 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Subject: [PATCH v2 0/2] PCI: Disable native PCIe port services on and below
- Sophgo SG2042 root ports
-Date: Sat, 12 Dec 2026 21:40:45 +0800
-Message-Id: <20261212-b4-sg2042-port-services-v2-0-1743d0a56c9a@iscas.ac.cn>
+	Sat, 12 Dec 2026 17:01:05 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797094727; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=LpuD8XHAD2HpCT9JI7qCMsswMJ+JX6vkU8XxfkQcI8td2YxlG7Yst875yGgPOHfIRiYVoN+yzWVGmdSohgH5kFySyWsrXFjAwf5t7sgUScKKX9OGIjs/aRd36iionqNB6znj8oMJwZtYFukxZky8lO7Ve3QEV6CpNbH7kTK7Exk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797094727; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=; 
+	b=XyEMLxn0FS7unqYt8Fmj/BF1/mt2RApSxxSuNo6qei/GKmwKiDa9Nd7SHRbQhWrCA/iW3rdh3rrYZdICfyTjLcaoFQl7zanztRUqpKCdN4KgQUR+2+Cos13X4g0B6btDzBcUfqIaf4ixrEngZXnqXq+LLqyqzqC4joB5i7p04l4=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=pigmoral.tech;
+	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
+	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
+DKIM-Signature: a=rsa-sha256; b=QZ705aOXIoe4Z4ZDXLjBodc771BGvhGhUyZjsxfftLVpAkQnRGDQLXsmrksMQlpm4k658rWPa5xNdSRSyVP5aECWIjKmGCdpLGtrtMXZkLMT10lgYsxpsz1jVLbQxGEdeTrVVOPnsHEd4veiBcDt3c0mEmko+DNtE4GlWz5SI6Y=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797094724642806.730746768663;
+	Sat, 12 Dec 2026 08:58:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAN1OHWsC/x3MwQpAUBBG4VfRrE1dQ5RXkQXjx2zQHUnJu7tZn
- sV3HnJEg1ObPRRxmdu+pZA8I12HbQHblJokSF1IITxW7IuESvjY48mJX6ZwDjrWTQnVAaCkj4j
- Z7v/c9e/7ATd3nZlpAAAA
-X-Change-ID: 20261212-b4-sg2042-port-services-0cb673eccaee
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Lukas Wunner <lukas@wunner.de>, Manivannan Sadhasivam <mani@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Kees Cook <kees@kernel.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- Chen Wang <unicorn_wang@outlook.com>, Inochi Amaoto <inochiama@gmail.com>, 
- Yao Zi <me@ziyao.cc>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
- sophgo@lists.linux.dev, linux-pci@vger.kernel.org, 
- Jonathan Cameron <jic23@kernel.org>, stable@vger.kernel.org, 
- Han Gao <gaohan@iscas.ac.cn>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082877; l=3206;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=uVQmZMGqqyrzq0iwMWGwiDO1Ha43FyarAeW9Ex8BKu0=;
- b=vGi5ulRmGHSrnskdUiMRrAcKTWZxzZO6HPDPTw1OpD4moospTqJxG2NZYp9PgOYHn3U/27Z4a
- 9CImPPitPzUB5mw1KAKl4nuXd+zp2PrfF6tfexPZgAQG7cRpi6Ul2xq
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Mime-Version: 1.0
+Date: Sun, 13 Dec 2026 00:58:35 +0800
+Message-Id: <DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech>
+Subject: Re: [PATCH RFC] riscv: dts: spacemit: k3: Disable the ACLINT SSWI
+ node
+From: "Junhui Liu" <junhui.liu@pigmoral.tech>
+To: "Guodong Xu" <guodong.xu@oss.qualcomm.com>, "Yixun Lan"
+ <dlan@kernel.org>
+Cc: "Junhui Liu" <junhui.liu@pigmoral.tech>, "Anup Patel"
+ <anup@brainfault.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley"
+ <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou"
+ <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com> <DNCX31CXPHLC.37WA7PGMYW1Q4@pigmoral.tech> <dae3d6cf369264b2aff9defe3089cb0b.guodong.xu@oss.qualcomm.com> <20261207072305-GKD107080@kernel.org> <20261207074256-GKA170650@kernel.org> <dba6329fd1dcab98dc8b60f6317db599.guodong.xu@oss.qualcomm.com>
+In-Reply-To: <dba6329fd1dcab98dc8b60f6317db599.guodong.xu@oss.qualcomm.com>
+X-ZohoMailClient: External
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261212_090103_760649_8C658079 
+X-CRM114-Status: GOOD (  13.77  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,85 +77,72 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Reply-To: gaohan@iscas.ac.cn
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series stops portdrv from binding to Sophgo SG2042 root ports and
-to all PCI-to-PCI bridges below them. Patch 1 adds
-PCI_DEV_FLAGS_NO_PORT_SERVICES. Patch 2 sets it from a quirk. Without
-this series, amdgpu fails with -ENOSPC on Milk-V Pioneer with an RX
-6400, because the switch ports and the endpoints allocate all 16 SG2042
-MSI vectors. Patch 2 describes the vector shortage in detail.
+Hi Guodong,
 
-Tested on Milk-V Pioneer v1.1 (one SG2042, four root ports, on-board
-ASMedia ASM2824 switch, AMD RX 6400), booted from an initramfs that
-counts allocated vectors:
+On Sat Dec 12, 2026 at 2:34 PM CST, Guodong Xu wrote:
+> Hi Yixun,
+>
+> On Mon, 7 Dec 2026 07:42:56 +0000, Yixun Lan wrote:
+>> On 07:23 Mon 07 Dec     , Yixun Lan wrote:
+>>> hi Guodong,
+>>>
+>> ..
+>>> > >> +			status = "disabled";
+>>> I'd suggest to set as "reserved" status which mean it should not be enabled,
+>>> and can you add a brief comment for it? To let people know why we are doing 
+>>> like this
+>
+> Thanks for the review. Will do in v2: "reserved", with a comment.
+>
+>>> This approach could also apply to aclint_mswi and aclint_mtimer, which are
+>>> not used.
+>>>
+>> Correct myself, aclint_mtimer is still used by opensbi, so keep it.
+>
+> According to Junhui, aclint_mswi is used by OpenSBI too. His commit
+> cc6371a7f519 [1] says:
+>
+>   "MSWI and MTIMER for machine-level firmware such as OpenSBI, and SSWI
+>   for supervisor software interrupts."
+>
+> and his cover has this OpenSBI log [2]:
+>
+>   Platform IPI Device         : aclint-mswi
+>   Platform Timer Device       : aclint-mtimer @ 24000000Hz
+>
+> OpenSBI skips a node whose status is not "okay". Would you mind if I
+> keep both as they are in v2?
 
-  v1 quirk (root ports only):  16 of 16 vectors in use, 9 bwctrl ports,
-                               amdgpu fails with -ENOSPC
-  pcie_ports=compat:           7 of 16 vectors in use before amdgpu,
-                               amdgpu gets past its interrupt setup
-  v2, default command line:    15 bridges flagged, 0 bwctrl ports,
-                               7 of 16 vectors in use before amdgpu,
-                               amdgpu gets past its interrupt setup
+I checked this with OpenSBI on K3 Pico-ITX, with both M-mode IMSIC and
+ACLINT MSWI enabled in the DT. OpenSBI reports:
 
-Regarding the v1 review:
+  Platform IPI Device         : aia-imsic
 
-- no_msi on the root ports (Lukas): the SG2042 root ports have no INTx,
-  so their services would have no interrupt. The switch downstream ports
-  below them would still allocate MSI vectors, so the shortage would
-  remain.
-- Board scope (Lukas): you asked to limit the quirk to products that
-  need it. A user can plug a card with a PCIe switch or bridge into any
-  SG2042 board, and a board-specific match cannot cover that case. So
-  v2 matches every SG2042 root port and all bridges below it.
-- Devicetree (Lukas, Mani): PCI bridge nodes have no binding for an
-  interrupt override. The vector limit is a property of the MSI
-  controller, not of a bridge. v2 does not use DT.
-- Command line parameter (Mani): a parameter does not fix the default
-  boot. On SG2042 the MSI controller design sets the limit: each vector
-  is one doorbell bit, there are 16 vectors, and there is no multiple
-  MSI. So v2 treats the limit as a SoC property.
+IMSIC can provide M-mode IPIs, making MSWI redundant in this
+configuration, similar to SSWI in S-mode. 
 
-Changes in v2:
-- Apply the quirk to the SG2042 root ports and all bridges below them.
-  v1 flagged only the root ports, and the switch ports below them still
-  allocated vectors.
-- Describe the vector shortage as the cause. v1 described an MSI
-  delivery failure. Icenowy identified the vector shortage in the v1
-  thread.
-- Use named Sophgo vendor and SG2042 device IDs, defined locally in
-  quirks.c, instead of literal values.
-- Build the quirk only when CONFIG_PCIE_SG2042_HOST is enabled.
-- Check the flag after the declarations in pcie_portdrv_probe().
+So I think it is okay to mark MSWI as "reserved" as well, using IMSIC
+for IPIs in both M-mode and S-mode. MTIMER should remain enabled.
 
-v1: https://lore.kernel.org/r/20260331175658.1015829-1-gaohan@iscas.ac.cn
+>
+> [1] https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmoral.tech
+> [2] https://lore.kernel.org/r/20260918-k3-aclint-v3-0-cf4fd4050e14@pigmoral.tech
+>
+> Guodong
 
----
-Han Gao (2):
-      PCI/portdrv: Add per-device flag to disable native PCIe port services
-      PCI: Disable native PCIe port services on and below Sophgo SG2042 root ports
-
- drivers/pci/pcie/portdrv.c |  3 +++
- drivers/pci/quirks.c       | 24 ++++++++++++++++++++++++
- include/linux/pci.h        |  2 ++
- 3 files changed, 29 insertions(+)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261212-b4-sg2042-port-services-0cb673eccaee
-
-Best regards,
 -- 
-Han Gao <gaohan@iscas.ac.cn>
-
+Best regards,
+Junhui Liu
 
 
 _______________________________________________
