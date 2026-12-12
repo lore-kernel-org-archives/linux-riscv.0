@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90222606A31D
-	for <linux-riscv@archiver.kernel.org>; Sat, 12 Dec 2026 12:23:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67CD7606A31A
+	for <linux-riscv@archiver.kernel.org>; Sat, 12 Dec 2026 12:26:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lXCBHThf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TkJVhtl0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wX4YHLhf;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YmXH9hoo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,101 +14,88 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MiiRAR6adSHn3+edRyi93qaFRIk0MuvaJF9FW9/FQF0=; b=lXCBHThfMP6wuxQGEtb0p4LbIu
-	C/dBotUCxtdZAD8eDNj6THKu2IG8Tggyp7XeHS4jFn7nPj44FmBU6Gexe4n/XFsUuqRNueUVuLCgM
-	p7T/eCoi+Aqgy/ozMn/pZW5e0axT16SO1Gg70T18Mw6pBgAsgF3aRXkTj1PPAmmFUH2UgxPhnPcLr
-	qjFJ48EBsvApp4XgQGMtPwhnkMqxOb8oCA9ExQoWMR0wViNrms1jto4+KXyK++r2jv4UElpkpN+HM
-	NQYrkv7FoVK1VoUaP9so78fBMx9Pf/G8aiQg3LzXpCqkukIkClPLveuEeM1sDfO5OG+HC8skR2Z59
-	Y+GaYJHg==;
+	bh=6mBfFY9dE90mLQiqDiTP/QkXeDYTJUDxrJvV1+6LkAE=; b=wX4YHLhfl8Oe7GAnsQyaDn4oUb
+	mD3aSLpQcjJOdfWW008Pt/YNE894JSmhQU8zMwXqVa2JDEEjfG/io09heqs0iRWC10zLiQYwzDp5k
+	aakMOjV2ssPEWbXNZqBChig6yCgUTWwpWLRmSX5pdF8iShoOSfWxiwwKs5URhFUBkHsqZExV9M11p
+	QLJzYQolEKSjTq6Hm6eU23Pfmtqj/1waO/tsTg5zpZG/3wk4zX7h0pS/k06CqbjLmsW+5HHL8488l
+	r6YjXhbm4oZdIHSdT7GoUI6S3u8RHNk0WTj/2UxmhmYywPNpzceDDj2p6tr1TkLDPcmZ4Ba8KXnIn
+	uxFGW+vA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcM7v-000000031Vj-3ftG;
-	Sat, 12 Dec 2026 12:22:59 +0000
-Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
+	id 1xcMBa-000000032Im-3oYK;
+	Sat, 12 Dec 2026 12:26:46 +0000
+Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcM7s-000000031Ug-1rWN
+	id 1xcMBV-000000032I2-0Tq1
 	for linux-riscv@lists.infradead.org;
-	Sat, 12 Dec 2026 12:22:58 +0000
-Received: by mail-pf1-x436.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso961472b3a.3
-        for <linux-riscv@lists.infradead.org>; Sat, 12 Dec 2026 04:22:56 -0800 (PST)
+	Sat, 12 Dec 2026 12:26:44 +0000
+Received: by mail-pj1-x1034.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1170678a91.1
+        for <linux-riscv@lists.infradead.org>; Sat, 12 Dec 2026 04:26:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797078175; x=1797682975; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797078400; x=1797683200; darn=lists.infradead.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=wXasdvMMpy9bwLL//Q2M93u7AtYuTvO+tSUoRQzpqVU=;
-        b=TkJVhtl0f2rupiKYgVo0sZoG9lJpXnCV9m7jmErYqh51trYc4rAgg/t/z19qxqYNZt
-         NACLc42mcGZVqfbDceVDEPvJu2VOuLjdweYAUu0bPxdDhA4ZSchppyRWJkjnvIIv/FaB
-         IDFOXcndbe9GBatqZagVPLa8WFgkSED+ofe8BzjbpuKrkdiiWSctxlAXfe5zYZat1/u7
-         3fM0XL0DpWZzFh8Ht/ooEsO8R2dda0OKhfm2qcu/fVmS8OrdNZTY/AYZFBqbbn3KoBiv
-         FntNjYQkHTVfglJye7t8qwkk6ghDzpu5zSmvBqRJBEn8E/wfTufPju770MMBUNg4HOf2
-         ShIA==
+        bh=rctG4Ke3me+Pwuka+mMrO9oxYiqDoVdbW4dqI1rxTJI=;
+        b=YmXH9hoonTcGILBeaTpZPQETMcgmTWTlomXfbkeJL9010cYun51MLjMrzio4oMVvQR
+         u5c/S1vU0bbwlSH4bobeeUNTJoj+D578cnO+EdmHM8wyyHeX5XEpbKd70bfcdbaOl0Mo
+         vA+ieqvUeQp7fDWBK7RXK7r991Ve/lTGY5IJhGZ+RuaZMGCM5HppYSHDGQ3kZQZBt9GQ
+         6KLNEEN+2obdpEu71gqvrMIaWLEBn+6itkC4iVHUM8Oe62hIL/9BsRMtNhx1ddbpdnZv
+         EJJ/9gpQy2T57MhvdF30j3bi4+JJmpJyTGXKEBDU4vDeUVYhHhwT+ZUSClO5wq8jCMam
+         gziA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797078175; x=1797682975;
+        d=1e100.net; s=20260707; t=1797078400; x=1797683200;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wXasdvMMpy9bwLL//Q2M93u7AtYuTvO+tSUoRQzpqVU=;
-        b=yfEtCPcVEC7FwP6KDf5iaXyITLDXOaibeXciUrRBPGykJQhakOK63daEfKcnlcSQMw
-         KzxV2A5l0AsJVdNzF0fl0g2uo2Nmy7yiZ7tAQuvCqxtrK0A4s6XgEALn1lHS0xN9XazB
-         HqtK840gWyiC3nSQ22PYTrHXGpYU51Yf+0BR+xiSh6yHvFHSMFglBNf+bcKh73lr/ymp
-         2aVoRjJ/k2tSIQi4FciL+495t2G/hLy1MOCXs5jczrYFBQGCIz3xWypxe0iaGYj8D+p9
-         ZS/njJtzRosne0zuZpXxG4mImXua6oaPq38HJ9oYvwf2a5dOFqRMr0Nf4Rq9mwbrYiZs
-         vEFw==
-X-Forwarded-Encrypted: i=1; AL+hErFmHATEfDiir8cCIQlc9fegqBWx7/frwIMDpRiPUtfPYuWEe3Nu2YH7vbDbhjKBvUWUYqfQNfWP0EIl+A==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFwwqsBh8hEfQ1SYpMn9rsqL/ZgWeEUYGpNy5AyZ3wd5ZhwqTuN
-	P6FnisKn+AvQ18c4dvMR3KEl0Nv7uLE2o7orSXunEjkyX3Vo96ReWbc5
-X-Gm-Gg: AZFdTZfgqar+fwnLX+rklpXq1r7UdIafDak9jmle/uc5FbMMAb7pLq3INAV7dGg+QcU
-	wa5GlKvT89qEc+9i1VdSXaTNGvNskGcQ7ECFuqrcB2ICvOGtc74hbm3xh52fWmIMrcXiJKDv32N
-	UdDr6ommAQYHtMt4RDg//wghRhw0Eeg0+hdsuUnOegemJFp2JqFdaP7QowQHRmSxICoA/IM4741
-	1+jYusageszl0QiCYyhUv1Zd8LqDGatO5gGDKET9U75LSUGr4fxHSpb5nMht5AXXjohjIaFyRW/
-	fDrp+sABz/yt1e8Co9BK6ou0bOzUq64C1HgOhfjSTmAxXcOuuCqdeWCMI59VXS9/jQ96CSzyWKy
-	nAbuKS63HHoXlMx3E5vPM3TzgUd51Tew8fd386Q6FsR9v2tPcFVgRtzyf0JyhRWV6A/5LZrCLQ4
-	ghXu+AsdEzhQodWjN0RkBRsiedZIYnlswF70/33h1JbZmJrqh+qDevzJDMcurVEYeXLWAguOHmS
-	1yJjkkl1xTHJ7TmY0tYbGidIZLqlcjokstxz6GKjyCtfC2j+6DuQCWc9lVxd21x5wEV5vbBdXpQ
-	Q9tiDhdJMHWoxDywGl2hAZDukNR4fccyQjKWjOBbRcjFfmjL
-X-Received: by 2002:a17:90b:4483:b0:3ab:2737:3392 with SMTP id 98e67ed59e1d1-3b8e071d6fdmr1322075a91.53.1797078175319;
-        Sat, 12 Dec 2026 04:22:55 -0800 (PST)
+        bh=rctG4Ke3me+Pwuka+mMrO9oxYiqDoVdbW4dqI1rxTJI=;
+        b=Gf7JH08r9kM+bP0scLwa9GBv1QcuH8FTLlWFzYV5CeJtQeV8Yi2cSlGtvYN8ZPEE7y
+         8z0oKJUV8Uq6s/ED5k8KpfHQNE7eG2Iph6XimRXd3MhUvnAAn4D9rC+0lBaGSa1TYN61
+         gtWk5u05DbpwhKlFhQk88X/81E/L3vL0rfSVqzjRaas3QgQZcmVHZ/Wb+9DUOYZiWSut
+         yxrFmAtbKY4JDkGU/JorhyrwjuM+2iElAgto0wDPv+DhOFBJtp+l5zbiBLc9CnD6ROZC
+         GPN6vQRjT7CHCWseNYdpKyxBlQQ4WQGulJOkEy4fJYQdUjWZ5xGx7f7TS87On7opMasu
+         Gwng==
+X-Forwarded-Encrypted: i=1; AL+hErGCtdzrBl5FWRa4Ho1fRbTtkfKKZgjPtABcynFNPxb3/NxshrSqg5ZdwjYWIHIsUOBRVoLhll3rKRem7g==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGUejeGkUOZMUWYW627vZEu6FWS3Mnq0N12ZgScwl6RU2VIQP5N
+	YTiCKtPyb8/nq8J75NRG+a/lEp7TNdCwi8NKty7WXuc1vqIlS1eSNllH
+X-Gm-Gg: AZFdTZc+acSF12NCBNB/EPL0otjOT6CIVPbUUvhvJ1SF/hCe4xzIaogME55H/xjmYmh
+	AQ7duKi4nHVz3h3dAc+oYxCCWGhbwYN/Lpk72bCzNPjKUYyU8wb607sKhDTyPxWtBd46QClyAb9
+	+4P+zKbH9pVKbZJX58d6wX+0cXL13TQowkMahntUhU9BTsI/UNw0PqGO3zBeL4n08Z92bnBUPz/
+	lQo2wynTzCpgOg5x+vvJxZiKtvX5hXxDDrSlBPgN7L9CgWjN3oxrI+LK/P/99O/cdTMkJ+bQG0a
+	DmKthoYmOhVcoIY98T9sASJE2Upk3koAZEM3d57JBbcRaGycaNqz+oWOsF7RHOoaFn+HKZQv22s
+	CWeD94vnbmXgPDL0YGPxg6QZEoILtGSHydi3LNakCyL0Sfd0CDbaYtVtvkG1c8A3yqv/KBdf04T
+	7lq41avLEpTKv0kLgtQoZAbFiK4NU1IcUp1yUZaeaGwCkXqjm4xVuWh9zCg0VqLQ8ksLjKVFY3P
+	ebDa5WKgOPFNqCXMHlAmRSna0APgGs5opCADWx6B5fJ6HcqcPPxGiBzx0fBaIBZg0tPCSPRDGAn
+	ywSyQuk1o8CbV/GvLbCLWC8bRwI9nC7xxApUoQVpQf4uK+oY
+X-Received: by 2002:a17:90b:2f4e:b0:3b3:b704:118c with SMTP id 98e67ed59e1d1-3b8ea03201amr455897a91.65.1797078400134;
+        Sat, 12 Dec 2026 04:26:40 -0800 (PST)
 Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf003da1sm8414395a91.6.2026.12.12.04.22.54
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b927fbd8sm5351647a91.1.2026.12.12.04.26.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:22:54 -0800 (PST)
-Date: Sat, 12 Dec 2026 20:22:38 +0800
+        Sat, 12 Dec 2026 04:26:39 -0800 (PST)
+Date: Sat, 12 Dec 2026 20:26:23 +0800
 From: Inochi Amaoto <inochiama@gmail.com>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
-	Inochi Amaoto <inochiama@gmail.com>
-Cc: Jingoo Han <jingoohan1@gmail.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
+To: Paul Walmsley <pjw@kernel.org>, 
+	"GUO Ren (XuanTie)" <guoren@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>, Han Gao <gaohan@iscas.ac.cn>, 
+	Inochi Amaoto <inochiama@gmail.com>, Paul Walmsley <pjw@kernel.org>, 
 	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Frank Li <Frank.Li@nxp.com>, Sherry Sun <sherry.sun@nxp.com>, 
-	Niklas Cassel <cassel@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
-	Marek Vasut <marek.vasut+renesas@mailbox.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Xincheng Zhang <zhangxincheng@ultrarisc.com>, Randolph Lin <randolph@andestech.com>, 
-	Senchuan Zhang <zhangsenchuan@eswincomputing.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Vladimir Oltean <vladimir.oltean@nxp.com>, Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
-	Pengpeng Hou <pengpeng@iscas.ac.cn>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Gustavo Pimentel <gustavo.pimentel@synopsys.com>, 
-	Alex Elder <elder@riscstar.com>, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
-	Yixun Lan <dlan@gentoo.org>, Longbin Li <looong.bin@gmail.com>
-Subject: Re: [PATCH v8 0/6] riscv: spacemit: Add PCIe RC controller support
- for K3
-Message-ID: <ax08bI874Ay4LxMT@inochi.infowork>
-References: <20261125041523.242588-1-inochiama@gmail.com>
- <179683476550.82809.2664220943021474413.b4-reply@b4>
+	Alexandre Ghiti <alex@ghiti.fr>, Arnd Bergmann <arnd@arndb.de>, Chen Wang <chen.wang@linux.dev>, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
+	sophgo@lists.linux.dev, Alexandre Ghiti <alexghiti@rivosinc.com>, 
+	Leonardo Bras <leobras@redhat.com>, Yao Zi <me@ziyao.cc>, Chen Wang <unicorn_wang@outlook.com>, 
+	Xiaoguang Xing <xiaoguang.xing@sophgo.com>
+Subject: Re: [PATCH v8] riscv: errata: Add C-SKY ERRATA WRITE_ONCE fixup
+Message-ID: <ax080dxTYlvCgB95@inochi.infowork>
+References: <20261130-write_once-v8-1-3e98413e2d4c@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <179683476550.82809.2664220943021474413.b4-reply@b4>
+In-Reply-To: <20261130-write_once-v8-1-3e98413e2d4c@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_042256_529877_6B225587 
-X-CRM114-Status: GOOD (  14.27  )
+X-CRM114-CacheID: sfid-20261212_042641_226324_F3749F81 
+X-CRM114-Status: GOOD (  17.51  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,38 +111,56 @@ Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=no
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 10:16:05PM +0530, Manivannan Sadhasivam wrote:
-> On 2026-11-25 12:15 +0800, Inochi Amaoto wrote:
-> > The PCIe controller on Spacemit K3 is almost a standard Synopsys
-> > Designware PCIe IP with extra control and external MSI controller
-> > (IMSIC).
-> > 
-> > Add binding and driver support for PCIe RC controller support on K3.
-> > 
-> > Since v5, multiple vendor fix are included in this series, you can find
-> > in [1]. And this version required [2] for phy bulk data support.
-> > 
-> > [1] https://github.com/spacemit-com/linux-6.18/commits/k3-br-v1.0.y/drivers/pci/controller/dwc/pcie-spacemit-k1.c
-> > [2] https://lore.kernel.org/linux-phy/20260923023304.78428-1-inochiama@gmail.com/
-> > 
+On Mon, Nov 30, 2026 at 01:58:35AM +0000, GUO Ren (XuanTie) wrote:
+> The early version of C-SKY C910 core has a store merge buffer
+> delay problem. The store merge buffer could improve the store queue
+> performance by merging multi-store requests, but when there are not
+> continued store requests, the prior single store request would be
+> waiting in the store queue for a long time. That would cause
+> significant problems for communication between multi-cores. This
+> problem was found on sg2042 platform with the qspinlock lock torture
+> test.
 > 
-> Series LGTM. But I'm waiting for PHY patches to get merged first to mainline.
-> Since Bjorn doesn't do immutable branch often, it would be better to get PHY
-> changes merged first and then we can apply PCI series for the next release.
+> So appending a fence w.o could immediately flush the store merge
+> buffer and let other cores see the write result.
 > 
-> - Mani
+> This will apply the WRITE_ONCE errata to handle the non-standard
+> behavior via appending a fence w.o instruction for WRITE_ONCE().
 > 
+> This problem is only observed on the sg2042 hardware platform: it
+> takes hours of locktorture stress testing to trigger the livelock
+> once, and an interrupt can break the livelock. No user space
+> application has been observed to hit this problem, so there is no
+> need to modify user space WRITE_ONCE(). The vDSO code runs in user
+> space context as well, so its WRITE_ONCE() does not need the errata
+> fence either.
 > 
+> Acked-by: Arnd Bergmann <arnd@arndb.de>
+> Reviewed-by: Alexandre Ghiti <alexghiti@rivosinc.com>
+> Reviewed-by: Leonardo Bras <leobras@redhat.com>
+> Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
+> Tested-by: Han Gao <gaohan@iscas.ac.cn>
+> Tested-by: Yao Zi <me@ziyao.cc>
+> Cc: Chen Wang <unicorn_wang@outlook.com>
+> Cc: Xiaoguang Xing <xiaoguang.xing@sophgo.com>
+> Cc: Paul Walmsley <pjw@kernel.org>
+> Cc: Drew Fustini <fustini@kernel.org>
+> Co-developed-by: Han Gao <gaohan@iscas.ac.cn>
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> Reviewed-by: Drew Fustini <fustini@kernel.org>
+> Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
 
-Thanks for confirm, Let's wait for the PHY patches.
+Hi Paul,
 
-Regards,
+Gentle ping, is this patch OK for the next rc?
+
+Regards
 Inochi
 
 _______________________________________________
