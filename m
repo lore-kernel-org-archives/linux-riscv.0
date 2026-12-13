@@ -2,88 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860E1606A31D
-	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 13:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62AD9606A327
+	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 14:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HSP6wVUF;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiNuzVEj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FtrAe/GT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBedIzhu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
+	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w5H6mZxSixIeGlJU30otiGB7a7Js2Yv5rogMoBtFysw=; b=HSP6wVUFJjBEboxHSeWwc7qbsD
-	1Uy+Uxjf8DNqpatBkP9akCGetumU49cXK3YUgQ23xnk6oJ86UorDW9UGd9XE0kc7qTDZ44jpO00WH
-	NukniD9lpipO0Ucq5nxn07rY0d+zCfY6CNr7K5Z3e9J214S8tiADmQYoORgN/Mf0Ho54juGyC5SvY
-	UOE2v0062ITg+iMBsvvVEjF6evU4I3VVobUq8XGEMzzg4aXNj+YFRPQxV8H2bUZzp4ny3rd2hs+0i
-	D3bywOs8yA9mogF4RoATIa6J6nLzYm6eiX3KDg615MRDN3fETqwfXDyF3Tu/2WknsZwFAp5I3VyIj
-	Dajc2yQQ==;
+	bh=ZyDH/9KYcNAfXaY7Kgf0+xmaFt8bRV2UnFXVQm6542Y=; b=FtrAe/GT4aHbJzqnCI/JH5h+WZ
+	aAKEegz6TeUw0R9BJIsYFKVrdAn+x4M2T1QHs4hZ+Z1/aT6e6xZl14e9WPUqzvWnjq1OUdl8vZaBB
+	uveXo+++aO6kktBQKI5Hz/CjJDuQDDgoJ4hJ6ttVt88ec2rVTkzfY6RoPuIUN8UXJUIZWKw/hVQHa
+	pz75ky88Rdlo1Mb6SlH4byZa0WzqmMRnVqFOkh2rvlH0vS6AqghFvNzmO+sFvifPwuA4W5tZvmTDL
+	Un2UkVtloMr8aB/0dczRaT9LHCOiawQ1v/+r2NC366X8xIH1eT+PaZEMdhHSXBm6cEaOxXwyP68dF
+	Zv7ZTqKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjYY-00000004ySP-0JTP;
-	Sun, 13 Dec 2026 13:24:02 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xckVk-000000056Sq-493s;
+	Sun, 13 Dec 2026 14:25:13 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcjYL-00000004y9u-02hq;
-	Sun, 13 Dec 2026 13:23:49 +0000
+	id 1xckVh-000000056Qu-2Ddp;
+	Sun, 13 Dec 2026 14:25:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A845844F8D;
-	Sun, 13 Dec 2026 13:23:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C780B1F00936;
-	Sun, 13 Dec 2026 13:23:42 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9650161237;
+	Sun, 13 Dec 2026 14:25:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15DBD1F00936;
+	Sun, 13 Dec 2026 14:24:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168228;
-	bh=+qpvaUbU7LbuzCZNBEvVrgTV1EsZ1C+4I6u26mi0kHc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FiNuzVEj3zwIbjjg949r1CyN0Oct4Fzel234TSCpyHNrcgJPxINCBw3boMdL77Oas
-	 TnbluMFwtmT1HsLpjF3q9qVsyTUJLuo7EObITBV50+ZswXwpuyJ/O/LHEzrCdCHR7H
-	 fL3xDTsT5OA+GpcBAB/5ts4ZbKl0h2a0IuZcc/hfIScfkdCfvV25B1fJOTN5MHXE4P
-	 uub1vmi/MLr/ABSu6TCoeidfCE9mJy+K4r3pN0v8CplhHlgIMplCM/kVK55hL3NLwN
-	 xmQr5vfV/u1ACzEnD/CoxsnnMmt1GG5mpgijh6BYuKtwLd4rOrMT2JtKaXzcO0UDxB
-	 D9tElq6DikSVw==
-From: Will Deacon <will@kernel.org>
-To: Shuah Khan <shuah@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
-	kernel-team@android.com,
-	Will Deacon <will@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	linux-doc@vger.kernel.org,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Darren Hart <dvhart@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-riscv@lists.infradead.org,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Andreas Larsson <andreas@gaisler.com>,
-	sparclinux@vger.kernel.org,
-	Mark Brown <broonie@kernel.org>,
-	=?UTF-8?q?Ricardo=20B=2E=20Marli=C3=A8re?= <rbm@suse.com>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/7] selftests: report per-suite build results without failing the build
-Date: Sun, 13 Dec 2026 13:22:48 +0000
-Message-ID: <179710071553.2790638.16874321939438298354.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261014200115.1363363-1-sashal@kernel.org>
-References: <20261014200115.1363363-1-sashal@kernel.org>
+	s=k20260515; t=1797171903;
+	bh=kCwkfbnekfZDn0CIdNb/dRjCfaVblnqSeXIjF7V8Yqc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=BBedIzhuDHf/5xX3Cxpe4r0UjRwBTnS+aHQ1J3jhZszVpBNgs1TvuSwkEwu0tsldI
+	 HqwsUekx/dk3zF8dm5Gh+o39xal8X1R+eDeczJhO7GMtSpjRyj01EOVLaIGXiD+NOp
+	 A74IcRVmqywSZaHOpyhmB7lSm80N2ApfBgekEGkSV3+DVP7MptCII1B+hMrqNwWCZM
+	 GeZx/hl5f6iw/QKxV1tYZRht2rpoepnEG0D9hw+RVBPDvnauQfmFUQUEXHvm7J4vqb
+	 W5n+vGf91GI8FXhmxVQbiotKfJcMr5F6g8VyF8VBbQSck+HycaMfxMEdEnYK1RwEno
+	 LLkAR3rvsr8kA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Subject: Re: [PATCH v9 00/11] kexec: Rework segment loading and fix CMA
+ retries
+From: Mike Rapoport <rppt@kernel.org>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+ chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com, 
+ mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, 
+ ritesh.list@gmail.com, sshegde@linux.ibm.com, pjw@kernel.org, 
+ palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org, 
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
+ robh@kernel.org, saravanak@kernel.org, akpm@linux-foundation.org, 
+ baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, 
+ pratyush@kernel.org, ben@cressey.dev, leitao@debian.org, 
+ mpilaniy@redhat.com, yeoreum.yun@arm.com, coiby.xu@gmail.com, 
+ Yeking@Red54.com, prudo@redhat.com, bradley.morgan@linux.dev, 
+ sourabhjain@linux.ibm.com, blum@kernel.org, hbathini@linux.ibm.com, 
+ qirui.001@bytedance.com, hui.wang@canonical.com, sohammetha01@gmail.com, 
+ guoren@kernel.org, gaohan@iscas.ac.cn, ionut.nechita@windriver.com, 
+ vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org, arnd@arndb.de, 
+ tzimmermann@suse.de, kas@kernel.org, rick.p.edgecombe@intel.com, 
+ mhklinux@outlook.com, piliu@redhat.com, shradhagupta@linux.microsoft.com, 
+ thuth@redhat.com, ebiggers@kernel.org, me@linux.beauty, 
+ mclapinski@google.com, graf@amazon.com, tangyouling@kylinos.cn, 
+ x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, kexec@lists.infradead.org
+In-Reply-To: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+Date: Sun, 13 Dec 2026 16:24:44 +0200
+Message-Id: <179717188470.3624414.12619726060857444333.b4-review@b4>
+X-Mailer: b4 0.16.1-dev
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,31 +96,47 @@ X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 14 Oct 2026 16:01:08 -0400, Sasha Levin wrote:
-> Building the selftests succeeds as long as one target builds, so that a
-> single broken suite does not cost CI systems the coverage of all the
-> others. Commit cad6f32665cb ("selftests: Deescalate error reporting")
-> restored that policy after commit 7e47389142b8 ("selftests: Preserve
-> subtarget failures in all/install") had made any failure fatal. The
-> other side of the policy is that make cannot say which suites failed,
-> and CI systems fall back to guessing from the installed files, which
-> misses suites that installed their scripts but failed to compile and
-> flags suites that legitimately install nothing.
+Hi Jinjie,
+
+> ARM64, LoongArch, RISC-V, x86 and Powerpc build the elf core header
+> and place it together with the initrd and the DTB with almost identical
+> code.
 > 
-> [...]
+> This series reworks that path into common helpers that the architectures
+> reuse, and fixes the CMA page and elf core header leaks in the arm64
+> and LoongArch placement retry loops.
+> 
+> The patch organization is as follows:
+> 
+> - Patch 1 moves the release of the elf core header into the generic
+>   post-load cleanup, so that the architectures no longer free it
+>   themselves.
+> 
+> - Patch 2 adds the common helpers for reuse.
+> 
+> - Patches 3-7 convert arm64, LoongArch, RISC-V, X86 and Powerpc to
+>   reuse the common helpers
+> 
+> - Patches 8-11 fix the CMA pages leaked by the retry loops and
+>   the loop that makes no progress
+> 
+> Tested with kexec_file_load() on arm64, LoongArch, RISC-V, X86 and
+> Powerpc under QEMU, including the CMA retry paths, loading a crash
+> kernel and booting the second kernel, with the agent help.
+> 
+> This series is also available at:
+>         https://github.com/ruanjinjie-eng/linux/tree/kexec_rework_cma_bugfx_v9
 
-Applied the arm64 Makefile fix to arm64 (for-next/selftests), thanks!
+I didn't dig into all the details yet, but the approach seems good to
+me.
 
-[4/7] kselftest/arm64: keep building and installing after a subdirectory fails
-      https://git.kernel.org/arm64/c/e2f9b1b9efc2
+There are a few nits in some patches and they are still missing acks
+from arch maintainers.
 
-Cheers,
 -- 
-Will
+Sincerely yours,
+Mike.
 
-https://fixes.arm64.dev
-https://next.arm64.dev
-https://will.arm64.dev
 
 _______________________________________________
 linux-riscv mailing list
