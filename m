@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B71D606A69C
-	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 18:08:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38BE5606A32D
+	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 18:08:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XW8JMdag;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMrOWkW2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UR7w5GOu;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8mkZGH3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,39 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pNGh4Ge8P4R+20srATiEHrrdJffm1k80TSW8enSK0JE=; b=XW8JMdagPxhEBLv+v4svqLYkZ9
-	hhZqJdQQWU62lQoGHu8Tpctzyf4DdwWp72cvSaG/DV0blW42ZMUFKg99lXZyUZOkbigGLkmHk59G5
-	GgNNCeHIRMt04WW1ZWSn//DjkpydFUnz2Sms7VkWLBlCic5vkkjaxcoq+e9C1hS2Bmw9k+blVt1uz
-	0ltENt0KhP7AGWX/vLhCOyE3qiSEpkGvM1I4P4B3mgpqaceKa3Ec9HFU0TMam1IA4oV1ftrczHn5B
-	BVlYqAYwsINPn3rRubJcVBKMrMdNYjxfctZNq4mZHrpOXGf6BABviYD3nkdxRWDcTNC/hCxC0U5dn
-	xMSb1/6g==;
+	bh=PJtVadiTTiRikYzavB31ayY6MXPu4MWMfQ5VCNnGmek=; b=UR7w5GOuIyi8PS20ocEpdV9Hzp
+	KjVYqBnfWtPvA7KMD9QfVgs2lOvL0OlfNO9sWVemIDZ42qsVxEk8o7zTdDzIyFgaTfrzj+hnaICcX
+	N9xQminWYVh7p+5YjuZHB2ARMDmmvAm3IFfOvsWW5RGcC4gO8uOKlZRPLVnZ9GFNQXH7ceUop15Ag
+	jByWpJfw4u0csMAJVS7mDLq7WRnFbdJzkUfbjN5RlQXBmaYINMiZc2hd6hLVrYPD1Ou1aG90isd+T
+	V4rfW2SQiPWpRdkCR6hgV7/XHfwSVlYAmSLuZvPGkpsUKVDu9cR/a2RgyMofol14feJu9/p/ZLiz0
+	17KHwILA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnzg-00000005VkL-1UCA;
-	Sun, 13 Dec 2026 18:08:20 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcnzk-00000005Vps-2p19;
+	Sun, 13 Dec 2026 18:08:24 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnzX-00000005Vch-3sZ1;
-	Sun, 13 Dec 2026 18:08:12 +0000
+	id 1xcnzZ-00000005VdP-39rW;
+	Sun, 13 Dec 2026 18:08:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5B1636151D;
+	by sea.source.kernel.org (Postfix) with ESMTP id 1F8DA43AE5;
+	Sun, 13 Dec 2026 18:08:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B691F01576;
 	Sun, 13 Dec 2026 18:08:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91A151F0156B;
-	Sun, 13 Dec 2026 18:08:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185291;
-	bh=Btq743UWFTGkoQImqdCm+z4e4FbtwEbQPAvrCdZ+5Vw=;
+	s=k20260515; t=1797185293;
+	bh=Zln/Jm6PruFbYvYyQhLGUREbmLZToECkUPdf0uYgOD0=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=GMrOWkW2yogyzbGdkOqrAl6I1dNHRXoroLlVwKEwZFVeqL0SzdxwuGBTmD/h1rbgC
-	 cXYc56oJBpA9lSFKHk1ZbhegJRXp+d44VyrRnDlmId40b5EKh58HC5MF3tIRgvDydO
-	 4lfo8PMdJRHpp4TdJIIFlYPfsbd/LTMwPQb3RhHEpP18jKRbhaKNC6PSiP7cy8G19d
-	 41PJLMND4ORIGavUusKVq0F0dyoo5kJ/hPg3a7eAgOoRPAWe1Vhfm43W28R81y6ZX2
-	 mJVlB3uyh7WEFyfgERBJb43tq9QMegw8T214ogR7Dr/5l2s4vP2AiugZDTkogJNJ+V
-	 AVa39QUFNAkXg==
+	b=F8mkZGH3rF5XtfS1ABgrhXr/VG0aBr02XuhJ29Yn+vU8P4uxE5VlZrl2VUboHXMwx
+	 JSjuhSxf5Z/BifspHoZaZeMYk4AtASM2A9fqfMmm8/2eyhd0Fwr24XKP6SUxXaU/pV
+	 n+LSxp0Y2Yj3qulAJxu1lAgrp0aRRon+mb9AR8vO/xlNxuY164NBA+8rhCq6DlPafu
+	 5Z8UbBcSQAosNTzU20m1quygCI87qJfan4kbRdFov/evztEBg+8PYD9uixU7yFxbJa
+	 9Q3c2mKvdhMXQS9MQVrhouCV4QIkRBUmFBTPZ0+XPYQZCSAjHtqdBknQS6t3EfOJ4V
+	 HcTltpQCNcVUg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH 02/18] selftests/liveupdate: Exit with KSFT_SKIP when
- vmtest.sh skips a test
+Subject: Re: [PATCH 03/18] selftests/liveupdate: Build objects in $(OUTPUT)
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -62,26 +61,26 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
  Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-3-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-4-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-3-dmatlack@google.com>
+ <20261202003955.3607156-4-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527472.320979.12527136119136082689.b4-review@b4>
+Message-Id: <179718527473.320979.265135047851552710.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=455; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=P+Za6Q94nlFCecDPXWaFQB3DP0K3CpxGzLlWGypsOWI=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt7+ph3lg+zxtWA41CRvs6JKo9PDg24kPQxJO
- QBCp8xSBjiJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7e/gAKCRC7dyhM23N6
- 3idFD/9R22O0ENFAuxfPbMam66rUXz9AnN3mQ1tmek4/XpbJxY/33UcB4GNu0nZhztIQ5GlTL/I
- m9sovPUudQh9JxHLaNcF3VVP/ujbpvwnYfFed1J68gk7YNhB4UFyevCUa+tf/gw4DlfGSGyeEIf
- bcbn/OVfBVCciBWVa/c/fwu3Wvrwjt9jSKRMs8c/4UccHyvO1hPYNSiR+Awj60TvSlBrw8La1Aj
- eDtmdCash5z7uxv3o88MDTXGyoP/b9VEuKY/T6WJrseYbUpYAOnSMeQM2dsG6EPxKM9fxyuNmEE
- 3AXAoxIMqyx3XrLx/VVz32DORGdYjVOZ/cjcLECYfm4VxQ8UmEnSaEQI6++l8dKMbPsRGsxSw2s
- uHG0+D1h7aFbGMFhLGdgdbJk9MrZW6+cC1v4ZWUy2skyZgDOSElwv3vz6YX410db81EggghqnAn
- HMyK/sth4YVkvQYg/QdVtLDJW+eSU3Cmpz2vugTm6OPHyYOdibDoQI3EHn5HReVD2AP5ztVCi2o
- o/TFS1qjCHbnH5Rsnc4fMcIIG6vVrU0QmoYdQE/LpQLbRc8wT374uo+aO+G/q33IKIiqwJuIaDD
- hVjCg3FIMyf+VRJ/fFo2fgIyzXyfBHgEqp6FHrYYGyB6LLhWBhB1PknQyVf8WQVXosehCV3NsML
- n72AniH/x4XRY6w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=636; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=9Wx2Y3FHq1blXvJ4F0SOoBfnizLAtsgFkllj/D832es=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt7+myA+5HU1YdiKERgmrpV4H5i7nTR8/Y4VF
+ 5nukbOU4geJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7e/gAKCRC7dyhM23N6
+ 3jbJD/0UvYVb+FHTZ8DXi/hXFXQz0HKnlTJBBfuZCVEVHuM+xhrF5SWghalRM45K6Go2S6liZZZ
+ 8I+HuXK+U+724/x1brfGnjZ3IWcTTbSe3RrTw8jUYmTVu4Qxtei+4lA066vvQw5jhc1Dw8dksE4
+ IVi1dmFQuf0AnXNZyZ9m02bUfY6MdAABLC7jrDOFaKkZaDKrFrwhgA44y/+uTgMCBVD48q6fIEV
+ Q9rsbgNBWqfOAKH8xE9zlzjReNKR6TvhJMnEAOoRYzmsOH1+UWcWgMEiKSCfA3q2EmqsD8N/MeR
+ nh0mc58H/cZaPBAsiwVXl/dlnSThy8ahEljcRMTzOqOwbv+LKwEnenxQVyH5OQzIsdVxLk1jT+q
+ enQIR0uG7mhZKPRzsMhwyXWvAnjXwo5CD/+OW4s/2/HTezqDs5jGoxrTY3pfa4b1mxdxLG8iZYj
+ aPm53KkDCtO/96CbFUQQEZSqVXwzuP0hkTLfnunDlViJ2huSb1QIvWVn4R7omHe6YfbrTmxlNgr
+ HTW52/d/2z3jG0PzyjVWL2rNFZ51QkLgcAJIb4nEukd4/tcsJl6EWWfrJo7gbIYLIyzE3hHH+6/
+ kJURQuUaqTbcJ3UBI3QSLABjhr7Pwjo25W+G+bL/tMq2CfyD7LRLVr3sTtlozHQ4AAeVPFe92m+
+ sM8qgXM62R113mg==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -103,13 +102,16 @@ X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 02 Dec 2026 00:39:39 +0000, David Matlack <dmatlack@google.com> wrote:
-> Exit vmtest.sh with KSFT_SKIP when a test is skipped, so that
-> run-vmtests.sh reports it as skipped rather than passed.
+On Wed, 02 Dec 2026 00:39:40 +0000, David Matlack <dmatlack@google.com> wrote:
+> Build the objects of the test programs in $(OUTPUT), next to the
+> programs, rather than in the source directory.
 > 
-> skip() exits with KSFT_SKIP, but the EXIT trap then calls
-> ktap_finished(), which exits with KSFT_PASS since every planned test
-> either passed or was skipped.
+> The programs depend on %.o, which is relative to the source directory,
+> so make builds the objects there with its implicit rule even when
+> building with O= or OUTPUT=. Make the programs depend on
+> $(OUTPUT)/%.o instead, and add an explicit rule for it that also
+> creates the object's directory, so that programs can live in
+> subdirectories.
 > 
 > [...]
 
