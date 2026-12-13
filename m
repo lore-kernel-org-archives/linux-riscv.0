@@ -2,75 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B761C606A327
-	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 15:34:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB9A606A684
+	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 16:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WptH8RgT;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMwivaaR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M1zwo+Db;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hr2bifXC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=t+ln9psQW4aNZBftaoQ9OWfC/y0Bk+wj4W4yAskAKAs=; b=WptH8RgTxeNzzZMJXp9lBnCAQp
-	46KwkMW85SEKvBLa5xwyAJ5m3tL6Im19SDG31VkVUcCeA2iNufQTRCtZuqNTv0qNOqC6d8k2cmMWw
-	p2PyzHcT8IGwLDNBkbMJ6goUa0BwocYDibNo4tJuhdx87IgyQ6EnTx1oGzk9R8VtIF/ezO+IL9yIs
-	rC4c0DWx+iRHEvTdRyLMcNHYbfUhrFCX4q+1H7sQB8jXdGpcrkDhLGZByA68vy3qf4zOJV98ufVm2
-	u0YPV7cVgQ1g3xQYLLOcpCvZjPSnPg74GbbmrvK4oBz9gQlMGlXFO8Cm+vqRlAn/vXu2tO0o/K92S
-	pBB9mxaQ==;
+	bh=0YrGmhu8DeZvSNPeHA0myQciaiM6/LjsGlEfFG2KS7c=; b=M1zwo+DbPKy5J8QvwpBLoB14/H
+	sHj9FYWyme1NrHlnJ/P7n2/F6qseQNpoWG8lwXEiT0Za11Uhk1A5CZdTAMU43v3x2LLQQhxgMV9A9
+	b241IxJ29rlw0ljkNoz7uubY6BIYCLdqZqX7IRYXoEQNeBtxkmSYTPK5VuTFOT3WY28sEkBOMuq5R
+	DfHeUe/kHs7hRr12WD2tuOze4NgGW4suxtBjRlJBcTzRinmsGcjAg220vS0QFDOyGMtksj7ArRTbt
+	jWdLxtPtbCxIGeexnBlxIoXkUs6M9veeXeq42Kh2Tc2sovnpUYhDkmdzSuT0vOPrfhf3T2PTxpDL3
+	UbkpLP0w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcla2-00000005Ezw-2u3w;
-	Sun, 13 Dec 2026 15:33:42 +0000
+	id 1xcm2F-00000005GhQ-1fqV;
+	Sun, 13 Dec 2026 16:02:51 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xclZz-00000005Ez2-0Qn1;
-	Sun, 13 Dec 2026 15:33:39 +0000
+	id 1xcm2E-00000005Gh3-0Zah;
+	Sun, 13 Dec 2026 16:02:50 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 90645611A5;
-	Sun, 13 Dec 2026 15:33:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97F531F01562;
-	Sun, 13 Dec 2026 15:33:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 27C9B605D2;
+	Sun, 13 Dec 2026 16:02:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827511F01562;
+	Sun, 13 Dec 2026 16:02:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797176016;
-	bh=mIegH19pVshOd6K/t7pPwXPd+OrmCJGlddFg1XEBDGg=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To;
-	b=mMwivaaRCs0PDPAZUzXJuuDfp10vw1egeNZMsHLNNB1c1X/8qP+lVhSVyahBOSLin
-	 ZM07BoQpRaqUr3OBo08Plgy603zL6IxjmUFDKzO4KytrELvihV7TurNwTVBpUHX52U
-	 vz8uVk45EacrxsIH6KEjpZlVrm/3wnunwpNpjSkaYfIEc6EAWf50bGo1dP2z7gurHz
-	 q3mKG4E+rWv6z8An3wKdiuS1jdmeHvtXEYlhAgUASDkEVdE3EPnbSL5w7WSXiR1giI
-	 hIZjHKNhuhW+VlFRKfyY7xvZHKOwE+tJykniRwiNozXYmh9SAFQUqO9MZtB8xs26xe
-	 RaTZJsm8DIWmg==
+	s=k20260515; t=1797177768;
+	bh=gfATR3MqLu7ZXh8bt3WYd1lAQ2v2uHard7lDZiToz/4=;
+	h=From:To:Cc:Subject:Date;
+	b=hr2bifXCyLIlHqcvmBi8/1G+zKu6b2/f+1lL4T5vgDvfguWAibj8POduMj68FgxaO
+	 k3hazK/U04mNSXks5yrVtzM15i33pIxCKi1mJ7A12O/xLzgvH1xcJ7q9Zi3Vg9bNGc
+	 1/IXICmg9lIps9lv/9YbxJA2Sjsbufi5Jobv0tCti5uOfeweYPrH6cchPM2A0eszTX
+	 wxHyr08fG51K5Ow8XoolHy/7D9ppzlNnF5pp64f620ZhJLA0aPo5bK5LRVoiPvPULy
+	 kCCc+uONzM9EQ/ysJ7fsgj2H32at3TEeDPQS3C2aWKPlQRzCUyHqQHkEdAwYhG5xs8
+	 cnvg2VjeRMbYA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-riscv@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	Anup Patel <anup@brainfault.org>,
+	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
+	Beleswar Padhi <b-padhi@ti.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Huang Yiwei <quic_hyiwei@quicinc.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kumar Gutta <vnkgutta@codeaurora.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Nishanth Menon <nm@ti.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Raghavendra Rao Ananta <rananta@codeaurora.org>,
+	Rahul Pathak <rahul@summations.net>,
+	Rob Rice <rob.rice@broadcom.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Thierry Reding <treding@nvidia.com>
+Subject: [PATCH v3 0/9] mailbox: Fix locking, lifetime, refcount, and bounds bugs
+Date: Sun, 13 Dec 2026 16:01:10 +0000
+Message-ID: <20261213160241.3094679-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Sun, 13 Dec 2026 10:33:33 -0500
-Message-Id: <DNJPQ74VOIOM.3VGBB69O3MLUS@kernel.org>
-Cc: "David Matlack" <dmatlack@google.com>, <kexec@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-pci@vger.kernel.org>, <linux-riscv@lists.infradead.org>, "Albert Ou"
- <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Alex
- Williamson" <alex@shazbot.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
- "Jacob Pan" <jacob.pan@linux.microsoft.com>, "Jason Gunthorpe"
- <jgg@nvidia.com>, "Josh Hilke" <jrhilke@google.com>, "Lukas Wunner"
- <lukas@wunner.de>, "Mike Rapoport" <rppt@kernel.org>, "Palmer Dabbelt"
- <palmer@dabbelt.com>, "Parav Pandit" <parav@nvidia.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Paul Walmsley" <pjw@kernel.org>, "Pranjal
- Shrivastava" <praan@google.com>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <shuah@kernel.org>, "Vipin Sharma" <vipinsh@google.com>,
- "kexec" <kexec-bounces@lists.infradead.org>
-Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
-From: "Pasha Tatashin" <tatashin@kernel.org>
-To: "Christoph Hellwig" <hch@infradead.org>, "Pratyush Yadav"
- <pratyush@kernel.org>
-X-Mailer: aerc 0.22.0-39-g5d7784875be2
-References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-2-dmatlack@google.com>
- <aw_GRSQ9qoLhShG4@infradead.org> <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
- <axEgAvVcYmO606II@infradead.org> <2vxzzeumtyul.fsf@kernel.org>
- <axwgO_o0CmKt5Tiu@infradead.org>
-In-Reply-To: <axwgO_o0CmKt5Tiu@infradead.org>
+MIME-Version: 1.0
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,58 +91,93 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Dec 11, 2026 at 11:09 AM EST, Christoph Hellwig wrote:
-> On Thu, Dec 03, 2026 at 10:58:26AM +0000, Pratyush Yadav wrote:
->> >> it, since that's how drivers like vfio-pci are expected to preserve
->> >
->> > The main concert is adding it without a real user, which is a complete
->> > no-go.  But even with a user like vfio-pci (which should have been part
->> > of the series) this looks dangerous enough to not be exported globally.
->> 
->> Why do you say it is dangerous? What's so bad with modules being able to
->> register with live update?
->
-> That you can now persist arbitrary state for every piece of loadable
-> code.  This includes every bit of malware.
+These issues were reported by Sashiko.
 
-As David said, dropping this export from this selftest series and 
-landing it together with users vfio-pci or iommufd makes sense to me.
+This series addresses nine Critical and High severity reports across
+mailbox drivers, rebased onto linux-next.  The fixes cover OF node
+refcount cleanup and devm IRQ domain lifetime in qcom-ipcc, unsigned
+channel indexing and queue error propagation in ti-msgmgr, shared-memory
+bounds validation in riscv-sbi-mpxy, controller unregister ordering in
+bcm-pdc, devm clock/controller lifecycle and shutdown IRQ synchronisation
+in sun6i-msgbox, and pre-registration channel initialisation in
+arm_mhu_db.
 
-On the security model, however, exporting these symbols does not weaken 
-the kernel in any way, symbol export visibility is not a security 
-boundary:
+v2 => v3:
+ - Rebase onto latest linux-next
+ - sun6i-msgbox (patch 6): switch to devm_clk_get_enabled() and
+   devm_mbox_controller_register() and drop sun6i_msgbox_remove() per
+   Chen-Yu Tsai; drop v1 Reviewed-by following rework
+ - sun6i-msgbox (patch 7): add a comment above the LOCAL_IRQ_EN_REG
+   readback explaining the posted MMIO write flush before
+   synchronize_irq() per Paul Kocialkowski
 
-1. In kexec (with or without Live Update), there is a chain of trust 
-where the outgoing kernel acts as the bootloader for the next kernel. 
-Once malicious code is running in ring 0 of the outgoing kernel, it can 
-already subvert the next kernel directly. For example, by tampering with 
-the image loaded via kexec_load()/kexec_file_load() regardless of 
-whether LUO symbols are exported. Keeping untrusted modules out must be 
-enforced at module-load time (module signing / lockdown), not via symbol 
-exports.
+v1 => v2:
+ - Rebase onto latest linux-next
+ - Fold Reviewed-by tags
+ - sun6i-msgbox: flush posted MMIO write before synchronize_irq()
+ - bcm-pdc, qcom-ipcc, ti-msgmgr: minor clean-ups from v1 review
 
-2. Registering a LUO file handler does not allow a module to 
-persist itself or arbitrary state across kexec. LUO does 
-not preserve or load kernel modules; it only passes serialized state for 
-specific file descriptors when a process holding a LUO session fd 
-explicitly requests preservation, where only a privileged agent with 
-access to /dev/liveupdate can create sessions and decide which processes 
-to delegate a session fd to. On the incoming kernel, 
-nothing is restored unless the new kernel independently loads a handler 
-for the matching compatible string and userspace explicitly retrieves 
-the session and its file descriptors.
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Anup Patel <anup@brainfault.org>
+Cc: Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>
+Cc: Beleswar Padhi <b-padhi@ti.com>
+Cc: Bjorn Andersson <andersson@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>
+Cc: Huang Yiwei <quic_hyiwei@quicinc.com>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Kees Cook <kees+treewide@kernel.org>
+Cc: Kumar Gutta <vnkgutta@codeaurora.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-riscv@lists.infradead.org
+Cc: linux-sunxi@lists.linux.dev
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Nishanth Menon <nm@ti.com>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Raghavendra Rao Ananta <rananta@codeaurora.org>
+Cc: Rahul Pathak <rahul@summations.net>
+Cc: Rob Rice <rob.rice@broadcom.com>
+Cc: Samuel Holland <samuel@sholland.org>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Thierry Reding <treding@nvidia.com>
 
-Buttom line: don't load untrusted code into ring 0.
+Lee Jones (9):
+  mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
+  mailbox: ti-msgmgr: Use unsigned IDs in ti_msgmgr_of_xlate()
+  mailbox: riscv-sbi-mpxy: Validate shmem bounds in message send helpers
+  mailbox: bcm-pdc: Unregister mailbox controller before destroying DMA
+    pools
+  mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR
+    use-after-free
+  mailbox: sun6i-msgbox: Use devm for clock and controller registration
+  mailbox: sun6i-msgbox: Synchronise IRQ during channel shutdown
+  mailbox: arm_mhu_db: Initialise channel registers before controller
+    registration
+  mailbox: ti-msgmgr: Return -EIO on queue error in
+    ti_msgmgr_send_data()
+
+ drivers/mailbox/arm_mhu_db.c          | 19 ++++---
+ drivers/mailbox/bcm-pdc-mailbox.c     |  4 +-
+ drivers/mailbox/qcom-ipcc.c           | 33 ++++++------
+ drivers/mailbox/riscv-sbi-mpxy-mbox.c | 10 +++-
+ drivers/mailbox/sun6i-msgbox.c        | 73 +++++++++++----------------
+ drivers/mailbox/ti-msgmgr.c           |  8 +--
+ 6 files changed, 73 insertions(+), 74 deletions(-)
 
 -- 
-Pasha
+2.56.1.987.g2ec0ab4260-goog
+
 
 _______________________________________________
 linux-riscv mailing list
