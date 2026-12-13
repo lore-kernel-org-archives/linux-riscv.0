@@ -2,112 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D934606A31D
-	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 17:50:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB1B4606A31D
+	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 17:56:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=urnrBYfX;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XvPjZo/l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZSy2mcmV;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eRLdISnD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gxl3Yh0k0q3UnxEiV1HjB0t/P89FJ8DLfb1iIgd/S0E=; b=urnrBYfXTHFEGu+IojHy2GKZFT
-	j2hs0LRl9dfQ/3fdY8vDWCifk5XGaTZrpZIhvmztHU2SvYFIDncM9tSlTqkwKB9+WM+FMhs2HeyzF
-	U5gNr9DvOsWboolfBsU/h/gAsPKGhgTSO5sFoVQDRrjgBZ9bgfobXGUrSliGpqHdTLgQe+eV077Zu
-	7Dy6KaS1RdbI4e0RuKlLTx2J2Cs+xlTHFUO1f3K9bvNyDQScRa/On4iFe2jFKKjTsQkun3MkUJJOe
-	8k4C6Yj2KmqW/DPIWEAsOyNzL0/CrjLDcB4kpw+EG2CMLMG0ox3eHgduwIMO9TZ5m1OsdIGpuV6Is
-	gVbqMoFw==;
+	bh=6JtRDRkMU6LcdGZmc973Uxxa7oJ0LPCuJjmaezG9ULY=; b=ZSy2mcmVPkSkLfLQWMTUOy5lRU
+	nilDnHcHwtUCM+fo4EKEmOi1w04aplX9S0mYIoJp3pSHAmeelw6InkNSuDpy1RZQIeZYnZP+yHbiY
+	fbUeEk5hTARYSYrMQ2jafysYVkHnul364oOyeYkdrROwlfvLfeJSy3t/2R72dtNnd3SR1Tk1v74IK
+	Wzg1ou8Cjnpj4xx430W5QIemPohnh8OsUpTXdpltqb9VtedgcMXRSK1p8CxvMkccwy0IhX4roF8w6
+	kIfIIxoh/0QzQ8nqKzysNeI6nTWciNRc8lDIbJu1zUdzK7bxzpspSUt6AIKmy4R6OjEhH8aH1/lG7
+	owU0hWjQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcniD-00000005TJ2-3xHF;
-	Sun, 13 Dec 2026 17:50:18 +0000
+	id 1xcnng-00000005UcY-3544;
+	Sun, 13 Dec 2026 17:55:57 +0000
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcniC-00000005TIZ-0sf7
+	id 1xcnne-00000005UcD-11II
 	for linux-riscv@lists.infradead.org;
-	Sun, 13 Dec 2026 17:50:17 +0000
+	Sun, 13 Dec 2026 17:55:55 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797184215;
+	s=mimecast20190719; t=1797184553;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
-	b=XvPjZo/lllWMe27VU177tjej3YpOFA2CCDBO32kNiD2QxRVOP9ayTAT/S/ZHDfPscXGqKQ
-	BPcjMY727qqdwjjvghEqoswtzfWt1+2TwVrvb9YkCrIkHgpCzQ6lOXx7C4wNhBpSZO87Eb
-	O1hRN7Tf3DojvmaJHtmEkvuscMvrBo8=
+	bh=jC112n4FmOT88SIZCEqs305KA0Vpzzcq+4aa3Xnesc4=;
+	b=eRLdISnDzN49Flb2kSzL9YQpGDZZEqUZ0LjTMgKKFE81GIUP9NNTmiGoG7nJ43DMMFpFG6
+	pMjrWyBDpoCgO8NXByueQ/e0ziuqiu5nlk6ERQEQe9YQQhUmy8RDsDXFA8wHw09IiwYsgs
+	mpBQgJvobTtQpCkydOoqvcBfTwjOuG0=
 X-MC-Rep: binary re single
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-650-yGEwcpfcPAamfNQrBxDkUA-1; Sun, 13 Dec 2026 17:50:13 +0000
-X-MC-Unique: yGEwcpfcPAamfNQrBxDkUA-1
-X-Mimecast-MFC-AGG-ID: yGEwcpfcPAamfNQrBxDkUA_1797184212
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bd82aa052aso980015e9.3
-        for <linux-riscv@lists.infradead.org>; Sun, 13 Dec 2026 09:50:13 -0800 (PST)
+ us-mta-500-bIV2A3bYMS2PwcAS_pHhrA-1; Sun, 13 Dec 2026 17:55:49 +0000
+X-MC-Unique: bIV2A3bYMS2PwcAS_pHhrA-1
+X-Mimecast-MFC-AGG-ID: bIV2A3bYMS2PwcAS_pHhrA_1797184548
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc3915415dso6526805e9.2
+        for <linux-riscv@lists.infradead.org>; Sun, 13 Dec 2026 09:55:49 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797184212; x=1797789012;
+        d=1e100.net; s=20260707; t=1797184548; x=1797789348;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
-        b=1irLHO8eyMKHCF5P3XYP5fk+wDKRqGEowM6u4xLIK9LrEsjOpeB0qW/xznOz3vyh2f
-         MojQOwru9tQKpmgrYB6e9/uW6oOjatsbtaPXUsTEoQqjjbANA7qO1fFTImq5PWh6F7Fv
-         859C90wDZo36z09EltsMPZobudgtolW3jhdKoIsufrTgXzyKUgDCWkhx3bLGoEBv/zHQ
-         QRdqqXpuG8leuPkXwKbLF+C0jCFZYjECf4qqC1XXTeU7+3vW+p0mL+iHTLf+SqoHEPAn
-         C9refPCWobrHCPN7le9iHgmZrlcqy97ZI/6RsN/LV1MxH5ikqShFKgUfsvxHyELVpkqj
-         NTqA==
-X-Forwarded-Encrypted: i=1; AL+hErHLUR87vDHspsj4nUQD0CxR2xETbiKwqfBPuwgMfRR+AXw/jHqaZexcApBbPZuRKw6tyfdo2guB7UOSlw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8FSCr5A0ITqgzlbuKJRq259ZI9FiN21Vz9U5sLfno0Nsgkn6uO
-	AqXJ0PPf66CqKwQgLjCHZ6+UusRsupFxvkxum9ELk4ETpGd6PpEu9mmedDch+J+htp3IAhZ76zb
-	b5k2YQETPsEcvY6rhcPhOLe4qtyq98RmHv8mfISh8x7099jRsJmERKbkmeEkQvyMAg9vyuQ==
-X-Gm-Gg: AZFdTZe1nEm6ResjdrXpSX+nn6QCBOaT59Uiz0DuVeQRF2wi1Gta3oEkrhEi3MrAWCP
-	PDkAkmZcoQMmuxE49S7C8V1bGQbAltzFZy3/t4feuy3RmxJQh7vNc90urGIHXf1SBh5oThwlJqw
-	cUY9qPsxzX9Re2e9srARFzxhXalkoR2MEFGzPyq78oGkUjPZJMMnmw2ADMrfGwN8vTFuIhloE/T
-	nVfv3c3laLr67M/2bfxcBshL7i+LfUKPv7v6qk5xsgzQYZ8M6OK8nBCAvENXJDuwEqBaYrHZsRb
-	DxCKhORJUBif54bC/Fe8uk/nGEpLGLUML5U0U+bybScqme/rpSVdjXmxLeHP0z8eSxIAsK/tXpy
-	KQmeQA2VAD3C+SSgQYXMvK7Jdsfz0tvtqSRZR/F3dsAARc8r15JpOOnZGFwBeg80cx0yawO9sRr
-	E8PR956r1crqr4g68MzG1SMMPnBcMXXakTikpr29Ka0EU3U/BRB/xJ1o6YIigGJRvF/ZaXe4RTq
-	eV3n473uDS40c4Cn5zlymNI+PJAWhwN1K87e1iFo1Z1rXrqadgH6IHn
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr67643965e9.11.1797184212271;
-        Sun, 13 Dec 2026 09:50:12 -0800 (PST)
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr67643765e9.11.1797184211948;
-        Sun, 13 Dec 2026 09:50:11 -0800 (PST)
+        bh=jC112n4FmOT88SIZCEqs305KA0Vpzzcq+4aa3Xnesc4=;
+        b=JiKRozVtUi8lMlNCS+sm9zUqm1g2WlPshQvgUWrc3bTPI7eJV3xvHm1g1OE7eH2t8y
+         3/EOASTMLg3DFylE5XrgFgcDNlBI6DkorLVGqv63LNzGsAk9bQb3fg077tc8Pl1gKbhf
+         lhjzl6ltY9+ugH8LE3RA71A0S2YylFAZK7WSD803bKixuumsBW4ZU7michZ5+28T19th
+         AP55hdzb3yxowkmMu77MFkuxZmJFoOfyRSv+ToI0x984vMlXJuzLnlW7UcgflErWZPnt
+         xPkNTdiOLkcUmPLTTHAatcfTBFlRj88yow2SSfl/yRSzUmGfxnv9+lKTPBGMczuZlKY8
+         bqkw==
+X-Forwarded-Encrypted: i=1; AL+hErGC7gzNqWnKjCH8e6lRQ1BAVU/dmjcyWR+yagEzyaFiNTBZebgyIEi3rLyMMtIn9EGYvAzdesGlazrnFw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/JgaA+F1IEyRPkhxJiXJnwYrj/7CQXeVIfpE64tRu1Ir+DzSzo
+	wWHEFDwxxjF30RY2o6DcPVfbmTcS0xGdOXNvRhg050r3zUFyu+qnHwCy5cvW+byY3/UbEbvkFql
+	1hAgL39vUJiLf8ZqcxW2mA1yaydJ1W6juvVe1+EXUmV9ppo81/6Z0my+oVdOnTWZlxnB8Eg==
+X-Gm-Gg: AZFdTZeIFBxH0XshRKc/lc/kxExRcfEe9WqWegV0w2kTm15t22hU9BZcUE3scq+ZfOn
+	SK44KSxXy8FI/kXGjYicGt0D8jWfjcUhtj9gO+OW0I4YbD8ed9zuzCxk61IrWxZ0zBdL8GaYBLb
+	UbMNYDFDgW3UNdNTadIStUxghHbZTp0L75/QCbXA3FQJARpSMS5NZdp2j5X3MrKnXcsAit4o2iV
+	uRqByxecfxgUvYEai5gA8UYxID3kbNID0DBl4O+BmYXPg9xCNagG80kdcUySwe0UVuBDMk5yThb
+	fN5vpNWJZoSvVgjo0mOC9YV6ChlIiid2UQEwgoaSVIQ9gP+LsPOPNCdapwEFvVDHuMaz4vJY/NL
+	7Ss9QIhIqnT9lD7fTrQWzTiJAmEKb7IkPkY7oGDTrLa4/6fHL2CZQrdIfw2Wf08zOLIRbfWuCbs
+	uWDMSESc4w5v7KaJm/VX6Ch3spn9z9vrTLDnQFYSYAEKui+Rvx7P2CjXFOQTD+gzuKJBxPRTdTy
+	uT7cxwKLyse4GWOm8Kb235RN81+cu+1dFojeKLtlVJ1WuKHcQ44tzs=
+X-Received: by 2002:a05:600c:6383:b0:4bc:245f:67ab with SMTP id 5b1f17b1804b1-4bc368cc017mr74978395e9.35.1797184548314;
+        Sun, 13 Dec 2026 09:55:48 -0800 (PST)
+X-Received: by 2002:a05:600c:6383:b0:4bc:245f:67ab with SMTP id 5b1f17b1804b1-4bc368cc017mr74978255e9.35.1797184548035;
+        Sun, 13 Dec 2026 09:55:48 -0800 (PST)
 Received: from [192.168.1.99] ([67.218.232.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a496beesm209612775e9.9.2026.12.13.09.50.09
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70e0a7sm214723255e9.1.2026.12.13.09.55.46
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 09:50:11 -0800 (PST)
-Message-ID: <03623d72-1f56-4d32-b97b-23d0c8d2e2a5@redhat.com>
-Date: Sun, 13 Dec 2026 18:50:08 +0100
+        Sun, 13 Dec 2026 09:55:47 -0800 (PST)
+Message-ID: <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
+Date: Sun, 13 Dec 2026 18:55:45 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3 temperature
- sensor
+Subject: Re: [RFC PATCH 2/3] thermal/drivers/spacemit/k3: Add temperature
+ sensor support
 To: Jiayu Du <duge1256@gmail.com>, daniel.lezcano@kernel.org,
  rafael@kernel.org
-Cc: me@ziyao.cc, linux-riscv@lists.infradead.org, robh@kernel.org,
- alex@ghiti.fr, lukasz.luba@arm.com, dlan@kernel.org, rui.zhang@intel.com,
- devicetree@vger.kernel.org, conor+dt@kernel.org, aou@eecs.berkeley.edu,
- srini@kernel.org, linux-pm@vger.kernel.org, spacemit@lists.linux.dev,
- krzk+dt@kernel.org, linux-kernel@vger.kernel.org, shuwei.wu@mailbox.org,
- palmer@dabbelt.com, troy.mitchell@linux.spacemit.com,
- p.zabel@pengutronix.de, pjw@kernel.org, aurelien@aurel32.net
 References: <20261204142313.137015-1-duge1256@gmail.com>
- <20261204142313.137015-2-duge1256@gmail.com>
+ <20261204142313.137015-3-duge1256@gmail.com>
 From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <20261204142313.137015-2-duge1256@gmail.com>
+In-Reply-To: <20261204142313.137015-3-duge1256@gmail.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: eDWsEnGPkC5Iwbofsm6LX1WLpZ4rUN9ifUKLmmxLCkQ_1797184212
+X-Mimecast-MFC-PROC-ID: w-mp3l3JUTKFZqwr8ELHsrw645MeI086mS5NCzeQZH4_1797184548
 X-Mimecast-Originator: redhat.com
 Content-Language: en-GB
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_095016_357233_2AE0D563 
-X-CRM114-Status: UNSURE (   7.19  )
+X-CRM114-CacheID: sfid-20261213_095554_401858_0F0D004B 
+X-CRM114-Status: UNSURE (   6.00  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -119,6 +112,7 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Cc: me@ziyao.cc, linux-riscv@lists.infradead.org, robh@kernel.org, alex@ghiti.fr, lukasz.luba@arm.com, dlan@kernel.org, rui.zhang@intel.com, devicetree@vger.kernel.org, conor+dt@kernel.org, aou@eecs.berkeley.edu, p.zabel@pengutronix.de, linux-pm@vger.kernel.org, spacemit@lists.linux.dev, krzk+dt@kernel.org, linux-kernel@vger.kernel.org, shuwei.wu@mailbox.org, palmer@dabbelt.com, troy.mitchell@linux.spacemit.com, srini@kernel.org, pjw@kernel.org, aurelien@aurel32.net
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
@@ -130,27 +124,21 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 4/12/26 15:23, Jiayu Du wrote:
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - interrupts
-> +  - resets
-> +  - nvmem-cells
-> +  - nvmem-cell-names
-> +  - "#thermal-sensor-cells"
+> +static void k3_tsensor_init(struct k3_tsensor *ts, u8 trim)
+> +{
+> +	u32 val;
+> +
+> +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_EN_REG);
+> +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_CLR_REG);
 
-There is a bit of a mismatch across the series regarding interrupt
-handling: the binding marks "interrupts" as required and the dtsi wires
-up IRQ 61, yet the driver never requests an IRQ and the Kconfig help
-text explicitly notes that threshold interrupts are not supported.
+Writing all-ones to K3_TSENSOR_INT_EN_REG looks a bit ambiguous at first
+glance, as it reads like enabling all 32 interrupt sources rather than
+masking them.
 
-Could you clarify the intended approach here? If hardware threshold
-interrupts are only planned for the future (or not going to be used),
-"interrupts" should probably be dropped from the required list or left
-as an optional property if the hardware line is genuinely present and
-you want to describe the hardware completely in the DT.
+Could you clarify the intended behaviour of this register, or perhaps
+add a brief comment explaining its polarity? If the hardware behaviour
+is not fully confirmed yet, it might also be worth checking alongside
+CFG bits 25/26 with SpacemiT.
 
 -- 
 Best regards,
