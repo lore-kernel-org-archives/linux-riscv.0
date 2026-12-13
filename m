@@ -2,69 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD3B606A327
-	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 02:45:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDED5606A31D
+	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 11:02:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=twyUMFT9;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oFQJQGyt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r0di0qYw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDbN0saY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6oih9GUCEpTLmcFrKitaGefr532WYZT0OXH8n7959Q0=; b=twyUMFT9hgGz6VMhCA8ZKAFM9m
-	uRWJO/yyWfrt4CnMl4Z9wZknfffd+c15XVPu5DXQ0KhORGYmSCnrh27sIRL67Com8bu1urlvifMPk
-	We5Eud2Wd4qxWSzbgMlXwaXLCE0OtWKKZRAJROoPQLpoSnpfxAe0yo0YkmYn+uCgqUGjeTEE2MMea
-	A4h4+DMrBR2aI0DEmCB/Yv5hGwW1QcpgUbka8O6+/ce3PhPjMoWJL/Z20jMHlIA+CCBKuvl7Ixwms
-	5f+RmABvbppvqGOkoIodRPlwagNhp8cXfyskDYCU9+7AVkHRP/yof2DSRfQr3TNDPlzUMJrbmyNIK
-	6VgO1G0g==;
+	bh=qd5lPaOyvalVotBJeBJRbU2LjkrWoW/xqleVsoPgUFc=; b=r0di0qYw91APQGaJB93Fsypg+G
+	8q43iAts6NIvspI/TZq4BLf6BNVK5tCM1nh8eQQRoSlb596QPhbyLYnc/tscLEj7KAwCH+4a0uwdB
+	7KvtbsnpijR5DZT09zSW6j6DswZMjYDk1eoGzEYQGoBX7utg+56m+s7RXkNvjnjDrj/7SYcSsiDfI
+	4FJtMFfREfrfa1zt6h3Jp4OpFhNmtSUY643/nkHaM4/vynXJNTNhLeyc4xqIQ/rFawv5wyoKB6g06
+	V9fqfzo5ZsN1p0ZFlKz3wmAPXgNFsiTsKsdPhjgNyVchnhcwjVpN/V+ef1Bwjtaj+RA1u/vxJOBhR
+	tGteZZgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcZa9-00000003tvj-0dwF;
-	Sun, 13 Dec 2026 02:45:01 +0000
-Received: from out-116.mta0.migadu.com ([2001:41d0:1004:224b::74] helo=mta0.migadu.com)
+	id 1xchKt-00000004epn-12rN;
+	Sun, 13 Dec 2026 11:01:47 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcZa5-00000003tv9-25O2
+	id 1xchKr-00000004epW-30l6
 	for linux-riscv@lists.infradead.org;
-	Sun, 13 Dec 2026 02:44:59 +0000
-X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=oXB9svEVxgicEMOy3MXTpnqIsPpYcu09Hvm51qlC504=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797129891; v=1; x=1797734691;
- b=oFQJQGytalL5mgRIvOewMBUjZoj9knL/P/Vz2HkM3ijZt6nYbGsfOguifCIg6nV1QZbDTQ/K
- 45N4+jD2iopI3/R0mgdHi4GyMD3Hrpq660m2r6hqkJHIrBGHdxxcoolVkNP+JEqWYU+Y8nVRw18
- SsZGEO2jiMk2p80VhDv44Bd0=
-X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 727f878c49adf5b2;
-	Sun, 13 Dec 2026 02:44:50 +0000
-X-Mizu-Trace-ID: 727f878c49adf5b2
-X-Migadu-Flow: FLOW_OUT
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Thomas Gleixner <tglx@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>
-Cc: Radu Rendec <radu@rendec.net>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-riscv@lists.infradead.org,
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>,
-	chengyang.chou@mediatek.com,
-	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: [PATCH] irqchip/sifive-plic: Restore enables on CPU online
-Date: Sun, 13 Dec 2026 10:44:28 +0800
-Message-ID: <20261213024434.51840-1-cheng-yang.chou@linux.dev>
-X-Mailer: git-send-email 2.48.1
+	Sun, 13 Dec 2026 11:01:46 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 99B7F60CF0;
+	Sun, 13 Dec 2026 11:01:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF6A1F01562;
+	Sun, 13 Dec 2026 11:01:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797159704;
+	bh=jI1YE7mZ+S5a+i30frh3aBYLP4gmODccPkw6IFH+g9o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gDbN0saYggObrVpklR9maRnSwNNCZdOMaYexp/JYuL99WYFrH6ns7p+5miuAHgdVp
+	 VtI3meEn3a46h6PRSIrDJ9ZDaRAK7sEEZc/H+fvZV3603lQBwmFrSkIglmCLDcggAP
+	 CJdA6hQveAMa4Pt8lcrlUFToEDsxbsAg/OsBuq6hhqplVgbfu1W/m9MZ0P4jFyaLaM
+	 FxU2+V41K/Oo9Y1MPs+6+bi868E0smPcTNRhsWHp/q8ntc7pTacMEEYBCg9SfCKtJj
+	 CTiAsIIDFIVhbMTDxT33yNl2zoXthhxJUkvMh9NussBUw2d7rR2jrFx2o6I0Ua+XCP
+	 GlNvDrZD8FDWA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, x86@kernel.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Huacai Chen <chenhuacai@kernel.org>, linux-trace-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] rethook: link the node before replacing the return address
+Date: Sun, 13 Dec 2026 20:01:38 +0900
+Message-ID: <undine-1797159698278533907-42e146e25637b123@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261211015502.55084-1-evanfengff@gmail.com>
+References: <20261211015502.55084-1-evanfengff@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_184458_046990_055FB831 
-X-CRM114-Status: GOOD (  14.92  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,96 +67,62 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On a system with one PLIC per socket, an interrupt routed by the PLIC
-of a socket can only be delivered to the harts of that socket. When all
-of them go offline, migrate_one_irq() cannot move the interrupt, warns
-"set affinity failed(-22)", and the interrupt stays routed to the last
-of these CPUs, with its enable bit set in that hart's context.
+On Thu, 10 Dec 2026 17:55:00 -0800, Yifan Feng <evanfengff@gmail.com> wrote:
+> rethook_hook() replaces the return address of the probed function with
+> arch_rethook_trampoline before the node that holds the real address is
+> on current->rethooks.  A stack unwinder that runs in between, from an
+> interrupt or an NMI, finds the trampoline address but no node for it,
+> and the stack trace ends at the probed function.
+> 
+> The fix follows the order that Masami Hiramatsu asked for [1]: save the
+> real return address in the node, link the node with ordered stores, and
+> only then replace the return address.
+> 
+>   Patch 1 adds __llist_add_local() to llist.h.
+>   Patch 2 is the fix.  It moves the store of the trampoline address out
+>           of arch_rethook_prepare() into a new arch_rethook_set_return(),
+>           on the five architectures that have rethook, and links the
+>           node between the two calls.
+> 
+> Testing, on v7.4-rc5 without and with the series:
+> 
+> x86-64 (KVM guest): return probes on 44 functions, call chains sampled
+> by a cycles perf event for 60 seconds.  Chains cut short in
+> rethook_hook(): 415 of 120527 without the series, 0 of 121677 with it.
+> The kprobes KUnit test and the kprobe, dynevent and ftrace selftests
+> give the same results without and with the series.  A KASAN and lockdep
+> kernel with the series reports nothing under the same load.
+> 
+> riscv64, s390x, ppc64le: cross-built with gcc 12 and booted in QEMU
+> (TCG).  The kprobes KUnit test passes without and with the series.
+> riscv64 and ppc64le were booted with v2; kernel/trace/rethook.o,
+> kprobes.o and the arch rethook.o compile to the same code with v3
+> there.
+> 
+> loongarch64: build-tested only (gcc 14.2).  I could not boot it in the
+> QEMU that I have.
+> 
+> Changes in v3:
+> - Patch 1: the helper is renamed to __llist_add_local(), has a
+>   kernel-doc comment that states its rules, and returns bool like
+>   __llist_add() (Steven Rostedt, Masami Hiramatsu, Sashiko).
+> - Patches 2 and 3 of v2 are one patch (Masami Hiramatsu).
+> - __rethook_find_ret_addr() reads the list pointers with READ_ONCE(),
+>   which the comment of the helper asks of a reader.
 
-When that CPU comes back online, the interrupt is still not delivered.
-OpenSBI clears the enable bits of the hart's contexts when it starts
-the hart, and plic_starting_cpu() only sets the threshold again. Linux
-still considers the interrupt enabled and routed to an online CPU, but
-the device behind it gets no more interrupts.
+Looks good to me. Let me pick those to fixes branch.
 
-This can be reproduced on QEMU virt. With two NUMA nodes, it has two
-sockets with one PLIC each, and the PLIC of the second socket handles
-the PCI interrupts:
+Thank you!
 
-  $ qemu-system-riscv64 -M virt -smp 2 -nographic \
-      -object memory-backend-ram,id=m0,size=128M \
-      -numa node,cpus=0,memdev=m0 -numa node,cpus=1 \
-      -kernel Image -initrd rootfs.cpio -drive file=disk.img,format=raw
-  ...
-  # cat /sys/devices/system/node/node1/cpulist
-  1
-  # echo 0 > /sys/devices/system/cpu/cpu1/online
-  IRQ12: set affinity failed(-22).
-  CPU1: off
-  # cat /proc/irq/12/effective_affinity_list
-  1
-  # echo 1 > /sys/devices/system/cpu/cpu1/online
-  # dd if=/dev/vda of=/dev/null bs=512 count=1 iflag=direct // The dd hangs.
-
-Since commit 14ff9e54dd14 ("irqchip/sifive-plic: Cache the interrupt
-enable state"), handler::enable_save holds the enable state of each
-context. Write it back in plic_starting_cpu() before the threshold is
-set, the same way plic_irq_resume() does after a system suspend.
-
-The patch was written with the help of an AI coding assistant.
-
-Fixes: ccbe80bad571 ("irqchip/sifive-plic: Enable/Disable external interrupts upon cpu online/offline")
-Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
----
-I don't have any RISC-V hardware, so this has only been tested on QEMU.
-I ran into this on a two-socket QEMU VM while testing numa=fake, which
-turned out to be unrelated.
-
- drivers/irqchip/irq-sifive-plic.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/drivers/irqchip/irq-sifive-plic.c b/drivers/irqchip/irq-sifive-plic.c
-index 85d1755e767d..8be32d53c11d 100644
---- a/drivers/irqchip/irq-sifive-plic.c
-+++ b/drivers/irqchip/irq-sifive-plic.c
-@@ -507,6 +507,7 @@ static int plic_dying_cpu(unsigned int cpu)
- static int plic_starting_cpu(unsigned int cpu)
- {
- 	struct plic_handler *handler = this_cpu_ptr(&plic_handlers);
-+	u32 __iomem *enable = handler->enable_base;
- 
- 	if (plic_parent_irq)
- 		enable_percpu_irq(plic_parent_irq,
-@@ -514,6 +515,17 @@ static int plic_starting_cpu(unsigned int cpu)
- 	else
- 		pr_warn("%pfwP: cpu%d: parent irq not available\n",
- 			handler->priv->fwnode, cpu);
-+
-+	/*
-+	 * SBI firmware may clear the enable bits of this context when it
-+	 * starts the hart. Restore them, so interrupts which are still
-+	 * routed to this CPU are delivered again.
-+	 */
-+	scoped_guard(raw_spinlock, &handler->enable_lock) {
-+		for (unsigned int i = 0; i < handler->priv->irq_groups; i++)
-+			writel(handler->enable_save[i], enable + i);
-+	}
-+
- 	plic_set_threshold(handler, PLIC_ENABLE_THRESHOLD);
- 
- 	return 0;
-
-base-commit: 0ff77dc2f2ed090ee1c7de01c2b4e68f546f6fd7
 -- 
-2.56.0
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
 _______________________________________________
 linux-riscv mailing list
