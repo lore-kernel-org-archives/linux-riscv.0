@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12680606A327
-	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 14:25:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BD8606A329
+	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 14:26:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qrKw6EpZ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kvXNcem4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FiOJJ4Tw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4t7G9u0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,39 +14,39 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9UDpkoiy6DwYgVYJ/miZnTBxDzeRcqXlGawtW9odzQ0=; b=qrKw6EpZE8gtA8aYtNAGxWTXJV
-	B3CsxjwJ8w9XTuxM7aHZ8pF0AkQ8AK9i4vVbaxAMW0fYilhfoAA9+s8pofuureIiJ0Bl/z7/+JBqc
-	mjR4yGB9TGLVxndzH9tMi10nZ9/BDtZIdFFyn+DcyS8D5SfRjrRGKr89MsRvoCgJjDIoSUP2EGqJh
-	qZhQ3lot/k+jicOCo/gQuxI+VPnjfCpEhoczNmmCyVq372lr68FQq0UmhS4Brkdf1Wng4Y8MEDYzC
-	dlNBy2aSG0nMtOr0JbIesXV59Y+Ri3Cleg0VbB2hNXcEGFo34VaTFuoK+nRqgpvYRRgqFmkwEoGYl
-	bJcqJWVg==;
+	bh=305u+O2OPR7yxwMSYB5pB01it5dPRp6a/uT3RvHYEM0=; b=FiOJJ4TwraY4OcCvdfl0x0KurO
+	MeLDqTfGGx+3XXyaTYeTMfPDxaZHBj7RZvo8XNMf0PUeTmTVm7fudiuKTAUFEUr6uqHYRUAiT4+6M
+	Z6CA30IOsQbDPOU+Vx4O0aJBcdv109Oc+xLnCf6Zs2U2wS5X6I4oVUnkHhSfi1u/iWZLuaB30rq53
+	nu8DJAg8wLs1zDD2FVD5WBY0c3PKGxh8va6RAvCiIuZKlmAnsJ9xNbSU+/CPU59W2D4PfG2nYlioF
+	rPVAugR9kmWqI5j97PFuo/e/uakET2jrJLEZwvXUv0i3J7M6RMKJeG3A1X2oEIAs16M8Ay20hO4BJ
+	kdFkYBeQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xckWA-000000056ho-32am;
-	Sun, 13 Dec 2026 14:25:38 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xckWP-000000056sK-1LfI;
+	Sun, 13 Dec 2026 14:25:53 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xckW7-000000056fk-2DXD;
-	Sun, 13 Dec 2026 14:25:35 +0000
+	id 1xckWM-000000056pw-3V8U;
+	Sun, 13 Dec 2026 14:25:50 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9BAC8434E7;
+	by sea.source.kernel.org (Postfix) with ESMTP id 3EFCB401AE;
+	Sun, 13 Dec 2026 14:25:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 052921F01566;
 	Sun, 13 Dec 2026 14:25:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B481F01563;
-	Sun, 13 Dec 2026 14:25:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171934;
-	bh=0IMbtTox35B/QyURJz4Cf4SkyfMmaOZLklW8OY62HlA=;
+	s=k20260515; t=1797171950;
+	bh=2AbEvKPbhhnDoVZkUhed/ax5bGyAdO4c/xLwZw3Asgw=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=kvXNcem4XHCJlhRxqXDlRkZDm1UCEij/lEV/9v/GH6Pd6fvZJZ41QP14VWOwh3ELX
-	 7MEzAphbRl6qWt3NPlLuIZSd1E97xbTSsAiy8uwPX1QZpi2eVAMOviXY4dBCRledRQ
-	 W9uY4EcktKNGb+jvCGYoAzOcGAAT+gH7OcNkDsSbiqEIGg7SCcfhZvC91OrJX0yp4T
-	 p3XjZFkP+K7fFgA/Cg/Q7xI/jqESouR+rSrPXCtHyVYbIN9KW4EES7icB5B7d5ftfm
-	 hbEz6EjvLIWv3Hmxx1NUVie4+C2AHN1CMtvCjGQZRTrXdiGczkJZdeyiOwzfT2sRTh
-	 vdp7XLPf77psg==
+	b=Z4t7G9u0zYiU8GDmzbkTbb9/uoFyxNC4kX0D5cAr2wq8DL7igVSiDhbJ+HY3Hvygs
+	 8UmMsf/OO5jR2yIK6kB/9Bci72CRYUrylm+A6yPFT38x2I74d2ZiLwinQIw9jEy0ZV
+	 lDXjrOTVSATDLSO3dgf3ek0/Tc6TuT5phhCZ7M14eX3g9FjCIeCUBahnPQwjkziHmX
+	 zorMLqE5Mv7jJftobb2jRuF/injm/Oj3vgcA07iBVZbOt77z6q7DAUlVoVrHQiLubw
+	 qoSxJU3i9gPyVBAeHtpSYRxAX6HbBYY7nVVtnEIkfGsy8oXl6iofqqMesWdp2EOwWS
+	 m978nRaMmr8KA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH v9 07/11] powerpc: kexec_file: Use the common segment
- helpers
+Subject: Re: [PATCH v9 10/11] arm64: kexec_file: Fix CMA segment placement
+ retries
 From: Mike Rapoport <rppt@kernel.org>
 To: Jinjie Ruan <ruanjinjie@huawei.com>
 Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
@@ -72,11 +72,11 @@ Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
  loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
  linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, kexec@lists.infradead.org
-In-Reply-To: <20261127100925.3019877-8-ruanjinjie@huawei.com>
+In-Reply-To: <20261127100925.3019877-11-ruanjinjie@huawei.com>
 References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-8-ruanjinjie@huawei.com>
+ <20261127100925.3019877-11-ruanjinjie@huawei.com>
 Date: Sun, 13 Dec 2026 16:24:44 +0200
-Message-Id: <179717188471.3624414.7555114513021755089.b4-review@b4>
+Message-Id: <179717188471.3624414.10906911884708599352.b4-review@b4>
 X-Mailer: b4 0.16.1-dev
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -99,98 +99,79 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Jinjie,
 
-> load_elfcorehdr_segment() builds the elf core header from the powerpc
-> crash memory ranges and places it as a segment.  The header needs
-> powerpc specific post processing, so keep building it here, but use
-> kexec_add_elf_core_header() to place it.
+> The file-based kexec system call places segments with kexec_add_buffer(),
+> which takes them from CMA when kexec_alloc_contig() succeeds, to avoid
+> copying the payload at kexec time.
 > 
-> elf64_load() also loads the initrd by hand, use kexec_add_initrd()
-> for it.
+> When load_other_segments() cannot place the initrd or the DTB, the
+> segments of the attempt are dropped but their CMA pages are leaked.
+> Release them with kexec_rollback_segments() in the retry loop and in the
+> error path of load_other_segments().
 > 
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Nicholas Piggin <npiggin@gmail.com>
-> Cc: Christophe Leroy <chleroy@kernel.org>
+> The loop makes progress by advancing buf_min past a segment placed by the
+> walk.  kexec_alloc_contig() ignores buf_min, so once the pages of a CMA
+> segment are released, the next attempt can get the same region again and
+> the retry makes no progress.  Disable CMA for the retry.
+> 
+> A CMA segment can be anywhere in RAM, so moving buf_min to its end can
+> raise the walk's lower bound close to the top of memory and leave the
+> retry with too little space for the initrd and DTB, failing with
+> -EADDRNOTAVAIL.  Only advance buf_min for segments found by the walk.
+> 
+> Tested with a non-crash kexec_file_load() on QEMU virt, 1 GiB RAM and
+> cma=64M, which places CMA at the top of RAM.
+> 
+> Before the fix:
+> 	The retry leaks the CMA pages and kexec_file_load() returns
+> 	-EADDRNOTAVAIL even though RAM below CMA is free.
+> 
+> After the fix:
+> 	The kernel and initrd are placed below CMA and the second
+> 	kernel boots.
+> 
+> Fixes: 07d24902977e ("kexec: enable CMA based contiguous allocation")
+> Cc: Catalin Marinas <catalin.marinas@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Breno Leitao <leitao@debian.org>
+> Cc: Pratyush Yadav <pratyush@kernel.org>
 > Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Baoquan He <baoquan.he@linux.dev>
-> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Yeoreum Yun <yeoreum.yun@arm.com>
+> Cc: Baoquan He <bhe@redhat.com>
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 > ---
->  arch/powerpc/kexec/elf_64.c       |  9 ++-------
->  arch/powerpc/kexec/file_load_64.c | 14 ++++----------
->  2 files changed, 6 insertions(+), 17 deletions(-)
+>  arch/arm64/kernel/kexec_image.c        | 12 ++++++++----
+>  arch/arm64/kernel/machine_kexec_file.c |  2 +-
+>  2 files changed, 9 insertions(+), 5 deletions(-)
 >
-> diff --git a/arch/powerpc/kexec/elf_64.c b/arch/powerpc/kexec/elf_64.c
-> index d9a466cd602e9..1ef4444946411 100644
-> --- a/arch/powerpc/kexec/elf_64.c
-> +++ b/arch/powerpc/kexec/elf_64.c
-> @@ -96,18 +96,13 @@ static void *elf64_load(struct kimage *image, char *kernel_buf,
+> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
+> index a2a7c283b3318..1cbb3c73c6e95 100644
+> --- a/arch/arm64/kernel/kexec_image.c
+> +++ b/arch/arm64/kernel/kexec_image.c
+> @@ -109,11 +109,15 @@ static void *image_load(struct kimage *image,
+>  			break;
 >  
->  	kexec_dprintk("Command line: %s", cmdline ? cmdline : "");
->  
-> -	if (initrd != NULL) {
-> -		kbuf.buffer = initrd;
-> -		kbuf.bufsz = kbuf.memsz = initrd_len;
-> +	if (initrd) {
->  		kbuf.buf_align = PAGE_SIZE;
->  		kbuf.top_down = false;
-> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
-> -		ret = kexec_add_buffer(&kbuf);
-> +		ret = kexec_add_initrd(image, &kbuf);
->  		if (ret)
->  			goto out;
->  		initrd_load_addr = kbuf.mem;
-> -
-> -		kexec_dprintk("Loaded initrd at 0x%lx\n", initrd_load_addr);
->  	}
->  
->  	ret = get_reserved_memory_ranges(&rmem);
-> diff --git a/arch/powerpc/kexec/file_load_64.c b/arch/powerpc/kexec/file_load_64.c
-> index 0cf03cee35a7e..77652db7d1caa 100644
-> --- a/arch/powerpc/kexec/file_load_64.c
-> +++ b/arch/powerpc/kexec/file_load_64.c
-> @@ -416,9 +416,8 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->  	/* Fix the offset for backup region in the ELF header */
->  	sync_backup_region_phdr(image, headers, false);
->  
-> -	kbuf->buffer = headers;
-> -	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
-> -	kbuf->bufsz = headers_sz;
-> +	image->elf_headers = headers;
-> +	image->elf_headers_sz = headers_sz;
->  
->  	/*
->  	 * Account for extra space required to accommodate additional memory
-> @@ -427,13 +426,9 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->  	kbuf->memsz = headers_sz + kdump_extra_elfcorehdr_size(cmem);
->  	kbuf->top_down = false;
->  
-> -	ret = kexec_add_buffer(kbuf);
-> -	if (ret) {
-> -		vfree(headers);
-> +	ret = kexec_add_elf_core_header(image, kbuf);
-> +	if (ret)
->  		goto out;
-> -	}
-> -
-> -	image->elf_load_addr = kbuf->mem;
->  
->  	/*
->  	 * If CONFIG_CRASH_HOTPLUG is enabled, the elfcorehdr kexec segment
-> @@ -442,7 +437,6 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->  	 * memory in the FDT prepared for kdump.
->  	 */
->  	image->elf_headers_sz = kbuf->memsz;
+>  		/*
+> -		 * We couldn't find space for the other segments; erase the
+> -		 * kernel segment and try the next available hole.
+> +		 * kexec_alloc_contig() ignores buf_min and always returns
+> +		 * CMA memory, so disable it and keep buf_min.
+>  		 */
 
-kexec_add_elf_core_header() already sets elf_headers_sz to kbuf->memsz
-when it is larger, so this assignment is redundant now.
+"always returns CMA memory" is not quite right, kexec_alloc_contig() can
+fail and we fall back to the walk. The point is that it ignores buf_min
+and buf_max, so advancing buf_min past a CMA segment does not prevent
+getting the same pages again.
 
-The helper also sets elfcorehdr_index on powerpc with CRASH_HOTPLUG and
-MEMORY_HOTPLUG, where it used to be found by the ELFMAG scan in
-crash_handle_hotplug_event(). That also excludes the segment from the
-purgatory digest. It's harmless since powerpc purgatory does not verify
-the digest, but it's a behaviour change that should be spelled out (or
-avoided if the index assignment stays in arch code as suggested on
-patch 2).
+> -		image->nr_segments -= 1;
+> -		kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
+> +		if (image->segment_cma[kernel_segment_number])
+> +			image->no_cma = true;
+
+image->no_cma is set from KEXEC_FILE_NO_CMA, and here it becomes
+internal state that disables CMA for the rest of this load, including
+the initrd and DTB on the next attempt. That's fine, but please say so
+in the comment so nobody mistakes it for a user-only flag later.
 
 -- 
 Sincerely yours,
