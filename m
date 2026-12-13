@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DF91606A6AE
-	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 18:08:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B71D606A69C
+	for <linux-riscv@archiver.kernel.org>; Sun, 13 Dec 2026 18:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PaqaC4ij;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c26VmDZI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XW8JMdag;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMrOWkW2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,38 +14,39 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IBoOjlox0TJ7YluMRVFO9VCB+ueyI8SBxCE6LWRD5FY=; b=PaqaC4ijyd3QnGmFiocoltjLz2
-	C2D/wrKOxTJ0GHFgiun7gFXMpqf86tUoOUGiorAJgcdeSk5ClSeikq1D3hFkhiwvnEK5AXfoWslJJ
-	0EoAesJ/EA0Vq5B364QuWM/HrPF+HiTa0vFHqY2llVK1S/Fw78OKDzw0mZazCr1qkoPxQVpWlxy+H
-	eCY92DZlfTKBv0/AX/4XxYX6YBGryv8gQP6C7Hm1BxO2s+6N29ZY5i+n73E581MKFpc+Y9r0cKq1V
-	eM561+d1CWpe8Z1Mcm8UkziYTBwMeZZAViAkik+QRTOsnNr6fJrdZOWr+NwBofgr6N6jYC1zYGlh2
-	kgbL3R0g==;
+	bh=pNGh4Ge8P4R+20srATiEHrrdJffm1k80TSW8enSK0JE=; b=XW8JMdagPxhEBLv+v4svqLYkZ9
+	hhZqJdQQWU62lQoGHu8Tpctzyf4DdwWp72cvSaG/DV0blW42ZMUFKg99lXZyUZOkbigGLkmHk59G5
+	GgNNCeHIRMt04WW1ZWSn//DjkpydFUnz2Sms7VkWLBlCic5vkkjaxcoq+e9C1hS2Bmw9k+blVt1uz
+	0ltENt0KhP7AGWX/vLhCOyE3qiSEpkGvM1I4P4B3mgpqaceKa3Ec9HFU0TMam1IA4oV1ftrczHn5B
+	BVlYqAYwsINPn3rRubJcVBKMrMdNYjxfctZNq4mZHrpOXGf6BABviYD3nkdxRWDcTNC/hCxC0U5dn
+	xMSb1/6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnza-00000005Ved-3XSb;
-	Sun, 13 Dec 2026 18:08:14 +0000
+	id 1xcnzg-00000005VkL-1UCA;
+	Sun, 13 Dec 2026 18:08:20 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnzW-00000005VcR-2beD;
-	Sun, 13 Dec 2026 18:08:10 +0000
+	id 1xcnzX-00000005Vch-3sZ1;
+	Sun, 13 Dec 2026 18:08:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A6D89611C7;
+	by tor.source.kernel.org (Postfix) with ESMTP id 5B1636151D;
+	Sun, 13 Dec 2026 18:08:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91A151F0156B;
 	Sun, 13 Dec 2026 18:08:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C10C41F01562;
-	Sun, 13 Dec 2026 18:08:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185289;
-	bh=aC4kiCWFPvt/EJG3vS1TLZCoczrJvzxVy/eq+9j2tcA=;
+	s=k20260515; t=1797185291;
+	bh=Btq743UWFTGkoQImqdCm+z4e4FbtwEbQPAvrCdZ+5Vw=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=c26VmDZI5nyazAIacBxJ0VrdpoYI34Psp0bpowyySevXtFys2SgM1WmCN0FabJRHX
-	 CfXicjkV7BYsw/yXnYu8XBZRVgUzwGpZC0QDKHtu+VFpH4hCElmnR2Pz/P9ciawv7P
-	 4rSIPEknMAlh+KDOAsREcoXmnwrSyAt0TlcRpM0zDqnxJYJ6e0PwUtqyaHIAKRjtrX
-	 QY4POLBRHzB64KUGoQYHP5Ao/OpHYGpCQu+p0EeuCtc2cIP0/XnYo1FVBQHLIT6INk
-	 P/26M4FdbpRhQXjZDq4Bz+Hq1HfrZqISFlylBNYsvKG0yEdjF3TAYsQ5FF1P3HD7cF
-	 Jew6+mhbA87dw==
+	b=GMrOWkW2yogyzbGdkOqrAl6I1dNHRXoroLlVwKEwZFVeqL0SzdxwuGBTmD/h1rbgC
+	 cXYc56oJBpA9lSFKHk1ZbhegJRXp+d44VyrRnDlmId40b5EKh58HC5MF3tIRgvDydO
+	 4lfo8PMdJRHpp4TdJIIFlYPfsbd/LTMwPQb3RhHEpP18jKRbhaKNC6PSiP7cy8G19d
+	 41PJLMND4ORIGavUusKVq0F0dyoo5kJ/hPg3a7eAgOoRPAWe1Vhfm43W28R81y6ZX2
+	 mJVlB3uyh7WEFyfgERBJb43tq9QMegw8T214ogR7Dr/5l2s4vP2AiugZDTkogJNJ+V
+	 AVa39QUFNAkXg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
+Subject: Re: [PATCH 02/18] selftests/liveupdate: Exit with KSFT_SKIP when
+ vmtest.sh skips a test
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -61,26 +62,26 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
  Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-2-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-3-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-2-dmatlack@google.com>
+ <20261202003955.3607156-3-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527471.320979.2015667908123658547.b4-review@b4>
+Message-Id: <179718527472.320979.12527136119136082689.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=312; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=h9cqNMGk+mcXep7MEvFuIPsXP8ryzsH57P7dK22js2g=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt79QsJWIP9txQvxjFCRdMjXZm5uiJYCqRaWV
- qw4IF6g4eOJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7e/QAKCRC7dyhM23N6
- 3nRHEACQON3QEsF91XNeKSHHreo1fnIaD3d06lipqGgQAHJjKxuZauOSejZ+Xiq9rbh3lel4rYt
- pG1Rucm9epfel3t8KZeap4qmVXy1KvtWgD6J5yXe2FevqZYjGm67vse6wcQN7gGlTs68JVoFDvt
- 0z6e39c50JD/dqXWbTLUEZcXR3OaLmWOnUDQL0Nqzln8le2c+Ftl3PbtnxE6R1cbfuihyzjzWhF
- hlxaGcRKWPmOBJMThxwLycYVfBzN6524GQUNNZGMy/oxpBE7kwSlStXMDt/Aondos+/SdtQjapL
- oJWG59QJcbrwBjYlGVmyDGh8UFxfUcIrA0veVVM/pHIA3MnaRBzU1pUbX/1pyEmtzUhgzjWHJv9
- 1oN1Gjqt6oi24azIoJiio0q1lTK+efKAzE4rxKf4PKU4FmSOaJqiegWyX1EjoGzvUkKAT6MP7OY
- 1Y95gnM4XfbUlbYHQyquP1C9cSOSSKpEvMjn6fBgVbaFoobUW3PKtvjaPaLsb+o66z39gpaz9/0
- DLW+lZmeAs7VtORNzwOrot/N9TdxzZvR1YrVe1zMsy6T+fFUHXBzLXPRnPH3gUalhjpTR10Qx2V
- RSrAWaaaa9Z2xL0vhNCCQpv8z8lWZsyik6EKoOKcFiRHNCURqXDQDeg6hjMXiJzXEkZU7r7jzkN
- 29jHPdQDw5NeXwg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=455; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=P+Za6Q94nlFCecDPXWaFQB3DP0K3CpxGzLlWGypsOWI=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt7+ph3lg+zxtWA41CRvs6JKo9PDg24kPQxJO
+ QBCp8xSBjiJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7e/gAKCRC7dyhM23N6
+ 3idFD/9R22O0ENFAuxfPbMam66rUXz9AnN3mQ1tmek4/XpbJxY/33UcB4GNu0nZhztIQ5GlTL/I
+ m9sovPUudQh9JxHLaNcF3VVP/ujbpvwnYfFed1J68gk7YNhB4UFyevCUa+tf/gw4DlfGSGyeEIf
+ bcbn/OVfBVCciBWVa/c/fwu3Wvrwjt9jSKRMs8c/4UccHyvO1hPYNSiR+Awj60TvSlBrw8La1Aj
+ eDtmdCash5z7uxv3o88MDTXGyoP/b9VEuKY/T6WJrseYbUpYAOnSMeQM2dsG6EPxKM9fxyuNmEE
+ 3AXAoxIMqyx3XrLx/VVz32DORGdYjVOZ/cjcLECYfm4VxQ8UmEnSaEQI6++l8dKMbPsRGsxSw2s
+ uHG0+D1h7aFbGMFhLGdgdbJk9MrZW6+cC1v4ZWUy2skyZgDOSElwv3vz6YX410db81EggghqnAn
+ HMyK/sth4YVkvQYg/QdVtLDJW+eSU3Cmpz2vugTm6OPHyYOdibDoQI3EHn5HReVD2AP5ztVCi2o
+ o/TFS1qjCHbnH5Rsnc4fMcIIG6vVrU0QmoYdQE/LpQLbRc8wT374uo+aO+G/q33IKIiqwJuIaDD
+ hVjCg3FIMyf+VRJ/fFo2fgIyzXyfBHgEqp6FHrYYGyB6LLhWBhB1PknQyVf8WQVXosehCV3NsML
+ n72AniH/x4XRY6w==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -102,10 +103,15 @@ X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 02 Dec 2026 00:39:38 +0000, David Matlack <dmatlack@google.com> wrote:
-> Export liveupdate_register_file_handler() and
-> liveupdate_unregister_file_handler() so that drivers built as modules
-> can register Live Update file handlers.
+On Wed, 02 Dec 2026 00:39:39 +0000, David Matlack <dmatlack@google.com> wrote:
+> Exit vmtest.sh with KSFT_SKIP when a test is skipped, so that
+> run-vmtests.sh reports it as skipped rather than passed.
+> 
+> skip() exits with KSFT_SKIP, but the EXIT trap then calls
+> ktap_finished(), which exits with KSFT_PASS since every planned test
+> either passed or was skipped.
+> 
+> [...]
 
 Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
