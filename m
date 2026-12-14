@@ -2,93 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF27606A324
-	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 18:30:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BB0606A32C
+	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 18:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DH2jIKpy;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TS1E9zSa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kaZexxpu;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bug08enB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
-	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=YXnCOkRf80Sv5isStzqIafT0cnUyY/p09DOskI98GjU=; b=DH2jIKpyc9Aq3lQniiS/2H2iCQ
-	8rfjxpSzCqxOJqloniEOw1utWZArlff3fm7MHGjeKkbKn5eekxbegfTywPhy7wkb8GHQGWhw9Oow+
-	CnpbpvtgPI8EN5JMCN4FrgoEVMaa/FTgkVTNRzlzqrMkclv1Giz40NwIpdgXSxAEhNcMJnE+iSqWb
-	9790ahHKG+ckpq+1UQ06J84SSZZAFc2XcPoFjBpTyMIr9Z/RZSW0d1qLwYIwqxycZkw19uJ1ARjR5
-	IAihI/BAE+vtbEwAWwGckArLLBgT4lkDlXZVuBQlpMjSEt+HwWzhGSfZr0iiaQ7SEQ8Uae8Y2tE9/
-	hQscmjYg==;
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=P7QtikGtHH8bPAzT2mbPJeLCRfVw4lmm8RiD4u7OMos=; b=kaZexxpuTYfot6EV91mPKdgZqD
+	mpMr2lbVVeXROxxWw/x9lKloSqnGAMRIax2k2xguUqyc+EG2GOlypgqN2SJ5FYHku5NMyo9b7Sqy+
+	g1Fel8vUvSljvlcg7hL2KxBcAcjDXmbLr+5Cw5+g+zevjbiTF59CRpUKEYL0l1z4sRWvE5qCc1Ulf
+	P6QmVNWWTYdqxhJwTwNFrdgxu1mkdZnuisNJRf0WryY31IsqIBsayV96zhG+zhDowg22kw0NfI0K2
+	mw5gIy5NQoMPpzhho5V9OJUXQbCPSaxaUBbMN1JnJXUpSCOxqAgYlUkDaaRCUJ9gIG4d4A4+SNEeq
+	MlAcwtUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAow-00000008Xtc-3KRH;
-	Mon, 14 Dec 2026 18:30:46 +0000
-Received: from mail-oo1-f69.google.com ([209.85.161.69])
+	id 1xdAws-00000008b7z-2kp6;
+	Mon, 14 Dec 2026 18:38:58 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAoq-00000008Xeo-0NLM
-	for linux-riscv@lists.infradead.org;
-	Mon, 14 Dec 2026 18:30:44 +0000
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71be386bb06so7872864eaf.1
-        for <linux-riscv@lists.infradead.org>; Mon, 14 Dec 2026 10:30:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797273038; x=1797877838; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GEvNX5t2UvnrX065iqhfBzVNV2zpgk5A+qzGnN2k9Vc=;
-        b=TS1E9zSaNqZCOtfgebqUi9JdK13Qdh/mSbAUtnJ2N7BhjX8zr90y0xBOmDXiYiilMT
-         GY1/OdlLbg1Hcraz4kYYz8eDTS5Q4lllK2C3cDjTiaORxzdDGrBkkuT1Cwe3rDH4Ohsc
-         PhYqdyJHkyfYp72tWQplSoUwnXH2yHJICl7gObiAhKRba6jNdPzIHss/VYHSrH0DHj86
-         QV+Do+yMh19ljbFbfDy/r/x6zoudEtMu86odypcBs/jO6MbhGaasmrxSHw5ypN7dYDRp
-         J74+HaSDTeA9H+3RGAVIL7ITOiu4AsME0XSChL8MII/eQPm/EEF5bC9dUOsDh+wbUqGL
-         5i2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273038; x=1797877838;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GEvNX5t2UvnrX065iqhfBzVNV2zpgk5A+qzGnN2k9Vc=;
-        b=zrNRQnuKO4smNXou2YqJZySnE1xJpeM3nhI91eoowAaRDDiGZmA03HvUEsWLAo30zP
-         e1oidbXRaR/DNhcMZORoFIqHoIaVRwf0+Uz4v/RA88KKuKDe8lQhIOItYAkHh6Twzkc+
-         6/hTt+gn85pd9dk+rqH4aSMHSEcZkuE51do/qwgp1BmHMAMZOeSxmvkY5+5Spr16Tz2O
-         hRIuTWKc5UadOuKv0ZgSgi1xmvY14GGQtZS1DFLhsfpLfq3rKs6gf4RmEakPT2dFNpIm
-         QL4DLrA9uWDAPWc2IHVviuWLkP1IogxXfdwZrrfAStAzkNp8laWd30G5o7Mx5gAP2kUF
-         yX0w==
-X-Forwarded-Encrypted: i=1; AL+hErFClaRRZNv9R80OEjBXYOwtIRuTuvs75QJ4uEZksNb12ajCxWJ1aAHbBW8sck97ScEyxVyasSvv26JWSA==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+9USXd0VXgQRP4N6dIM5/IxXcbV0to6yNXLK5L/VFdvtXqb92Q
-	VGK7Y7G3ZkAKcWfHVJmMp0fIFtnl1qe6ak3D53HMZl0BRv/24KAdWA961uuCbCkRoRprsdeL0HJ
-	eBwt188Tg3NvEJQ==
-X-Received: from jaox8.prod.google.com ([2002:a05:6638:108:b0:621:cf09:7a23])
- (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:160f:b0:71a:f5b7:e0ce with SMTP id 006d021491bc7-71c5fb50e0bmr7315532eaf.24.1797273038128;
- Mon, 14 Dec 2026 10:30:38 -0800 (PST)
-Date: Mon, 14 Dec 2026 18:29:37 +0000
-In-Reply-To: <20261214182938.3188494-1-dmatlack@google.com>
+	id 1xdAwr-00000008b7H-1gYZ;
+	Mon, 14 Dec 2026 18:38:57 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id ADBE760E15;
+	Mon, 14 Dec 2026 18:38:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821B01F00936;
+	Mon, 14 Dec 2026 18:38:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797273536;
+	bh=U6T5d5WegADc8pcoV1EsM3531d0yE/TN1HWIiy1hX4g=;
+	h=From:Subject:Date:To:Cc;
+	b=Bug08enBIDnNfS/7NUFZ+gIBLKJ0d0RgM7x9vU6RGUEIjf1zW2sYBu1n0oFXVle0F
+	 qI1D8EvkEokalJhVaQmeOSZB6ma5EBs4nhbqNIg2ZaADv9cNtOy0fRQuHYw3gqf0zj
+	 Yg/fohlDeFAUgQzd6CisCRkCliWald7Q6j54STe5/9N32pll1Kzr51z995zMRojF8J
+	 uRGALzcYDaFPNimNw8ogdSttqBWxrqSo4+DeBYZRvJs6D/Ak0u6S3NjBWhul7dXls0
+	 Zs5G6a60PVah6V7JMLSB99bIiHhVq8TqMHPasb+v19p3ThvBQ/9AP3RqOTV6DTDq69
+	 QS0PvrdH+GsiQ==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Date: Mon, 14 Dec 2026 19:38:13 +0100
+Message-Id: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261214182938.3188494-1-dmatlack@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214182938.3188494-19-dmatlack@google.com>
-Subject: [PATCH v2 18/18] selftests/liveupdate: pci: Test ACS with pci=config_acs
-From: David Matlack <dmatlack@google.com>
-To: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	liveupdate@lists.linux.dev
-Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	David Matlack <dmatlack@google.com>, Jacob Pan <jacob.pan@linux.microsoft.com>, 
-	Jason Gunthorpe <jgg@nvidia.com>, Jordan Richards <jordanrichards@google.com>, 
-	Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>, Mike Rapoport <rppt@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Parav Pandit <parav@nvidia.com>, 
-	Pasha Tatashin <tatashin@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
-	Pranjal Shrivastava <praan@google.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
-	Vipin Sharma <vipinsh@google.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_103040_207596_4DEC6B8C 
-X-CRM114-Status: GOOD (  14.25  )
-X-Spam-Score: -9.5 (---------)
+MIME-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y3MwQrCMBAE0F8pe3ZDE0XBq+AH9Coeks3WxpakJ
+ K0Kpf9uoj3OMPMWSBwdJzhXC0R+ueSCz0HuKqBO+wejszmDqtVRKnnAd4g9DoF6yyP60Op5mHB
+ vTopMTVYqA/k6Rm7d58feoLle4P4v02yeTFMBy8zoxGii9tSVqtBio8VGi7KBdf0CBHb42KkAA
+ AA=
+X-Change-ID: 20261214-work-lockdep-nofault-3b72cb0cd12b
+To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+ linux-fsdevel@vger.kernel.org
+Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, 
+ linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+ x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
+ linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+ Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5552; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=lISwbvhQm8vVw0E+vDFLSSehofV9MYEV6X/S0yJgIcg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDeoXROGg2fW7e1OUojRVP/6A9L2jzbVDHX5o
+ nP2tc8LD7uJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3qAAKCRCOsFbVPuyx
+ LUVoEACTCzMuU+TSs5Vmnj0eOxaRZRUTX9m0NEznDJwV8r/89Qheqtbx4EKxhEvRpjl53L59DIN
+ MDQgDOSHRiN2x3ZfJrkrhNt3SGPOm6559EH7nenGbj0F5RqqEzrDWJXCvacWywE9eNeV/vFECcz
+ Z96zySDgB8gU1+RhSO/IhHD2Yj/N8qLkr6AktHJsw++TQy1zv3vAU+g5CPKKdUcR9VOJuUUPOBf
+ Nvi30ckF+an7Q4s7tk/fzBHqMq7CeSCCd7btoQaD/ZYPc7jTetcof2w67sDpL6IP16+JkftGMmF
+ fTpO6fz94QUYbHWv6akFu1AI8sY4TQpq6Fkes0oRFWzQQ1fTsAhvEP9RmE52+n/+iiPm3XoPVa0
+ s/KSVYLwquUaPgG1zR7F6jd7u/AQj2EZxv76wo0EZZxMPEXs1lAVVHyX95xHabVG4sAXgwfwQbS
+ GQSTYfOUqX9bgnWaisQCKgLuebO+vt4CeDi6h0CRSUmf3zO6WtxapO3z02rCKn+DKHyPeDZfJIZ
+ 5jDio+0oMC9KhtsFNZwvMllImtxVRRl5x+GRxwpH9Vo4GJu5wCnEuX11WoVKEKwynp3El9BqSk4
+ ytFm/SWVIR0lRUH/Hist1tr2iNGeIki+PdGClKfgoKC7dEZK60XmAT+rouaiOSTbj2Ish6bptOX
+ 280eAvbRqJYRY9w==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,77 +95,134 @@ Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a PCI Live Update test that configures different ACS controls in
-each kernel with pci=config_acs=. The next kernel must keep the ACS
-controls of the root port above the preserved endpoint, and apply its
-own to the root port above the control endpoint, which the test checks
-with pci_vmtest_expect_control_changes acs.
+Hey,
 
-Signed-off-by: David Matlack <dmatlack@google.com>
-Acked-by: Pasha Tatashin <tatashin@kernel.org>
+I'm not attached to how we solve this. This was the most obvious
+approach to me but I'm not a lockdep expert. So guidance welcome.
+
+A page fault on user memory can take arbitrary amounts of time. If the
+memory is backed by a FUSE filesystem or registered with userfaultfd the
+fault only returns when userspace wants it to. A dead NFS server does
+the same. A lock that's held across such a fault is held just as long
+and everyone who needs it is blocked.
+
+We've fixed the same bug over and over by moving the copy outside of
+the lock:
+
+- commit 5820f140edef ("userns: move user access out of the mutex")
+- commit 0da74120c534 ("selinux: move user accesses in selinuxfs out of
+  locked regions")
+- commit a3fdd924d88c ("net/smc: fix sleep-inside-lock in
+  __smc_setsockopt() causing local DoS")
+
+The list really goes on. vfs-7.5.procfs and the recent getdents series
+deal with the same bug class.
+
+Currently we have to go and remember which locks must never be held
+across a page fault and nothing notices when we don't. So let's teach
+lockdep about it.
+
+I want to mark a bunch of locks that way that simply should never ever
+be taken across page faults. And we have seen that bug over and over.
+I want to add infrastructure to start enforcing this. For the VFS it is
+especially crucial but there's other kernel consumers as well.
+
+might_fault() already takes mmap_lock for lockdep and the wait types
+make sure that a mutex isn't taken under a spinlock. So add a wait type
+for page faults above LD_WAIT_SLEEP. Taking mmap_lock needs it and
+sleeping locks still allow it while they're held. A lock that's marked
+with lockdep_set_nofault() doesn't:
+
+	mutex_init(&foo->lock);
+	lockdep_set_nofault(&foo->lock);
+
+Other sleeping locks can still be taken while it's held. But if
+mmap_lock is taken or might_fault() is called lockdep reports an
+invalid wait context:
+
+	[ BUG: Invalid wait context ]
+	foo/123 is trying to lock:
+	(&mm->mmap_lock){++++}-{5:5}, at: __might_fault+0x3f/0x90
+	locks held by foo/123: 1
+	 #0: (&foo->lock){+.+.}-{4:4}, at: foo_write+0x42/0x100
+
+Lockdep doesn't see all page faults though:
+
+(1) The unsafe user access helpers don't call might_fault() on x86,
+    arm64 and riscv. So user accesses between user_access_begin() and
+    user_access_end() are invisible to lockdep. powerpc already does
+    this. Do the same everywhere else.
+
+(2) A page fault in kernel mode takes mmap_lock with
+    mmap_read_trylock() and lockdep skips its checks for that. So call
+    might_lock_read() first.
+
+Both are compiled out unless PROVE_LOCKING or DEBUG_ATOMIC_SLEEP is
+set.
+
+This also marks namespace_sem. It's a single lock for the whole system.
+Every mount operation takes it and so does anything that walks the
+mount tree: mount(), umount(), move_mount(), pivot_root(),
+unshare(CLONE_NEWNS), statmount(), listmount() and /proc/<pid>/mount*.
+A page fault while it's held would block all of them. statmount() and
+listmount() copy to userspace after they dropped it (cf. commit
+cb54ef4f050e ("fs: don't copy to userspace under namespace semaphore"))
+and seq_read_iter() copies after ->stop(). So let lockdep enforce that.
+
+I'd like to mark exec_update_lock next. We really shouldn't take any
+page fault while holding it. exec takes it for writing while it
+switches the mm and the credentials. Most of /proc/<pid>/,
+perf_event_open(), kcmp(), pidfd_getfd(), process_vm_readv() and
+friends take it for reading. A page fault while it's held stalls exec
+of that process and, once exec waits for it, everyone who looks at the
+process. It was added in the first place because cred_guard_mutex was
+held over waits for userspace, page faults included (cf. commit
+eea9673250db ("exec: Add exec_update_mutex to replace
+cred_guard_mutex")).
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- .../testing/selftests/liveupdate/pci/acs.vmtest.sh | 14 ++++++++++++++
- .../selftests/liveupdate/pci/luo_pci_test.c        | 10 ++++++++--
- 2 files changed, 22 insertions(+), 2 deletions(-)
- create mode 100644 tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
+Christian Brauner (10):
+      uaccess: add might_fault() to user_access_begin()
+      x86/uaccess: add might_fault() to user_access_begin()
+      arm64: uaccess: add might_fault() to user_access_begin()
+      riscv/uaccess: add might_fault() to user_access_begin()
+      mm: tell lockdep about page faults in kernel mode
+      lockdep: add a wait type for page faults
+      lockdep: add lockdep_set_nofault()
+      mm: give mmap_lock the page fault wait type
+      lockdep/selftests: test the page fault wait type
+      namespace: don't allow page faults under namespace_sem
 
-diff --git a/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh b/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
-new file mode 100644
-index 000000000000..be11f49e18a1
---- /dev/null
-+++ b/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
-@@ -0,0 +1,14 @@
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Configure different ACS controls in each kernel. The next kernel must adopt
-+# the ACS controls of bridges above a preserved endpoint, and apply its own to
-+# the root port above the control endpoint.
-+
-+source "$test_dir/pci/pci_vmtest_lib.sh"
-+
-+pci_vmtest_preserve_below_root_port
-+
-+# Bits, from most to least significant: DT EC UF CR RR TB SV
-+pci_vmtest_expect_control_changes acs
-+TEST_CMDLINE_STAGE1="pci=config_acs=xx11101@pci:0:0"
-+TEST_CMDLINE_STAGE2="pci=config_acs=xx00000@pci:0:0"
-diff --git a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-index 56cf7ac228e8..2aaccacb54f0 100644
---- a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-+++ b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-@@ -11,8 +11,8 @@
-  *   -c <path>        Optional. Endpoint to bind to the test driver but not
-  *                    preserve.
-  *   -x <reg>[,...]   Optional. Registers that must change across the Live
-- *                    Update on bridges above the control endpoint: "ari" for
-- *                    ARI Forwarding Enable.
-+ *                    Update on bridges above the control endpoint: "acs" for
-+ *                    the ACS controls, "ari" for ARI Forwarding Enable.
-  *   -m <bdf>         Optional. Device whose config space is written to mark
-  *                    the phases of the test in a QEMU trace of config writes.
-  *
-@@ -592,6 +592,12 @@ static void check_devices(const char *when, const struct pci_snapshot *taken)
- 				check(!(now.command & PCI_COMMAND_MASTER),
- 				      "%s: Bus Master still enabled on control device",
- 				      dev->bdf);
-+			if (dev->bridge && control_changes("acs")) {
-+				check(dev->acs, "%s: No ACS capability", dev->bdf);
-+				check(!dev->acs || now.acs_ctrl != dev->acs_ctrl,
-+				      "%s: ACS controls did not change (0x%04x)",
-+				      dev->bdf, now.acs_ctrl);
-+			}
- 			if (dev->bridge && control_changes("ari")) {
- 				check(dev->pcie, "%s: Not a PCIe device", dev->bdf);
- 				check(!dev->pcie ||
--- 
-2.56.1.987.g2ec0ab4260-goog
+ arch/arm64/include/asm/uaccess.h  |   1 +
+ arch/riscv/include/asm/uaccess.h  |   1 +
+ arch/x86/include/asm/uaccess.h    |   1 +
+ arch/x86/include/asm/uaccess_64.h |   1 +
+ fs/namespace.c                    |   2 +
+ include/linux/lockdep.h           |  33 ++++++++
+ include/linux/lockdep_types.h     |   1 +
+ include/linux/mutex.h             |   3 +-
+ include/linux/rtmutex.h           |   3 +-
+ include/linux/rwsem.h             |   3 +-
+ include/linux/uaccess.h           |   9 ++-
+ include/linux/ww_mutex.h          |   5 +-
+ kernel/fork.c                     |   2 +
+ kernel/locking/lockdep.c          |  32 ++++++++
+ kernel/locking/mutex.c            |   3 +-
+ kernel/locking/rtmutex_api.c      |   6 +-
+ kernel/locking/rwsem.c            |   6 +-
+ lib/locking-selftest.c            | 162 ++++++++++++++++++++++++++++++++++++++
+ mm/mmap_lock.c                    |   4 +
+ 19 files changed, 267 insertions(+), 11 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261214-work-lockdep-nofault-3b72cb0cd12b
 
 
 _______________________________________________
