@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E1DA606A31D
-	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 23:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04FEB606A31D
+	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 23:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AvilMiPc;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FPVydhn2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k3wKNVa8;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YHiMS42z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,63 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=I/NZQU8Abl70G8upzNmheuGLUmiV5lJEXDS8ISKmuZ8=; b=AvilMiPcT2zX/ndvX4jKmCsxwz
-	CZbWJLX9Z2WTzj0M71lrDuIYq8r8eZVPB7u69Uj9eK5k0W9n0GVRMwntpvAYGG/dxGR6vihJh5GLJ
-	7pYbQNvUQJrVaUvzUyyclBt+p+LYDoOywQj4sxl9mOerLsHhg3TLCbPLjrWyZIUhaYh2pESfeBHbt
-	fWo6dYV/tbdIzBcxngubC8jjql+8F1S3dItLLv8Fqjjti4lTPblWENmWaKxHbCKEEIf1UNwoMG9wp
-	zyLCEb7648B+pz0qfAy/H0QUPKkkzpDcBRBvpAe4gLZRTfiBKiV2wmLjfRNqwYUFmMuREPwfs9wx1
-	KBe3skNw==;
+	bh=joWv6kgPXfYCVA/eMtLy2PhIIwXp+tTXfFn8qjMWYPs=; b=k3wKNVa8k8eJEh06aLlX2Blken
+	7ZhhmUdi7rUJkYTSyBJvNbx/RWaOrXhuHuVE1qlBpPp8fvqJcTDSM2CHzNHZ9OiZyDHOmUNQiYBpV
+	KVJSTECMzPD99oOClK9VuWdi1fmE3isCmfxmKWEhgLzyWhZVaGXRrr8bLyAQxH8mGn9P9myWakZKQ
+	oqRkG9i6VA7j9MhG7LC9CXUZuiXCi2sqAeI8Bg5FSWQRKhDK/Jv3R6t1AKFrxP+Yu8vs346Tnfg13
+	UoISx1WlwAPxn0xrwqv4N/QlgA0swtjiIL7xRpoU5TYXJ+9ii1GumlH7oTjfZunoJp/Qt3Qu7EhMe
+	IYuuwkvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFeM-00000009Dze-3Mgq;
-	Mon, 14 Dec 2026 23:40:10 +0000
-Received: from mail-dl1-f71.google.com ([74.125.82.71])
+	id 1xdFeO-00000009E1v-09h7;
+	Mon, 14 Dec 2026 23:40:12 +0000
+Received: from mail-dy1-x1345.google.com ([2607:f8b0:4864:20::1345])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFeA-00000009DfV-3EW8
+	id 1xdFeC-00000009DjW-2FDH
 	for linux-riscv@lists.infradead.org;
-	Mon, 14 Dec 2026 23:40:07 +0000
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b6202bd4a2so461182c88.0
-        for <linux-riscv@lists.infradead.org>; Mon, 14 Dec 2026 15:39:57 -0800 (PST)
+	Mon, 14 Dec 2026 23:40:10 +0000
+Received: by mail-dy1-x1345.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so110996eec.1
+        for <linux-riscv@lists.infradead.org>; Mon, 14 Dec 2026 15:39:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291597; x=1797896397; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797291599; x=1797896399; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vlc2//h9pb5GaelrEWxcVnclL+QrsHlzENUWkUx8w/k=;
-        b=FPVydhn2ef2CXiJHFP0fuLVrLkyjCo1m5Nos1z6WzPct1zkP3f/5YcUWn4m3nKTmNT
-         BmMqeqGokACWcstsAWuGanoFEFBSjZh5sMKlXhIKShIb/jvv1QrQaGycrobD9UWUe29y
-         Y1iLDMtRIktyfjQaCe3gUI1Fg5q8gtZlWr9GSH5UUagqFH2ps9pIpIOezzc4K037I32J
-         TkEhoHhyrSFfEwHt+Kul1k+mjTlnwIC0ovynYicvAzh2oF3tBiWN1RvpUJ7YGG1yRmT/
-         13moiYb3PBCGKuR2gqBvzPmqYKGfG+y0d2qeivfR8EDFCYftnaHRotGEK80O5npB5Tjo
-         i80A==
+        bh=QjLakJH7jMujgmik/xBkXp3/eEwRKy3LgenvKi4tOzs=;
+        b=YHiMS42zonuCK5cfJ9ULkrBS+55MOgpDOcAS+gGvq5pTq7PL4VDV0cIESetUcap5aM
+         djgKeKQRCLSYJ778fWvWOFTidfOdsF7TrYxCCP3JJWyyFxv95vSzOlGWN4FC+nIRPGws
+         yzKGPCDWmIb0stc9LWaO5GGUJVnDnC02kav2DDBxTDjIDRVCmFVV3rZrh/pkpZXoWptv
+         LhK5uF87ejl87D0YrbXYtPZcSybvfy/wvzINOtlkSppsam+b0mRQTN4PNyHX/lTayJEE
+         WwKg3xFYRZNTlRN737xl5x3obVZyCm5u3pD9H8+Q1UmYVGnPdUmbqDvjnIhc84d8FigG
+         Vs8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291597; x=1797896397;
+        d=1e100.net; s=20260707; t=1797291599; x=1797896399;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vlc2//h9pb5GaelrEWxcVnclL+QrsHlzENUWkUx8w/k=;
-        b=ZBtZtbifSxtCv5CDPZVTT5uI8tQ80K93+FYX9BdyCPYKXV3PHge3NBEizyMkrw+Kzx
-         6Jg16cfwaXOHBaQEBeGOnFt9PGjsZkZC+Axy7XFnbOvWqXTldVEItwbl11hjzQlqOurY
-         lhFFz5WiIYssQbJEf4N4PTkCIjNrITyKSlfxR3BTHf7hpkFmglqbOSxK4fC6jhLUmai2
-         5Oy3TspDlYK/NVSt2ABR0zsIhp1PVdxmvLzA33MXmZHPgEydD7jxJRfROJr1MfF5PzT7
-         jQQ0vPIOHQuDjJjLNJqw4+j4g4ykzfW4Otk7nbC2atep1W5+xCnin4Lr7bOoXSjTJ+k/
-         JViA==
-X-Forwarded-Encrypted: i=1; AL+hErHQWdpg1nzsGpD4wAD/KdmlAn7+zOykEZwqPwTiwjMG8z8ULEUMcMO5U/0+0bPvBo4M+aV89z4eXS6XJw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z82K22yzvN+brG0KZMiTyodJTUztltUzs5uyoyWOGHp1/7/sfYG
-	XXKA4zoCTpyAEhbbSn7q2SZYCuTcJpAjkq6B6KVLAsgFJHl9u53Ltiv4575mYJh8loM1HMPsXD+
-	G+kYIO+o0mA==
-X-Received: from dlaf21.prod.google.com ([2002:a05:701b:2415:b0:1a7:5148:9561])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b142:20b0:196:e2d0:129
- with SMTP id a92af1059eb24-1b783b2bfb5mr160027c88.2.1797291596451; Mon, 14
- Dec 2026 15:39:56 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:39:27 -0800
+        bh=QjLakJH7jMujgmik/xBkXp3/eEwRKy3LgenvKi4tOzs=;
+        b=b6SeBtaNlTxFOZD11qiK+1d8nrJ0cIr+o3uSeH6nOxR4quQmSQnMgY2rnAXvLz3nRM
+         ec3cEqvCn+FDUm8ZJYACL6qr1bxDJ4+EyOkMJ9Yf0AY8z4yX9z8mSvcB1+yo4iwtP3PI
+         +UPGXwlJ9KFgkfJgl1mPidzmSZ+EqslhtboeGIAzytHslnz1U5veTQWgO90RxjIwb6Qt
+         Biblyrhs3q/7BB/7n1J0SUarMzakngphj1w4VwkUIUKfC/y9hYZUeIW5vX5uFPkrEnx8
+         G3t8Zda87aPG8Ouxklq98woBtpCz05mGe2cfQIid2GdfXh4kIpDIyHORufIQ90/HiR9U
+         Lk/w==
+X-Forwarded-Encrypted: i=1; AL+hErG96RyYKzN0B+tSHEtN9h4cYmmynaLRqdA9h3l5+BRSRfCjA3M8Do8FkF6fnlyZh0UfWQo4z4UTAdUHxg==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+44CGb/irRO5Uq1qZgb7ZDD9s7zNf+GZYhWt84uV6zAW3Gwv+6
+	3etjFW3OeXsrSbJJqqqetmSUEiHGOcg5BbAv/QFyC4D6AmJONWqw5W0GUa3uRSwtrch55Qmr9ZO
+	bPpIy0krMtQ==
+X-Received: from dloo7-n2.prod.google.com ([2002:a05:7023:a47:20b0:1b6:2cad:1916])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cbd1:20b0:19a:20d3:a3d6
+ with SMTP id a92af1059eb24-1b6250e5d46mr5296742c88.1.1797291598915; Mon, 14
+ Dec 2026 15:39:58 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:39:28 -0800
 In-Reply-To: <20261214233929.2816999-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261214233929.2816999-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233929.2816999-10-irogers@google.com>
-Subject: [RFC PATCH v2 09/11] MAINTAINERS: Add tools/unwind/verify_unwind entry
+Message-ID: <20261214233929.2816999-11-irogers@google.com>
+Subject: [RFC PATCH v2 10/11] tools/unwind: Decode DWARF CFI in target
+ endianness in verify_unwind
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, dylanbhatch@google.com
@@ -85,9 +86,8 @@ Cc: linux-perf-users@vger.kernel.org, peterz@infradead.org,
 	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
 	linux-s390@vger.kernel.org, wnliu@google.com, Ian Rogers <irogers@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_153958_913364_1DDFCA93 
-X-CRM114-Status: UNSURE (   7.93  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261214_154000_638352_ADA42FC3 
+X-CRM114-Status: GOOD (  14.20  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,28 +109,118 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add tools/include/linux/unwind_dwarf_cfi.h and tools/unwind/ to the
-DWARF CFI STACK UNWINDING entry in MAINTAINERS.
+From: Jens Remus <jremus@linux.ibm.com>
 
+kernel/unwind/dwarf_cfi.c defines native-endian cfi_get_u16/u32/u64
+using __builtin_memcpy (guarded with #ifndef).  When tools/unwind
+compiles dwarf_cfi.c verbatim into verify_unwind, running on a host
+whose byte order differs from the target ELF under inspection (such as
+an s390 host verifying an x86_64, aarch64, or riscv64 ELF, or an x86_64
+host verifying an s390x ELF) causes dwarf_cfi.c to decode multi-byte
+fields in host byte order instead of target byte order.
+
+In tools/unwind, introduce host_set_target_endianness() and provide
+overriding cfi_get_u16/u32/u64 helpers that load the value with memcpy()
+and convert it from little- or big-endian, selected at run time.  Set
+the byte order per file from the ELF in verify_unwind.cpp.
+
+Signed-off-by: Jens Remus <jremus@linux.ibm.com>
+[irogers: moved the kernel/unwind/dwarf_cfi.c #ifndef guards into the
+ core interpreter series]
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- MAINTAINERS | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/unwind/dwarf_cfi_host.c  | 38 ++++++++++++++++++++++++++++++++++
+ tools/unwind/dwarf_cfi_host.h  |  8 +++++++
+ tools/unwind/verify_unwind.cpp |  1 +
+ 3 files changed, 47 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index efab106fe510..f3375a6beb4a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9495,7 +9495,9 @@ S:	Maintained
- F:	include/linux/unwind_dwarf_cfi.h
- F:	kernel/unwind/dwarf_cfi*.c
- F:	kernel/unwind/user_cfi.c
-+F:	tools/include/linux/unwind_dwarf_cfi.h
- F:	tools/testing/selftests/perf_events/unwind_user_cfi.c
-+F:	tools/unwind/
+diff --git a/tools/unwind/dwarf_cfi_host.c b/tools/unwind/dwarf_cfi_host.c
+index abcda641a14d..25e87e8e6310 100644
+--- a/tools/unwind/dwarf_cfi_host.c
++++ b/tools/unwind/dwarf_cfi_host.c
+@@ -6,6 +6,7 @@
+  * direct kmem noinstr path.
+  */
  
- DYNAMIC DEBUG
- M:	Jason Baron <jbaron@akamai.com>
++#include <endian.h>
+ #include <stdbool.h>
+ #include <stddef.h>
+ #include <stdint.h>
+@@ -16,6 +17,43 @@
+ 
+ static const struct host_vma_seg *g_segs;
+ static size_t g_nsegs;
++static bool g_target_le = true;
++
++void host_set_target_endianness(bool le)
++{
++	g_target_le = le;
++}
++
++/*
++ * The inspected ELF's byte order may differ from the host's, so override the
++ * native accessors of kernel/unwind/dwarf_cfi.c.
++ */
++static inline u16 cfi_get_u16(const u8 *p)
++{
++	u16 val;
++
++	memcpy(&val, p, sizeof(val));
++	return g_target_le ? le16toh(val) : be16toh(val);
++}
++#define cfi_get_u16 cfi_get_u16
++
++static inline u32 cfi_get_u32(const u8 *p)
++{
++	u32 val;
++
++	memcpy(&val, p, sizeof(val));
++	return g_target_le ? le32toh(val) : be32toh(val);
++}
++#define cfi_get_u32 cfi_get_u32
++
++static inline u64 cfi_get_u64(const u8 *p)
++{
++	u64 val;
++
++	memcpy(&val, p, sizeof(val));
++	return g_target_le ? le64toh(val) : be64toh(val);
++}
++#define cfi_get_u64 cfi_get_u64
+ 
+ void host_set_vma_segs(const struct host_vma_seg *segs, size_t nsegs)
+ {
+diff --git a/tools/unwind/dwarf_cfi_host.h b/tools/unwind/dwarf_cfi_host.h
+index 55676bc880b1..718be7093ab7 100644
+--- a/tools/unwind/dwarf_cfi_host.h
++++ b/tools/unwind/dwarf_cfi_host.h
+@@ -34,6 +34,14 @@ struct host_vma_seg {
+ 
+ void host_set_vma_segs(const struct host_vma_seg *segs, size_t nsegs);
+ 
++/**
++ * host_set_target_endianness() - Select the byte order used to decode CFI data
++ * @le: True when the inspected ELF is little-endian, false for big-endian.
++ *
++ * The ELF under inspection may differ in byte order from the host.
++ */
++void host_set_target_endianness(bool le);
++
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/tools/unwind/verify_unwind.cpp b/tools/unwind/verify_unwind.cpp
+index 5bdfe0e04b14..0cc8d364e5b7 100644
+--- a/tools/unwind/verify_unwind.cpp
++++ b/tools/unwind/verify_unwind.cpp
+@@ -600,6 +600,7 @@ static int verifyFile(const char *path, const VerifyOptions &opts)
+ 		errs() << "Unsupported architecture in " << path << "\n";
+ 		return 1;
+ 	}
++	host_set_target_endianness(Obj.isLittleEndian());
+ 
+ 	StringRef eh_bytes, eh_hdr_bytes, orc_bytes, orc_ip_bytes;
+ 	uint64_t eh_vma = 0, eh_hdr_vma = 0, orc_ip_vma = 0;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
