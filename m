@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92201606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A069606A330
 	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 11:43:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Hg4VdGUQ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kNuk07Ms
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HgBwnw+M;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FG+ooRo6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SHz5DVqOp9g0bggyC+6AmGDQDWcw64Sa5rEiNcA9oJ0=; b=Hg4VdGUQ1m8qJSwnp7VkGpGi9K
-	N2DSelIPaKOfwIvfJHVfXUT8G7QrUY/hCyFrQnynmc5P/X2a3zBbtIY+qHG5U5cVn5/XusxT/G9iF
-	dEqow2foXdFV/frblnrJkvFTg071xlENI6lff5NDN9i8B48H9hRYbdJZxEtTdZqKHbAf8waV9czV3
-	bGIfSSY5n56XsNk/w5JxDyUERWqSHAl2cCX7NqdoS3ACaMSn7LsflLlUGJGALoX8E8WWZxEf55P7Y
-	CxgHTlRuvZ+5jkNMmNTEw5XYLzzzZnkmiL+HraYx14QC1+dewMG0OXN7YH4ppBZ6T46kCbxsaU4zd
-	CmAW5YNg==;
+	bh=w+fQAOTV17430VxwhWzkMfb0lzBpFCMQ2zXQY92QwRY=; b=HgBwnw+Mq2SIQ5y0w+QnXpDUc2
+	7T00Nzr+qc4mqtCmFI/yoTej1JfsVSTAFs7pKGslUBHW5eyBJVO7E9UG2chjUZUwEK+LbCMvwArX6
+	6N1eF/4NHOFKO5mGDJyzqtrsFZMqRQX6pEu+j83IwPGScM9XsU1Ec5PserLI54Mi7k4D5yc+9atmO
+	ruXURXlHXtr7kBHHG2EPP/AY96Pnqf3C8l6uBdObinN62THVWKYayJK09VA0jMJrhAVmTmyTsEAu0
+	D7IK/BEv51Qvquiq/9p+sIgwS4QEfk37TrgkBxHlqnUYS5RjyTleBOvWEnUc4RcgMiFFjNQLxain7
+	pkKhh3oQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4Sl-00000007OZy-2XnJ;
+	id 1xd4Sl-00000007OZg-1m7g;
 	Mon, 14 Dec 2026 11:43:27 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4Si-00000007OXw-2iAJ
+	id 1xd4Si-00000007OXY-1Foz
 	for linux-riscv@lists.infradead.org;
 	Mon, 14 Dec 2026 11:43:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 573794002D;
+	by sea.source.kernel.org (Postfix) with ESMTP id 06C0041E5D;
 	Mon, 14 Dec 2026 11:43:24 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797248604;
-	b=t8NvhBx1UTeO40nPfYR871d6Y/ceLqE9RvqXK4JsIMOWf3j1LZWNpAPWGlAp1l7KPPlb
-	 I6sLpnE2e6tRqV+xGQLjat4fkEnrPLADH69bGYQiP8pnipR304wfbgjgnOvwpQE/1Qdnn
-	 oWPnZCrpwAZ/0m2Niowg4HjU9OiJ4mnBeqrQ+Sa2b9pdFPE6Ds7XQwKuysY7dv0qm6Npp
-	 CKdYlyyijW5MF3Pj2m5ZhS4GJb3iWj0qhOx0Ew0M7GLTJQ1DUmaTlfU9V/etxEKRm87vl
-	 GIWXxptbGPFfpplLFuJCuGaDbMCSqOokUFM0fUWXi2zICQ55+Dm7Ndbv4UqvwjX8prg==
+	t=1797248603;
+	b=ymQtbIbMDTmyxQCntHaCbb+cqDFjsIjB+9jsWe7FRlxeBwTi1wVhbeW+sW3yquto07kC
+	 mKv94qpHmPPG9QKyouDLC+NuW40HZKoNS2a7WTHW2S7TdmQxXzn9Npar1FovGogwVmxHh
+	 r9NTLJWimNEhkHfhyMOIGhshpKcKqnrgPrmcYC46yTenh2O+aJ6iiYqqlWfz9w+qDltGI
+	 NZojRjFgOIwHJ4LTKMr1LVJGCifcL8sAtwYwIEB3VFvSpbpak0r1YHuYxK27HoeIkHFua
+	 7xre/X90mA6GcOqG1mo6+TQ6gPGG1N2dFbpLMVbkmkZn1yJWYjlUwiejM8ODJ26IiDA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797248604;
+	c=relaxed/relaxed; t=1797248603;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Rmfx7QYlhFdbxH6abqp7/AYToCj2a0IViMkw7PBXQf8=;
-	b=LXs355je4vChh7DtLY1vIrwi/KpPh1mm/a74SF+fJ9eXE5Nstl69B7DpvNgZRs1sv41S
-	 qIIjhhOORw3HtIyj6j76R0mELL4V/BEf5xOgtYCzcP8jTJjRafhiqJuIXc8VsAN9zA15l
-	 pkuoGyvCHhdkOea3pIGnqIqbamw3Fej388+w2dj/bZxkF2N1+g4bN71KfLJNNMmbtp0OM
-	 y7ER0Q9U9C2oezyyOvzpPjkAIO34FxAJFkjKzmhZ4XdUHNAcZ4PcvG91HNqBNT7Dem/iB
-	 MiODXr18GuQzNokuSWvlojVtjcO/Ts50Ud5GcIWAxLbd+T+ZzPV5INKNKotWFyUuWuQ==
+	bh=1BCtPhp0eKEsThrXbSBqVJwkEdz5Nw4WfpgBHSzp1zs=;
+	b=vmBfQ2hf4VClVeZqJcEJEoK/VcY6l5rCLk7nt6o9UGUfIlzLfjjX5bxHWtKgpn7ppn7x
+	 3cIRUK2IP5kJKRrnF0S8KkMVdoCMdbVYY09xytPl/pY8jHTu7skrwkv4rWLbCGWv/bRiv
+	 okLzHhER+XHK5dreswCBevdbOen8I3NuyNFNARzgDeOwcJs6/qMuqV6qWrO2iMPREhias
+	 HBA7Z8WdYHyy5eqtoJS9wt8Gmr2cgcD5UZEGX05XvibLbt8SKXnzEN0t35TV22tlfWXoL
+	 TucYrSURuidgfbxON1tHKofZ6T+1kkEcPThtZHYP3aO/8eWl8Az6ChXaqR9Fg6MvLeQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D5DCB1F0156E;
-	Mon, 14 Dec 2026 11:43:22 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E1CB01F00936;
+	Mon, 14 Dec 2026 11:43:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248604;
-	bh=Rmfx7QYlhFdbxH6abqp7/AYToCj2a0IViMkw7PBXQf8=;
+	s=k20260515; t=1797248603;
+	bh=1BCtPhp0eKEsThrXbSBqVJwkEdz5Nw4WfpgBHSzp1zs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kNuk07MswL6Jj5tC7QIHVNedTbNDk8/apDkAkB4pVj1hGKo45VKpj/ZokTxDnabeo
-	 mg7pbIa2P9w0fPdA6V5z4uzGSkB8YRHU/ypiPRpUTZMjUuVWTP/IVvlhejEf5ECoAr
-	 dPb8mJ9L3fVWtbJ4k+BsNzHmcRbhC9rXdl1nhehupQWRDNIJA9Wo1fOXjOfoJb9Mds
-	 +CM+QEzgyV7G4mhQmW52iI5N7KyD8OhMTtkhhI4Uc0Jwl+Qz4RTMLXaAk5w8hVuxZ1
-	 cbFR3LmvBMkoAOtJxYkZrIIhiZRTCXF5j5fgUj5KIpCft9W/GsbQO0x11h6rHuP3kJ
-	 Kb2aJEVMA1XqA==
+	b=FG+ooRo6uqGwE8Khi2mVK5R4jkusqDpeeE5FG392qsQry0j366hf3GJngNR9mrsPs
+	 ruMQCZr46uwzO4wCqwXjui9qliftSqq8/zX2xBzcw3qeIbgzXch9B+6WavTJT2UPg2
+	 eUezCiy/WTytgBcC6NjpkukVSlo4yTJ5TkiNL+NCCAFEFc+P426haifqx63fW2cmHl
+	 c0QBkRlntfPOYbb8wdTz+osxDJpXVu9wEorOeV38nS05ES4pFULiHqUps397g6CBSO
+	 qPqcasxGYkv2KrTwW5Fu7RkX0kYo/qq0I4Hjp7coKtCSUXsBmMQio6p+aE82QmnoWn
+	 39Ox0MqTPgGEA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 513DD53B54;
-	Mon, 14 Dec 2026 11:43:22 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6E9D853B44;
+	Mon, 14 Dec 2026 11:43:21 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 19:43:14 +0800
-Subject: [PATCH v5 06/12] dt-bindings: serial: snps-dw-apb-uart: add Zhihe
- A210 UART
+Date: Mon, 14 Dec 2026 19:43:10 +0800
+Subject: [PATCH v5 02/12] mailbox: th1520: allow building on Zhihe A210
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261214-a210-scmi-v5-6-11697f355c38@iscas.ac.cn>
+Message-Id: <20261214-a210-scmi-v5-2-11697f355c38@iscas.ac.cn>
 References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 In-Reply-To: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -101,13 +100,13 @@ To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
 Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, Paul Walmsley <paul.walmsley@sifive.com>, 
  linux-serial@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
- Han Gao <gaohan@iscas.ac.cn>, Conor Dooley <conor.dooley@microchip.com>
+ Han Gao <gaohan@iscas.ac.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248598; l=1465;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248597; l=1421;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=QLjwbL73GqPkQVnItJ73UGwGElc2NGvSKMH+o+6GPQk=;
- b=H6ELeGwkiHJsTsUsgL1tX6lKdkTSdkgkXab/yqEdRvE00wuE4ZcBIU4+vikSZDFEZ13+Y2Uy3
- VuDUQKdAzdQCPFXRE8n/pLY02nM7nNb+PQPXxa2yYB4/iMN+kRGonCm
+ bh=qfk8MQIbYYV9qHyr3Rxc9ys1kSjkSMmsHPCP0NdJr8k=;
+ b=hnTi7bBDFpEbas0jhOpKR7gPiZIPCw4+H1NXdqoUmjcOCLm6LNSVG05jANVuC1WeiwGHztZQn
+ m6WRGZeM5kXChtU0SXalIkmtYRJLhz1RX+YgcZ4ceWKFiW5xE5ysUPW
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -135,47 +134,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Han Gao <gaohan@iscas.ac.cn>
 
-The Zhihe A210 UARTs have separate APB and serial clock domain resets.
-Add an SoC-specific compatible that, like the StarFive JH7110 one,
-allows both resets.
+The Zhihe A210 application processors use the TH1520 mailbox driver.
+The driver depends on ARCH_THEAD, which A210 kernels do not need.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Allow the driver on ARCH_ZHIHE.
+
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/mailbox/Kconfig | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-index e2ca126d58ba..a46a87e100bf 100644
---- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-@@ -29,7 +29,9 @@ allOf:
-       properties:
-         compatible:
-           contains:
--            const: starfive,jh7110-uart
-+            enum:
-+              - starfive,jh7110-uart
-+              - zhihe,a210-uart
-     then:
-       properties:
-         resets:
-@@ -43,6 +45,7 @@ allOf:
-               enum:
-                 - starfive,jh7110-uart
-                 - syna,sl2610-uart
-+                - zhihe,a210-uart
-     then:
-       properties:
-         resets:
-@@ -92,6 +95,7 @@ properties:
-               - syna,sl2610-uart
-               - ti,tda54-uart
-               - ultrarisc,dp1000-uart
-+              - zhihe,a210-uart
-           - const: snps,dw-apb-uart
-       - const: snps,dw-apb-uart
+diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
+index ab869769e278..68d93ae26d4a 100644
+--- a/drivers/mailbox/Kconfig
++++ b/drivers/mailbox/Kconfig
+@@ -360,13 +360,13 @@ config QCOM_IPCC
  
+ config THEAD_TH1520_MBOX
+ 	tristate "T-head TH1520 Mailbox"
+-	depends on ARCH_THEAD || COMPILE_TEST
++	depends on ARCH_THEAD || ARCH_ZHIHE || COMPILE_TEST
+ 	help
+-	  Mailbox driver implementation for the Thead TH-1520 platform. Enables
+-	  two cores within the SoC to communicate and coordinate by passing
+-	  messages. Could be used to communicate between E910 core, on which the
+-	  kernel is running, and E902 core used for power management among other
+-	  things.
++	  Mailbox driver implementation for the Thead TH-1520 and Zhihe A210
++	  platforms. Enables two cores within the SoC to communicate and
++	  coordinate by passing messages. Could be used to communicate between
++	  the application processors, on which the kernel is running, and E902
++	  core used for power management among other things.
+ 
+ config CIX_MBOX
+         tristate "CIX Mailbox"
 
 -- 
 2.55.0
