@@ -2,59 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BB0606A32C
-	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 18:39:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9091A606A31F
+	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 18:39:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kaZexxpu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bug08enB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O+bQ5RD3;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXTMXEwJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=P7QtikGtHH8bPAzT2mbPJeLCRfVw4lmm8RiD4u7OMos=; b=kaZexxpuTYfot6EV91mPKdgZqD
-	mpMr2lbVVeXROxxWw/x9lKloSqnGAMRIax2k2xguUqyc+EG2GOlypgqN2SJ5FYHku5NMyo9b7Sqy+
-	g1Fel8vUvSljvlcg7hL2KxBcAcjDXmbLr+5Cw5+g+zevjbiTF59CRpUKEYL0l1z4sRWvE5qCc1Ulf
-	P6QmVNWWTYdqxhJwTwNFrdgxu1mkdZnuisNJRf0WryY31IsqIBsayV96zhG+zhDowg22kw0NfI0K2
-	mw5gIy5NQoMPpzhho5V9OJUXQbCPSaxaUBbMN1JnJXUpSCOxqAgYlUkDaaRCUJ9gIG4d4A4+SNEeq
-	MlAcwtUg==;
+	bh=Ta9+ONNKOW/MEnTAGhmm69GhKBM1lj6IpZqVKUY75Zg=; b=O+bQ5RD37S5XVdCIB8Cy+hUXe5
+	hV3J/zvnXWLUUiN9DQUyfQ/cYwx7GJSTPuZlBOyBOYxxbfXZTNPrCTTEiEBrF0rYL2l8hgSAow/9K
+	5Elj4IPiABtrQ1ffZT5uv6A3WVL49XL7P0u/ARR5DEGRVoiO+VcnQjZ/2/+uTyDm5BKQDrATgSkzm
+	iMDgsiRwFHP6ATFGzxb2XWZYJrMFcRRZc2gXGUlDeTlKvTSTlmOAkED1xTh+YdeOs9yhXv6S7rWN6
+	vn25vbSio+RG6ijprA+1MXkR4qYYq8Ok3c1wNGDYMobDHyZcgq9y60nqx8cvnTDWlAnFl2LTZQs50
+	0bVPiBjg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAws-00000008b7z-2kp6;
-	Mon, 14 Dec 2026 18:38:58 +0000
+	id 1xdAwy-00000008bBO-3ZTQ;
+	Mon, 14 Dec 2026 18:39:04 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAwr-00000008b7H-1gYZ;
-	Mon, 14 Dec 2026 18:38:57 +0000
+	id 1xdAwv-00000008b8t-2m78;
+	Mon, 14 Dec 2026 18:39:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id ADBE760E15;
+	by tor.source.kernel.org (Postfix) with ESMTP id 1D71E60E15;
+	Mon, 14 Dec 2026 18:39:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA42E1F00936;
 	Mon, 14 Dec 2026 18:38:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821B01F00936;
-	Mon, 14 Dec 2026 18:38:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273536;
-	bh=U6T5d5WegADc8pcoV1EsM3531d0yE/TN1HWIiy1hX4g=;
-	h=From:Subject:Date:To:Cc;
-	b=Bug08enBIDnNfS/7NUFZ+gIBLKJ0d0RgM7x9vU6RGUEIjf1zW2sYBu1n0oFXVle0F
-	 qI1D8EvkEokalJhVaQmeOSZB6ma5EBs4nhbqNIg2ZaADv9cNtOy0fRQuHYw3gqf0zj
-	 Yg/fohlDeFAUgQzd6CisCRkCliWald7Q6j54STe5/9N32pll1Kzr51z995zMRojF8J
-	 uRGALzcYDaFPNimNw8ogdSttqBWxrqSo4+DeBYZRvJs6D/Ak0u6S3NjBWhul7dXls0
-	 Zs5G6a60PVah6V7JMLSB99bIiHhVq8TqMHPasb+v19p3ThvBQ/9AP3RqOTV6DTDq69
-	 QS0PvrdH+GsiQ==
+	s=k20260515; t=1797273540;
+	bh=RcvWDp6+HufGXNIyRDEOectjQXhO7+DIZM43I7S/lUs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=dXTMXEwJbdf9vUpek+5RGiZdu9szEvxqejWT+YrfrPzkpVY0gKxuSpGhxPD07sOAx
+	 Fa8DdyOG6wj+O5lE7DMfzx2S9uMyA92R2lyGMqxkRx9d2/8zfL+EUYoThCiteUgRDk
+	 9bpqTAc5TTJR0u7ZkGNn7OBbPOSzV7lTIQ+4o9GMwEb+902Vvo5D2KizByuqwa0G+o
+	 fvyNBSIjBCH4V2YfB67priiVU9VDvUCbp3osDSLwtPBClkzlPtudIh7EG0WlHlIGbP
+	 XaR9xqkgp5b0zBH0ycX0KdYz3pomgXKBBDOBE0uGjoLUjLFupkJawlb7fN6qbiAnqu
+	 xz8ftlRX9hBQQ==
 From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
- locks
-Date: Mon, 14 Dec 2026 19:38:13 +0100
-Message-Id: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+Date: Mon, 14 Dec 2026 19:38:14 +0100
+Subject: [PATCH RFC 01/10] uaccess: add might_fault() to
+ user_access_begin()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y3MwQrCMBAE0F8pe3ZDE0XBq+AH9Coeks3WxpakJ
- K0Kpf9uoj3OMPMWSBwdJzhXC0R+ueSCz0HuKqBO+wejszmDqtVRKnnAd4g9DoF6yyP60Op5mHB
- vTopMTVYqA/k6Rm7d58feoLle4P4v02yeTFMBy8zoxGii9tSVqtBio8VGi7KBdf0CBHb42KkAA
- AA=
-X-Change-ID: 20261214-work-lockdep-nofault-3b72cb0cd12b
+Message-Id: <20261214-work-lockdep-nofault-v1-1-0c9180dc78a5@kernel.org>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
  linux-fsdevel@vger.kernel.org
 Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, 
@@ -66,20 +63,20 @@ Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>,
  bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5552; i=brauner@kernel.org;
- h=from:subject:message-id; bh=lISwbvhQm8vVw0E+vDFLSSehofV9MYEV6X/S0yJgIcg=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDeoXROGg2fW7e1OUojRVP/6A9L2jzbVDHX5o
- nP2tc8LD7uJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3qAAKCRCOsFbVPuyx
- LUVoEACTCzMuU+TSs5Vmnj0eOxaRZRUTX9m0NEznDJwV8r/89Qheqtbx4EKxhEvRpjl53L59DIN
- MDQgDOSHRiN2x3ZfJrkrhNt3SGPOm6559EH7nenGbj0F5RqqEzrDWJXCvacWywE9eNeV/vFECcz
- Z96zySDgB8gU1+RhSO/IhHD2Yj/N8qLkr6AktHJsw++TQy1zv3vAU+g5CPKKdUcR9VOJuUUPOBf
- Nvi30ckF+an7Q4s7tk/fzBHqMq7CeSCCd7btoQaD/ZYPc7jTetcof2w67sDpL6IP16+JkftGMmF
- fTpO6fz94QUYbHWv6akFu1AI8sY4TQpq6Fkes0oRFWzQQ1fTsAhvEP9RmE52+n/+iiPm3XoPVa0
- s/KSVYLwquUaPgG1zR7F6jd7u/AQj2EZxv76wo0EZZxMPEXs1lAVVHyX95xHabVG4sAXgwfwQbS
- GQSTYfOUqX9bgnWaisQCKgLuebO+vt4CeDi6h0CRSUmf3zO6WtxapO3z02rCKn+DKHyPeDZfJIZ
- 5jDio+0oMC9KhtsFNZwvMllImtxVRRl5x+GRxwpH9Vo4GJu5wCnEuX11WoVKEKwynp3El9BqSk4
- ytFm/SWVIR0lRUH/Hist1tr2iNGeIki+PdGClKfgoKC7dEZK60XmAT+rouaiOSTbj2Ish6bptOX
- 280eAvbRqJYRY9w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1744; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=3HbNuylaozcjz+WwRxuy4l68jzrMFVBvSrjkJtpqYzE=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDeqpkeN6LLHJ7qnNfSH0XLc4A2hhfFYwGl5L
+ +xetzcbQiiJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3qgAKCRCOsFbVPuyx
+ LRycEACc3I74fCR5uf/hGlyZ0cH7T31mmA1PN6lpAwBzqnTGZSkxIP3mCiJZkSZugz2mcGkpaU+
+ Ne52okWrsM/p+8W2wya7G/K8lBms8ut8LeSOvqZPZsT6+xjZOu2ICxUQ9LOzDAOopEIa3OuwcWm
+ mBfkyWTpNLE3NrRkSHmlAdwwRsXmB1d6gtxiuruJxfhCZ7lpX5UsnI2JZAmHpWTOCz0imh+aoWa
+ i43GcDc66fA/rH9uKKZvBQ5IXLwPAwtBNBaPOKHDkI6adzrFC6o0enFy4gyohAK9PO2Dd+Awf0F
+ UrVT73wgwbN8sGdBW6uZhgX4prBa2p2vGe7q0/dZ6VU5TeJtxwMNjgE3epaTYGgDQyhnKWEu4ys
+ bjB+txlDb3Ho5kTzMJ/NIy4gxc4GD2b6MqiICqRWwgtf/Q4ebiVm5GgsB9B6HFR7/WALSpWJ5Zq
+ vpa3QDKSJpEkwBmGDlGR6wKmXdzFP+c1i7sx6c6sc66mZqWKZkgg+EirELn0wlfkztD7K2bOk1e
+ DqQY8Tp7MOpdHLT9b6tI1ha0te4MRe6CpEUMU45xeIx+WdErYnJlgyrdW0/9ECrFRf72otY+l4i
+ YUbIKBpShtUIV1MA4A3WGHGWa8mrBnYJ2ZesKVkx651a+CIwBu19TUf+IS1Nnbs1GFOUld4PUsF
+ yVgjm9yJQxCXjSA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -101,128 +98,50 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hey,
+get_user(), put_user() and copy_{to,from}_user() call might_fault(). So
+lockdep knows that the locks the caller holds might be held across a
+page fault. The unsafe accessors don't. A user access that is opened
+with user_access_begin() and done with unsafe_get_user() and friends is
+invisible to lockdep unless it really faults and the fault has to sleep
+on mmap_lock.
 
-I'm not attached to how we solve this. This was the most obvious
-approach to me but I'm not a lockdep expert. So guidance welcome.
+filldir() does that so getdents() isn't covered. Neither are poll(),
+the signal frame setup, rseq and everything else that uses the scoped
+user access helpers.
 
-A page fault on user memory can take arbitrary amounts of time. If the
-memory is backed by a FUSE filesystem or registered with userfaultfd the
-fault only returns when userspace wants it to. A dead NFS server does
-the same. A lock that's held across such a fault is held just as long
-and everyone who needs it is blocked.
-
-We've fixed the same bug over and over by moving the copy outside of
-the lock:
-
-- commit 5820f140edef ("userns: move user access out of the mutex")
-- commit 0da74120c534 ("selinux: move user accesses in selinuxfs out of
-  locked regions")
-- commit a3fdd924d88c ("net/smc: fix sleep-inside-lock in
-  __smc_setsockopt() causing local DoS")
-
-The list really goes on. vfs-7.5.procfs and the recent getdents series
-deal with the same bug class.
-
-Currently we have to go and remember which locks must never be held
-across a page fault and nothing notices when we don't. So let's teach
-lockdep about it.
-
-I want to mark a bunch of locks that way that simply should never ever
-be taken across page faults. And we have seen that bug over and over.
-I want to add infrastructure to start enforcing this. For the VFS it is
-especially crucial but there's other kernel consumers as well.
-
-might_fault() already takes mmap_lock for lockdep and the wait types
-make sure that a mutex isn't taken under a spinlock. So add a wait type
-for page faults above LD_WAIT_SLEEP. Taking mmap_lock needs it and
-sleeping locks still allow it while they're held. A lock that's marked
-with lockdep_set_nofault() doesn't:
-
-	mutex_init(&foo->lock);
-	lockdep_set_nofault(&foo->lock);
-
-Other sleeping locks can still be taken while it's held. But if
-mmap_lock is taken or might_fault() is called lockdep reports an
-invalid wait context:
-
-	[ BUG: Invalid wait context ]
-	foo/123 is trying to lock:
-	(&mm->mmap_lock){++++}-{5:5}, at: __might_fault+0x3f/0x90
-	locks held by foo/123: 1
-	 #0: (&foo->lock){+.+.}-{4:4}, at: foo_write+0x42/0x100
-
-Lockdep doesn't see all page faults though:
-
-(1) The unsafe user access helpers don't call might_fault() on x86,
-    arm64 and riscv. So user accesses between user_access_begin() and
-    user_access_end() are invisible to lockdep. powerpc already does
-    this. Do the same everywhere else.
-
-(2) A page fault in kernel mode takes mmap_lock with
-    mmap_read_trylock() and lockdep skips its checks for that. So call
-    might_lock_read() first.
-
-Both are compiled out unless PROVE_LOCKING or DEBUG_ATOMIC_SLEEP is
-set.
-
-This also marks namespace_sem. It's a single lock for the whole system.
-Every mount operation takes it and so does anything that walks the
-mount tree: mount(), umount(), move_mount(), pivot_root(),
-unshare(CLONE_NEWNS), statmount(), listmount() and /proc/<pid>/mount*.
-A page fault while it's held would block all of them. statmount() and
-listmount() copy to userspace after they dropped it (cf. commit
-cb54ef4f050e ("fs: don't copy to userspace under namespace semaphore"))
-and seq_read_iter() copies after ->stop(). So let lockdep enforce that.
-
-I'd like to mark exec_update_lock next. We really shouldn't take any
-page fault while holding it. exec takes it for writing while it
-switches the mm and the credentials. Most of /proc/<pid>/,
-perf_event_open(), kcmp(), pidfd_getfd(), process_vm_readv() and
-friends take it for reading. A page fault while it's held stalls exec
-of that process and, once exec waits for it, everyone who looks at the
-process. It was added in the first place because cred_guard_mutex was
-held over waits for userspace, page faults included (cf. commit
-eea9673250db ("exec: Add exec_update_mutex to replace
-cred_guard_mutex")).
+powerpc has had might_fault() in its user_access_begin() since
+commit 7d506ca97b66 ("powerpc/uaccess: Avoid might_fault() when user
+access is enabled"). Do the same for the generic fallback. The
+architectures that have their own user_access_begin() follow.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Christian Brauner (10):
-      uaccess: add might_fault() to user_access_begin()
-      x86/uaccess: add might_fault() to user_access_begin()
-      arm64: uaccess: add might_fault() to user_access_begin()
-      riscv/uaccess: add might_fault() to user_access_begin()
-      mm: tell lockdep about page faults in kernel mode
-      lockdep: add a wait type for page faults
-      lockdep: add lockdep_set_nofault()
-      mm: give mmap_lock the page fault wait type
-      lockdep/selftests: test the page fault wait type
-      namespace: don't allow page faults under namespace_sem
+ include/linux/uaccess.h | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
- arch/arm64/include/asm/uaccess.h  |   1 +
- arch/riscv/include/asm/uaccess.h  |   1 +
- arch/x86/include/asm/uaccess.h    |   1 +
- arch/x86/include/asm/uaccess_64.h |   1 +
- fs/namespace.c                    |   2 +
- include/linux/lockdep.h           |  33 ++++++++
- include/linux/lockdep_types.h     |   1 +
- include/linux/mutex.h             |   3 +-
- include/linux/rtmutex.h           |   3 +-
- include/linux/rwsem.h             |   3 +-
- include/linux/uaccess.h           |   9 ++-
- include/linux/ww_mutex.h          |   5 +-
- kernel/fork.c                     |   2 +
- kernel/locking/lockdep.c          |  32 ++++++++
- kernel/locking/mutex.c            |   3 +-
- kernel/locking/rtmutex_api.c      |   6 +-
- kernel/locking/rwsem.c            |   6 +-
- lib/locking-selftest.c            | 162 ++++++++++++++++++++++++++++++++++++++
- mm/mmap_lock.c                    |   4 +
- 19 files changed, 267 insertions(+), 11 deletions(-)
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261214-work-lockdep-nofault-3b72cb0cd12b
+diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
+index 67cdb0a4f583..35bee9c92581 100644
+--- a/include/linux/uaccess.h
++++ b/include/linux/uaccess.h
+@@ -685,7 +685,14 @@ do {							\
+ #endif /* arch_unsafe_get_user */
+ 
+ #else /* user_access_begin */
+-#define user_access_begin(ptr,len) access_ok(ptr, len)
++static __must_check __always_inline bool user_access_begin(const void __user *ptr, size_t len)
++{
++	if (unlikely(!access_ok(ptr, len)))
++		return false;
++	might_fault();
++	return true;
++}
++#define user_access_begin user_access_begin
+ #define user_access_end() do { } while (0)
+ #define unsafe_op_wrap(op, err) do { if (unlikely(op)) goto err; } while (0)
+ #define unsafe_get_user(x,p,e) unsafe_op_wrap(__get_user(x,p),e)
+
+-- 
+2.53.0
 
 
 _______________________________________________
