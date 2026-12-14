@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BB32606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FAC60A6F61
 	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 18:30:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ahQwiJ21;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDhrq+v5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yaGsYFYV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aLp6GRgd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=zoJOhLx148LsdxlDDHZRAPsKPLJ5XZ/91Ai61TJ1Ga8=; b=ahQwiJ21e+1OrLk85covYUVxtl
-	WLJ0VuOZyTIIAiQwrVca+blQNz93x+Kkf+p82Nbpz/D/sJA55354nF9gpIxk0RnEBP8vju9alX78N
-	52zwNFn92J4QjOT3ae15fS0A8P4qYLAxnLG7VighhdZ0iNLXSzx1QeLiG3Z6xpK3TdJ5g6/TKn3wG
-	rIUQWNKyj4aeN1yQeP8dgctVcACid7s6mR45xaeU672zh8YR4UuZpFI+M+Flp6sCrjlfu2IRCPGxG
-	8WQcL3H9acF0DTjSOkhq7MWeuFEiuDnUJ1cxAzHU1Ov7QFJiXp36UznPLZm45YV1/YetSgODq/EmN
-	ayY+xtNA==;
+	bh=kD8alzSY3YLiRaYCpWshv0nF6ao4cmBJQXSyQK5Pyw8=; b=yaGsYFYVr1U/Q7WU+6nSvimbpn
+	yVoczoAqzt3tR0lExLRhfPeRhForgTgJwx/9parpkuoAJScDUsq5KrQZ0ks2cR0yeiVf73K193dEB
+	hhIljBLYvAiyiNb2Ii9OZPQE+DXUtxOtfaLsig7JlZZ3ce4Z4ji9Zpjk3JK4DS1EOiNLJpMCV7g+l
+	my9zc2MCTym49WSISiUcFgm/icdYnwePyIb6pv61pvFErt1vZNOH3lV7Ws2kbdjnsazExflayb6AF
+	bMtBsY2fiWgD/JEUY/I9QdSu6YWi6kyA9RQJ0SloiieThdtQ+Nke+1yX6S7dyZ95bYfFY7fCvf5qq
+	RrO0JZ+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAod-00000008XMT-0Mlg;
-	Mon, 14 Dec 2026 18:30:27 +0000
-Received: from mail-oa1-x45.google.com ([2001:4860:4864:20::45])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAob-00000008XJM-02VZ
-	for linux-riscv@lists.infradead.org;
+	id 1xdAoc-00000008XMP-4108;
 	Mon, 14 Dec 2026 18:30:26 +0000
-Received: by mail-oa1-x45.google.com with SMTP id 586e51a60fabf-4aaa152fbecso3742618fac.2
-        for <linux-riscv@lists.infradead.org>; Mon, 14 Dec 2026 10:30:23 -0800 (PST)
+Received: from mail-ot1-x346.google.com ([2607:f8b0:4864:20::346])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdAoZ-00000008XIP-1KWK
+	for linux-riscv@lists.infradead.org;
+	Mon, 14 Dec 2026 18:30:25 +0000
+Received: by mail-ot1-x346.google.com with SMTP id 46e09a7af769-847e2926d94so5722774a34.0
+        for <linux-riscv@lists.infradead.org>; Mon, 14 Dec 2026 10:30:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797273023; x=1797877823; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797273021; x=1797877821; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uG+knrrdYp6vc51gJDb22Wp3YDg5IIPq1nz6hrYt8R8=;
-        b=LDhrq+v5D6I2XxPoua1OFci/a5Q9oLem4VVete2754eurvFryB6ewmS72xU9zCuL8k
-         jaLhnWL97JK8DarRPL8ZcfeQ9NdSlDhHXZcUCPcS8n7EQmQn4sCZQzAHecUuaAN1H+Zp
-         0cOtOtD7LgCSBWybE+ulkCy4zVOQuE9yoBdjsZSrWiKSVASvjUi0g6ObD9KjjABe5p6U
-         bAtJNxJXeIBy2qlIQHD19ralwiLsIXIe7wkMWWuwc9TeYmWI5rGuqJjHYzwWR4ChkG6a
-         JQ4cR0yNbnHBz/ejtKrUey48k6GcZlObr0Of59dtoR5VAkhBiih8Vf1pIZhRHHg1QDLJ
-         MdIQ==
+        bh=ojSvtrbhfvdBbU7kCvemjwubH1w++r7GQrxAXYnLwMI=;
+        b=aLp6GRgdvAETZGGkDQVeI3fW2RdERGS4l4FNHEuFJw2mj8gmlQQQbth+v4JeNgWQOq
+         EutV1qrOOEe28OCv8ImkvPF3w59G2zlb+tT2eY4ucOpy9fYWsQdw8+F4Ib+qe4OaOJLP
+         1q2uGiALPbUfyluZzmbsH3HW9CAplwhBVEqHTU2gvU5JhSMMVZwjf+jixQJzP2M/cPbF
+         aFEjoKa8aYpNo3Bl0chxMalnn7UzrgzRldLrJhmzbRY3grARowWU39OT8ua45G9OD/yO
+         Efu9fbXswXffxPf1dAerlM0LyMQMvqfREG0GlsTqYLsNAZ+XeSQ8TuXPjKwV1Z3GJg/Y
+         Wzxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273023; x=1797877823;
+        d=1e100.net; s=20260707; t=1797273021; x=1797877821;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uG+knrrdYp6vc51gJDb22Wp3YDg5IIPq1nz6hrYt8R8=;
-        b=CSfNsqFAbAXZNlWersLVOWAhCNUaXmGgqySoMH8209CxKNVYwgGB3h6nTEyRFykv0f
-         gsuuNKs5qjFbNZfprZGwBZ9gPbVnXTKHhSnrCiILkIPmu67QdE1R3IlnRpf2inn+SOAc
-         0m0QhxqIciRHLCQtG7epzki3oAz1koKK//ES3MyVP7deX2VFbX4GDp0IZwUgv/zQBZA4
-         uRDDK8gA2FMMVNyB0IMZNOVZGD79aMF49MXK6GMFlEJ5bX7tVHyrTaMCD+i61zQ9yH9f
-         CgRv9FVHqnxX0LCSxIqIuMjKmtWG53IjvyU4IP/fCWzAS10OMXlk8NwKYZVk58SjNGFo
-         xSWw==
-X-Forwarded-Encrypted: i=1; AL+hErGhStoKYx7WIAIGUCqVCvKSiwToN8bR+o3+a1Ad3Zr8LvNWbRiIxiB2lc8Ie3ncFTH6RBMmcN32ifRbMA==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/+EP+da+Xwhj2raBqR4pXg6GYy9gjRKSO4iiEjjEo83CFwkCxp
-	ouWQRXWisbSG99ieOfIAvdpezgPji9VOL7hwranzPHJUfVYegnMZa8gt2i//GadpzjZYndey/9C
-	xhNF8d9g0ys30oA==
-X-Received: from ilbdw17-n2.prod.google.com ([2002:a05:6e02:4111:20b0:54e:a7dd:848b])
+        bh=ojSvtrbhfvdBbU7kCvemjwubH1w++r7GQrxAXYnLwMI=;
+        b=rZjp0/2788CUK8edrl1MdsmhJ/Gw+eKbdA6+KgP20Ns7yHHAk0K6OO2pB0ux0T+KKQ
+         DO6NZP5tI1i9FK1pUn+WWSWlICk05RTtaK8qyagb+eNL/VsN+4IfGSebJXwzwkaHq3pg
+         aFb9Jwx7zqpiVhNqbH4FUPdAVbphwxqo/CJEMjz3Y8zPHOlLX5BKIcLQcL5lKNuQEgqu
+         tJIe3748+iWoIJm1KElY+PsfQEhUpOEiXQoBnP1LadM5878VED1dmsw5whKyuUrf/s5A
+         zP7O3A7JX5K92zj2DEzZVhxOf1PPtdxHhDHqApCf4ylMn8aj+517wp15lTJ3434KqSYd
+         xTBQ==
+X-Forwarded-Encrypted: i=1; AL+hErExOD/4DYoXajqZ2pGhXS9XihWjDgyevwzN54eW/apJlXm0HQWb6tIINNLedl9CACOO1ZlOnpCcn876aQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8c1Wm2AbKbVOjzkLH4SGJ/2IIuqWPhZlwVaTgctfa6z1ahc2XU
+	vBQZGIK3arWJ+/Ang+KhwDJqDM8gIDP08kQ9BaXNYq9afxcW9HY5Ddimb0/fyCOlTyDnSFocwZq
+	+mUseyPCCJTQUAg==
+X-Received: from japv23.prod.google.com ([2002:a02:cbb7:0:b0:60b:77aa:12a3])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1c89:b0:71a:de26:e950 with SMTP id 006d021491bc7-71c623628a1mr7146273eaf.14.1797273022540;
- Mon, 14 Dec 2026 10:30:22 -0800 (PST)
-Date: Mon, 14 Dec 2026 18:29:24 +0000
+ 2002:a05:6820:3084:b0:71a:cf47:2b68 with SMTP id 006d021491bc7-71c5fb50e51mr6688955eaf.20.1797273021396;
+ Mon, 14 Dec 2026 10:30:21 -0800 (PST)
+Date: Mon, 14 Dec 2026 18:29:23 +0000
 In-Reply-To: <20261214182938.3188494-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261214182938.3188494-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214182938.3188494-6-dmatlack@google.com>
-Subject: [PATCH v2 05/18] selftests/liveupdate: Build vmtest.sh's binaries
- with the Makefile
+Message-ID: <20261214182938.3188494-5-dmatlack@google.com>
+Subject: [PATCH v2 04/18] selftests/liveupdate: Support building the kexec
+ tests against nolibc
 From: David Matlack <dmatlack@google.com>
 To: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
 	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, 
@@ -87,8 +87,8 @@ Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
 	Vipin Sharma <vipinsh@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_103025_065415_0690D2CF 
-X-CRM114-Status: GOOD (  10.28  )
+X-CRM114-CacheID: sfid-20261214_103023_362109_2EC8ED9C 
+X-CRM114-Status: GOOD (  14.82  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,91 +110,92 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Build the test binary and the init process for vmtest.sh's initrds with
-the liveupdate selftests Makefile in NOLIBC=1 mode, rather than with
-separate compiler invocations in vmtest.sh. The build output goes into
-the workspace, and is removed first, since a workspace given with -w may
-be reused for another architecture.
+Add a NOLIBC=1 mode to the liveupdate selftests Makefile, which builds
+the tests that run across kexec, and the init process that runs them in
+vmtest.sh's VMs, as static binaries against nolibc.
 
-This leaves a single description of how the tests are built, so that
-any kexec test added to the Makefile can also be run with vmtest.sh,
-including tests built from multiple source files. init is now built
-with the Makefile's CFLAGS rather than stripped and optimized for size,
-which doesn't matter for the initrd.
+vmtest.sh builds these binaries with its own compiler invocations
+today, and this mode will let it use the Makefile instead. The
+liveupdate test is not built in this mode since it uses the kselftest
+harness, which requires libc. make clean removes the binaries of both
+modes.
+
+Build with -fno-stack-protector in this mode, since nolibc does not set
+up the thread pointer that the stack protector reads its canary from.
+With compilers that enable the stack protector by default, e.g. on
+Ubuntu, the binaries would otherwise crash.
+
+Fix two warnings in init.c that show up now that it is built with -Wall:
+an unused variable, and status possibly being used uninitialized if
+waitpid() fails.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- tools/testing/selftests/liveupdate/vmtest.sh | 36 +++++++++-----------
- 1 file changed, 16 insertions(+), 20 deletions(-)
+ tools/testing/selftests/liveupdate/Makefile | 16 ++++++++++++++++
+ tools/testing/selftests/liveupdate/init.c   |  4 ++--
+ 2 files changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/liveupdate/vmtest.sh b/tools/testing/selftests/liveupdate/vmtest.sh
-index 6cbee44cd27e..8d465f969f8b 100755
---- a/tools/testing/selftests/liveupdate/vmtest.sh
-+++ b/tools/testing/selftests/liveupdate/vmtest.sh
-@@ -139,29 +139,25 @@ function mkinitrd() {
- 	local build_dir=$1
- 	local kernel_path=$2
- 	local test_name=$3
--
--	# Compile the test binary and the init process
--	"$CROSS_COMPILE"gcc -static -O2 -nostdinc -nostdlib \
--		-I "$headers_dir/include" \
--		-I "$kernel_dir/tools/include/nolibc" \
--		-I "$test_dir/lib/include" \
--		-o "$workspace_dir/test_binary" \
--		"$test_dir/$test_name.c" "$test_dir/lib/lu_utils.c"
--
--	"$CROSS_COMPILE"gcc -s -static -Os -nostdinc -nostdlib		\
--			-fno-asynchronous-unwind-tables -fno-ident	\
--			-fno-stack-protector				\
--			-I "$headers_dir/include"			\
--			-I "$kernel_dir/tools/include/nolibc"		\
--			-o "$workspace_dir/init" "$test_dir/init.c"
-+	local make_cmd=$4
-+	local output="$workspace_dir/build"
-+	local init="$output/init"
-+	local test_binary="$output/$test_name"
-+
-+	# Build the test binary and the init process, from scratch since the
-+	# workspace may have been used for another architecture
-+	rm -rf "$output"
-+	mkdir -p "$output"
-+	$make_cmd -C "$test_dir" NOLIBC=1 OUTPUT="$output" \
-+		KHDR_INCLUDES="-I$headers_dir/include" "$init" "$test_binary"
+diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
+index 31517a07f531..98982cd236a4 100644
+--- a/tools/testing/selftests/liveupdate/Makefile
++++ b/tools/testing/selftests/liveupdate/Makefile
+@@ -1,6 +1,13 @@
+ # SPDX-License-Identifier: GPL-2.0-only
  
- 	cat > "$workspace_dir/cpio_list_inner" <<EOF
- dir /dev 0755 0 0
- dir /proc 0755 0 0
- dir /debugfs 0755 0 0
- nod /dev/console 0600 0 0 c 5 1
--file /init $workspace_dir/init 0755 0 0
--file /test_binary $workspace_dir/test_binary 0755 0 0
-+file /init $init 0755 0 0
-+file /test_binary $test_binary 0755 0 0
- EOF
++# With NOLIBC=1, build the tests that run across kexec, and the init process
++# that runs them, as static binaries against nolibc. vmtest.sh uses this to
++# build the initrds for its VMs.
++ifeq ($(NOLIBC),)
+ TEST_GEN_PROGS += liveupdate
++else
++TEST_GEN_FILES += init
++endif
  
- 	# Generate inner_initrd.cpio
-@@ -172,9 +168,9 @@ dir /dev 0755 0 0
- dir /proc 0755 0 0
- dir /debugfs 0755 0 0
- nod /dev/console 0600 0 0 c 5 1
--file /init $workspace_dir/init 0755 0 0
-+file /init $init 0755 0 0
- file /kernel $kernel_path 0644 0 0
--file /test_binary $workspace_dir/test_binary 0755 0 0
-+file /test_binary $test_binary 0755 0 0
- file /initrd.img $workspace_dir/inner_initrd.cpio 0644 0 0
- EOF
+ TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
+ TEST_GEN_PROGS_EXTENDED += luo_multi_session
+@@ -12,6 +19,12 @@ TEST_FILES += do_kexec.sh
+ include ../lib.mk
+ include lib/libliveupdate.mk
  
-@@ -268,7 +264,7 @@ function main() {
- 	build_kernel "$build_dir" "$make_cmd_build" "$KERNEL_IMAGE" "$target"
++ifneq ($(NOLIBC),)
++CFLAGS += -static -nostdlib -nostdinc -I$(top_srcdir)/tools/include/nolibc
++# nolibc does not set up the thread pointer that the stack protector
++# reads its canary from.
++CFLAGS += -fno-stack-protector
++endif
+ CFLAGS += $(KHDR_INCLUDES)
+ CFLAGS += -Wall -O2 -Wno-unused-function
+ CFLAGS += -MD
+@@ -31,4 +44,7 @@ $(TEST_GEN_PROGS) $(TEST_GEN_PROGS_EXTENDED): $(OUTPUT)/%: $(OUTPUT)/%.o $(LIBLI
+ 	$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH) $< $(LIBLIVEUPDATE_O) $(LDLIBS) -o $@
  
- 	local final_kernel="$build_dir/arch/$arch/boot/$KERNEL_IMAGE"
--	mkinitrd "$build_dir" "$final_kernel" "$test_name"
-+	mkinitrd "$build_dir" "$final_kernel" "$test_name" "$make_cmd"
+ EXTRA_CLEAN += $(TEST_O)
++# Clean up the binaries of both modes regardless of NOLIBC.
++EXTRA_CLEAN += $(OUTPUT)/liveupdate $(OUTPUT)/liveupdate.o $(OUTPUT)/liveupdate.d
++EXTRA_CLEAN += $(OUTPUT)/init $(OUTPUT)/init.d
+ EXTRA_CLEAN += $(TEST_DEP_FILES)
+diff --git a/tools/testing/selftests/liveupdate/init.c b/tools/testing/selftests/liveupdate/init.c
+index fb08bd58b9b9..824c9da2facf 100644
+--- a/tools/testing/selftests/liveupdate/init.c
++++ b/tools/testing/selftests/liveupdate/init.c
+@@ -115,7 +115,8 @@ static int run_test(int stage)
+ 		_exit(1);
+ 	}
  
- 	run_qemu "$QEMU_CMD" "$KERNEL_CMDLINE" "$final_kernel"
- 	ktap_test_pass "$test_name succeeded"
+-	waitpid(pid, &status, 0);
++	if (waitpid(pid, &status, 0) < 0)
++		return -1;
+ 
+ 	return (WIFEXITED(status) && WEXITSTATUS(status) == 0) ? 0 : -1;
+ }
+@@ -144,7 +145,6 @@ static int get_current_stage(void)
+ int main(int argc, char *argv[])
+ {
+ 	int current_stage;
+-	int err;
+ 
+ 	if (mount_filesystems())
+ 		goto err_reboot;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
