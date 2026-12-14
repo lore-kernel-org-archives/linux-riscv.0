@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EED3E606A329
-	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 09:59:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA33606A329
+	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 09:59:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fdxOySVT;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0z18AZS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2ZarS+OC;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRFrx+PH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zQ7qK+aBPqtszyHvt9WPgmM3Huvy9pBrTCnQKXSpr4k=; b=fdxOySVTKrzte75+ewIcuhCj5e
-	gynFmRO0s1uv2fVhCyF+yz3ti+UyoURU2x7E+y2qsicRBFzWyMT5OiP7L0vvWGDBafSIALxlSgtqo
-	NCfn/+V+1aS9vl8OJvHd718Xh9LkxX/wBlabxyXDZTZ8CBOGfnsNkDOTYkyWeexqkUzzZXxF9vQ5r
-	TSBS5bPxx7F5BYuexTU3RP4V1NwMwIyYaOG/q6S/ZWJH2Yc3X28VXJlGqaPCK294B52o7eFMZjSKY
-	jCz5rnw1UfVOH/aNzS04Nyb2QgFsRb4QYVJcHJ2d4xOFeXtK3QF4yZNmXhjL6WdA/QarmAFGLjEvs
-	kSqUImgw==;
+	bh=X+KSDSWVJOH3uqLEE4O1qSRSz8TDbE/u4knb1ysyKLA=; b=2ZarS+OC5j2SFOfh8RGjuU6Of3
+	GfC1yimaSZT7khWHg0fkjYp/2Y8QyBCdM2OAF8llUpBVwiD/Q28nvU+LiCQH0pyU0pQiTg+WsEY1+
+	1qhZQ+c36TKwGnYxff7TpDM8c7UCapYrjqc8eflrnwMHYIKgrEMQ04MjppljIxmbOdAEzw+graqc6
+	QMEurWrTQ+zbhWaLwfm3peHLylop2rZW4AAQZnxqyM4z4WQLQLemuE3+rc4LMvolO/ZaQXYZLRRT9
+	oApsnuTM7zfEqz9pQ2JsToBbjZs3wnFKKc6Yridsj6xEpBHdgdE8ENs5gb1cqDMoP6Hm2QbvWEl1B
+	tuQtmCFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2pq-000000071z0-2p7O;
+	id 1xd2pq-000000071z9-3WOO;
 	Mon, 14 Dec 2026 09:59:10 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2po-000000071yO-4A7W
+	id 1xd2pp-000000071yZ-2K9r
 	for linux-riscv@lists.infradead.org;
 	Mon, 14 Dec 2026 09:59:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BB374452E2;
-	Mon, 14 Dec 2026 09:59:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 410D844364;
+	Mon, 14 Dec 2026 09:59:09 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797242348;
-	b=K0y6SAvAhQh9pqUYPn13hFaUeNPYUB7SnW6Z0YLTOakbtil+qcOhOHyW33bJokl5oAuG
-	 zlxbsMUYE3KqQqMfBL4si958PrG7LxtYZbS+Mrkn538bj9bZXTV0xthRSwrZ08fISyaQO
-	 mBrnFfzzE00DFJkk3TDgail3oBwu/HWlqjBqpmOc22GW1tzhSDJOiqTzhj8wXT7LDKjqw
-	 OaIbN8ysFoLduIZsUcUlUJ0PNg9iR9GdcY3wLocOqi1+IzEvEE1TRPOoQx1uNlTFzvYhC
-	 DjSb6P6s8Hm1hv/a/suoOAUYxpfpCwl7w7D2Dw4rHjdvh1ZujjOosfzTeog3kG9PFNA==
+	t=1797242349;
+	b=RUtvSg8jJT1ZbOCFBtfn7DqnAL2xysctyapm0Z0RbCs52CBNDkKxQE9boCXU1WNAO7fG
+	 VqedjSbCjpDbNr2T9Mm5Jw0GXPvoINNjsMv9qRT0S26QKfb4/dS2RoECE9js+6tfbiK1M
+	 37cErO5eFf8sH/9CBL7i9j/T0/2dxqBfLtX5kmUr4oTFdZBn6iEBEV7+451jdNrr4V2Eq
+	 3SjEuaI55WwcgQzk2zYq//hKxnL4x3hKoNv+KxWbKIGZX5D5JMJQ9f9k+gU3MJ7PnN4yt
+	 IsbpnV9f1PjjnxoRvjcnuO8vFWAZzsEjHtJnRjfXWTpNwS7bH+cBv27TZHkH/lF5HjQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797242348;
+	c=relaxed/relaxed; t=1797242349;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=y4qh+ZSLBd+zQ1AzXmqIqJJjF9H06ESyK16XKoy4Nt4=;
-	b=XOtnWIPmc4X0BjiSYZfyHjayzK0D4U7ZJ0jNAdIdh8N+Mb2yU6C2YErxoF7r4ZwgXe/f
-	 Rk43WoRBCqTvJLQ5OXYLCFYCGlX+0VhSdLyWNFdqujFDzlQjfA2dFHGR5mM9ALzAfQQiD
-	 SSqfeH/RuOhnKXKLgm8zbnPsz0IOL5DityBALxLFHu23Q5mZRM4s8nOsG9ozrnMb4w8cr
-	 7h+l9wqyq8Kxsy6Wt9iYon2IlkkAcGXO2zel2Spua6zWIQHoZkFGDRvcF7IevPt5NBWyT
-	 V94iHJsGGevSj5zgDVDCEtU34HtNhbrd1kxGSihF8unleNcaTLjJMGzvfF1K/MR2Xyw==
+	bh=oe+rCEW1TQ/lptUoQDIjUgILwZx0kZ2OtbBBooESwb8=;
+	b=BNNG/OQEHD1f2Hqm8JweBGrW4wNYI2RoRMkVEPAHvUn5p/DfPq917MqQhl8yA0bxi8Rj
+	 AGtnGjN7tjnORYEsJdULIHW27QY5eRvrn/EqmTL9wFu5UVoQx67+E9ie4UurmwHSHHLG4
+	 9bc+f1n4ITPA3RHSkTqYEOfLJD5R2kOmFy6d5YVk7tvPwnAwgm+qMVvMmO/yEn2NybkMf
+	 58RYcJ7bzLJD61WVqtm0QE4HH85lllRuQzL/w8AIwMh8+ja+822qUieNAyUN1+K5YDsNj
+	 Iwi3/v6ArTj/T1Hi5PYT3vNOgi/1yTN/fNYG6avjwxfarppbbcRNK3tC0x7kTnLCzRg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A907C1F01568;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5046E1F01567;
 	Mon, 14 Dec 2026 09:59:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242348;
-	bh=y4qh+ZSLBd+zQ1AzXmqIqJJjF9H06ESyK16XKoy4Nt4=;
+	s=k20260515; t=1797242349;
+	bh=oe+rCEW1TQ/lptUoQDIjUgILwZx0kZ2OtbBBooESwb8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=I0z18AZST5SiMNOqJrwl96l/Fiuglk/6c2P0XAk1AeXeeOpEJVdcCM9PdqRuLrafa
-	 uBcmM5I0Fpd8LQpq/CIItcvXnpyf8ofHBkxWLY81jQvBXN0+e3q21Jbmmtlm/evYpu
-	 w56v6yafoXCzrO3t4eKHe99pojNjW5W4ueI+ijK1U7NI1X5+C/su8zXwfNv2/A+EFR
-	 g3bHcMVn43nHKIQAOQox8H5Ag2J+Och33SiPx1U3DIod0kPSoNO9b1kh60h/RRSdKu
-	 w61xy1A1U0ygPUlORs81pKNqNGSEkjtALjr7PlOsY4rITaenDCRjBqzsnTFaVeqZUP
-	 EWHsjiZMtGnsA==
+	b=NRFrx+PHH2LZTSG+DcUNvZuHYACVgFvmwg1DMjXFDhkXEWcc0S17rI0Cjxf2ToMzZ
+	 DXXvkhHFSYWtU44O8C5f9/kGYIK24gGM6f41l83jiUA6wD5OEro5mLvW9Ocaacazp3
+	 ghJahRCa3pQyWJD8vmj4JELVO8JKeGGwCz3gaBnsZWkoo4mVJKcC3yVXRttV++9Hxi
+	 s08ce3TI95ep2/6Jjk/4lSqZVG+yfWZVdc2Lfxo0koXIQED3FnKAVNNKDcVp5Gs7f5
+	 VUKS3j3F5Izury9UTlxD3aCfnaqiSawQ5xbHnhNwpCTbuHPVAfKvv0JRot20Jp69hN
+	 UDMcNS+wQbBjQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3668453ADC;
-	Mon, 14 Dec 2026 09:59:07 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D232553AD5;
+	Mon, 14 Dec 2026 09:59:06 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 17:59:01 +0800
-Subject: [PATCH 4/6] clocksource/drivers/timer-riscv: Let another driver
- handle the timer interrupt
+Date: Mon, 14 Dec 2026 17:58:59 +0800
+Subject: [PATCH 2/6] dt-bindings: timer: Add T-HEAD C900 ACLINT supervisor
+ timer compare registers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261214-b4-sg2042-stimer-v1-4-1b6fd4be939c@iscas.ac.cn>
+Message-Id: <20261214-b4-sg2042-stimer-v1-2-1b6fd4be939c@iscas.ac.cn>
 References: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
 In-Reply-To: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -91,11 +91,11 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Thomas Gleixner <tglx@kernel.org>, Han Gao <gaohan@iscas.ac.cn>, 
  Peter Zijlstra <peterz@infradead.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797242344; l=2900;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797242344; l=2442;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=B+1ZVbEAf9MavMIEjHjryWT63v64is3o1Hkij/2NhOY=;
- b=M5CIZ814/p5hYT8BssiBFTMWBxYWyw4TaakpPSqfaoDG7o/Hv5Gaz93rhMQI0KIbhVVmhjOhT
- 1RGiCcm18CVDqctCGUL4M+bYP1PUrnwlfs/wPCQDvszy6sK59Qr/i04
+ bh=h92qdaCfFwfvUUMY0uUNxlv0DJhY2h9kY0xwBMSkjQE=;
+ b=4RD58/ljyu8F/npJ3bffTvm8zofAUu8DR9tyBdAMSAwayEfq8784sabcjSKGe92GpRMHLPsdA
+ TRx1ztN7vpPBBC7/iBhyBslIc1kw/3KCJxp9Vc4COV8oWhKL/FWHiZD
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -124,82 +124,78 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Han Gao <gaohan@iscas.ac.cn>
 
-This driver requests the per-CPU supervisor timer interrupt. Add
-riscv_timer_set_interrupt_handler() so that a driver with its own clock
-event device can handle that interrupt.
+Add a binding for the per-hart supervisor timer compare registers of
+the T-HEAD C900 CLINT.
 
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- drivers/clocksource/timer-riscv.c | 33 ++++++++++++++++++++++++++++++++-
- include/clocksource/timer-riscv.h |  1 +
- 2 files changed, 33 insertions(+), 1 deletion(-)
+ .../bindings/timer/thead,c900-aclint-stimer.yaml   | 58 ++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
 
-diff --git a/drivers/clocksource/timer-riscv.c b/drivers/clocksource/timer-riscv.c
-index c1e1b38f67c24f16b731d15b569e4b392e65c9ec..1867776c2dd335ea40531f5358adae71f9e942be 100644
---- a/drivers/clocksource/timer-riscv.c
-+++ b/drivers/clocksource/timer-riscv.c
-@@ -32,6 +32,9 @@
- static DEFINE_STATIC_KEY_FALSE(riscv_sstc_available);
- static bool riscv_timer_cannot_wake_cpu;
- 
-+typedef void (*riscv_timer_handler_t)(void);
-+static DEFINE_PER_CPU(riscv_timer_handler_t, riscv_timer_handler);
+diff --git a/Documentation/devicetree/bindings/timer/thead,c900-aclint-stimer.yaml b/Documentation/devicetree/bindings/timer/thead,c900-aclint-stimer.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..42937897f15f2728082eb1af81de63aa812d2d5e
+--- /dev/null
++++ b/Documentation/devicetree/bindings/timer/thead,c900-aclint-stimer.yaml
+@@ -0,0 +1,58 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/timer/thead,c900-aclint-stimer.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- static void riscv_clock_event_stop(void)
- {
- 	if (static_branch_likely(&riscv_sstc_available)) {
-@@ -140,11 +143,39 @@ void riscv_cs_get_mult_shift(u32 *mult, u32 *shift)
- }
- EXPORT_SYMBOL_GPL(riscv_cs_get_mult_shift);
- 
-+/**
-+ * riscv_timer_set_interrupt_handler() - Set the supervisor timer interrupt handler
-+ * @handler: function that handles the supervisor timer interrupt of this CPU,
-+ *	     or NULL to use the clock event device of this driver
-+ *
-+ * Another driver can provide timer hardware that raises the supervisor timer
-+ * interrupt. Call this function on the CPU with interrupts disabled. Set
-+ * @handler when the clock event device of the other driver starts to use the
-+ * interrupt, and set NULL when that device stops.
-+ *
-+ * Return: 0 on success, or -ENODEV if this driver has no timer interrupt.
-+ */
-+int riscv_timer_set_interrupt_handler(void (*handler)(void))
-+{
-+	if (!riscv_clock_event_irq)
-+		return -ENODEV;
++title: T-HEAD C900 ACLINT Supervisor Timer Compare Registers
 +
-+	__this_cpu_write(riscv_timer_handler, handler);
-+	return 0;
-+}
++maintainers:
++  - Han Gao <gaohan@iscas.ac.cn>
 +
- /* called directly from the low-level interrupt handler */
- static irqreturn_t riscv_timer_interrupt(int irq, void *dev_id)
- {
--	struct clock_event_device *evdev = this_cpu_ptr(&riscv_clock_event);
-+	riscv_timer_handler_t handler = __this_cpu_read(riscv_timer_handler);
-+	struct clock_event_device *evdev;
++description:
++  The T-HEAD C900 CLINT has a 64-bit supervisor timer compare register for
++  each hart. When the MTIME value reaches the value of a compare register,
++  the register raises the supervisor timer interrupt of its hart. The
++  ACLINT specification does not define these registers.
 +
-+	if (handler) {
-+		handler();
-+		return IRQ_HANDLED;
-+	}
- 
-+	evdev = this_cpu_ptr(&riscv_clock_event);
- 	riscv_clock_event_stop();
- 	evdev->event_handler(evdev);
- 
-diff --git a/include/clocksource/timer-riscv.h b/include/clocksource/timer-riscv.h
-index d7f455754e604f46abf006d40fc352cef952c4c5..c73e9d3e3b2c1903a320d18078c4c5c91e95c52b 100644
---- a/include/clocksource/timer-riscv.h
-+++ b/include/clocksource/timer-riscv.h
-@@ -12,5 +12,6 @@
- #include <linux/types.h>
- 
- extern void riscv_cs_get_mult_shift(u32 *mult, u32 *shift);
-+int riscv_timer_set_interrupt_handler(void (*handler)(void));
- 
- #endif
++  The registers raise interrupts only when firmware enables them, and
++  supervisor software can access them only when firmware allows it. A node
++  describes registers that firmware has made usable in this way.
++
++properties:
++  compatible:
++    items:
++      - enum:
++          - sophgo,sg2042-aclint-stimer
++      - const: thead,c900-aclint-stimer
++
++  reg:
++    items:
++      - description: Supervisor timer compare registers, one 64-bit
++          register for each hart
++
++  interrupts-extended:
++    description:
++      Entry N is the supervisor timer interrupt of the hart whose compare
++      register is at offset N * 8.
++    minItems: 1
++    maxItems: 4095
++
++additionalProperties: false
++
++required:
++  - compatible
++  - reg
++  - interrupts-extended
++
++examples:
++  - |
++    timer@ac00d000 {
++      compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++      reg = <0xac00d000 0x00001000>;
++      interrupts-extended = <&cpu1intc 5>,
++                            <&cpu2intc 5>,
++                            <&cpu3intc 5>,
++                            <&cpu4intc 5>;
++    };
++...
 
 -- 
 2.47.3
