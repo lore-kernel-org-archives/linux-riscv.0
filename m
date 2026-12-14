@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BD3606A689
-	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 11:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD57606A31D
+	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 11:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HAfGv+Wp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3mGziPX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H9Uheh7w;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSHuVlwB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=G1G7qdPqDTUv8tSsJckpYDVJx8UFiRERZvZ78iovXRE=; b=HAfGv+WpZOfizWUbUK4yVf2WD7
-	Pd6tLhnoGlYvo0zVAofxt8ecVgaRc2hdYGtlHwVJCUvW8bpuwhhh0a3kq61IJrStGopuSw3HOH2r0
-	R21+q7r1hYnxLwpKPJwbbf7ybztcLJWIZ4gIYzH0oQVnIUBI/XL0mXlOf3IkN7DjcjAoW8sosIn36
-	bhFvG66fiDE+eg16AyyUT9HDDJV0pUCpfmLmn1qAWQ1SN1BVTk/UNmj7q73v/+LfP7de4TNbkeXI/
-	JUUjQ6iOWcbhObi/IhjygVVs7e94dnLZKxOm4gBWLwnnNc+vRz79znRr11247/dAxg1IWHytw+iFC
-	MxEmbkhA==;
+	bh=H0WKBu2rcS07vq7WxNN2boaqFGnkMM56GBVze8hMAp8=; b=H9Uheh7wAq2zzMM1zYHHUtCn0q
+	wZauDTaPqgQmp3tuyNs29IifK8BrzDuMFNXOmhpCw/SarWRW2MeSrv4obkWqOYhkYYOesWH7HP6+D
+	fbHkn0XdjefFKi9avB4WByMxYOpgb06BM2e022teMo1xYe6v+JQuSAw82v45piRxl7HcUkr8l99Ii
+	kCnX2w5Tf8y6rS3Sj8zzvj892yswKDA8lFK9U+0MKnn3hLco5rDtajJ424tbvTtsFfk3zdQgWIbeW
+	cHW+4e2JSsBgAutrQbNi8U/YSypWWaiAdwAvHZorS2sTqgQ4EhvEKvnO/88H4kLVreuXYpnBitKQy
+	y2RVSWvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4Sl-00000007OZb-1Lxo;
-	Mon, 14 Dec 2026 11:43:27 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd4Sm-00000007Oat-11pV;
+	Mon, 14 Dec 2026 11:43:28 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd4Sh-00000007OXM-3N4a
+	id 1xd4Sj-00000007OYU-2hoI
 	for linux-riscv@lists.infradead.org;
-	Mon, 14 Dec 2026 11:43:23 +0000
+	Mon, 14 Dec 2026 11:43:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5332A43A53;
-	Mon, 14 Dec 2026 11:43:23 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4A698447B2;
+	Mon, 14 Dec 2026 11:43:25 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797248603;
-	b=jYMLFjmlPEGavMcbaqViqzjON6XfmkWXwqctaNdjzdkGDy6D3eLCyKQ8RZ5UlEpWXVEE
-	 IyARpFgabW1Xy6PwDYKPBX11RH6os86n+k4GHW5kgdiZ7UDOJ44n0wOPzxuFGPm8p3gFc
-	 nCPlgbz9ZpiJUSsFMZ7+A/De5O8fyhCYEe8e9fT5xx8TCFOHUTNFWlfEEdUFJx76JrCFO
-	 1eNTWTO6tdFfOdxAMU+wbf9HB3TeJ/xkGwZfGoOHf8UjB/h5hR1B7hh5BqhU+uU+jwTJQ
-	 oadzhuPlqLtCjdlIzfsRB3sqtOy12zZpneUbOmfVwCiCpEPlM23VZI2+gQR4uZKhA+A==
+	t=1797248605;
+	b=ljsR4SJK/ngJKu56pab30lBb1a9ohLAZeDVQUZYf/pTBUl6pMBJQNW511BKVG0bo0FUr
+	 zVExJEDSj48CYSP2V/tOFzvZXnjY7XKNT1JUWv13Ijniw84ef23ZelKga8kCEQnEKsMjL
+	 qmV0KlUZS0Aq5oQ3HUmOFHDud2Mjk5nooLvhXAi5oLslWNnroafMvS8Abx4hmVxM02/Cd
+	 bMGTaz1AsznpaA14FgF/bZBcmrm/Ayikk2rDcvvk04sDBUd9ubg3MDpgHSWTgGkyK+Thi
+	 K3nfUkuIx6UJQpNxknEEztVfykL0V18X5bKOIw2YDC/gP6zZwY4T/jSFusE7CfLPdJA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797248603;
+	c=relaxed/relaxed; t=1797248605;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=O3an+/q3JaFkFvnjOlTdpdXG9frcgBLFrKEyJdxf5OE=;
-	b=QfhGW19R4CCoyIFmT1AdxzlVTEDQrfZ+9T6ADR/eAinWIG55WBxEuR10qbEg3KfROoiX
-	 cfr5AEe/VcicQrzy7N4MjHdRATpzZramxP+Fa7kkOPWGT5b2yyEzYUQXojv7BVXpgxdNo
-	 cRwx2xHKg3Fdw19qEiG244fK3Xqfdbd0lgVO4bCw9sJM8dXCWZomP3xKkFnMjMI1G2DnD
-	 0mPWbOs8tyySjvkFZvat9d6MVw/pkxwMZph3KOEYlcs+YR7hhknQsgG/KK/Yy4SuOLAS3
-	 ohMRwohAYHBp63s/7U1JQvqEVUG163NFcm0x40IqEGN+p5VXkWeXqJQFoGJCVceNzaw==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=G3DqfY2C74nAVn4Yv07Gu5cQSSJ5yZzLw1v5Ql3e2io=;
+	b=YrdlJ0PAOb8mGbeI47gJOuvGtYh9FGYuJ3NY2mX8ZONhFD9ZP+Ex2ZwuNp+s4DwCfRo3
+	 LG2XTYDwx9F90rhl+VoQ353H2+TSPxI0cKYN1ENo2SswteFRLu2bs937UfSNg7Hobv+s0
+	 bSGjLCz0zB5n9Rb83nE7GqklQkNbz7/v5afFhTbt4iD2aWpcJN5kLzDFkMnmdTINEFbc1
+	 6yabwJcSS1f887xwBuRWCKaOh5YVMiOkRcdjB579vprxSejDJHP2gaphGCGj19LMaHfiH
+	 dxq+bfEjL7bg2TUhjt0Jx2VBmDEdLHOYmzrCzQWtnZ+WhraDFLTO0GucIQ7RxPpwPPA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 586061F01567;
-	Mon, 14 Dec 2026 11:43:22 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D07601F0156B;
+	Mon, 14 Dec 2026 11:43:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248603;
-	bh=O3an+/q3JaFkFvnjOlTdpdXG9frcgBLFrKEyJdxf5OE=;
+	s=k20260515; t=1797248605;
+	bh=G3DqfY2C74nAVn4Yv07Gu5cQSSJ5yZzLw1v5Ql3e2io=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=X3mGziPXScT1JWe4MnKcDm/MBkDeCpey+bXb16rjRZYbmvvvh4PAOJQPYs9UmxVUs
-	 q30Z5DKAS5ekRM16/+FrjOsZNGEsmwQZGZcHT1qsMTwkVqZ/fKzx6rriOu+pE4g9kx
-	 EF3Mnc4aFkE0jgWawSnPWkGHA9CRMEqRLl1PGiLyoHzdjOXL4SD8b1BCtrnb/un69I
-	 0kE2Achf9KFMITVMN9+1CFThUPtLuTbTYdwOnEe5vN1pYdQqM5rIO09Ws+5uZukNQJ
-	 Bqvrqqxize7kQ2bH50k/B/nPN5rcmggtp4RRciJJydXSLrMe9FtQjQPgdoWCPTvLWo
-	 wQQ/BPTk8hO+A==
+	b=BSHuVlwBCDavRiEc1tVd2Of2dKWYo1S861jdAstNe7KilAgoEaqicyy8OUIsgB3Ie
+	 uNCBegSVI4u8QzzR+mUY+Jj8J9LvE47PpDFL59pZLBLRK4699ymgIqkMq+s14wT1+r
+	 gT0L4UKa0CLyuzSqxLbRuXomrDOywqiPbVaE9tWG0Ro96B2aWN4eP5/WEiMrhyVMbC
+	 HvqtcM7wLEEFaapiV5+J3j8L8YCmtX8JMSU0vZ41QxH3mSuFaJ34JeK3DI3iGkVfi7
+	 aNPS06Ul7Iewwh36q/cjSH5bLq+5QNPocb7FZSkM50SJfMt83EhDGcj3f26lIQe1wS
+	 FTLWlOy//bCXA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D895453B4C;
-	Mon, 14 Dec 2026 11:43:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6045553B65;
+	Mon, 14 Dec 2026 11:43:23 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 19:43:12 +0800
-Subject: [PATCH v5 04/12] dt-bindings: riscv: add Melon Pi V1 and V2
+Date: Mon, 14 Dec 2026 19:43:19 +0800
+Subject: [PATCH v5 11/12] riscv: defconfig: enable A210 support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261214-a210-scmi-v5-4-11697f355c38@iscas.ac.cn>
+Message-Id: <20261214-a210-scmi-v5-11-11697f355c38@iscas.ac.cn>
 References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 In-Reply-To: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -100,13 +100,13 @@ To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
 Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, Paul Walmsley <paul.walmsley@sifive.com>, 
  linux-serial@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
- Han Gao <gaohan@iscas.ac.cn>, Conor Dooley <conor.dooley@microchip.com>
+ Han Gao <gaohan@iscas.ac.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248598; l=1374;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248598; l=2127;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=on0k3/ROjA851j7Dksi+n9Xdm06/pOAfayb1Q0RsTuY=;
- b=sdZcqUrG40RennNe5mI5HZuhjwqKNeyk5nfi7QXspX84eokdxAmv17W8iYmGtNgbjfrTbc8FT
- fu5NzVTB12vDwXXTE6aT3rSWk1QyVliloe3yykYOgIK/5XEtBlRTJ2j
+ bh=WaVlv+/XxU+r5Hh46lmPVEE/dzLzvuuydE6IvD4gFl4=;
+ b=FMLmQPUXXL3KtOD+AfxOpeHJDCpaNMSui6u6B/7SE01BXQ5BROOH9nSngLj7q0+jU4aaOGvl/
+ pX6VycPUpowDNsdP/TvCJ1LurSP2pqT//R2A9fjPuAD4GmAdobUwH1f
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -128,56 +128,80 @@ Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,UPPERCASE_50_75,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
+From: Han Gao <gaohan@iscas.ac.cn>
 
-Add bindings for Melon Pi V1 and V2 with the A210 module. V3 uses the
-same board compatible as V2.
+Enable the A210 pinctrl and mailbox drivers, SCMI and the SCMI clock
+driver. The SCMI mailbox transport and reset driver follow SCMI by
+default.
 
-Signed-off-by: Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Co-developed-by: Han Gao <gaohan@iscas.ac.cn>
+The A210 has 10 UARTs. With the default of 4, UARTs beyond the 4th
+don't get a fixed ttyS index and end up in whatever slot is free. Set
+SERIAL_8250_NR_UARTS and SERIAL_8250_RUNTIME_UARTS to 10 to keep the
+index stable.
+
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- Documentation/devicetree/bindings/riscv/zhihe.yaml | 27 ++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ arch/riscv/configs/defconfig | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/riscv/zhihe.yaml b/Documentation/devicetree/bindings/riscv/zhihe.yaml
-new file mode 100644
-index 000000000000..aa778275ab5d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/riscv/zhihe.yaml
-@@ -0,0 +1,27 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/riscv/zhihe.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Zhihe SoC-based boards
-+
-+maintainers:
-+  - Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
-+
-+properties:
-+  $nodename:
-+    const: '/'
-+  compatible:
-+    oneOf:
-+      - description: Melon Pi V1 and V2 with the A210 SODIMM module
-+        items:
-+          - enum:
-+              - zhihe,a210-melonpi-v1
-+              - zhihe,a210-melonpi-v2
-+          - const: zhihe,a210-som
-+          - const: zhihe,a210
-+
-+additionalProperties: true
-+
-+...
+diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
+index 383fdd07a99f..05c7e64bfd38 100644
+--- a/arch/riscv/configs/defconfig
++++ b/arch/riscv/configs/defconfig
+@@ -34,6 +34,7 @@ CONFIG_ARCH_SUNXI=y
+ CONFIG_ARCH_TENSTORRENT=y
+ CONFIG_ARCH_THEAD=y
+ CONFIG_ARCH_ULTRARISC=y
++CONFIG_ARCH_ZHIHE=y
+ CONFIG_ARCH_VIRT=y
+ CONFIG_ARCH_CANAAN=y
+ CONFIG_SMP=y
+@@ -112,6 +113,7 @@ CONFIG_PCIE_STARFIVE_HOST=m
+ CONFIG_DEVTMPFS=y
+ CONFIG_DEVTMPFS_MOUNT=y
+ CONFIG_SIFIVE_CCACHE=y
++CONFIG_ARM_SCMI_PROTOCOL=y
+ CONFIG_MTD=y
+ CONFIG_MTD_BLOCK=y
+ CONFIG_MTD_CFI=y
+@@ -150,6 +152,8 @@ CONFIG_KEYBOARD_GPIO=y
+ CONFIG_KEYBOARD_SUN4I_LRADC=m
+ CONFIG_SERIAL_8250=y
+ CONFIG_SERIAL_8250_CONSOLE=y
++CONFIG_SERIAL_8250_NR_UARTS=10
++CONFIG_SERIAL_8250_RUNTIME_UARTS=10
+ CONFIG_SERIAL_8250_DW=y
+ CONFIG_SERIAL_OF_PLATFORM=y
+ CONFIG_SERIAL_EARLYCON_RISCV_SBI=y
+@@ -169,6 +173,7 @@ CONFIG_SPI_SIFIVE=y
+ CONFIG_SPI_SUN6I=y
+ # CONFIG_PTP_1588_CLOCK is not set
+ CONFIG_PINCTRL_TH1520=y
++CONFIG_PINCTRL_ZHIHE_A210=y
+ CONFIG_PINCTRL_SOPHGO_CV1800B=y
+ CONFIG_PINCTRL_SOPHGO_CV1812H=y
+ CONFIG_PINCTRL_SOPHGO_SG2000=y
+@@ -257,6 +262,7 @@ CONFIG_VIRTIO_PCI=y
+ CONFIG_VIRTIO_BALLOON=y
+ CONFIG_VIRTIO_INPUT=y
+ CONFIG_VIRTIO_MMIO=y
++CONFIG_COMMON_CLK_SCMI=y
+ CONFIG_CLK_SOPHGO_CV1800=y
+ CONFIG_CLK_SOPHGO_SG2042_PLL=y
+ CONFIG_CLK_SOPHGO_SG2042_CLKGEN=y
+@@ -264,6 +270,7 @@ CONFIG_CLK_SOPHGO_SG2042_RPGATE=y
+ CONFIG_SPACEMIT_K1_CCU=y
+ CONFIG_SPACEMIT_K3_CCU=y
+ CONFIG_SUN8I_DE2_CCU=m
++CONFIG_THEAD_TH1520_MBOX=y
+ CONFIG_SUN50I_IOMMU=y
+ CONFIG_RPMSG_CHAR=y
+ CONFIG_RPMSG_CTRL=y
 
 -- 
 2.55.0
