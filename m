@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D868B606A33B
-	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 09:59:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29752606A31D
+	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 09:59:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lcuw+fvR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYGFzzmO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KFq+Utfk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTkwW1uW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HaEQabYE5b9MJNKOGlNmXz36qMsqZezSZxhAH9s9rww=; b=lcuw+fvR0yOrZn+RPjhDc09/do
-	P0585rRxaJUZ7RQT2wtrdF3pvb69DPd5ZuHLiQ/fGD7QEwbpaxBKzBeWUnI36PekoDhp5/K+MJZkA
-	iiXnf0idNqQSi8RzePTDsI9RSBQVAfzSSSFRkea3tK2/vGZ8cJuj3iEtjbfbCXcxHZ4GQM82gKnL0
-	iDGPYwORNgQ9L0MzfJFAgLFQWxKFRmE8PmcLawOWKflavRmDTRLyEmmr07A1n/0bPLw/dU26t8Eqx
-	PAIUj5mUbWhyNZuMFGt8TS1XRU0eol3ANRqE7qOt+8S3c1v1ThULNr18DaPAP2WgddZ2sjmH9zO7o
-	dWkMVMoQ==;
+	bh=jgdPl7sV9mDY/D0Pe8Qk83QqSTxAG3Ycn8Oo2UtUGh0=; b=KFq+UtfkYmXlUu9Adkb1srNPna
+	yHsfrR1AThFiFLrC5awiL2kK8Zkem7cX8Dr056gMVyw/y5j7iBEzSAKoCC2WFPjyK2lwkOhi+zUhZ
+	tODcp7fYmmmBJ6p8hUxdWiqddQubs+sRSzBFr640aghckBpBqjKZt9YAZIPHjScMubBLGpW4JpzaS
+	W089txK2OoT7CJFwCcTfNkz/+7aRSU4fxFKHc0lwtQy8GFImC31oTTYT3rWf8vJVNJ+Z5wTNTvXcC
+	Fhn9Xy1C/386nQJzpwiJ6lsK9jNtETWSf5BX+fE2AvNv3waolv15lEFbrZ8R4yEXbjvPptXJpIGvF
+	f8BBs92Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2pq-000000071yv-2U40;
-	Mon, 14 Dec 2026 09:59:10 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd2pw-0000000721l-0DIV;
+	Mon, 14 Dec 2026 09:59:16 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2po-000000071yF-2OgY
+	id 1xd2pq-000000071yp-1h3T
 	for linux-riscv@lists.infradead.org;
-	Mon, 14 Dec 2026 09:59:08 +0000
+	Mon, 14 Dec 2026 09:59:10 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4338A45212;
-	Mon, 14 Dec 2026 09:59:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 21DB34382D;
+	Mon, 14 Dec 2026 09:59:10 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797242348;
-	b=iG3SlX/c3bOxhXhres9DYm8mCfYi2ob56+6cG6rdgQrcorXday7lh4rZU0zzPvomvzX/
-	 yG5CbD/RiqCuun0o/jXTG9T/CmOP1p03pRjmwQhAPupiBPKoWSnM21KhKv/MzKO0209J9
-	 rLbG3YM08yPG9/unSpvODlkSeOZ8hXEH7LYOkhhtOEJvASaLuaK4JfL80zQB/+BmZl72N
-	 UKojDnk5yxr5qX3qlL09hpMc3XAyATz+ubasLJCBRNuklOnsro50VNkeFCllKdslM8N2R
-	 2WFPAQeQ/elESxxkgTGC7G2GoGR0L2IpZeaxeHjJ7noh3zO5wqjuhoyvO9SOY9sAVuQ==
+	t=1797242350;
+	b=cOXiWN9Ne4XB9Mk9GG2JeWGJ5s0kFWyVmR1bYsWGcUS+5Vzfkj/A7wokmMqjjMCfDoNB
+	 kPPiOIltosD+E8im8D47NqUsrvT08D+mL7otlLBdiiJDLQuc0ttALBiPQndEOJ27BIAaw
+	 XMQlQszoUx2bP+2DqwN3dn1csiK4SU4fQ/ZrqWzywYKS89ZUCdqZCEJ4Y2ObXE+24Kk01
+	 mtf0V+BMwZetLgmZJEtMqm6y76FKNdZ0+bFF/Er7bo7Z9SnlQ07/llJ9FPuoZp6ePx/k/
+	 71jy+q8NAqn08/Bjr0NYh3/OI7z+tIGzhcmakvoGKy0EInm2Qyo4sjSbQ2jeHIlpoaw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797242348;
+	c=relaxed/relaxed; t=1797242350;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bS5JtELIaCVFVTaEsDNipt85uyd+mtZuMjT8ITUOUfw=;
-	b=NiJZvWr1mdDrtWL34rPRe3i5mGiJ2Voq7bSqie2230mLiZmb3WsIVvDEUEXxpGRJ2Ca2
-	 BB7Vx4rJarebN+uxjx36YqawS6xJ9py4NrwWv++g3dXIXoIIctcFAuiw+LW8OFNh+tgNz
-	 O2NavL9QEXm99/kj/9h/9yDdkbbtBqyJSH3oBvx/TIKTfitiIhdDOkvfTKT1ViDZHWOoj
-	 U2DY+2uhjCpbR8Yoqk9iMb8i0Vt8LWUPqGNEkOzxHvBTglJEq9PlIL6JUO0aygjPD0Ytg
-	 XR++izwasJhth1hqS9YMHVw55rvDIbV++c0ieojnsBeoAUBPItaXMUxifaepn4oNF9A==
+	bh=3Uf/KnJhY8fj2txAZWqLDBF/yDMOraZIeEPBRDWZD38=;
+	b=xYr2kGKwEqDQ9LdJljPiT1HUIa8BicQVahOhLh9rIX/2donM5y2h2mW81AugOYEqvkNr
+	 999YxaNT4+id4Sd+8/VV+CtqzKWf52oZn/YSAhlzfYkqTA00GH0EzTkx0QOAukpHk7d3T
+	 bex6xc5s4eKiGhOVv6mPRDe9Ep++TFIpPYwH4rivhmb7mSiBUyj2+6v/+LEEot+8AZSGG
+	 WFQIkBwa2YoQSljMr3hn5h8C6i0UxgDQON6w4KCdQIzqu+49rN6QfOsDIG1Bx5XjTkN4q
+	 9bBxw2Ne3jKDTlwEo/HKd6WHsIGHceV5vMkkgEAFPvqkySKedNX+aV21N/BEq58kX9g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7FB6B1F01570;
-	Mon, 14 Dec 2026 09:59:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0FE351F0156B;
+	Mon, 14 Dec 2026 09:59:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242348;
-	bh=bS5JtELIaCVFVTaEsDNipt85uyd+mtZuMjT8ITUOUfw=;
+	s=k20260515; t=1797242350;
+	bh=3Uf/KnJhY8fj2txAZWqLDBF/yDMOraZIeEPBRDWZD38=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kYGFzzmOB8UEMgN8MiDx+7VWUAplqmAam4lBwzi8kp4IN0ynnq4hYZaAdATA4OseY
-	 dPhDpZqRjDTnLyVFi0ig4fZId25nnGKDLpuitLe1o5Z93QU7K8GhhOfaHfZJQlbc9m
-	 1U9D96WmVEZzT/VpnJEljrK3iEmFKAYFMifYOpiPrjqEhBd4Cm4NpjH1DhFRZURwQB
-	 7WaB8ptdS+/WpJ9vecwjdSS0XZcIDyM5JEU3pxxPe3lRrKma9i7ihUoqfPj/sknISF
-	 JhvJJjHFBqdOUlwE5bFidRG62BJ2kruVwKezNP7hChDQw3B4UbF5Q+O346BmmPBEHT
-	 Mwo4DwT6BQpyw==
+	b=ZTkwW1uWo4rc16IkMkGWXYeFeoEsqHfyGkAmz4eTV9cI8EJNRKQvaR0gPzSxlDSga
+	 fowramQdHI6E0cA3lQ5+B6D+9QGSfaJ6A9kTeVapNG0NEiAuNgDPTtaOfBRtoRK5j5
+	 igpK/x3rBCvOMpH7y7HL7sMwnpiwjtuo7UXuIKraDhdHlfKfqHfQPxlVOaOlYt+1RH
+	 oiM0dJlJE4KDLkhWkz6gTolfWIJhxvHs5hT8OHOq3O8mRnYgGC82JlpzRjP4Kl3bfl
+	 ARamGf4YN0BfMUXfXjLP4I/VdLiFoIHGkUY9Emn8GjUFegbE3Ilz/ZDLUATd/Mowsv
+	 BA5ahTZjO5STQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0AAAF53AD9;
+	by lkml.kernel.org (Postfix) with ESMTP id 9159653AE4;
 	Mon, 14 Dec 2026 09:59:07 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 17:59:00 +0800
-Subject: [PATCH 3/6] clocksource/drivers/timer-riscv: Mark the clock event
- device as per-CPU
+Date: Mon, 14 Dec 2026 17:59:03 +0800
+Subject: [PATCH 6/6] riscv: dts: sophgo: sg2042: Add ACLINT supervisor
+ timer compare registers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261214-b4-sg2042-stimer-v1-3-1b6fd4be939c@iscas.ac.cn>
+Message-Id: <20261214-b4-sg2042-stimer-v1-6-1b6fd4be939c@iscas.ac.cn>
 References: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
 In-Reply-To: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -91,11 +91,11 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Thomas Gleixner <tglx@kernel.org>, Han Gao <gaohan@iscas.ac.cn>, 
  Peter Zijlstra <peterz@infradead.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797242344; l=1054;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797242344; l=9883;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=DRkEc+ZN8zuMQKpphOP4Sx1Km3Qharay1x0eBhLL++s=;
- b=/KWNUd2tCXkOOgNHfZmx68mTJ1OBT5eqYWClflm8BM/+ajq7fDrEk4RbyOEbUpJxm41UPaBfZ
- O+XX2XqOFwxDXgrJeQREiD68dFXawDiCMGYZIiufGZzrb12ScDOiWF5
+ bh=ZgFnvRYvlrTZgPajWjvm2uOX3WLXz8Vh+TkD8cGZjIc=;
+ b=6y39ld9hSy2uOr+zCIk+9AJXf4kra6zuCaVS17qTyv/QYeSK/k94J0YCDe7vWz0807yBqCg2E
+ sabSRrcDMABDqkDcyU7qJ7bUhKz/F/eQYSlI3iWjWr2cONmFxFLU+4m
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -124,28 +124,273 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Han Gao <gaohan@iscas.ac.cn>
 
-The clock event device only programs the timer of its own CPU. Set
-CLOCK_EVT_FEAT_PERCPU so that it does not become the broadcast device
-when another device replaces it.
+Add the supervisor timer compare registers of the 16 SG2042 clusters,
+at offset 0xd000 of each CLINT timer bank.
 
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- drivers/clocksource/timer-riscv.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi | 144 ++++++++++++++++++++++++++++
+ 1 file changed, 144 insertions(+)
 
-diff --git a/drivers/clocksource/timer-riscv.c b/drivers/clocksource/timer-riscv.c
-index b310e6721fac774adf45f6e1aee00e490e66fb7a..c1e1b38f67c24f16b731d15b569e4b392e65c9ec 100644
---- a/drivers/clocksource/timer-riscv.c
-+++ b/drivers/clocksource/timer-riscv.c
-@@ -71,7 +71,7 @@ static int riscv_clock_shutdown(struct clock_event_device *evt)
- static unsigned int riscv_clock_event_irq;
- static DEFINE_PER_CPU(struct clock_event_device, riscv_clock_event) = {
- 	.name			= "riscv_timer_clockevent",
--	.features		= CLOCK_EVT_FEAT_ONESHOT,
-+	.features		= CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_PERCPU,
- 	.rating			= 100,
- 	.set_next_event		= riscv_clock_next_event,
- 	.set_state_shutdown	= riscv_clock_shutdown,
+diff --git a/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi b/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi
+index d084f0a424fe234877943cf9e3dd6a04ebd25e7d..62c56eb006cc2c565da2a5b46870e9ae85c8bc3b 100644
+--- a/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi
++++ b/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi
+@@ -2344,6 +2344,15 @@ clint_mtimer0: timer@70ac004000 {
+ 					      <&cpu3_intc 7>;
+ 		};
+ 
++		clint_stimer0: timer@70ac00d000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac00d000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu0_intc 5>,
++					      <&cpu1_intc 5>,
++					      <&cpu2_intc 5>,
++					      <&cpu3_intc 5>;
++		};
++
+ 		clint_mtimer1: timer@70ac014000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac014000 0x00000000 0x00008000>;
+@@ -2354,6 +2363,15 @@ clint_mtimer1: timer@70ac014000 {
+ 					      <&cpu7_intc 7>;
+ 		};
+ 
++		clint_stimer1: timer@70ac01d000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac01d000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu4_intc 5>,
++					      <&cpu5_intc 5>,
++					      <&cpu6_intc 5>,
++					      <&cpu7_intc 5>;
++		};
++
+ 		clint_mtimer2: timer@70ac024000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac024000 0x00000000 0x00008000>;
+@@ -2364,6 +2382,15 @@ clint_mtimer2: timer@70ac024000 {
+ 					      <&cpu11_intc 7>;
+ 		};
+ 
++		clint_stimer2: timer@70ac02d000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac02d000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu8_intc 5>,
++					      <&cpu9_intc 5>,
++					      <&cpu10_intc 5>,
++					      <&cpu11_intc 5>;
++		};
++
+ 		clint_mtimer3: timer@70ac034000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac034000 0x00000000 0x00008000>;
+@@ -2374,6 +2401,15 @@ clint_mtimer3: timer@70ac034000 {
+ 					      <&cpu15_intc 7>;
+ 		};
+ 
++		clint_stimer3: timer@70ac03d000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac03d000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu12_intc 5>,
++					      <&cpu13_intc 5>,
++					      <&cpu14_intc 5>,
++					      <&cpu15_intc 5>;
++		};
++
+ 		clint_mtimer4: timer@70ac044000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac044000 0x00000000 0x00008000>;
+@@ -2384,6 +2420,15 @@ clint_mtimer4: timer@70ac044000 {
+ 					      <&cpu19_intc 7>;
+ 		};
+ 
++		clint_stimer4: timer@70ac04d000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac04d000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu16_intc 5>,
++					      <&cpu17_intc 5>,
++					      <&cpu18_intc 5>,
++					      <&cpu19_intc 5>;
++		};
++
+ 		clint_mtimer5: timer@70ac054000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac054000 0x00000000 0x00008000>;
+@@ -2394,6 +2439,15 @@ clint_mtimer5: timer@70ac054000 {
+ 					      <&cpu23_intc 7>;
+ 		};
+ 
++		clint_stimer5: timer@70ac05d000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac05d000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu20_intc 5>,
++					      <&cpu21_intc 5>,
++					      <&cpu22_intc 5>,
++					      <&cpu23_intc 5>;
++		};
++
+ 		clint_mtimer6: timer@70ac064000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac064000 0x00000000 0x00008000>;
+@@ -2404,6 +2458,15 @@ clint_mtimer6: timer@70ac064000 {
+ 					      <&cpu27_intc 7>;
+ 		};
+ 
++		clint_stimer6: timer@70ac06d000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac06d000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu24_intc 5>,
++					      <&cpu25_intc 5>,
++					      <&cpu26_intc 5>,
++					      <&cpu27_intc 5>;
++		};
++
+ 		clint_mtimer7: timer@70ac074000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac074000 0x00000000 0x00008000>;
+@@ -2414,6 +2477,15 @@ clint_mtimer7: timer@70ac074000 {
+ 					      <&cpu31_intc 7>;
+ 		};
+ 
++		clint_stimer7: timer@70ac07d000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac07d000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu28_intc 5>,
++					      <&cpu29_intc 5>,
++					      <&cpu30_intc 5>,
++					      <&cpu31_intc 5>;
++		};
++
+ 		clint_mtimer8: timer@70ac084000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac084000 0x00000000 0x00008000>;
+@@ -2424,6 +2496,15 @@ clint_mtimer8: timer@70ac084000 {
+ 					      <&cpu35_intc 7>;
+ 		};
+ 
++		clint_stimer8: timer@70ac08d000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac08d000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu32_intc 5>,
++					      <&cpu33_intc 5>,
++					      <&cpu34_intc 5>,
++					      <&cpu35_intc 5>;
++		};
++
+ 		clint_mtimer9: timer@70ac094000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac094000 0x00000000 0x00008000>;
+@@ -2434,6 +2515,15 @@ clint_mtimer9: timer@70ac094000 {
+ 					      <&cpu39_intc 7>;
+ 		};
+ 
++		clint_stimer9: timer@70ac09d000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac09d000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu36_intc 5>,
++					      <&cpu37_intc 5>,
++					      <&cpu38_intc 5>,
++					      <&cpu39_intc 5>;
++		};
++
+ 		clint_mtimer10: timer@70ac0a4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac0a4000 0x00000000 0x00008000>;
+@@ -2444,6 +2534,15 @@ clint_mtimer10: timer@70ac0a4000 {
+ 					      <&cpu43_intc 7>;
+ 		};
+ 
++		clint_stimer10: timer@70ac0ad000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac0ad000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu40_intc 5>,
++					      <&cpu41_intc 5>,
++					      <&cpu42_intc 5>,
++					      <&cpu43_intc 5>;
++		};
++
+ 		clint_mtimer11: timer@70ac0b4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac0b4000 0x00000000 0x00008000>;
+@@ -2454,6 +2553,15 @@ clint_mtimer11: timer@70ac0b4000 {
+ 					      <&cpu47_intc 7>;
+ 		};
+ 
++		clint_stimer11: timer@70ac0bd000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac0bd000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu44_intc 5>,
++					      <&cpu45_intc 5>,
++					      <&cpu46_intc 5>,
++					      <&cpu47_intc 5>;
++		};
++
+ 		clint_mtimer12: timer@70ac0c4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac0c4000 0x00000000 0x00008000>;
+@@ -2464,6 +2572,15 @@ clint_mtimer12: timer@70ac0c4000 {
+ 					      <&cpu51_intc 7>;
+ 		};
+ 
++		clint_stimer12: timer@70ac0cd000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac0cd000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu48_intc 5>,
++					      <&cpu49_intc 5>,
++					      <&cpu50_intc 5>,
++					      <&cpu51_intc 5>;
++		};
++
+ 		clint_mtimer13: timer@70ac0d4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac0d4000 0x00000000 0x00008000>;
+@@ -2474,6 +2591,15 @@ clint_mtimer13: timer@70ac0d4000 {
+ 					      <&cpu55_intc 7>;
+ 		};
+ 
++		clint_stimer13: timer@70ac0dd000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac0dd000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu52_intc 5>,
++					      <&cpu53_intc 5>,
++					      <&cpu54_intc 5>,
++					      <&cpu55_intc 5>;
++		};
++
+ 		clint_mtimer14: timer@70ac0e4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac0e4000 0x00000000 0x00008000>;
+@@ -2484,6 +2610,15 @@ clint_mtimer14: timer@70ac0e4000 {
+ 					      <&cpu59_intc 7>;
+ 		};
+ 
++		clint_stimer14: timer@70ac0ed000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac0ed000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu56_intc 5>,
++					      <&cpu57_intc 5>,
++					      <&cpu58_intc 5>,
++					      <&cpu59_intc 5>;
++		};
++
+ 		clint_mtimer15: timer@70ac0f4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+ 			reg = <0x00000070 0xac0f4000 0x00000000 0x00008000>;
+@@ -2493,5 +2628,14 @@ clint_mtimer15: timer@70ac0f4000 {
+ 					      <&cpu62_intc 7>,
+ 					      <&cpu63_intc 7>;
+ 		};
++
++		clint_stimer15: timer@70ac0fd000 {
++			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
++			reg = <0x00000070 0xac0fd000 0x00000000 0x00001000>;
++			interrupts-extended = <&cpu60_intc 5>,
++					      <&cpu61_intc 5>,
++					      <&cpu62_intc 5>,
++					      <&cpu63_intc 5>;
++		};
+ 	};
+ };
 
 -- 
 2.47.3
