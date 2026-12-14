@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2482F606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6620C606A33F
 	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 23:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YHxCNMSI;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qLcWz3sV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FlxceVYb;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NPiELAvI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=GYMPAfDTMPE91pS7me2oISDlCveGvisVVpmhHGCmJR8=; b=YHxCNMSIzBbFtAubHAux5Kp6FF
-	hQqoDVAm+YXuPvjAjE0LT2tfekmeVdntG5h8AJz0aWkWug42f+QIS8bRJwVgDhAIVnjgwQ/Ogw5Cs
-	OSfZTYI7tl7XlKdUrW5042dyzd3Mth3BmWfmBzR28fB/yIGQEhWBSxCQh18aBc5fn1ndRrfG15HQ/
-	dW1D68kx+6Z3EHBRAxXAaTHh9abU3F99CEKfJ+Cyn0SlY8rEkfAc3pIq4XVWIwi+Okr/Qxl0OaGfV
-	WMgjXJb8Ixwyr2ehB44t+yp0UyfbbkhsyiDTmI4SbUMgXJlYBNuD8EIqON+Zqq9HtJjo8SlXl47FP
-	xPSi08Ig==;
+	bh=JgsCDsfXHtf5HcQSvh+tAZ0VLZNMqedP8fznZsS7/h0=; b=FlxceVYbXx37AjVhctb2SU3u38
+	AdG9Xy7yV+SROhpHaRmNe08szTR1dNoRCP7v52ftu4hR9e1yfl10TwgY30eNywE5XflTrvKqs5T6y
+	X/mUj5eMaUc1GDsD6pzuLcQkZtKsIynMoiCOO8fA0ugkxE2zJAsR9FlC2N9Gahsaj8WjQYxEh+EAr
+	PD/+e2kHKbVaNuGCR16fqFtLe5zoEawfRA64GKXlrSfRrJZ6hXX4yi/DkCzq8gmOyYfhIulc7G+I/
+	l40UCG3+44ENLhwndGLhVw8d6zDvOltTM1T7812EeDXw0WhqK4AAi5neThCbyGhE6DLfrR27vmBUX
+	z4UWHIpw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFdv-00000009DPu-3wjA;
-	Mon, 14 Dec 2026 23:39:45 +0000
-Received: from mail-ot1-x345.google.com ([2607:f8b0:4864:20::345])
+	id 1xdFdy-00000009DRa-11ZW;
+	Mon, 14 Dec 2026 23:39:46 +0000
+Received: from mail-dy1-x1346.google.com ([2607:f8b0:4864:20::1346])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFdr-00000009DNM-3DUH
+	id 1xdFdt-00000009DO2-3NLr
 	for linux-riscv@lists.infradead.org;
-	Mon, 14 Dec 2026 23:39:41 +0000
-Received: by mail-ot1-x345.google.com with SMTP id 46e09a7af769-847e2926d94so117973a34.0
-        for <linux-riscv@lists.infradead.org>; Mon, 14 Dec 2026 15:39:38 -0800 (PST)
+	Mon, 14 Dec 2026 23:39:43 +0000
+Received: by mail-dy1-x1346.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso117000eec.1
+        for <linux-riscv@lists.infradead.org>; Mon, 14 Dec 2026 15:39:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291578; x=1797896378; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797291580; x=1797896380; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eZW4gXO4cVzMvEBc0bkYPu6JMivPORFuy8JyZwIq5E8=;
-        b=qLcWz3sVQZl/4zv0F4aHa3ZIMDWYDoSmDCFLIZJR3oBTYk7/jA+lxoQvLKML7c9vEm
-         YjIQiNGTLFA3C8N3apokYsYV/aSdbppfBYlfqvVHdPMSEqzKvBmqYHlzh7CtbPW9m26p
-         DlR/VGu4+9VhglS0admf4cXDmX/x4YAZHu14U0ZyGPBQQtqisVxPsYvj17jkJA1TNgV+
-         Gfug6iFxbfOWDWQi+NcIBR6OXJOpSpc2aPghoRlIAv3s73LEknCYv7Zi5IMBiiEFTAR5
-         x93KKEZYC9ZcVtsTQrLGC6h+ZTeqU7S405pMBFMKY9nnRvkMeb4jXdhiKargBQskRcrR
-         oJtQ==
+        bh=KdIKB7awqSb+yGX4BIUBxFKzGlPU2Tou8EgbhpZuqn4=;
+        b=NPiELAvIu7VWZPWJ3PBpK1OqzeTiUVcPC08m9zSxSS5WDIe9wDUEeFT6go1Euufh5B
+         Di7rEEU6LgbnK3u40+Qy6rsUvDfUxa09gchIFYmCYfRt1VdPCdsI7wRrsC0S1WHnC8uz
+         lmadsqXljNj1YIQFuJkn8vHlwUK46nNHeb2TJwmTDPlwQHXbvMrumOlS5P2FPN3jtT+/
+         miIt8f9BfYizrA1PB47M/IrzgeufufCbjZ+EmbNfuA6oqCCYbZh8Blhtg5hvUVwdYg8i
+         VglpSi518pp66QfN/62fuHlClHITuGjIOuD+ITVrWJzJCXO63ybyLKxItXMmjjiJE7dw
+         OuFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291578; x=1797896378;
+        d=1e100.net; s=20260707; t=1797291580; x=1797896380;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eZW4gXO4cVzMvEBc0bkYPu6JMivPORFuy8JyZwIq5E8=;
-        b=zVoLpeDhhZgYdPBXdk8JN3IMZ0zx73bn9prXItG3QfhRVVvrH9pehJD3D9Dh0o0ycY
-         rApBXGwTpFensvG6QQ1vyAicwb+UKyQA/0wK3VAiL7bCjLpyDwoLNssXWcSRlPq2OiX4
-         Ew4eQBAd7hVryjuAx+8T5ZvuL/o+9R6OIrlqt/0chaM6VEBKo6aRQBMKNCeL29AW85Zl
-         OgCmzZHDNyoOk2ycA/D7TTbCHxyuV+rFRbDw+30bIjd0f8dxIPrZSvkq4yCOE5y7rgTm
-         +Mh+zEAQ7EpehE77I6MkEApCPJJmZ/KAM/FYRp04c9GCeM57tRCD6jJobVrNixT9t+9m
-         v5Hw==
-X-Forwarded-Encrypted: i=1; AL+hErFZ6THezqyN7m37OkHB4tyQ2nzcDw+XVjwuEfaEEQdgG6e4mPdPDt1ExsGfpyiIGQMmnGgAvHgqxtu/uQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/rU+VGC2BwauygaXNccrLw780dLQ6ENidLVdkC0DWqUj391xT4
-	Rm9+zaeR805I9niQ+KLnHHyhSt9gG+t22IHWlw7yNaL5N2NDF8QD6ifEZfbTILtxRvX8XrFXGrv
-	PiiwjLwA3FA==
-X-Received: from otbu10.prod.google.com ([2002:a05:6830:6dca:b0:864:8d6c:3c6c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:2309:b0:862:acfe:9281
- with SMTP id 46e09a7af769-8657990d0d8mr459427a34.15.1797291577838; Mon, 14
- Dec 2026 15:39:37 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:39:19 -0800
+        bh=KdIKB7awqSb+yGX4BIUBxFKzGlPU2Tou8EgbhpZuqn4=;
+        b=nWOJ3aPtWDHoHpgjN2TQZwqd5fudqLKZSaf7MGr1NMKKJedyyjRcftpXBMvY5S5oFa
+         VL16abxA/xxI1h7GJVpzY09khM22tC8i63QRNvxIcJun6p+fnqedcTU2sLDSbsJFvHmT
+         HHUUa3i9UmuCK1qHuYc6pQZTTlN7e4EnwyEfdEOrQOgVibAzIxWeHnOTAHaGIaukENeH
+         dy9zH3q04miad1CxZXPobutInmtR6KSqdZv2z5Vonkpq1gx14fyZtCPN8rcfE42z74e/
+         B90VUQOx8RYwXpS7oEMMKbCPRgCAOyugZTa5zKCJFpHo25Dg/pC/CLtKvfg7bTWx0rSS
+         oEqQ==
+X-Forwarded-Encrypted: i=1; AL+hErH8VckGY8h3LLHYB0dviNujwH48J2V9ApyysmbYT5YgtxKKaLIVBxvEmcs+sY147sa8AQn0dEzfqhCxbg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGxRC3RgQ53cof5ryPFB3jWgd54ccGzbklEysYln6ki6xoO+D5l
+	mh0Ob5aQFjGCiE9Vcgf1bgxUZBoz65y7YWzYYzA44Vaxdhe6TN1DgPjcCICC8OR0idvNBrQrUga
+	z+9GS6CxskQ==
+X-Received: from dybry7.prod.google.com ([2002:a05:7301:4d07:b0:389:e6cb:b515])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6404:b0:387:47d9:aa0e
+ with SMTP id 5a478bee46e88-38a40bb3c7bmr373248eec.31.1797291579741; Mon, 14
+ Dec 2026 15:39:39 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:39:20 -0800
 In-Reply-To: <20261214233929.2816999-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261214233929.2816999-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233929.2816999-2-irogers@google.com>
-Subject: [RFC PATCH v2 01/11] tools headers: Add linux/kmsan-checks.h copy
- from the kernel sources
+Message-ID: <20261214233929.2816999-3-irogers@google.com>
+Subject: [RFC PATCH v2 02/11] tools headers: Add linux/nospec.h copy from the
+ kernel sources
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, dylanbhatch@google.com
@@ -86,8 +86,8 @@ Cc: linux-perf-users@vger.kernel.org, peterz@infradead.org,
 	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
 	linux-s390@vger.kernel.org, wnliu@google.com, Ian Rogers <irogers@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_153940_078133_DA356F17 
-X-CRM114-Status: GOOD (  16.96  )
+X-CRM114-CacheID: sfid-20261214_153941_934175_48CBDE9F 
+X-CRM114-Status: GOOD (  24.63  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,134 +109,199 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Copy include/linux/kmsan-checks.h to tools/include/linux/kmsan-checks.h
-so host tools in tools/ can compile kernel sources using
-kmsan_unpoison_memory() without referencing ../../include/linux
-directly, and register it in tools/perf/check-headers.sh.
+Copy include/linux/nospec.h to tools/include/linux/nospec.h (using the
+standard /* ... */ header SPDX comment style), include
+<asm-generic/bitsperlong.h> in tools/include/linux/kernel.h for
+BITS_PER_LONG, and register linux/nospec.h in
+tools/perf/check-headers.sh.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/include/linux/kmsan-checks.h | 98 ++++++++++++++++++++++++++++++
- tools/perf/check-headers.sh        |  1 +
- 2 files changed, 99 insertions(+)
- create mode 100644 tools/include/linux/kmsan-checks.h
+ tools/include/linux/kernel.h |   1 +
+ tools/include/linux/nospec.h | 149 +++++++++++++++++++++++++++++++++++
+ tools/perf/check-headers.sh  |   1 +
+ 3 files changed, 151 insertions(+)
+ create mode 100644 tools/include/linux/nospec.h
 
-diff --git a/tools/include/linux/kmsan-checks.h b/tools/include/linux/kmsan-checks.h
+diff --git a/tools/include/linux/kernel.h b/tools/include/linux/kernel.h
+index c8c18d3908a9..e0108edc2251 100644
+--- a/tools/include/linux/kernel.h
++++ b/tools/include/linux/kernel.h
+@@ -11,6 +11,7 @@
+ #include <linux/panic.h>
+ #include <endian.h>
+ #include <byteswap.h>
++#include <asm-generic/bitsperlong.h>
+ #include <linux/container_of.h>
+ 
+ #ifndef UINT_MAX
+diff --git a/tools/include/linux/nospec.h b/tools/include/linux/nospec.h
 new file mode 100644
-index 000000000000..e1082dc40abc
+index 000000000000..a9a0bbf0538c
 --- /dev/null
-+++ b/tools/include/linux/kmsan-checks.h
-@@ -0,0 +1,98 @@
++++ b/tools/include/linux/nospec.h
+@@ -0,0 +1,149 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * KMSAN checks to be used for one-off annotations in subsystems.
-+ *
-+ * Copyright (C) 2017-2022 Google LLC
-+ * Author: Alexander Potapenko <glider@google.com>
-+ *
-+ */
++// Copyright(c) 2018 Linus Torvalds. All rights reserved.
++// Copyright(c) 2018 Alexei Starovoitov. All rights reserved.
++// Copyright(c) 2018 Intel Corporation. All rights reserved.
 +
-+#ifndef _LINUX_KMSAN_CHECKS_H
-+#define _LINUX_KMSAN_CHECKS_H
++#ifndef _LINUX_NOSPEC_H
++#define _LINUX_NOSPEC_H
 +
-+#include <linux/types.h>
++#include <linux/compiler.h>
++#include <asm/barrier.h>
 +
-+#ifdef CONFIG_KMSAN
++struct task_struct;
 +
-+/**
-+ * kmsan_poison_memory() - Mark the memory range as uninitialized.
-+ * @address: address to start with.
-+ * @size:    size of buffer to poison.
-+ * @flags:   GFP flags for allocations done by this function.
-+ *
-+ * Until other data is written to this range, KMSAN will treat it as
-+ * uninitialized. Error reports for this memory will reference the call site of
-+ * kmsan_poison_memory() as origin.
-+ */
-+void kmsan_poison_memory(const void *address, size_t size, gfp_t flags);
-+
-+/**
-+ * kmsan_unpoison_memory() -  Mark the memory range as initialized.
-+ * @address: address to start with.
-+ * @size:    size of buffer to unpoison.
-+ *
-+ * Until other data is written to this range, KMSAN will treat it as
-+ * initialized.
-+ */
-+void kmsan_unpoison_memory(const void *address, size_t size);
-+
-+/**
-+ * kmsan_check_memory() - Check the memory range for being initialized.
-+ * @address: address to start with.
-+ * @size:    size of buffer to check.
-+ *
-+ * If any piece of the given range is marked as uninitialized, KMSAN will report
-+ * an error.
-+ */
-+void kmsan_check_memory(const void *address, size_t size);
-+
-+/**
-+ * kmsan_copy_to_user() - Notify KMSAN about a data transfer to userspace.
-+ * @to:      destination address in the userspace.
-+ * @from:    source address in the kernel.
-+ * @to_copy: number of bytes to copy.
-+ * @left:    number of bytes not copied.
-+ *
-+ * If this is a real userspace data transfer, KMSAN checks the bytes that were
-+ * actually copied to ensure there was no information leak. If @to belongs to
-+ * the kernel space (which is possible for compat syscalls), KMSAN just copies
-+ * the metadata.
-+ */
-+void kmsan_copy_to_user(void __user *to, const void *from, size_t to_copy,
-+			size_t left);
-+
-+/**
-+ * kmsan_memmove() - Notify KMSAN about a data copy within kernel.
-+ * @to:   destination address in the kernel.
-+ * @from: source address in the kernel.
-+ * @size: number of bytes to copy.
-+ *
-+ * Invoked after non-instrumented version (e.g. implemented using assembly
-+ * code) of memmove()/memcpy() is called, in order to copy KMSAN's metadata.
-+ */
-+void kmsan_memmove(void *to, const void *from, size_t to_copy);
-+
-+#else
-+
-+static inline void kmsan_poison_memory(const void *address, size_t size,
-+				       gfp_t flags)
-+{
-+}
-+static inline void kmsan_unpoison_memory(const void *address, size_t size)
-+{
-+}
-+static inline void kmsan_check_memory(const void *address, size_t size)
-+{
-+}
-+static inline void kmsan_copy_to_user(void __user *to, const void *from,
-+				      size_t to_copy, size_t left)
-+{
-+}
-+
-+static inline void kmsan_memmove(void *to, const void *from, size_t to_copy)
-+{
-+}
-+
++#ifndef barrier_nospec
++# define barrier_nospec() do { } while (0)
 +#endif
 +
-+#endif /* _LINUX_KMSAN_CHECKS_H */
++/**
++ * array_index_mask_nospec() - generate a ~0 mask when index < size, 0 otherwise
++ * @index: array element index
++ * @size: number of elements in array
++ *
++ * When @index is out of bounds (@index >= @size), the sign bit will be
++ * set.  Extend the sign bit to all bits and invert, giving a result of
++ * zero for an out of bounds index, or ~0 if within bounds [0, @size).
++ */
++#ifndef array_index_mask_nospec
++static inline unsigned long array_index_mask_nospec(unsigned long index,
++						    unsigned long size)
++{
++	/*
++	 * Always calculate and emit the mask even if the compiler
++	 * thinks the mask is not needed. The compiler does not take
++	 * into account the value of @index under speculation.
++	 */
++	OPTIMIZER_HIDE_VAR(index);
++	return ~(long)(index | (size - 1UL - index)) >> (BITS_PER_LONG - 1);
++}
++#endif
++
++/*
++ * array_index_nospec - sanitize an array index after a bounds check
++ *
++ * For a code sequence like:
++ *
++ *     if (index < size) {
++ *         index = array_index_nospec(index, size);
++ *         val = array[index];
++ *     }
++ *
++ * ...if the CPU speculates past the bounds check then
++ * array_index_nospec() will clamp the index within the range of [0,
++ * size).
++ */
++#define array_index_nospec(index, size)					\
++({									\
++	typeof(index) _i = (index);					\
++	typeof(size) _s = (size);					\
++	unsigned long _mask = array_index_mask_nospec(_i, _s);		\
++									\
++	BUILD_BUG_ON(sizeof(_i) > sizeof(long));			\
++	BUILD_BUG_ON(sizeof(_s) > sizeof(long));			\
++									\
++	(typeof(_i)) (_i & _mask);					\
++})
++
++#define __nospec_ulong(x)	((__force unsigned long)(x))
++
++/*
++ * ternary_nospec - 'cond ? a : b' as a data dependency
++ *
++ * Unlike '?:', both @a and @b are always evaluated, and which one is
++ * returned does not depend on a branch the CPU could mispredict.
++ *
++ * @cond is tested for non-zero. It has to be a value, not a test the
++ * compiler can turn back into a branch: if it has seen the same test
++ * before (e.g. an earlier 'if'), it may fold @cond to a constant. Use
++ * ternary_nospec_eq() for equality tests.
++ *
++ * Architectures can provide __ternary_nospec() as a test and conditional
++ * move.
++ */
++#ifndef __ternary_nospec
++static __always_inline unsigned long __ternary_nospec(unsigned long cond,
++		unsigned long a, unsigned long b)
++{
++	/* ~0 if cond == 0, 0 otherwise */
++	unsigned long mask = array_index_mask_nospec(cond, 1);
++
++	return (a & ~mask) | (b & mask);
++}
++#endif
++
++#define ternary_nospec(cond, a, b) ({					\
++	BUILD_BUG_ON(sizeof(cond) > sizeof(long));			\
++	BUILD_BUG_ON(sizeof(a) > sizeof(long));				\
++	BUILD_BUG_ON(sizeof(b) > sizeof(long));				\
++	(__force typeof((cond) ? (a) : (b)))				\
++		__ternary_nospec(__nospec_ulong(cond),			\
++				 __nospec_ulong(a), __nospec_ulong(b)); })
++
++/*
++ * ternary_nospec_eq - '(x == y) ? eq : ne' as a data dependency
++ *
++ * @x and @y are anything '==' accepts, and are compared the same way. The
++ * main use is checking an object's type before treating it as such, e.g.:
++ *
++ *	return ternary_nospec_eq(file->f_op, &socket_file_ops,
++ *				 file->private_data, NULL);
++ *
++ * The caller then tests the returned value, never 'x == y' itself. If that
++ * test is mispredicted, the code that runs speculatively sees NULL rather
++ * than an object of some other type. An earlier 'x == y' test would also
++ * let the compiler use one for the other, losing the dependency.
++ *
++ * The generic version subtracts and uses __ternary_nospec(). Architectures
++ * can provide __ternary_nospec_eq() as a compare and conditional move,
++ * which needs no register for the difference.
++ */
++#ifndef __ternary_nospec_eq
++static __always_inline unsigned long __ternary_nospec_eq(unsigned long x,
++		unsigned long y, unsigned long eq, unsigned long ne)
++{
++	return __ternary_nospec(x - y, ne, eq);
++}
++#endif
++
++/* @v converted to the type 'x == y' compares in, then to unsigned long */
++#define __nospec_eq_arg(x, y, v) \
++	__nospec_ulong((__force typeof(1 ? (x) : (y)))(v))
++
++#define ternary_nospec_eq(x, y, eq, ne) ({				\
++	(void)sizeof((x) == (y));					\
++	BUILD_BUG_ON(sizeof(1 ? (x) : (y)) > sizeof(long));		\
++	BUILD_BUG_ON(sizeof(eq) > sizeof(long));			\
++	BUILD_BUG_ON(sizeof(ne) > sizeof(long));			\
++	(__force typeof(1 ? (eq) : (ne)))				\
++		__ternary_nospec_eq(__nospec_eq_arg(x, y, x),		\
++				    __nospec_eq_arg(x, y, y),		\
++				    __nospec_ulong(eq), __nospec_ulong(ne)); })
++
++/* Speculation control prctl */
++int arch_prctl_spec_ctrl_get(struct task_struct *task, unsigned long which);
++int arch_prctl_spec_ctrl_set(struct task_struct *task, unsigned long which,
++			     unsigned long ctrl);
++/* Speculation control for seccomp enforced mitigation */
++void arch_seccomp_spec_mitigate(struct task_struct *task);
++
++#endif /* _LINUX_NOSPEC_H */
 diff --git a/tools/perf/check-headers.sh b/tools/perf/check-headers.sh
-index 531c0e0e84df..76fc6e20096c 100755
+index 76fc6e20096c..3e684c851a86 100755
 --- a/tools/perf/check-headers.sh
 +++ b/tools/perf/check-headers.sh
-@@ -28,6 +28,7 @@ declare -a FILES=(
-   "include/vdso/unaligned.h"
-   "include/linux/gfp_types.h"
-   "include/linux/hash.h"
-+  "include/linux/kmsan-checks.h"
-   "include/linux/list-sort.h"
-   "include/uapi/linux/hw_breakpoint.h"
-   "arch/x86/include/asm/cpufeatures.h"
+@@ -193,6 +193,7 @@ check include/uapi/asm-generic/mman.h '-I "^#include <\(uapi/\)*asm-generic/mman
+ check include/uapi/linux/mman.h       '-I "^#include <\(uapi/\)*asm/mman.h>"'
+ check include/linux/build_bug.h       '-I "^#\(ifndef\|endif\)\( \/\/\)* static_assert$"'
+ check include/linux/ctype.h	      '-I "isdigit("'
++check include/linux/nospec.h	      '-I "^.*[S]PDX-License-Identifier:"'
+ check lib/ctype.c		      '-I "^EXPORT_SYMBOL" -I "^#include <linux/export.h>" -B'
+ 
+ # diff non-symmetric files
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
