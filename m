@@ -2,105 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF21606A329
-	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 18:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4D6606A32C
+	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 18:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kBv34WqE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbTTnNbH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oL3P1L/B;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KlUFqZy7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
-	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:Cc:To:Message-Id
+	:Date:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=u9cUMFGHY/KUMIWLsZWZLlENGraaBs/lWJTgiRSAXQU=; b=kBv34WqE4107O4hiWdmSFjyytk
-	INt6ql/MeZ/A6po+yCruYxUdXIJ3oks84P62uLqOTX2g7WBdAFg6uPkeyqlun+da5yoaO8zCyCrcd
-	EBZIKtL2n4ivT36JFWjFBHIx1vPokAC3EL882wqMeRSLZ2FvpRD4H1923DuFhrzzh6Du0yok162GT
-	2MLgnkdojzzrArvoKNUqW8I9Vov6Nx+B+WoJMVc2KabOgo7BgcmUq1socouDVnr0o8veTgIz33Xj2
-	ET/w6yOnw1+bBdi6CknVZe+JfLMnqdmvHrxtVcxc0WKaMXAzD41fDij5GYnyZ2tfhYyN5reU6cHUv
-	PyPvf9nA==;
+	bh=bNzueh+M79xfkLN2jiknQ9PqKpukYvQ8XWJ93zd3jqo=; b=oL3P1L/B9TTIBi6Qxb0ncMa/Xd
+	mcIqNXXCdx7a6NLUl3oS1iOQbwSER8ttGv4kEnbDby/wacUyJkwda51f+AkwyIs/I5tOSQp39221w
+	GmrY419cL7U0WRBxmAmZWmqXkIBGEtd/ORbyRhgH6OZAjpLmQKc9rTX8leat4GNQzHzOLBghDcGMZ
+	6Pv3Crs4BNKgsZFJoRnO7JpTnxp2S1qgZmhIdjBbsXpLSc7sUGDHa89z2ITWGJ1JqkggP0fR+d05Y
+	GD0rDZ7jc/eJHpA26P10cs+j2MgKzMCYLgNjM6GzaWvIN2MvOW9Z1yqJRkMVUvvWoVzoZaYVU/Mlp
+	RM6OrX3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAh3-00000008V7B-0m5v;
-	Mon, 14 Dec 2026 18:22:37 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdAjp-00000008W43-3njB;
+	Mon, 14 Dec 2026 18:25:29 +0000
+Received: from mail-pi2-x09.google.com ([2607:f8b0:4864:3a::9])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdAh2-00000008V6p-2IHo
+	id 1xdAjn-00000008W3F-18bx
 	for linux-riscv@lists.infradead.org;
-	Mon, 14 Dec 2026 18:22:36 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2D3D262380;
-	Mon, 14 Dec 2026 18:22:35 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797272554;
-	b=YRQFV73oR9Z3gRHY0dboFK2MyAuLzFfeYE1gzRuAQJsST/AHWsZgtSvHAJS5z3BlvvL4
-	 5hh+SKMEZk38P9vONj55QU9tn8hew0s/xFIEBYW6JDM7cVmRdBnWyXPA/HCvf2svb5w9E
-	 Ib6yHSMbM7mt+YEXza+B6dusEVlY3yskZBxuyaZhVb+9vHik9QY61k8hf1Poc+p05a5qT
-	 vPl0MvsDVaJ8zsccY9rwtNU5rihy8p6ZnNuApIRj9OW8WCV41SqfixH5HI+97iNkJWmWE
-	 +3pwG9Izu87w/g9/867bCWkfxDuTBIvmr7wkaHsWn5OEzBdiGGNQheuSQb+s0L28LxA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797272554;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sJfwxU519b3ssfDTL4V9TizH9nq0Te2MRnPxhU8KY/Y=;
-	b=2jho3ZDYqOjsHDMWCSdIUyL4pJR7rpzSOf0Nfwi3vlebxBOBSYJQudvZqxPqTEn4ZrtS
-	 cT0QpwxTsU49WMkQQHY1azA5dlYZ0Tw2Hv0fB5NYYaqzgAQp1C+4QC9St46RqImn+9jS2
-	 mylmT9t7beKFCESYGyWrmftJr+WX8piB6Jogu4EVFxyFbsOxz/BLs+BrFVrN5qfUjPVIo
-	 hrsxnDEp/XT6DnGs/XA3rAqT8VLhLigrk04fituNZp1z3iud2c+CUQz+X67MAVqwQcrjD
-	 i3komH1k8/dozPFtEqbCOs4V9OXyhR8Xbc+LJk0tSxlSi/94HW+dRtEQZfGjg2+TxkA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E10B81F01564;
-	Mon, 14 Dec 2026 18:22:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797272554;
-	bh=sJfwxU519b3ssfDTL4V9TizH9nq0Te2MRnPxhU8KY/Y=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kbTTnNbH6Xdql1Dl8aNtI0cAukXyaF3eNFSDQgbGwod3/ui05/+g7fhb8h7dvar3k
-	 4eZjmkk1GqS3PMD3nylM46TF4QBNO9MElGlO03EKUus0gPOK86S2ln1MidiZhkPEnV
-	 CqnbDw1fGM1Q8b6+T3AmsP9UDUUZcOUWVOdhgt40SeElHb1Fkpf0YTbIVuN2XGBv+g
-	 Yasyv9DDGiRRc4kBDi3NO3lWa6sGhkP9liLzg3t8QlHhA0aDx1bu6vCG6GATVdDmS3
-	 u7evraCnvRQWXNQQ7YrC4ctf/7xjMtnoz0YKUwln3mnFtQQ23QspCnx6G5K8k1T9Je
-	 zNK45SUdBEtjA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 725DD53CB5;
-	Mon, 14 Dec 2026 18:22:33 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 20:22:32 +0200
-Subject: [PATCH] riscv: vector: Preserve VXRM and VXSAT across XTheadVector
- switches
+	Mon, 14 Dec 2026 18:25:29 +0000
+Received: by mail-pi2-x09.google.com with SMTP id 41be03b00d2f7-ce1a8a56f40so522869a12.1
+        for <linux-riscv@lists.infradead.org>; Mon, 14 Dec 2026 10:25:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797272726; x=1797877526; darn=lists.infradead.org;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xkK5wMHRUnfFfzC/P6wEl2cRs6QO/K5Y/OZ8Jsxtj4E=;
+        b=KlUFqZy7FSYRbo5BwUwfNRuFBF6+FkpfMOHR/ydX3tH6V18zKpF84mhkmwmwylIpWl
+         9mFC2KZmxyaV2EjjPaU/bjlGLp0DDlFRcDUfFvXji1vZyPxW5KiatLVknQtdIUQKr6Mk
+         xtKurLvPLH+AqpMNO1Rc/zSrWvhQ+Iwa6kK45NiE6WpEEfRXxC+oqBNsnLTBPl1h5jMJ
+         kiPm108yiUED1RB0L3RFISqXAi26GP5EATFi5XOC44fNeoL4CE7x6UimgoeSGbVfcfIY
+         52XB6xS/f9M9kpNbNhjD4ws+YWEEKR0CguWe/9SHlT76LQmaAGAfxXf9ToPMlWnyoECg
+         bM1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272726; x=1797877526;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xkK5wMHRUnfFfzC/P6wEl2cRs6QO/K5Y/OZ8Jsxtj4E=;
+        b=eoG7sysUi1t9M7J8VJO9EXTs2fD3BOmVG+PefHH/2/xxxG3KaH3Qhbv8aMeQ+z+u5o
+         dhfjS970h4VKPMeiyvJlKIk5/j9woOr4ta5bbgiknBxuOfLCN3DG0dYQejQv9v4W6Ser
+         4BwjRFpLCJUULk+o/IjE4YlSC9K8LpMW2j1bePRXJNkRalsKwJLWUuxS2bjNqPNp7DEO
+         u9vT5gKTG64rHoZ4yN7/rfCY337onXNsG9WcGCf5pSLG2c5lLoc2d1EJJfhd455UX8oA
+         uTfq+yOPjysqGon/qbwRFSCVkTLBtFNd+0u0jcbPuiCnxSLTvZvGwk2LlxQZCJmYfOd2
+         Hm2g==
+X-Forwarded-Encrypted: i=1; AL+hErFD8qJ+QM7FFQX/H/yluckJaEyJPb1ShwbHlu4OnM08VbSOYnBdN0QAVPlp5J+mAjrdRqiPvCpgbHye+g==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8ZCrZpMJ6IB7Eme/gTFura/8ZhS/TCPBLeU2T3iV+Gh+pN4UZ0
+	tyJXkuedfsg/u5CZC/tPlg0VLlz3NqNYhdw5r8CQwj3n9sH4DFb14n0a
+X-Gm-Gg: AZFdTZcEqElnFKD6lKg+j2PEXKNd2R9hodyoXo2n8Tk6g2ovp1ISHtMbQNJwaIf21cl
+	oGSFQccm2R5x7eezQtZvm+5abE/AO/m7kk1KUWe4SRrHFxOECYZGmZxtTDRfUChbB3qOxC03f6A
+	VpKStVHJY0UskpUwzlYwU9XwJiOURA2fBFCHF5jag47YPVG/L4dZkWOI7E0Jw9T/bHpotPqUgqp
+	HQsLA7kRM3N04dcVIouZ+whAkC5XN2YYv5DWe8LfML+TVoXikV5G54T2ehLYcFY07zALcp3gU5F
+	cS1nDZj8zfX+YTj/H9YQIQ+OnKxcB+e4VoDdk61z54DuU6lFfDjnIrn85XKTdVRwJHJUg5Bt9Jj
+	/MINSChV76f1CUoIORFSFuoqfgQEuLNjlnGSLZ/rNT5EEKsn3UPQp5HMMW1g0uLfwLX+xstsSu4
+	7WGJkoysQxE3cxgkVdYalRKauOYEA95mZnIzHFDlX7IOJPd7NNHyKiRfkqsXlUkVtfExYLUzTF5
+	EBHXMAc3S66TlbtaaxEev/PVs6PNXXf9wlBqDqxqLNbQzMyFRZAsG+Qq+PQvRHQMq0UJGWDxTgy
+	SXwjjsqcheSizFUf8PJ9agQ537iU8EMlzfErOJrt6h+Zs45o9eMVWBztcLCdygSp4B/LYdh2tWN
+	bE173gtNDM/KVg0c+eEaWP3j1FoPAcBZ6cyZhwhTRyXZ21foX1n+TiUW9GDxRAA==
+X-Received: by 2002:a05:6a21:2d98:b0:3f9:9114:8048 with SMTP id adf61e73a8af0-42341815de5mr6873212637.43.1797272725864;
+        Mon, 14 Dec 2026 10:25:25 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbda42asm4133066a12.16.2026.12.14.10.25.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 10:25:25 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261214-riscv-xtheadvector-vcsr-v1-1-cdf8431d8c52@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CIBBFr9LMWqIg7cKrGBcwjIILMDMtIWl6d
- 0GX7+W/v4MQJxK4TTsw1SSp5A76NAFGl1+kUugM5mIWbbRVnASramskFyrhWlhVFFbWXmdtbJj
- RL9DrD9Mztd/z/fFn2fy7F+NuLLwTUp5dxjgUlkDtPCQcxxdc4lS7mAAAAA==
-X-Change-ID: 20261214-riscv-xtheadvector-vcsr-4435124d5cb6
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Andy Chiu <tchiu@tenstorrent.com>, 
- Charlie Jenkins <thecharlesjenkins@gmail.com>, stable@vger.kernel.org, 
- Gleb Pesin <dormancygrace@gmail.com>
+Subject: Re: [RFC PATCH v2 34/43] mm/damon/lru_sort: Initialise the stub
+ access pattern at boot
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Tue, 15 Dec 2026 05:06:06 +1100
+Message-Id: <179727156668.65.8932680672245043091.b4-reply@b4>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Alexandre Ghiti <alex@ghiti.fr>, 
+ Anshuman Khandual <anshuman.khandual@arm.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Ard Biesheuvel <ardb@kernel.org>, 
+ bpf@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
+ damon@lists.linux.dev, "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Eric Curtin <eric.curtin@docker.com>, 
+ Greg Marsden <greg.marsden@oracle.com>, Guo Ren <guoren@kernel.org>, 
+ Ivan Ivanov <ivan.ivanov@suse.com>, Kalesh Singh <kaleshsingh@google.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-riscv@lists.infradead.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
+ Miroslav Benes <mbenes@suse.cz>, Matthias Brugger <mbrugger@suse.com>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+ Ryan Roberts <ryan.roberts@arm.com>, SJ Park <sj@kernel.org>, 
+ Vlastimil Babka <vbabka@suse.cz>, Will Deacon <will@kernel.org>
+In-Reply-To: <20261201015240.1017259-35-ericcurtin17@gmail.com>
+References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+ <20261201015240.1017259-35-ericcurtin17@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797272553; l=6897;
- i=dormancygrace@gmail.com; s=20261006; h=from:subject:message-id;
- bh=Z1paUxEzQoqqK98RPZ9nd2/w1g/e0hc+ytFgjE3iz5U=;
- b=gIThXmFXUH0QrcVQnCHADwnH5vTCt6qqaFjRzWu6G4/0xLkWV6QuAC/evSC5mK1yX0Rafqvdb
- ujUPFuUMO+8CWzjIHEEHFUyeimzgZlAZlBf8a0EnFBhyvtDtvaqz1KS
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=Ha8pk6XE0bhPh/mNtu1MKWgYqiX+CxZdhLyDR1rgD/M=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/20261006 with
- auth_id=1121
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_102527_314093_3C910F9B 
+X-CRM114-Status: UNSURE (   8.38  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,186 +118,31 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+Hi Eric and Ryan,
 
-On the T-Head C906 in the SG2002, VXRM and VXSAT alias bits 10:9
-and 8 of FCSR. Writing these CSRs can leave the vector state clean.
-This breaks two assumptions in the context switch code.
+On Tue, 01 Dec 2026 01:52:06 +0000 Eric Curtin wrote:
 
-First, switching the FPU restores the incoming FCSR before saving
-the outgoing vector state. A vector save can therefore sample the
-incoming task's rounding mode and saturation flag. Switch the vector
-state first on XTheadVector systems.
+> Define the pattern with DEFINE_GLOBAL_PAGE_SIZE_VAR(), which keeps the
+> plain initialiser for a fixed page size and otherwise fills it in once
+> the page size is known at boot.
 
-Second, a task can change just these fields after a vector restore.
-If VS stays clean, the save skips the vector state entirely. The
-deferred vector restore then overwrites the correct FCSR fields with
-the old values in thread.vstate.vcsr.
+The DAMON change looks good to me.
 
-For example, prime the vector state with vsetvli, set VXRM to 1 and
-VXSAT to 0, and let another task run on the same CPU. On resuming,
-set VXRM to 2 and VXSAT to 1 and spin until preempted again. A
-stopped task can have 5 in FCSR[10:8] but still have 2 in the vector
-regset's vcsr. On return to userspace it reads back 2. A system call
-in the spin loop can hide the problem by dirtying the vector state.
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
-Refresh only the two shared fields for a clean XTheadVector context.
-Enable FS and the T-Head vector unit for the reads and restore the
-previous status afterwards. Leave VS=Initial alone as it can mean
-that a deferred restore is pending and the hardware state does not
-belong to this task.
-
-Tested on a single-core SG2002 running Linux 7.3.8 with downstream
-patches. Both kernels already switched the vector state first. With
-only that ordering fix, all 128 CSR-only handoffs lost the new value.
-Refreshing the shared fields reduced the failures to zero. A separate
-test of vnclipu after preemption went from 176 incorrect results out
-of 512 elements to none.
-
-OpenAI Codex helped diagnose the failure, write the fix and this
-changelog, and run the tests on the board.
-
-Fixes: d863910eabaf ("riscv: vector: Support xtheadvector save/restore")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
-Additional test details for the Sipeed NanoKVM PCIe (SG2002, C906,
-VLEN 128). Two tasks on one CPU passed control through shared memory.
-The task under test issued no system calls between writing the CSRs
-and being preempted. The same GCC-built binaries ran on both kernels.
-
-Failures on downstream Linux 7.3.8:
-
-                                      Ordering only    Both fixes
-CSR-only handoffs                         128/128          0/128
-Stopped child, vector regset stale          64/64           0/64
-Handoffs with vsetvli before CSR writes      0/128          0/128
-Incorrect vnclipu output elements          176/512          0/512
-Busy-loop runs with a CSR mismatch          50/50           0/50
-
-Both kernels included the switch ordering change. This comparison
-isolates the clean-state fix. The stopped-child test read the FP and
-vector regsets without modifying either one.
-
-I also built the affected objects on v7.4-rc7 with XTheadVector,
-with standard V only, and with vector support disabled. Hardware
-testing used the downstream kernels only.
----
- arch/riscv/include/asm/switch_to.h |  5 ++++-
- arch/riscv/include/asm/vector.h    | 46 +++++++++++++++++++++-----------------
- 2 files changed, 29 insertions(+), 22 deletions(-)
-
-diff --git a/arch/riscv/include/asm/switch_to.h b/arch/riscv/include/asm/switch_to.h
-index 970f899..822dd19 100644
---- a/arch/riscv/include/asm/switch_to.h
-+++ b/arch/riscv/include/asm/switch_to.h
-@@ -134,9 +134,12 @@ do {							\
- 	struct task_struct *__prev = (prev);		\
- 	struct task_struct *__next = (next);		\
- 	__set_prev_cpu(__prev->thread);			\
-+	/* C906 FCSR aliases VXRM/VXSAT: save V before restoring next FCSR. */ \
-+	if (has_xtheadvector())				\
-+		__switch_to_vector(__prev, __next);	\
- 	if (has_fpu())					\
- 		__switch_to_fpu(__prev, __next);	\
--	if (has_vector() || has_xtheadvector())		\
-+	if (has_vector() && !has_xtheadvector())		\
- 		__switch_to_vector(__prev, __next);	\
- 	if (has_srmcfg())				\
- 		__switch_to_srmcfg(__next);		\
-diff --git a/arch/riscv/include/asm/vector.h b/arch/riscv/include/asm/vector.h
-index 3381a53..08268f8 100644
---- a/arch/riscv/include/asm/vector.h
-+++ b/arch/riscv/include/asm/vector.h
-@@ -131,6 +131,20 @@ static __always_inline bool riscv_v_is_on(void)
- 	return !!(csr_read(CSR_SSTATUS) & SR_VS);
- }
- 
-+/*
-+ * XTheadVector uses separate CSRs. The C906 requires FS for both.
-+ * A clean vector context can also reach here with the vector unit off.
-+ */
-+static __always_inline unsigned long __xthead_vcsr_read(void)
-+{
-+	unsigned long status, vcsr;
-+
-+	status = csr_read_set(CSR_STATUS, SR_FS_DIRTY | SR_VS_THEAD);
-+	vcsr = csr_read(CSR_VXSAT) | (csr_read(CSR_VXRM) << CSR_VXRM_SHIFT);
-+	csr_write(CSR_STATUS, status);
-+	return vcsr;
-+}
-+
- static __always_inline void __vstate_csr_save(struct __riscv_v_ext_state *dest)
- {
- 	asm volatile (
-@@ -141,28 +155,8 @@ static __always_inline void __vstate_csr_save(struct __riscv_v_ext_state *dest)
- 		: :);
- 
- 	if (has_xtheadvector()) {
--		unsigned long status;
--
--		/*
--		 * CSR_VCSR is defined as
--		 * [2:1] - vxrm[1:0]
--		 * [0] - vxsat
--		 * The earlier vector spec implemented by T-Head uses separate
--		 * registers for the same bit-elements, so just combine those
--		 * into the existing output field.
--		 *
--		 * Additionally T-Head cores need FS to be enabled when accessing
--		 * the VXRM and VXSAT CSRs, otherwise ending in illegal instructions.
--		 * Though the cores do not implement the VXRM and VXSAT fields in the
--		 * FCSR CSR that vector-0.7.1 specifies.
--		 */
--		status = csr_read_set(CSR_STATUS, SR_FS_DIRTY);
--		dest->vcsr = csr_read(CSR_VXSAT) | csr_read(CSR_VXRM) << CSR_VXRM_SHIFT;
--
-+		dest->vcsr = __xthead_vcsr_read();
- 		dest->vlenb = riscv_v_vsize / 32;
--
--		if ((status & SR_FS) != SR_FS_DIRTY)
--			csr_write(CSR_STATUS, status);
- 	} else {
- 		dest->vcsr = csr_read(CSR_VCSR);
- 		dest->vlenb = csr_read(CSR_VLENB);
-@@ -314,6 +308,16 @@ static inline void riscv_v_vstate_save(struct __riscv_v_ext_state *vstate,
- 	if (__riscv_v_vstate_check(regs->status, DIRTY)) {
- 		__riscv_v_vstate_save(vstate, vstate->datap);
- 		__riscv_v_vstate_clean(regs);
-+	} else if (has_xtheadvector() &&
-+		   __riscv_v_vstate_check(regs->status, CLEAN)) {
-+		/*
-+		 * C906 aliases VXRM/VXSAT in FCSR. Writing these CSRs can
-+		 * leave VS clean, yet the deferred vector restore writes
-+		 * them back after FCSR. Refresh only the shared fields.
-+		 * INITIAL can mean a restore is pending, so hardware need
-+		 * not belong to this task in that state.
-+		 */
-+		vstate->vcsr = __xthead_vcsr_read();
- 	}
- }
- 
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261214-riscv-xtheadvector-vcsr-4435124d5cb6
-
-Best regards,
---  
-Gleb Pesin <dormancygrace@gmail.com>
-
-
+Thanks,
+Aveline Noir
 
 _______________________________________________
 linux-riscv mailing list
