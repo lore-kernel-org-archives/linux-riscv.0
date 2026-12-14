@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C54606A32C
-	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 09:59:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B0C606A685
+	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 09:59:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a/64AXmv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azeM2unq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YMx/2bcj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/ZtzwP9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gmiPrpLdD7121INhuY+Wn9SQ2+I7umGBOP10m1W6D0A=; b=a/64AXmv6HHirSWw2iqKG3mSsq
-	a/WKXgO7f0L+Z//e63ieriMMa3jSD9TKfFlS0MGwl196aYJc/NoJsY//PIporAgMaY2K36dSa85Tb
-	C1jPCG5dIFq7E3fbza8uNGtXjoY80E02rM1kcH4knZK4keJkFfvgsW7UPvn9wfenO89I7WIlIaFRx
-	v3WvF32K45Ef47HrqHuDUS3ilISijELtgcBV95pRMJYqgBvN4bd5+2+TQof03BtYyxcPcamrNu9Yj
-	DCNd02o7az8nOYQTy2a5Fe1By+XQpEjRcjZ0x0WhUl8clJtFfE9dxOi+Ud7DmIRMOAYEKIeltt9yd
-	Ka3jDxKA==;
+	bh=LAzryFl0ouWPgNMsS5mQXZ34VtYEx7pzHzmH+DR3dww=; b=YMx/2bcjiQVyhphdpqfKBKwa2m
+	tk3KRfpSN41FzJlmAB9YI9aJz5gSzrUu14aKkhjUfzoqi6Lz6vVd8EFd3FfAqv0nFQV0BhMd26s2L
+	q6vLj7jYfqKgdmrMCO2vwEiwE5pNkiw6xzopQiT0UK0PdtTp4zorwpbnlxFaJ6dAIJ7Cfmsxfwr1I
+	jHVopd297w7X4vbod+Om1p+8j8lXpc2/33R8B5+9cqeAVqlQCyl7yqDYaRtwu1+bA702O2mMrV4vs
+	NNfRjxzBqxoA+NexKBI2mLr148Y8nTiQa8hTcaKpATxe3tNPeGod3OUm5T/QjhC5CJrGszxdJcBmP
+	+OF7Phbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2pq-000000071zE-3zyi;
+	id 1xd2pq-000000071z5-3Aen;
 	Mon, 14 Dec 2026 09:59:10 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2pp-000000071yi-3Shs
+	id 1xd2po-000000071yG-4B9G
 	for linux-riscv@lists.infradead.org;
 	Mon, 14 Dec 2026 09:59:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 725A9414C4;
-	Mon, 14 Dec 2026 09:59:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4589A61FDC;
+	Mon, 14 Dec 2026 09:59:08 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797242349;
-	b=UOyvexsXhsNmaM7rVr4KJCqn4KwQl0T202K5efcPmRyx68Hx4JX2COtaJjf/yfNeGy0z
-	 Apv7m3SNupsZkH67oQsHpx0X666eBpDpy7ccpzYV8Srf0jMXmNpAmTGSje1Nz0QPFvKXz
-	 VYQuruf/U+bCumczCUblVJbP810WRhWmMnvP10JEqp2HCUMn8AyWNt62233yYmybFz+nZ
-	 bxTjEOru/4+tH8rEh0PapwI7AwaXyGHYNzvl9yEf1wbm1Cb7U4kGbzopJ6fNw2hFJTbw1
-	 rK3naz9uUFUeO6VKtCdBhdCiiUdyWPjwmMK1SOvwKqscoU1mbLAdJPeq3nlucflAUMQ==
+	t=1797242348;
+	b=FF3FEDKBmzzrx/JlUezhE6wWeh5krSj1isaQSKPg1S0s/IhPk5hbhxn3TIHznUSftoX8
+	 Nw3dvE9vVgZzmwSg/Bp4L4tQ8mMG4n4v4iO6KInbFLjM9u+PbdqivCbKDlQ/bz9wbdyeV
+	 WQVQveWeOLrj0fYkrnWwcjMRXbDyMAXR8VgNx5/hlMKWtpDfqh4eOGx7l80f3sku0T9dT
+	 PjW+mLweE2edMF/F1epCWGaDr7oY15nOLAB3gIARXFv0hR5oszp3HiqS159SdjzqYuUnY
+	 U7X38SdMrS5AYexDyI2nb0ZVaew/8O+cK8vYKwdl3mwkxf2sUtio/aK4gFA2W7NdPcA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797242349;
+	c=relaxed/relaxed; t=1797242348;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YuOj+XF/msFIrWeHpbSvBjXHnLiGCM0DB+ZtzuloP2E=;
-	b=iOcAubk/QsIcumbh+crVd+LlnWstixSMJrGXAz3kJ6nBUdwo2P8AMcAw5W4wLUA7PN7T
-	 QvT3i3a5hkYuTTDKh+X4uVKqmwTgiFRKLP2+6PJGLrNvsZtxlb8ssHZIXEQkvcLKtNIE0
-	 BcReuFdvBVsn5LG8Y/UVFprtv1BsYryl7s1/s54gwgPe1ldJqsxJsmvE83X1ymnOitqSK
-	 EnrkSjsEV1fUHUEKLQeZQQKDw1PLWGBih4V2P8Hs9eNtw7okpWKyGutt0rUAY7XwMsdp1
-	 ZJsE3blu5W8Bhue9la0jUUETpYvI6fRDg6fmU5ECHjQAza0SYjJyEFQcrW37y1VtqYA==
+	bh=NNOXX6X+/lTKSQ88TxdmX+ZvIF/TKwO/+km8xSwwRg0=;
+	b=KHFtDO0mxkAGpw6HdiDkGVX4ANqChXsE/3v5PthYlWpO40aEE9H2/VHV0p7Bni5zXnGd
+	 RInB05yYYEbgEETaAwpptoV5t69aB9Ol82bHtv7anw+kc36ahGQ1vRCri/ZaE2K24rGub
+	 8tRUVeNBpuwhcTcTNOk1uNUJKh5rTbXi/MAg5or09C8c9bpl+ntccxuIyQGZkcr1hxMSM
+	 u1KOZA/a6sfE2/w+7c4lx9zskQMnxzLj8TpLEgWwgW2DfILgXVztbZ82oyNKMbXSmBswW
+	 KS+EnHt+pIvOf21IBqNkzmS0V06obQH9EfnMlee7cCYRBYjH2BUwe3ksAM36wz701Pg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F2C4C1F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id 223D81F00936;
 	Mon, 14 Dec 2026 09:59:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242349;
-	bh=YuOj+XF/msFIrWeHpbSvBjXHnLiGCM0DB+ZtzuloP2E=;
+	s=k20260515; t=1797242347;
+	bh=NNOXX6X+/lTKSQ88TxdmX+ZvIF/TKwO/+km8xSwwRg0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=azeM2unqr8P0Mbw7mevR6AiRj6E269SM78A7QFGt3escPSsDFN28nxzXxeJ/+E0H3
-	 ahspybXT+1Zr7lAtVbxqxydYdZwRSVgv9QG+L3RcJQVyka/l7wmnSm3x1AmbGA7vx+
-	 5ysRc8oNLW26FEtOsicEG3G+5uI0ch/SFBa6kGCo6oPUHC37mNuBU5A6iIuYun5m21
-	 bFJiTt8/f86YzSi6dh5MxMcAGsEjOrHZwBLRnyaE3YqLqsn9UQB1LGxoiAEP/YqrbZ
-	 GwrP9GAyKCAhn8+/6irSVmGKq6ygH1kMOoFfLWdYEDk61TITrbaAKjKKRGqJRsjHk1
-	 5lpia7wc8fnBw==
+	b=h/ZtzwP9wHrCdQ3Q/GhuDeCWpjWA/iOPkEup0DBPBqfdOsmeFdvE5YAEmqTRE11dL
+	 tOp2k2whA42PBjvdHJp9I7TfwK0SZmUSsJ2cTtiqyqHp8svCOpiC3uyS9ecP6odPD9
+	 8xXcAkoZKBdMBYyWDgaU79URQ2FipIU3aFf4c/7Zl3vv7H3vHqmSKJT5GF3ffJ2FQx
+	 jiL2nTWYO2EBcZbL5cjVJvyvmqoqiVbtCOOPTembIU4P6iu3LuAN29gXRTo/dXr6zd
+	 5PRCLlbPuakKclHJhN5PRLuYBq4EBuoI3q85dO8KOWTwPBnsq2VFQKfLryrygo+aNr
+	 aRiwtAASJlhKA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6414553AE0;
-	Mon, 14 Dec 2026 09:59:07 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A49B353ACC;
+	Mon, 14 Dec 2026 09:59:06 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 17:59:02 +0800
-Subject: [PATCH 5/6] clocksource/drivers/thead-c900-stimer: Add the
- supervisor timer compare driver
+Date: Mon, 14 Dec 2026 17:58:58 +0800
+Subject: [PATCH 1/6] riscv: dts: sophgo: sg2042: Fix the size of the ACLINT
+ MTIMER registers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261214-b4-sg2042-stimer-v1-5-1b6fd4be939c@iscas.ac.cn>
+Message-Id: <20261214-b4-sg2042-stimer-v1-1-1b6fd4be939c@iscas.ac.cn>
 References: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
 In-Reply-To: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -91,11 +91,11 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Thomas Gleixner <tglx@kernel.org>, Han Gao <gaohan@iscas.ac.cn>, 
  Peter Zijlstra <peterz@infradead.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797242344; l=8982;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797242344; l=7118;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=BfDRmUazCu4UZxRJfqqj9vDKX+0JMMUgrffXwxPqKro=;
- b=yHBDnaYKLELz+ygCkJlKfdIeNpUyQME4kzgF2MDsLaaCpyIw57NRr8YdS7VjHmjq5js3ZOXSg
- MAjpsPOJI0hBLrVwvsPudT7BO4twO24a7d/EwnFG/skfZ3RjMNbEYSL
+ bh=yaVmqSmNCjIRT4Yi+Bk+PH7cQ1gHKxie+ZATK6yiIq0=;
+ b=17jqKtLvCJx78rqUWePRWMAdtXxOogJO5p+AeUnbmOSUsyJsGQq2PEMTkHXk/QivvNxCmkNp1
+ /DEQxHLVTiLA2mAAuJCta5fVETeeydAKVe7E55Az/DhwvcY0tskl+vk
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -124,290 +124,164 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Han Gao <gaohan@iscas.ac.cn>
 
-The T-HEAD C900 CLINT has a memory-mapped supervisor timer compare
-register for each hart. Add a clock event driver for it, so that
-systems without Sstc can program timer events without an SBI call.
+The MTIMER registers of each SG2042 CLINT timer bank end at offset
+0xbfff, but the nodes extend to 0xffff and include the supervisor
+interrupt and timer registers. Set the size to 0x8000.
 
+Fixes: 1f4a994be2c3 ("riscv: dts: sophgo: separate sg2042 mtime and mtimecmp to fit aclint format")
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- drivers/clocksource/Kconfig                   |  10 ++
- drivers/clocksource/Makefile                  |   1 +
- drivers/clocksource/timer-thead-c900-stimer.c | 221 ++++++++++++++++++++++++++
- include/linux/cpuhotplug.h                    |   1 +
- 4 files changed, 233 insertions(+)
+ arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi | 32 ++++++++++++++---------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
-index da83483296d5a0aacb9b857b0cb02626f0e1bd0b..a4cb69acf6e6439bb181b73ca0530dd55a96e5f7 100644
---- a/drivers/clocksource/Kconfig
-+++ b/drivers/clocksource/Kconfig
-@@ -674,6 +674,16 @@ config RISCV_TIMER
- 	  is accessed via both the SBI and the rdcycle instruction.  This is
- 	  required for all RISC-V systems.
+diff --git a/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi b/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi
+index fd8906b313d2eb94376efc083d9655a97fdb89a3..d084f0a424fe234877943cf9e3dd6a04ebd25e7d 100644
+--- a/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi
++++ b/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi
+@@ -2336,7 +2336,7 @@ clint_mswi: interrupt-controller@7094000000 {
  
-+config THEAD_C900_ACLINT_STIMER
-+	bool "T-HEAD C900 ACLINT supervisor timer compare registers" if COMPILE_TEST
-+	depends on RISCV_TIMER
-+	default ARCH_SOPHGO || ARCH_THEAD
-+	help
-+	  This enables the memory-mapped supervisor timer compare registers
-+	  of the T-HEAD C900 CLINT. When firmware enables them, the kernel
-+	  programs timer events without an SBI call. If firmware does not
-+	  enable them, the kernel keeps using the SBI timer.
-+
- config CLINT_TIMER
- 	bool "CLINT Timer for the RISC-V platform" if COMPILE_TEST
- 	depends on GENERIC_SCHED_CLOCK && RISCV
-diff --git a/drivers/clocksource/Makefile b/drivers/clocksource/Makefile
-index 464ec6690ab6630437656495b4928f6e050c36d9..3ea5da2d189784c192feccbecb95d6ead13ccf4a 100644
---- a/drivers/clocksource/Makefile
-+++ b/drivers/clocksource/Makefile
-@@ -83,6 +83,7 @@ obj-$(CONFIG_INGENIC_TIMER)		+= ingenic-timer.o
- obj-$(CONFIG_CLKSRC_ST_LPC)		+= clksrc_st_lpc.o
- obj-$(CONFIG_X86_NUMACHIP)		+= numachip.o
- obj-$(CONFIG_RISCV_TIMER)		+= timer-riscv.o
-+obj-$(CONFIG_THEAD_C900_ACLINT_STIMER)	+= timer-thead-c900-stimer.o
- obj-$(CONFIG_CLINT_TIMER)		+= timer-clint.o
- obj-$(CONFIG_CSKY_MP_TIMER)		+= timer-mp-csky.o
- obj-$(CONFIG_GX6605S_TIMER)		+= timer-gx6605s.o
-diff --git a/drivers/clocksource/timer-thead-c900-stimer.c b/drivers/clocksource/timer-thead-c900-stimer.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..b89a323bf1ff43a9dfa23e09723ed32dabb647d9
---- /dev/null
-+++ b/drivers/clocksource/timer-thead-c900-stimer.c
-@@ -0,0 +1,221 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * T-HEAD C900 ACLINT supervisor timer compare register driver
-+ *
-+ * The T-HEAD C900 CLINT has a memory-mapped supervisor timer compare
-+ * register for each hart. The register raises the supervisor timer
-+ * interrupt, so the kernel can program timer events without an SBI call.
-+ */
-+
-+#define pr_fmt(fmt) "thead-c900-stimer: " fmt
-+
-+#include <linux/clockchips.h>
-+#include <linux/cpufeature.h>
-+#include <linux/cpuhotplug.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/of_irq.h>
-+#include <linux/percpu.h>
-+#include <clocksource/timer-riscv.h>
-+#include <asm/csr.h>
-+#include <asm/irq.h>
-+#include <asm/sbi.h>
-+#include <asm/timex.h>
-+#include <asm/vendorid_list.h>
-+
-+#define THEAD_C900_CSR_SXSTATUS		0x5c0
-+#define THEAD_C900_SXSTATUS_CLINTEE	BIT(17)
-+
-+static DEFINE_PER_CPU(void __iomem *, stimer_cmp);
-+static DEFINE_PER_CPU(struct clock_event_device, stimer_clockevent);
-+static bool stimer_cannot_wake_cpu __ro_after_init;
-+
-+static void stimer_write(u64 val)
-+{
-+	void __iomem *reg = __this_cpu_read(stimer_cmp);
-+
-+	/*
-+	 * Set the low word to all ones first. Each intermediate value is then
-+	 * at least the smaller of the old and the new value, so the update
-+	 * cannot raise an early interrupt.
-+	 */
-+	writel(U32_MAX, reg);
-+	writel(upper_32_bits(val), reg + 4);
-+	writel(lower_32_bits(val), reg);
-+
-+	/* Read back so that the writes complete before the function returns. */
-+	readl(reg);
-+}
-+
-+static int stimer_set_next_event(unsigned long delta,
-+				 struct clock_event_device *ce)
-+{
-+	stimer_write(get_cycles64() + delta);
-+	return 0;
-+}
-+
-+static void stimer_interrupt(void)
-+{
-+	struct clock_event_device *ce = this_cpu_ptr(&stimer_clockevent);
-+
-+	stimer_write(U64_MAX);
-+	ce->event_handler(ce);
-+}
-+
-+/* The device takes the supervisor timer interrupt while it is in use. */
-+static int stimer_set_oneshot(struct clock_event_device *ce)
-+{
-+	return riscv_timer_set_interrupt_handler(stimer_interrupt);
-+}
-+
-+static int stimer_oneshot_stopped(struct clock_event_device *ce)
-+{
-+	stimer_write(U64_MAX);
-+	return 0;
-+}
-+
-+static int stimer_shutdown(struct clock_event_device *ce)
-+{
-+	stimer_write(U64_MAX);
-+	return riscv_timer_set_interrupt_handler(NULL);
-+}
-+
-+static int stimer_starting_cpu(unsigned int cpu)
-+{
-+	struct clock_event_device *ce = per_cpu_ptr(&stimer_clockevent, cpu);
-+
-+	if (!per_cpu(stimer_cmp, cpu))
-+		return 0;
-+
-+	/* The compare registers raise interrupts only when CLINTEE is set. */
-+	if (!(csr_read(THEAD_C900_CSR_SXSTATUS) & THEAD_C900_SXSTATUS_CLINTEE)) {
-+		pr_warn("CPU%u: CLINTEE is clear, keeping the SBI timer\n", cpu);
-+		return 0;
-+	}
-+
-+	ce->name = "thead_c900_stimer";
-+	ce->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_PERCPU;
-+	if (stimer_cannot_wake_cpu)
-+		ce->features |= CLOCK_EVT_FEAT_C3STOP;
-+	ce->rating = 300;
-+	ce->cpumask = cpumask_of(cpu);
-+	ce->set_next_event = stimer_set_next_event;
-+	ce->set_state_oneshot = stimer_set_oneshot;
-+	ce->set_state_oneshot_stopped = stimer_oneshot_stopped;
-+	ce->set_state_shutdown = stimer_shutdown;
-+
-+	stimer_write(U64_MAX);
-+	clockevents_config_and_register(ce, riscv_timebase, 100, ULONG_MAX);
-+
-+	return 0;
-+}
-+
-+static int __init stimer_map(struct device_node *np)
-+{
-+	struct of_phandle_args parent;
-+	unsigned long hartid;
-+	struct resource res;
-+	void __iomem *base;
-+	unsigned int cpu;
-+	u32 i, nr;
-+	int rc;
-+
-+	nr = of_irq_count(np);
-+	rc = of_address_to_resource(np, 0, &res);
-+	if (rc)
-+		return rc;
-+	if (!nr || nr > resource_size(&res) / sizeof(u64))
-+		return -EINVAL;
-+
-+	base = of_iomap(np, 0);
-+	if (!base)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < nr; i++) {
-+		rc = of_irq_parse_one(np, i, &parent);
-+		if (rc)
-+			goto err_unmap;
-+
-+		rc = riscv_of_parent_hartid(parent.np, &hartid);
-+		of_node_put(parent.np);
-+		if (rc || parent.args_count != 1 ||
-+		    parent.args[0] != RV_IRQ_TIMER) {
-+			rc = -EINVAL;
-+			goto err_unmap;
-+		}
-+
-+		rc = riscv_hartid_to_cpuid(hartid);
-+		if (rc < 0)
-+			continue;
-+
-+		cpu = rc;
-+		if (per_cpu(stimer_cmp, cpu)) {
-+			rc = -EEXIST;
-+			goto err_unmap;
-+		}
-+		per_cpu(stimer_cmp, cpu) = base + i * sizeof(u64);
-+	}
-+
-+	return 0;
-+
-+err_unmap:
-+	for_each_possible_cpu(cpu) {
-+		void __iomem *reg = per_cpu(stimer_cmp, cpu);
-+
-+		if (reg >= base && reg < base + resource_size(&res))
-+			per_cpu(stimer_cmp, cpu) = NULL;
-+	}
-+	iounmap(base);
-+	return rc;
-+}
-+
-+static int __init stimer_init(struct device_node *unused)
-+{
-+	struct device_node *np;
-+	static bool done;
-+	int rc;
-+
-+	/*
-+	 * TIMER_OF_DECLARE calls this function once for each available node.
-+	 * The first call maps the registers of all available nodes, so that
-+	 * the boot CPU can use its register. Later calls do nothing.
-+	 */
-+	if (done)
-+		return 0;
-+	done = true;
-+
-+	if (riscv_isa_extension_available(NULL, SSTC) ||
-+	    sbi_get_mvendorid() != THEAD_VENDOR_ID) {
-+		pr_info("not used on this system\n");
-+		return 0;
-+	}
-+
-+	np = of_find_compatible_node(NULL, NULL, "riscv,timer");
-+	if (np) {
-+		stimer_cannot_wake_cpu =
-+			of_property_read_bool(np, "riscv,timer-cannot-wake-cpu");
-+		of_node_put(np);
-+	}
-+
-+	for_each_compatible_node(np, NULL, "thead,c900-aclint-stimer") {
-+		if (!of_device_is_available(np))
-+			continue;
-+
-+		rc = stimer_map(np);
-+		if (rc)
-+			pr_warn("%pOF: cannot use the compare registers: %d\n",
-+				np, rc);
-+	}
-+
-+	rc = cpuhp_setup_state(CPUHP_AP_THEAD_C900_STIMER_STARTING,
-+			       "clockevents/thead/c900-stimer:starting",
-+			       stimer_starting_cpu, NULL);
-+	if (rc)
-+		pr_err("cannot set up the CPU hotplug state: %d\n", rc);
-+
-+	return rc;
-+}
-+
-+TIMER_OF_DECLARE(thead_c900_stimer, "thead,c900-aclint-stimer", stimer_init);
-diff --git a/include/linux/cpuhotplug.h b/include/linux/cpuhotplug.h
-index 1b6dba159bb23cf5e6ba312d1e44c7665edadc88..75447067198c28f714895519fa2271f470527c5c 100644
---- a/include/linux/cpuhotplug.h
-+++ b/include/linux/cpuhotplug.h
-@@ -172,6 +172,7 @@ enum cpuhp_state {
- 	CPUHP_AP_ARC_TIMER_STARTING,
- 	CPUHP_AP_REALTEK_TIMER_STARTING,
- 	CPUHP_AP_RISCV_TIMER_STARTING,
-+	CPUHP_AP_THEAD_C900_STIMER_STARTING,
- 	CPUHP_AP_CLINT_TIMER_STARTING,
- 	CPUHP_AP_CSKY_TIMER_STARTING,
- 	CPUHP_AP_TI_GP_TIMER_STARTING,
+ 		clint_mtimer0: timer@70ac004000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac004000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac004000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu0_intc 7>,
+ 					      <&cpu1_intc 7>,
+@@ -2346,7 +2346,7 @@ clint_mtimer0: timer@70ac004000 {
+ 
+ 		clint_mtimer1: timer@70ac014000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac014000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac014000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu4_intc 7>,
+ 					      <&cpu5_intc 7>,
+@@ -2356,7 +2356,7 @@ clint_mtimer1: timer@70ac014000 {
+ 
+ 		clint_mtimer2: timer@70ac024000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac024000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac024000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu8_intc 7>,
+ 					      <&cpu9_intc 7>,
+@@ -2366,7 +2366,7 @@ clint_mtimer2: timer@70ac024000 {
+ 
+ 		clint_mtimer3: timer@70ac034000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac034000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac034000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu12_intc 7>,
+ 					      <&cpu13_intc 7>,
+@@ -2376,7 +2376,7 @@ clint_mtimer3: timer@70ac034000 {
+ 
+ 		clint_mtimer4: timer@70ac044000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac044000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac044000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu16_intc 7>,
+ 					      <&cpu17_intc 7>,
+@@ -2386,7 +2386,7 @@ clint_mtimer4: timer@70ac044000 {
+ 
+ 		clint_mtimer5: timer@70ac054000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac054000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac054000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu20_intc 7>,
+ 					      <&cpu21_intc 7>,
+@@ -2396,7 +2396,7 @@ clint_mtimer5: timer@70ac054000 {
+ 
+ 		clint_mtimer6: timer@70ac064000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac064000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac064000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu24_intc 7>,
+ 					      <&cpu25_intc 7>,
+@@ -2406,7 +2406,7 @@ clint_mtimer6: timer@70ac064000 {
+ 
+ 		clint_mtimer7: timer@70ac074000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac074000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac074000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu28_intc 7>,
+ 					      <&cpu29_intc 7>,
+@@ -2416,7 +2416,7 @@ clint_mtimer7: timer@70ac074000 {
+ 
+ 		clint_mtimer8: timer@70ac084000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac084000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac084000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu32_intc 7>,
+ 					      <&cpu33_intc 7>,
+@@ -2426,7 +2426,7 @@ clint_mtimer8: timer@70ac084000 {
+ 
+ 		clint_mtimer9: timer@70ac094000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac094000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac094000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu36_intc 7>,
+ 					      <&cpu37_intc 7>,
+@@ -2436,7 +2436,7 @@ clint_mtimer9: timer@70ac094000 {
+ 
+ 		clint_mtimer10: timer@70ac0a4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac0a4000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac0a4000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu40_intc 7>,
+ 					      <&cpu41_intc 7>,
+@@ -2446,7 +2446,7 @@ clint_mtimer10: timer@70ac0a4000 {
+ 
+ 		clint_mtimer11: timer@70ac0b4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac0b4000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac0b4000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu44_intc 7>,
+ 					      <&cpu45_intc 7>,
+@@ -2456,7 +2456,7 @@ clint_mtimer11: timer@70ac0b4000 {
+ 
+ 		clint_mtimer12: timer@70ac0c4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac0c4000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac0c4000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu48_intc 7>,
+ 					      <&cpu49_intc 7>,
+@@ -2466,7 +2466,7 @@ clint_mtimer12: timer@70ac0c4000 {
+ 
+ 		clint_mtimer13: timer@70ac0d4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac0d4000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac0d4000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu52_intc 7>,
+ 					      <&cpu53_intc 7>,
+@@ -2476,7 +2476,7 @@ clint_mtimer13: timer@70ac0d4000 {
+ 
+ 		clint_mtimer14: timer@70ac0e4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac0e4000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac0e4000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu56_intc 7>,
+ 					      <&cpu57_intc 7>,
+@@ -2486,7 +2486,7 @@ clint_mtimer14: timer@70ac0e4000 {
+ 
+ 		clint_mtimer15: timer@70ac0f4000 {
+ 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
+-			reg = <0x00000070 0xac0f4000 0x00000000 0x0000c000>;
++			reg = <0x00000070 0xac0f4000 0x00000000 0x00008000>;
+ 			reg-names = "mtimecmp";
+ 			interrupts-extended = <&cpu60_intc 7>,
+ 					      <&cpu61_intc 7>,
 
 -- 
 2.47.3
