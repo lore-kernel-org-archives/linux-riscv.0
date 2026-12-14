@@ -2,73 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84555606A68C
-	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 23:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2482F606A696
+	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 23:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A/dGlFT7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OpdTGP+F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YHxCNMSI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qLcWz3sV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
-	Mime-Version:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
-	References:List-Unsubscribe-Post:List-Owner;
-	bh=qVMb9CAAXRyLwCXNvjcUV/OSb3bRFs1Eu7gsVhxOlcw=; b=A/dGlFT7lIwfF7f/JeKC91fOMx
-	noYgODNiGacUdotzwBVzaVt22W7pbJIEqTMokZmmK/bZdMdQxhAYPMg62SxwitRPMfTMEWBR2lUsV
-	BIpZ2PqxhJAd7ZNN81swjNAsoo8P7o7S48dpdiGxiobB0tzEqUaXE8ZtQqv8te8bAW4Mr78TrCv9I
-	SK/jDoxKoGV6hntva1wFsE6hhEHRX4ratJMyVzSlUHlY5HbNTPk4CukFN5/Rj83AlzEswFyhTnqLW
-	qm5Itm4YBXBUe/xicv3f9vWLfo7PB2q0s6Ka0RBY1YnvRpvM/Y0Dx4FZf7RZzRt2+q2Y02Ik5Mm8x
-	VfvSlA0g==;
+	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
+	bh=GYMPAfDTMPE91pS7me2oISDlCveGvisVVpmhHGCmJR8=; b=YHxCNMSIzBbFtAubHAux5Kp6FF
+	hQqoDVAm+YXuPvjAjE0LT2tfekmeVdntG5h8AJz0aWkWug42f+QIS8bRJwVgDhAIVnjgwQ/Ogw5Cs
+	OSfZTYI7tl7XlKdUrW5042dyzd3Mth3BmWfmBzR28fB/yIGQEhWBSxCQh18aBc5fn1ndRrfG15HQ/
+	dW1D68kx+6Z3EHBRAxXAaTHh9abU3F99CEKfJ+Cyn0SlY8rEkfAc3pIq4XVWIwi+Okr/Qxl0OaGfV
+	WMgjXJb8Ixwyr2ehB44t+yp0UyfbbkhsyiDTmI4SbUMgXJlYBNuD8EIqON+Zqq9HtJjo8SlXl47FP
+	xPSi08Ig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFds-00000009DNq-1B6r;
-	Mon, 14 Dec 2026 23:39:40 +0000
-Received: from mail-oi1-x247.google.com ([2607:f8b0:4864:20::247])
+	id 1xdFdv-00000009DPu-3wjA;
+	Mon, 14 Dec 2026 23:39:45 +0000
+Received: from mail-ot1-x345.google.com ([2607:f8b0:4864:20::345])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdFdp-00000009DN0-2yac
+	id 1xdFdr-00000009DNM-3DUH
 	for linux-riscv@lists.infradead.org;
-	Mon, 14 Dec 2026 23:39:39 +0000
-Received: by mail-oi1-x247.google.com with SMTP id 5614622812f47-57f046962e9so112732b6e.1
-        for <linux-riscv@lists.infradead.org>; Mon, 14 Dec 2026 15:39:36 -0800 (PST)
+	Mon, 14 Dec 2026 23:39:41 +0000
+Received: by mail-ot1-x345.google.com with SMTP id 46e09a7af769-847e2926d94so117973a34.0
+        for <linux-riscv@lists.infradead.org>; Mon, 14 Dec 2026 15:39:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797291576; x=1797896376; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wsJ5rfMpVV14Kga9tELWDGMt+Eppl0G3pioLH05slp0=;
-        b=OpdTGP+FsvsGwoP0OM7UnfQsL/6kyVlyn/HFJRDbl8YCl0yCcrtvSyFL9KhsvG+027
-         X0VN1vXD19ma4VZ/P0e9RYdR7LxW96qC7CzqH6zbAQmZjbfRGO0P0vMsPUT6BFpOx8oc
-         hXS5YQ03Wx5MVJV+vvQXMSKK33GRAm0P3TcmC3rcvz185xzVEaeiWLuOWtSth+CHoNps
-         JI3qK0QLHgIUI7v80lCrspoYkAPHatlM7spbGYIK+eGefYm2SBsEiLW/shMNeKjglHBS
-         DyFXWcD3JpaPwdMQqNNI09v6ocxbR0UVIDLuUnjrY0IytC7cwM5dSOnofItPEswVuXl2
-         Nb7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291576; x=1797896376;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797291578; x=1797896378; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wsJ5rfMpVV14Kga9tELWDGMt+Eppl0G3pioLH05slp0=;
-        b=Uz6RiNBhUorFbmRK7yL2qIINkxvkCfFNZRz+W9uQByFQwrpib1ry5tTg/kD/azo6Iw
-         33CntV71RK15h38GYEMDMlLuO/r1P2jDU7tGW7usaeySXBqo59xl/eVI3aoW0TEj4fHW
-         tGDFuqedNjvaBhjUFFSsHbw3HuXguxwAGjU8PPtvbKwrRab3jPX9IEPYTGTLBkGIxCY4
-         eyzN1gYyUHQwajRM0IXqQWuKvDzBs5xqWUwHVd/lbiQgq2gCRoOBfKhEU8gcq9l+pyKS
-         fXbb+3MSxKbT6GTneL85StPe+uIn5kCG2Dkbjm1yBn8HRcsWSOUu87cGvTqwfOTq/KCg
-         nXJg==
-X-Forwarded-Encrypted: i=1; AL+hErF2XKvxaQ1pijPbsks5TkWxkncS11+bdNzAC7HdAxunWHsdKEnzr04rQR1T3QuWkP+fHNN9TevEkdtDlg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+f8nbsA2qlUBC8HUfBrHL6ODSuCsoPvTYqhpr3gynxBj1aqYCi
-	GJf/oVgqGvHdwNFBEAT/KczYMEBIKW7EfVprTXg3FgTaYxbZLtSWZf07QKKUQg1ANGufA2KaRq+
-	oSytLC28OHg==
-X-Received: from ila24-n1.prod.google.com ([2002:a05:6e02:5218:10b0:523:7394:b9f])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:26d:b0:6cd:3fdc:a932
- with SMTP id 006d021491bc7-71dfa1fff34mr218348eaf.79.1797291575597; Mon, 14
- Dec 2026 15:39:35 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:39:18 -0800
+        bh=eZW4gXO4cVzMvEBc0bkYPu6JMivPORFuy8JyZwIq5E8=;
+        b=qLcWz3sVQZl/4zv0F4aHa3ZIMDWYDoSmDCFLIZJR3oBTYk7/jA+lxoQvLKML7c9vEm
+         YjIQiNGTLFA3C8N3apokYsYV/aSdbppfBYlfqvVHdPMSEqzKvBmqYHlzh7CtbPW9m26p
+         DlR/VGu4+9VhglS0admf4cXDmX/x4YAZHu14U0ZyGPBQQtqisVxPsYvj17jkJA1TNgV+
+         Gfug6iFxbfOWDWQi+NcIBR6OXJOpSpc2aPghoRlIAv3s73LEknCYv7Zi5IMBiiEFTAR5
+         x93KKEZYC9ZcVtsTQrLGC6h+ZTeqU7S405pMBFMKY9nnRvkMeb4jXdhiKargBQskRcrR
+         oJtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797291578; x=1797896378;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eZW4gXO4cVzMvEBc0bkYPu6JMivPORFuy8JyZwIq5E8=;
+        b=zVoLpeDhhZgYdPBXdk8JN3IMZ0zx73bn9prXItG3QfhRVVvrH9pehJD3D9Dh0o0ycY
+         rApBXGwTpFensvG6QQ1vyAicwb+UKyQA/0wK3VAiL7bCjLpyDwoLNssXWcSRlPq2OiX4
+         Ew4eQBAd7hVryjuAx+8T5ZvuL/o+9R6OIrlqt/0chaM6VEBKo6aRQBMKNCeL29AW85Zl
+         OgCmzZHDNyoOk2ycA/D7TTbCHxyuV+rFRbDw+30bIjd0f8dxIPrZSvkq4yCOE5y7rgTm
+         +Mh+zEAQ7EpehE77I6MkEApCPJJmZ/KAM/FYRp04c9GCeM57tRCD6jJobVrNixT9t+9m
+         v5Hw==
+X-Forwarded-Encrypted: i=1; AL+hErFZ6THezqyN7m37OkHB4tyQ2nzcDw+XVjwuEfaEEQdgG6e4mPdPDt1ExsGfpyiIGQMmnGgAvHgqxtu/uQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/rU+VGC2BwauygaXNccrLw780dLQ6ENidLVdkC0DWqUj391xT4
+	Rm9+zaeR805I9niQ+KLnHHyhSt9gG+t22IHWlw7yNaL5N2NDF8QD6ifEZfbTILtxRvX8XrFXGrv
+	PiiwjLwA3FA==
+X-Received: from otbu10.prod.google.com ([2002:a05:6830:6dca:b0:864:8d6c:3c6c])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:2309:b0:862:acfe:9281
+ with SMTP id 46e09a7af769-8657990d0d8mr459427a34.15.1797291577838; Mon, 14
+ Dec 2026 15:39:37 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:39:19 -0800
+In-Reply-To: <20261214233929.2816999-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
+References: <20261214233929.2816999-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214233929.2816999-1-irogers@google.com>
-Subject: [RFC PATCH v2 00/11] tools/unwind: Add standalone libLLVM unwind
- verifier (verify_unwind)
+Message-ID: <20261214233929.2816999-2-irogers@google.com>
+Subject: [RFC PATCH v2 01/11] tools headers: Add linux/kmsan-checks.h copy
+ from the kernel sources
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	jremus@linux.ibm.com, dylanbhatch@google.com
@@ -83,8 +86,8 @@ Cc: linux-perf-users@vger.kernel.org, peterz@infradead.org,
 	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
 	linux-s390@vger.kernel.org, wnliu@google.com, Ian Rogers <irogers@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_153937_781082_15572E4D 
-X-CRM114-Status: GOOD (  10.42  )
+X-CRM114-CacheID: sfid-20261214_153940_078133_DA356F17 
+X-CRM114-Status: GOOD (  16.96  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,172 +101,145 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Overview
-========
+Copy include/linux/kmsan-checks.h to tools/include/linux/kmsan-checks.h
+so host tools in tools/ can compile kernel sources using
+kmsan_unpoison_memory() without referencing ../../include/linux
+directly, and register it in tools/perf/check-headers.sh.
 
-This companion RFC v2 series (stacked on the Minimal DWARF CFI user-space
-unwinding v4 series [1]) adds an optional standalone host static unwind
-table verifier under tools/unwind/ (verify_unwind), built via
-`make -C tools/unwind` or `make -C tools unwind` when HOSTCXX can compile
-and link against libLLVM 21+ headers and libraries (and gracefully skipped
-otherwise).
-
-verify_unwind validates both user-space ELF binaries (.eh_frame /
-.eh_frame_hdr) and kernel images (.orc_unwind / .orc_unwind_ip or
-.eh_frame) across x86-64, ARM64, RISC-V, and SystemZ (s390x) using three
-oracles:
-
-1. Oracle 1 -- Reference DWARF vs. Kernel Minimal DWARF Interpreter:
-   Links kernel/unwind/dwarf_cfi.c verbatim via dwarf_cfi_host.c (using
-   synced tools/include/ headers verified by tools/perf/check-headers.sh)
-   and cross-checks both the windowed user-stream path and the direct
-   kmem path against libLLVM's reference llvm::dwarf::createUnwindTable()
-   at every FDE start, row-transition boundary (pc - 1 and pc), and end.
-
-2. Oracle 2 -- Multi-Architecture CFG Machine-Instruction Execution
-   (DWARF CFI or standalone x86-64 ORC):
-   Disassembles every covered STT_FUNC symbol via LLVM MC across x86_64,
-   aarch64, riscv64, and systemz (s390x, z17), propagates symbolic
-   register and stack state across basic-block CFGs with lattice meet
-   merging at join points and PLT noreturn resolution, and checks at every
-   reachable instruction that the unwind table recovers the exact caller
-   CFA, RA (including AArch64 PAC-RET sign state), and FP.
-
-3. Oracle 3 -- Direct x86-64 ORC vs. Minimal DWARF Cross-Check:
-   Cross-checks every ORC_TYPE_CALL instruction against
-   kernel/unwind/dwarf_cfi.c when both .orc_unwind and .eh_frame exist.
-
-
-Changes since RFC v1 [2]
-========================
-
-- Integrated Jens Remus's cross-endian decoding patch (Patch 10) and
-  SystemZ (s390x) target & symbolic lifter patch (Patch 11) from [3],
-  enabling cross-endian verification (e.g. big-endian s390x ELFs on an
-  x86-64 host, or vice versa).
-- Synced tools/include/linux/unwind_dwarf_cfi.h with RFC v4 Series 1,
-  added user_read_access_begin()/unsafe_get_user()/user_read_access_end()
-  and <linux/align.h> in dwarf_cfi_host.c, and synced verify_unwind.cpp
-  with v4's CIE return-column rules, generalized SP DW_CFA_expression, and
-  explicit DW_CFA_same_value on SP rules.
-- Hardened Oracle 2 and CLI/build handling: lattice meet state merging at
-  CFG join points, PLT noreturn target resolution via
-  ELFObjectFileBase::getPltEntries(), SystemZ branch control-flow
-  normalization, strict ELF / non-ET_REL / 64-bit SystemZ validation,
-  x86 segment-register / ARM64 PAC-AUT & stack-slot / RISC-V ADDIW /
-  stack-realignment lifter precision, ORC scratch-register offset parity
-  with arch/x86/kernel/unwind_orc.c, and an inline HOSTCXX libLLVM probe
-  compatible with both GCC and LLVM=1 builds.
-
-
-Empirical Verification Results
-==============================
-
-Running `./tools/unwind/verify_unwind` on an x86-64 host across all four
-target architectures (including cross-endian big-endian s390x ELFs) and
-on Fedora 45 s390x natively (Jens Remus [3]):
-
-  Binary                           Arch     Table  Oracle 1     Oracle 2 (clean / insns)
-  -------------------------------- -------- ------ ------------ -----------------------------
-  libc.so.6 (Debian)               x86_64   DWARF  0 / 42,518   2,263 / 2,271 (99.65%, 157K)
-  libc.so.6 (Debian cross)         aarch64  DWARF  0 / 54,754   2,248 / 2,251 (99.87%, 160K)
-  libc.so.6 (Debian cross)         riscv64  DWARF  0 / 76,508   2,226 / 2,231 (99.78%, 211K)
-  vmlinux (7.4-rc6+ stock ORC)     x86_64   ORC    n/a          118,198 / 118,240 (99.96%, 5.48M)
-  vdso.so (Fedora 45 GCC [3])      s390x    DWARF  0 mismatches 15 / 15 (100.00%)
-  libc.so.6 (Fedora 45 GCC [3])    s390x    DWARF  0 mismatches 3,629 / 3,635 (99.83%)
-  ld64.so.1 (Fedora 45 GCC [3])    s390x    DWARF  0 mismatches 298 / 299 (99.67%)
-  vdso.so (7.4-rc6+ Clang 21 BE)   s390x    DWARF  0 / 72       12 / 13 (92.31%, 191)
-
-Real toolchain bugs already uncovered by verify_unwind during testing:
- - LLD 21.1.8 (--eh-frame-hdr): sorts signed datarel|sdata4 table offsets
-   as unsigned u32, inverting .init.text vs .text ordering.
- - Clang 21.1.8 (AArch64): post-RA prologue scheduler moves
-   `stp xN, x30, [sp, #off]` after `sub sp, sp, #imm` without moving
-   `.cfi_offset w30`.
- - GCC 15.2 (AArch64): epilogue .cfi mis-scheduling on certain
-   __builtin_frame_address(0) frames with outgoing stack arguments.
- - GCC (s390x, found by Jens Remus [3]): bad epilogue CFI in ydhms_diff
-   when r11 is spilled into an FPR and restored.
- - Clang 21.1.8 (s390x): missing epilogue DWARF CFI (caught on vdso.so
-   __s390_vdso_getcpu and stack-clashed functions).
-
-
-References
-==========
-
-[1] [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI user-space
-    unwinding (companion series)
-[2] [RFC PATCH 0/9] tools/unwind: Add standalone libLLVM unwind verifier
-    (verify_unwind),
-    https://lore.kernel.org/all/20261207212817.1541814-1-irogers@google.com/
-[3] [RFC PATCH v1 00/10] s390: unwind_user: Minimal DWARF CFI user-space
-    unwinding,
-    https://lore.kernel.org/all/20261210165420.4052566-12-jremus@linux.ibm.com/
-
-Ian Rogers (9):
-  tools headers: Add linux/kmsan-checks.h copy from the kernel sources
-  tools headers: Add linux/nospec.h copy from the kernel sources
-  tools headers: Add linux/unwind_dwarf_cfi.h copy from the kernel
-    sources
-  tools include: Add linux/uaccess.h stub for userspace tools
-  tools/unwind: Add standalone libLLVM unwind verifier (verify_unwind)
-  tools/unwind: Add multi-arch symbolic instruction lifters for
-    verify_unwind
-  tools/unwind: Add CFG instruction abstract execution oracle to
-    verify_unwind
-  tools/unwind: Add x86-64 ORC standalone verification and cross-check
-    to verify_unwind
-  MAINTAINERS: Add tools/unwind/verify_unwind entry
-
-Jens Remus (2):
-  tools/unwind: Decode DWARF CFI in target endianness in verify_unwind
-  tools/unwind: Add SystemZ target and symbolic lifter to verify_unwind
-
- MAINTAINERS                            |    2 +
- tools/Makefile                         |   13 +-
- tools/include/linux/kernel.h           |    1 +
- tools/include/linux/kmsan-checks.h     |   98 +++
- tools/include/linux/nospec.h           |  149 +++++
- tools/include/linux/uaccess.h          |    9 +
- tools/include/linux/unwind_dwarf_cfi.h |  218 +++++++
- tools/perf/check-headers.sh            |    3 +
- tools/unwind/.gitignore                |    2 +
- tools/unwind/Makefile                  |  121 ++++
- tools/unwind/dwarf_cfi_host.c          |  132 ++++
- tools/unwind/dwarf_cfi_host.h          |   49 ++
- tools/unwind/verify_insn.cpp           |  435 +++++++++++++
- tools/unwind/verify_insn.hpp           |  110 ++++
- tools/unwind/verify_insn_arch.cpp      | 1095 ++++++++++++++++++++++++++++++++
- tools/unwind/verify_orc.cpp            |  369 +++++++++++
- tools/unwind/verify_unwind.cpp         | 1014 +++++++++++++++++++++++++++++
- tools/unwind/verify_unwind.hpp         |  182 ++++++
- 18 files changed, 3996 insertions(+), 6 deletions(-)
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ tools/include/linux/kmsan-checks.h | 98 ++++++++++++++++++++++++++++++
+ tools/perf/check-headers.sh        |  1 +
+ 2 files changed, 99 insertions(+)
  create mode 100644 tools/include/linux/kmsan-checks.h
- create mode 100644 tools/include/linux/nospec.h
- create mode 100644 tools/include/linux/uaccess.h
- create mode 100644 tools/include/linux/unwind_dwarf_cfi.h
- create mode 100644 tools/unwind/.gitignore
- create mode 100644 tools/unwind/Makefile
- create mode 100644 tools/unwind/dwarf_cfi_host.c
- create mode 100644 tools/unwind/dwarf_cfi_host.h
- create mode 100644 tools/unwind/verify_insn.cpp
- create mode 100644 tools/unwind/verify_insn.hpp
- create mode 100644 tools/unwind/verify_insn_arch.cpp
- create mode 100644 tools/unwind/verify_orc.cpp
- create mode 100644 tools/unwind/verify_unwind.cpp
- create mode 100644 tools/unwind/verify_unwind.hpp
 
-base-commit: 74f21823462f3f74735ba087bebeb8b5a64a247e
+diff --git a/tools/include/linux/kmsan-checks.h b/tools/include/linux/kmsan-checks.h
+new file mode 100644
+index 000000000000..e1082dc40abc
+--- /dev/null
++++ b/tools/include/linux/kmsan-checks.h
+@@ -0,0 +1,98 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * KMSAN checks to be used for one-off annotations in subsystems.
++ *
++ * Copyright (C) 2017-2022 Google LLC
++ * Author: Alexander Potapenko <glider@google.com>
++ *
++ */
++
++#ifndef _LINUX_KMSAN_CHECKS_H
++#define _LINUX_KMSAN_CHECKS_H
++
++#include <linux/types.h>
++
++#ifdef CONFIG_KMSAN
++
++/**
++ * kmsan_poison_memory() - Mark the memory range as uninitialized.
++ * @address: address to start with.
++ * @size:    size of buffer to poison.
++ * @flags:   GFP flags for allocations done by this function.
++ *
++ * Until other data is written to this range, KMSAN will treat it as
++ * uninitialized. Error reports for this memory will reference the call site of
++ * kmsan_poison_memory() as origin.
++ */
++void kmsan_poison_memory(const void *address, size_t size, gfp_t flags);
++
++/**
++ * kmsan_unpoison_memory() -  Mark the memory range as initialized.
++ * @address: address to start with.
++ * @size:    size of buffer to unpoison.
++ *
++ * Until other data is written to this range, KMSAN will treat it as
++ * initialized.
++ */
++void kmsan_unpoison_memory(const void *address, size_t size);
++
++/**
++ * kmsan_check_memory() - Check the memory range for being initialized.
++ * @address: address to start with.
++ * @size:    size of buffer to check.
++ *
++ * If any piece of the given range is marked as uninitialized, KMSAN will report
++ * an error.
++ */
++void kmsan_check_memory(const void *address, size_t size);
++
++/**
++ * kmsan_copy_to_user() - Notify KMSAN about a data transfer to userspace.
++ * @to:      destination address in the userspace.
++ * @from:    source address in the kernel.
++ * @to_copy: number of bytes to copy.
++ * @left:    number of bytes not copied.
++ *
++ * If this is a real userspace data transfer, KMSAN checks the bytes that were
++ * actually copied to ensure there was no information leak. If @to belongs to
++ * the kernel space (which is possible for compat syscalls), KMSAN just copies
++ * the metadata.
++ */
++void kmsan_copy_to_user(void __user *to, const void *from, size_t to_copy,
++			size_t left);
++
++/**
++ * kmsan_memmove() - Notify KMSAN about a data copy within kernel.
++ * @to:   destination address in the kernel.
++ * @from: source address in the kernel.
++ * @size: number of bytes to copy.
++ *
++ * Invoked after non-instrumented version (e.g. implemented using assembly
++ * code) of memmove()/memcpy() is called, in order to copy KMSAN's metadata.
++ */
++void kmsan_memmove(void *to, const void *from, size_t to_copy);
++
++#else
++
++static inline void kmsan_poison_memory(const void *address, size_t size,
++				       gfp_t flags)
++{
++}
++static inline void kmsan_unpoison_memory(const void *address, size_t size)
++{
++}
++static inline void kmsan_check_memory(const void *address, size_t size)
++{
++}
++static inline void kmsan_copy_to_user(void __user *to, const void *from,
++				      size_t to_copy, size_t left)
++{
++}
++
++static inline void kmsan_memmove(void *to, const void *from, size_t to_copy)
++{
++}
++
++#endif
++
++#endif /* _LINUX_KMSAN_CHECKS_H */
+diff --git a/tools/perf/check-headers.sh b/tools/perf/check-headers.sh
+index 531c0e0e84df..76fc6e20096c 100755
+--- a/tools/perf/check-headers.sh
++++ b/tools/perf/check-headers.sh
+@@ -28,6 +28,7 @@ declare -a FILES=(
+   "include/vdso/unaligned.h"
+   "include/linux/gfp_types.h"
+   "include/linux/hash.h"
++  "include/linux/kmsan-checks.h"
+   "include/linux/list-sort.h"
+   "include/uapi/linux/hw_breakpoint.h"
+   "arch/x86/include/asm/cpufeatures.h"
 -- 
 2.56.1.987.g2ec0ab4260-goog
+
 
 _______________________________________________
 linux-riscv mailing list
