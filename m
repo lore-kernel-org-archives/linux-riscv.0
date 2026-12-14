@@ -2,105 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29752606A31D
-	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 09:59:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6958D606A331
+	for <linux-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 09:59:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KFq+Utfk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTkwW1uW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B+adCpj8;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=QCfHugZM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jgdPl7sV9mDY/D0Pe8Qk83QqSTxAG3Ycn8Oo2UtUGh0=; b=KFq+UtfkYmXlUu9Adkb1srNPna
-	yHsfrR1AThFiFLrC5awiL2kK8Zkem7cX8Dr056gMVyw/y5j7iBEzSAKoCC2WFPjyK2lwkOhi+zUhZ
-	tODcp7fYmmmBJ6p8hUxdWiqddQubs+sRSzBFr640aghckBpBqjKZt9YAZIPHjScMubBLGpW4JpzaS
-	W089txK2OoT7CJFwCcTfNkz/+7aRSU4fxFKHc0lwtQy8GFImC31oTTYT3rWf8vJVNJ+Z5wTNTvXcC
-	Fhn9Xy1C/386nQJzpwiJ6lsK9jNtETWSf5BX+fE2AvNv3waolv15lEFbrZ8R4yEXbjvPptXJpIGvF
-	f8BBs92Q==;
+	bh=yvm0Vuj3syd5tD246e/QYyQ/EdcoCYre6N5RP0DNpQw=; b=B+adCpj8rAu8OyAvMDCt+zlNg3
+	EMaNxNu6FZwN59tw4eYqeRgFNGyFFzQ8vRIdIFGYdLTaI1LCwwmASCUvO0OxalffPUsYQdh3y2HTc
+	xIp9ZsUh6reWKnRPP5PbdfSSxSEkGOGndW5C+DrlrCrvUok8SEJrr3IGcuijYbe+97jzjqikOZ5nQ
+	xEoXwdluY84y22eEjWCm45MC+jnl/zcvOhlI/jY+7lEBV268P7/clOAK8QRdLEEom+GLEEOzHwPZP
+	iyNXhoJ+1dw80SkYz5vIs4Rx40FQQ8ZORmlMeANJ5f6FmkbCBm3SYTDX+yb2BSe1l/m+gamqp0NhY
+	gvLf9WMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2pw-0000000721l-0DIV;
+	id 1xd2pw-0000000721p-0iea;
 	Mon, 14 Dec 2026 09:59:16 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd2pq-000000071yp-1h3T
+	id 1xd2ps-000000071yq-1p4N
 	for linux-riscv@lists.infradead.org;
-	Mon, 14 Dec 2026 09:59:10 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 21DB34382D;
-	Mon, 14 Dec 2026 09:59:10 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797242350;
-	b=cOXiWN9Ne4XB9Mk9GG2JeWGJ5s0kFWyVmR1bYsWGcUS+5Vzfkj/A7wokmMqjjMCfDoNB
-	 kPPiOIltosD+E8im8D47NqUsrvT08D+mL7otlLBdiiJDLQuc0ttALBiPQndEOJ27BIAaw
-	 XMQlQszoUx2bP+2DqwN3dn1csiK4SU4fQ/ZrqWzywYKS89ZUCdqZCEJ4Y2ObXE+24Kk01
-	 mtf0V+BMwZetLgmZJEtMqm6y76FKNdZ0+bFF/Er7bo7Z9SnlQ07/llJ9FPuoZp6ePx/k/
-	 71jy+q8NAqn08/Bjr0NYh3/OI7z+tIGzhcmakvoGKy0EInm2Qyo4sjSbQ2jeHIlpoaw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797242350;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3Uf/KnJhY8fj2txAZWqLDBF/yDMOraZIeEPBRDWZD38=;
-	b=xYr2kGKwEqDQ9LdJljPiT1HUIa8BicQVahOhLh9rIX/2donM5y2h2mW81AugOYEqvkNr
-	 999YxaNT4+id4Sd+8/VV+CtqzKWf52oZn/YSAhlzfYkqTA00GH0EzTkx0QOAukpHk7d3T
-	 bex6xc5s4eKiGhOVv6mPRDe9Ep++TFIpPYwH4rivhmb7mSiBUyj2+6v/+LEEot+8AZSGG
-	 WFQIkBwa2YoQSljMr3hn5h8C6i0UxgDQON6w4KCdQIzqu+49rN6QfOsDIG1Bx5XjTkN4q
-	 9bBxw2Ne3jKDTlwEo/HKd6WHsIGHceV5vMkkgEAFPvqkySKedNX+aV21N/BEq58kX9g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0FE351F0156B;
-	Mon, 14 Dec 2026 09:59:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242350;
-	bh=3Uf/KnJhY8fj2txAZWqLDBF/yDMOraZIeEPBRDWZD38=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZTkwW1uWo4rc16IkMkGWXYeFeoEsqHfyGkAmz4eTV9cI8EJNRKQvaR0gPzSxlDSga
-	 fowramQdHI6E0cA3lQ5+B6D+9QGSfaJ6A9kTeVapNG0NEiAuNgDPTtaOfBRtoRK5j5
-	 igpK/x3rBCvOMpH7y7HL7sMwnpiwjtuo7UXuIKraDhdHlfKfqHfQPxlVOaOlYt+1RH
-	 oiM0dJlJE4KDLkhWkz6gTolfWIJhxvHs5hT8OHOq3O8mRnYgGC82JlpzRjP4Kl3bfl
-	 ARamGf4YN0BfMUXfXjLP4I/VdLiFoIHGkUY9Emn8GjUFegbE3Ilz/ZDLUATd/Mowsv
-	 BA5ahTZjO5STQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9159653AE4;
-	Mon, 14 Dec 2026 09:59:07 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 17:59:03 +0800
-Subject: [PATCH 6/6] riscv: dts: sophgo: sg2042: Add ACLINT supervisor
- timer compare registers
+	Mon, 14 Dec 2026 09:59:14 +0000
+Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1413654f8f.0
+        for <linux-riscv@lists.infradead.org>; Mon, 14 Dec 2026 01:59:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=v-m.hu; s=google; t=1797242350; x=1797847150; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HcuzSiGIZIzMz1kxvEhP4qgQwRGNg4/CGjcxLJOtbL8=;
+        b=QCfHugZMEryUvWxHfRMkHviFEyw+LYHw60maInZsW8a2iMwkUweY5rCvUjp/EmbaS7
+         m3YOGjdRLcqzn18+qw27fgv+G1vYgTdtqqbtZLGCR/yWrL1kv5E32/BUuw80SDJZ4Zz+
+         qtLnuSR02wG01xOo7bRFbT79/fGmcrYWDW5TrgjGar6k7UBPwxnqysmgn2zfZCM+fzat
+         /zAnRfVqpjM4ZpT1UUN6AiqHjpDT/w3LrOyZiFGQR/ZZNgCXkB8CrhvAjW+uMOZoI53r
+         CGlq/AaIKsqB94GtmKRpSMN8mN6N1bHx8GBnops+bjX2pGBeRN4wbl82Ig7YGZ/Q1Udv
+         BPcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797242350; x=1797847150;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HcuzSiGIZIzMz1kxvEhP4qgQwRGNg4/CGjcxLJOtbL8=;
+        b=GuvHuAvkJnVUVtzM/DWLjPTDzC/jBR+ywn6h0mE+sFCBSFXtHCns7bjrC8El9CRATC
+         n7ut6LVh2z9Xv2E28qISag6RPWPyRK++51lalYQRb8i11RzACTRLCi5hJwkhB7cZNi9f
+         tji3lDpPmiEejVQvxT5Qps5VyQ5z+EmfLdeZ3kscHK1V8/VhEFT2tVabeh7C3Pb4R8Mo
+         uuFA95LZ/mlNI+iy+PQx8OC8QN8quHUVZYGsG1Gl8vpWjWhESG+WX1NKwuiLJ4taPMIu
+         LuWxMUvek7M7ytiOmOcMygI8aWhxaF63mur1OzsJVeKKhbWDuTza+LWmrzjyhWS9Kl0t
+         /Z9Q==
+X-Forwarded-Encrypted: i=1; AL+hErFOXB38p6eaOrE5kRi0fQiURqzNyR2ehJp4khvnXOQSTVI1wkIXlpHtswG2uGJfsKxZMmHxgOCDjwXzMQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEL8dbXs1R4d8CkJlQPQYczQAiqGf3ZjQTEjnTQBFdD9LgLrcNn
+	8WJnx754Ke1INqRRzs4/a5ZsjgjALYG9WUKbv27RoDCz3Wa+UCTP8NNzMB/VD6uQUTA=
+X-Gm-Gg: AZFdTZfbEp61wca4kg2fUPdt0q3Yg0/yWlrdXkUNPlfL7ZQW0usfvCv2T0t6w7KKQpf
+	iTdOoSek875MLKq/h2wKxPkPSkiiiDRbqMLcUL30qQr/FtTLrE8AxOIqlpS6WqcP5RPBzmnoEIK
+	tBY69cuRm8Poystn4OgJ6WFu4gidIVnDYx53PtHFVMKaSLMOp+iqJtmI2k4bVeQz9uxk2CYlSZ6
+	IfvwOjMTS4f+jFVnYOMt79ssjASjUMLdmPiwMfCPZK/j/TEh9j5Ld5aTc2/cogho98oSRf+POEb
+	PnM0FPcEImsrk0x3ewj5TwB695bDeCi1zWljuNOxjGBlYBWdw6Jdl+Hj8dLipShMR19HBr5rFqa
+	GWG/oqCYgtJtduZP969ZYYGgF1bI5CKxAq0YauysSP/E1QSZRShpbu8ESJh2ypkaam3DS1LfW4E
+	lJo+/iyFouE7pu8m3TXquZ5ngVVBn+vKusDnyV/FVbJeKnCSN1F+jsYcm+N9HmIMfgRYlY4p3zq
+	pPSrccQ7QzMrGp7xWrFRQyplG0QE70HHm2FB+fUG1/QiMp4U7OLE8PWF2onETTTCUTO3IQCzRq+
+	eCS0wzE67NPYlwCgbQGxwChQXQAF4Oy5FVQDCLZclVwC4FnNnPZWK4BDqWD1Zg4U36mdyKA16f2
+	0N0Bf+0cAIU8Wpo5DENIfi9PRc2g=
+X-Received: by 2002:adf:e00e:0:10b0:4a6:bc53:246c with SMTP id ffacd0b85a97d-4e4e837f047mr7997621f8f.42.1797242349649;
+        Mon, 14 Dec 2026 01:59:09 -0800 (PST)
+Received: from localhost.localdomain (adslc3e4e722.fixip.t-online.hu. [195.228.231.34])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209425sm8999327f8f.10.2026.12.14.01.59.08
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 01:59:09 -0800 (PST)
+From: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
+To: Yixun Lan <dlan@kernel.org>
+Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Shuwei Wu <shuwei.wu@mailbox.org>,
+	Andre Heider <a.heider@gmail.com>,
+	Vincent Legoll <vincent.legoll@gmail.com>,
+	spacemit@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with cpufreq-dt DVFS, stable with a single OPP
+Date: Mon, 14 Dec 2026 10:59:08 +0100
+Message-ID: <20261214095908.40719-1-varadi@v-m.hu>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261214-b4-sg2042-stimer-v1-6-1b6fd4be939c@iscas.ac.cn>
-References: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
-In-Reply-To: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>, 
- Inochi Amaoto <inochiama@gmail.com>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Arnd Bergmann <arnd@arndb.de>, 
- Guo Ren <guoren@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Han Gao <gaohan@iscas.ac.cn>, 
- Peter Zijlstra <peterz@infradead.org>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797242344; l=9883;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=ZgFnvRYvlrTZgPajWjvm2uOX3WLXz8Vh+TkD8cGZjIc=;
- b=6y39ld9hSy2uOr+zCIk+9AJXf4kra6zuCaVS17qTyv/QYeSK/k94J0YCDe7vWz0807yBqCg2E
- sabSRrcDMABDqkDcyU7qJ7bUhKz/F/eQYSlI3iWjWr2cONmFxFLU+4m
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_015912_561855_6B4B7279 
+X-CRM114-Status: GOOD (  16.06  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,292 +103,110 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Reply-To: gaohan@iscas.ac.cn
-Cc: devicetree@vger.kernel.org, Yao Zi <me@ziyao.cc>, Chen Wang <unicorn_wang@outlook.com>, linux-kernel@vger.kernel.org, Inochi Amaoto <inochiama@outlook.com>, sophgo@lists.linux.dev, Han Gao <rabenda.cn@gmail.com>, linux-riscv@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Han Gao <gaohan@iscas.ac.cn>
+Hi,
 
-Add the supervisor timer compare registers of the 16 SG2042 clusters,
-at offset 0xd000 of each CLINT timer bank.
+I am reporting crashes and silent hangs on an Orange Pi RV2 (SpacemiT K1)
+that go away when the CPU frequency is fixed. Since the CPU scaling for
+this board is now in mainline (k1-opp.dtsi + cpu-supply in
+k1-orangepi-rv2.dts), this probably affects mainline users as well.
 
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
----
- arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi | 144 ++++++++++++++++++++++++++++
- 1 file changed, 144 insertions(+)
+Caveats first:
+- One board only (Orange Pi RV2, 4 GB).
+- The kernel was 7.3.5 with Armbian's SpacemiT patches plus some
+  out-of-tree additions (watchdog driver, Wi-Fi/BT DT nodes). However, the
+  K1 clock and OPP sources were identical to current mainline (v7.4-rc6):
+  drivers/clk/spacemit/{ccu-k1.c,ccu_mix.c,ccu_pll.c,ccu_ddn.c,
+  ccu_common.h} and arch/riscv/boot/dts/spacemit/k1-opp.dtsi, compared
+  file by file. cpufreq driver: cpufreq-dt (dt-platdev, "spacemit,k1").
+  None of the Armbian patches touch drivers/clk or drivers/cpufreq.
+- I have not reproduced this on v7.4-rc yet.
+- Firmware: OpenSBI v1.3 (SBI implementation version 0x10003) and U-Boot
+  from the Armbian image.
 
-diff --git a/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi b/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi
-index d084f0a424fe234877943cf9e3dd6a04ebd25e7d..62c56eb006cc2c565da2a5b46870e9ae85c8bc3b 100644
---- a/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi
-+++ b/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi
-@@ -2344,6 +2344,15 @@ clint_mtimer0: timer@70ac004000 {
- 					      <&cpu3_intc 7>;
- 		};
- 
-+		clint_stimer0: timer@70ac00d000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac00d000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu0_intc 5>,
-+					      <&cpu1_intc 5>,
-+					      <&cpu2_intc 5>,
-+					      <&cpu3_intc 5>;
-+		};
-+
- 		clint_mtimer1: timer@70ac014000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac014000 0x00000000 0x00008000>;
-@@ -2354,6 +2363,15 @@ clint_mtimer1: timer@70ac014000 {
- 					      <&cpu7_intc 7>;
- 		};
- 
-+		clint_stimer1: timer@70ac01d000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac01d000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu4_intc 5>,
-+					      <&cpu5_intc 5>,
-+					      <&cpu6_intc 5>,
-+					      <&cpu7_intc 5>;
-+		};
-+
- 		clint_mtimer2: timer@70ac024000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac024000 0x00000000 0x00008000>;
-@@ -2364,6 +2382,15 @@ clint_mtimer2: timer@70ac024000 {
- 					      <&cpu11_intc 7>;
- 		};
- 
-+		clint_stimer2: timer@70ac02d000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac02d000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu8_intc 5>,
-+					      <&cpu9_intc 5>,
-+					      <&cpu10_intc 5>,
-+					      <&cpu11_intc 5>;
-+		};
-+
- 		clint_mtimer3: timer@70ac034000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac034000 0x00000000 0x00008000>;
-@@ -2374,6 +2401,15 @@ clint_mtimer3: timer@70ac034000 {
- 					      <&cpu15_intc 7>;
- 		};
- 
-+		clint_stimer3: timer@70ac03d000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac03d000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu12_intc 5>,
-+					      <&cpu13_intc 5>,
-+					      <&cpu14_intc 5>,
-+					      <&cpu15_intc 5>;
-+		};
-+
- 		clint_mtimer4: timer@70ac044000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac044000 0x00000000 0x00008000>;
-@@ -2384,6 +2420,15 @@ clint_mtimer4: timer@70ac044000 {
- 					      <&cpu19_intc 7>;
- 		};
- 
-+		clint_stimer4: timer@70ac04d000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac04d000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu16_intc 5>,
-+					      <&cpu17_intc 5>,
-+					      <&cpu18_intc 5>,
-+					      <&cpu19_intc 5>;
-+		};
-+
- 		clint_mtimer5: timer@70ac054000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac054000 0x00000000 0x00008000>;
-@@ -2394,6 +2439,15 @@ clint_mtimer5: timer@70ac054000 {
- 					      <&cpu23_intc 7>;
- 		};
- 
-+		clint_stimer5: timer@70ac05d000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac05d000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu20_intc 5>,
-+					      <&cpu21_intc 5>,
-+					      <&cpu22_intc 5>,
-+					      <&cpu23_intc 5>;
-+		};
-+
- 		clint_mtimer6: timer@70ac064000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac064000 0x00000000 0x00008000>;
-@@ -2404,6 +2458,15 @@ clint_mtimer6: timer@70ac064000 {
- 					      <&cpu27_intc 7>;
- 		};
- 
-+		clint_stimer6: timer@70ac06d000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac06d000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu24_intc 5>,
-+					      <&cpu25_intc 5>,
-+					      <&cpu26_intc 5>,
-+					      <&cpu27_intc 5>;
-+		};
-+
- 		clint_mtimer7: timer@70ac074000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac074000 0x00000000 0x00008000>;
-@@ -2414,6 +2477,15 @@ clint_mtimer7: timer@70ac074000 {
- 					      <&cpu31_intc 7>;
- 		};
- 
-+		clint_stimer7: timer@70ac07d000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac07d000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu28_intc 5>,
-+					      <&cpu29_intc 5>,
-+					      <&cpu30_intc 5>,
-+					      <&cpu31_intc 5>;
-+		};
-+
- 		clint_mtimer8: timer@70ac084000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac084000 0x00000000 0x00008000>;
-@@ -2424,6 +2496,15 @@ clint_mtimer8: timer@70ac084000 {
- 					      <&cpu35_intc 7>;
- 		};
- 
-+		clint_stimer8: timer@70ac08d000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac08d000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu32_intc 5>,
-+					      <&cpu33_intc 5>,
-+					      <&cpu34_intc 5>,
-+					      <&cpu35_intc 5>;
-+		};
-+
- 		clint_mtimer9: timer@70ac094000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac094000 0x00000000 0x00008000>;
-@@ -2434,6 +2515,15 @@ clint_mtimer9: timer@70ac094000 {
- 					      <&cpu39_intc 7>;
- 		};
- 
-+		clint_stimer9: timer@70ac09d000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac09d000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu36_intc 5>,
-+					      <&cpu37_intc 5>,
-+					      <&cpu38_intc 5>,
-+					      <&cpu39_intc 5>;
-+		};
-+
- 		clint_mtimer10: timer@70ac0a4000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac0a4000 0x00000000 0x00008000>;
-@@ -2444,6 +2534,15 @@ clint_mtimer10: timer@70ac0a4000 {
- 					      <&cpu43_intc 7>;
- 		};
- 
-+		clint_stimer10: timer@70ac0ad000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac0ad000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu40_intc 5>,
-+					      <&cpu41_intc 5>,
-+					      <&cpu42_intc 5>,
-+					      <&cpu43_intc 5>;
-+		};
-+
- 		clint_mtimer11: timer@70ac0b4000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac0b4000 0x00000000 0x00008000>;
-@@ -2454,6 +2553,15 @@ clint_mtimer11: timer@70ac0b4000 {
- 					      <&cpu47_intc 7>;
- 		};
- 
-+		clint_stimer11: timer@70ac0bd000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac0bd000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu44_intc 5>,
-+					      <&cpu45_intc 5>,
-+					      <&cpu46_intc 5>,
-+					      <&cpu47_intc 5>;
-+		};
-+
- 		clint_mtimer12: timer@70ac0c4000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac0c4000 0x00000000 0x00008000>;
-@@ -2464,6 +2572,15 @@ clint_mtimer12: timer@70ac0c4000 {
- 					      <&cpu51_intc 7>;
- 		};
- 
-+		clint_stimer12: timer@70ac0cd000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac0cd000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu48_intc 5>,
-+					      <&cpu49_intc 5>,
-+					      <&cpu50_intc 5>,
-+					      <&cpu51_intc 5>;
-+		};
-+
- 		clint_mtimer13: timer@70ac0d4000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac0d4000 0x00000000 0x00008000>;
-@@ -2474,6 +2591,15 @@ clint_mtimer13: timer@70ac0d4000 {
- 					      <&cpu55_intc 7>;
- 		};
- 
-+		clint_stimer13: timer@70ac0dd000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac0dd000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu52_intc 5>,
-+					      <&cpu53_intc 5>,
-+					      <&cpu54_intc 5>,
-+					      <&cpu55_intc 5>;
-+		};
-+
- 		clint_mtimer14: timer@70ac0e4000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac0e4000 0x00000000 0x00008000>;
-@@ -2484,6 +2610,15 @@ clint_mtimer14: timer@70ac0e4000 {
- 					      <&cpu59_intc 7>;
- 		};
- 
-+		clint_stimer14: timer@70ac0ed000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac0ed000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu56_intc 5>,
-+					      <&cpu57_intc 5>,
-+					      <&cpu58_intc 5>,
-+					      <&cpu59_intc 5>;
-+		};
-+
- 		clint_mtimer15: timer@70ac0f4000 {
- 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
- 			reg = <0x00000070 0xac0f4000 0x00000000 0x00008000>;
-@@ -2493,5 +2628,14 @@ clint_mtimer15: timer@70ac0f4000 {
- 					      <&cpu62_intc 7>,
- 					      <&cpu63_intc 7>;
- 		};
-+
-+		clint_stimer15: timer@70ac0fd000 {
-+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
-+			reg = <0x00000070 0xac0fd000 0x00000000 0x00001000>;
-+			interrupts-extended = <&cpu60_intc 5>,
-+					      <&cpu61_intc 5>,
-+					      <&cpu62_intc 5>,
-+					      <&cpu63_intc 5>;
-+		};
- 	};
- };
+Symptoms (with the stock OPP table, schedutil governor):
+- At boot, ~19-22 s, shortly after userspace switches the governor from
+  performance to schedutil: "Unable to handle kernel paging request" on
+  valid linear-map addresses (a 2M RW leaf mapping that is present),
+  several CPUs faulting on their own per-CPU data, often on IRQ entry
+  (add_interrupt_randomness); then "failed to stop secondary CPUs".
+  Also SIGILL on a plain "bge" instruction and random userspace segfaults.
+- Later, under fork/exec load or just the normal workload, a silent
+  hang after 37 minutes to ~26 hours: no oops in the console log or the
+  ramoops record, only the hardware watchdog resets the board.
 
--- 
-2.47.3
+Load used ("churn"): two loops of
+  while :; do dd if=/dev/zero of=/dev/null bs=4k count=1; sleep 0.01; done
+(the second with sleep 0.05), roughly 100-200 fork/exec per second; no
+disk I/O.
 
+Results (measured, same board; boot series reboot the board and check
+for kernel faults ~5 min after boot; numbers are failed boots / total):
 
+  configuration                                  failed boots  load test
+  ---------------------------------------------  ------------  ---------------------
+  stock OPPs, schedutil                          6/13          hang after 14.6 h (a)
+  stock OPPs, schedutil, max freq 1228.8 MHz,
+    buck1 fixed at 0.95 V                        -             hang after 8.2 h (b)
+  stock OPPs, schedutil, all OPPs at 1.05 V      0/12          hang after 37 min
+  stock OPPs, performance governor (1.6 GHz)     0/12          52 h clean
+  single OPP (1.6 GHz) in the DT                 0/97          48 h clean
+  single OPP, later build (c)                    0/36          24 h clean (d)
+
+  Variations under schedutil that did NOT help (failed boots / total):
+  ASID allocator disabled 5/10 (4 kernel crashes, 1 userspace segfault),
+  4K-only linear map 2/4 (series stopped), CLK_IS_CRITICAL on the CPU
+  clock parents 9/12, reserved-memory changes 7/12, delaying the start of
+  tailscaled 8/12, removing zicbop from the DT 7/12.
+
+(a) an earlier build of the same tree, churn load.
+(b) normal workload of the board, without the synthetic load.
+(c) adds an unrelated 8250 patch; same kernel config.
+(d) churn load, with the Wi-Fi and Bluetooth drivers loaded.
+
+What I infer (not proven): the problems are tied to the use of DVFS, not
+to the 1.6 GHz OPP or to the voltage alone: a constant 1.05 V fixed the
+boot-time faults but not the hang under load. Note that every stable
+configuration ran at 1.6 GHz; I have not tested a fixed low frequency, so
+frequency transitions and the low-frequency clock configuration itself
+are not yet separated. I can run that test (e.g. a single 1228.8 MHz
+OPP) if useful.
+
+For comparison, the vendor kernel on the same board (Armbian "current"
+6.18 SpacemiT build; its config has both CPUFREQ_DT and
+SPACEMIT_K1X_CPUFREQ, I have not checked which one binds) has run the
+schedutil governor with a 614.4 MHz - 1.8 GHz range since mid-November
+without these faults (it has an unrelated NVMe problem after warm
+reboots).
+
+Questions:
+- Is there a required sequence or errata for changing the K1 CPU cluster
+  clock (the ccu_mix frequency-change/FC path) that the mainline clock
+  driver does not follow yet, e.g. switching through a safe parent or
+  extra delays as in the vendor driver?
+- Has anyone seen this on other K1 boards (BPI-F3, Jupiter, Muse Pi)?
+
+I can test patches on this board. Logs (boot oopses from ramoops, the
+series results) are available on request.
+
+Workaround in use: a single opp-1600000000 entry in both cluster OPP
+tables (deleting the 614.4/819/1000/1228.8 MHz entries).
+
+This investigation (running the boot series, log analysis, and drafting
+this report) was done with the help of an AI coding assistant (Claude,
+Anthropic); I have reviewed the content.
+
+Thanks,
+Imre
 
 _______________________________________________
 linux-riscv mailing list
