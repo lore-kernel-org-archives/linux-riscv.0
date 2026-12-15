@@ -2,73 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C68606A31D
-	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 10:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13EA4606A31D
+	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 10:33:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=imKqJnPk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odqY1UDi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lIA09ZmP;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=eCZv5E0z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:CC
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AycWblQBnQWdMPEZSmS174d6ezm877ST+TSlb58HjbE=; b=imKqJnPk6fj8ereh5Q95QDNPkf
-	bki1ICUYRoKZJfmwdb6wOdBQ4rZW1JFs2RoiJICF7A5FdxP+obJaB4/r0gE+izlhpiX1SVn65kvmO
-	oqkXwtljnJlA9ceKs8QcfsrCJX3Efn0YfljGcbkkaPxzZXTNBmqE4OnR7HYP5Ebs+Bu96O/TMpnlh
-	4G6aa4ZwP43xkG8qcq29DECpt7ehKB94x3adVvv0QBIUxr9e0y3hnBrR7dAC9tCy+5epv3I3jBiVY
-	i5mgvuvD+5J85sNz4HXx9ogb5PNdkd1SnUbaovo6F5j/M3ZE9vJEeJ8KgGBEvXNXkEaL/R6zMiRLj
-	c8vmxwjw==;
+	bh=RPv32ySjcE6uiFY1DWnFwna77KUG13xIJe7RkURHapE=; b=lIA09ZmP/m37feUO3pBl+Lzclw
+	kWtPjJZVFq9Lcapbnq6ioom2lSsAczH69zeA7QGgDXt/NR0qvPxvUTgkKS1n1aYZwg0n/gRCGS+R+
+	HVcWNT+NrdI/7HSEF/9aDnlrZZt82Oc93PGJwfwqNRzUs4BbGwS7ViEqeUkZdl404bvUbvJEQdSp0
+	Jelw5labAUE3xPy12eLm7UO0w+HQRWeaRZdzOkZrFs8QSo2QvY24togMVTT+GSZY0t3hjbzwQg0RK
+	xOLd05/HyDEI+4thziPNVJ+faRPRuipiMWY2F110CTdLpdbsu81/D1rHdvRJq9VnLJpSb02ZOb8gU
+	ewdqoUFA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPen-0000000A8Ov-1FYl;
-	Tue, 15 Dec 2026 10:21:17 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdPq3-0000000AA6K-3aBt;
+	Tue, 15 Dec 2026 10:32:55 +0000
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPel-0000000A8Om-3ad5
+	id 1xdPq1-0000000AA5m-35JG
 	for linux-riscv@lists.infradead.org;
-	Tue, 15 Dec 2026 10:21:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E37F36225B
-	for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 10:21:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 999FA1F0156B
-	for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 10:21:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797330074;
-	bh=Rtwy2i4VDB8KzrwxE1ebpGTLarUrlI22h9ETnroCfBw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=odqY1UDiDJtF8T0CkzpFI3PzDk5xK61T4QV6yLOlJmmaTiDEW+5DnvmXS/BnFN8QY
-	 V5OapDZ8Q98Ym1C8GMZ8SRtFmeU5OltDtsC/uacZ9b7IJ0k/Nngp7SkHjC3G8+6G5P
-	 6ROwxi6R96y9JvVd2C0qdDrZHV218BDM1b1IBHPkYQbIUi17KB4GjFmQvn6+Cfekmp
-	 2nrqryeBI8mXSztg5+5/lec6nXmsczhEkNobkPh0LFVXU1pJyU9BgQvOZieYPMuLND
-	 VTTLL2/1ey8cqXtJsOqy3GPBISlvr+Karx6o3hR9zeCqmh7EQw64epwkJoDLECjXt6
-	 OkCog7mL/QPvw==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so328748e87.1
-        for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 02:21:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEElffCiB+nBRW//1Oy2i8/AyqIjNFGoB7Lv4qyAzTfcTBkocIoN07hE9bsxKmKgkHWbzLcTNpYg5+VHg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFclelPBtT/i0R5bDWxsyym/qNgFRU0PoONAGNpwI1mRRoHo87U
-	5/gqt4BrOAEri0dZiKdFK3k2FRI+lTwhJ0hbFC4hEzp4G10UXG3M4nu6DuaLdflIXMJ6EZNSE14
-	tKuq+2Ztq/Cl48FTNxWpDEqWbXxIWgAM=
-X-Received: by 2002:a05:6512:10c4:b0:5c1:5a36:b041 with SMTP id
- 2adb3069b0e04-5c53f50f0b7mr621456e87.52.1797330073379; Tue, 15 Dec 2026
- 02:21:13 -0800 (PST)
+	Tue, 15 Dec 2026 10:32:55 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797330773; x=1828866773;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Zjv5DZGsaQ59INeaxHolKiuZPELFDDgSWkpiqmy72HQ=;
+  b=eCZv5E0z1xWajXwYoz05mmsS3eBRFVX9LYjEbv3auceOD7NJOvfv0W+/
+   Q+N6hTqXz8E8ygJFDxdDwSyli/2g4dmuMSfl3bMNIQiKX8wIocylIPv7Z
+   4PTNzpp6MSOcvOIU+8JvOifF5BW4Ljm3htcIHIOBGKSe38QBfzNJk8LOn
+   y93TZ3W3oEmf/w1rkJZFJkzdavbqqHxhC/bMv4y3LNdB056D/NhIa48P6
+   CKb/cHtF/ZM1lAwLDdl09x+0qQnwKHtSX7G2797Y3Bjj99sertbRd40j/
+   wuUQ8DJC0PWYpQ8m4K7gKRF3lEFCvc8jnorAMyB9e6bN7L7bZFyEPqu43
+   A==;
+X-CSE-ConnectionGUID: 6QOLEHCkQXSQTc+n5U2ObQ==
+X-CSE-MsgGUID: ZZjhjwdURIa/V0GDNnlpsw==
+X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
+   d="scan'208";a="299342906"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 03:32:51 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Tue, 15 Dec 2026 03:32:50 -0700
+Received: from hyd-ld-i35088.microchip.com (10.10.85.11) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Tue, 15 Dec 2026 03:32:46 -0700
+From: shravan kumar <shravan.chippa@microchip.com>
+To: <conor.dooley@microchip.com>, <valentina.fernandezalanis@microchip.com>,
+	<daire.mcnamara@microchip.com>
+CC: <robh@kernel.org>, <krzk+dt@kernel.org>, <pjw@kernel.org>,
+	<aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <praveen.kumar@microchip.com>,
+	<shravan.chippa@microchip.com>, <linux-riscv@lists.infradead.org>,
+	<devicetree@vger.kernel.org>, svc-fpga-sol <svc-fpga-sol@microchip.com>
+Subject: [PATCH 0/2] riscv: dts: microchip: add Motor Control Kit support
+Date: Tue, 15 Dec 2026 16:02:40 +0530
+Message-ID: <20261215103242.1039298-1-shravan.chippa@microchip.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209165355.3775544-6-conor@kernel.org> <CAD++jLn0p+6w-x3jXxqP0MRYqsBcYRyKr5taywFS2OC1DMhzkg@mail.gmail.com>
- <20261211-showoff-whiny-eb1339f566f5@wendy>
-In-Reply-To: <20261211-showoff-whiny-eb1339f566f5@wendy>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 15 Dec 2026 11:21:01 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmeFKcM8DcZEyoK8xzcAv7nm80-Vc0h3A1RW5AGTj=5yg@mail.gmail.com>
-X-Gm-Features: Aa3M54oTH_LNzUmiaOz7V5ldwnv6hOtCEC5rpjFx-armNgDp8Z-KVNseW8iGIIo
-Message-ID: <CAD++jLmeFKcM8DcZEyoK8xzcAv7nm80-Vc0h3A1RW5AGTj=5yg@mail.gmail.com>
-Subject: Re: [PATCH v1 0/3] more mpfs-mssio pinctrl fixes
-To: Conor Dooley <conor.dooley@microchip.com>
-Cc: Conor Dooley <conor@kernel.org>, Jamie.Gibbons@microchip.com, 
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>, 
-	Daire McNamara <daire.mcnamara@microchip.com>, linux-riscv@lists.infradead.org, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_023253_798394_96BFC15C 
+X-CRM114-Status: UNSURE (   8.03  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -5.9 (-----)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,25 +83,46 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gRnJpLCBEZWMgMTEsIDIwMjYgYXQgNToyNOKAr1BNIENvbm9yIERvb2xleSA8Y29ub3IuZG9v
-bGV5QG1pY3JvY2hpcC5jb20+IHdyb3RlOgoKPiBIbW0sIHRoZXJlJ3Mgc29tZSBwbGF1c2libGUg
-c3R1ZmYgZnJvbSBTYXNoaWtvLCB3YW50IHRvIGRyb3AgYW5kIEknbGwKPiBjbGVhbiB0aGVtIHVw
-IG9yIGlzIGl0IGEgZm9sbG93LW9uIGpvYj8KCkp1c3QgZG8gZm9sbG93LXVwcyBpZiB5b3UgdGhp
-bmsgaXQncyB3b3J0aCBpdC4KCk15IHN0YW5jZSBvbiBTYXNoaWtvIG1vYW5pbmdzIGlzIHRoYXQg
-d2hlbiBkZXZlbG9wZXJzIHNlZSB0aGVtCnBlcmZlY3QgYmVjb21lcyB0aGUgZW5lbXkgb2YgZ29v
-ZCwgcGF0Y2ggc2VyaWVzIGFyZSBpdGVyYXRlZCBmb3JldmVyCmFuZCBqdXN0IHN3ZWxsIG91dCB0
-byBkb3plbnMgb2YgcGF0Y2hlcy4gSXQncyBiZXR0ZXIgdG8gbWVyZ2UgZmlyc3QKYW5kIGZpeCB1
-cCBsYXRlci4KCllvdXJzLApMaW51cyBXYWxsZWlqCgpfX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1yaXNjdiBtYWlsaW5nIGxpc3QKbGludXgtcmlz
-Y3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFu
-L2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
+From: svc-fpga-sol <svc-fpga-sol@microchip.com>
+
+This series adds initial device tree support for the Microchip PolarFire
+SoC Motor Control Kit development board, which is built on the MPFS095
+SoM.
+
+  - mpfs095-som.dtsi: SoM-level description covering the memory layout,
+    reserved memory regions, eMMC/SD, USB, RTC, system controller, QSPI
+    flash.
+  - mpfs-motor-control-kit.dts: top-level board DTS that selects the SoM
+    and enables UART, CAN, I2C, and GPIO LEDs.
+  - Makefile: adds the new board DTB to the build.
+
+Shravan Chippa (2):
+  dt-bindings: riscv: microchip: document Motor Control Kit
+  dts: riscv: microchip: add initial DT for Motor Control Kit
+
+ .../devicetree/bindings/riscv/microchip.yaml  |   6 +
+ arch/riscv/boot/dts/microchip/Makefile        |   1 +
+ .../dts/microchip/mpfs-motor-control-kit.dts  |  66 ++++++++++
+ .../riscv/boot/dts/microchip/mpfs095-som.dtsi | 124 ++++++++++++++++++
+ 4 files changed, 197 insertions(+)
+ create mode 100644 arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
+ create mode 100644 arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
+
+-- 
+2.43.0
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
