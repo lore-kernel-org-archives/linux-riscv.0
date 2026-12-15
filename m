@@ -2,74 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89C1606A31D
-	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 13:04:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7746606A31D
+	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 13:42:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HjfdtJH8;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ypePDVkL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eUJ4fxXl;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItXnWMho
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ImvvU+GMxlgSz8a0bauxU6a4DIOXICfQYlDDmoK+Cmc=; b=HjfdtJH8opzs++oY2+g2rMExVL
-	2L0eVuhi+jovsn2ozxK2ZQJgMwdt0//4cQeuLlVCGn13c8rztmykCRsCaqQZ6AgnzxP3gtgyBobhQ
-	kh2dM022Y3x6hjRCAdjbKMiN1C4X8eQXsMN2qe+ukTvAn3GLgHqcVQ5/yGll0FZKCFKXVAwYbHLsD
-	yRYTSKoH3oUoQHPkZb/kQHDM56HYOOW4LWPuGMC9Dq4VocL9HTJFcGZe+6v3nyZd2l+dNIx+Zj/yY
-	hdM0CQUYVls4xZ14TsVxynbm9iIxvgSUbgjIw6fXnUm17bwfpse0uyOiqy1g/gEOBFHiv6+AmAJvp
-	azrP1l9g==;
+	bh=k+dVw7QJMFMigGAmkV9LswRiQvqIHQhjsUJWDl1tFyE=; b=eUJ4fxXljJ2DZfhBWaULM0yERg
+	uZW8SwADW2TdJ3OG4YLSCOLA1M+ttnqBgzCn0oEbeCgNVZZyIKGQFX30c9eridytNrNrsstf1v5Gq
+	5Ra9Cdm5zoCdjKz8HPFagXidUcQPR7UZfIkiK9FtNVCd+3U4h/IDYOeUp0GY3GSZ+VGLhB2BSk3vp
+	Yn1jTz2OtptvlGtmKxwRPppT4kc7LxAytYwUytDUR2fjevGNRRBcl2BOaTtDh1O+8R0krMVGAb1yj
+	e0TDRiNhw+E4urYlkuV3XaxLfVt/hh+RupW9txBp9unclKsW5BlE8R3EXAT7OBMsplz2IBabVNTPt
+	4p96r8PQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSCp-0000000Aarx-0yeR;
-	Tue, 15 Dec 2026 13:04:35 +0000
-Received: from mout-p-102.mailbox.org ([80.241.56.152])
+	id 1xdSn1-0000000AgpW-3lLu;
+	Tue, 15 Dec 2026 13:41:59 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSCm-0000000Aar2-3h6M
-	for linux-riscv@lists.infradead.org;
-	Tue, 15 Dec 2026 13:04:34 +0000
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jpchD2Nh9zKsY6;
-	Tue, 15 Dec 2026 14:04:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797339868;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qWewW76D49hmWr4rdTo55dmP3j5RS7qyJ6TIwD8PI60=;
-	b=ypePDVkLWpHvkbg4Mv9kxyqwWLuawEzcM6Q34HU4LPl7wxVVbw5J/LvzGzdHwCvYDBuWkA
-	vZzmS4ifBiHRB7ehCwz5P75KegT5zJDVzNyiib/bP3guSC76G7+ywy69serExtWo47OQXN
-	XjtxSliz/TuLf2myJ34OQwNJnJxtrvZrT+LoCmBTOUTzSRc/e8uUBUpOrk7uUqvCMa26qa
-	zpIg8PDnWjHsNRx7qCkHJmRxBncjM4sALC/ZYB9fvHz0YOP4P5mAZRDqVzUR9/3TorrM0g
-	3K+VwP28vYtq212ZNTNMAtzaHZXW9QWfF5gRmfqS8lmXcnwojJKd0l9AtHH58w==
+	id 1xdSn0-0000000AgpI-37h1;
+	Tue, 15 Dec 2026 13:41:58 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E2A6861883;
+	Tue, 15 Dec 2026 13:41:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BBB91F01564;
+	Tue, 15 Dec 2026 13:41:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797342117;
+	bh=OAzzWF/1usjQ84J42uMbnmEmycp1cZ87SRQrs4jt2xE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ItXnWMhoTEFcmXQKml4jsE5TDZUPmtrLSaCBhTczFVeaxNpaeKUF33REyA2w7PW94
+	 Rwi0yLMH/8RNBM6vYh7N90n3G5J4JE/aDroLC26aGB2p+M+POQaajL1cnPvIc+cpWz
+	 WFT4dx+le2o98pHe992VSQWQVD951MEF+oDamybr7ajiNob3FK0JdqDeFh0AalfJ7+
+	 eCZM1cZpPBFhZxkRS8Ul/VCtwCJHEHcwHovRcGRiLbiFSWCKCHCEtzARJmtO5gfuLR
+	 3dadDMht2CITM6YSnPRTnGZzv6UrDrjaFTbapPolNK747ww3I8PSL2n4vmth+qPTRZ
+	 OETK/mq2eVaoA==
+Date: Tue, 15 Dec 2026 13:41:49 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH RFC 08/10] mm: give mmap_lock the page fault wait type
+Message-ID: <ayE53ie-R8kvX1Sq@gremlin>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
+ <ayE141yVBHzTEt52@gremlin>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Tue, 15 Dec 2026 21:04:13 +0800
-Message-Id: <DNLBSXQNSW9X.LKB8L9DCKZ8P@mailbox.org>
-Cc: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Shuwei Wu"
- <shuwei.wu@mailbox.org>, "Andre Heider" <a.heider@gmail.com>, "Vincent
- Legoll" <vincent.legoll@gmail.com>, <spacemit@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>, <linux-pm@vger.kernel.org>,
- <linux-clk@vger.kernel.org>
-Subject: Re: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with
- cpufreq-dt DVFS, stable with a single OPP
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: =?utf-8?q?Imre_V=C3=A1radi?= <varadi@v-m.hu>, "Yixun Lan"
- <dlan@kernel.org>
-X-Mailer: aerc 0.21.0
-References: <20261214095908.40719-1-varadi@v-m.hu>
-In-Reply-To: <20261214095908.40719-1-varadi@v-m.hu>
-X-MBO-RS-ID: d70928c60be52627c03
-X-MBO-RS-META: 3e6h9xa43ean1kcg7n4wphxf8khppz9g
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_050433_072289_8851B43B 
-X-CRM114-Status: GOOD (  32.34  )
-X-Spam-Score: -2.8 (--)
+MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <ayE141yVBHzTEt52@gremlin>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,8 +72,8 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -89,111 +82,74 @@ X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgSW1yZSwKClRoYW5rcyBmb3IgcG9pbnRpbmcgdGhpcyBvdXQuCgpPbiBNb24gRGVjIDE0LCAy
-MDI2IGF0IDU6NTkgUE0gQ1NULCBJbXJlIFbDoXJhZGkgd3JvdGU6Cj4gSGksCj4KPiBJIGFtIHJl
-cG9ydGluZyBjcmFzaGVzIGFuZCBzaWxlbnQgaGFuZ3Mgb24gYW4gT3JhbmdlIFBpIFJWMiAoU3Bh
-Y2VtaVQgSzEpCj4gdGhhdCBnbyBhd2F5IHdoZW4gdGhlIENQVSBmcmVxdWVuY3kgaXMgZml4ZWQu
-IFNpbmNlIHRoZSBDUFUgc2NhbGluZyBmb3IKPiB0aGlzIGJvYXJkIGlzIG5vdyBpbiBtYWlubGlu
-ZSAoazEtb3BwLmR0c2kgKyBjcHUtc3VwcGx5IGluCj4gazEtb3JhbmdlcGktcnYyLmR0cyksIHRo
-aXMgcHJvYmFibHkgYWZmZWN0cyBtYWlubGluZSB1c2VycyBhcyB3ZWxsLgo+Cj4gQ2F2ZWF0cyBm
-aXJzdDoKPiAtIE9uZSBib2FyZCBvbmx5IChPcmFuZ2UgUGkgUlYyLCA0IEdCKS4KPiAtIFRoZSBr
-ZXJuZWwgd2FzIDcuMy41IHdpdGggQXJtYmlhbidzIFNwYWNlbWlUIHBhdGNoZXMgcGx1cyBzb21l
-Cj4gICBvdXQtb2YtdHJlZSBhZGRpdGlvbnMgKHdhdGNoZG9nIGRyaXZlciwgV2ktRmkvQlQgRFQg
-bm9kZXMpLiBIb3dldmVyLCB0aGUKPiAgIEsxIGNsb2NrIGFuZCBPUFAgc291cmNlcyB3ZXJlIGlk
-ZW50aWNhbCB0byBjdXJyZW50IG1haW5saW5lICh2Ny40LXJjNik6Cj4gICBkcml2ZXJzL2Nsay9z
-cGFjZW1pdC97Y2N1LWsxLmMsY2N1X21peC5jLGNjdV9wbGwuYyxjY3VfZGRuLmMsCj4gICBjY3Vf
-Y29tbW9uLmh9IGFuZCBhcmNoL3Jpc2N2L2Jvb3QvZHRzL3NwYWNlbWl0L2sxLW9wcC5kdHNpLCBj
-b21wYXJlZAo+ICAgZmlsZSBieSBmaWxlLiBjcHVmcmVxIGRyaXZlcjogY3B1ZnJlcS1kdCAoZHQt
-cGxhdGRldiwgInNwYWNlbWl0LGsxIikuCj4gICBOb25lIG9mIHRoZSBBcm1iaWFuIHBhdGNoZXMg
-dG91Y2ggZHJpdmVycy9jbGsgb3IgZHJpdmVycy9jcHVmcmVxLgo+IC0gSSBoYXZlIG5vdCByZXBy
-b2R1Y2VkIHRoaXMgb24gdjcuNC1yYyB5ZXQuCj4gLSBGaXJtd2FyZTogT3BlblNCSSB2MS4zIChT
-QkkgaW1wbGVtZW50YXRpb24gdmVyc2lvbiAweDEwMDAzKSBhbmQgVS1Cb290Cj4gICBmcm9tIHRo
-ZSBBcm1iaWFuIGltYWdlLgo+Cj4gU3ltcHRvbXMgKHdpdGggdGhlIHN0b2NrIE9QUCB0YWJsZSwg
-c2NoZWR1dGlsIGdvdmVybm9yKToKPiAtIEF0IGJvb3QsIH4xOS0yMiBzLCBzaG9ydGx5IGFmdGVy
-IHVzZXJzcGFjZSBzd2l0Y2hlcyB0aGUgZ292ZXJub3IgZnJvbQo+ICAgcGVyZm9ybWFuY2UgdG8g
-c2NoZWR1dGlsOiAiVW5hYmxlIHRvIGhhbmRsZSBrZXJuZWwgcGFnaW5nIHJlcXVlc3QiIG9uCj4g
-ICB2YWxpZCBsaW5lYXItbWFwIGFkZHJlc3NlcyAoYSAyTSBSVyBsZWFmIG1hcHBpbmcgdGhhdCBp
-cyBwcmVzZW50KSwKPiAgIHNldmVyYWwgQ1BVcyBmYXVsdGluZyBvbiB0aGVpciBvd24gcGVyLUNQ
-VSBkYXRhLCBvZnRlbiBvbiBJUlEgZW50cnkKPiAgIChhZGRfaW50ZXJydXB0X3JhbmRvbW5lc3Mp
-OyB0aGVuICJmYWlsZWQgdG8gc3RvcCBzZWNvbmRhcnkgQ1BVcyIuCj4gICBBbHNvIFNJR0lMTCBv
-biBhIHBsYWluICJiZ2UiIGluc3RydWN0aW9uIGFuZCByYW5kb20gdXNlcnNwYWNlIHNlZ2ZhdWx0
-cy4KCkkgd2FzIGFibGUgdG8gcmVwcm9kdWNlIGEgc2ltaWxhciBpc3N1ZSBvbiBteSBPcmFuZ2VQ
-aS1SVjIgcnVubmluZwptYWlubGluZSB2Ny40LXJjNi4KCkFzIE5hdGFuYWVsIHBvaW50ZWQgb3V0
-IGluIFsxXSwgYm90aCBDUFUgY2x1c3RlcnMgc2hhcmUgdGhlIHNhbWUgcmVndWxhdG9yLApidXQg
-bmVpdGhlciBoYXMgcmVnaXN0ZXJlZCBpdHMgaW5pdGlhbCB2b2x0YWdlIHJlcXVpcmVtZW50IGF0
-IGJvb3QuClNjYWxpbmcgZG93biBvbmUgY2x1c3RlciBjYW4gbG93ZXIgdGhlIHN1cHBseSB2b2x0
-YWdlIGJlbG93IHdoYXQgdGhlIG90aGVyCmNsdXN0ZXIgc3RpaWwgcmVxdWlyZXMuCgpJIGhhdmUg
-cG9zdGVkIGEgcGF0Y2ggc2VyaWVzIFsyXSB0byBhZGRyZXNzIHRoaXMgaXNzdWUuCldpdGggdGhl
-IHBhdGNoZXMgYXBwbGllZCwgSSBjb3VsZCBubyBsb25nZXIgcmVwcm9kdWNlIHRoZSBjcmFzaCBp
-biAxNQp0ZXN0IHJ1bnMuCgpbMV0gaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvc3BhY2VtaXQvMjAy
-NjExMTExMzA0MzAuMTAzNTktMS1uY29wYUBhbHBpbmVsaW51eC5vcmcvClsyXSBodHRwczovL2xv
-cmUua2VybmVsLm9yZy9zcGFjZW1pdC8yMDI2MTIxNS1rMS1jcHVmcmVxLWZpeC12Ny00LXJjNi12
-MS0wLWEwYTAzY2Q3MDU2NEBtYWlsYm94Lm9yZy8KCj4gLSBMYXRlciwgdW5kZXIgZm9yay9leGVj
-IGxvYWQgb3IganVzdCB0aGUgbm9ybWFsIHdvcmtsb2FkLCBhIHNpbGVudAo+ICAgaGFuZyBhZnRl
-ciAzNyBtaW51dGVzIHRvIH4yNiBob3Vyczogbm8gb29wcyBpbiB0aGUgY29uc29sZSBsb2cgb3Ig
-dGhlCj4gICByYW1vb3BzIHJlY29yZCwgb25seSB0aGUgaGFyZHdhcmUgd2F0Y2hkb2cgcmVzZXRz
-IHRoZSBib2FyZC4KCkkgaGF2ZSBiZWVuIHRlc3RpbmcgdGhpcyBvbiBteSBSVjIgd2l0aCB0aGUg
-cGF0Y2hlcyBmb3IgM2ggc28gZmFyLApidXQgaGF2ZW4ndCBiZWVuIGFibGUgdG8gcmVwcm9kdWNl
-IHRoZSBoYW5nIHlldC4KCkknbGwgZXh0ZW5kIHRoZSB0ZXN0IGR1cmF0aW9uIGFuZCB0cnkgdG8g
-aGVscCByZXNvbHZlIHRoaXMgaXNzdWUuCgo+Cj4gTG9hZCB1c2VkICgiY2h1cm4iKTogdHdvIGxv
-b3BzIG9mCj4gICB3aGlsZSA6OyBkbyBkZCBpZj0vZGV2L3plcm8gb2Y9L2Rldi9udWxsIGJzPTRr
-IGNvdW50PTE7IHNsZWVwIDAuMDE7IGRvbmUKPiAodGhlIHNlY29uZCB3aXRoIHNsZWVwIDAuMDUp
-LCByb3VnaGx5IDEwMC0yMDAgZm9yay9leGVjIHBlciBzZWNvbmQ7IG5vCj4gZGlzayBJL08uCj4K
-PiBSZXN1bHRzIChtZWFzdXJlZCwgc2FtZSBib2FyZDsgYm9vdCBzZXJpZXMgcmVib290IHRoZSBi
-b2FyZCBhbmQgY2hlY2sKPiBmb3Iga2VybmVsIGZhdWx0cyB+NSBtaW4gYWZ0ZXIgYm9vdDsgbnVt
-YmVycyBhcmUgZmFpbGVkIGJvb3RzIC8gdG90YWwpOgo+Cj4gICBjb25maWd1cmF0aW9uICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgIGZhaWxlZCBib290cyAgbG9hZCB0ZXN0Cj4gICAt
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gIC0tLS0tLS0tLS0t
-LSAgLS0tLS0tLS0tLS0tLS0tLS0tLS0tCj4gICBzdG9jayBPUFBzLCBzY2hlZHV0aWwgICAgICAg
-ICAgICAgICAgICAgICAgICAgIDYvMTMgICAgICAgICAgaGFuZyBhZnRlciAxNC42IGggKGEpCj4g
-ICBzdG9jayBPUFBzLCBzY2hlZHV0aWwsIG1heCBmcmVxIDEyMjguOCBNSHosCj4gICAgIGJ1Y2sx
-IGZpeGVkIGF0IDAuOTUgViAgICAgICAgICAgICAgICAgICAgICAgIC0gICAgICAgICAgICAgaGFu
-ZyBhZnRlciA4LjIgaCAoYikKPiAgIHN0b2NrIE9QUHMsIHNjaGVkdXRpbCwgYWxsIE9QUHMgYXQg
-MS4wNSBWICAgICAgMC8xMiAgICAgICAgICBoYW5nIGFmdGVyIDM3IG1pbgo+ICAgc3RvY2sgT1BQ
-cywgcGVyZm9ybWFuY2UgZ292ZXJub3IgKDEuNiBHSHopICAgICAwLzEyICAgICAgICAgIDUyIGgg
-Y2xlYW4KPiAgIHNpbmdsZSBPUFAgKDEuNiBHSHopIGluIHRoZSBEVCAgICAgICAgICAgICAgICAg
-MC85NyAgICAgICAgICA0OCBoIGNsZWFuCj4gICBzaW5nbGUgT1BQLCBsYXRlciBidWlsZCAoYykg
-ICAgICAgICAgICAgICAgICAgIDAvMzYgICAgICAgICAgMjQgaCBjbGVhbiAoZCkKPgo+ICAgVmFy
-aWF0aW9ucyB1bmRlciBzY2hlZHV0aWwgdGhhdCBkaWQgTk9UIGhlbHAgKGZhaWxlZCBib290cyAv
-IHRvdGFsKToKPiAgIEFTSUQgYWxsb2NhdG9yIGRpc2FibGVkIDUvMTAgKDQga2VybmVsIGNyYXNo
-ZXMsIDEgdXNlcnNwYWNlIHNlZ2ZhdWx0KSwKPiAgIDRLLW9ubHkgbGluZWFyIG1hcCAyLzQgKHNl
-cmllcyBzdG9wcGVkKSwgQ0xLX0lTX0NSSVRJQ0FMIG9uIHRoZSBDUFUKPiAgIGNsb2NrIHBhcmVu
-dHMgOS8xMiwgcmVzZXJ2ZWQtbWVtb3J5IGNoYW5nZXMgNy8xMiwgZGVsYXlpbmcgdGhlIHN0YXJ0
-IG9mCj4gICB0YWlsc2NhbGVkIDgvMTIsIHJlbW92aW5nIHppY2JvcCBmcm9tIHRoZSBEVCA3LzEy
-Lgo+Cj4gKGEpIGFuIGVhcmxpZXIgYnVpbGQgb2YgdGhlIHNhbWUgdHJlZSwgY2h1cm4gbG9hZC4K
-PiAoYikgbm9ybWFsIHdvcmtsb2FkIG9mIHRoZSBib2FyZCwgd2l0aG91dCB0aGUgc3ludGhldGlj
-IGxvYWQuCj4gKGMpIGFkZHMgYW4gdW5yZWxhdGVkIDgyNTAgcGF0Y2g7IHNhbWUga2VybmVsIGNv
-bmZpZy4KPiAoZCkgY2h1cm4gbG9hZCwgd2l0aCB0aGUgV2ktRmkgYW5kIEJsdWV0b290aCBkcml2
-ZXJzIGxvYWRlZC4KPgo+IFdoYXQgSSBpbmZlciAobm90IHByb3Zlbik6IHRoZSBwcm9ibGVtcyBh
-cmUgdGllZCB0byB0aGUgdXNlIG9mIERWRlMsIG5vdAo+IHRvIHRoZSAxLjYgR0h6IE9QUCBvciB0
-byB0aGUgdm9sdGFnZSBhbG9uZTogYSBjb25zdGFudCAxLjA1IFYgZml4ZWQgdGhlCj4gYm9vdC10
-aW1lIGZhdWx0cyBidXQgbm90IHRoZSBoYW5nIHVuZGVyIGxvYWQuIE5vdGUgdGhhdCBldmVyeSBz
-dGFibGUKPiBjb25maWd1cmF0aW9uIHJhbiBhdCAxLjYgR0h6OyBJIGhhdmUgbm90IHRlc3RlZCBh
-IGZpeGVkIGxvdyBmcmVxdWVuY3ksIHNvCj4gZnJlcXVlbmN5IHRyYW5zaXRpb25zIGFuZCB0aGUg
-bG93LWZyZXF1ZW5jeSBjbG9jayBjb25maWd1cmF0aW9uIGl0c2VsZgo+IGFyZSBub3QgeWV0IHNl
-cGFyYXRlZC4gSSBjYW4gcnVuIHRoYXQgdGVzdCAoZS5nLiBhIHNpbmdsZSAxMjI4LjggTUh6Cj4g
-T1BQKSBpZiB1c2VmdWwuCj4KPiBGb3IgY29tcGFyaXNvbiwgdGhlIHZlbmRvciBrZXJuZWwgb24g
-dGhlIHNhbWUgYm9hcmQgKEFybWJpYW4gImN1cnJlbnQiCj4gNi4xOCBTcGFjZW1pVCBidWlsZDsg
-aXRzIGNvbmZpZyBoYXMgYm90aCBDUFVGUkVRX0RUIGFuZAo+IFNQQUNFTUlUX0sxWF9DUFVGUkVR
-LCBJIGhhdmUgbm90IGNoZWNrZWQgd2hpY2ggb25lIGJpbmRzKSBoYXMgcnVuIHRoZQo+IHNjaGVk
-dXRpbCBnb3Zlcm5vciB3aXRoIGEgNjE0LjQgTUh6IC0gMS44IEdIeiByYW5nZSBzaW5jZSBtaWQt
-Tm92ZW1iZXIKPiB3aXRob3V0IHRoZXNlIGZhdWx0cyAoaXQgaGFzIGFuIHVucmVsYXRlZCBOVk1l
-IHByb2JsZW0gYWZ0ZXIgd2FybQo+IHJlYm9vdHMpLgo+Cj4gUXVlc3Rpb25zOgo+IC0gSXMgdGhl
-cmUgYSByZXF1aXJlZCBzZXF1ZW5jZSBvciBlcnJhdGEgZm9yIGNoYW5naW5nIHRoZSBLMSBDUFUg
-Y2x1c3Rlcgo+ICAgY2xvY2sgKHRoZSBjY3VfbWl4IGZyZXF1ZW5jeS1jaGFuZ2UvRkMgcGF0aCkg
-dGhhdCB0aGUgbWFpbmxpbmUgY2xvY2sKPiAgIGRyaXZlciBkb2VzIG5vdCBmb2xsb3cgeWV0LCBl
-LmcuIHN3aXRjaGluZyB0aHJvdWdoIGEgc2FmZSBwYXJlbnQgb3IKPiAgIGV4dHJhIGRlbGF5cyBh
-cyBpbiB0aGUgdmVuZG9yIGRyaXZlcj8KPiAtIEhhcyBhbnlvbmUgc2VlbiB0aGlzIG9uIG90aGVy
-IEsxIGJvYXJkcyAoQlBJLUYzLCBKdXBpdGVyLCBNdXNlIFBpKT8KPgo+IEkgY2FuIHRlc3QgcGF0
-Y2hlcyBvbiB0aGlzIGJvYXJkLiBMb2dzIChib290IG9vcHNlcyBmcm9tIHJhbW9vcHMsIHRoZQo+
-IHNlcmllcyByZXN1bHRzKSBhcmUgYXZhaWxhYmxlIG9uIHJlcXVlc3QuCj4KPiBXb3JrYXJvdW5k
-IGluIHVzZTogYSBzaW5nbGUgb3BwLTE2MDAwMDAwMDAgZW50cnkgaW4gYm90aCBjbHVzdGVyIE9Q
-UAo+IHRhYmxlcyAoZGVsZXRpbmcgdGhlIDYxNC40LzgxOS8xMDAwLzEyMjguOCBNSHogZW50cmll
-cykuCj4KPiBUaGlzIGludmVzdGlnYXRpb24gKHJ1bm5pbmcgdGhlIGJvb3Qgc2VyaWVzLCBsb2cg
-YW5hbHlzaXMsIGFuZCBkcmFmdGluZwo+IHRoaXMgcmVwb3J0KSB3YXMgZG9uZSB3aXRoIHRoZSBo
-ZWxwIG9mIGFuIEFJIGNvZGluZyBhc3Npc3RhbnQgKENsYXVkZSwKPiBBbnRocm9waWMpOyBJIGhh
-dmUgcmV2aWV3ZWQgdGhlIGNvbnRlbnQuCj4KPiBUaGFua3MsCj4gSW1yZQoKLS0gCkJlc3QgcmVn
-YXJkcywKU2h1d2VpIFd1CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fXwpsaW51eC1yaXNjdiBtYWlsaW5nIGxpc3QKbGludXgtcmlzY3ZAbGlzdHMuaW5mcmFk
-ZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4
-LXJpc2N2Cg==
+On Tue, Dec 15, 2026 at 12:54:50PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Mon, Dec 14, 2026 at 07:38:21PM +0100, Christian Brauner wrote:
+> > might_fault() takes mmap_lock for lockdep and so does everything else
+> > that may fault in user memory, e.g., gup. And whoever waits for
+>
+> I think 'takes mmap_lock for lockdep' isn't really quite accurate, and you
+> _really_ have to mention VMA locks here, as it's what most modern systems are
+> using for userland page faults now.
+>
+> might_fault() -> __might_fault() does:
+>
+> 	if (current->mm)
+> 		might_lock_read(&current->mm->mmap_lock);
+>
+> Which all the userland faulting should call ahead of taking _either_ the VMA
+> lock or mmap lock.
+
+Oops, no, wrong :) my fault for not checking, only for the kernel.
+
+>
+> And slow GUP fallback for GUP-fast in gup_fast_fallback() does:
+>
+> 	if (!(gup_flags & FOLL_FAST_ONLY))
+> 		might_lock_read(&current->mm->mmap_lock);
+>
+> So really just needs clarifying that the mmap_lock covers both cases :)
+>
+> Actually VMA locks do some lockdep stuff themselves, but the read locks are
+> all trylocks (and the canonical way of ENSURING a VMA read lock is to take
+> an mmap read lock first then drop it after acquiring the VMA lock, and VMA
+> write locks require mmap write lock, so I think the VMA lock-specific
+> lockdep stuff can be left alone here.
+
+OK so the series is about kernel locks, but I think VMA locks remain
+pertinent in that it's both about 'will the lock holder fault' and 'will I
+have to wait for somebody else's fault' and the latter is where they come
+into play.
+
+You'll wait if you're a reader waiting for a writer, or a writer waiting
+for a reader.
+
+And in this case we're considering only kernel-side so it's:
+
+	| Our lock   | Their lock | Have to wait? |
+	|============|============|===============|
+	| mmap read  | mmap read  | No, mostly*   |
+	| mmap read  | VMA read   | No            |
+	| mmap read  | mmap write | Yes           |
+	| mmap read  | VMA write  | Yes           |
+	| mmap write | VMA read   | No, but yes** |
+	| mmap write | mmap write | Yes           |
+	| mmap write | mmap read  | Yes           |
+	| mmap write | VMA write  | Yes           |
+	|============|============|===============|
+
+* If there's a queued writer the reader will typically have to wait for
+  that.
+
+** But the kernel will then have to acquire a VMA write lock to operate on
+   the VMA which _will_ need to wait.
+
+So I think TL;DR this approach is valid for both from a kernel perspective,
+actually.
+
+--
+Cheers, Lorenzo
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
