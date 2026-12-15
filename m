@@ -2,130 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCDC606A31D
-	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 10:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E7A606A31D
+	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 11:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iLm4flnq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=UTzXN5Pw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zRWHZVTC;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=YZZe4qgF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XJaHcFr+qeXagm49LnY6lM1r++8AshOCXC8lthDVr1o=; b=iLm4flnqhfpvQRTVpxZGW8SmNv
-	qpxx6Yl/k2/37Jbu3XjYtpjNgGxERD3Uiq5svPehkWzfJq7G5h6VD4R6aYWGIuefmBj4NThii2uNX
-	GfZ75T7Zk1gX07KEg1aPa/h/ZxOXg1mFEWK7hmER6YDoYctR4YohHDpPNkPAuL/tPDZR4p5nxR3rQ
-	uecpc3T9zlV5yRaWyy8Ay4lBTZTFBkLGGl6n/Jf3poMSMBAlRNrCjNStqSysvc4C42oi/Mtjr4ce2
-	47shPV+fo166ansbFPD/cPNrgk12Cgh/PF6BpmioHFmRp+8tipp05HvtnQdqvoqi/CMG1+Yxvt9aO
-	wJV53UCg==;
+	bh=6tM48/JPNNR9qOcSALbGqye5whUn4Ma2EkmVsLjfelM=; b=zRWHZVTCpa+5VSuTfBU/KmMTNy
+	U3eiTePfZgmcoYM1KyxnyFiZnf2+LkQHlzt1nahtz9RtQgSkuVW7d2RZpy0iXMUULIeeHw0giWD4G
+	ovz8mYRXYtDl+N0wmXNkK00gIptyTkfww4HvdYw4FUp+mQzO0DZMgLngQCCMQO7FPekZjVHMKyGyk
+	qMlrO9b0L1OSBK5Jm2+zMqFRLvGhLdFazBG4eo350ELmQWxTtyx/ui4L6loPEbTHWQi9sk/Q9z4WN
+	qCe8muD9N8YyAazlZJ/AAs0Xk7UczPQJHj9GyzCnNnnspOVXrNpCg2kmQWN+l4694GKaH/pfVnPnq
+	jiPlVCJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQDT-0000000AGWO-2TBP;
-	Tue, 15 Dec 2026 10:57:07 +0000
-Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
+	id 1xdQZN-0000000AJEJ-3ukw;
+	Tue, 15 Dec 2026 11:19:45 +0000
+Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQDQ-0000000AGVl-0siE;
-	Tue, 15 Dec 2026 10:57:05 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=pI2yx7B7RgdoduBDR2VG+OLJAmeKMvyPMdtidILJHSs=; t=1797332224; x=1798196224; 
-	b=UTzXN5PwJgTwSn4EIMaWXi+NWZWNkhf64eMJqp7YP1dRDGMRm1/MhZIzFwy6nTJ3Dc/fRmOPQPB
-	bIdVSvGq58rBQQsjKkr92eqSWed6RBUhxcVhP7qSFuJq2296tHtHngaa811ITYxdfmQnGCRRJ2EI0
-	JOSMC4oQoRVBcKoG7DnsXBFCb8vktx0UtlSmzLfQYDfF2G5o8dQniny3EuvkuM8LZ+OGjB2jqLFxb
-	wkzBKoMpyFr5gwnRXpd6UTddrVE3/qThkzSKNvTICXiSQ/GwBFjwIgNYHtBNvsoI9f0lf1cKaZN4P
-	VHXgmaVarv8Xn1KlqinbetawajlRnBbzBHMQ==;
-Received: from [167.220.238.95] (helo=csail.mit.edu)
-	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.95)
-	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xdQCr-009DgX-1E;
-	Tue, 15 Dec 2026 05:56:29 -0500
-Date: Tue, 15 Dec 2026 16:26:03 +0530
-From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
-To: Lee Jones <lee@kernel.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Saeed Nowshadi <saeed.nowshadi@amd.com>,
-	Tanmay Shah <tanmay.shah@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-	Anup Patel <apatel@ventanamicro.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Caleb James DeLisle <cjd@cjdns.fr>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Sander Vanheule <sander@svanheule.net>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Jens Wiklander <jenswi@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Zqiang <qiang.zhang@windriver.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Palmer Dabbelt <palmer@rivosinc.com>,
-	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <ayEcw7JiXovulerM@csail.mit.edu>
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
- <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
- <20261208100152.GS12361@kernel.org>
+	id 1xdQZL-0000000AJE1-3hob
+	for linux-riscv@lists.infradead.org;
+	Tue, 15 Dec 2026 11:19:45 +0000
+Received: by mail-pl1-x636.google.com with SMTP id d9443c01a7336-2f4f5bf835dso4887875ad.1
+        for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 03:19:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1797333583; x=1797938383; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d6dmcnXW5uq3sIOBlI1DnmQ6m99fN3bBtIhZYDtGioI=;
+        b=YZZe4qgFF1SfW69beJ9vx3wbUzFMk2AuwcmANUfsynqJPd2aXule8thQ8x7penAe4V
+         ZWwFqmmYZaRAx/x1i1FCkZ93sffzXeyxQzYv0Nym4MyFAwWcTj8zPyc9lnbftMCnuH4/
+         jX1vbvZQPo9Y1LdUZ1bXMoWjcFLScWtqMvYEdANOFB28f9RcKesalQSm24qAw2i4SCUC
+         oLXeven+jdAeFCBFzk5sfI1NYcE3jSjjAab5h0jNBYcfMBbG5i0ixdH4MD2+8y1RiZI6
+         76/61kC/JQXwlwJFesxevkAXmL1sb4B66ntoL9MPWlMOmtxJ2c4udmB/LxcnXnYiERAB
+         H+Fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797333583; x=1797938383;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d6dmcnXW5uq3sIOBlI1DnmQ6m99fN3bBtIhZYDtGioI=;
+        b=ANXCdFCT0lH+u5GdTTVPaHqo1bD8fcqW6z3UcWI5NMExOqGKtG53tkvf/Wp79uwTib
+         U3It8iXQsZ4+0NeNloBUIhEMq/6zuEYysrjKaDoWsNfHTAbEFCEzVHw/2sFXcgE1ToOi
+         HgGMy13TTMlPYTbDFYmqRkSEuJ3Pk3RnB5Sffq4QSFC7CWyZVjYYeNtMwt37iZnliNyR
+         JQYbvs0+0hAXATppASlzZdAk6kDieHx5lbYiym02SDKmf2L9hzDXOv8YjyB1BEWwxkcr
+         /jhmLFXjYzmVq85ZzcWAVbM3O1gB4Fz/tb1ng8jL7GcePqrQxm0QK1k7fhCazRo4VteN
+         0VlA==
+X-Forwarded-Encrypted: i=1; AL+hErF1DzFWsgXmMZnk7jPYVdp7hGd+pf83L9ZsIPYmpknhS0jIOHO89Wk8tyfkgV9GzbBlNjqyKTirK9Yv/A==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFdL/NGmARERvjvtXWAIPSGBJq9PXx/A+zZobTNeGmGRmNecMfD
+	GkmQyCn1BnRAw0goT7Svc3R6uAAy75S/ujw6/F/f7d4UCzDW5FL7HgTxNXN/kf4rmLg=
+X-Gm-Gg: AZFdTZd8nzVMr8KTjFPGuvZrcphlp2QBqKpGxH/0fgoLjrxrlxHB5X8uQHtT6MWQhO4
+	AYOCswEhDfMD1p3cJYL/rKkhIxfZHsGB1TNdmF8IFRY0zglsTRoHGca3d5fZbxe4hVWyIDgxH2u
+	Rm89D9K/OuuRY+IQ1xLhy3KJrIG2T16i7KeVh3P14hbKV9rrbL7pLPLBYoelK3Ux91SbMy9DCN1
+	WCD1Nla3/eMd5IDvw3Q6YhhM7J6ZNrIBKXNk3HyHa1CHHexSb5jldsjEg+6CriLKT1o+lkiPnLW
+	fERzWizgo0PNzgloleGPsdzwsPaWxYssdrCbJP/44FzUNis4VTIaTooEdiuBTjov3IxpaYnNIs/
+	5UP3epGNikAjuQxQMo4yqxsEQFAXtrBhS/sYtjYpxeT5vzd5Blxx8sYOFdZdkvh2/gHojhm0Wpe
+	VvRlEBr4BxdRGfXw+14EheSWzI/GiRg20MyISxy2XEQBHM4uarjiKTX4xtqVkytFS8HFdRaHJWh
+	PKz64ZLXo5O5CSRd5fuYeZLVxb3wOomAL66a4Gvtm8e1MV4P9krzMhBH958wBah0qfsENf/DgzV
+	Pl77NM/OAlOa8+xZcCj6yW8yvC503WH5dbTD9UKgV7Ctl/Iw
+X-Received: by 2002:a17:902:ce8b:b0:2dd:ad73:c98b with SMTP id d9443c01a7336-2f5045b3593mr17121305ad.35.1797333582735;
+        Tue, 15 Dec 2026 03:19:42 -0800 (PST)
+Received: from localhost ([136.226.240.189])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28b30sm16780565ad.13.2026.12.15.03.19.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 03:19:42 -0800 (PST)
+From: Yu-Chien Peter Lin <peter.lin@sifive.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	linux-riscv@lists.infradead.org
+Cc: mhiramat@kernel.org,
+	edumucelli@gmail.com,
+	ndokutovich@gmail.com,
+	evanfengff@gmail.com,
+	zong.li@sifive.com,
+	greentime.hu@sifive.com,
+	Yu-Chien Peter Lin <peter.lin@sifive.com>
+Subject: [PATCH] riscv: mm: gate ptdump debugfs files on CONFIG_PTDUMP_DEBUGFS
+Date: Tue, 15 Dec 2026 19:19:32 +0800
+Message-Id: <20261215111932.2050344-1-peter.lin@sifive.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261208100152.GS12361@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_025704_549532_3AC1C5A1 
-X-CRM114-Status: GOOD (  27.50  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261215_031943_956777_4A65E044 
+X-CRM114-Status: UNSURE (   8.50  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -138,95 +108,49 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Lee,
+arch/riscv/mm/ptdump.c is compiled whenever CONFIG_PTDUMP is enabled,
+which is selected not only by CONFIG_PTDUMP_DEBUGFS but also by
+CONFIG_CHECK_WX (previously CONFIG_DEBUG_WX, now enabled by default with
+STRICT_KERNEL_RWX).
 
-On Tue, Dec 08, 2026 at 10:01:52AM +0000, Lee Jones wrote:
-> I'm not against the patch necessarily, but all of your subject lines are
-> whack!  Please use Git and align with the subsystems that you're
-> submitting to:
-> 
-> `git log --oneline -- <subsystem>`
-> 
+However, ptdump_init() unconditionally creates the "kernel_page_tables"
+(and "efi_page_tables") debugfs files even when CONFIG_PTDUMP_DEBUGFS is
+disabled, exposing the kernel page table layout to userspace despite
+CONFIG_PTDUMP_DEBUGFS=n.
 
-Thank you for the review! Even Sashiko suggested using a subject prefix like
-this for this particular patch: "leds: trigger: ledtrig-cpu:". I'll make that
-change in the next version.
+Return early from ptdump_init() after initializing pg_level (still
+required by ptdump_check_wx()) when !IS_ENABLED(CONFIG_PTDUMP_DEBUGFS).
 
-(However, git log for this particular file does show at least 3 other upstream
-commits which used the same prefix that I used originally (leds/trigger/cpu),
-but I guess they were probably the odd ones out rather than representations of
-the accepted convention for this subsystem).
+Fixes: b422d28b2177 ("riscv: support DEBUG_WX")
+Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
+---
+ arch/riscv/mm/ptdump.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Thank you!
+diff --git a/arch/riscv/mm/ptdump.c b/arch/riscv/mm/ptdump.c
+index f765a63e2ca7..9d142db94161 100644
+--- a/arch/riscv/mm/ptdump.c
++++ b/arch/riscv/mm/ptdump.c
+@@ -453,6 +453,9 @@ static int __init ptdump_init(void)
+ 		for (j = 0; j < ARRAY_SIZE(pte_bits); j++)
+ 			pg_level[i].mask |= pte_bits[j].mask;
+ 
++	if (!IS_ENABLED(CONFIG_PTDUMP_DEBUGFS))
++		return 0;
++
+ 	debugfs_create_file("kernel_page_tables", 0400, NULL, &kernel_ptd_info,
+ 			    &ptdump_fops);
+ #ifdef CONFIG_EFI
+-- 
+2.43.7
 
-Regards,
-Srivatsa
-
-> On Tue, 08 Dec 2026, Srivatsa S. Bhat (Microsoft) wrote:
-> 
-> > The CPU LED trigger registers its CPU hotplug callbacks at
-> > CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
-> > This is misleading because the 'starting' suffix denotes the earlier,
-> > interrupts-disabled STARTING section, and not the ONLINE section.
-> > 
-> > Rename it to "leds/trigger:online", following the naming convention
-> > documented in Documentation/core-api/cpu_hotplug.rst.
-> > 
-> > Also, rename the registered CPU hotplug startup and teardown callbacks
-> > to match the states that they are associated with.
-> > 
-> > No functional change intended, except for the update to the name string,
-> > which gets reflected in sysfs output and instrumentation.
-> > 
-> > Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-> > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> > ---
-> >  drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
-> >  1 file changed, 4 insertions(+), 4 deletions(-)
-> > 
-> > diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
-> > index 679323c2ccda..5e3cb6c98843 100644
-> > --- a/drivers/leds/trigger/ledtrig-cpu.c
-> > +++ b/drivers/leds/trigger/ledtrig-cpu.c
-> > @@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
-> >  	.ops = &ledtrig_cpu_syscore_ops,
-> >  };
-> >  
-> > -static int ledtrig_online_cpu(unsigned int cpu)
-> > +static int ledtrig_cpu_online(unsigned int cpu)
-> >  {
-> >  	ledtrig_cpu(CPU_LED_START);
-> >  	return 0;
-> >  }
-> >  
-> > -static int ledtrig_prepare_down_cpu(unsigned int cpu)
-> > +static int ledtrig_cpu_offline(unsigned int cpu)
-> >  {
-> >  	ledtrig_cpu(CPU_LED_STOP);
-> >  	return 0;
-> > @@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
-> >  
-> >  	register_syscore(&ledtrig_cpu_syscore);
-> >  
-> > -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
-> > -				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
-> > +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
-> > +				ledtrig_cpu_online, ledtrig_cpu_offline);
-> >  	if (ret < 0)
-> >  		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
-> >  		       ret);
-> > 
-> > -- 
-> > 2.43.0
-> > 
-> 
 
 _______________________________________________
 linux-riscv mailing list
