@@ -2,123 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A654606A31F
-	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 09:56:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C68606A31D
+	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 10:21:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IUEtZ3d7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ppq/fipn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=imKqJnPk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odqY1UDi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QHxvrkwdeq30Z2UDgz9uV9MuALPr+v/gGgclyFdFvuc=; b=IUEtZ3d76XhjyJc+StUdVsyW9D
-	RPUjUMPVn67gJN/hYjhyNrjJRrH5hatz2MD7KX3mq9YdBU80hLLGigPWvQ6IbdpfzjnUrz8lgqCHa
-	Sof0Bh87l4QLA2zx4uyKc7dRLsBGHrCybUg8gK2s43cSJjAB97CvRuljDFiKFJEnkyeIQ42rTj3/y
-	F0Z5pf7hYYtHppUBBPVbL1WmPi5jSum9a+Bbm2j2psOXPPKryd0RFcTa3Xtj2/6zF+5tFfeDtLWWv
-	NlvOdwpNO/SF/M22s89fkn0hPnOkxT/TvNxwHvEOxipop0BRfKTw6ZrevfPvwdVfsiDjsaA7km+uM
-	LgCbAjew==;
+	bh=AycWblQBnQWdMPEZSmS174d6ezm877ST+TSlb58HjbE=; b=imKqJnPk6fj8ereh5Q95QDNPkf
+	bki1ICUYRoKZJfmwdb6wOdBQ4rZW1JFs2RoiJICF7A5FdxP+obJaB4/r0gE+izlhpiX1SVn65kvmO
+	oqkXwtljnJlA9ceKs8QcfsrCJX3Efn0YfljGcbkkaPxzZXTNBmqE4OnR7HYP5Ebs+Bu96O/TMpnlh
+	4G6aa4ZwP43xkG8qcq29DECpt7ehKB94x3adVvv0QBIUxr9e0y3hnBrR7dAC9tCy+5epv3I3jBiVY
+	i5mgvuvD+5J85sNz4HXx9ogb5PNdkd1SnUbaovo6F5j/M3ZE9vJEeJ8KgGBEvXNXkEaL/R6zMiRLj
+	c8vmxwjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPGj-0000000A5I6-34rz;
-	Tue, 15 Dec 2026 09:56:25 +0000
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+	id 1xdPen-0000000A8Ov-1FYl;
+	Tue, 15 Dec 2026 10:21:17 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPGg-0000000A5FU-0m3Q
+	id 1xdPel-0000000A8Om-3ad5
 	for linux-riscv@lists.infradead.org;
-	Tue, 15 Dec 2026 09:56:25 +0000
-Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so5647125e9.1
-        for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 01:56:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797328580; x=1797933380; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
-        b=ppq/fipnVlbcrmup77yoGGBlx29zoL8PsL+G4lV4I90lvXluxHmPEWIpoQKK79zle4
-         kXmjI3Ml9a1hu5ix/n53gJP7dGnO8b8JzY6tiBjQez66upEV0DV3eD38ZESJota8Rib8
-         dLrcacA3h6Wf37ne1PdrkMpyOaZOS4Uqw8MAVhBeqbkVo4+TsS7XZTNS1moxKsSEJRiZ
-         CakRqP4+3dRlBwRWUzh0+qw+seXQS1u7/ZmRunmPJJAUTeSl8pCLxIe/uNRYZfOznDzk
-         1QokZoth/ymgaMSkNLtqvQQOzcjz3JNYoy3Sk5ftcm0FcLae6xM7pc/obU/rphAZdEnx
-         ZFIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797328580; x=1797933380;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
-        b=WsdCkW/muTtN2BTw1/Xo4S6eSDlh6CJNJqN8OjDoq5zxAZY9c5wTJgkReu9hwAMFze
-         MmDW+ZBFb9JVtcojNNRDghYEwPT7rFt93M3MMVAIWyZArBkjV/uVuL/2+jwd1f0Zvc81
-         IPvjL6Cjxef0miJATN6gXQoaVB9rWCRHuZ/96tZQZwdtbewxVEretH4yFM81OUtaDRG1
-         zim1b0vDAlsnhE1L+kirY8Ivza1p/aleUJgLgENBEL76FzNQ2jKVx3lupZHD1RGdRqnW
-         v7SBHi7APE+lsyOrDxFWlbVFBqAz+/qoMNeB5nJoYJ7dpElyORF7bGGxA8sDC7iTVodg
-         pS+A==
-X-Forwarded-Encrypted: i=1; AL+hErEe30P9WarM21nbCbxnB3VEgMB/hJbWEQrcsi2gXIl1Qa5MGyh0zlBFNUSCtuhrtexqmv4ygdWQ1f4WKQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/sUP4HJMe3m3QE4KKmqitnS6OUDu4Cf0xIxngCP7IaBsReL1lD
-	N5fNUP+m0mCzyMv5WTzr1ZGvp85wycP1L0l8aGrUgPOgHu1bkhtlOPAkNYm2qiajQNM=
-X-Gm-Gg: AZFdTZdH575VnRWEMtc0De5M8Lbzry4CBPEvURQpwyo7VeSqW7wZ1BhT3v+oUk5XxjB
-	ZHKK4SqTaQeRMGIN9hI0LSSNYQySK8yruiGyqubyYH8kp0w3G27cgXWsTE7T9lQaRRedOOkCea+
-	IehAiYxC/pCnPS8mUZ+9/nW7kVmvqZI8lilYSGSVQ9XYTA9torCJoukuGc/UKZqQUjeWKUu90Nx
-	eegqfnmMQ304un4JBTbmPsFX2Ex2KI0S3T8ZrBPVNy7EY64jnj37S+CstoRixnY7fd4YxFlhM0i
-	Js95dka3xfjP5DviFXMIKfI8mBShHlmIYX1FwSF2OTnDj8RvCkml+oqTPzzbbca07KrGOUnkX1r
-	FyK677fPk83nmMdvxF6OUco55n0tYfg1F6ZMt9pdTt6Kb7Acgc4wg8YMbc0BMQrOB7zSfHl+7bP
-	Nb/z36jboP3mw86oUY+55A5eRdpr4MsgHccGaIOaprZyaehbdQjZvOoTKqs1K5oGQwCuu4nZ3ib
-	f96WW2sW7bATDlJTK3UqzvYAlacQHV2mOz7WSVuk3iqTLTj2R8Eo5WdMOf5Itfh1N7jecfNl56D
-	ysXItPHhyVkbW8M8G3mMyYTcpJwDLXdgp+OUrV5EAQo9ZQbbQ2WnbbftGIC4fthZ41qqs90Sc/k
-	GP80REtRY7wVX6XbS18n7yqfIwj0riegHE/LAKg==
-X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bc368921aamr162845455e9.18.1797328580188;
-        Tue, 15 Dec 2026 01:56:20 -0800 (PST)
-Received: from localhost (p200300f65f125a087f80a665a2553fee.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:7f80:a665:a255:3fee])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm91013855e9.15.2026.12.15.01.56.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 01:56:19 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:56:17 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Alex Deucher <alexander.deucher@amd.com>, 
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
-	Mario Limonciello <mario.limonciello@amd.com>, "Mario Limonciello (AMD)" <superm1@kernel.org>, 
-	"Yo-Jung Leo Lin (AMD)" <Leo.Lin@amd.com>, Hugo Sales <hugo@hsal.es>, Wentao Liang <vulab@iscas.ac.cn>, 
-	Zhigang Luo <Zhigang.Luo@amd.com>, Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>, 
-	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	Marcus Folkesson <marcus.folkesson@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	David Lechner <david@lechnology.com>, Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>, 
-	Alex Lanzano <lanzano.alex@gmail.com>, LiangCheng Wang <zaq14760@gmail.com>, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Dave Airlie <airlied@redhat.com>, 
-	Jani Nikula <jani.nikula@intel.com>, Kees Cook <kees+treewide@kernel.org>, 
-	Michael Walle <mwalle@kernel.org>, Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
-	Linus Walleij <linusw@kernel.org>, Jagan Teki <jagan@amarulasolutions.com>, 
-	Iker Pedrosa <ikerpedrosam@gmail.com>, Lyude Paul <lyude@redhat.com>, 
-	Danilo Krummrich <dakr@kernel.org>, nouveau@lists.freedesktop.org, 
-	Dave Stevenson <dave.stevenson@raspberrypi.com>, =?utf-8?B?TWHDrXJh?= Canal <mcanal@igalia.com>, 
-	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Jocelyn Falempe <jfalempe@redhat.com>, 
-	Yongbang Shi <shiyongbang@huawei.com>, Tian Tao <tiantao6@hisilicon.com>, 
-	Xinwei Kong <kong.kongxinwei@hisilicon.com>, Sasha Finkelstein <k@chaosmail.tech>, 
-	Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, asahi@lists.linux.dev, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, etnaviv@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org, 
-	intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
-	imagination@lists.freedesktop.org, linux-mips@vger.kernel.org, lima@lists.freedesktop.org, 
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org, virtualization@lists.linux.dev, 
-	spice-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org, 
-	linux-rockchip@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
-Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
-Message-ID: <ayEMMoFKaPA4fFuW@monoceros>
-References: <cover.1795002467.git.ukleinek@kernel.org>
+	Tue, 15 Dec 2026 10:21:16 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E37F36225B
+	for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 10:21:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 999FA1F0156B
+	for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 10:21:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797330074;
+	bh=Rtwy2i4VDB8KzrwxE1ebpGTLarUrlI22h9ETnroCfBw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=odqY1UDiDJtF8T0CkzpFI3PzDk5xK61T4QV6yLOlJmmaTiDEW+5DnvmXS/BnFN8QY
+	 V5OapDZ8Q98Ym1C8GMZ8SRtFmeU5OltDtsC/uacZ9b7IJ0k/Nngp7SkHjC3G8+6G5P
+	 6ROwxi6R96y9JvVd2C0qdDrZHV218BDM1b1IBHPkYQbIUi17KB4GjFmQvn6+Cfekmp
+	 2nrqryeBI8mXSztg5+5/lec6nXmsczhEkNobkPh0LFVXU1pJyU9BgQvOZieYPMuLND
+	 VTTLL2/1ey8cqXtJsOqy3GPBISlvr+Karx6o3hR9zeCqmh7EQw64epwkJoDLECjXt6
+	 OkCog7mL/QPvw==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so328748e87.1
+        for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 02:21:14 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEElffCiB+nBRW//1Oy2i8/AyqIjNFGoB7Lv4qyAzTfcTBkocIoN07hE9bsxKmKgkHWbzLcTNpYg5+VHg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFclelPBtT/i0R5bDWxsyym/qNgFRU0PoONAGNpwI1mRRoHo87U
+	5/gqt4BrOAEri0dZiKdFK3k2FRI+lTwhJ0hbFC4hEzp4G10UXG3M4nu6DuaLdflIXMJ6EZNSE14
+	tKuq+2Ztq/Cl48FTNxWpDEqWbXxIWgAM=
+X-Received: by 2002:a05:6512:10c4:b0:5c1:5a36:b041 with SMTP id
+ 2adb3069b0e04-5c53f50f0b7mr621456e87.52.1797330073379; Tue, 15 Dec 2026
+ 02:21:13 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <cover.1795002467.git.ukleinek@kernel.org>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_015622_266830_92D05E75 
-X-CRM114-Status: GOOD (  23.79  )
-X-Spam-Score: -2.1 (--)
+References: <20261209165355.3775544-6-conor@kernel.org> <CAD++jLn0p+6w-x3jXxqP0MRYqsBcYRyKr5taywFS2OC1DMhzkg@mail.gmail.com>
+ <20261211-showoff-whiny-eb1339f566f5@wendy>
+In-Reply-To: <20261211-showoff-whiny-eb1339f566f5@wendy>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 15 Dec 2026 11:21:01 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmeFKcM8DcZEyoK8xzcAv7nm80-Vc0h3A1RW5AGTj=5yg@mail.gmail.com>
+X-Gm-Features: Aa3M54oTH_LNzUmiaOz7V5ldwnv6hOtCEC5rpjFx-armNgDp8Z-KVNseW8iGIIo
+Message-ID: <CAD++jLmeFKcM8DcZEyoK8xzcAv7nm80-Vc0h3A1RW5AGTj=5yg@mail.gmail.com>
+Subject: Re: [PATCH v1 0/3] more mpfs-mssio pinctrl fixes
+To: Conor Dooley <conor.dooley@microchip.com>
+Cc: Conor Dooley <conor@kernel.org>, Jamie.Gibbons@microchip.com, 
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>, 
+	Daire McNamara <daire.mcnamara@microchip.com>, linux-riscv@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,122 +78,25 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============0065427023667549838=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
---===============0065427023667549838==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="6wmesjc76ke5t6xp"
-Content-Disposition: inline
-
-
---6wmesjc76ke5t6xp
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
-MIME-Version: 1.0
-
-Hello,
-
-On Wed, Nov 18, 2026 at 01:08:07PM +0100, Uwe Kleine-K=F6nig wrote:
-> the motivation for this series is the wish to replace .driver_data in
-> various *_device_id structs by an anonymous union. See
-> https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre=
-=2Ecom/
-> for the idea behind that and the added benefit.
->=20
-> This bases on top of yesterday's next. (Note:
-> https://lore.kernel.org/all/cover.1794469153.git.u.kleine-koenig@baylibre=
-=2Ecom/
-> is also needed for my quest, but this is orthogonal to this series.)
->=20
-> I didn't split the patches per driver or maintainer team, and I hope I
-> don't need to because that is quite some effort for very little gain.
-> I'm happy to provide a stable branch for the unsplit series if desired.
-> For that I'd rebase on top of v7.4-rc1 in the hope that there aren't too
-> many changes that were introduced after that point that need adaption
-> here.
->=20
-> All but the last patch is necessary to progress with the quest pointed
-> out above. If you consider the last patch churn, that's fine for me,
-> just drop it then.
->=20
-> I didn't add everyone to Cc: who was emitted by get_maintainer.pl to not
-> trigger mail server limits. Even only keeping maintainers and lists was t=
-oo
-> much.
-
-I got mostly positive feedback for this series, only some concerns about
-patch #9 that I don't care about much (the patch, not the concerns) and
-which also isn't needed for my quest described above. What is the
-maintainer opinion here? Should these go in all together? Or should I
-prod the respective submaintainer given that the patches #1 - #8 have no
-interdependencies? Would you prefer a pull-request?
-
-The series isn't applicable to next-20261214, due to commit
-86808ff9b455 ("drm/panel: ilitek-ili9881c: add Mingjun MJ070BI30IA2").
-The conflict is simple to resolve:
-
-diff --cc drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-index 0854c4cf7ebd,bdbe1fe9c879..000000000000
---- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-+++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-@@@ -3145,9 -2924,8 +3145,9 @@@ static const struct of_device_id ili988
-  	{ .compatible =3D "wanchanglong,w552946aba", .data =3D &w552946aba_desc =
-},
-  	{ .compatible =3D "waveshare,7.0-dsi-touch-a", .data =3D &waveshare_7inc=
-h_a_desc },
-  	{ .compatible =3D "ampire,am8001280g", .data =3D &am8001280g_desc },
- +	{ .compatible =3D "mingjun,mj070bi30ia2", .data =3D &mj070bi30ia2_desc },
-- 	{ .compatible =3D "raspberrypi,dsi-5inch", &rpi_5inch_desc },
-- 	{ .compatible =3D "raspberrypi,dsi-7inch", &rpi_7inch_desc },
-+ 	{ .compatible =3D "raspberrypi,dsi-5inch", .data =3D &rpi_5inch_desc },
-+ 	{ .compatible =3D "raspberrypi,dsi-7inch", .data =3D &rpi_7inch_desc },
-  	{ }
-  };
-  MODULE_DEVICE_TABLE(of, ili9881c_of_match);
-
-Should I resend?
-
-Best regards
-Uwe
-
---6wmesjc76ke5t6xp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmshDr8ACgkQj4D7WH0S
-/k6dIQf/dqWzmDeji8JGZBvyjBa4oTxO1dVRYHJLIBq2+K71lQ11B3wfKHoSHWLU
-89Eop+UNFSjGDW1yJPWMBtPDFDvyrJEZCdGkEbc6ho5rs+LFQz/ouBzgUrhSoBzt
-n1fq9qNS6KoGD0M3Q4+9rWm7/io9jmhQM62qEZuBIOugDdoOPPN/GdYDX04VAYMp
-NqlV8tBh00aUGjn4++UFXPboedKuk/Lc21fYDBr96+URWiFQn0g4KoUeUU9Qhyfp
-m0Es/A21O36hxMxPjL4ihctWe2oiBP1szPl7BEuUhWmFlS441V0nvI/8poJs1auj
-Ct9cPMsWIsbZpnCWKv3TSrkkMQhM8g==
-=0HY4
------END PGP SIGNATURE-----
-
---6wmesjc76ke5t6xp--
-
-
---===============0065427023667549838==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
-
---===============0065427023667549838==--
-
+T24gRnJpLCBEZWMgMTEsIDIwMjYgYXQgNToyNOKAr1BNIENvbm9yIERvb2xleSA8Y29ub3IuZG9v
+bGV5QG1pY3JvY2hpcC5jb20+IHdyb3RlOgoKPiBIbW0sIHRoZXJlJ3Mgc29tZSBwbGF1c2libGUg
+c3R1ZmYgZnJvbSBTYXNoaWtvLCB3YW50IHRvIGRyb3AgYW5kIEknbGwKPiBjbGVhbiB0aGVtIHVw
+IG9yIGlzIGl0IGEgZm9sbG93LW9uIGpvYj8KCkp1c3QgZG8gZm9sbG93LXVwcyBpZiB5b3UgdGhp
+bmsgaXQncyB3b3J0aCBpdC4KCk15IHN0YW5jZSBvbiBTYXNoaWtvIG1vYW5pbmdzIGlzIHRoYXQg
+d2hlbiBkZXZlbG9wZXJzIHNlZSB0aGVtCnBlcmZlY3QgYmVjb21lcyB0aGUgZW5lbXkgb2YgZ29v
+ZCwgcGF0Y2ggc2VyaWVzIGFyZSBpdGVyYXRlZCBmb3JldmVyCmFuZCBqdXN0IHN3ZWxsIG91dCB0
+byBkb3plbnMgb2YgcGF0Y2hlcy4gSXQncyBiZXR0ZXIgdG8gbWVyZ2UgZmlyc3QKYW5kIGZpeCB1
+cCBsYXRlci4KCllvdXJzLApMaW51cyBXYWxsZWlqCgpfX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1yaXNjdiBtYWlsaW5nIGxpc3QKbGludXgtcmlz
+Y3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFu
+L2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
