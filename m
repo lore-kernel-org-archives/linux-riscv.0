@@ -2,66 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322E2606A33F
-	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 07:06:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E315A606A31D
+	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 07:10:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o+c3TVN+;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwUlzGVe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=APy6FU3h;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=T++uAg6Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ehFaKAWF+vMrsrsAGcT5z8jEQmdtwHYlNyhclQaXWNI=; b=o+c3TVN+t7rdJZpMX62kaRg4sy
-	yGpqY2/cFm+GEExdeRKFPw4K7LE4AOBZU/si3OD3vYIXYv8bKevLGmU3F1R7I3Wpu56PaTJW46kaB
-	oVGrs5h9SZQslmyHuiiK3U+V69OH9FwyPrYdss5TJ/V7h0mp0v7Ib48115e+IeOe8aH5BqhP38tXb
-	CVpJoKLvgcrgDtXf1pj6CpcERKv1+U+9yqSwziyU6mwkUEcgG7FXYQBeadSJGQ+M9MMmRzQ24Fk9R
-	KKcHtAc5skYbt84kQrpNGxCwQLvMEk2lGYX08lRtKqM6BQFbVQOoGRlsTdg+vLC2dgUlQHC+yS6hU
-	sr3Vlutw==;
+	bh=0xGaYeTuJaa6hBLPqrL2baauV/j/AH0GYEO19XXzQeo=; b=APy6FU3hv1TV6FDdsbb9vrH8+g
+	6yNuFCZBwI6eIORtqVosVWmBkV4eWEWRl9J1pwtsFRgTbvPHTk+rmH9y/7QX7Cy31W1wNWk9jkyPU
+	F1PheepaCLwLAdrlHm3i3y9ml1vaCFhkQstrqSMEvb9gQVLwvQjBZTThucxhXR30yO7exaxxQgGIH
+	KmBA6owSlLiYEIMjzsyoO/BrEdU79SdRZJJgRJrfDyk2Zo35HiuMn8JYmXdBegOtQkut9Xs1hAHSc
+	OcYavl0cLMm4OaKvEHzFvohQo3T7BYHHWcwOui4ToYYbF7hldbiZNaN8FDF8tGjIoXN23BoWpJQb0
+	PCBliTJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdMby-00000009lgH-2V59;
-	Tue, 15 Dec 2026 07:06:10 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdMgB-00000009luC-0lc9;
+	Tue, 15 Dec 2026 07:10:31 +0000
+Received: from retz.cirad.fr ([194.199.235.221])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdMbx-00000009lg9-2u7M
+	id 1xdMg8-00000009ltl-0IGs
 	for linux-riscv@lists.infradead.org;
-	Tue, 15 Dec 2026 07:06:09 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 258C541A44;
-	Tue, 15 Dec 2026 07:06:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B83A91F00936;
-	Tue, 15 Dec 2026 07:06:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797318369;
-	bh=bW9CsK+O6+Adf1APThm+jOteIOJRnHpIYsup3THnSQM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FwUlzGVe9Z6+Ga0vTn6JCLBG/9EQB/byKPvh3htRwAxFKc98ZC69zjltroLGHm6SA
-	 DKdGtuYnl019EXJH8/BYsaGwrgLJ5daRslH130T8ds2YXdUkkU41eGFONVqw+pcCdl
-	 +BqXL+BImBZXMNrho8wx/YqG/BX+nkgw/tZ+labh2gUrNwyphiujC/01UVdJCv88v5
-	 dHDM3yfbiFmRhUbyIY0AVHHF0Asn5WSsyJzNh85PoAUqMuBDQbFobqoq+Oa7ovPdhx
-	 AG/rqN/ppULEQaHrMKADi5FiV9zsOqZ1jYv4lI1kGGXV2Qb/j+1cd5VFzRQH44Z6U0
-	 eBWNv46C5sS6A==
-Date: Mon, 14 Dec 2026 23:06:07 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Borislav Petkov <bp@alien8.de>,
-	Tony Luck <tony.luck@intel.com>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	linux-edac@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: edac: Add RISC-V RERI error bank
-Message-ID: <ayDm34BWgoYMiDqv@thelio>
-References: <20261214073629.3042-1-lianfeng.ouyang@starfivetech.com>
- <20261214073629.3042-2-lianfeng.ouyang@starfivetech.com>
+	Tue, 15 Dec 2026 07:10:29 +0000
+Received: from retz.cirad.fr (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTPS id DD83A20D17EB;
+	Tue, 15 Dec 2026 08:10:24 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTP id B6B7F20D4CB7;
+	Tue, 15 Dec 2026 08:10:24 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr B6B7F20D4CB7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
+	s=573E3878-7916-11F1-BF4B-F68474317960; t=1797318624;
+	bh=kpNLWwDLIVMUvlxTyO9GA6bzJCCaLbycAEERSb0RNPs=;
+	h=From:To:Date:Message-ID:MIME-Version;
+	b=T++uAg6Z6CffKTrckKyCcDVv2RH24r9BjHSr0geo9qxomqVAbAJDcbiRAiyLk7FyV
+	 zpKnR7AeeY6Xe9vNYq5cxaC3NnSEzxYbeydMLrQAkOGoKZvYf1/oZf3SwBcaykBuTC
+	 Ws70tmIAtjKrv6bfG23T+IaxamWsvbb/nBzF2Og7uvoiFVGD5xsIZRFeiwRcqOb2a1
+	 OfBxN7MiYewsQzyZR6IiAWNzDlyRnItYqpyRHa1nZNYYcusUvEan4AXDMDbvaD8nMg
+	 2Vv1fSmqtFkVw5cuRaf40q5qoyQhJq7ZQX5GVKHIusXeF/oMafFKh2p6z51KsgWaKr
+	 FujaptyidLLHw==
+X-Virus-Scanned: amavis at retz.cirad.fr
+Received: from retz.cirad.fr ([127.0.0.1])
+ by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
+ id Ogd6j9NY3kxL; Tue, 15 Dec 2026 08:10:24 +0100 (CET)
+Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
+	by retz.cirad.fr (Postfix) with ESMTPSA id 0A66620D17EB;
+	Tue, 15 Dec 2026 08:10:23 +0100 (CET)
+From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
+To: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
+Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+	Yixun Lan <dlan@kernel.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Shuwei Wu <shuwei.wu@mailbox.org>,
+	Andre Heider <a.heider@gmail.com>,
+	Vincent Legoll <vincent.legoll@gmail.com>,
+	spacemit@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: Re: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with cpufreq-dt DVFS, stable with a single OPP
+Date: Tue, 15 Dec 2026 08:09:59 +0100
+Message-ID: <20261215071001.1281091-1-frederic.mahe@cirad.fr>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214095908.40719-1-varadi@v-m.hu>
+References: <20261214095908.40719-1-varadi@v-m.hu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261214073629.3042-2-lianfeng.ouyang@starfivetech.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_231028_251396_4BD1161C 
+X-CRM114-Status: UNSURE (   7.29  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,95 +87,35 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 03:36:28PM +0800, lianfeng.ouyang wrote:
-> From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-> 
-> Add a binding for the error banks that implement the RISC-V RAS
-> Error-record Register Interface (RERI). An error bank logs the errors
-> detected by a hardware component in its error records, and signals them
-> with a high-priority and a low-priority RAS signal. Each error source of
-> the component is wired to one error record of the bank.
-> 
-> The RERI registers do not tell which error source a record belongs to.
-> Describe the component with the standard "label" property and the error
-> sources with "riscv,record-names", one name per record, so that an error
-> can be attributed to the hardware that reported it.
-> 
-> The first user is the StarFive JHB100 SoC, which collects the SRAM ECC
-> and datapath parity errors of its partitions in RERI error banks. Its
-> error banks are clocked and reset by the Peripheral-1 clock and reset
-> generator. They do not record errors while the clock is gated or the
-> reset is asserted, and asserting the reset clears the error records.
-> 
-> Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-> 
-> ---
-> Changes in v2:
-> - Make it a common binding for RERI error banks: rename it to
->   riscv,reri.yaml, add the "riscv,reri" fallback compatible and rename
->   "starfive,record-names" to "riscv,record-names" (Drew)
-
-Thanks for making this a common binding.
-
-> - Add the clocks and resets properties, required for the JHB100
->   (Sashiko)
-> ---
->  .../devicetree/bindings/edac/riscv,reri.yaml  | 96 +++++++++++++++++++
->  1 file changed, 96 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/edac/riscv,reri.yaml
-[..]
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - interrupt-names
-
-This requires both interrupts for every error bank, but RERI does not
-say how the RAS signals are wired. I think interrupts and
-interrupt-names should only be required for the JHB100.
-
-> +  - label
-> +  - riscv,record-names
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: starfive,jhb100-reri
-> +    then:
-> +      required:
-> +        - clocks
-> +        - resets
-
-Add the interrupt properties here.
-
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/starfive,jhb100-crg.h>
-> +    #include <dt-bindings/reset/starfive,jhb100-crg.h>
-> +
-> +    reri@130e0000 {
-
-The node name should be generic so I think edac@ would be better.
-
-Thanks,
-Drew
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+T24gTW9uLCBEZWMgMTQsIDIwMjYgYXQgMTA6NTk6MDhBTSArMDEwMCwgSW1yZSBWw6FyYWRpIHdy
+b3RlOgo+IC0gSGFzIGFueW9uZSBzZWVuIHRoaXMgb24gb3RoZXIgSzEgYm9hcmRzIChCUEktRjMs
+IEp1cGl0ZXIsIE11c2UgUGkpPwoKTm90IG9uIGEgQmFuYW5hIFBpIEJQSS1GMyAoMTYgR0IpIHNv
+IGZhci4gTWFpbmxpbmUgdjcuNC1yYzYgd2l0aCB0aGUKU3BhY2VtaVQgZHQtZm9yLW5leHQgRFQg
+KHNhbWUgazEtb3BwLmR0c2ksIGNwdS1zdXBwbHkgPSBidWNrMSksIHZlbmRvcgpPcGVuU0JJIChT
+QkkgaW1wbGVtZW50YXRpb24gdmVyc2lvbiAweDEwMDAzLCBsaWtlIHlvdXJzKSwgY3B1ZnJlcS1k
+dCwKeW91ciAiY2h1cm4iIGxvYWQ6CgotIHNjaGVkdXRpbCwgNjAgbWluOiB+OTQ1ayB0cmFuc2l0
+aW9ucyAoYm90aCBjbHVzdGVycyksIG5vIGZhdWx0Ci0gdXNlcnNwYWNlIGdvdmVybm9yLCByYW5k
+b20gT1BQIG9uIGJvdGggY2x1c3RlcnMgaW4gYSB0aWdodCBsb29wCiAgKH4yNDAgY2hhbmdlcy9z
+KSwgMzAgbWluOiB+MjAwayB0cmFuc2l0aW9ucywgbm8gZmF1bHQKLSBzY2hlZHV0aWwgKyBjaHVy
+biBzdGFydGVkIDMxIHMgYWZ0ZXIgYm9vdDogNSBtaW4gY2xlYW4KICAob25lIGJvb3Qgb25seSwg
+bm90IGEgYm9vdCBzZXJpZXMpCi0gc2NoZWR1dGlsICsgY2h1cm4sIDEyIGg6IH4xMC41TSB0cmFu
+c2l0aW9ucywgbm8gZmF1bHQsIG5vdGhpbmcgb24KICB0aGUgc2VyaWFsIGNvbnNvbGUKCmJ1Y2sx
+IGZvbGxvd3MgdGhlIGZhc3RlciBjbHVzdGVyIGFzIGV4cGVjdGVkOiAwLjk1IFYgdXAgdG8gMTIy
+OC44IE1IeiwKMS4wNSBWIHdoZW4gZWl0aGVyIGNsdXN0ZXIgaXMgYXQgMS42IEdIei4KClNvIGVp
+dGhlciBpdCBkb2Vzbid0IGhhcHBlbiBvbiB0aGlzIGJvYXJkLCBvciBpdCBuZWVkcyBtb3JlIHRp
+bWUgb3IKc29tZXRoaW5nIGluIHlvdXIgc2V0dXAgKHRoZSBBcm1iaWFuIDcuMy41IHBhdGNoZXMs
+IDQgR0IgUkFNLCB0aGUKYm9hcmQncyBQTUlDL2J1Y2sxIGJlaGF2aW91cikuIEkgY2FuIHJ1biBz
+b21ldGhpbmcgZWxzZSBvbiB0aGUgQlBJLUYzCmlmIGl0IGhlbHBzLgoKRnLDqWTDqXJpYwoKX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtcmlzY3Yg
+bWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3Rz
+LmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yaXNjdgo=
