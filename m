@@ -2,65 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A940606A339
-	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 12:38:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B2E1606A31D
+	for <linux-riscv@archiver.kernel.org>; Tue, 15 Dec 2026 12:43:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oUIlg00R;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjmwVl3y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UrILK+KD;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLN/JC3V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
-	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9Um5prHh7+JnVrXpfygSCuw4FhdZc2MBuEOKBFFNMwQ=; b=oUIlg00RbfO4V1VaSi/g1UE19A
-	nFA+T6QrMiWrCcz2BbX80u4jeaCnZw9NfKKZ/M71/IV4Wjx2Me4Fu77Rdy4B2CkVmF6CkYMUoduhX
-	7eDecd9dWO6ubxXU6Cz6t/bau5BHs5fnXCkK2TDGOG/nd+rdwQaOVozHurn+dbFzdkRf55TyIA8JN
-	PxI6PmHdDZGr2B7ioJKCDEU8k1bXtnNE1igV5eMbjXxRxvwhTNyBF1zGWd0wASOzY0M2vnya3hevV
-	LG3F3Leqtoz4Hye+n7F2m2j/sq4dp3QtThJ1DP3bUZdbO/lh1eKoRZ/artG/dy2nHGEcJcNBSNs8m
-	0Nsin/lw==;
+	bh=mOUaWMnTYB4wydqQW/Ujy8/Otli4ZgDhSPWn/6kO9u8=; b=UrILK+KDyvkFQB0NDPaxZ5her1
+	ywHlF1MV9Zq6VNqC6GwD75WTVxvpPEITY3+AOlxW94Yf4lq7mxKgLZxP2cOTld9mCIP0NjxY94/0F
+	QP0RKsGanLudGnviFOfyuSKU2RhoVv7uirKwHdN9y6o/JPZ1MvtD3wPlip4q4cfAbsxhjkjDXVWDi
+	x6YJ/R6U9ICevmVTzBjoE5eeHoAf2q9VB+ZJw+1Kh94y25cv4rsdss6gzcCdwem35wVWt6dN67yTy
+	jzRVwpS5He+BeARPAG+V8mwqPtFidxr8GgV17CWbXzEvfkHJ30BGqZj0b6vBnE6YHiXb3UIRT8icX
+	/UE6LFGw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRnF-0000000AWCi-3zep;
-	Tue, 15 Dec 2026 12:38:09 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdRs7-0000000AX0k-14Yu;
+	Tue, 15 Dec 2026 12:43:11 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRnD-0000000AWCA-3UPq;
-	Tue, 15 Dec 2026 12:38:07 +0000
+	id 1xdRs6-0000000AX0M-177m;
+	Tue, 15 Dec 2026 12:43:10 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DCCE56140F;
-	Tue, 15 Dec 2026 12:38:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F5D1F01565;
-	Tue, 15 Dec 2026 12:38:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7A15C600F5;
+	Tue, 15 Dec 2026 12:43:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50A91F00936;
+	Tue, 15 Dec 2026 12:43:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338286;
-	bh=rnDYjkTbf22P2T+bwnqwzWWGr7VcqJEncnSw23Rh9As=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=mjmwVl3y6E0LUfvHDcKejLXv3sh298XK6N3bWeunY+F2F11Bi9YMUuAJ10o+HAoWV
-	 Y5/dlrgrM4UIC+Aj9E1znTJ9HPSA1sIkral8RiYniieG+ZA+IHRSsoRTLGr3qk/sgz
-	 u6SArDWrvjXhuwKJzxL1GEaXhhox0fldO32Fl9EHRWxhHnbZCUEPehZ+UMEjQ/hvZO
-	 lvHbw88au09zggC/1hGPs1l2EQQFwhM+693TSdNgP9mpUjbvEmARSxaEEydmMpWOiN
-	 o3wBx25jdrZwplocxfnCU5/DjazcBDbM/JBMoRt7zn4Ib7ICB5Ebr6zQ78Vi4qm0wv
-	 NgheSFQX4eiGw==
-From: Vinod Koul <vkoul@kernel.org>
-To: Ludovic Desroches <ludovic.desroches@microchip.com>, 
- Frank Li <Frank.Li@kernel.org>, Paul Cercueil <paul@crapouillou.net>, 
- Viresh Kumar <vireshk@kernel.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Paul Walmsley <pjw@kernel.org>, Samuel Holland <samuel.holland@sifive.com>, 
- "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
- imx@lists.linux.dev, linux-riscv@lists.infradead.org
-In-Reply-To: <20261104113302.1634102-1-peng.fan@oss.nxp.com>
-References: <20261104113302.1634102-1-peng.fan@oss.nxp.com>
-Subject: Re: [PATCH] dmaengine: Convert to subsys_platform_driver()
-Message-Id: <179733828188.276377.10301679191704348061.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:08:01 +0530
+	s=k20260515; t=1797338589;
+	bh=sfNsPwpYo1s9ciXmF/Y1C1FK/AUDHE8HRdfnzGR64q4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QLN/JC3VuvRzp1xAY7h2/Oj97bJ0QsOQ/zTm5QBeYcRumCYB9mqY5gAzltpILtUA/
+	 qDp3n+uYT78yHnC+mDWEp4L80g7Oy3EGjmIYBzSrJfzjFsY7J02Wb8eWEK8iiXr9Ib
+	 ZalBQJp3Rywd5Eit6AsNJab+xyHcXtE6clpTMnH83RGSt0Rq6hTfgdZfuTrcLkRfVf
+	 Fdr92zpfFy3EbfE0HNOD/EH54uO4kUufnSDq+B4eOm4YhNkeGCPGXBshvJ3+TzrXUd
+	 Nj0qvTniMMAh7PWVTkZOCIUI9SpqM7/MPieOKMYi0NugKRovTd8ePCy0lfUqleJDUb
+	 Z30OQkmaJDlEA==
+Date: Tue, 15 Dec 2026 12:43:00 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH RFC 05/10] mm: tell lockdep about page faults in kernel
+ mode
+Message-ID: <ayEwt50fJJelS42B@gremlin>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: b4 0.14.3
+Content-Disposition: inline
+In-Reply-To: <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,32 +75,81 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, Dec 14, 2026 at 07:38:18PM +0100, Christian Brauner wrote:
+> A page fault in kernel mode takes mmap_lock with mmap_read_trylock()
+> and only sleeps on it when that fails. Lockdep doesn't record a
+> dependency for a trylock. So it only learns that the locks of the
+> faulting task are held across mmap_lock when the fault happens to race
+> with a writer.
+>
+> Use might_lock_read() before the trylock. The fault may sleep on
+> mmap_lock after all.
 
-On Wed, 04 Nov 2026 19:33:02 +0800, Peng Fan (OSS) wrote:
-> Replace the open-coded subsys_initcall()/module_exit() platform driver
-> registration with subsys_platform_driver().
-> 
-> No functional change.
-> 
-> 
+It's only really by convention that kernel-mode faults take the mmap lock
+via get_mmap_lock_carefully() (though I don't imagine that's going to
+change).
 
-Applied, thanks!
+But if VMA locks were used this assumption would break, is worth saying so
+in the commit msg in any case.
 
-[1/1] dmaengine: Convert to subsys_platform_driver()
-      commit: 921c0c7b4f0d46d8e51975c1163310703abe5379
+>
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+>  mm/mmap_lock.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index 83b7d3ded0dc..9cf9706c872b 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
 
-Best regards,
--- 
-~Vinod
+This file has listed maintainers who weren't cc'd :)
 
+> @@ -536,6 +536,10 @@ EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
+>
+>  static inline bool get_mmap_lock_carefully(struct mm_struct *mm, struct pt_regs *regs)
+>  {
+> +	/* A fault in kernel mode sleeps on mmap_lock if the trylock fails. */
 
+Only if there's an exception table entry.
+
+> +	if (regs && !user_mode(regs))
+> +		might_lock_read(&mm->mmap_lock);
+> +
+
+I think you should only do this if it's not a kernel bug i.e. only if
+there's an exception table entry.
+
+Because, otherwise, you get a confusing, spurious lockdep report ahead of
+the oops every time that happens in a kernel with lockdep enabled.
+
+Also obviously, you can't sleep in that situation:
+
+>  	if (likely(mmap_read_trylock(mm)))
+>  		return true;
+
+	if (regs && !user_mode(regs)) {
+		unsigned long ip = exception_ip(regs);
+		if (!search_exception_tables(ip))
+			return false;
+	}
+
+>
+>
+> --
+> 2.53.0
+>
+>
+
+--
+Cheers, Lorenzo
 
 _______________________________________________
 linux-riscv mailing list
