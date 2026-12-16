@@ -2,76 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED90606A320
-	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 15:39:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D295606A337
+	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 16:06:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=48N1R3i6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Z0c+V7lz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J1iTrJyZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lON1zPz1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QH5F4AxhmOifbnP24OSdMPDNgBxxApCNih5KR1O23t4=; b=48N1R3i6Fyj1Jw306NFlRZMAAA
-	pFj1+DY7ZzTumcP1iRcc0v8rnuuI0cmKGOCltS1EJGPTkOxOyxGZOwBXSTQ4bWpFLo5J4QHXFQ3pw
-	auIE4SUKOC0fi05BwEsKg8Ef2+nAHIMU2bRCYRIBfND0lISeSHIx3RNasIiUgqPstPEx6FadcAYq0
-	mrvM0gKv2IAgrMcJKqHCtkMt9TRgH7m8b6awggniIvxakEaQi3ngk0o2Pf7QFvRns5m5PW+PtO3CS
-	goy0tLAJGXGiUzZewzY+CcohZksF5onjfVW6AIbYyWkTCh/H7clzztrgmh+YTttXOvYUoKKbxlCrQ
-	Y1vkiv5Q==;
+	bh=58P7946/BKCvkWhMB1NhJpaMJwRZMuxxqJgH7AF2c78=; b=J1iTrJyZxWBXvvqEv+17or2/0O
+	8eG9B3UGUoS94cds3hy46Fufc1DiNDcAO++qUg+zBO4VB8t/tbEDxZMh0RdrmDHMyWnKOOxYrXkyU
+	55c5QVzzDaXyapi1jlXJ/ndFRQfvw7cTIBaRqyWZglwNR0vp7RJ08AG8iikgNvCWqiBj/gnetPYH3
+	0H1/ykFGItZ9d1xRj6obr0uVLbXvjoKWkNkIw8QTTRd9OyrABebEOGvn82PHAh1LujlBcsuZHpcEt
+	SBztWoLwdFr8g6iPxVOnnjXHhHa5idJ460nweUG7b/tlJHFOAtZO5dyYlLTm7BHJXIr3PccWQ7XJz
+	LTq+N5FA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdr5m-0000000ECur-0G7Q;
-	Wed, 16 Dec 2026 15:38:59 +0000
-Received: from mout-p-201.mailbox.org ([2001:67c:2050:0:465::201])
+	id 1xdrVl-0000000EIoB-3nMZ;
+	Wed, 16 Dec 2026 16:05:49 +0000
+Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdr5h-0000000ECtB-2i9r
+	id 1xdrVi-0000000EImI-34tn
 	for linux-riscv@lists.infradead.org;
-	Wed, 16 Dec 2026 15:38:55 +0000
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jqJ3n4gV6zMlNH;
-	Wed, 16 Dec 2026 16:38:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797435526;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Zmvnehg2vuR8lXdY5KdoLV4cNrUglo4XVgzdSGvkPfE=;
-	b=Z0c+V7lzvq702rDiHLPfGHfVVVuJG5KVNAZfrc5AviV0HbykJWFFoHBbfGYYA5DCY/lJtm
-	4e9vZRAB4VMpHcTThD8zqNY7MzCPmUCgRPEWv7XeUoE2W17caDNhdy7+zdrz05xrdmrqLo
-	5TjvMQNiYZNpRmKCagnWNiBPT9F+nzOF/KVFh5ZawdcO+QTcuNklvkaFXOA4vnkGMbwiR7
-	4jkNryyCkXfhOYJAwskhxSgUBkPTlB8Cnheb2pTSmMAr5DtJzAnFwmaDmqM3754w/9k0VQ
-	EWDRgGhkxVbL4glTs81Qdc+aH2CohKFP5x5UhVdoEpWxKlPfqyZa22OU7V29yw==
+	Wed, 16 Dec 2026 16:05:48 +0000
+Received: by mail-pf1-x42c.google.com with SMTP id d2e1a72fcca58-8f0c6476ba5so580184b3a.2
+        for <linux-riscv@lists.infradead.org>; Wed, 16 Dec 2026 08:05:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797437144; x=1798041944; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=l56tmyaP3SEmj+jKaut1LLu51pJntkLMGu9i3/cTLUw=;
+        b=lON1zPz1lmB7OctU78N4l90lfRasBWzDuhGa0uVaNOKRmacnHFLJDlW724/S0B2Hmw
+         hawMXc/joBa6OvNMcthHaQC+Jf2tKlj/Dd5ztSmMrJ1gR67TAhTv3hTSGYXLH6Cay9uf
+         5v2WpiivgJjB2lTYfw0SkNhGiV4qrb/3HN0SNMnKSpjJlrYLoFi3hqEws6zEhccNp9jq
+         V//zOz8jrNxnkxoWEJvNoUJ+hqpu8oNAyd1wl0fxeZY/NbYp++Go6/A6v8wSFyZYMHBI
+         oWA4uDm9akLX58lz3Y/SzRL13JK+sCCjiDeM5GLOEHwwzhwn5vYYHL0gB/AEA/3YLUmQ
+         FD0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797437144; x=1798041944;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=l56tmyaP3SEmj+jKaut1LLu51pJntkLMGu9i3/cTLUw=;
+        b=sCrzQTPfMtZFgtH7ALY5yisPgoK+3/GxwoeIwa/DFEHSge4uF43fhx56W5G8Byw16j
+         BrFNWa9zxw+/UtWhZxc93tz7KxVH4LiZEyOLApMWifCNs6aDiyac6BJ4lsDfgMgeM54a
+         tB203NUTK/lX49Eb2mTbdFAAIw2C/p/+JNrVEOt5/oFbFPO6izLT0++4Q02zdUOuA6hQ
+         nyWROr+pZcNsGthOV+E8GfWgseA+FtGgArw8eJdVLfdadZCiE+MT/axlbnTZccMD/O7B
+         fShWDqAC5sj+WdwzU3sfWKQNXH5yqKQNHJn/kljgMm2ek3PZ6W+ueogHEv5VCtBuB9WF
+         ONYw==
+X-Forwarded-Encrypted: i=1; AL+hErEihGeVmbC2IUID9g6DLPyo3A3yrCfMfMGhtDpdiz5RgWGJ5ADuFCKtSP2vZNAe/PJBl1ARLMKFiS1Q2g==@lists.infradead.org
+X-Gm-Message-State: AB4q+uH6MHbmxoSp9r0VB7iHBFhnZ1l55xUhfb0t7C1xkvDa+cvpXBVf
+	zV5Ct/4grDW/+oUssPnT+BR1WunBVsaxjHqEIjCJfGpmltBiWPUR+Ssh
+X-Gm-Gg: AZFdTZflDl9O4nmRdE6DqvsCIZ6JnBtuqXlPMBrUtiQTqxodSQg2MOyXxXGJXnsXZjt
+	MjipsbGp4STZJngn5nGaXEvRCV2Snt/GAEnxWz7KoTv07Rxy7b6YClSE0n4U4OKjWOs++2+v5yV
+	ChrWoYhN8UDd4H1VVgV1UkWMV1rO1dTXSWiOKmXt51L6hnkArDFz0fRn0jdCXmTUn/b3rdvd5c5
+	di/HFVpHmr3YXvj56k4fFACS3NPjQG+kavg+Lcehbspbjbx4M/5ClS4jfh9Y19OanYVJh5DgHnG
+	L07EIFpKoXxYNv7PGMiKc6aoZq0wpfqhf6I7wu/hkkLPtsfOGLmrGb+KMll74eLpNEA7yHasyMw
+	KYq6SZC/ecUDsiJk/NdGg20VET1cUE33RAJaeoyuq1E2eP1mZbP1G2FBK2JAj0U7wxhmGnZROoH
+	iznvoc0pa9eKF2hYjO50ciuCrN89iXC9n2F1+KLCb36Yp0FA7cmGQSKEVYlKqUHLb0zMuBfKH/a
+	XJ3NMZ1QoVgJrArr8TyVDEZxH3kwPfJePX6CuMLbcxW123SKmd3gb4WuhDyAjew4AwfcSQQLj9M
+	MWy/x0AyysahQyD7qPFdlkrDSpLHm21ZOk4Du2c3Qa7T2P9/xpRQYridO5WhMk5NuaiB0S0D
+X-Received: by 2002:a17:90b:4d0d:b0:3ac:9e76:aa97 with SMTP id 98e67ed59e1d1-3b94c773098mr2431581a91.6.1797437144134;
+        Wed, 16 Dec 2026 08:05:44 -0800 (PST)
+Received: from aayush-windows.localdomain ([182.77.78.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbba1asm11167074a91.15.2026.12.16.08.05.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 08:05:43 -0800 (PST)
+From: Aayush Khanna <ayush25khanna@gmail.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	linux-pwm@vger.kernel.org
+Cc: Aayush Khanna <ayush25khanna@gmail.com>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Drew Fustini <fustini@kernel.org>,
+	Guo Ren <guoren@kernel.org>,
+	Fu Wei <wefu@redhat.com>,
+	linux-riscv@lists.infradead.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] pwm: th1520: Add missing newlines to waveform debug messages
+Date: Wed, 16 Dec 2026 16:05:37 +0000
+Message-ID: <20261216160537.12916-1-ayush25khanna@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Wed, 16 Dec 2026 23:38:32 +0800
-Message-Id: <DNM9PN6PE2U7.2XGGC56BOPN3U@mailbox.org>
-Cc: <linux-pm@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>
-Subject: Re: [PATCH 2/3] cpufreq: dt: Support initial OPP synchronization
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: "Chuan Liu" <chuan.liu@amlogic.com>, "Shuwei Wu"
- <shuwei.wu@mailbox.org>, "Viresh Kumar" <vireshk@kernel.org>, "Nishanth
- Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Viresh Kumar" <viresh.kumar@linaro.org>, "Yixun Lan"
- <dlan@kernel.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
- "Aurelien Jarno" <aurelien@aurel32.net>
-X-Mailer: aerc 0.21.0
-References: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
- <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
- <3171e457-051e-4d7c-821f-54224ca33a10@amlogic.com>
-In-Reply-To: <3171e457-051e-4d7c-821f-54224ca33a10@amlogic.com>
-X-MBO-RS-ID: 939b13d7808b662be05
-X-MBO-RS-META: g4mwyop4c6z6oue3bpio4hcmtswrhs7r
+MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_073854_001078_8BA5AA8F 
-X-CRM114-Status: GOOD (  26.19  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261216_080547_262140_BF009F4C 
+X-CRM114-Status: GOOD (  10.11  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,113 +106,61 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chuan,
+End the read_waveform() and write_waveform() debug messages with a
+newline, as the driver already does for its channel-disable message.
+Each call logs a complete message on its own.
 
-Thanks for the review.
+Fixes: e03724aac758 ("pwm: Add Rust driver for T-HEAD TH1520 SoC")
+Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+Link: https://github.com/Rust-for-Linux/linux/issues/1139
+Signed-off-by: Aayush Khanna <ayush25khanna@gmail.com>
+---
+Hi, this is my first kernel patch. I'd appreciate any feedback.
 
-On Wed Dec 16, 2026 at 10:22 PM CST, Chuan Liu wrote:
-> Hi Shuwei,
->
-> On 12/15/2026 8:24 PM, Shuwei Wu wrote:
->> Add a sync_initial_opp flag for platforms where multiple policies
->> share a regulator. When set, apply each policy's initial OPP before
->> calling cpufreq_register_driver().
->> 
->> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
->> ---
->>   drivers/cpufreq/cpufreq-dt.c | 13 +++++++++++++
->>   drivers/cpufreq/cpufreq-dt.h |  1 +
->>   2 files changed, 14 insertions(+)
->> 
->> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
->> index eb15650f99bf..f4a861bc88dd 100644
->> --- a/drivers/cpufreq/cpufreq-dt.c
->> +++ b/drivers/cpufreq/cpufreq-dt.c
->> @@ -280,6 +280,7 @@ static void dt_cpufreq_release(void)
->>   static int dt_cpufreq_probe(struct platform_device *pdev)
->>   {
->>   	struct cpufreq_dt_platform_data *data = dev_get_platdata(&pdev->dev);
->> +	struct private_data *priv;
->>   	int ret, cpu;
->>   
->>   	/* Request resources early so we can return in case of -EPROBE_DEFER */
->> @@ -293,6 +294,18 @@ static int dt_cpufreq_probe(struct platform_device *pdev)
->>   		if (data->have_governor_per_policy)
->>   			dt_cpufreq_driver.flags |= CPUFREQ_HAVE_GOVERNOR_PER_POLICY;
->>   
->> +		if (data->sync_initial_opp) {
->> +			list_for_each_entry(priv, &priv_list, node) {
->> +				ret = dev_pm_opp_sync(priv->cpu_dev);
->
-> I think there is still a potential issue when the clusters have 
-> different initial OPPs.
->
-> For example, suppose two clusters share a regulator, but their initial 
-> voltage requirements are different:
->    - Cluster0 requires 0.9V.
->    - Cluster1 requires 1.0V.
->
-> If dev_pm_opp_sync() is called for Cluster0 first, the shared regulator 
-> may be lowered to 0.9V before Cluster1 has registered its voltage 
-> constraint. Cluster1 is still running at its initial frequency and 
-> requires 1.0V, so this can still cause an undervoltage condition.
->
-> The current implementation synchronizes the initial OPPs sequentially, 
-> so it does not seem to protect against this case.
->
-> I think we need to ensure that the voltage requirements of all clusters 
-> sharing a regulator are accounted for before applying any individual OPP 
-> that could lower the shared voltage. This is exactly the problem we are 
-> currently facing and trying to solve in Amlogic [1].
->
-> [1] 
-> https://github.com/chuan-aml/linux/blob/61a0f014f33ca73ec77737c13891f5f451b870ba/drivers/cpufreq/amlogic-cpufreq.c#L467
+Checks: checkpatch.pl and rustfmt passed. A standalone Rust check
+confirmed that the two format strings add exactly one trailing newline
+without changing the rest of the message. No kernel build or hardware
+run.
 
-In my tests, both clusters ran at 1.6GHz from boot and the regulator
-voltage is 1.05V.
+ drivers/pwm/pwm_th1520.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-This caused me overlook the edge cases that the API should account for.
-I will collect feedback form the other reviewers, and address it in the
-next version.
+diff --git a/drivers/pwm/pwm_th1520.rs b/drivers/pwm/pwm_th1520.rs
+index bd05fe4..cc5d4d7 100644
+--- a/drivers/pwm/pwm_th1520.rs
++++ b/drivers/pwm/pwm_th1520.rs
+@@ -236,7 +236,7 @@ fn read_waveform(
+ 
+         dev_dbg!(
+             chip.device(),
+-            "PWM-{}: read_waveform: Read hw state - period: {}, duty: {}, ctrl: 0x{:x}, enabled: {}",
++            "PWM-{}: read_waveform: Read hw state - period: {}, duty: {}, ctrl: 0x{:x}, enabled: {}\n",
+             hwpwm,
+             wfhw.period_cycles,
+             wfhw.duty_cycles,
+@@ -288,7 +288,7 @@ fn write_waveform(
+ 
+         dev_dbg!(
+             chip.device(),
+-            "PWM-{}: Wrote {}/{} cycles",
++            "PWM-{}: Wrote {}/{} cycles\n",
+             hwpwm,
+             wfhw.duty_cycles,
+             wfhw.period_cycles,
 
->
->> +				if (ret) {
->> +					dev_err(priv->cpu_dev,
->> +						"failed to sync initial OPP: %d\n",
->> +						ret);
->> +					goto err;
->> +				}
->> +			}
->> +		}
->> +
->>   		dt_cpufreq_driver.resume = data->resume;
->>   		if (data->suspend)
->>   			dt_cpufreq_driver.suspend = data->suspend;
->> diff --git a/drivers/cpufreq/cpufreq-dt.h b/drivers/cpufreq/cpufreq-dt.h
->> index fc1889aeb4f1..e926298520fa 100644
->> --- a/drivers/cpufreq/cpufreq-dt.h
->> +++ b/drivers/cpufreq/cpufreq-dt.h
->> @@ -13,6 +13,7 @@ struct cpufreq_policy;
->>   
->>   struct cpufreq_dt_platform_data {
->>   	bool have_governor_per_policy;
->> +	bool sync_initial_opp;
->>   
->>   	unsigned int	(*get_intermediate)(struct cpufreq_policy *policy,
->>   					    unsigned int index);
->> 
-
+base-commit: 2938a4ce7d8908f00be484056e9783614de26fc1
 -- 
-Best regards,
-Shuwei Wu
+2.53.0
+
 
 _______________________________________________
 linux-riscv mailing list
