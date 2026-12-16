@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640BC606A31D
-	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 17:01:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 427B4606A326
+	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 17:01:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xhoR2i84;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Nl/Yugq+;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lgwZU4Pc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kvyJQeqV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=SobQrPGO;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ojAbGgde
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,55 +15,56 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5pHp+7fT4MThSxgzGa7P7/padYaCZ+4YHQygElni/G0=; b=xhoR2i84al75lWe9lemgdM/zBB
-	rqqIpUs+oeaWLxFQXzbVrZ3TWm5zr+SKXssS84KxXF3elDGCCLg0tzjhhLxQU5NX9cr6ih7Q34aIQ
-	4SS8zuq6mIohOQsm4D5Aah45/DBlmiPliPkKX8RPkhPgM++o8M6oApZPVUDlIM6Y2NuI86rFkk25u
-	/+7Sj4qUvHbo3SGMv4AEc0lAt0x+mzIWzw3zvAaSZxsxWnyp/2gtnEMBrAxlcyCsE18K+Pd/bamu/
-	vUrFeMYCNW1tT2yQpP1B6pdMxcm84a0xU7NYz4qNkCpo6vQDxoC/1aajYn++ZJF9od/lg6YRh+rQM
-	77iHHGQA==;
+	bh=GpVyX6O7vbOq0xJrDi8uJBPuq9rNHsO/y78wG5LCFpo=; b=kvyJQeqVwPXCElxGvnNMjfQmrO
+	LXIej2+fpXzljylTEhdfN5vzvDpeQT3q3HoqIkfaVNMXZMhjleWusb5KndIrwIxa6KG6W2KI3m2IB
+	o0roajirQ2wUuSOGE0mowlbH8huBQQWRW9zDl9OrDtKNMW6KWIMPhHle7L8HR/kEd0NFmsIZrURIe
+	13dAULI5S/k6rkasogyO70XOvAOe/pQgUunj8QAMoOQYLAWnRiVecgQJPq5Evu5sTA8aDnA3BcRai
+	/B/zhTI0MIYa3WErf//HFgVASpY6a8Nkpj4F92j7wYy3VSziFYtk+fejEooIdgiibN5xzg3GkdYZo
+	2O89mxHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsNW-0000000EXGd-1BNE;
-	Wed, 16 Dec 2026 17:01:25 +0000
+	id 1xdsNl-0000000EXP2-2iG2;
+	Wed, 16 Dec 2026 17:01:37 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsNU-0000000EXEZ-2URt
+	id 1xdsNh-0000000EXMa-46cJ
 	for linux-riscv@bombadil.infradead.org;
-	Wed, 16 Dec 2026 17:01:20 +0000
+	Wed, 16 Dec 2026 17:01:33 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=ecKwxlY9tPe0Nef/5PDWQoB/cWI6YufcR995ZO4Gx50=; b=Nl/Yugq+T8YCtzLzK8ith92/dA
-	ykqypcpy4UvygHDA56rNk7TYfK8nHNosB/zUtFJhfy4zkvzbLKlG3Gm5W1DJxSoz7PgdF+YIjt6bQ
-	Xu/aKXiA0GXKYfjcBXhTWzjRxkP4pLtKGI9vKcqSG2sj0UW7GH9iFpQNCtiiqojEEljIG5rk/sK1X
-	sChUPGb9hP1GR9bl+716LA5wnldXRrPWNymkH5vSxtFFGB9Q59Rg/P25oDTvAd6/HQhX/6oWmmWqn
-	igZNFIgNi5cLQBwAiLjWxFgv3I0EamXiWzeldCpU1qvFPlfzzDQvOjtiQxBE/wh4DVT9ABO2eIg/8
-	561lsDKQ==;
-Received: from out-53.mta0.migadu.com ([2001:41d0:1004:224b::35] helo=mta0.migadu.com)
+	bh=1bD0VGQY7a+34odjg+zKnHy2ufO6y+a37T3W78k+guk=; b=SobQrPGOUb4NiSOR9oAWrsZgx4
+	n74rMZGJSrEQMqDuPO70Rj76+Yi12M2Spl6UG/uFDHp4wV+NwHcYPnKr3SvtmMQG8VzEugj/50Tzy
+	eRKFx9b5PTOLjpV4o+PyPnYNQGxDgqzGpCVNTNt3bn9x/3AYAS7BjxZhscQ5chiuUdwrM1qocmlZA
+	OVapqr2y/E05qonHm+cI1xRDRRQSOzqWMooM5pEjgjBVE05/56qxD1vYXgEDP+SrWZ5O2y/alTbIm
+	mn6GJxHkQCBzBkr5lb/MtMoNrFQ7L6/CVRfEK3ZG/2mnQo3HJio/AvJRzlk5ukR8EsPnPwRmIr62W
+	hG2S2kyA==;
+Received: from out-57.mta1.migadu.com ([2001:41d0:203:375::39] helo=mta1.migadu.com)
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsNR-00000006mR1-41ZK
+	id 1xdsNe-00000006mTO-0fF7
 	for linux-riscv@lists.infradead.org;
-	Wed, 16 Dec 2026 17:01:19 +0000
+	Wed, 16 Dec 2026 17:01:32 +0000
 X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=Wb5kodaGkPYUpKoYyagYYv000io6fyANiwzCaWTG4/0=;
+DKIM-Signature: a=rsa-sha256; bh=ldxYdPoxa6k2zsFL47+vlusWKnCeWk+2XDm4jxWksGg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797440470; v=1; x=1798045270;
- b=lgwZU4PclLkGsmfw67F4n3soiiJRQIIwYR/WF6269xPhTrdgwqi7CkvvYkvppQwpnWjT+1gm
- 4omD2B33taaYhdJeTURuKQAKl9w54Ts2drNrAhUGxjL6q092zKO4W98mRNzzWbLOdJbGWiSsUwr
- Kxa6XwQ/UVfQglg0cvEFDnTI=
+ t=1797440486; v=1; x=1798045286;
+ b=ojAbGgde15fe4VEafBi+HJsrdlq0NzXWyGvHIZNtOQJ05P6mksfMqNPlHa3sWxvWvIj25fjs
+ 2gXEjGxxE68UP8F4kyO/sTRKcEh37aIuge0fb0Tlmu6qgeBLgAmP8yssVU8sDrxwc6j8g91L8m7
+ jygfefdS5ZOBhPWaOt9MMCFs=
 X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 8e61c88ca609ed6b;
-	Wed, 16 Dec 2026 17:01:10 +0000
-X-Mizu-Trace-ID: 8e61c88ca609ed6b
+Received: by smtp.migadu.com with ESMTPS id 017eae86e7dca452;
+	Wed, 16 Dec 2026 17:01:26 +0000
+X-Mizu-Trace-ID: 017eae86e7dca452
 X-Migadu-Flow: FLOW_OUT
 From: Ze Huang <huang.ze@linux.dev>
-Date: Thu, 17 Dec 2026 00:59:49 +0800
-Subject: [PATCH v2 2/4] pinctrl: k230: Enable the IOMUX APB clock
+Date: Thu, 17 Dec 2026 00:59:51 +0800
+Subject: [PATCH v2 4/4] riscv: defconfig: Enable K230 clock and pinctrl
+ drivers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-2-c22810a91272@linux.dev>
+Message-Id: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-4-c22810a91272@linux.dev>
 References: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev>
 In-Reply-To: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev>
 To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -77,16 +78,17 @@ Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
  Ze Huang <huang.ze@linux.dev>, Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440410; l=1461;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440410; l=955;
  i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
- bh=Wb5kodaGkPYUpKoYyagYYv000io6fyANiwzCaWTG4/0=;
- b=a/fwQ5A0I9BNhS28CBvBov13WKSluK/PLOTaekjDOqF3K8B4C/0fxUM3qGx0ciQU3zKAkqBYg
- AcQYqZ9kGqECIhF3mNuZIRJj2S4XIBjfa/9v7xDAO089WQZGjFbuRij
+ bh=ldxYdPoxa6k2zsFL47+vlusWKnCeWk+2XDm4jxWksGg=;
+ b=SuwsEkwVhMEIXza95ljdaJWCwUBWbJ/CT/1fdNnbwuAw3W0RDQPcD2G3PYa89Z16YF5FDAut7
+ ScNXNfCDlrFDMTI3fuNwfMD4ejd2fHoTNI5aJXvkODwxkrK7cY7fB1g
 X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
  pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_170117_927580_8FCFE041 
-X-CRM114-Status: GOOD (  10.75  )
+X-CRM114-CacheID: sfid-20261216_170131_291990_D918F970 
+X-CRM114-Status: UNSURE (   7.30  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,47 +109,35 @@ X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Keep the IOMUX APB clock enabled for register access. Allow older DTBs
-to omit the clock and propagate failures for a supplied clock.
+K230 pin controller gets IOMUX APB clock from K230 clock controller.
+Build both drivers in so pin controller can probe with default riscv
+config.
 
 Signed-off-by: Ze Huang <huang.ze@linux.dev>
 ---
- drivers/pinctrl/pinctrl-k230.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/riscv/configs/defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k230.c
-index 668bb3c4dfbd..aa9c57c42dba 100644
---- a/drivers/pinctrl/pinctrl-k230.c
-+++ b/drivers/pinctrl/pinctrl-k230.c
-@@ -3,6 +3,7 @@
-  * Copyright (C) 2024 Canaan Bright Sight Co. Ltd
-  * Copyright (C) 2024 Ze Huang <18771902331@163.com>
-  */
-+#include <linux/clk.h>
- #include <linux/module.h>
- #include <linux/device.h>
- #include <linux/of.h>
-@@ -587,6 +588,7 @@ static int k230_pinctrl_probe(struct platform_device *pdev)
- 	struct device *dev = &pdev->dev;
- 	struct k230_pinctrl *info;
- 	struct pinctrl_desc *pctl;
-+	struct clk *clk;
- 	int ret;
- 
- 	info = devm_kzalloc_obj(dev, *info);
-@@ -609,6 +611,12 @@ static int k230_pinctrl_probe(struct platform_device *pdev)
- 	if (IS_ERR(info->base))
- 		return PTR_ERR(info->base);
- 
-+	/* Older DTBs do not describe the IOMUX clock. */
-+	clk = devm_clk_get_optional_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to enable IOMUX APB clock\n");
-+
- 	info->regmap_base = devm_regmap_init_mmio(dev, info->base,
- 						  &k230_regmap_config);
- 	if (IS_ERR(info->regmap_base))
+diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
+index 04ae305d5511..3178077df04a 100644
+--- a/arch/riscv/configs/defconfig
++++ b/arch/riscv/configs/defconfig
+@@ -167,6 +167,7 @@ CONFIG_SPI_PL022=m
+ CONFIG_SPI_SIFIVE=y
+ CONFIG_SPI_SUN6I=y
+ # CONFIG_PTP_1588_CLOCK is not set
++CONFIG_PINCTRL_K230=y
+ CONFIG_PINCTRL_TH1520=y
+ CONFIG_PINCTRL_SOPHGO_CV1800B=y
+ CONFIG_PINCTRL_SOPHGO_CV1812H=y
+@@ -255,6 +256,7 @@ CONFIG_VIRTIO_PCI=y
+ CONFIG_VIRTIO_BALLOON=y
+ CONFIG_VIRTIO_INPUT=y
+ CONFIG_VIRTIO_MMIO=y
++CONFIG_COMMON_CLK_K230=y
+ CONFIG_CLK_SOPHGO_CV1800=y
+ CONFIG_CLK_SOPHGO_SG2042_PLL=y
+ CONFIG_CLK_SOPHGO_SG2042_CLKGEN=y
 
 -- 
 2.56.1
