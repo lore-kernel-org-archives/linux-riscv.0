@@ -2,70 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4246606A320
-	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 12:09:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D92606A337
+	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 12:12:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dxiC4ULm;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oo25y3R4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kr/TvlIY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:Subject:Cc:To
+	:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IzGZudnJuKKznSXljtFIM4yop/OgU/aW2XMbH0bkGgU=; b=dxiC4ULmNxGLzHTAWhl/fq5jH4
-	E1UULZXl4x6qzFjMYZG6LXoFkbtwJwrBKAxfeEp0/kN07IDiO/4WCGCZx+qcm5VXS5D2pQ1f8iTxU
-	tFJ3E0H1zVvUD3QvMKJaJ66PcF8kTP2uIJ9yYgLh4kx67ZrkG7m4NLPsNhTqvf0s6IHk0FJdTJ4BO
-	y8rjsKiYFIno1bcviqaKoA4dIHu8IjAnWoxdN2Hicz7zKyVBj9itPAI7G0nAIOH9HGBzmPMcdUusc
-	LkO2Z0anI4/MqPy3MNISNFeknLRR7YmgyghOh8LDDX292i8Zhm0OTwWnZLzWb1TXvNX6qvx+vqg+C
-	OVDxDlCw==;
+	bh=7Jjr0uFJdEDR8aVynso7sgem8yNeJTTXR5RkD4AkquE=; b=Kr/TvlIYqaflcbxTvPJDnaBJFs
+	ySLmmqkQ7RgEU2B2HIMpLr+2JSrdVnPkYVvXFdRYOM6q5QHaF5PJVZzd3SOB2lpgWfmnKv176RjDB
+	VUy9UbOB6qpHg+DsmGzxfKxKnB6GhwgwKr5jcGsd/RfEUjsTqN5VCPqMWBk7u2X/7xXUa3P+ZWusX
+	9JPtw4Zh4c1PGI1M6qGEnFnAOEPYMEoBPbS2mdYCagSJyLDE23SUXjFIQPZ0Y1xIzyBydIdLfjAh0
+	CWI4Urss6ReGIKascpXhvysTn22YS67pa53S49TkvX0JUGoiBmN0slaXc8F+NiBv0Yj6yn1O6QHtH
+	c6beY2OA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnov-0000000DfbU-3wiV;
-	Wed, 16 Dec 2026 12:09:21 +0000
-Received: from m16.mail.163.com ([117.135.210.3])
+	id 1xdnsB-0000000DgCj-4BnY;
+	Wed, 16 Dec 2026 12:12:44 +0000
+Received: from sym.noone.org ([178.63.92.236] helo=sym2.noone.org)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnor-0000000DfZg-3GpF
+	id 1xdns9-0000000Dg8R-0rtG
 	for linux-riscv@lists.infradead.org;
-	Wed, 16 Dec 2026 12:09:20 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=bK
-	iTAdss/J2Qk0uJVbH9Huo4c/Oml29ia7h+wV64O/8=; b=oo25y3R4ofoSCzZIM7
-	kx1tP6ZKvmM/L3rETWBcqk+ckQ7SErsSWTsGXnNE5vFASPu/slrVJzlO9Fn4QCX8
-	zKfU9G69J84BOmLjcwF4itUSR7nsqo3XaZig+Hxr2NKXDWSfyRQF4WXC8Qez9nUl
-	ihe4OB90B89gF/6Qv77Iu2qMw=
-Received: from atx2 (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDnpDs7fyJrSwQ5MQ--.48211S2;
-	Wed, 16 Dec 2026 20:08:37 +0800 (CST)
-From: Xionggui Chen <evers_chen@163.com>
-To: jason.wessel@windriver.com,
-	danielt@kernel.org,
-	gregkh@linuxfoundation.org,
-	jirislaby@kernel.org
-Cc: dianders@chromium.org,
-	kgdb-bugreport@lists.sourceforge.net,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	Wed, 16 Dec 2026 12:12:43 +0000
+Received: by sym2.noone.org (Postfix, from userid 1002)
+	id 4jqCTs3lvkz2Ftjn; Wed, 16 Dec 2026 13:12:33 +0100 (CET)
+From: Tobias Klauser <tklauser@distanz.ch>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>,
+	Samuel Holland <samuel.holland@sifive.com>,
 	linux-riscv@lists.infradead.org,
-	chenxionggui@lanxincomputing.com,
-	evers_chen@163.com
-Subject: [BUG] kgdboc: Intermittent GDB connection failures with nokgdbroundup
-Date: Wed, 16 Dec 2026 20:08:25 +0800
-Message-ID: <20261216120825.1396323-1-evers_chen@163.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-CM-TRANSID: PigvCgDnpDs7fyJrSwQ5MQ--.48211S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tF47Aw4xXw1UCFW5XFW5ZFb_yoW8tFy5pF
-	Z3Kr4Iyr1DJr4rXFy2kw4qgFZ8JFy8JFW7tF1DWFWFvas8CFW8u3s5tFy0qay7GrWvqa1S
-	qFs0qr1rAF15AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pio5l5UUUUU=
-X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7AVUXmsif0VVEQAA3U
+	linux-kernel@vger.kernel.org
+Subject: [PATCH RESEND v2] riscv: cfi: Bounds check restore token in create_rstor_token() before swap
+Date: Wed, 16 Dec 2026 13:12:24 +0100
+Message-Id: <20261216121224.21149-1-tklauser@distanz.ch>
+X-Mailer: git-send-email 2.11.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_040918_301252_8B57F12F 
-X-CRM114-Status: UNSURE (   6.27  )
+X-CRM114-CacheID: sfid-20261216_041241_400893_8196DCFF 
+X-CRM114-Status: UNSURE (   9.16  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,86 +56,65 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi KGDB and serial maintainers,
+create_rstor_token() computes addr and passes it to amo_user_shstk(),
+which executes ssamoswap.d on it under __enable_user_access() without
+ever validating that addr is a legitimate user-space address. The
+sibling function restore_user_shstk() had the same issue and was fixed
+by commit df333b72c0e1 ("riscv: cfi: Bounds check restore token before
+swap").
 
-I see intermittent GDB connection failures on unmodified Linux
-7.4-rc1 (6628e7d4c6b2) when ttyS0 is shared by the console and
-kgdboc. With nokgdbroundup, the outcome appears to depend on which
-CPU handles the UART interrupt relative to the CPU entering KGDB.
+Both callers of amo_user_shstk() need the same access_ok() check, so
+move it into amo_user_shstk() itself to deduplicate it.
 
-Environment
------------
+Fixes: c70772afd5cc ("riscv/mm: Implement map_shadow_stack() syscall")
+Reviewed-by: Samuel Holland <samuel.holland@sifive.com>
+Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
+---
+v2: Moved the access_ok() check into amo_user_shstk(), per Samuel's
+    feedback. Added his Reviewed-by. Link to v1:
+    https://lore.kernel.org/linux-riscv/20261103132003.24312-1-tklauser@distanz.ch/
 
-QEMU 10.2.1, virt,aia=aplic-imsic, TCG, four RV64 CPUs, GDB 17.1.
-CONFIG_SMP, CONFIG_KGDB, CONFIG_KGDB_KDB, CONFIG_KGDB_SERIAL_CONSOLE
-and CONFIG_SERIAL_8250_CONSOLE are enabled. The host connects to the
-guest's 8250 UART through a Unix socket.
+ arch/riscv/kernel/usercfi.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Reproduction
-------------
-
-1. Boot with console=ttyS0 kgdboc=ttyS0,115200 nokgdbroundup.
-2. Find the ttyS0 IRQ in /proc/interrupts. In the guest, with IRQ
-   set to that number, run:
-
-       echo 0 > /proc/irq/$IRQ/smp_affinity_list
-       cat /proc/irq/$IRQ/effective_affinity_list
-       taskset 2 sh -c 'echo g > /proc/sysrq-trigger'
-
-3. Disconnect the serial client and attach GDB to the same UART:
-
-       set architecture riscv:rv64
-       set remotetimeout 3
-       set debug remote on
-       target remote /path/to/guest-serial.sock
-       p/x $pc
-       detach
-
-4. Repeat with the IRQ on CPU1 and taskset mask 1 (CPU0).
-   For controls, use the same CPU for both, or omit nokgdbroundup.
-
-Results
--------
-
-Four fresh boots per configuration, including the initial run.
-A pass required a clean handshake, a successful PC read, detach
-and a responsive guest shell.
-
-    Roundup   IRQ CPU   SysRq CPU   Failures / boots
-    disabled     0         1           3/4
-    disabled     1         0           4/4
-    disabled     0         0           0/4
-    disabled     1         1           0/4
-    enabled      0         1           0/4
-    enabled      1         0           0/4
-
-Some failing sessions showed unexpected characters during RSP
-negotiation. Examples include a bad checksum and a timeout followed
-by a register reply length mismatch (expected 264, got 288 bytes).
-
-The comment above kgdb_do_roundup warns of interference from other
-CPUs. The exact cause of the packet corruption is unconfirmed.
-These tests deliberately disabled roundup or used normal roundup.
-They did not simulate a CPU failing to respond to a roundup request.
-
-Is this an expected limitation of nokgdbroundup? Would it help to
-document the shared-console behavior and CPU affinity workaround,
-or should kgdboc provide exclusive access to the receive path while
-polling?
-
-Thanks,
-Xionggui Chen
+diff --git a/arch/riscv/kernel/usercfi.c b/arch/riscv/kernel/usercfi.c
+index 86141e5bab82..dd6595322ee1 100644
+--- a/arch/riscv/kernel/usercfi.c
++++ b/arch/riscv/kernel/usercfi.c
+@@ -125,6 +125,9 @@ static noinline unsigned long amo_user_shstk(unsigned long __user *addr, unsigne
+ 	 */
+ 	unsigned long swap = -1;
+ 
++	if (!access_ok(addr, SHSTK_ENTRY_SIZE))
++		return -1;
++
+ 	__enable_user_access();
+ 	asm goto(".option push\n"
+ 		".option arch, +zicfiss\n"
+@@ -200,9 +203,6 @@ int restore_user_shstk(struct task_struct *tsk, unsigned long shstk_ptr)
+ 	unsigned long __user *token_ptr = (unsigned long __user *)shstk_ptr;
+ 	unsigned long token = 0;
+ 
+-	if (!access_ok(token_ptr, sizeof(token)))
+-		return -EFAULT;
+-
+ 	token = amo_user_shstk(token_ptr, 0);
+ 	if (token == -1)
+ 		return -EFAULT;
+-- 
+2.56.0
 
 
 _______________________________________________
