@@ -2,101 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C551606A33C
-	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 07:13:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105C2606A322
+	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 08:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R7drkoDS;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDoj3giH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P0gsciqE;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aJhbLCxo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JyCdlwMpHGOZZ7VngkTaiSWBUyMWxgoghaDAlxgQFDQ=; b=R7drkoDSdCp0dvG21KziF/pCXU
-	58ovHh6jf8DgeJeTWJdd4AFSYrVwoF9Vi9VSYKOg4UI759PnXDTrsGPZxl7alzSDp8oamZedJ5uOE
-	2gzo2nEzGxbBEcOdoO1vteL2XGQn/796V3Qh5JIUhqgyrJMrVOmKaWji+Ek7QK2Bxfy52TdUmpsJO
-	JRW+Yd0nvO2Wj8KzxMfYL99Jo9MwswgEe/LyDKDNY2TneufGTH4fGtOvKHzg2oLyjQNZwjvZ/TVAS
-	F067j4p58NHqUWB58rvNSyx11O5deQl22hCnkGiU84ygbPTPP3BmPWDUTTWmxk/2zelUuk25Yu22B
-	RQMKd/6Q==;
+	bh=yghHcvhuuIq4/vNU6WDS+xteFYlFmru2v/hFNM3Tfs8=; b=P0gsciqE5TKdZidR93JXRR6TCl
+	bFrwS27Pg0kok8cCWnjKPv4ymgl/l82OH3LeOUtOUBNqYX0Fzl+2I8SHqZgdstjw6QAmzmzKlM1dn
+	0tsUBp2F7wYxfHpRN7WlBrH11QIgLj0me4Z2TEk+x9MwdTBmFg8YA/4wgZBwgAyZu3RNltNLAOakT
+	HkogIQI1c3cRcbFs2coCpIWzPjpJPK+Y0Qj6Up8fnorNWhV7FiHYfFQQYP4DdZ3Y02qPlbWMv5HbX
+	Sa8iZjoNyqokInLGXHNaGeeNNs+vxi7G1px762vlTZnFCnpxTniMMw3oD5wQdN5/q/siWnfjKYbzf
+	vD48GgrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdjBx-0000000CnFd-0Q8s;
-	Wed, 16 Dec 2026 07:12:49 +0000
-Received: from mail-dl1-x122e.google.com ([2607:f8b0:4864:20::122e])
+	id 1xdkW2-0000000CyG6-0QX9;
+	Wed, 16 Dec 2026 08:37:38 +0000
+Received: from out-242.mta1.migadu.com ([2001:41d0:203:375::f2] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdjBu-0000000CnFG-1w2H
+	id 1xdkVy-0000000CyFK-0eUW
 	for linux-riscv@lists.infradead.org;
-	Wed, 16 Dec 2026 07:12:47 +0000
-Received: by mail-dl1-x122e.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1595255c88.1
-        for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 23:12:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797405165; x=1798009965; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZreFAEaSXgRMUtHGjvlbeCOh3GJGkgtzAEQJtT8OLZs=;
-        b=IDoj3giHB5yBSZ2dpXNZPSXEdbCg1qKi2Lo567OQYyWUTzU6/wRgmyiOLGsIQPQkYp
-         fjMi9mGdNZd5TZJliGd65ztGFaCUtUKLRT2n0gSpq233fpAwQ+ASyXI7/GO6VNI3OPlE
-         FPhT/IJCv3W4sQfxLgrk4HH/AwFrbO7A+67wKZ2lhmzESHtxP0kcBijxpBQYTT4TIEfc
-         zTx4ajrL7gylw7ZcCijhidL2cvf9tA8HarI5cxuWE7d4FIG8g8UaU0s8Ovjl0rvj78Xe
-         VsFVGaY1r+D39UH2s9Ruz0pBi33nK1bp2A1yD2mMh1c7/rQcFHTNQoblG456whG/fpEE
-         5V5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797405165; x=1798009965;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ZreFAEaSXgRMUtHGjvlbeCOh3GJGkgtzAEQJtT8OLZs=;
-        b=LjQvHvhJ2KMVFw5LpLL0ysb9r8JDHgZW694QnKgUEAczuunB+1aM63Mhy1sqRu/QHu
-         mcZT7CtwcnuvYWyOdmVpLBN3/fsYik9nlWj+fnqDX021BP39jjB+Yt1hezM9QJoUMeh7
-         Nvb/C5hjE2Tubf+ZWvjnBWB0SsZOFnalDyKnF6E96+sP0tPeiNoyl7HKsAGqjRUYdhEw
-         Q3kYG0PBfP4SsEMLkf10ovb2l8cRqE3rYxI3Qj7okXppFPytyo1ZFjCR/I7q+JSVG5vd
-         wR/9XqNWQQWp4C5nD6vHc2/CLbJGkURL7FYqF1xjSldAPDLRxetAJCtISNvOPhdl0L8w
-         fSVw==
-X-Forwarded-Encrypted: i=1; AL+hErGiTzMFmdCloYV3k+mjVpdT3UumYMGRpjkjF+C9rdUgxjB1SzdsLGKbbfFGmj5q17KNbQorq/mDcefQRg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEhuJOX7ccfvwsQ2lZh6VJPBdCBrVODUYWir1TPGMYb00U9p6GV
-	fScgij5/qeSBLlBWY/UIqAkAKSmk8kwTHWU3ArylK8i0d32bnM4G3ZAC
-X-Gm-Gg: AZFdTZe6d9QWEDH5+CAjNC+8HUSeGHFGVXTePsOgHC7Pg0p+9dsfhxiDSkXdi8TWGCE
-	asLBy36ajD37wpeEQbuMGnjLSRoqUfw1BYLUmSChje26y/5ITZ6ur4NdOJHzTjlYh1ofZYrwtEM
-	Hy1wrQZHu2rTz/yhB8joYknCH+HuGG/+ye+2od9gdhsHyOf19/6Rpj7uV9pq8V1Z67z19TqzrPS
-	/o4fq3mheUhbW1Lrm/yMem2lfH6Bm4kGca5cyiLW9s/R5BCn6dtDBf84Y32T4NPl2+dR4GWz2Xf
-	6RF/yQxJ/lKURJBNXyTHrf3i/2E5dLqV/fDg87nu69ZE7QKxCQ7hTEctfAvHLvyAYx8oaSBSlRv
-	HBX1JT30fLsdfMRkuNpzkiew44QoiBoWm2CozXdDZvo68BE3oaxueO+9zgo2q0KRd1aUfobURkj
-	vRz2Zi7sKnEydYjlkN/B5SSDzBaYSSqpuX5iuvtZuIrZ4Dhy6IcFSxlTZIWsKFA9BDssLMN/ftP
-	oWrGOCl8Lm983ULBaZZ8lE56xY0Oyhuab+xyf3Gz798P40RQoqNEGJ383c7fXfXSBzKawVZJzre
-	4W6dgN+XoSkkGAXzv4WOBLDsM9kx+/JGhLPc8+Yof8yscQjnPYlXOLit/x4jAfvMIQ==
-X-Received: by 2002:a05:7023:d21c:10b0:1b7:7fa4:6976 with SMTP id a92af1059eb24-1b8e1d60a40mr1435322c88.0.1797405165187;
-        Tue, 15 Dec 2026 23:12:45 -0800 (PST)
-Received: from guoguo-lecoo.lan ([2a09:bac5:55f0:1d0f::2e5:65])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm9304470c88.11.2026.12.15.23.12.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 23:12:44 -0800 (PST)
-From: Chuanhong Guo <gch981213@gmail.com>
-Date: Wed, 16 Dec 2026 15:12:36 +0800
-Subject: [PATCH] riscv: dts: sophgo: cv18xx: fix swapped core and bus
- clocks on mmc nodes
+	Wed, 16 Dec 2026 08:37:36 +0000
+X-Envelope-To: linux-riscv@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=XYIeME+Yw0o0kbLCyjAfAUB9tNBFzG5GWNqcATYWTtA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797410251; v=1; x=1798015051;
+ b=aJhbLCxoCKUiKBZlX3URuSjRdLbXgMUsnm+fXkuwSLEoXXFw8lAAfuaOIsiF1eMidg2Gi9Hd
+ sKU89lht2uMMO/VlG1VyAcM9CxuOMjb80L3b3mrQFyE/HjYHVcI9fAt609YzSWbnBCsxhFRL+Wi
+ Fq4RaNBHjvS1Gew9wMxkyCpI=
+X-Envelope-To: linux-riscv@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 85fbae40607bdecd;
+	Wed, 16 Dec 2026 08:37:31 +0000
+X-Mizu-Trace-ID: 85fbae40607bdecd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <69a037b4-95ac-40fa-8f63-1f9e6b2b82ba@linux.dev>
+Date: Wed, 16 Dec 2026 00:37:24 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261216-sophgo-dts-cv18xx-mmc-clocks-v1-1-61a82cafb181@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MSwqEMAwA0KuErA1Mu3CcXmWYRU2jBj+VRqQg3
- l2Yd4B3oUlRMQxwYZFTTfOGAVwDyFPcRiFNGAD9y7fOu5Ys79OYKR1GfLquVlpXJl4yz0YSY+I
- 0+P796bAB3IsMWv/993ffD+TZgSZuAAAA
-X-Change-ID: 20261216-sophgo-dts-cv18xx-mmc-clocks-eaadcdf2b798
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Chen Wang <chen.wang@linux.dev>, 
- Inochi Amaoto <inochiama@gmail.com>
-Cc: devicetree@vger.kernel.org, sophgo@lists.linux.dev, 
- linux-riscv@lists.infradead.org, stable@vger.kernel.org, 
- Chuanhong Guo <gch981213@gmail.com>
-X-Mailer: b4 0.14.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [External] Re: [PATCH v9 00/20] Add Counter delegation ISA
+ extension support
+To: yunhui cui <cuiyunhui@bytedance.com>, Paul Walmsley <pjw@kernel.org>
+Cc: patchwork-bot+linux-riscv@kernel.org, linux-riscv@lists.infradead.org,
+ will@kernel.org, acme@kernel.org, anup@brainfault.org, irogers@google.com,
+ robh@kernel.org, mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
+ james.clark@linaro.org, namhyung@kernel.org,
+ linux-arm-kernel@lists.infradead.org, conor@kernel.org,
+ linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
+ <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
+ <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev>
+ <b1c518a0-837b-27fd-78e4-875360d4a9ff@kernel.org>
+ <4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev>
+ <CAEEQ3w=LcsYmOX-NRdj-_ximD+TpQzMb2+1iwTbDkGDDu=Swrw@mail.gmail.com>
+Content-Language: en-US
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <CAEEQ3w=LcsYmOX-NRdj-_ximD+TpQzMb2+1iwTbDkGDDu=Swrw@mail.gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_231246_506300_2393B0C8 
-X-CRM114-Status: GOOD (  11.67  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261216_003734_757310_2D7FE23D 
+X-CRM114-Status: GOOD (  19.82  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,95 +79,56 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In drivers/mmc/host/sdhci-of-dwcmshc.c, the "core" clock is used as the
-SDHCI card base clock (pltfm_host->clk) to compute clock dividers, while
-the "bus" clock is the AXI/AHB bus interface clock (priv->bus_clk), as
-already done in sg2042.dtsi and sg2044.dtsi.
-
-The sdhci0, sdhci1, and emmc nodes in cv180x.dtsi and cv181x.dtsi had
-their "core" and "bus" clocks swapped, passing the 300 MHz AXI4 bus
-clock as "core" and the actual card clock (CLK_SD0/CLK_SD1/CLK_EMMC,
-which defaults to 100 MHz) as "bus". As a result, sdhci_set_clock()
-calculated dividers against 300 MHz instead of 100 MHz, causing the real
-card clock to run at one third of the requested frequency (e.g. 8.33 MHz
-instead of 25 MHz).
-
-Swap the clocks on sdhci0, sdhci1, and emmc so that "core" refers to
-the card clock and "bus" refers to the AXI4 bus clock.
-
-Fixes: 886776ca23f2 ("riscv: dts: sophgo: use real clock for sdhci")
-Fixes: 06133f48a871 ("riscv: dts: sophgo: Add sdio configuration for Huashan Pi")
-Fixes: b5cf65cc0fd0 ("riscv: dts: sophgo: Add emmc support for Huashan Pi")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
----
- arch/riscv/boot/dts/sophgo/cv180x.dtsi | 8 ++++----
- arch/riscv/boot/dts/sophgo/cv181x.dtsi | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/arch/riscv/boot/dts/sophgo/cv180x.dtsi b/arch/riscv/boot/dts/sophgo/cv180x.dtsi
-index d2ec70fd515e..538bbacdf9a1 100644
---- a/arch/riscv/boot/dts/sophgo/cv180x.dtsi
-+++ b/arch/riscv/boot/dts/sophgo/cv180x.dtsi
-@@ -400,8 +400,8 @@ sdhci0: mmc@4310000 {
- 			compatible = "sophgo,cv1800b-dwcmshc";
- 			reg = <0x4310000 0x1000>;
- 			interrupts = <SOC_PERIPHERAL_IRQ(20) IRQ_TYPE_LEVEL_HIGH>;
--			clocks = <&clk CLK_AXI4_SD0>,
--				 <&clk CLK_SD0>;
-+			clocks = <&clk CLK_SD0>,
-+				 <&clk CLK_AXI4_SD0>;
- 			clock-names = "core", "bus";
- 			status = "disabled";
- 		};
-@@ -410,8 +410,8 @@ sdhci1: mmc@4320000 {
- 			compatible = "sophgo,cv1800b-dwcmshc";
- 			reg = <0x4320000 0x1000>;
- 			interrupts = <SOC_PERIPHERAL_IRQ(22) IRQ_TYPE_LEVEL_HIGH>;
--			clocks = <&clk CLK_AXI4_SD1>,
--				 <&clk CLK_SD1>;
-+			clocks = <&clk CLK_SD1>,
-+				 <&clk CLK_AXI4_SD1>;
- 			clock-names = "core", "bus";
- 			status = "disabled";
- 		};
-diff --git a/arch/riscv/boot/dts/sophgo/cv181x.dtsi b/arch/riscv/boot/dts/sophgo/cv181x.dtsi
-index bbdb30653e9a..f19e1fd08b19 100644
---- a/arch/riscv/boot/dts/sophgo/cv181x.dtsi
-+++ b/arch/riscv/boot/dts/sophgo/cv181x.dtsi
-@@ -12,8 +12,8 @@ emmc: mmc@4300000 {
- 			compatible = "sophgo,cv1800b-dwcmshc";
- 			reg = <0x4300000 0x1000>;
- 			interrupts = <SOC_PERIPHERAL_IRQ(18) IRQ_TYPE_LEVEL_HIGH>;
--			clocks = <&clk CLK_AXI4_EMMC>,
--				 <&clk CLK_EMMC>;
-+			clocks = <&clk CLK_EMMC>,
-+				 <&clk CLK_AXI4_EMMC>;
- 			clock-names = "core", "bus";
- 			status = "disabled";
- 		};
-
----
-base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-change-id: 20261216-sophgo-dts-cv18xx-mmc-clocks-eaadcdf2b798
-
-Best regards,
--- 
-Chuanhong Guo <gch981213@gmail.com>
-
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+Ck9uIDEyLzE0LzI2IDU6MzIgQU0sIHl1bmh1aSBjdWkgd3JvdGU6Cj4gSGkgQXRpc2gsCj4KPiBP
+biBNb24sIERlYyAxNCwgMjAyNiBhdCA1OjI04oCvUE0gQXRpc2ggUGF0cmEgPGF0aXNoLnBhdHJh
+QGxpbnV4LmRldj4gd3JvdGU6Cj4+Cj4+IE9uIDEyLzExLzI2IDc6NDAgUE0sIFBhdWwgV2FsbXNs
+ZXkgd3JvdGU6Cj4+PiBIaSBBdGlzaCwKPj4+Cj4+PiBPbiBGcmksIDExIERlYyAyMDI2LCBBdGlz
+aCBQYXRyYSB3cm90ZToKPj4+Cj4+Pj4gSGkgUGF1bCwKPj4+PiBJIGhhdmUgc2VudCBhIHYxMCBi
+YXNlZCBvbiByaXNjdi9mb3ItbmV4dCB0aGF0IHlvdSBjYW4gYXBwbHkgZGlyZWN0bHkgYWZ0ZXIK
+Pj4+PiBkcm9wcGluZyB0aGUgZXhpc3RpbmcgcGF0Y2hlcy4KPj4+PiBJZiBpdCBpcyB0b28gbXVj
+aCBoYXNzbGUsIHBsZWFzZSBsZXQgbWUga25vdy4gSSBjYW4gc2VuZCB0aGUgZml4IGNvbW1pdHMg
+Zm9yCj4+Pj4gYXBwcm9wcmlhdGUgb3JpZ2luYWwgY29tbWl0cyB0aGF0Cj4+Pj4geW91IGNhbiBz
+cXVhc2ggYXMgd2VsbC4gUGxlYXNlIGxldCBtZSBrbm93IHdoYXRldmVyIHlvdSBwcmVmZXIuCj4+
+Pj4KPj4+PiBUaGFua3MgZm9yIHJlYmFzZSBhbmQgcXVldWluZyB0aGUgcGF0Y2hlcyEKPj4+IFRo
+YW5rIHlvdSBmb3IgdXBkYXRpbmcgdGhlIHNlcmllcyBzbyBxdWlja2x5LiAgSSB3ZW50IGFoZWFk
+IGFuZCByZXBsYWNlZAo+Pj4gdGhlIHJlYmFzZWQgdjkgd2l0aCB5b3VyIHYxMCBpbiByaXNjdi9m
+b3ItbmV4dC4KPj4+Cj4+IFRoYW5rcy4gU2FzaGlrbyBmb3VuZCBjb3VwbGUgb2YgbWlub3IgcmVn
+cmVzc2lvbiBhZ2FpbnN0IG1haW5saW5lIHRoaXMgdGltZQo+PiBkdWUgdG8gcHJldmlvdXMgcmVi
+YXNlIGVycm9ycy4gSSB3aWxsIHNlbmQgYSBzZXBhcmF0ZSBmaXggZm9yIHRoYXQuIElmCj4+IHlv
+dSBjYW4gc3F1YXNoCj4+IGl0LCB0aGF0IHdvdWxkIGJlIGdyZWF0Lgo+Pgo+PiBUaGUgb3RoZXIg
+c2FzaGlrbyByZXZpZXcgY29tbWVudC9wcm9wb3NlZCBmaXhlcyBhcmUgbmV3IGNvcm5lciBjYXNl
+IGJ1Z3MKPj4gdGhhdCBJIHdpbGwKPj4gc2VuZCBhIHNlcGFyYXRlIHNlcmllcyB0aGF0IGNhbiBi
+ZSBtZXJnZWQgbGF0ZXIuCj4+Cj4gVGhhbmtzIGZvciB0aGUgdXBkYXRlIGFuZCBmb3Igd29ya2lu
+ZyBvbiB0aGUgZml4ZXMuCj4KPiBTYXNoaWtvIHJldmlldzoKPiBodHRwczovL3Nhc2hpa28uZGV2
+LyMvcGF0Y2hzZXQvMjAyNjEyMTEtY291bnRlcl9kZWxlZ2F0aW9uLXYxMC0wLWYxY2YzZWJhODNh
+YiU0MG1ldGEuY29tCj4KPiBTb21lIG9mIHRoZXNlIGFyZSByZWFsIGZ1bmN0aW9uYWwgaXNzdWVz
+LCBpbmNsdWRpbmc6Cj4KPiAtIFBhdGNoZXMgNi8xMCBhbmQgOC8xMDogd2l0aCBwZXJmX3VzZXJf
+YWNjZXNzPTIsIGEgY3ljbGVzIGV2ZW50IGNhbiBiZQo+IGFzc2lnbmVkIHRvIGhwbWNvdW50ZXIz
+IGFuZCBhZHZlcnRpc2VkIGFzIHJlYWRhYmxlIGZyb20gdXNlcnNwYWNlLAo+IGJ1dCByZWFkaW5n
+IGl0IGNhdXNlcyBTSUdJTEwuClllcy4gSSBhbSB3b3JraW5nIG9uIGFsbCB0aGUgZnVuY3Rpb25h
+bCBmaXhlcyBhbmQgd2lsbCB0cnkgdG8gc2VuZCBpdCAKdG9tb3Jyb3cuCgo+IC4uLgo+Cj4gUGVy
+c29uYWxseSwgSSdkIHN1Z2dlc3Qgc2VuZGluZyBhIHYxMSBpbmNvcnBvcmF0aW5nIHRoZSBmdW5j
+dGlvbmFsCj4gZml4ZXMgYWxvbmcgd2l0aCB0aGUgcmViYXNlIGNvcnJlY3Rpb25zLCBzbyB0aGUg
+Y29tcGxldGUgc2VyaWVzIGNhbgo+IGJlIHJldmlld2VkIGFuZCB0ZXN0ZWQgdG9nZXRoZXIgYmVm
+b3JlIGl0IGlzIHNlbnQgdXBzdHJlYW0uCgpJTU8sIHRoZXNlIGFyZSBqdXN0IGZpeGVzIGFuZCBj
+YW4gZ28gaW4gc2VwYXJhdGVseS4gU29tZSBvZiB0aGVtIGV4aXN0IAptYWlubGluZSB3aGlsZSBz
+b21lIHByZXNlbnQgaW4gdjEwLgpJIGNvdWxkIGdyb3VwIHRvZ2V0aGVyIHRoZSBmaXhlcyBiYXNl
+ZCBvbiB2YXJpb3VzIGVzb3RlcmljIHVzZSBjYXNlcyAKU2FzaGlrbyBjb21lcyB1cApzbyB0aGF0
+IGl0IHdvdWxkIGJlIGVhc2llciB0byByZXZpZXcgYW5kIHdlIGNhbiBsYW5kIGV2ZXJ5dGhpbmcg
+YmVmb3JlIAo3LjUgcmVsZWFzZS4KSWYgc3F1YXNoZWQgaW50byB0aGUgdjExLCBpdCB3b3VsZCBi
+ZSBqdXN0IGxvc3QgaW4gdGhlIGJpZyBzZXJpZXMuCgpCdXQgSSB3b3VsZCBnbyB3aXRoIHdoYXRl
+dmVyIFBhdWwgcHJlZmVycyBhcyBJIHN1Z2dlc3RlZCBpbiB0aGUgb3RoZXIgCnRocmVhZC4KCj4g
+VGhhbmtzLAo+IFl1bmh1aQo+Cj4KPj4+IC0gUGF1bAoKX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX18KbGludXgtcmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJp
+c2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1h
+bi9saXN0aW5mby9saW51eC1yaXNjdgo=
