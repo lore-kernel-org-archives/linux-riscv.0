@@ -2,86 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C737606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA767606A683
 	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 12:49:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uVFFrWYv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baZxTy6n
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4ebP32lD;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0n1KsGX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:To:MIME-Version:Message-Id:
+	Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jroXAMMWgd6ZXJT4xtivw3meK9qhtHryGEw6r0JM71w=; b=uVFFrWYvdinxg0Hk+YAAQ/e5Ww
-	ZEm/v/GmhoV3qEBTbTdNmeDA3Pdndd/uTxbVnOK3O312HmuJfSnz+zKubyHvutexnfgutPsZZpK7/
-	j7wJFE1yfLvOFOfh5LBvBKWTqzNC9Yv+7Ry0ideNZoJBEuMGmS8w77GukTCdGlLTHBu20xr/l0S7G
-	YtFDl4afZQUMBHBwZUlDobwIbtTH8ugKjv+eYiywNxoANT7N8M6oE/J7J/sIUAMGSee9t/MDngstu
-	KDfw40KhqU+LkM0BDSc7mfeygUI8EXXeElzd9thPdU304+vmLA7Qc0WBYCyGin0I+jrTPVg07V5k5
-	xmD5SzZw==;
+	bh=TCvATjJ886fYn0r6+rjXs3lEwGl5Uk9yFr1tgjz65R0=; b=4ebP32lDyG6FcMhPHY5LfXzces
+	QOwAKZ8tDx2PcRGpTw8c8HiTO9aK5m/pRWBXX5/RLr7TsPW/mlFmafpvVj1zf1wmPKwvqYm1d3RFc
+	41zhOPzRBKgeubuysVJpC62mQ/wFu4mIX+yqhbtJfHGBIlxtwUs3DWdp4FOoO7PZ/8I0v7F7Flrg4
+	ZJLpfaqztOLsjpf6t6/wEqHy9xAUJ9XxjyLGozWKJEXDIvN+wwAEPVBQb4BIIx81SZ2rkyz9zR4kZ
+	s6fg5yKKWc+kY7p+bg1wsZsznJkhQNJUy02MNrbeWySmoK0gKjpPMPAhuFaGd7TgpQajgDfv19klB
+	GQaCLSYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdoRc-0000000Dl8R-1rNL;
+	id 1xdoRc-0000000Dl8J-13PL;
 	Wed, 16 Dec 2026 12:49:20 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdoRY-0000000Dl6o-3fZD
+	id 1xdoRX-0000000Dl62-1RdN
 	for linux-riscv@lists.infradead.org;
-	Wed, 16 Dec 2026 12:49:17 +0000
+	Wed, 16 Dec 2026 12:49:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9ED5C459EB;
-	Wed, 16 Dec 2026 12:49:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3C9DB60108;
+	Wed, 16 Dec 2026 12:49:14 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797425356;
-	b=gOwsp+NV4rj+2ZleV6G86j+GaNBLlXYKBgOWF2VPpFeTNOHUAK0k3ipeOeS5UjwVJ3Fa
-	 V9FBLOoiPrKmkJke5uWE8aEjptHSD9uupTi3Cxw+ean+mNLC8RANvW90UxGt1zcCfyzKP
-	 Zt7L0D5JjseAeN/BFEea+tztfYZ3yEFsW650TlkUf3oJf57yTUvpwVkYH6kNJ3OkfBhjC
-	 t3OeE7dvd/5poHQN7K0JvsA8W1y/2/18d0tnOravHWZVRveUe+cKfuKYkLtxavAyYB2TW
-	 ybjUV8q01TDCC2xv7xEMlDLxZMo4QRKcWknIH4OsD4GEApvYhQxptTl6bYba9tZQ3Ww==
+	t=1797425353;
+	b=3GdYdjaCyd3ZT5wY0NdYooJavUcg/2j/ksT7/GCc26aOGuHpKLpQ/jP7Q5K4YYAj1gjZ
+	 8Ra8ZLSHMO8swsxxiAchapQlF9dCh09p0yFLOdTCXYRD3kBjyKSSfr+h0/UxwnIGWHZn+
+	 +X/MdxVuZABOeMqEbCm6eSRPTlHns+ZAPRqt3fxIzFCSaGRlRgS+Q6IONUWWOttuMEmAp
+	 rohxyoCchKrW/OYrMXet3ox3oQ5b/MzKBjByKe+/sG9u5A+EqlFuHDejxBp6fm2eDJrYp
+	 SI2oIz2q/XjXzsJcJj/HPt8lyQL+nDusVX5P9hG04KtUW0sBeMdxbtXINV9RurU6L9g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797425356;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UQiVoGsB7PR23u+oPDCJ6CczVifG4X5zMKFrKCYxAQU=;
-	b=obqhb98ACWDQaAJIZOjYOtn7USY1/JyKfsBaRGsCx9SslyUqsUCyGrsEl4n9Y3Q5u3Dk
-	 bUDhlDhv9mEjuNoYzeMGvyRpf+UKhjFhudfBhewaDm5tGKs7fJcdDERrA6gNl4zxHP7I3
-	 QqHj1hVLEMzNzSFkheBkUgJcprKduNfEk4q0C/3EgLBWQGbqpbyFzcvuYYPMGMUZR+M4q
-	 nBx4sFqRd+UAhFGfMnl/su0iZKV6jG5GYEO0Hip2nA8AJyP7ZR8wHYDtiIH6NBIjKmkK1
-	 M8zmXlTNEgzDvrzmE1rLxY4ogP4FG6PZjumCYvjcfhAib4GRK4eXB3U++xNWjfFen4A==
+	c=relaxed/relaxed; t=1797425353;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=dnNkQVTsn61yIddg2c4O4wY8CmyiK7rQrMTm0wYrKik=;
+	b=YyS/ULqboxLles4jl0MYZ8W803eZ7HQVMSNNhafC/P1UJLI62Zh4Rr/Czf2HvC5/kldn
+	 /GbslBdNPt9o/KQmhQOFLhOm0dK4YnrKHQifsv7u6RraMhZMAXpEo+Ug15U8ZvL18p/VW
+	 5cxGUFVkoTNALlMd1geM4qYjFtsm/TlR/89Vc8/VkiXoJzqxWpPvHYgJ1itWl8+1O5bLT
+	 FVSZsjN3Ps4DpMQ7dz2lOE5Au1pAy7wgY7mqILPRCRtcGRTP8HhdZsTuE+snoCutbm0n7
+	 /mr7RRw8EspCLfKY/Z+J79ml1DDBw8hnpd97/XJmzNJN7rbeETXqB5sifNEj/k8wErw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 079751F01566;
-	Wed, 16 Dec 2026 12:49:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 464721F00936;
+	Wed, 16 Dec 2026 12:49:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797425356;
-	bh=UQiVoGsB7PR23u+oPDCJ6CczVifG4X5zMKFrKCYxAQU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=baZxTy6nuT3c++vPOwBAb4XoRGujk6VBnUHslhSFZuzQMnQKut3IRordMp5PqmvoV
-	 +3i81Bn0TU+GJD3wgBpgcCARSVaAEXzxXymH1qLhHESxSavLU/AntnVB+W1i6d8OKg
-	 wJogWiBimfwkzO6faSgzLQ5iGs8Pue5BAv1VJPhgKfyFUc9B2xv8AUGOTxw098mtH8
-	 HkBKOuSGET4AqW5OKwdfSImxds3Pq5I43JE39w5hgWQlJHq4lU7/BHpw25wt2B3fKd
-	 EW9dE+Qr54PkXYTwHgdm2d0nVDF0WO5H+3oAgEeNdsHwAYUGkzb1iHugv6CbslqzzE
-	 OrA7+Co9pgQqg==
+	s=k20260515; t=1797425353;
+	bh=dnNkQVTsn61yIddg2c4O4wY8CmyiK7rQrMTm0wYrKik=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=c0n1KsGXEn86c416ffyOYBucPaiqgCov55tRr+tZFGMvMIKEqx1/iLjAwlQsbasy6
+	 lOdLNGRgp8o+HDiRPulKgC8lmD+pEvU+jUDPg6jSse9CIf/PNFUW+F9nKDVALW6U0J
+	 wQ39JKj7td8hc/KVHCw02zhIit/9NKicuXZESiFQIgo5aGJq4mH+0My4IgjOONoV+Z
+	 zdrcNmrwIhyaZBIPzFCEaP93ImT86g9zIwIs7OqHfYvgJA6HTAC6ZBPNx00yG6zuNl
+	 BmPEyLURE9Bdbdp/8jpvsrZ5jMsBI0HqGWAHu5zsblav6ORObZm9wkb73QHUxrYbTu
+	 gUsZzuaevH7fA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 85629546BF;
-	Wed, 16 Dec 2026 12:49:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9617D546A9;
+	Wed, 16 Dec 2026 12:49:12 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Wed, 16 Dec 2026 20:45:40 +0800
-Subject: [PATCH 07/12] clk: sophgo: sg2042: Prefix the clock names of the
- second socket
+Subject: [PATCH 00/12] riscv: sophgo: Add the dual-socket SG2042 and the
+ Pisces board
+Date: Wed, 16 Dec 2026 20:45:33 +0800
+Message-Id: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261216-sg2042-pisces-v1-7-f0466c2bda53@iscas.ac.cn>
-References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
-In-Reply-To: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
+X-B4-Tracking: v=1; b=H4sIAO2HImsC/x3MMQqAMAxA0auUzAbaUEW8iji0NdUsKg2IIL27x
+ fEN/7+gXIQVJvNC4VtUzqPBdQbSHo6NUdZmIEuDIzegbmQ94SWaWDEmojz2IUby0JqrcJbn/81
+ LrR/80ml5XwAAAA==
+X-Change-ID: 20261216-sg2042-pisces-bc22f85abb24
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>, 
  Inochi Amaoto <inochiama@gmail.com>, Chao Wei <chao.wei@sophgo.com>, 
@@ -96,11 +98,11 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
  Alexandre Ghiti <alex@ghiti.fr>, Richard Cochran <richardcochran@gmail.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797425350; l=7319;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797425350; l=2579;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=PMqH1nv2CYDY4pdAepTzmAbAewMRQ3hZ2UTwpC9DuAQ=;
- b=HfDEkypTGABxXpE2jXaKgMMiUwHHViFCi1uP6f2fJcOZZTBdSZ/QjRKvK52xi5rXqD88uJ9++
- qf+gwolJwtlBXCer+PVovwZ9kdKSYoczYwMO52DaY++NzRnlif53+Ur
+ bh=vyfdk7wlN4SsP/vMCqurUzdBr5TaKoVB49kDWb3/FmA=;
+ b=jUk1eZAQjX7uN3Xwos17UwzeQ3d5gYQK6alEst//IBKHE/Dnivhd61pH3KTuzA0kV7GgGX0Sq
+ zX9V5/eqFKkAizyyQgzfTurIjdHqk4QWxt5qBX57Zax7f99QQ4mIbTn
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -120,212 +122,65 @@ Cc: devicetree@vger.kernel.org, linux-pci@vger.kernel.org, Chen Wang <unicorn_wa
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Han Gao <gaohan@iscas.ac.cn>
+Sophgo Pisces has two SG2042 sockets. This series adds a description of
+the dual-socket SG2042 and of the board.
 
-A dual-socket SG2042 system has a PLL controller, a clock generator and
-an RP gate controller in each socket. Clock names must be unique, so
-the controllers of the second socket cannot register the same names.
+Each socket has its own clock controllers and its own ACLINT MTIMER.
+The clock drivers register the clocks of each controller separately and
+prefix the clock names of the second socket. A DesignWare APB timer
+that both sockets read at the same address provides the clocksource
+and sched_clock.
 
-An SG2042 system has at most two sockets, and the registers of the
-second socket are in the upper half of the 40-bit physical address
-space. Prefix the clock names of controllers at these addresses with
-"s1-". The clock names of the first socket do not change.
+Patch 4 fixes the mux handling of the existing clock driver and can
+be applied on its own.
 
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+Tested on Sophgo SG2042 Pisces and Milk-V Pioneer.
+
 ---
- drivers/clk/sophgo/clk-sg2042-clkgen.c | 12 ++++++++----
- drivers/clk/sophgo/clk-sg2042-pll.c    |  6 +++++-
- drivers/clk/sophgo/clk-sg2042-rpgate.c |  7 +++++--
- drivers/clk/sophgo/clk-sg2042.h        | 26 +++++++++++++++++++++++++-
- 4 files changed, 43 insertions(+), 8 deletions(-)
+Han Gao (12):
+      dt-bindings: soc: sophgo: Add the dual-socket SG2042 and the Pisces board
+      dt-bindings: timer: snps,dw-apb-timer: Add the Sophgo SG2042 timer
+      clocksource/drivers/sg2042: Add the SG2042 shared timer driver
+      clk: sophgo: sg2042: Watch the input divider for rate changes
+      clk: sophgo: sg2042: Keep registered clocks local to each controller
+      clk: sophgo: sg2042: Use a register lock for each controller
+      clk: sophgo: sg2042: Prefix the clock names of the second socket
+      clk: sophgo: sg2042: Keep the APB timer clocks enabled
+      dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
+      riscv: dts: sophgo: Add the dual-socket SG2042
+      riscv: dts: sophgo: Add the Sophgo SG2042 Pisces board
+      MAINTAINERS: Add the SG2042 shared timer to the Sophgo entry
 
-diff --git a/drivers/clk/sophgo/clk-sg2042-clkgen.c b/drivers/clk/sophgo/clk-sg2042-clkgen.c
-index f87294fb2b4245eb64bc7d82ecdba81c2286b2cc..b63afd6236f41ccb742082fb544e9c977c7b3535 100644
---- a/drivers/clk/sophgo/clk-sg2042-clkgen.c
-+++ b/drivers/clk/sophgo/clk-sg2042-clkgen.c
-@@ -829,6 +829,7 @@ static int sg2042_clk_register_divs(struct device *dev,
- 		const struct clk_hw *parent;
- 
- 		div = &divs[i];
-+		init.name = sg2042_clk_name(dev, clk_data, init.name);
- 		if (!init.parent_data) {
- 			if (init.parent_hws)
- 				parent = sg2042_div_hw(clk_data, init.parent_hws[0]);
-@@ -888,7 +889,7 @@ static int sg2042_clk_register_gates(struct device *dev,
- 		hw = __devm_clk_hw_register_gate
- 			(dev,
- 			 NULL,
--			 gate->hw.init->name,
-+			 sg2042_clk_name(dev, clk_data, gate->hw.init->name),
- 			 NULL,
- 			 parent,
- 			 NULL,
-@@ -922,7 +923,7 @@ static int sg2042_clk_register_gates_fw(struct device *dev,
- 		gate = &gate_clks[i];
- 		hw = devm_clk_hw_register_gate_parent_data
- 			(dev,
--			 gate->hw.init->name,
-+			 sg2042_clk_name(dev, clk_data, gate->hw.init->name),
- 			 gate->hw.init->parent_data,
- 			 gate->hw.init->flags,
- 			 clk_data->iobase + gate->offset_enable,
-@@ -998,7 +999,7 @@ static int sg2042_clk_register_muxs(struct device *dev,
- 		hw = __devm_clk_hw_register_mux
- 			(dev,
- 			 NULL,
--			 mux->hw.init->name,
-+			 sg2042_clk_name(dev, clk_data, mux->hw.init->name),
- 			 ARRAY_SIZE(parents),
- 			 NULL,
- 			 parents,
-@@ -1045,16 +1046,19 @@ static int sg2042_init_clkdata(struct platform_device *pdev,
- 			       struct sg2042_clk_data **pp_clk_data)
- {
- 	struct sg2042_clk_data *clk_data = NULL;
-+	struct resource *res;
- 
- 	clk_data = devm_kzalloc_flex(&pdev->dev, *clk_data, onecell_data.hws,
- 				     num_clks);
- 	if (!clk_data)
- 		return -ENOMEM;
- 
--	clk_data->iobase = devm_platform_ioremap_resource(pdev, 0);
-+	clk_data->iobase = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
- 	if (WARN_ON(IS_ERR(clk_data->iobase)))
- 		return PTR_ERR(clk_data->iobase);
- 
-+	clk_data->socket1 = res->start & SG2042_SOCKET1_BASE;
-+
- 	spin_lock_init(&clk_data->lock);
- 	clk_data->onecell_data.num = num_clks;
- 
-diff --git a/drivers/clk/sophgo/clk-sg2042-pll.c b/drivers/clk/sophgo/clk-sg2042-pll.c
-index 774dda1bbed6bc201d554f596609f8925c1ccf7d..c269dcf68bf7d6238e8ce031a5ef6378f12d86b0 100644
---- a/drivers/clk/sophgo/clk-sg2042-pll.c
-+++ b/drivers/clk/sophgo/clk-sg2042-pll.c
-@@ -475,6 +475,7 @@ static int sg2042_clk_register_plls(struct device *dev,
- 	for (i = 0; i < num_pll_clks; i++) {
- 		struct clk_init_data init = *pll_clks[i].hw.init;
- 
-+		init.name = sg2042_clk_name(dev, clk_data, init.name);
- 		pll = &plls[i];
- 		pll->hw.init = &init;
- 		/* assign these for ops usage during registration */
-@@ -499,16 +500,19 @@ static int sg2042_init_clkdata(struct platform_device *pdev,
- 			       struct sg2042_clk_data **pp_clk_data)
- {
- 	struct sg2042_clk_data *clk_data;
-+	struct resource *res;
- 
- 	clk_data = devm_kzalloc_flex(&pdev->dev, *clk_data, onecell_data.hws,
- 				     num_clks);
- 	if (!clk_data)
- 		return -ENOMEM;
- 
--	clk_data->iobase = devm_platform_ioremap_resource(pdev, 0);
-+	clk_data->iobase = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
- 	if (WARN_ON(IS_ERR(clk_data->iobase)))
- 		return PTR_ERR(clk_data->iobase);
- 
-+	clk_data->socket1 = res->start & SG2042_SOCKET1_BASE;
-+
- 	spin_lock_init(&clk_data->lock);
- 	clk_data->onecell_data.num = num_clks;
- 
-diff --git a/drivers/clk/sophgo/clk-sg2042-rpgate.c b/drivers/clk/sophgo/clk-sg2042-rpgate.c
-index fb86f86bd67e27d55922003bdd62ebd10f3464d3..4d08c9b2d63d396aa60b3753534d228065c568a5 100644
---- a/drivers/clk/sophgo/clk-sg2042-rpgate.c
-+++ b/drivers/clk/sophgo/clk-sg2042-rpgate.c
-@@ -200,7 +200,7 @@ static int sg2042_clk_register_rpgates(struct device *dev,
- 		gate = &gate_clks[i];
- 		hw = devm_clk_hw_register_gate_parent_data
- 			(dev,
--			 gate->hw.init->name,
-+			 sg2042_clk_name(dev, clk_data, gate->hw.init->name),
- 			 gate->hw.init->parent_data,
- 			 gate->hw.init->flags,
- 			 clk_data->iobase + gate->offset_enable,
-@@ -224,16 +224,19 @@ static int sg2042_init_clkdata(struct platform_device *pdev,
- 			       struct sg2042_clk_data **pp_clk_data)
- {
- 	struct sg2042_clk_data *clk_data;
-+	struct resource *res;
- 
- 	clk_data = devm_kzalloc_flex(&pdev->dev, *clk_data, onecell_data.hws,
- 				     num_clks);
- 	if (!clk_data)
- 		return -ENOMEM;
- 
--	clk_data->iobase = devm_platform_ioremap_resource(pdev, 0);
-+	clk_data->iobase = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
- 	if (WARN_ON(IS_ERR(clk_data->iobase)))
- 		return PTR_ERR(clk_data->iobase);
- 
-+	clk_data->socket1 = res->start & SG2042_SOCKET1_BASE;
-+
- 	spin_lock_init(&clk_data->lock);
- 	clk_data->onecell_data.num = num_clks;
- 
-diff --git a/drivers/clk/sophgo/clk-sg2042.h b/drivers/clk/sophgo/clk-sg2042.h
-index ed06beb6f7b72b1b9303af390ead7015537155fa..b77467a0a7f6c70e063735f7c83bd1be6525a235 100644
---- a/drivers/clk/sophgo/clk-sg2042.h
-+++ b/drivers/clk/sophgo/clk-sg2042.h
-@@ -2,20 +2,44 @@
- #ifndef _CLK_SOPHGO_SG2042_H_
- #define _CLK_SOPHGO_SG2042_H_
- 
-+#include <linux/bits.h>
-+#include <linux/clk-provider.h>
-+#include <linux/device.h>
- #include <linux/io.h>
- #include <linux/spinlock.h>
--#include <linux/clk-provider.h>
-+
-+/*
-+ * An SG2042 system has at most two sockets. The registers of the second
-+ * socket are in the upper half of the 40-bit physical address space.
-+ */
-+#define SG2042_SOCKET1_BASE	BIT_ULL(39)
- 
- /**
-  * struct sg2042_clk_data - Common data of clock-controller
-  * @iobase: base address of clock-controller
-+ * @socket1: the controller belongs to the second socket
-  * @lock: protects the registers of the controller
-  * @onecell_data: used for adding providers.
-  */
- struct sg2042_clk_data {
- 	void __iomem *iobase;
-+	bool socket1;
- 	spinlock_t lock;	/* protects the controller registers */
- 	struct clk_hw_onecell_data onecell_data;
- };
- 
-+/*
-+ * Clock names must be unique, so prefix the names of the second socket.
-+ * If the allocation fails, the NULL name makes the registration fail.
-+ */
-+static inline const char *sg2042_clk_name(struct device *dev,
-+					  const struct sg2042_clk_data *data,
-+					  const char *name)
-+{
-+	if (!data->socket1)
-+		return name;
-+
-+	return devm_kasprintf(dev, GFP_KERNEL, "s1-%s", name);
-+}
-+
- #endif /* _CLK_SOPHGO_SG2042_H_ */
+ .../bindings/pci/sophgo,sg2042-pcie-host.yaml      |    4 +
+ .../devicetree/bindings/soc/sophgo/sophgo.yaml     |    6 +
+ .../bindings/timer/snps,dw-apb-timer.yaml          |   20 +-
+ MAINTAINERS                                        |    1 +
+ arch/riscv/boot/dts/sophgo/Makefile                |    1 +
+ arch/riscv/boot/dts/sophgo/sg2042-dual-cpus.dtsi   | 4836 ++++++++++++++++++++
+ arch/riscv/boot/dts/sophgo/sg2042-dual.dtsi        |  871 ++++
+ .../riscv/boot/dts/sophgo/sg2042-sophgo-pisces.dts |  263 ++
+ drivers/clk/sophgo/clk-sg2042-clkgen.c             |  252 +-
+ drivers/clk/sophgo/clk-sg2042-pll.c                |   34 +-
+ drivers/clk/sophgo/clk-sg2042-rpgate.c             |   12 +-
+ drivers/clk/sophgo/clk-sg2042.h                    |   29 +-
+ drivers/clocksource/Kconfig                        |   12 +
+ drivers/clocksource/Makefile                       |    1 +
+ drivers/clocksource/timer-sg2042.c                 |   93 +
+ 15 files changed, 6289 insertions(+), 146 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261216-sg2042-pisces-bc22f85abb24
 
+Best regards,
 -- 
-2.47.3
+Han Gao <gaohan@iscas.ac.cn>
 
 
 
