@@ -2,127 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DADD606A320
-	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 13:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDD8606A320
+	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 13:46:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EI9m7esS;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=WySJwruY;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P1Tryb7a
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D9kmoTSU;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=NY5XDQ8r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Subject:References:In-Reply-To:
-	Message-Id:Cc:To:From:Date:MIME-Version:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=2yHlwZNPM/J/FrMujISBtmz20glfpfKDRAUOMl2eiGY=; b=EI9m7esS1MnpBpr9zkB4xq7NXc
-	/vnKisAN62xwmIq5GFgmiqOhlAnSXJkuWGsW12SN5oswVNPmEINRn+5WEojkxVb+5AP5/IF7dxkmd
-	H65q3AhcXC8C2CtCEAXa28R/KQxHKVnQ4yNisbIbULETqxcpQ61nzeMZjAkBmAGxrvhlGsnGOnqul
-	VmMYDEXaOmRIKGuzI8nZ9/pL0SmBkvJAcjpnwJozsDhaqEzUHg+iql6XBTl+C86Gl1ttUSvOkVp/E
-	1c45UvwZpV1IfTxaXfzklwHzjMkfmgEX40L6LwMtkDBYulCwYuG/ixYjIl71CPIJGE7FP/fuXH2Xn
-	XhzAyKFA==;
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=EEtik2kZiN7UW+NAE7HkSvX2AligDNnqMbgGeTDEpGE=; b=D9kmoTSUpynM48K65PulpJBZWQ
+	Vx28JAlYKdgBdcH6n1Fk9Vljb1lg9UbdT3lAPfg/F1kFvW+SmK9j0O8WNO025JetqKxl4B6h6mc6Q
+	IOrxXRQKsLgAHgzt9zJyg3aS31DF/3kt8L8pnIBY9leOe4kK6gV3GeaNl+12yvB7iEuz+ZaesTsS+
+	/L1ZqKxvYB8u3xLf5MR4MPK8Agu/SrV1u2ebv4RRy+Pojhu1e6BvpmICvpaHdimnTt7epVJ1OOZ5H
+	zLHsQ3fSE4ylxOXI125arCYEKFg8MDYbUoPHJCsAwgUYgg/nqtmfcxqVJydrHxFmRwMGLLgdn9IkF
+	NZg3yHJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpFm-0000000Dtse-0AXW;
-	Wed, 16 Dec 2026 13:41:10 +0000
-Received: from flow-a8-smtp.messagingengine.com ([103.168.172.143])
+	id 1xdpKi-0000000DuR4-3Zrb;
+	Wed, 16 Dec 2026 13:46:16 +0000
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpFi-0000000Dts8-3yqP
+	id 1xdpKg-0000000DuQN-2nxV
 	for linux-riscv@lists.infradead.org;
-	Wed, 16 Dec 2026 13:41:08 +0000
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 71E72138032B
-	for <linux-riscv@lists.infradead.org>; Wed, 16 Dec 2026 08:41:05 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 08:41:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797428458;
-	 x=1797432058; bh=dJClKh9D715jhbTV5bbBlr4do8pDB084K3cJuyegaqY=; b=
-	WySJwruYGjQH1+YFxkWj/AS06DWo4kvfu9eNglSnrUYoE0b5nKf87G3Q1cMWX0hp
-	Z7R5AmHBQrcpS8XH5RRbV/3z9cGE99p9e+53kLNZ01PI9le2tYQwumSzxeXaDdWV
-	dXBZmJnQj75WCpWl6XF6JbWMPFgSHXblE6l2AJXd4jxZ7R9fWvIMn/IVhf4F40p5
-	oNrBGTvyWmtxuW5dfPc9PhIYkdV0ltMEBHzKqxpRFaaj//kcO1DBOlPN0NmrTQyY
-	02FEPkIiqpNyw1YUBeAwksy8/JE1L5Gzzst6fLGj+XfTsno+lCdF1ZW/AMpT4d0k
-	hcmR42PNTeEoyFlOx9K7uA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797428458; x=
-	1797432058; bh=dJClKh9D715jhbTV5bbBlr4do8pDB084K3cJuyegaqY=; b=P
-	1Tryb7aS5nRqz/h/qARr+RHn6KPNNlhmkmr2PNwmAskr39TOrCZZUOBh2bVG265b
-	jpOFj+q3LdFJOMYQTIhRK6p+tjcEE76pqMTDLz2TlgQXc2/EbDOzoPPfo7EiHQDz
-	6BijW9uqa+HwDMUH6rQkN3U3Yo9XQsEgI7TlNP+bMnQPx7/Yni6gvOFTBAbpeiw/
-	ZUe6YV7Jsl2vyUzIq4SHeiO+mK/minVodGUC5SH5MzZR6H4jwT8lMwYkhc76xDTa
-	4n2Tsd2An8sDsZoSOUC4zbGTOnyRUiPhFBQBg3Hn7C7TTNYqVafdLkyXc7Q3/p0q
-	bccCZZgg10ssq/nJLDZ4w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797428458; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmc+;
-	s=fm1:rsa-sha256:mqxAYQPEq9LxTgcxNh8gm4uzNBo/JSPMqSpeszBUZgHwTe9
-	V7zxeRLE6D3Fj8gXIYee+u1KVpU4RS/YtMo7mjCEQ9uVti4djh6KVEhbJPbrhER8
-	KrUJQ5JlU6MSAjsqGfU+uMOHA3jjjrzZDe/rUCjV8QYfz++k+CIm25i8vT7uUoVQ
-	6k1fYYezcA/VC3hWbyfUq3meZfKFu7LN26/zov3Y46FBSbH4NpZLWYZoT/Fo9JHd
-	ryG5xIadtBG8wgRXw2KV99hxvYJuKIhEvUPPwfsx1A2dwz/sVdrKq4PKOwUilpNn
-	ZXaTLuLQcSzpcnqcayVEf4XLNYJTHKEzH58uZjA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:jNr680Crp2hL1Z42+VG9WMmp40ooapZYZkvP29nlg9c=:LKrqJ4hLcrXIiNXfT5fNBRprkmDquR+10jNVg4RKI8c=;
-X-ME-Sender: <xms:5JQiawHSaCqYI9lbY5aQ67G0SguWS8gH1IucE_dft4Vy_YRNoYENpA>
-    <xme:5JQia0IkyY1EMFIaKHnj_nwZq74k6HCV4y8Kfuu22n-g2m3gH9cBSptwEe9BND8_-
-    Kom3Mqr7vuGFqIlV1ivQA-LzM78T0kMjpCyV0IzkXYFiLKYiPNeHQs>
-X-ME-Proxy-Cause: dmFkZTEN8kUqn3XAYVDyGVZlYeGHab7JVvQ4ytpBisOdy+hZc8Qy6o6CSvOMFKiwvyMkvB
-    kSNuIE32ygS4TOLFWa/5SBy5AfzjcRH76nM9JtrkH9g/YlseSE3+NmlLvcK5gMf5z5DGCs
-    OHIRMRfPvQ0C2qp6LZdMnB/uNmCWreDGPlVzY949O6A3jJC73sUEeCdIXCl7+zpirZVUtR
-    n+O312EvXQDGuXFS9EWVIEGSOwWq0nErmXKeF8crNlnPqTBArrF7Djzfwg5HsiUQiOMN0C
-    jYDyoyybwseDdyvBRNvzgWoa4KdNOAtijE2AYbOywzEGFtf3YmHN9Xde9p4bTVUfYzOkNv
-    zCg1UGz0mIhTNhbnIqkrr+1Ah0p44+i+0CbjYmORmSDboq9Z99wJu7l3faDZe30FRgeGX0
-    o4NksoaHXATN1JmPhehB5SNGZnKzDZJPSwPekem2hEMdre7RTu/kEDdhD8xjY5BScle+ah
-    sxqMS9vsmQvYTyaiQhcL/BBZkJyt8obiqLCSDkl1w8EHkyvuYGtE+XBg5cMsUYsTsHUiqF
-    A3ngytEk7j8gCEB/nHcs2h8EUfSzHEWc6zcGx+5T7L+T9rgOlg/2tn57/psumgsEIQn6/Z
-    t8nn073VVLqGbs5Y0yV0RWwIdMrCcP51jsAce6vu56SCzId9boZnSIGX9CYQ
-X-ME-Proxy: <xmx:55Qia3o99Tl_aiR08Fa54W84rDgFo9Qz93APLeBzG5AhQzwmZuTYCg>
-    <xmx:55Qia6ZkRxin0iYdhguSqXJhvry6IvexO13WQnxX8Z-uNG-swOXegw>
-    <xmx:55Qiay4eeoLEA-e4QXtgM41tp0Lp4tXn67kRiwIxDj_g6B-JhhkgdA>
-    <xmx:55Qia9TEnl3sqQxywDF13v3_QftEzPg4x6Z6wxdVYLgEpf83tre3Qg>
-    <xmx:6ZQia-DyCk3JnTe9QLMa_kJlraq6ljEEsa2vFP4pgrXrVEX55h6sm_ZT>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id AECFEF8009C; Wed, 16 Dec 2026 08:40:52 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Wed, 16 Dec 2026 13:46:15 +0000
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4a32576da88so1315729f8f.3
+        for <linux-riscv@lists.infradead.org>; Wed, 16 Dec 2026 05:46:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1797428772; x=1798033572; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lqsawrcCs1l9rUqU7qDI8D7vHVgrvLUcDMJbySAwZCU=;
+        b=NY5XDQ8rMFiEnUDSxq32uV/VAu9i48ApJGbiCM5H0jgniypSxTS0UrgslZbaRzyOPe
+         8jBGvjRW5t4p7uvmcAWHIu6322W9HNLsE+uOZwy29TpLm/geN5gZ+mUEMCIJOB4pkpQ+
+         4hc0hf8mWjYIvyecPvKJrIdIx/qUZ5KtmcA7J+0uzppSZxm6+KKqJDJEsPDqKKj2cPvI
+         k6Bu34zglHt0KUEAi0IkN7k4ZD8KGApys+qNfYxn2+SHAxjMS7ZbKap7V/NE9EDgWWJA
+         4YeHHY9GoTBi1fJahmyUMIgl4sPSKdoQuRjn3D9za28N2t1zeILirO4vLB8IbGZFXsiI
+         KnkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797428772; x=1798033572;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lqsawrcCs1l9rUqU7qDI8D7vHVgrvLUcDMJbySAwZCU=;
+        b=LWIroQcj2IANC70Hl5QhJFgjvJA4Y0Jj5AXRlE74fscgIvzEaMegMCPbgtNXlglIGY
+         3KfINByUoXgS1Pfdf82zUZI/bfKLAcBSnXSM3NUXAf9ncK20xgw+BEnhy1T1WLkvJFXQ
+         xlZCb2yzafjUhxP0hUjkz2y9L93AnAL4XD64f+wuv5yag5nk9bzV8VjDT1uiplN8bzul
+         6Cf3EPEk2wQN2n5NXFl9VKodTtLRODj5B+jXXvOXX2gsgzEhQ5WePIi+NimNDO5UXSey
+         S+8jE+7vKEvIiCnL/Pkbz3obRS726emNuAcrn2+mPi4d6gZmKH0iEeMth7BcCGWkFHmd
+         qamg==
+X-Forwarded-Encrypted: i=1; AL+hErF1ycZ9s0ug2BFkZQweMZMeWvVBOggQ2qo4S2LpCR5XkTAZkWVG0hZflnrJnu3aghEiJomanjYR/ev2DA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEGWEG9z/MPMeZKIJ6rFRbluMij+yhO7j3BwMppbxkMOR1+O0Ju
+	heXy6mO1Fra1o9PU60q+qK1Cr+7PpcYrm10MD3f2i7n1dQbcHXFk4eGvQ/ELnkqMk/GYxWE/b+y
+	nwuvrblg=
+X-Gm-Gg: AZFdTZe9tAkT7aknGega09HQNhkTTlLPXtF3tCTNUE0a8Ox5BTSrh55R1KcDXy0pdlu
+	v5R1nzJNWFABjwLU5Dj/dSE8rMwphQlMPeByW7E6CLsYA1qzU7VPldic7kWEQZWQVYRLRpZvD/J
+	xa/CK3mDxhEsYdxfNhEHX7XDn2/ZklLJHBiYcSUiIGSrcvQ67jcifV47SyqHd7PmZ1iZyM+abjH
+	zjcSSItXmMxAalY42TjcurNDmsNMni+fuWlelMfE9P5kQ9WT2cCbKicgnesA6C+VCoXVP67QQbJ
+	E9kTscQp9NheddbLCjRPklD9tsn6zZ9ABwfkAg+x21K3kvuqhmBZBcyb/aQ0cv5bd6o1114gR2a
+	spP2kRUQUGHSoHFYgP9R/GirRhIGaIUISXAyKeN/gOvAcP2jYgBbyxg7oVs6pKg70ad9IoHIiaU
+	IKEOO5G72DDcfo7+zodRItAgis3fbDRts23dnFMXRrQx7fHco5xYwwHXmfJ2xN5zP7uLoxxexW3
+	8TtqtzF+rehELBIU9J7PsUNsaKMWJqnzkRmAJABUsKkBNrOV/fNwxAfmfdXC7b8rlS6YGbBrgTl
+	XYexhnHLkEFJX86zbdeXIn4gyHv84gep+sThhPZlXzEU3aHuSwb9hgQzK1YqGC2OVZ8vWKKMZJL
+	INuLPzfO4t7P7jLmwusRoOYk/86XhvF410gvHONp+EhAIQYiqNYyIeE+iMuCvwx4SrSzdCugKAA
+	rrXygZkU7P3WP4AsF/T5bcHg12/ASmWcV0dJ8=
+X-Received: by 2002:a05:6000:3101:b0:4eb:65e7:b4d7 with SMTP id ffacd0b85a97d-4eb65e7b683mr795565f8f.2.1797428771859;
+        Wed, 16 Dec 2026 05:46:11 -0800 (PST)
+Received: from aspen.lan (aztw-33-b2-v4wan-169864-cust3247.vm26.cable.virginm.net. [92.239.204.176])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm728631f8f.25.2026.12.16.05.46.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:46:11 -0800 (PST)
+Date: Wed, 16 Dec 2026 13:46:09 +0000
+From: Daniel Thompson <daniel@riscstar.com>
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: Xionggui Chen <evers_chen@163.com>, jason.wessel@windriver.com,
+	danielt@kernel.org, jirislaby@kernel.org, dianders@chromium.org,
+	kgdb-bugreport@lists.sourceforge.net, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	chenxionggui@lanxincomputing.com
+Subject: Re: [BUG] kgdboc: Intermittent GDB connection failures with
+ nokgdbroundup
+Message-ID: <ayKWIW18A2bZ9zjz@aspen.lan>
+References: <20261216120825.1396323-1-evers_chen@163.com>
+ <2026121620-gallery-stoppage-0cf0@gregkh>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AnFnv81FK2Dw
-Date: Wed, 16 Dec 2026 14:40:32 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Randolph Lin" <randolph@andestech.com>
-Cc: "Jonathan Cameron" <jic23@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>,
- "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>,
- "Randolph Lin" <randolph.sklin@gmail.com>, linux-riscv@lists.infradead.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Mina Hui-Min Chou" <minachou@andestech.com>,
- "Conor Dooley" <conor@kernel.org>
-Message-Id: <89251764-3288-40f9-965e-8e4bc24c3d2f@app.fastmail.com>
-In-Reply-To: <20261210100008.3628967-14-randolph@andestech.com>
-References: <20261210100008.3628967-1-randolph@andestech.com>
- <20261210100008.3628967-14-randolph@andestech.com>
-Subject: Re: [PATCH v3 13/16] riscv: errata: andes: allow ERRATA_ANDES_CMO on all Andes
- SoCs
+Content-Disposition: inline
+In-Reply-To: <2026121620-gallery-stoppage-0cf0@gregkh>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_054107_228007_E304B367 
-X-CRM114-Status: GOOD (  19.14  )
+X-CRM114-CacheID: sfid-20261216_054614_881687_400272FD 
+X-CRM114-Status: GOOD (  12.63  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -136,45 +110,37 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026, at 11:00, Randolph Lin wrote:
-> From: Mina Hui-Min Chou <minachou@andestech.com>
+On Wed, Dec 16, 2026 at 01:49:12PM +0100, Greg KH wrote:
+> On Wed, Dec 16, 2026 at 08:08:25PM +0800, Xionggui Chen wrote:
+> > Hi KGDB and serial maintainers,
+> >
+> > I see intermittent GDB connection failures on unmodified Linux
+> > 7.4-rc1 (6628e7d4c6b2) when ttyS0 is shared by the console and
+> > kgdboc. With nokgdbroundup, the outcome appears to depend on which
+> > CPU handles the UART interrupt relative to the CPU entering KGDB.
 >
-> ERRATA_ANDES_CMO depends on ARCH_R9A07G043, so it can only be enabled
-> for RZ/Five, although other Andes SoCs, such as those using the A27L2,
-> need it too.
->
-> Drop the dependency, and select ANDES_LLCACHE and CACHEMAINT_FOR_DMA
-> from ERRATA_ANDES_CMO instead of ARCH_R9A07G043, so that the errata
-> always comes with its cache driver.
->
-> As ERRATA_ANDES_CMO is default y, it is now also enabled in the riscv
-> defconfig. It only acts on Andes cores, so other platforms are not
-> affected.
->
-> Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
-> Signed-off-by: Randolph Lin <randolph@andestech.com>
+> Has this ever worked?  Sharing a tty is generally never a good idea, and
+> usually never works.
 
->  drivers/soc/renesas/Kconfig | 2 --
+Agreed.
 
-Acked-by: Geert Uytterhoeven <geert+renesas@glider.be> # renesas
+In the roundup case then the console and kgdb can often coexist
+(assuming the specific UART driver is designed to let them) because,
+once all the CPUs are halted, then kgdb is the only component
+interacting with the FIFOs until we resume execution.
 
-Gr{oetje,eeting}s,
+Whenever that changes (and with nokgdbroundup it will) then you will
+need a dedicated serial port for kgdb.
 
-                                                Geert
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Daniel.
 
 _______________________________________________
 linux-riscv mailing list
