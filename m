@@ -2,111 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643D6606A31D
-	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 05:26:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE008606A68A
+	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 05:32:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OPjk/vJO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=kZd0AFTZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BNklvxlz;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UNUkD0Pc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=uKGrIA8Zc24568+1OdfDG9eUwhdY6Di5ukMgkakHCic=; b=OPjk/vJOA2tOR0f4+Iw4CyVYEU
-	XcCSBRg9qWRVsUfhQBOSYH9R26BYfuM/UsvC5MNbkKCz9zLZfngHxGAcv7xMjOxB1Jx/la63B/7/G
-	+UToDUzTkT43f44OE84I07r1dODFqcKX1VvVArgv+5/y25D5cEQKvYb5gI5HgLK3IePJGjGoeor9L
-	2pu69oathG+PIjs9qE0KfgoqGGV2ghKElz3FpLXkpqgmYLT8wsxSm7+apM2F3aSJC7bv1zEnuzsDO
-	lNkuNVnMTfk1iieci/A5XeJ9crK1fIdnjYLMN/3h1TnyKPjCDIrKTVvIZdhR2G9zKXg4qBvozQRDO
-	7F4C4Tyw==;
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
+	Mime-Version:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Unsubscribe-Post:List-Owner;
+	bh=g4hZMZlsPkUuob5bmfMnmhsO0NHGpZk77om8e+CclMc=; b=BNklvxlziQWD8aGE7V0PILGsyU
+	uti03qlzqECUgruk1inbhaSzjrkWxFkklDqfmoE26LbtAwvEaAxWEX0AsuEwvEX6SooThr1rDbmI+
+	Bhs+bpOZAegNWWySnly68hnae5ez0OUSt7Xk4CVuhrVpuvzThs3V7yHGcLKNLGaijRTbEhGfXvc/T
+	QeBwfqFhAwfkINB8YqS+F12G9q4VloxD6VSRJFFQ8QFRd+022Lkbt+3M1j2/+hZ+DLf9n9EfWMqAF
+	UxOPw+BhjKC0hNY8AGmrb9zHgPy+WXXFSWYXBcrsCsD6PFLtq38WIkdSR5pJ7B4lTMBY1ozn05Kif
+	CldyI+Vg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhX1-0000000CTh8-1eRL;
-	Wed, 16 Dec 2026 05:26:27 +0000
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
+	id 1xdhcy-0000000CUwm-0LhD;
+	Wed, 16 Dec 2026 05:32:36 +0000
+Received: from mail-dy1-x1346.google.com ([2607:f8b0:4864:20::1346])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhWz-0000000CTgJ-049B
+	id 1xdhcu-0000000CUvX-43Ku
 	for linux-riscv@lists.infradead.org;
-	Wed, 16 Dec 2026 05:26:26 +0000
-Received: by mail-pj1-x1032.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso1398762a91.1
-        for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 21:26:24 -0800 (PST)
+	Wed, 16 Dec 2026 05:32:34 +0000
+Received: by mail-dy1-x1346.google.com with SMTP id 5a478bee46e88-3869865a304so351503eec.0
+        for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 21:32:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1797398784; x=1798003584; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=horonZL0EW7AO0nxOK2/ublqPkYz8rMMaBO5Qg4Yp7s=;
-        b=kZd0AFTZ2zvV7YPiwlu87btPuo7lAk6qZLwcOwTlalcTK1bAFmDnQYw73Q+a8psNuH
-         NW+sZ1PEpwULMpnkoXZP6PJWmaly8rThduPQecJRDromG/sM3KORkcnQsrzlEPu3on2Z
-         Cs2G7O58N+ftREVj8Uc6dMCt/6r77Tk0jQcJE/EjfqXCfLM92i0O2X+2JkikJjnzKR8F
-         LkDvoendSxbR4fZJTvJi5KfBwaWQQHBnHYxtuzl1nkWWpWi63cuKABuwrZxkL0nxolkc
-         mf/l9xAFftbZ070lMgCcggwW4hRSbsdJeZIlgRKjgzCxL0nKJZWOENGPgpvd1FB+r7WK
-         Cmyg==
+        d=google.com; s=20260707; t=1797399151; x=1798003951; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FqHZpFlF2h6ZVJhAVH+ETb8buTL924ywNTeMJQgE5dM=;
+        b=UNUkD0Pcak5VzElibmGuqENanZRwQqsP3ULLBOVZCW811lPEMM/dw+pGuK9eKAB3an
+         y1FEghi748sTfzSXibxqChyWrnsuwgfdwHjjy+xHGAjIHfgcvyZRwYBt0OFl9CLy7XWU
+         MQ40rFIyk2qZxgUgmvZJTj2AYORIN66hzGYLIaQZgrs4fvXXRhNCW3Weoi2JTtEAL6+R
+         00bLvESoK4GqyQ4196kgri9iuSGiyBOLO7I2RxZo6MgptqSxtt4Jrjrvr4o0cYSRiSVK
+         mIowHYlt9xsGeva8sbYaaqFcXduMvoaOgTWdzVAG2IsBFCdB6d2HH4l8fL0NwETJgGVI
+         dMrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797398784; x=1798003584;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797399151; x=1798003951;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=horonZL0EW7AO0nxOK2/ublqPkYz8rMMaBO5Qg4Yp7s=;
-        b=rGtIi8rRdrXsp/QhkwqdS9JGwlsu3yWI+OzsPIHDphqNpzbg9kLLlp5gye++a875mU
-         AWr6LYs0/WDYClAE/b/d/I7cxQ/ZxrrhnwJsY6YpxSmh7qFQyfkw4guZ79x3gGSSqWO6
-         u1cUuTc9eRhwPAgJ29Itv+gJJeWya/mrEWoopSPUF9f2A4extF17tgkKCgBEMOLiXKRR
-         ScfzAZO/IQTEllk1zuzv/ydoILOL+J/jo3DY+kI30euwrlcuKBAmalKcyFFpnayUru06
-         AafSoh/ftuPC5m8/NUD5qAtNnpHuCiWaYsyTOowTkxOb5CWCN2t+wQQjHb9BQNlXoK5Z
-         LIbg==
-X-Forwarded-Encrypted: i=1; AL+hErHkg5LOCd0MnfCKkyeBc5VaBe1nW4PJ8aIXrN6t9cldrGU9PgHhiOzbh6thdBMjhl9+eHiWMMPcpkL17w==@lists.infradead.org
-X-Gm-Message-State: AB4q+uG8XfSNHNWmEvd/ivfhGjQMQHXMv+U4IOj6IMcgMSDAoMew3Qpy
-	Yeui/hPWP/WaNe7QGz8NIfFNf0wtfTrEdAQttyICkeK9QfchKNKXrknIEogYxkbJga0=
-X-Gm-Gg: AZFdTZcnjEfhLEaDVUOSPSZoMB4xtF6XkAST+Zk/LWtYVcNKQYvQU6h99B4SkaGoAGV
-	zZK6oUJ4nJ40L+MFsvLR4n3xHiyGnpjv4a9a3+FA2Aq0A/jonsrutrSjSo0pq86J25UyUqOYfZ/
-	vA+3N/gJzUv6gAfxbl+jc535OPkANMzmL2d5hvg38AKqmuK5DHthc/C0tIRzsIRvxf/tvn/fTKA
-	OeCDzkaxGM0ndbHNYvEW2YU7xMQcejezJLZMfKt7ramOhThadWkgdx3tFE/5F9tNGJk5MzkMbWj
-	qM3S28RPti6uAz1+SsT3zCMB4HNhIvcbu6ybttFqNRvgDJ+m3pcCCkjs79HXPnmjD2tptRXUDqO
-	cWnm6VQZuZt3Y6S6NbBrAY/qrArv6qV+4FJBrzK6shpyor1qzFMG0hXMxqQTk0OokCz/m9g2GcN
-	14Hgi2Q4M8aOfjpnCgJsZP+DpVXR85AkPqg7y+SWbbapplSOxJgw9OYSBMir4Ut9yhDpbf3CVjd
-	4qyVHfBmWI98L95DI+4pGUdUZeZW/bDMVqP/J2Ae4GyfflxVr7G4cyBlVew4mv9ZBw8D0iZvJns
-	wo0YtwLJCf1kQneYrgv41dsvi7DBAXBJhf2WPQBHDW9IykWJIVlanUxmcwJqezPK6ltB
-X-Received: by 2002:a17:90b:1350:b0:3b1:d40:2c4e with SMTP id 98e67ed59e1d1-3b94c94c14fmr568556a91.0.1797398783912;
-        Tue, 15 Dec 2026 21:26:23 -0800 (PST)
-Received: from lliang-1876.localdomain ([136.226.240.190])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352ef7e7sm7747705a91.13.2026.12.15.21.26.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:26:23 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:26:15 +0800
-From: Leo Liang <leo.liang@sifive.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Mayuresh Chitale <mchitale@gmail.com>,
-	Anup Patel <anup@brainfault.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linmin@eswincomputing.com,
-	vincent.chen@sifive.com, luyulin@eswincomputing.com,
-	pritesh.patel@einfochips.com, ganboing@gmail.com,
-	dongxuyang@eswincomputing.com, pinkesh.vaghela@einfochips.com,
-	nick.hu@sifive.com, eric.lin@sifive.com,
-	huangyifeng@eswincomputing.com, darshan.prajapati@einfochips.com
-Subject: Re: [PATCH 01/10] dt-bindings: riscv: Add SiFive pre-ratified trace
- components
-Message-ID: <ayIg9_pWkuGSOi_E@lliang-1876.localdomain>
-References: <20261126-send-preratified-trace-v1-0-1e686fd75be7@sifive.com>
- <20261126-send-preratified-trace-v1-1-1e686fd75be7@sifive.com>
- <20261207173107.GA1256361-robh@kernel.org>
- <20261207-hardened-crane-6b0c585493e4@spud>
+        bh=FqHZpFlF2h6ZVJhAVH+ETb8buTL924ywNTeMJQgE5dM=;
+        b=fUfLI1eyDGZnca1ZyG7GC9qfWyxElHKlxEd89a9dZA8Oyp8P8w+78BcNKcQ04GOhH3
+         O4St1aPjtLOA9VUjTWaJmLJ26NrI8RRj4SwMB9JoQ0xA3ogzi+Zwp7X74NQFi8J/l7Gn
+         A2tDVDK2vF8tVJ0KExML7ELHq/0XhaB/c5TK5WYZHwz5lN3A9OaAwNb5Tnevd1dDbzAz
+         BV1ZRcKEhTHC8KxYYSK/CDwJD8ZGa52o2375ij3ovaPKsoCeJ72AFuqCwchHa5EYxN3o
+         I8ikRD4tJiJ8RSO1LodshOdA0jDj4RMg7qlrBGhjEhz6GUgQMZ9Zx4Vvh9bRv5XIbVa4
+         0qXw==
+X-Forwarded-Encrypted: i=1; AL+hErGfciVu6nLV4FN3SZT7iV6JLSc3xMxEkU3/tFei5be8vdYrjH8iu8Y7LPQPLriwXMKVpFf+TMnoNnSmWQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGkNG3xMst+H8Vr33Y7f3C+hMjoot3wGUeu8vrfrIHze+4MYHjv
+	bbIiCPVhdOFV04xkfcU/uDO7iLH0WpH1tkxOQ+1IfqI6P0HMZMpsmaebbbhCF7kZMp4u5DAdK5P
+	EkwVPHrSdDw==
+X-Received: from dyev9.prod.google.com ([2002:a05:7300:4309:b0:387:3061:2f14])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8ca9:b0:387:7d6:a91e
+ with SMTP id 5a478bee46e88-38a575fa8c1mr1292930eec.6.1797399150643; Tue, 15
+ Dec 2026 21:32:30 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:32:12 -0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261207-hardened-crane-6b0c585493e4@spud>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216053228.145757-1-irogers@google.com>
+Subject: [RFC PATCH v5 00/16] unwind_user: Minimal DWARF CFI user-space unwinding
+From: Ian Rogers <irogers@google.com>
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	jremus@linux.ibm.com
+Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
+	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
+	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
+	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
+	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
+	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com, 
+	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org, arnd@arndb.de, 
+	linux-arch@vger.kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org, 
+	acme@kernel.org, namhyung@kernel.org, linux-perf-users@vger.kernel.org, 
+	wnliu@google.com, dylanbhatch@google.com, Ian Rogers <irogers@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_212625_057719_D4FA829B 
-X-CRM114-Status: GOOD (  28.55  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261215_213233_018503_78428E1C 
+X-CRM114-Status: GOOD (  18.25  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,94 +99,357 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 06:45:52PM +0000, Conor Dooley wrote:
-> On Mon, Dec 07, 2026 at 11:31:07AM -0600, Rob Herring wrote:
-> > On Thu, Nov 26, 2026 at 01:07:07AM -0800, Leo Yu-Chi Liang wrote:
-> > > From: Eric Lin <eric.lin@sifive.com>
-> > > 
-> > > Add compatible strings for the SiFive pre-ratified encoder and funnel
-> > > trace components. These implement version 0.x of the RISC-V trace
-> > > specification and do not support the generic riscv,trace-component
-> > > fallback.
-> > > 
-> > > A pre-ratified component with an embedded RAM sink can use a reserved
-> > > memory region for its trace buffer, as the sink registers restrict the
-> > > buffer to a single 4GB window. Add an optional memory-region property
-> > > for this.
-> > > 
-> > > Co-developed-by: Nick Hu <nick.hu@sifive.com>
-> > > Signed-off-by: Nick Hu <nick.hu@sifive.com>
-> > > Co-developed-by: Vincent Chen <vincent.chen@sifive.com>
-> > > Signed-off-by: Vincent Chen <vincent.chen@sifive.com>
-> > > Signed-off-by: Eric Lin <eric.lin@sifive.com>
-> > > Signed-off-by: Leo Yu-Chi Liang <leo.liang@sifive.com>
-> > > ---
-> > >  .../bindings/riscv/riscv,trace-component.yaml      | 96 ++++++++++++++++++++--
-> > >  1 file changed, 89 insertions(+), 7 deletions(-)
-> > > 
-> > > diff --git a/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml b/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml
-> > > index bb519bc4a163..10660b8ce071 100644
-> > > --- a/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml
-> > > +++ b/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml
-> > > @@ -16,16 +16,23 @@ description:
-> > >    The RISC-V trace components have implementation specific directed acyclic
-> > >    graph style interdependency where output of one component serves as input
-> > >    to another component and certain components (such as funnel) can take inputs
-> > > -  from multiple components. The type and version of a RISC-V trace component
-> > > -  can be discovered from it's IMPL memory mapped register hence component
-> > > -  specific compatible strings are not needed.
-> > > +  from multiple components. While the type and version of a RISC-V trace component
-> > > +  can be discovered from it's IMPL memory mapped register, specific compatible strings
-> > > +  are used for pre-ratified trace components.
-> 
-> I don't love this rewording, it now reads like specific compatibles are
-> not needed at all for spec compliant devices. The old wording mentions
-> that component specific compatibles are not required, but device
-> specific ones still are, hence the qemu compatible rather than
-> "riscv,trace-component" in isolation. The new wording sounds like
-> specific compatibles of any kind are required only for pre-ratified
-> components. I think the SiFive stuff should come as an additional
-> sentence here, rather than rewording of anything related to the ratified
-> stuff.
+Overview
+========
 
-Hi Conor,
+This RFC v5 series introduces Minimal DWARF Call Frame Information (CFI)
+user-space stack unwinding (UNWIND_USER_TYPE_CFI) in the Linux kernel for
+deferred user callchains (unwind_user / PERF_RECORD_CALLCHAIN_DEFERRED)
+across x86 (64-bit and 32-bit IA-32 compat), ARM64 (AArch64 and AArch32
+compat), RISC-V (RV64 and RV32 compat), and s390 (64-bit s390x).
 
-Thanks for the review! I understand what you mean.
-I will fix the wording in the next revision.
+It enables reliable user-space stack unwinding across unmodified binaries
+and shared libraries compiled with or without frame pointers
+(-fomit-frame-pointer), using existing PT_GNU_EH_FRAME (.eh_frame_hdr /
+.eh_frame) tables without introducing duplicate .sframe sections or
+requiring new compiler, assembler, or dynamic-loader support. On s390,
+where neither frame-pointer nor back-chain user unwinding is reliable or
+widely shipped by distributions, Minimal DWARF CFI is the only reliable
+way to unwind user space from the kernel.
 
-Best regards,
-Leo
+v4 [3] integrated Jens Remus's s390 RFC v1 series [1] directly with our
+RFC v3 series [2] (keeping Jens's commits cleanly attributed and placing
+our follow-up s390 lazy FPU save and PLT stub support in separate patches),
+added an architecture-overridable PLT stub recovery hook
+(unwind_user_cfi_plt_frame()) requested on v3 for linkers such as ld.lld
+that omit .eh_frame FDEs for .plt/.plt.got/.plt.sec stubs, and fixed
+load_bias calculation for ld.lld / 64 KiB MAXPAGESIZE ELFs where RO and RX
+PT_LOAD segments share vm_pgoff == 0. v5 addresses the review of v4.
 
-> Cheers,
-> Conor.
-> 
-> > >  
-> > >  properties:
-> > >    compatible:
-> > > -    items:
-> > > -      - enum:
-> > > -          - qemu,trace-component
-> > > -      - const: riscv,trace-component
-> > > +    oneOf:
-> > > +      - items:
-> > > +          - enum:
-> > > +              - qemu,trace-component
-> > > +          - const: riscv,trace-component
-> > > +      - items:
-> > > +          - const: sifive,trace-encoder0
-> > > +        description: SiFive Pre-ratified Encoder Trace Component
-> > > +      - items:
-> > > +          - const: sifive,trace-funnel0
-> > > +        description: SiFive Pre-ratified Funnel Trace Component
+The companion standalone host verifier (tools/unwind/verify_unwind,
+extended with cross-endian decoding and SystemZ/s390x support by Jens
+Remus) is posted separately as [RFC PATCH v3 00/11].
 
 
+Changes since RFC v4
+====================
+
+Addresses the sashiko-bot review of v4 [4] and Jens Remus's review.
+Patch numbers below are v5 numbers (a new Patch 9 shifts later v4 patches
+up by one).
+
+1. unwind: Add Minimal DWARF CFI bytecode interpreter (Patch 1):
+   - dwarf_cfi_unwind_user_table() now evaluates an FDE starting exactly
+     at the return address first and accepts it only if its CIE carries
+     the 'S' signal-frame augmentation, falling back to the FDE covering
+     the return address minus one. Previously a function contiguous with
+     a signal trampoline lacking a leading NOP (or a preceding FDE that
+     failed validation) could shadow the trampoline.
+   - For 4-byte targets, cfi_read_encoded_ptr() rejects encoded values
+     outside the 32-bit range (including high DW_EH_PE_udata8 values above
+     U32_MAX) with -EOVERFLOW instead of truncating them, and the
+     .eh_frame_hdr fde_count must use an absolute encoding.
+   - Added bounded support for an optional trailing DW_OP_plus_uconst
+     post-dereference addend (cfa_deref_off) on indirect CFA expressions
+     (*(SP/FP + cfa_off) + cfa_deref_off), as emitted by OpenSSL/BoringSSL
+     x86-64 perlasm stack-realigned crypto routines. On Debian's
+     libcrypto.so.3 this raises Minimal DWARF FDE coverage from
+     13,327/13,364 (99.72%) to 13,360/13,364 (99.97%) with 0 LLVM vs.
+     kernel mismatches across 157,026 transition PCs.
+   - Explicitly documented the Minimal DWARF CFI expression security
+     boundary in the header, interpreter comments, and commit log: a fixed,
+     non-looping affine grammar with no DWARF expression stack and at most
+     one memory dereference (*(FP|SP + off1) [+ off2] for CFA, FP|SP + off1
+     for register save locations).
+   - The interpreter loop is emitted once per stream mode (noinstr kernel
+     memory and faultable user memory) instead of being force-inlined into
+     both the CIE and FDE callers, roughly halving its code size.
+   - cfi_skip_bytes() no longer copies skipped bytes from user memory; it
+     moves the stream window past them.
+   - Added KUnit tests (Patch 2) covering DW_OP_plus_uconst addends,
+     remember/restore_state preservation, reset on DW_CFA_def_cfa,
+     malformed/overflow rejections, and DW_EH_PE_udata8 overflow on ws==4.
+
+2. unwind_user: Support Minimal DWARF CFI user-space unwinding (Patch 3):
+   - Propagated and applied cfa_deref_off in unwind_user_next_cfi() and
+     unwind_user_next_common() (via add_user_off()) for indirect CFA rules.
+   - lookup_vma_elf_base() skips anonymous PROT_NONE reservation gaps
+     between the ELF header mapping and the executable VMA (as left by
+     Android's Bionic on 64 KiB MAXPAGESIZE binaries).
+   - The per-task VMA -> .eh_frame_hdr cache uses second-chance (clock)
+     replacement, so frequently hit mappings (main binary, libc, [vdso])
+     survive tasks unwinding through more than 16 executable VMAs.
+   - Documented why the cache is validated against mm->mm_lock_seq as a
+     whole (no extra mm_struct state, no stale same-address remaps) and
+     the cost of that choice.
+   - add_user_off() / get_user_word() handle 4-byte tasks whenever
+     CONFIG_64BIT instead of only with CONFIG_COMPAT: an x86-64 task can
+     switch to the 32-bit user code segment with CONFIG_COMPAT=n.
+   - When a return address starts a page, return address - 1 can lie in a
+     different VMA whose table cannot contain the signal trampoline, so
+     unwind_user_next_cfi() first tries a signal-frame FDE at the return
+     address in its own VMA.
+
+3. x86: unwind_user (Patch 6):
+   - Implemented ARCH_UNWIND_USER_REGS (retaining a pointer to pt_regs
+     without copying all GPRs into unwind_user_state),
+     unwind_user_init_regs() (masking sp/fp to u32 when ws == 4), and
+     unwind_user_get_reg() for x86-64 (DWARF regs 0..15) and IA-32 compat
+     (DWARF regs 0..7, handling swapped ecx/edx numbering) so scratch-
+     register CFA definitions and DW_CFA_register rules (such as OpenSSL/
+     BoringSSL perlasm leaf prologues/epilogues and DRAP setup) resolve on
+     the topmost frame.
+   - unwind_user_cfi_plt_frame() recognizes the 0xf2 (BND) prefixed jumps
+     GNU ld emits in x86-64 IBT .plt0/.plt/.plt.sec/.plt.got and
+     -z bndplt PLTs.
+   - The 8-byte .plt.got matcher validates both padding bytes, so the
+     start of an arbitrary instruction (e.g. a 0x66 prefix) after an
+     aligned indirect jump is no longer mistaken for padding.
+   - Removed the trailing blank line at the end of stacktrace.c (Jens).
+
+4. scripts/sbom: Treat objcopy -g and --strip-debug as flags (new Patch 9):
+   - Patch 10 switches the s390 vDSO strip rule from objcopy -S to -g,
+     which the SBOM savedcmd parser mis-tokenized (taking vdso.so.dbg as
+     the value of -g and dropping the vDSO sources from the SBOM). The
+     same already affects arch/arc's libgcc.a --strip-debug rule.
+
+5. s390: unwind_user (Patch 12):
+   - Hardened unwind_user_get_reg() GPR indexing with
+     array_index_nospec(regnum, ARRAY_SIZE(state->gprs)) against Spectre v1
+     speculative out-of-bounds reads on untrusted u8 DWARF register numbers
+     from user .eh_frame bytecode (FPR indices are already bitmask-bounded
+     to 0..15).
+
+6. selftests/perf_events (Patches 13 and 15):
+   - Added a self-contained x86-64 and i386 third subtest (no libcrypto
+     dependency) exercising leaf assembly routines modeled on OpenSSL/
+     BoringSSL perlasm: dynamically realigned stack frames using
+     DW_CFA_def_cfa_expression with trailing DW_OP_plus_uconst
+     (*(SP + 24) + ws) and scratch-register CFA frames
+     (DW_CFA_def_cfa_register %r9 / %edx) resolved via
+     unwind_user_get_reg().
+   - The top-level asm() PLT and leaf test symbols are now global, hidden,
+     typed functions and plt_test_got is marked used / externally_visible,
+     so the test links with gcc and clang -flto.
+   - The RISC-V stub disables linker relaxation so auipc + ld + jalr is
+     not rewritten into a gp-relative load in non-PIE / static builds.
+   - Setup failures are no longer misreported: failing perf ioctls fail
+     the test, PLT setup errors are reported as errors rather than skips,
+     a missing JIT stub is noted, and kselftest.h is included without a
+     relative path.
+
+Not changed: sashiko-bot also suggested matching the s390 vDSO sigreturn
+symbols before reading the instruction at the IP in
+unwind_user_sigreturn() (Patch 11). Detecting "svc __NR_(rt_)sigreturn"
+deliberately also covers SA_RESTORER trampolines outside the vDSO, so this
+is left for discussion with Jens.
+
+
+Changes since RFC v3 (v4 patch numbering)
+=========================================
+
+1. Integrated Jens Remus's generic unwind_user extensions and s390 port:
+   - Folded Jens's unwind_user_next_common() cleanups (drop old_sp,
+     rename new_sp to sp, check state->ra_valid inside RA's REG_SAME
+     case, allow unchanged SP whenever state->ra_valid is set without
+     unsigned underflow) into Patch 3.
+   - Added Jens's generic register-rule support (UNWIND_USER_REG_REGISTER,
+     ARCH_UNWIND_USER_REGS, unwind_user_init_regs(), unwind_user_get_reg())
+     and arbitrary CFA base register support (UNWIND_USER_CFA_REGISTER,
+     checked with add_user_off()) in Patches 4-5, guarding
+     unwind_user_init_regs() with CONFIG_UNWIND_USER so architectures
+     without user_stack_pointer() (such as m68k) continue to build, and
+     degrading unresolvable FP register rules to fp = 0 so walks on
+     architectures without unwind_user_get_reg() are not truncated.
+   - Added Jens's s390 vDSO symbol retention (Patch 9), s390 unwind_user
+     support (Patch 10, hardened with explicit SP overflow checking before
+     sigframe offset arithmetic since s390's
+     CONFIG_ALTERNATE_USER_ADDRESS_SPACE makes access_ok() a no-op,
+     state->done termination on corrupted sigframes to avoid falling
+     through to the empty vDSO sigreturn FDE, and dropping the
+     on_sig_stack() monotonic SP check so SS_AUTODISARM altstacks unwind),
+     and s390 selftest enablement (Patch 13).
+   - Added separate follow-up patches on top of Jens's s390 port to save
+     user FPU registers lazily via fprs_valid and add s390x PLT stub
+     recovery (Patch 11), plus enabling the FDE-less PLT stub selftest on
+     s390x (Patch 14).
+   - Guarded cfi_get_u16/u32/u64 with #ifndef in kernel/unwind/dwarf_cfi.c
+     and routed .eh_frame_hdr table s32 offsets through cfi_get_u32() so
+     cross-endian host verification works transparently (zero overhead in
+     kernel builds).
+
+2. Added unwind_user_cfi_plt_frame() hook for FDE-less PLT stubs (ld.lld):
+   - Per Jens's feedback on v3, when .eh_frame_hdr lookup returns -ENOENT
+     inside a mapped ELF VMA at a topmost or signal-interrupted frame,
+     user_cfi.c invokes unwind_user_cfi_plt_frame().
+   - Implemented canonical PLT stub matchers across all four architectures:
+     x86 (64-bit & IA-32 .plt0, lazy .plt, CET/IBT .plt/.plt.sec,
+     .plt.got),
+     arm64 (AArch64 .plt0/.plt including BTI/PAC-PLT, AArch32 ARM PLT),
+     riscv (RV64 & RV32 .plt/.plt0), and s390 (s390x .plt/.plt0).
+   - Fixed ELF load_bias calculation in kernel/unwind/user_cfi.c for
+     ld.lld and 64 KiB MAXPAGESIZE ELFs where both the RO and RX PT_LOAD
+     segments map with vm_pgoff == 0 by matching the executable (PF_X)
+     PT_LOAD with non-zero p_filesz covering vma_off.
+   - Extended tools/testing/selftests/perf_events/unwind_user_cfi.c with a
+     deterministic second subtest (signal-interrupted FDE-less PLT stub
+     with CET-IBT/BTI landing pads, unwinding signal handler -> sigreturn
+     -> PLT stub -> FP-clobbered caller -> main).
+
+3. Code simplification and hardening:
+   - Replaced duplicated parse_user_elf64_eh_hdr() /
+     parse_user_elf32_eh_hdr()
+     with DEFINE_PARSE_USER_ELF_EH_HDR(bits), factored shared register
+     memory reads in user.c, and moved dwarf_cfi_unwind_user_eh_frame_hdr()
+     inline into include/linux/unwind_dwarf_cfi.h.
+   - Added kmsan_unpoison_memory() to dwarf_cfi_parse_user_eh_frame_hdr(),
+     validated arm64/riscv/s390 sigframe pointers before offset arithmetic,
+     and guarded all four arch unwind_user_cfi_plt_frame() definitions with
+     #if defined(CONFIG_UNWIND_USER) &&
+         defined(CONFIG_HAVE_UNWIND_USER_CFI)
+     so CONFIG_UNWIND_USER=n builds cleanly on every architecture.
+
+
+Verification & Testing (v5, Linux 7.4-rc7)
+==========================================
+
+1. Real-hardware Fedora 45 s390x profiling (Jens Remus [1], on v1):
+   - System-wide `perf record -F 99 -a --call-graph fp,defer` while
+     building Binutils with GCC and Clang: 99.4% of user/mixed callchains
+     complete (31,279 / 31,456), 0% missing FDE; of the 111 incomplete
+     callchains, 38 were in ld.lld FDE-less PLT stubs (now handled by
+     s390's unwind_user_cfi_plt_frame() in Patch 12).
+
+2. Live QEMU kernel boots running unwind_user_cfi:
+   - x86-64 (vng): 3/3 PASSED for GCC, GCC -flto, Clang -flto + ld.lld,
+     -m32 (IA-32 compat), and two variants whose PLT stub uses the BND
+     prefix (IBT .plt.sec "endbr64; bnd jmp *got" and 8-byte .plt.got
+     "bnd jmp *got; nop"), including both the DW_OP_plus_uconst indirect
+     CFA and scratch-register (%r9 / %edx) leaf subtests. Both BND
+     variants fail subtest 2 on a kernel with the v4 x86 PLT matcher.
+   - ARM64 (qemu-system-aarch64 -cpu max, PAC/BTI): static GCC and
+     GCC -flto builds 2/2 PASSED (1 skip for x86-only leaf subtest).
+   - RISC-V 64 (qemu-system-riscv64): static GCC and GCC -flto builds
+     2/2 PASSED (1 skip for x86-only leaf subtest).
+   - s390x (qemu-system-s390x, big-endian): standalone nolibc live test
+     5/5 PASSED (SP/r11-clobber/VLA/64B-align/shrink-wrap chain,
+     signal-interrupted FDE-less PLT stub, topmost and signal-interrupted
+     leaf DW_CFA_register RA in FPRs, CFA = %r6 + 160).
+
+3. KUnit *dwarf_cfi* 9/9 PASSED (ARCH=um); scripts/sbom unit tests 75/75.
+
+4. Builds and static checks:
+   - x86-64 (GCC), arm64, riscv and s390 (LLVM=1) build with no warnings;
+     CONFIG_UNWIND_USER=n (i386) builds arch/x86/kernel/stacktrace.o clean.
+   - checkpatch: no new warnings in kernel code; scripts/kernel-doc
+     -none -Werror clean on all touched files.
+   - verify_unwind (Series 2, rebuilt against the v5 interpreter) clean
+     on x86-64 libcrypto.so.3 (13,360/13,364 FDEs, 99.97%, 0 Oracle 1
+     mismatches across 157,026 PCs), x86-64 glibc, the x86-64/arm64/
+     riscv64 test binaries (26/26 x86-64 selftest functions 100%
+     instruction-clean under --strict), and the s390x vDSO.
+
+
+References
+==========
+
+[1] [RFC PATCH v1 00/10] s390: unwind_user: Minimal DWARF CFI user-space
+    unwinding,
+    https://lore.kernel.org/all/20261210165420.4052566-12-jremus@linux.ibm.com/
+[2] [RFC PATCH v3 0/8] unwind_user: Minimal DWARF CFI user-space unwinding,
+    https://lore.kernel.org/all/20261207212625.1532012-1-irogers@google.com/
+[3] [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI user-space
+    unwinding,
+    https://lore.kernel.org/all/20261214233628.2800829-1-irogers@google.com/
+[4] sashiko-bot review of v4,
+    https://lore.kernel.org/all/sashiko-outbox-269655@kernel.org/
+
+Ian Rogers (11):
+  unwind: Add Minimal DWARF CFI bytecode interpreter
+  unwind: Add KUnit tests for Minimal DWARF CFI interpreter
+  unwind_user: Support Minimal DWARF CFI user-space unwinding
+  x86: unwind_user: Support Minimal DWARF CFI user unwinding
+  arm64: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+  riscv: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+  scripts/sbom: Treat objcopy -g and --strip-debug as flags
+  s390: unwind_user: Add lazy FPU save, Spectre v1 guard, and PLT
+    fallback
+  selftests/perf_events: Add Minimal DWARF CFI deferred user unwind test
+  selftests/perf_events: Enable FDE-less PLT stub test on s390
+  MAINTAINERS: Add Minimal DWARF CFI stack unwinding entry
+
+Jens Remus (5):
+  unwind_user: Support register rule for SP, FP and RA
+  unwind_user: Support CFA based on any register
+  s390/vdso: Keep function symbols in vDSO
+  s390: unwind_user: Support Minimal DWARF CFI user unwinding
+  selftests/perf_events: Support s390 in unwind_user_cfi test
+
+ MAINTAINERS                                   |   12 +
+ arch/Kconfig                                  |   20 +
+ arch/arm64/Kconfig                            |    2 +
+ arch/arm64/include/asm/unwind_user.h          |  155 ++
+ arch/arm64/kernel/signal.c                    |   62 +
+ arch/arm64/kernel/stacktrace.c                |  193 ++
+ arch/arm64/kernel/vdso.c                      |    2 +-
+ arch/riscv/Kconfig                            |    2 +
+ arch/riscv/include/asm/signal32.h             |    9 +
+ arch/riscv/include/asm/unwind_user.h          |   92 +
+ arch/riscv/kernel/compat_signal.c             |   59 +
+ arch/riscv/kernel/signal.c                    |   71 +
+ arch/riscv/kernel/stacktrace.c                |   88 +
+ arch/riscv/kernel/vdso.c                      |    2 +-
+ arch/s390/Kconfig                             |    1 +
+ arch/s390/include/asm/unwind_user.h           |  149 ++
+ arch/s390/include/asm/unwind_user_types.h     |   32 +
+ arch/s390/kernel/signal.c                     |   89 +
+ arch/s390/kernel/stacktrace.c                 |   98 +
+ arch/s390/kernel/vdso/Makefile                |    2 +-
+ arch/x86/Kconfig                              |    1 +
+ arch/x86/include/asm/unwind_user.h            |   86 +-
+ arch/x86/include/asm/unwind_user_types.h      |   19 +
+ arch/x86/kernel/stacktrace.c                  |  305 +++
+ include/asm-generic/Kbuild                    |    1 +
+ include/asm-generic/unwind_user_types.h       |    5 +
+ include/linux/unwind_deferred_types.h         |    4 +
+ include/linux/unwind_dwarf_cfi.h              |  231 ++
+ include/linux/unwind_user.h                   |  183 ++
+ include/linux/unwind_user_types.h             |  204 +-
+ kernel/unwind/Makefile                        |   14 +-
+ kernel/unwind/dwarf_cfi.c                     | 2323 +++++++++++++++++
+ kernel/unwind/dwarf_cfi_kunit.c               | 1016 +++++++
+ kernel/unwind/user.c                          |  323 ++-
+ kernel/unwind/user_cfi.c                      |  647 +++++
+ .../command_parser_registry.py                |    5 +-
+ .../tests/cmd_graph/test_savedcmd_parser.py   |   10 +
+ .../testing/selftests/perf_events/.gitignore  |    1 +
+ tools/testing/selftests/perf_events/Makefile  |    4 +-
+ .../selftests/perf_events/unwind_user_cfi.c   | 1045 ++++++++
+ 40 files changed, 7516 insertions(+), 51 deletions(-)
+ create mode 100644 arch/arm64/include/asm/unwind_user.h
+ create mode 100644 arch/riscv/include/asm/unwind_user.h
+ create mode 100644 arch/s390/include/asm/unwind_user.h
+ create mode 100644 arch/s390/include/asm/unwind_user_types.h
+ create mode 100644 arch/x86/include/asm/unwind_user_types.h
+ create mode 100644 include/asm-generic/unwind_user_types.h
+ create mode 100644 include/linux/unwind_dwarf_cfi.h
+ create mode 100644 kernel/unwind/dwarf_cfi.c
+ create mode 100644 kernel/unwind/dwarf_cfi_kunit.c
+ create mode 100644 kernel/unwind/user_cfi.c
+ create mode 100644 tools/testing/selftests/perf_events/unwind_user_cfi.c
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
 _______________________________________________
 linux-riscv mailing list
