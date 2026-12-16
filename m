@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF65606A332
-	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 17:00:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6243B606A324
+	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 17:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eBeAUhOo;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EqVJZ6+J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mJYVLXt4;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ij3d1Mv0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,41 +14,41 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vTPY5EMpvNAklrLthZKcPICCE6sNPagnnNS1Bp8zyI4=; b=eBeAUhOoP0EJrKUmIM7tJd4XGT
-	lFc6zSrxlqWSnlH+GRdmKHaFY7b85yRnA5uZ6jqYb+rMJ8ZP7r/8ZJe83Q/330HQ9PuEIBPF1x9H/
-	r64bVzzswZn4vn0ogyYMvvOPnzZspGugDk75NtPYaPUoQ++tdYUzvMuQRE7UI8QsmJBci05JZGoua
-	5xr/JxFNHbelC3v49uNJF7m3xkQnZ74TMRvjGrzL8iYoX5mrVV8kHdIc0EWlN7oU1JIaMtNlc52tu
-	5eceXGN1mmDJoC6Pj/jB4vToxi8UPODb+NIV1JwUSoWzwxqaytfNokM4cdCydzcsU0FenQtvn4+qe
-	kh6wyQ6Q==;
+	bh=fnJSUj3g2vsuDL0RYKQWbiSLhQigpab3+L8ci5cjIQI=; b=mJYVLXt4h2c8e7OCFSkF5Yxlnv
+	n8VXal5HCXxEJVYvJl/MjTPK5RpZrFdG8ru/ydLO/aw4a51ZE+BOcHD9+zzu5+5fKCT40pe8LLNII
+	UoJeJMKdsMwke/L9wjSGexjbKXrONiP1M9KhVW5AmXUV6cC5imv6ReI9/n2jRwyWt3j3fhmq8E2sd
+	jiWkpxS2slC72HRSDyZDznNq7s3BFZ92yePXx52tQPdz5ImrZYbi0LJDdRaBnIitdUaxb7OtMb92j
+	+qscmDeO0/3YR2q0vdwnEEM/0eY9u2T+Skrf2qJgYWkFk67u+ABF3zFU5u2lFCbk+IMqgK2u9/I6/
+	rCEIAiZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsM5-0000000EWKi-2nkE;
-	Wed, 16 Dec 2026 16:59:53 +0000
-Received: from out-242.mta0.migadu.com ([2001:41d0:1004:224b::f2] helo=mta0.migadu.com)
+	id 1xdsMC-0000000EWQP-3CXw;
+	Wed, 16 Dec 2026 17:00:00 +0000
+Received: from out-253.mta0.migadu.com ([2001:41d0:1004:224b::fd] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsM2-0000000EWIA-46IH
+	id 1xdsM9-0000000EWME-3tKm
 	for linux-riscv@lists.infradead.org;
-	Wed, 16 Dec 2026 16:59:52 +0000
+	Wed, 16 Dec 2026 16:59:59 +0000
 X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=mh4iP8nlEkBVXTJj0O7qyxdM/XwySiu3Gcsq4ydGnvI=;
+DKIM-Signature: a=rsa-sha256; bh=NQAWa97EbyHfN6k3JKcAGd5wmJOc6Rb05gyA+8G46tU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797440388; v=1; x=1798045188;
- b=EqVJZ6+JIhGvGv5akJj0q0hxZqhPuKw8QCt7Z4Cfs7lY8BFwPjpozOdHAmefUfj5+8YaAtK5
- ZYIt6q2kj0KDLTyA6swKgAeA4co8MAkvnGvGkHgIO7DAD8rdSQtufwwwL9NQWCebzF22kJ4ksGN
- 4QW23oT+QyCzn5+lRtU4B5x0=
+ t=1797440395; v=1; x=1798045195;
+ b=ij3d1Mv0k6birWIstTquc78dlbk3IXob0zg4qKvYLSifbswgjWZPgCVAP07ESVFwfuc0qlte
+ NPMb+ZqJ171dAguqa5TVDzLO5F/WE+nRfhKkDnGqxDA+w2M6ZJADGowcVxXmFX8s3SNr1wS/wfU
+ LaC+OpBSaGhD9y9zRRpzfP1Q=
 X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id b2033c9abaf9c963;
-	Wed, 16 Dec 2026 16:59:48 +0000
-X-Mizu-Trace-ID: b2033c9abaf9c963
+Received: by smtp.migadu.com with ESMTPS id afe4552b5e296dc1;
+	Wed, 16 Dec 2026 16:59:55 +0000
+X-Mizu-Trace-ID: afe4552b5e296dc1
 X-Migadu-Flow: FLOW_OUT
 From: Ze Huang <huang.ze@linux.dev>
-Date: Thu, 17 Dec 2026 00:58:43 +0800
-Subject: [PATCH v2 1/4] dt-bindings: gpio: dw-apb: Add Canaan K230
- compatible
+Date: Thu, 17 Dec 2026 00:58:44 +0800
+Subject: [PATCH v2 2/4] pinctrl: k230: Select GPIO mode when a line is
+ requested
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261217-zehuang-k230-b4-gpio-v2-1-e12d4ad43fe9@linux.dev>
+Message-Id: <20261217-zehuang-k230-b4-gpio-v2-2-e12d4ad43fe9@linux.dev>
 References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
 In-Reply-To: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
 To: Linus Walleij <linusw@kernel.org>, 
@@ -62,17 +62,16 @@ Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-riscv@lists.infradead.org, devicetree@vger.kernel.org, 
  Ze Huang <huang.ze@linux.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440336; l=951;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440336; l=2645;
  i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
- bh=mh4iP8nlEkBVXTJj0O7qyxdM/XwySiu3Gcsq4ydGnvI=;
- b=ttO72bVh8i1cn291gtjcp80vutyrXSoUfbxlClKkQSRlB7eFoQfIXcaEUqw5gDLiJSbjnGgcu
- HdEpWV76FbdAsP1JGpgNZFjeb5c2bwbRV93X43cWW5LRXCYS7Uw9Xwy
+ bh=NQAWa97EbyHfN6k3JKcAGd5wmJOc6Rb05gyA+8G46tU=;
+ b=1xFJrQ8AHzAdKKVCIfbhTIGEMR9ns45uYIJSwFlAJQkCTHn+xZwXWlnfw4h8w1DDcRLrXxWhg
+ B0kA5EkQe9GBrdhkK2B0wKlC5zmHvouUG+dkQddQ9pAY4aIm1LyA2gU
 X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
  pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_085951_239320_97CC562D 
-X-CRM114-Status: UNSURE (   6.41  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261216_085958_191904_612B9A3E 
+X-CRM114-Status: GOOD (  12.28  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,32 +92,92 @@ X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Identify the DesignWare APB GPIO integration on the Canaan K230.
-Keep snps,dw-apb-gpio as the fallback for the existing driver.
+Select mux 0 and enable both pad buffers when gpiolib requests a line.
+The DW APB GPIO controller controls the line direction.
+
+Treat a nonempty function as GPIO when all its pins use mux 0, so strict
+controllers accept GPIO-only DT states. Return -ENOTSUPP for unsupported
+GPIO persistence.
 
 Signed-off-by: Ze Huang <huang.ze@linux.dev>
 ---
- Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/pinctrl/pinctrl-k230.c | 44 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml b/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-index 55069533f6d9..a93d1b9ae1a6 100644
---- a/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-+++ b/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-@@ -20,7 +20,12 @@ properties:
-     pattern: "^gpio@[0-9a-f]+$"
+diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k230.c
+index 668bb3c4dfbd..48e9fab6a8d7 100644
+--- a/drivers/pinctrl/pinctrl-k230.c
++++ b/drivers/pinctrl/pinctrl-k230.c
+@@ -20,6 +20,7 @@
+ #include "pinconf.h"
  
-   compatible:
--    const: snps,dw-apb-gpio
-+    oneOf:
-+      - const: snps,dw-apb-gpio
-+      - items:
-+          - enum:
-+              - canaan,k230-gpio
-+          - const: snps,dw-apb-gpio
+ #define K230_NPINS 64
++#define K230_MUX_GPIO 0
  
-   "#address-cells":
-     const: 1
+ #define K230_SHIFT_ST		(0)
+ #define K230_SHIFT_DS		(1)
+@@ -356,6 +357,8 @@ static int k230_pinconf_set_param(struct pinctrl_dev *pctldev, unsigned int pin,
+ 		else
+ 			val &= ~K230_PC_SL;
+ 		break;
++	case PIN_CONFIG_PERSIST_STATE:
++		return -ENOTSUPP;
+ 	default:
+ 		return -EINVAL;
+ 	}
+@@ -458,11 +461,52 @@ static int k230_set_mux(struct pinctrl_dev *pctldev, unsigned int selector,
+ 	return 0;
+ }
+ 
++static bool k230_function_is_gpio(struct pinctrl_dev *pctldev,
++				  unsigned int selector)
++{
++	struct k230_pinctrl *info = pinctrl_dev_get_drvdata(pctldev);
++	const struct k230_pmx_func *func = &info->functions[selector];
++	bool has_pins = false;
++	unsigned int i, j;
++
++	for (i = 0; i < func->ngroups; i++) {
++		const struct k230_pin_group *grp = &info->groups[func->group_idx[i]];
++
++		for (j = 0; j < grp->num_pins; j++) {
++			if (grp->data[j].func != K230_MUX_GPIO)
++				return false;
++			has_pins = true;
++		}
++	}
++
++	return has_pins;
++}
++
++static int k230_gpio_request_enable(struct pinctrl_dev *pctldev,
++				    struct pinctrl_gpio_range *range,
++				    unsigned int pin)
++{
++	struct k230_pinctrl *info = pinctrl_dev_get_drvdata(pctldev);
++	int ret;
++
++	/* Select GPIO and let the GPIO controller drive direction. */
++	ret = regmap_update_bits(info->regmap_base, pin * 4,
++				 K230_PC_SEL | K230_PC_IE | K230_PC_OE,
++				 (K230_MUX_GPIO << K230_SHIFT_SEL) |
++				 K230_PC_IE | K230_PC_OE);
++	if (!ret)
++		k230_pins[pin].drv_data = NULL;
++
++	return ret;
++}
++
+ static const struct pinmux_ops k230_pmxops = {
+ 	.get_functions_count	= k230_get_functions_count,
+ 	.get_function_name	= k230_get_fname,
+ 	.get_function_groups	= k230_get_groups,
++	.function_is_gpio	= k230_function_is_gpio,
+ 	.set_mux		= k230_set_mux,
++	.gpio_request_enable	= k230_gpio_request_enable,
+ 	.strict			= true,
+ };
+ 
 
 -- 
 2.56.1
