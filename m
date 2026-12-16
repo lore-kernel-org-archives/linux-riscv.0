@@ -2,140 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E499A606A31D
-	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 14:23:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68464606A322
+	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 15:09:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nWOISK6P;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=cWpoAg1p
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qt+waLhe;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=fIb2kAFg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-ID:Subject:
+	References:In-Reply-To:CC:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w6D/qIkYVUznevM1K/QOb8dlVRyYdR7Qm467P4EwO8E=; b=nWOISK6P16t1FzB455BuWgYELU
-	7eJwoxwoJo0H+vVgTh7sHL3xQmVYv4yMGOEIwlJLH0x1sHxhvgbrZ/44BOn8zXj9LLXs+CGXNfUHd
-	DtGqsC/ea/nmcgOgDDVciFF09JDlHqfNjJdXexfOTD+PPS3XukQh79I8W52ZTxk4MJg0ZCEZmGfD0
-	9ILa4G1aSaLNJLYvpfDlApL5yfXaehD8yhcI0rUGjGjkN2ZzfGfgPr36sWesa4Rtp+bjtYF1msFFd
-	e7EEL2KIMfyZ2qYk9iiEv3rFCtbvYR2xJJZtQv3DWsdgrSlR78M39WBN6+2hMhx1XH739ZAi1Ein8
-	0rXL+hoA==;
+	bh=cjWjaFjoKRshXLO/nBglfyoqQSlusPM3RrP16JpH80U=; b=Qt+waLhe2L8022RqqF6OzaeF4Z
+	aHqPsxIot9eARzGPPIxo4+dTgNeypU/mQ9E25DoTCbqjof8pcilDZlDPoAdBCOb54Z4jyfjMWQIAS
+	KYlGW6YAZXmghkNiemDUk72CMk8j5d7p0yJIIxlapTdH3CxR0bziVI1C2x15LlWArmTwdc7ApCwNa
+	eHS2iZuXwWL7TjQlBJPNOZEYSCPmQy8jhGtxno6HBmIs5VhFwdwFLQjH62qTQSsyW8fcuc1TC9Djq
+	7ppqq5xdEYKh32z+PwYaXdFpDcOs2AjreAXX5e2cdcEYfFoJ1OWbtF3mXqRmF10yky2JWgZLf7B81
+	jgx1mXaQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpu3-0000000E1JE-0xmz;
-	Wed, 16 Dec 2026 14:22:47 +0000
-Received: from mail-koreacentralazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c40f::6] helo=SEYPR02CU001.outbound.protection.outlook.com)
+	id 1xdqcd-0000000E8qa-2OFE;
+	Wed, 16 Dec 2026 15:08:51 +0000
+Received: from mx08-00376f01.pphosted.com ([91.207.212.86])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdptz-0000000E1Ht-262d
+	id 1xdqcZ-0000000E8pj-1kIR
 	for linux-riscv@lists.infradead.org;
-	Wed, 16 Dec 2026 14:22:45 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qG94L50KL3fllTvFcsv1GTa0q5EAFZh2erZwBmA1Dg0zp8LWL9YpHutfQI7JQ9qqjRVGChI7M65SbubhTjmzgnjO2cd0jPzjidnyrB/NtuoP9rseW9fgkOBPU+SwZJ26aIrbRyoLRwxnkFgveg8+6hBmjdtPuoSIGYx/wd1EIOtUIX3TWEMWgzGQy371MtdjwTNSYg0U7u2tUdFgafxjqF+8Zy0ZEQ48XyMwfoo0XMM+2oLR4g+EcAp9M/FbgHyFoMRMheO3nN6tue5/M4BKmeM/YQ2FqRZQ3WZ4zaqKLtvYUGC8zy6q6zY8LzXAbkbOyfRwLRHKJQEUVPZ5t9DTYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=D71TuSBGSfZIAXL2xDpahhWHc+ecCg9r9uDtL/8YbMQ=;
- b=a8t5vFPrNVAaq3+i1q5h0WU4dgswsSMXCIi1C3tMaWLdRG8Z4G1eFi/FBfRv85HFE+Ao29nAfCpJq0zE3vG5gJJUkn2Lzsb0mDp8rX+MM1I2ZIz8KsdV1TS5biwHPqu93WkROLlqR5o1pl45g9NW8smK609ACG1q/FFW3/B/xYtvWJsvsG6Iweyf1O4ZSeFFB+e908vQpkz+tqh1AMqExbNQl5dvl7xxbzZles9o3h9NPkfZwdQQ+oOddmqsN130WVXeZC98NzPjn/CB9W5XqTDXljm++XVv9d86Kzcn0OpIdtAI1VPO2Hl9zfAFo6LYsSHlQHqYKcsBFWlcOMUw5Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=D71TuSBGSfZIAXL2xDpahhWHc+ecCg9r9uDtL/8YbMQ=;
- b=cWpoAg1pSWVNMN9nucR/xxg1apjy9m0UukHZ1KHob0LqqxhjKjUynq1CUjQfmIEQpOYC/SuTpFVPsRlvKAnLZ4KT2OlAOXiyfc/NVPigGTG2QANo0kr8CvRreJDj3MJ+1LKmUxAMER8yj8zVZ8QSwjNZQnn63MWx17f1Hj2y+ZE0ikiMdCvrn/jADP/NzOUoJSZ4UB0nv3U0yj0u7kbCy5iE8NGAF74kKCtxT8tqA9hEAAknCaB8YXppcGQo5urMFTT2uqccagY1RQN7Jkm18A2fJKoDOlmEmtYllIDH98sjJc2Vr9bMfAYfKHxxcmJIphcUyKtJSVWNSQ7Qk1EiXA==
-Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
- by JH0PR03MB7807.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 14:22:31 +0000
-Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
- ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
- ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
- 14:22:31 +0000
-Message-ID: <3171e457-051e-4d7c-821f-54224ca33a10@amlogic.com>
-Date: Wed, 16 Dec 2026 22:22:28 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] cpufreq: dt: Support initial OPP synchronization
-To: Shuwei Wu <shuwei.wu@mailbox.org>, Viresh Kumar <vireshk@kernel.org>,
- Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Viresh Kumar <viresh.kumar@linaro.org>, Yixun Lan <dlan@kernel.org>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Aurelien Jarno <aurelien@aurel32.net>
-Cc: linux-pm@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev
-References: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
- <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
-From: Chuan Liu <chuan.liu@amlogic.com>
-In-Reply-To: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
-X-ClientProxiedBy: SG2PR01CA0189.apcprd01.prod.exchangelabs.com
- (2603:1096:4:189::15) To KL1PR03MB5778.apcprd03.prod.outlook.com
- (2603:1096:820:6d::13)
+	Wed, 16 Dec 2026 15:08:50 +0000
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BG7aGmb2770310;
+	Wed, 16 Dec 2026 15:08:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=+
+	WO8uAY0R3B54UXFQ+o3GXe8Sj4gFBdGBoS/EDacUXI=; b=fIb2kAFgEuDQXzDQB
+	wfvz3248dEW9LbR+FHbDussKUrNjUK0vfy9tMxGHiNh1GMCIJ7YZk3MXa/aQKcYM
+	WhYcyiBJ1F6CT307SHwmYgvhNRyqf3499xG3NqDMlH4UCxnazKS/XA5e05kvDy5D
+	/vpQHWYGJyIA6OMiYykFzvlq4do7QMkognEi0DDE92znfYPd96hsWrFdiFcfXZSX
+	EA+w+PPZ/cQK/E0AynkU1+neinLPQmI7hE+EIexZKlPsXdYVB68vBzsdDsek2FZP
+	Jbnek+e6tAPObPG6RA5dgMbfdtCTT3+aXmPvqAYpUzctEh53cOJXONe2yBlZnDas
+	QTtuw==
+Received: from hhmail02.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jgwdwkc97-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Wed, 16 Dec 2026 15:08:19 +0000 (GMT)
+Received: from NP-A-BELLE.kl.imgtec.org (172.25.10.242) by
+ HHMAIL02.hh.imgtec.org (10.100.10.20) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 15:08:17 +0000
+From: Alessio Belle <alessio.belle@imgtec.com>
+To: Luigi Santivetti <luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Paul Walmsley <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>,
+        Guillaume La Roque <glaroque@baylibre.com>
+CC: Gyeyoung Baek <gye976@gmail.com>, <imagination@lists.freedesktop.org>,
+        <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+        <linux-riscv@lists.infradead.org>
+In-Reply-To: <20261125-pvr-gem-drop-zeroing-v2-1-8453a6e01e81@baylibre.com>
+References: <20261125-pvr-gem-drop-zeroing-v2-1-8453a6e01e81@baylibre.com>
+Subject: Re: [PATCH v2] drm/imagination: drop redundant zeroing of new GEM
+ objects
+Message-ID: <179743369783.141607.13352096805679072977.b4-ty@b4>
+Date: Wed, 16 Dec 2026 15:08:17 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|JH0PR03MB7807:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: fe4951c4-71e3-4477-8d45-96dbad800163
-request-id: e6fa7d11-d2a5-47a0-5328-08df5b800538
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|7416014|22082099003|18002099003|261022105027099003|10067099003|261022075727099003|261026121527099003|261021121427099003|261026140227099003|261102123227099003|261028144727099003|261009221227099003|261009223327099003|261009223027099003|261009220027099003|261009221727099003|4143699003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: qfziS12HbN8kTEEYm7zMaOJEQ1gEARS1fUgVw6CiZsB0fqwWYeDQxBR8kyfk9DFcgP1/6rjQhJBB4bNtHQ5EWkPcaJ2W9WKoipXOBdiLMtp072ZFdsXT8B8K3Z51GrYyFurpa6w8OiC6m5RrjDeCNYowHKXa/8u1xa+BXyKkMYUH88bsnIPwsiamI94D9HYV5wwkvxlivhVryFUZsBLf0bZYD/xLlPM/PRWKd/0CACqYNmE+lI0d0pIg/qmPRWpSXZD0rRPRyGVI4r3h1Y9QGEYW9irSLUEL4CxpNxLb3WzidgzlNz/SakHsNEkOFQVwYko4OAIHa/evdlQIgkIeshPHsPGcHTsejL84ksDovR3V5cKIDlaZ8upuHL7jC0dw/y2en7Lr3/9KurvJ/gmEGV728C0QvO8TzTX0YMeJ+kNPfLnCe1Ger9ECkZtzr/FozCF2vtKeJ96obNeNpuFyftWhNRNrJYtHwBP15E5isQ1UjrC23ntp5LGopN46HNJyzWzAaaaiwA0SBqp4rEbtqb7cE2Y8UnVOM1OqZizNn+Ids4JwpAh+WzkdxcJYpYgNgYPW9npLf+TOG1lq6+chXTnwM4xB1/dFg4BE/XNW61QQEiIZdoKYBPsBwqg9lLvaoQf9mwouNgudUXi7Ff+t5IDsUJrkZHDzPPs+NcH4UlI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(22082099003)(18002099003)(261022105027099003)(10067099003)(261022075727099003)(261026121527099003)(261021121427099003)(261026140227099003)(261102123227099003)(261028144727099003)(261009221227099003)(261009223327099003)(261009223027099003)(261009220027099003)(261009221727099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?b0Z1RkZ2ZVdXNzN6MGUzSjBJcGt3WWNRdHFQSVZDUlp1QlRjSXJHSWEwS1Fx?=
- =?utf-8?B?aGdlWjI5SmNORE9renF0a3Z0MmxxNjFCVDFYbnBpMHdxdmpqc3gzcnJXNUlm?=
- =?utf-8?B?SjhEWlY2S21GTHRIQk5wN2JEL0pDS1AzNTVsQXZEVnQvc09nOE95RW5FLzR2?=
- =?utf-8?B?Y0MrRnZRb3pudjYxdzZPNk8xamt4UTBpRXBmWkd0UmRPWXdXZXdNdS8rWlNi?=
- =?utf-8?B?dnk4aUFQVUZTRU5QRjIrN29wTEtkVHZIdDhqZ2dzQlU2dWRPV3U3Vy9tSCtZ?=
- =?utf-8?B?MmZYSUVBUGpwU2xjYzhyRmlxbTY0Y1ZrNm5ObHdOV3NNRjR1WllFTHZ5Y25i?=
- =?utf-8?B?M2ZZVFlLUjEzQ0JyZGZBZkswalJmcFdpWnFhVmNibnVBSW85eCtOVFUrbFB4?=
- =?utf-8?B?RzlYUStBVitiUGJkdVNrUmdyWWU4Q29zUEkwak1OT3N3VkFuQ0xXamdKZXFB?=
- =?utf-8?B?eGhzc1F4ay9vVzBJSlNVMWswOEFNZkc0SlFtVGptbHNXTXZCei81ZUs3elR5?=
- =?utf-8?B?R2hYOUJoL0srVXpPNEo5eXN2bUl1dXROOTUvZmU2U3V5cXpiL2ZhWjZKNXFi?=
- =?utf-8?B?dmVyYjJsTTZxdW1IWTV0bjVrZG5neEJ1NDZ2RWdDalVQbkJMMXByemVmcGpG?=
- =?utf-8?B?Vk9Ob09KNmFxS1A0TE5JckRQdHhyV21mV2drZzJScGk5aDZQWUhWeS8wRW9D?=
- =?utf-8?B?VW01L0M2VzVNbU93ZW9rMzBWQ3p6L3Q3amNFU21FakdxVldUK050dVRwNitR?=
- =?utf-8?B?eUhJd2V4N1FVeWZ6Tnlvek1KK0ZnVzFVcVFyOHhpZTNwZHZaSnBwcmJnWjJM?=
- =?utf-8?B?djBpNDluWGUxTnVZRHNzQk5DMlVUdmJYTzJYQ0VCOWhMQzlTQlFJWHJMN2dM?=
- =?utf-8?B?ME4xbTg2ZEJxQWVKNkJHdGVGL2tPN1Rpa3pmcXhJS1kvcm92bDQzbzFIRElH?=
- =?utf-8?B?WTUraGI1bE5hUlZacng4bS9jM2FjWElEWWdwT0Z5bEJEYmExL01Dc1BDTkdM?=
- =?utf-8?B?TUNQNVA4SW9sN0dOeW9nQWFLbkNkbjRwaE1lZG1TM2wrb1BCVllkUzR3Qlpj?=
- =?utf-8?B?a0pFTlRQY0RESksvcjZtcHRSWTNzaXV0Z3JYcTJiOEFmOGxKV3A3VmZRSzJO?=
- =?utf-8?B?T05GS284WUM5WWJjTDR1V01zdWpMdDRKUXpLM1pDYUZBcU1yMVdQanRndm13?=
- =?utf-8?B?eEtOVGNJSXpkeUJaQkNkcVRHWmUvVnQvdzhxN1hlbmFXV29OR2FUVmZuUi9I?=
- =?utf-8?B?alN2NG5KQ0NtYkVIMVNrOFZxRDZJMDR1Q2lrSWVtZEtsOGJ0dDNmRjE1Vytw?=
- =?utf-8?B?TU05OEg2Nm1XUlVBaVJJT1Z0UWpNb1VEZjh2UmkxdHhUemlsU21oTDBabjNR?=
- =?utf-8?B?Um4vQjROL0Z3WjhNajQ4R2dacFNXa0QvZlRBZG1yLytxaHFNUHowSDdJU2RT?=
- =?utf-8?B?RG1ybXdMaitoVER2eWgzNnhZTEdTSU5YR0ZVRDVjVkJjUjQ4Q3NadUpua0Rz?=
- =?utf-8?B?R3hSZ3BPOXFwQXhVMldqbUdVTUl0SHA0Zk51VGZiMmlHL252ZmZBNmdqcWd2?=
- =?utf-8?B?RnREWVBDOXVncEpCWVQ5OGUxckVSTngzY0hGREJaZVhBKzZkMmRpa3lvOHRN?=
- =?utf-8?B?aDVGZVBhcGtRd2Q5ZFdYWXV4ZkI0R1NtU3p5bGRxOERBcHZ5dGcrNE8wVi81?=
- =?utf-8?B?N0VDSWpta2ZEMXZ3Mk1lWEx2bm1QNEtkQUVYK25pMHlpUHZXaHJnV25PbTVW?=
- =?utf-8?B?R1lsbWlmZ1ZKMjhEOERqTmptblVNWWt5QTVMeExQYlByQ2JucXZZOE9JOERD?=
- =?utf-8?B?TUZJSnl0VlI2TDBOWDVNclZWcDVobHNlcGpxVVhVWk9BZTczTHFwUk1DNmxD?=
- =?utf-8?B?SkJ3aThtMk1NbEsxNXF1UjJySlYyWDE0SnFkck91ZXJhTlN4ZkltbVJQbkc3?=
- =?utf-8?B?VlBrSGtuZWN0RXIramRMcmJhZTlvTFh3Q1Z5ekZaWE9HT1hjc1F6RUVyeFpU?=
- =?utf-8?B?T3pCdmdZQ0VJUUFVT1JrdEVzVmdvZ2RnTjhqRnpsWDVkVktkbllkcDdhbStE?=
- =?utf-8?B?NStwQnJGN1dUZVFROHpRWmZqelJOWXRmVkc4U3dYWENzc2c2a2lXVnE1MFA2?=
- =?utf-8?B?N09IaFRWT3ZWL1JxcUtQemlhYWo0aVlYYnFKRmFmRVZKRG9nbWpadEFVNk1q?=
- =?utf-8?B?QzRwb0FONGJsczREWUgyeEpoOW4wazA2WlVsaUdXaThSaXdCMDZPMTZ0VG1h?=
- =?utf-8?B?djRBUDJWSFQwdzVoU3VUNjVTRE9qU2ticmNDeE95eWRWMnF1aUF5b3ZuZFN2?=
- =?utf-8?B?OVkrVFIzdk9QOUZiN09NQmF2TERRbC9PdjgvRHZ3V0pjUnNNKzhXQT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e6fa7d11-d2a5-47a0-5328-08df5b800538
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 14:22:31.2536
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: k9/KaK2WdfP5v2YLgXwqPWmWpsKB34eo1Sg8icKyLtRsrkwT8YPwtAqVwaUjW5o9/2+00REG5YvlO3LxzMq0Yg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR03MB7807
+X-Mailer: b4 0.16.0
+X-Authority-Analysis: v=2.4 cv=W6+txhWk c=1 sm=1 tr=0 ts=6b22a963 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=Ba4RP3YKyh8A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=pNoLQk9gU4ibu_U1mgEA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-ORIG-GUID: dpbtBfbnjG4rlqp0PaGpg3jN8mowgeLo
+X-Proofpoint-GUID: dpbtBfbnjG4rlqp0PaGpg3jN8mowgeLo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MCBTYWx0ZWRfX+hD7H/OdZ9wi
+ /v1BaNrjtuW7UPKBNI9ECjDj77UVcdJNHOPcvQQkA+Mnv8dUNmBbfioxSdzP1PEJTSIB4/ZKXz8
+ hfvsefry8qZgWvRP5iD6rz2QpAKMUXwtb9pn5m5MfBSxBEtsKI1hvXf85qIem6iBJQ+iNc7e0A4
+ D0eHygkH4vcJwcgcB4zCL/ltUAsG1X3yFmUlnGyjXIFhrkLDnIKP1usSz/xHGbWLjh5uQIGh+RU
+ 7UmttIXS0XzB4e/UuaY8gR9stsyh9502NpuvkjFGj57yoektYMTCkrN/AkfJDTtuR7tCzSU/GIQ
+ elY+qv61u3SXO100WViigh+OE6VIHtgK6TvDGPnI+7Cy576TncGZl2F6kcsjbKBIj0+ssj+g3RE
+ frANUVZjTA95KYWDbn3lfjucqy/MA/rt+N86iG6SUE/TOezTo15ded/xkR9k8g82tW8v0gnZ3E4
+ X1oy7AeudVV/STxKRdg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MCBTYWx0ZWRfX3pIiwJ/cws86
+ bJPAuor6ewQ1u+tp5wS/LATgQpKbqo1cXIT39Z3z7P4BPeCHabxj5f9CjBwvF2YwC3qm4mZvW+A
+ XAzAXl1YRmGmH1USits/bviwYCIXntE=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_062243_557097_A53FDEB8 
-X-CRM114-Status: GOOD (  20.42  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261216_070848_894763_7AED2F4B 
+X-CRM114-Status: UNSURE (   8.25  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -145,103 +107,35 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shuwei,
-
-On 12/15/2026 8:24 PM, Shuwei Wu wrote:
-> Add a sync_initial_opp flag for platforms where multiple policies
-> share a regulator. When set, apply each policy's initial OPP before
-> calling cpufreq_register_driver().
+On Wed, 25 Nov 2026 18:41:21 +0100, Guillaume La Roque wrote:
+> pvr_gem_object_create() clears every new object through a CPU mapping
+> so that userspace never sees data left by a previous owner of the
+> pages [1]. Those pages are already zeroed by shmem.
 > 
-> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
-> ---
->   drivers/cpufreq/cpufreq-dt.c | 13 +++++++++++++
->   drivers/cpufreq/cpufreq-dt.h |  1 +
->   2 files changed, 14 insertions(+)
+> Each object is backed by a new shmem file, for which
+> __shmem_file_setup() only sets the size, and its pages are allocated
+> through:
 > 
-> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
-> index eb15650f99bf..f4a861bc88dd 100644
-> --- a/drivers/cpufreq/cpufreq-dt.c
-> +++ b/drivers/cpufreq/cpufreq-dt.c
-> @@ -280,6 +280,7 @@ static void dt_cpufreq_release(void)
->   static int dt_cpufreq_probe(struct platform_device *pdev)
->   {
->   	struct cpufreq_dt_platform_data *data = dev_get_platdata(&pdev->dev);
-> +	struct private_data *priv;
->   	int ret, cpu;
->   
->   	/* Request resources early so we can return in case of -EPROBE_DEFER */
-> @@ -293,6 +294,18 @@ static int dt_cpufreq_probe(struct platform_device *pdev)
->   		if (data->have_governor_per_policy)
->   			dt_cpufreq_driver.flags |= CPUFREQ_HAVE_GOVERNOR_PER_POLICY;
->   
-> +		if (data->sync_initial_opp) {
-> +			list_for_each_entry(priv, &priv_list, node) {
-> +				ret = dev_pm_opp_sync(priv->cpu_dev);
+> [...]
 
-I think there is still a potential issue when the clusters have 
-different initial OPPs.
+Applied to drm-misc-next, thanks!
 
-For example, suppose two clusters share a regulator, but their initial 
-voltage requirements are different:
-   - Cluster0 requires 0.9V.
-   - Cluster1 requires 1.0V.
+[1/1] drm/imagination: drop redundant zeroing of new GEM objects
+      commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
 
-If dev_pm_opp_sync() is called for Cluster0 first, the shared regulator 
-may be lowered to 0.9V before Cluster1 has registered its voltage 
-constraint. Cluster1 is still running at its initial frequency and 
-requires 1.0V, so this can still cause an undervoltage condition.
-
-The current implementation synchronizes the initial OPPs sequentially, 
-so it does not seem to protect against this case.
-
-I think we need to ensure that the voltage requirements of all clusters 
-sharing a regulator are accounted for before applying any individual OPP 
-that could lower the shared voltage. This is exactly the problem we are 
-currently facing and trying to solve in Amlogic [1].
-
-[1] 
-https://github.com/chuan-aml/linux/blob/61a0f014f33ca73ec77737c13891f5f451b870ba/drivers/cpufreq/amlogic-cpufreq.c#L467
-
-> +				if (ret) {
-> +					dev_err(priv->cpu_dev,
-> +						"failed to sync initial OPP: %d\n",
-> +						ret);
-> +					goto err;
-> +				}
-> +			}
-> +		}
-> +
->   		dt_cpufreq_driver.resume = data->resume;
->   		if (data->suspend)
->   			dt_cpufreq_driver.suspend = data->suspend;
-> diff --git a/drivers/cpufreq/cpufreq-dt.h b/drivers/cpufreq/cpufreq-dt.h
-> index fc1889aeb4f1..e926298520fa 100644
-> --- a/drivers/cpufreq/cpufreq-dt.h
-> +++ b/drivers/cpufreq/cpufreq-dt.h
-> @@ -13,6 +13,7 @@ struct cpufreq_policy;
->   
->   struct cpufreq_dt_platform_data {
->   	bool have_governor_per_policy;
-> +	bool sync_initial_opp;
->   
->   	unsigned int	(*get_intermediate)(struct cpufreq_policy *policy,
->   					    unsigned int index);
-> 
-
--- 
 Best regards,
-Chuan
+-- 
+Alessio Belle <alessio.belle@imgtec.com>
 
 
 _______________________________________________
