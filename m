@@ -2,105 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0148606A329
-	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 04:48:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE328606A31D
+	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 05:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4vRQIBxs;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=Q+Xpbg4P
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TD7SNw6u;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=EiYoHGVl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Zd3pSFTdGEoEWZ0HZBDCmN4Au+9yljRkKV55yU+xBsc=; b=4vRQIBxsk+b9mU45HYZAXpxrBi
-	Lxpsxt1RCznnoBY+7zOCLK6lgK2hnaGWjnXyEuYt4gNKyoKt/ok2pfN+EWOcAp0W4E3+WZyd6Cu/y
-	Hmr5DDc4M+AnaGTStwZWSkKipOZSXe+GbivTnmIVTGsxm/ON/vKIMU3YygtBoTBxIiX3c6ybPmM9H
-	DL6/ZUVFUzwVSH24t3ZX/uG7+cY89squqggj6jwsnV8Ctp66TBKncMngp7wgcEeCj9B9ktsZ30sO4
-	cbmpc/8VmAV/i6g1zf62vo5e3i396pqu/XOakzpXowN/t5t/eK7UmWZcKti5CfhummcK6r9obKWHv
-	csOWTyAw==;
+	bh=mcRRGZR1R2/wx/bZyhj0bg/f7dJND0KPoAdr+DtHVqA=; b=TD7SNw6u3Pr9RJXR5ZXilKeI/e
+	mqJPgeamex0fKFSluQfwOchzbhVrObFnK11GZiCAoKHl65EYx3MdhV7+StqIQcXtWRFLukEuUQu73
+	p4dhI2VHuJwuDznCjEFmPzi3HA1jCGRMxL5+YsJal2TBtN9Y9ELEnN1NRzt/ZxQRIGaiAUNZ/VZOo
+	RjUvccFthdiGuY+ZfHV7MUSiCw8PpD2IoE5FBONaVNoniaeQ5e1H96cpw2HbfRc/+LDMmzBRUmpFT
+	OoLDNsDGyIBFQUsBDS2++XVFbP8F1UD0A20DgQd2xZrdARxJcQKfjkdngZOUct4HsYMi569+yUCAv
+	bxEU3cng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgvu-0000000CPob-0fpK;
-	Wed, 16 Dec 2026 04:48:06 +0000
-Received: from mail-yx1-xb12c.google.com ([2607:f8b0:4864:20::b12c])
+	id 1xdhUi-0000000CT5G-1vj4;
+	Wed, 16 Dec 2026 05:24:04 +0000
+Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgvr-0000000CPo7-20bD
+	id 1xdhUg-0000000CT4n-1eIK
 	for linux-riscv@lists.infradead.org;
-	Wed, 16 Dec 2026 04:48:04 +0000
-Received: by mail-yx1-xb12c.google.com with SMTP id 956f58d0204a3-67da69e7c31so1739919d50.3
-        for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 20:48:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797396482; cv=none;
-        d=google.com; s=arc-20260327;
-        b=E9FheZqAji1a8WVqnbV9ko5TrL7onJOSu+CBZ9LtIGKHnbVIIus9eFNmuJ1iq8Dz4D
-         EIpcBSjHs3YI8l9MXIUzTvfSr7k/1h+FWUj7avyycFQ84pGCAF2LJXC9wB0y1WEtP5GA
-         0ZIapdjs/Z3sNU99tsN6JZw7+B86Zmc6MBOBdWVtPsSZtqawQQDWy1wY3yVF9sKd5QZk
-         4D1h8g7Q9nKTvSpWPOAxgwVcgZq8mt8SQoSVk2cCubkXYyn0cJ0UJX/CT4Qs+wDeYoJB
-         3uqN9LkIFCCVThn4JP2KYtl+FUc1Js/61qxLhdtk9mpib+6fRVcesRBAhMemvJWSZzfI
-         aM2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=DOjDG5ekUaHvuToswsVz3hoTO3bQFz2DaI4446N8HDg=;
-        fh=aPrG7aqZKM7n4gvm5PBlBYAM1ah3myaK3CDO3bEeW1U=;
-        b=aPoRA3XUcwS5fkxAnUoNUGqpFtT69aZQ4yUIzzkmPeivKelZyUCVBFU5FKOsaXovm6
-         cYjPE5UYDCULLapv6UEzdMT338ZheSi/Y/nRjQXqcs1JH8Vg3MUMg6QyZbh4pvZOcJ1E
-         WTVkr7jfVC+DwUUkXKBwXSnXyyRQ0xbda4tjIRFeWA85/TLyWjKob1p6N+mBdrXkft/2
-         GsviN5C7iAgly74nFoGtnwXXZ3NnE6Rdy6ibXUPyyTcugDSHK6BE3/cXTYgLNJB0zPhx
-         2h7ws4CYI30GfxTteOpJtg9ZTr3ubtIn++I4z0Xh4ZcXKM01slanaq0DWl+QgISJr0ZF
-         QZkg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Wed, 16 Dec 2026 05:24:03 +0000
+Received: by mail-pg1-x536.google.com with SMTP id 41be03b00d2f7-cded3aee68bso787739a12.0
+        for <linux-riscv@lists.infradead.org>; Tue, 15 Dec 2026 21:24:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1797396482; x=1798001282; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DOjDG5ekUaHvuToswsVz3hoTO3bQFz2DaI4446N8HDg=;
-        b=Q+Xpbg4PKsvL5g5YrgqDCGhixooXKRXeXXLIeFRh7EcCfBkbJY7u5LLPLBz0Q5lC4z
-         Iw3C6607GVeYGIlvOr01g5+QdTDGcC+YURnei1OzDcDrHbCKC5x0EHbNKuUrkLH7RKa3
-         CWdtEA46nShhUg9pTN2nDG83Jve9RlDiBO+JOTQG56kul2ynrhxj8iqa3tCSFhbLJlKR
-         4WdxGJwam5OKB1VuFPgSx+NjzJTeTAYLMHowDwILgPWo9RDa9ZlU3rqajT+mKZ2wFz43
-         xoyHpNZQC5MRzLKgTnbaEkcHqZu+rraR2fEBxXCUukr4R1MwRgdxHP6oBV7V9q2z9wJs
-         zD7g==
+        d=sifive.com; s=google; t=1797398641; x=1798003441; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=86Z5dz1AVyENQtu6hrjyexpLLkwoUwkzJCtK7kV1NIU=;
+        b=EiYoHGVlC0c08kTZF7Kazz8wUy8l2QMlzXAsvXsDnhZq3JAlVPINg5qfhE9vepnDXq
+         7Z3kmujaCDzYH1kVnHUsFFtoTRdqjn/3dbnYLeRTFCxtMF/S/8fH2+F1FLosYuzFJGwJ
+         B5wKeMhc/5cEqOnaFRnV/9w7K9a05gCd5lZVLstV0lid8HUnW4pJsjUyRLOITtxC4KLn
+         itk41yQM6sMSMtFPHNch7P94jIEFW2j8LZ8Eglkw8aGsW3yayO4IE5ACbgxit/Z4MMKd
+         sDjTUtpRdu7hESSpPY5g38YMohR9pcULMCAcPpYTqgT8Jfioe55GzZmw8XD/Sb7UftDv
+         rhZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797396482; x=1798001282;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DOjDG5ekUaHvuToswsVz3hoTO3bQFz2DaI4446N8HDg=;
-        b=ZrD0VQdHqT64jK4nWF6wg8hw/2nsW8EWC/VaQOOIjZ2tA62ioq+z3JHEOKl6AkNQi/
-         PPNBnIXSpojE4dDQx0NiOzflu1y48xHNRXJds6/PjC9rO29VWptjY1ypWcJg3EfPKNDx
-         BghJGIScPqWjVWDq4H4RbgFsAWXwKAGmLKlD/nLTZBoSKZcnDzK61yHA9tNUbYzami5s
-         Uqycbi1qms59+ReFOw8nRZRgIcobEnTaBjeGJaFv4aXzW0F5WXT6BtMHsQYHPONwRNqc
-         d2eMA/ZAhb6/YLi8JvkkI2XfHPsVt5UimqfJTb9iEWCRZr2DhVlygWNIm46qT8AWoVDb
-         57BQ==
-X-Forwarded-Encrypted: i=1; AL+hErF8z7pIKGccDXOHyFzceRnTO0+vHGU48vvahr7dnQmYN48lWCR0LnN5yvHzYUm7DtM6qPkk4LJcydurtg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFi1wETA7QSY+tNgqW1ELeeN0n/EAf983mRahdTXRghx8hpXqjU
-	pE0K69VfVFIwmgNl7rVPpCiBGQSEaxpPQVrqfbjX2FcHvu4h4zLPVqMUT5i/mYwQkN5AJ5zNrXg
-	RH+EdA/AS2TpyaINn4FUmSoCecpc6Lf4DWb+wA5sHOg==
-X-Gm-Gg: AZFdTZeZc5eVrtn4RT+CykiVeZ4FTq2c8DZ1PvHFmUZSFcYUcre31fFsXsn8fAn6KF3
-	QoUT0WCHn5jvCbTOcY/7vhWFHMU06ca1GVrWCHFqs297hOrsuzXjDTeG3zpeSTs3sBID/C6W3Tn
-	6XVlQlGwVnkaP2Il4rK46WkxEu3HTqmENlVuvOseZPZToFhCRqEma+RIpgtLXU5FiRZjKCOGKDr
-	XdEHdzheid2kD6kKwS2upk0k9/f3VuC2g7amS0aBRvKTxkYWbbU0zKyPYAM2//nrBOwlNC0pcxu
-	Yf1XbozQMcl1nKPAAWHTJkkvbWEZbCukrUe5fAAVJuJ81t3ON3YL3cQVm33fRCd/DlO6lLyUANU
-	eJTH5C7rQciGrjSwECc1jjKwPhBjwQhGfffIAsWLX/AA2tIE/VerLFTrBjWk2
-X-Received: by 2002:a53:ac93:0:b0:67e:98f7:26b with SMTP id
- 956f58d0204a3-680a3e2f7d8mr651722d50.15.1797396482003; Tue, 15 Dec 2026
- 20:48:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797398641; x=1798003441;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=86Z5dz1AVyENQtu6hrjyexpLLkwoUwkzJCtK7kV1NIU=;
+        b=a7QAbpca0eCjiCW0A9Wbkldtdgdp8g32I3JZmoV14nOmIMKLYvksy6yGWpIqfUjH6n
+         kAn2kqY1Kpdj3jyoe413CfI9DZzA1XMVE2BJLr7bdwFUIRxSUded70UOf5UDpSKltl3x
+         OtczwhuMsSeVoQVC1BbiUp53AKfX7oId4ExqSumGvoOP9Cg+fzkPJP8ObiIBXoKDfAbl
+         m6guUOHyoy6lAtC7OIOZbXEhlxmr8/O0XUPEaWrAtENDW8xKz7D1X3rsQEDd1doSKzVj
+         9K3VMwgTcaJiTKExzMAL+gGtoWu7gY1D24vnVi+94CwCLCsTyDLyHzvxe0gQ/twDaMUb
+         s6lA==
+X-Forwarded-Encrypted: i=1; AL+hErEJUWKy6m777rXDHDJoFEClfvRVAcUUB3Y7Lz1/eqWFuR/hnBY74BHjAsqt4hCb74MQx8nJR9hH3Vjusw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGQ4u9HZqmMFdLPv46dWENdoine1sNhvxbz0v0PqY96ovbVNOU8
+	9hA0GhdKIqGNygzVAr4HsnaSPcRUue3KtxVuMHaPVe17wRH/5xKP+bfx9hP30T3oUXQ=
+X-Gm-Gg: AZFdTZfHcAK/v4WxarwQfEqjPHmGHtMZ//pBqIYOuj58PKz0MKEMym+IXvp5zQHgi8C
+	O6PDQ9gRHOnlUW042cp/z3BVPnueuVOE9uBp+u7gArRW7xvMJSOyIZxDzVKMZFPg/FAlnL2dzBv
+	y85DjQeiQ2m2LE2N1yVgO45xIdEnN2ESJQOMTPoFUiN/n1IOy9Zpg4XY0fWlQMvEGM3A4oNRloT
+	S7wa49gpPpiBiyxc/CnwOcCQiQs9ZZ85apLB7sC7CTAsYFkukn9H95VyFx6eVFTsILfd0zCiSxv
+	I2gDVBnCtnCMhhtUOCZG84oPUf7pBVI3Ah5PbDrgpoxie0LmImUzT6SOpB1li2gC/bcQuwWW2oN
+	9ojgxJBIGiaWiSQnKGCnNlNwx7Yy2Fm13zCtIBjUgHsLU1uzT97Xmz6xbyLzawqsTu4cBs2yM+1
+	dtnWIsqLQVUCiMD1yPLdhUNf73c0HutoiPuIcw8XcGr+kbwfJhbR4n5ZtquTQ+t/AfyduPY/1ok
+	eLyTSrvxA2NTBDGRIBhBtoGzev7SevIUuxON3GjSmqFoHmaMURBezSDCImhdCY9AdZULqyWy3dI
+	UgzXAXPuBkP2rTF4DRbBH1XHqrf/PtIi3/07PqTlxJ3WVzdQxpqlAn7tdnsFJKOzCvhLTk5awMz
+	V5mND3AweLunBmA==
+X-Received: by 2002:a17:90b:564c:b0:3b0:e388:d9c9 with SMTP id 98e67ed59e1d1-3b94d0935c1mr549550a91.12.1797398641261;
+        Tue, 15 Dec 2026 21:24:01 -0800 (PST)
+Received: from lliang-1876.localdomain ([136.226.240.190])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94af106e7sm1023827a91.4.2026.12.15.21.23.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 21:24:00 -0800 (PST)
+Date: Wed, 16 Dec 2026 13:23:53 +0800
+From: Leo Liang <leo.liang@sifive.com>
+To: Rob Herring <robh@kernel.org>
+Cc: Mayuresh Chitale <mchitale@gmail.com>, Anup Patel <anup@brainfault.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linmin@eswincomputing.com,
+	vincent.chen@sifive.com, luyulin@eswincomputing.com,
+	pritesh.patel@einfochips.com, ganboing@gmail.com,
+	dongxuyang@eswincomputing.com, pinkesh.vaghela@einfochips.com,
+	nick.hu@sifive.com, eric.lin@sifive.com,
+	huangyifeng@eswincomputing.com, darshan.prajapati@einfochips.com
+Subject: Re: [PATCH 01/10] dt-bindings: riscv: Add SiFive pre-ratified trace
+ components
+Message-ID: <ayIgaWQ_9OCqpm9q@lliang-1876.localdomain>
+References: <20261126-send-preratified-trace-v1-0-1e686fd75be7@sifive.com>
+ <20261126-send-preratified-trace-v1-1-1e686fd75be7@sifive.com>
+ <20261207173107.GA1256361-robh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Leo Liang <leo.liang@sifive.com>
-Date: Wed, 16 Dec 2026 12:47:49 +0800
-X-Gm-Features: Aa3M54qIOjfZQYi5TzIdvE50BkEB51Z1nmTpa4sXuQZxFtA0ssFlS27HEwocEOs
-Message-ID: <CAC7DN2CFOZeRiw9aJ+J_j8ocNr3UvLXNqPHgvLpDA8ewRMPF6A@mail.gmail.com>
-Subject: Coordinating RISC-V trace support across the three current patchsets
-To: Zane Leung <liangzhen@linux.spacemit.com>, 
-	Mayuresh Chitale <mayuresh.chitale@oss.qualcomm.com>, linux-riscv@lists.infradead.org
-Cc: Nick Hu <nick.hu@sifive.com>, "anup@brainfault.org" <anup@brainfault.org>
+Content-Disposition: inline
+In-Reply-To: <20261207173107.GA1256361-robh@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_204803_529785_BF05714F 
-X-CRM114-Status: UNSURE (   3.52  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261215_212402_450425_6DAF3081 
+X-CRM114-Status: GOOD (  33.70  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,42 +118,208 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mayuresh and Zane,
+Hi Rob,
 
-There are currently three patch series working toward RISC-V trace
-support:
+Thanks for the review!
 
-1.  Qualcomm (Mayuresh Chitale):
-    https://lore.kernel.org/linux-riscv/cover.1795512532.git.mayuresh.chitale@oss.qualcomm.com/
+On Mon, Dec 07, 2026 at 11:31:07AM -0600, Rob Herring wrote:
+> On Thu, Nov 26, 2026 at 01:07:07AM -0800, Leo Yu-Chi Liang wrote:
+> > From: Eric Lin <eric.lin@sifive.com>
+> > 
+> > Add compatible strings for the SiFive pre-ratified encoder and funnel
+> > trace components. These implement version 0.x of the RISC-V trace
+> > specification and do not support the generic riscv,trace-component
+> > fallback.
+> > 
+> > A pre-ratified component with an embedded RAM sink can use a reserved
+> > memory region for its trace buffer, as the sink registers restrict the
+> > buffer to a single 4GB window. Add an optional memory-region property
+> > for this.
+> > 
+> > Co-developed-by: Nick Hu <nick.hu@sifive.com>
+> > Signed-off-by: Nick Hu <nick.hu@sifive.com>
+> > Co-developed-by: Vincent Chen <vincent.chen@sifive.com>
+> > Signed-off-by: Vincent Chen <vincent.chen@sifive.com>
+> > Signed-off-by: Eric Lin <eric.lin@sifive.com>
+> > Signed-off-by: Leo Yu-Chi Liang <leo.liang@sifive.com>
+> > ---
+> >  .../bindings/riscv/riscv,trace-component.yaml      | 96 ++++++++++++++++++++--
+> >  1 file changed, 89 insertions(+), 7 deletions(-)
+> > 
+> > diff --git a/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml b/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml
+> > index bb519bc4a163..10660b8ce071 100644
+> > --- a/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml
+> > +++ b/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml
+> > @@ -16,16 +16,23 @@ description:
+> >    The RISC-V trace components have implementation specific directed acyclic
+> >    graph style interdependency where output of one component serves as input
+> >    to another component and certain components (such as funnel) can take inputs
+> > -  from multiple components. The type and version of a RISC-V trace component
+> > -  can be discovered from it's IMPL memory mapped register hence component
+> > -  specific compatible strings are not needed.
+> > +  from multiple components. While the type and version of a RISC-V trace component
+> > +  can be discovered from it's IMPL memory mapped register, specific compatible strings
+> > +  are used for pre-ratified trace components.
+> >  
+> >  properties:
+> >    compatible:
+> > -    items:
+> > -      - enum:
+> > -          - qemu,trace-component
+> > -      - const: riscv,trace-component
+> > +    oneOf:
+> > +      - items:
+> > +          - enum:
+> > +              - qemu,trace-component
+> > +          - const: riscv,trace-component
+> > +      - items:
+> > +          - const: sifive,trace-encoder0
+> > +        description: SiFive Pre-ratified Encoder Trace Component
+> > +      - items:
+> > +          - const: sifive,trace-funnel0
+> > +        description: SiFive Pre-ratified Funnel Trace Component
+> >  
+> >    reg:
+> >      maxItems: 1
+> > @@ -35,6 +42,16 @@ properties:
+> >      description:
+> >        phandle to the cpu to which the RISC-V trace component is bound.
+> >  
+> > +  memory-region:
+> > +    maxItems: 1
+> > +    description:
+> > +      phandle to a reserved memory region (shared-dma-pool) used for the
+> > +      trace buffer of a pre-ratified trace component which has an embedded
+> > +      RAM sink. The sink limit and write pointer registers of such a
+> > +      component share their upper 32 bits with the sink base address
+> > +      register, so the trace buffer must not cross a 4GB boundary. The
+> > +      region must be aligned and sized accordingly.
+> 
+> Should this be restricted to only the sifive compatibles?
 
-2. SpacemiT (Zane Leung):
-    https://lore.kernel.org/linux-riscv/20261023031505.2020925-1-liangzhen@linux.spacemit.com/
+Ah yes! will fix!
 
-3.  SiFive (Leo Yu-Chi Liang):
-    https://lore.kernel.org/linux-riscv/20261126-send-preratified-trace-v1-0-1e686fd75be7@sifive.com/
+> 
+> > +
+> >    in-ports:
+> >      $ref: /schemas/graph.yaml#/properties/ports
+> >      patternProperties:
+> > @@ -117,4 +134,69 @@ examples:
+> >        };
+> >      };
+> 
+> Looks like existing examples used 2 spaces and then you used 4. Be 
+> consistent.
 
-Comparing the posted series, there are several areas where coordination
-would help, such as:
+Roger! thanks for the catch!
 
-  - The arguments for __gtrace_comp_start, which differ across all three
-    patchsets.
-  - The .data member of (struct of_device_id) rvtrace_platform_match,
-    where each patchset has a different usage.
-  - Several other areas with diverging behaviors.
+> >  
+> > +  - |
+> > +    // Example 2: SiFive trace encoder and funnel connection
+> > +    reserved-memory {
+> > +        #address-cells = <1>;
+> > +        #size-cells = <1>;
+> > +        ranges;
+> > +
+> > +        trace_buf: trace@80000000 {
+> > +            compatible = "shared-dma-pool";
+> > +            reg = <0x80000000 0x1000000>;
+> > +            reusable;
+> > +        };
+> > +    };
+> 
+> Don't show providers in examples.
 
-How would you like to proceed with getting our patchsets merged?
-Should we go sequentially (Mayuresh's patchset -> Zane's patchset -> my
-patchset), or would you prefer we first align and agree on the interface
-design?
-Thanks,
-Leo Liang
+Got it! will fix!
+> 
+> > +
+> > +    encoder-0@2000000 {
+> 
+> Drop the '-0'.
+
+Got it! will fix!
+
+> 
+> > +        compatible = "sifive,trace-encoder0";
+> > +        reg = <0x2000000 0x1000>;
+> > +        cpus = <&CPU0>;
+> > +
+> > +        out-ports {
+> > +            port {
+> > +                encoder0_out: endpoint {
+> > +                  remote-endpoint = <&funnel_in0>;
+> > +                };
+> > +            };
+> > +        };
+> > +    };
+> > +
+> > +    encoder-1@2001000 {
+> > +        compatible = "sifive,trace-encoder0";
+> > +        reg = <0x2001000 0x1000>;
+> > +        cpus = <&CPU1>;
+> > +
+> > +        out-ports {
+> > +            port {
+> > +                encoder1_out: endpoint {
+> > +                  remote-endpoint = <&funnel_in1>;
+> > +                };
+> > +            };
+> > +        };
+> > +    };
+> 
+> This is pretty much the same as encoder-0, drop. Is encoder-0 really 
+> that different from the existing examples? We generally only have 
+> multiple examples if they are substantually different.
+
+This is trying to demonstrate tha a funnel could have several input
+nodes. Can this node stay if it serve such purpose?
+
+> 
+> > +
+> > +    funnel-0@2002000 {
+> 
+> Drop '-0'.
+
+Roger! will drop!
+
+> 
+> > +        compatible = "sifive,trace-funnel0";
+> > +        reg = <0x2002000 0x1000>;
+> > +        memory-region = <&trace_buf>;
+> > +
+> > +        in-ports {
+> > +            #address-cells = <1>;
+> > +            #size-cells = <0>;
+> > +            port@0 {
+> > +                reg = <0x0>;
+> > +                funnel_in0: endpoint {
+> > +                    remote-endpoint = <&encoder0_out>;
+> > +                };
+> > +            };
+> > +
+> > +            port@1 {
+> > +                reg = <0x1>;
+> > +                funnel_in1: endpoint {
+> > +                    remote-endpoint = <&encoder1_out>;
+> > +                };
+> > +            };
+> > +        };
+> > +    };
+> >  ...
+> > 
+> > -- 
+> > 2.43.7
+> > 
+
+Best regards,
+Leo
 
 _______________________________________________
 linux-riscv mailing list
