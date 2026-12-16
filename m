@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 806F8606A320
-	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 17:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE19606A31D
+	for <linux-riscv@archiver.kernel.org>; Wed, 16 Dec 2026 17:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eIPeC28T;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZoqV2zOT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2f1jzk/B;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gnn9h/uG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -14,82 +14,83 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=67uGCRCSBCKGSOwb5fjsMy6stB/ZVOBTiLb1mk9QbUU=; b=eIPeC28TZeylzAxeMJKwppmcxo
-	q61MxuhjygwqPIG8CS1lLhR1U6DPPPDjQS/85YjiGR8JabUavkvbleqSdnIWvEBrk/gwZZFe1KcR1
-	Z4O9Eoswkwmhz/KEyTC2ZP98IfW7q1M21Q7NIFuqCyl54fPY3YvRmhNH9DlTQGzawWJo3cA/5YVrY
-	OJ2fpt3bAUpquwkm8jRNB2WamXqyOmsi2sX+YIuyFyPVTtefSjeV7cMc1eyY6IhS3YvVxH/ScRpyU
-	r7wC/L1w1sgHjuk96JIJIhF7UYdyJU64OIAXJq8OVCW4EscLUMXEEAYBYYhNfPiOf1RDA7npRp0/n
-	yZpR5PIg==;
+	bh=1jFhvqLF7P47Bgp8IhBl7Qz92lbPHxeEI6a0LMstPsE=; b=2f1jzk/B3ruu2G+JUe32K/Wmad
+	NGJ8jiy/6FcuD20mQmeZbRuNjBDAeMaPUnB3aYScbFr1YABKxV6/On/r6WrZu+WhsL4OXSz1l8zWk
+	XMWYIzFA7AGSyRU5VLMrFqsh3orcBP/xrWwpAy0yxWtHMtzvFHg85T1gHN8YlxyLhiiH305ND6mk0
+	eetpO3x3PNzbeszLs8A5zhrsyxslhueQltyGlMO5227RsWwgMji4NjYSQKL0vjZ46USPhz2mchA1q
+	LEEbDvUodUoYa0/nH+5KwZP8dWWRVXdb81UdPnmzmb4hi2xglkEi9EK5QGV6dQ0GQ+WKDRrEF4Pzw
+	s81eDs4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsQ0-0000000EYBy-1R08;
-	Wed, 16 Dec 2026 17:03:56 +0000
-Received: from mail-pl1-x62e.google.com ([2607:f8b0:4864:20::62e])
+	id 1xdsTd-0000000EZHM-343D;
+	Wed, 16 Dec 2026 17:07:41 +0000
+Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsPy-0000000EYBJ-2CXO
+	id 1xdsTb-0000000EZGH-271B
 	for linux-riscv@lists.infradead.org;
-	Wed, 16 Dec 2026 17:03:55 +0000
-Received: by mail-pl1-x62e.google.com with SMTP id d9443c01a7336-2f49f3fe7fbso12724155ad.2
-        for <linux-riscv@lists.infradead.org>; Wed, 16 Dec 2026 09:03:54 -0800 (PST)
+	Wed, 16 Dec 2026 17:07:40 +0000
+Received: by mail-dy1-x1335.google.com with SMTP id 5a478bee46e88-38a18d15c4cso3395814eec.1
+        for <linux-riscv@lists.infradead.org>; Wed, 16 Dec 2026 09:07:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797440633; x=1798045433; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797440858; x=1798045658; darn=lists.infradead.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=F28X4V2ePvsaA5774yL8tH+TH1TaoihTCsxRh2THqCQ=;
-        b=ZoqV2zOTNEdpCvR415s7SBxEniUs+X88VhuVnx5p72s0pnN0RSFKD/4fq0zqhi8AP7
-         kfs/xnRvj6i0M91yqh5hkZHDPckpGapZP5lHHo3pl6pMR6ru0YXdddqefni1QXYaxVw6
-         6/ysQalX2Kur7UWBU/p0xkJ8Tv9PrPcva+nPWIzERITLxAEA+Kir/DAQxPd9T/4h9NaS
-         ZCxyGni8gFGQQ3ZHSgfoNIp0i3i3lSJsr44FqtBFGiK429yGIn57Vxiz7tXAcL7YMq3u
-         T5/3Y3NtlpusEQvticmvSi0gLI7XnbrKg7wM3uthdUTToFvpGpZwPsyxjXchsZ4sf5Vk
-         rcRw==
+        bh=WpAZC5+gTj80EkuTgjhflnh99ll6lZXbbbvpaIHfBWU=;
+        b=Gnn9h/uGWlWSnRCW6vvtST/369IQVUWmrQZGxM+6HZOu62HjgNlwrOM1udobLjOfHp
+         wgHwpZSnKDP4/EEZpVVMlR5kLXQIrW/c5CLxq6HysYEGapEt4ivQFdlVjDW10t69yMAD
+         es4XLwHL6C8uXVduquJVnsP73sWjAqe1Fxjlpn/XquD2S81bJV6o/qK5yp1Rad44ko5O
+         r2oCO0OP7fcLZs0DcToxgj+ime9kV4Uwi09DWK27OEiJS7GAqWQ79FDRsZO0LCWZMGzm
+         8YWMXn/cJT2LkSQKZseo/ojIQEXGNkvEctIMFS/dmg8ZJBfk2FcilI8s0o84LJczhSZ3
+         +LTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440633; x=1798045433;
+        d=1e100.net; s=20260707; t=1797440858; x=1798045658;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=F28X4V2ePvsaA5774yL8tH+TH1TaoihTCsxRh2THqCQ=;
-        b=M5zsH1m7G52g3A4UxMkqEybPhaIaS+zD0ELvGYzanc6wjp7cqr7am4HooF8QXAFR9L
-         XTzuXKjo0wDH0MsQwCkIbXJuvpPKYeDyYAAqFBx3tNklSweGKtNVAZWhuX711pUeaeRu
-         uMIZFVKApdW0Jv9V00u7n2hlBTvbsnlIxfxVkIZgn9O8F50UnmWkn9vUV7M6COiVda7o
-         PBBoi54+FDfAuu82lo7OF2DF+uwnaSm3iXIZpFXPtVtToZQ7cNMqUOK99Tdtel4E5U6E
-         yLxjnroNtuBXLIGGNVmmjidhSZe4Ct3R+4uxcaiImqz+nAFDoDOdoYp+AJvC4pjTEYQB
-         mT5g==
-X-Forwarded-Encrypted: i=1; AL+hErGFX1+TpQS3E7jlR+a5TMJg+J8fpF6wAOLVY1iFi3mDPDvsN8Oiteck5E6YBrGfqV5FYhLWRaPi4uoneA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHSZHerlbHhtg8idVhiN9C8P/egsaYZwwlFm6yOplR/PAcB4g7W
-	2J9pgocaX7jzA+kXXRiUnaZBDUB+Xuef7tFg7cQG8H0Wd9eEqED7LSyG
-X-Gm-Gg: AZFdTZcgJgd9GUkMReMqrxXos0WOiyTfehaES3RYknxynAdDxFcnB4wBPKuhAusOaoU
-	s366J/dDqaszmmh4HqfpZ+1iTGi7uyYh2vTfOJ2PQn1QCEQKFYHgSqS6k4w3D5lIVluc2JGOVjb
-	FHyUOoWbSc0+G/tys7HuaG9lnIwBwVDcxgbQv7ggVqHLBKIX+KMfzUWZuISGNzYTGI5zwUCtPZu
-	AFxdlJRMfUPIacUvpzHbquR43FZTwNnOE5VrThQJRI6EttVJpZWVk8vv3D+RjsM8CG0OFZNDky8
-	n6PcCnhmUrRfcQjyrYqKYJicokcxoOUhUDboD7cfRapT9rKUS3eJJeZfhfv9s7uDyBA0S38r/2J
-	41CjNTuH4DBCpGanAM30vYteSCLZ+YPlQmjPPI/iwAQYLI571nmMbR8atGwrAqMRsh3WjkxQsLF
-	CGpvydKmumeyVMKatf1hNrKoZmaCl/n22fmjq3RwBS8EYlY8h1kqxogUtLq8+aNQq/vC7jErPlC
-	QrLGPD/3SxJYI3Ep+8aY7+nj4WUIXn3BJDrwVHpisROKEP7edrcr2oqM12ugKCITD0HFD6VpRxO
-	CvGY9PzkKZhUoyxnykPQK8Ryix06qm70uw1skVn8APkhubc=
-X-Received: by 2002:a17:903:3203:b0:2f0:2ff0:12c6 with SMTP id d9443c01a7336-2f51f635f32mr27885945ad.33.1797440633456;
-        Wed, 16 Dec 2026 09:03:53 -0800 (PST)
+        bh=WpAZC5+gTj80EkuTgjhflnh99ll6lZXbbbvpaIHfBWU=;
+        b=WinkedpCryeZ2jlEZYewV+t1YWKsMVo6xh1fcwPp4EbmuZi5nXPrBIvX1admfmw6x6
+         4Z3SAn3T5d7MmBPuicNrauWddyexYPYm/nKGplrKvg9JvM1b9/1BP/uG8hp8zSZxhBf3
+         M21dCRX/TIZS7ql/aDQf6a1RyPJsxujK/abNrAl77o8BCie6j9CFZNz6XzNxHTX0TQIU
+         mDDifwWOmRTCqdt2AENn1Ji9AuPFUU/PeSI/2QztqSnWLqUzrTpCy0LAzSK0PLXivwoP
+         VNhPmGQaUeg58YO+nJW7gdxQUQMkaTvSdORnUqf43vWabV/0DSmMhmqkBrFEP9T7KSNQ
+         1czQ==
+X-Forwarded-Encrypted: i=1; AL+hErERqk8Po2GUy+/cAKrRT0kgHqkzRWahN6NLMBY18PxHBipcp1h8M269JK2pe2jjsTMGo9DAMTsAEJzCOg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGKigO5AbUCCwy1LArJwdJxjJtxqJZzmui4RNHcloshCHOmyb8p
+	09UQByPWOeo0VK2TUmB9PlR0P3BVTQ5Ab2flUu3byCfULKm1UBYNC5P8
+X-Gm-Gg: AZFdTZei1Ps6bVgNY3Bhm/rCKU8pk7gTww/FcPadP6poSZFTv8IfGPKjPwyhesD8snE
+	k1yR4ejVMcmZBsl1CAb8plv8Fp5yMBWpYSwYDP0keKwl+BOYsZG/PhNErtFIBTt8ukTDMFLL1KK
+	Mshf2c83++F6qW9g7HSXBXSjyoYQntlp5osc0xhwY3xRjCnaeH7bqgs9ti44yjo44TcHUhiNw1D
+	N7GKhYjWxuqmLLa3iQEOfcloCDobcfpknumwCwStmAWQRAPSTwjourbMgRd+oFp0sh4disacQur
+	pz9c5jNJYe3Ka57SajCnUfg4b7lrNdUMqCgaw6qWqCxruOiRCRmGZ3VJitNVVup82f68TLX5Kio
+	HcCZkI/3ZwE4f44m+oG8aXqYv/9ZRKRAGcWwHday/T/lbh2EzIjw/L/vxfrhQS4BZ+M31V8YXtY
+	EGFSMuVKOx60m4+c+gbBqBaGsLYrl5W5XhnCt5hrp0LFqLv6g+tgRCr6KoU0ohFGG76eTIEJdv6
+	JKhKfMLQjOhyZbwTCu5sMBh8cE7EeXNcM6suPXIldn6HXSwdCOwHj1u4OaY9pKq/Z6O4HFggK1Y
+	4q1Suke41b8Q6yZyWsn9fOn3mxFp5FOah4NFu9zT99pKAqM=
+X-Received: by 2002:a05:7300:4350:b0:387:465a:8e77 with SMTP id 5a478bee46e88-38a542d72b3mr4312811eec.16.1797440858389;
+        Wed, 16 Dec 2026 09:07:38 -0800 (PST)
 Received: from duge-G3-3500 ([138.199.21.229])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf9fafsm51033545ad.70.2026.12.16.09.03.44
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7f6csm14235554eec.10.2026.12.16.09.07.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:03:52 -0800 (PST)
-Date: Thu, 17 Dec 2026 01:03:41 +0800
+        Wed, 16 Dec 2026 09:07:37 -0800 (PST)
+Date: Thu, 17 Dec 2026 01:07:19 +0800
 From: Jiayu Du <duge1256@gmail.com>
 To: Iker Pedrosa <ipedrosa@redhat.com>
-Subject: Re: [RFC PATCH 2/3] thermal/drivers/spacemit/k3: Add temperature
- sensor support
-Message-ID: <efkrvkxggvernkvvmhn4ussj6iju55kgygxvnsp6ss24m77pah@4zwyxhhcsk75>
+Subject: Re: [RFC PATCH 3/3] riscv: dts: spacemit: Describe K3 temperature
+ monitoring
+Message-ID: <47hrezcwfcucnqbpn5vkvqmqt4tuyqodrpiiwyxjmelv7qrmje@bmzw6uq3fr44>
 References: <20261204142313.137015-1-duge1256@gmail.com>
- <20261204142313.137015-3-duge1256@gmail.com>
- <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
+ <20261204142313.137015-4-duge1256@gmail.com>
+ <01e113f5-0746-4818-bd43-733d6f1486b5@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
+In-Reply-To: <01e113f5-0746-4818-bd43-733d6f1486b5@redhat.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_090354_563811_951FC175 
-X-CRM114-Status: GOOD (  13.53  )
+X-CRM114-CacheID: sfid-20261216_090739_545684_7017BBAB 
+X-CRM114-Status: UNSURE (   9.91  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,45 +105,35 @@ Cc: rafael@kernel.org, me@ziyao.cc, linux-riscv@lists.infradead.org, robh@kernel
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi Iker,
 
-On Sun, Dec 13, 2026 at 06:55:45PM +0100, Iker Pedrosa wrote:
+On Sun, Dec 13, 2026 at 06:59:09PM +0100, Iker Pedrosa wrote:
 > On 4/12/26 15:23, Jiayu Du wrote:
-> > +static void k3_tsensor_init(struct k3_tsensor *ts, u8 trim)
-> > +{
-> > +	u32 val;
-> > +
-> > +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_EN_REG);
-> > +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_CLR_REG);
+> > +		thermal: thermal@d4018000 {
+> > +			compatible = "spacemit,k3-tsensor";
+> > +			reg = <0x0 0xd4018000 0x0 0x100>;
+> > +			interrupt-parent = <&saplic>;
+> > +			interrupts = <61 IRQ_TYPE_LEVEL_HIGH>;
+> > +			clocks = <&syscon_apbc CLK_APBC_TSEN>,
+> > +				 <&syscon_apbc CLK_APBC_TSEN_BUS>;
+> > +			clock-names = "core", "bus";
 > 
-> Writing all-ones to K3_TSENSOR_INT_EN_REG looks a bit ambiguous at first
-> glance, as it reads like enabling all 32 interrupt sources rather than
-> masking them.
-> 
-> Could you clarify the intended behaviour of this register, or perhaps
-> add a brief comment explaining its polarity? If the hardware behaviour
-> is not fully confirmed yet, it might also be worth checking alongside
-> CFG bits 25/26 with SpacemiT.
+> Cosmetic: the binding lists "interrupts" after the clocks, whereas the
+> dtsi places it before them. Aligning the property order would make
+> review easier.
 
-The intent is to mask all TSEN interrupts while polling. The
-downstream driver also writes 0xffffffff to INT_ENB [1].
+Thanks for spotting this. I've moved "interrupts" before "clocks"
+in the binding, including the required list and the example, to
+match k3.dtsi.
 
-I've asked SpacemiT about the polarity and am waiting for a reply.
-
-Troy, could you or someone else at SpacemiT confirm on this thread
-whether writing a 1 masks the corresponding interrupt?
-
-[1] https://github.com/spacemit-com/linux-6.18/blob/7d17e358c660f1046eb1f27f26eea33955813afd/drivers/thermal/k3-thermal.c#L46-L48
-
-Thanks,
+Best regards,
 Jiayu Du
 
 > 
