@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 965B3606A337
-	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 06:28:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46086606A31D
+	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 07:10:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pHdyxvvM;
-	dkim=fail reason="signature verification failed" (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=V9nuHNjQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H9bdG09Q;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Co8LSPYi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,82 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VW0GUdv81NlWompwduV3Boj4DuOjZS0QH76QqfrtGew=; b=pHdyxvvMTp6j3hcLwE8Di5z7Ez
-	fZ412IiX4S6AdgfC95Umf03Cnbfu+JK7HzAF6X1d9PuPOl2ImwReptqyjqhHaPNERfbgmGMjv863z
-	f5xNakhA7yEgTKgYCu/xjAd3AZ7qFlsCnkOy0oFGDCMY/r1wPNaQf/+jiX0Cc9FDPBQ6i/uLdMliR
-	jSX5CkArx6R4P2fZ0lLbj+hKVEGJ0ZyMlxb7DDvHWHfio+e2aWbGqV5IxGWyjZCZWMws3akkJXr9Q
-	yVrMVMWs57MGCOhLUGkwt3GY+/7+0pUq7FcUBEz4STlKusZ4qRBUWtASnwlqSnmtgIPRKVQgQDZhF
-	p87UGg3A==;
+	bh=lnTBsaVMjtF/5EOxZqwDLf80N5J9P8NgP/AbPP5abGM=; b=H9bdG09Qa5OBcgYl6Ekc7U8Low
+	aF7e+yM0hNQ9ArIaBDeedoc5SPUkLBYd1Q+9/n9pAkx8U58RguWx+1EFw2LBYwq2c9k+p2f/jtrd7
+	yUGwnKpvtsOJBcN7HAYE6gkrL5roqvryA3O1IZVwxVyV+BX7/pPT0bUb4bw6h492TQhTvyPyi7gSh
+	kBkNlDEHoJo9VA7jiiwIC//TQIEAnxVMWw8C91YhRNHQdBGJu9Aou/TQfW05z/XLrdKbeS5omiyIz
+	HvUhnRLGe8vZPnho1y3BTrPiYXeiYGJOjUszQeEQtMsP7FF3z0FS68c8/XXsBjMCbjRSssrRzllTG
+	+VFFXoxw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe4yi-0000000Fqxu-1QMJ;
-	Thu, 17 Dec 2026 06:28:36 +0000
-Received: from mail.alien8.de ([65.109.113.108])
+	id 1xe5cd-0000000Fuqh-06Kw;
+	Thu, 17 Dec 2026 07:09:51 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe4ye-0000000Fqwv-3BcJ;
-	Thu, 17 Dec 2026 06:28:34 +0000
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 3853A40E023A;
-	Thu, 17 Dec 2026 06:28:29 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id pqsztuo29WZk; Thu, 17 Dec 2026 06:28:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797488905; bh=pWumDRE7ODl4kEJKPDgf+7zO4Utio6PMhZrxm9LU4xY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=V9nuHNjQ/jCXt6Apj1irMnLjCsE/iK5TXWXiUzw2bCiPTWLhSBufgBb+Gb5/k5blQ
-	 dCM4rIthKOneoOfXVtylhbl8BFTFt+0ZQxYdPvZzP2aQvRwPvaDW8mLApybQj0AMkv
-	 rp4ZyNPc9C0skHUKHn+TisSYDaWB8kfPcWTdT6o1yxKb7mSFJrRyNnYWME4sTSPdW2
-	 grS3JSQzrLpYkj8Od1ZxRWxQDqR6MIl+UXKga40M4YmeDU1C3vQrvTRGD3f4nJnQKv
-	 JNolQICNuCCUbQK/xYFrr2mJQiyX4WdJo4HOTjXkJr9DlkApkH1R2K3DIQrE+Ugi1E
-	 m/TNQ3Dnr9lnWolZcQSKerBFW65A8AaDkzQ4eNwdDu9aiSmwt6iPyuP3Fwix2l8BSO
-	 M3Zz0v+IkGPyVoKQwv0WaVbSYvyXZVypeOZOpz6Ve4Yo9S2Ny/JVFcKXsea41FOiqE
-	 jxGxyJcTU7Z3N9ucB2mOzmo8VdPzraWVOeFRGWujP0A9/XoWR4wgkDaE1fCAkI8S0l
-	 rgCy7hbFrRZkoG8TjA9UR8v6DGLveDWijlzXk81dxBlP4CjimK48MEvAe7ZFO/i4Nb
-	 TzMVnw8NuwgVqgga3kW2aog6YP4Q2jhyCTsW7qu11dKANrEwztz/x/G/YCDIvMUdPg
-	 f+KxSo3jCjlAbrV9SW4s1xsA=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 1217140E01B4;
-	Thu, 17 Dec 2026 06:27:45 +0000 (UTC)
-Date: Wed, 16 Dec 2026 22:27:41 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	jremus@linux.ibm.com, rostedt@goodmis.org, jpoimboe@kernel.org,
-	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org,
-	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-	linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	linux-riscv@lists.infradead.org, hca@linux.ibm.com,
-	gor@linux.ibm.com, agordeev@linux.ibm.com,
-	borntraeger@linux.ibm.com, svens@linux.ibm.com,
-	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com,
-	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org,
-	arnd@arndb.de, linux-arch@vger.kernel.org, shuah@kernel.org,
-	linux-kselftest@vger.kernel.org, acme@kernel.org,
-	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
-	wnliu@google.com, dylanbhatch@google.com
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-Message-ID: <20261217062741.GFayOA3aCpz4LdI0Jl@fat_crate.local>
-References: <20261217054630.1711222-1-irogers@google.com>
- <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
- <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+	id 1xe5cb-0000000FuqH-1VUh
+	for linux-riscv@lists.infradead.org;
+	Thu, 17 Dec 2026 07:09:49 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6AEC560E57;
+	Thu, 17 Dec 2026 07:09:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A18721F00936;
+	Thu, 17 Dec 2026 07:09:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797491388;
+	bh=w6uxgagNwJN9IoHx2OKJRJNViB7P9i/Jpvpv+Cj5R2s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Co8LSPYidXL3zP1Ggo9XzGA7EAYBPJO6B+qGUOAu55ssHUZWhRaENgj+Ktc3s476S
+	 5GWVavPX/diRJc3ZUkOA02RxuKOhNeEoVNuzk0jG5hnVYGyWZ0zbeo/rY39iKFDnHZ
+	 mck+te5BO6AUIGWGC5MEMS3JtxtPZznC5PxsBj5Q=
+Date: Thu, 17 Dec 2026 07:38:19 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: cxg <evers_chen@163.com>
+Cc: Daniel Thompson <daniel@riscstar.com>, jason.wessel@windriver.com,
+	danielt@kernel.org, jirislaby@kernel.org, dianders@chromium.org,
+	kgdb-bugreport@lists.sourceforge.net, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	chenxionggui@lanxincomputing.com
+Subject: Re: [BUG] kgdboc: Intermittent GDB connection failures with
+ nokgdbroundup
+Message-ID: <2026121704-grinning-reproach-5866@gregkh>
+References: <20261216120825.1396323-1-evers_chen@163.com>
+ <2026121620-gallery-stoppage-0cf0@gregkh>
+ <ayKWIW18A2bZ9zjz@aspen.lan>
+ <db423def-2a0c-4acf-a48a-6e1f6a74c663@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_222832_965364_A7813E1A 
-X-CRM114-Status: GOOD (  12.08  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <db423def-2a0c-4acf-a48a-6e1f6a74c663@163.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,30 +79,33 @@ X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 09:59:52PM -0800, Ian Rogers wrote:
-> This follows up on today's SFrame meeting and was requested by those
-> attending. I'm happy to drop you from future emails.
+On Thu, Dec 17, 2026 at 10:10:57AM +0800, cxg wrote:
+> Hi Greg, Daniel,
+> 
+> Thanks for the clarification.
+> 
+> With the default CPU roundup enabled, sharing ttyS0 between
+> the console and kgdboc worked in all my tests on Linux
+> 7.4-rc1.
+> 
+> With nokgdbroundup, I observed failures in 7 out of 8 runs
+> when the UART IRQ and KGDB ran on different CPUs, while all
+> 8 runs with both on the same CPU passed.
+> 
+> I have not tested earlier kernel versions, so I cannot say
+> whether this is a regression.
+> 
+> Your explanation is consistent with my observations.
+> 
+> Would it be useful to submit a documentation patch to clarify
+> that a dedicated serial port should be used for kgdboc when
+> nokgdbroundup is enabled?
 
-Yes, please.
+If you think someone will actually read it, sure, please do!
 
-> You are quoting guidance on resubmitting the same series or pinging
-> reviewers about the same series. This isn't the same series as made
-> clear in the cover letter. Indeed, your quote above shows a differing
-> number of patches. Anyway, don't let the content of a series of
-> changes get in the way of wanting to shout at somebody on LKML. You
-> may want to watch the youtube talks from LPC on AI code review where
-> the expectation of slower feedback was called out as being
-> unreasonable.
+thanks,
 
-Oh, ofc you would come up with some bullsh*t arguments how the community rules
-do not apply to you. Well, IDGF what you think - rules are rules and we all
-- including you - get to adhere to them.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+greg k-h
 
 _______________________________________________
 linux-riscv mailing list
