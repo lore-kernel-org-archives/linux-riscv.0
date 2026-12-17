@@ -2,104 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C5D606A31D
-	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 07:40:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E20606A31D
+	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 07:50:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cL2eYOEB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6ktxEG9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NK9FJVwn;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tiVyM34x
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dilZs2qgjmf6Br/uiBfiQod/vlh0Sack1jG/0qs1dRU=; b=cL2eYOEBqiq9QgA4OyeaxDPSWy
-	f7/QQFpF7J+UyIIHXkQex4sHa77mLNvPlOKukUgOUIs1jy0jjwq3BA9U/euT8Jf6/srZtEnDpxE++
-	AegDIxDvp1NAc/6833bc7xrs/V6Y0qk4VYqM8VMSf868F9H6QkHDlI34z2FMEFV8ncYd7Q8ZcwSdI
-	vaEME0+q1OxuJyTwOrWF/j0E9w8tv0VBwBeQkxD1YYoRBvmJBoqkraW9g66LxxtrqhXxdC5paXA+r
-	mZs8aJndfoj2ffUcChz5g0/noSHE1UjIZZf5XgwkfX/9a9p4t0yxJuxrwLtDlBECJLpFWG9PdhXlL
-	Je69CDpQ==;
+	bh=tID9Ftk2ctRMxabFNsi1vTCHTNFhARo/EN34oOCe0dw=; b=NK9FJVwnfh0h2n8XevVtSr/Tu1
+	g/exrOnfSymAUxleYCDoeA/aFYyyz+D6avP6GnAL9Y9hdA/2JXPvM+EivYOYaki7oJRD3nee79dp0
+	14gvSSFqspgT7+XJg3+R+v2Q35HB35xfSSjJQLl45d6LJjDNlfsLpBzhxINUipxImr7uIvDSDb6e8
+	f91wg1p29XHNLVgEAzQu3nb8GEjpBfNKuPX0oqxvhjWJBfQqP+dz4j2fRZ+QcDTMO4YXCFTM4LoNd
+	Euv7enYJyglZ6rhlPtGrODtJ39KfRl7+z/kuVQfrLHJ87ieIhfBq9Pc+1/Lpzl/KIy+GhuS6OHYFj
+	Y1QFTuLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe66G-0000000FzDs-2Itg;
-	Thu, 17 Dec 2026 07:40:28 +0000
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+	id 1xe6Ft-0000000G0Su-1u12;
+	Thu, 17 Dec 2026 07:50:25 +0000
+Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe66D-0000000FzCF-07Di
+	id 1xe6Fr-0000000G0SS-2CBh
 	for linux-riscv@lists.infradead.org;
-	Thu, 17 Dec 2026 07:40:26 +0000
-Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f04e3bf46dso3289095ad.2
-        for <linux-riscv@lists.infradead.org>; Wed, 16 Dec 2026 23:40:24 -0800 (PST)
+	Thu, 17 Dec 2026 07:50:24 +0000
+Received: by mail-pf1-x42c.google.com with SMTP id d2e1a72fcca58-8e647b688a3so554916b3a.0
+        for <linux-riscv@lists.infradead.org>; Wed, 16 Dec 2026 23:50:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797493224; x=1798098024; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=linaro.org; s=google; t=1797493822; x=1798098622; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=bBec9mQJoTaVX0LpAg9ki9ztXYk+aPhJkvMnLcinZ+U=;
-        b=q6ktxEG9DLGt+AKdeZospxlO/J4CnbPwfkaD3vZmNWgAMgOUl7aFhZAWWapDpnsDkd
-         MVMjQHxzIbebW/jY419CeamVJPVcDXjs6P50QTCLGhRls1WjPpKgkdo1DCX3J+bQCqX0
-         ajzfbqSXMVs3ah1oJkHUkhOrMrMyBIYnW349PxkaIgXomH79dQzAeehYLg+NZADdtxV8
-         GiwktyULC79uZmAaKufvA1tfUDYjQJy4N/ODZ8r3kgMPqVRVIkAlSV64FIH52K8lcmOX
-         vMGeog8Z8iaPJ/qPacDHzaUZy6rCOIETXJsf8vFE/OP6aYRAWUwoez+JMkaSmUOqriNt
-         z6Ug==
+        bh=j88P8owqtar/7U5FQLGehQv4E8Elg37gT//3xnpAXWQ=;
+        b=tiVyM34xK0toOSw0q0pG8VT9dHzPsP65g0P0SyuG52YLAyRKhVkZEMXZJV1CZY1TRn
+         mFtmHi1FlF0Ang5vf4FJMOXI7uRNzOiEs2QLxeHSGGDlgLZRnoChIp+uWAbnYQPBOizJ
+         4gptDdtm2X7+rnD+ErS/eqPoQwkYNrUn/AxjXYswB4VVDk+8/SILA0sLULS78Nsdz+JF
+         jy3TDp8LrCtpuqTV/4whNmOcq3IUEwKHI5wflueWV8z6sdMHFz9XRO4wiS3OSm3MjCDO
+         gfkV6iXWi1wsBbm9kdA8z5C8a7NyMi3Su6eJwqujPNeSe772qT713OHSCAACDiWlGX11
+         FNCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493224; x=1798098024;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797493822; x=1798098622;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bBec9mQJoTaVX0LpAg9ki9ztXYk+aPhJkvMnLcinZ+U=;
-        b=eNtd/y8vFaA1n693xlnXq/EZu+E82gkX14S8+7iIX/I9m3siUsq4CCDUUabEqcPf4R
-         4v/SmXaDPdykSvtJ85EnsvUfRVKOeMrfmdKao6mFqdo/+vorEwVUrFdFCyed/+q7eGTm
-         ZYHCZFxlVxKen56DQVvq+V1LttWhzTCbxbjuWBPNofpxnaeK3vSN7ohgElFQuq7N5J75
-         PSUJLtDVYX2qLzyKZ/zfopFIT98ZCIverIDfogjM/EjPtfJZxb3Yb/hPdS6ciXi3zH9a
-         uDNrcOwJ5RX32x7Ek03KfwEdYvGCwSF2QwA0/19kb1gXKgGbphhs7rG5U7IvI9r1oxvc
-         wdPQ==
-X-Gm-Message-State: AB4q+uHnboQ5yxeJFs44vxl9btrmhHcCHYd149oMrTY7VJyZKWjTdu3H
-	BmcHFt0qehRB/qqYLtCxr3iAyQSSXCQW+vmB5wr6LOvyAMsEZuoedPWY
-X-Gm-Gg: AZFdTZcCd7tbGbMVPlCXD7RkachxhsjI6/HOwxu9Tsdix+Ys7YdUyJYJgGlLOTg6dbh
-	NOo+2nCgJh+USMveCt7uXDqUveH+jc0lhEj3eeKAmfd9FsCnbdg/BRy4kxMai+a5XAOf337zh8a
-	hzGn59bRaiD3xvv9OLSQxI2Sh/vPzCT743HV3sueKTpszqtFF/0Z6NlUkHcOLBkyz2WcZrZY4JY
-	rT7KqBxtKwsrlMmZsePTXPLluHlS/o6H7xDtxac+qUuMjvU9MoiAeWH9BMFHKDDPsigeWJMuS2y
-	9maxZzTxw3JWyDLg3fWpaqy2Wzkvgrfl2gxunDfa+vWUDAqxnn0Qlmu8Ae7bnbec1i0nxQ5VAI2
-	2lMydAFEeMbl6aUWuPgUst7gqAzjnPVRIKyA2PUgq57zY7S2iv1TfrrBnwh1Jm/WtzVPEvnTXph
-	WoxyRX8ceQr9J4m4igEFI9gZm0R2zdJUa1+jMn8hrPuECCMeJU8qo8m2fnQJgNeLY8R+SIaVeZz
-	5r+4BKGjS2dju38j5GTXlD+ppUvIUxn5aKDWT8m30ugMnbHBiGmMQP+dv21Nj00e+3vuPkIkX9B
-	AYEPAIqYkpDRbINU6IPNOZUukiIQMY33zS/Yfv+ST6YpUPWs27lYBRj2/X2In2JG70wkHkWCw4v
-	tCP6k3zlH4TnybJb/t4YuuCeUPmLlrRzPL/ENyym+kqaPzH8=
-X-Received: by 2002:a17:903:3248:b0:2f5:1b84:b241 with SMTP id d9443c01a7336-2f548ff24a2mr10167485ad.56.1797493223961;
-        Wed, 16 Dec 2026 23:40:23 -0800 (PST)
-Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56c2fsm73163855ad.31.2026.12.16.23.40.13
+        bh=j88P8owqtar/7U5FQLGehQv4E8Elg37gT//3xnpAXWQ=;
+        b=u57Un1lv7JNw/wwI24OtWRQO5g07fxMKTWg90VfHzUCbdkBjm4RX6EIIU8G9wBbg98
+         Gxf0e/20PDOJiZ370VEK7r0BO63ao4avjPzgaMScwYGSWIDsAHcoi14B1zIQ/N9n54oO
+         STVyUZSvTt20+sfdQYfTHENpMQ3xOjGjOsByuS55rEen6iRqN0XOlyJ6Uh7GqKy3/y5v
+         F1sPF0eytMCG5npnmjtdlGbEuf3qu+U9J/K5YADZc78uwV91hkEto6Xyll/hWNfeEKLU
+         qT4gH6BOYY5HgZwx/8kNcUHb5dOs8rgshyP++58HYfstXzAeIWEEdvUJdkakWP6BQB2N
+         J6ug==
+X-Forwarded-Encrypted: i=1; AL+hErGbIkcUG3KZDrm7K6iJru8mwvNEsiKRyw1C57IXzcfQBDczkAIjkDkfT9R80WtGREGXHvt5vYZeoxlk8Q==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHVnVeC2o0NKlFKbnYMjDsP93isGEpICmjdWykba565nEyNKQHF
+	SRikzEiBWV5TjVrn59d1jfNA9xzXx5BJDqIMQLmTT32fDv9opjT0aqxsCkkr4AGYOIg=
+X-Gm-Gg: AZFdTZc7Pi06vLLYLKH3tkRboNmO0wokLmkHTffUqAowsJGeiy5Sq+R8eNiSUKEQn+u
+	VBSRs2vviiIVO6lSu8WGyJdbokTclMECscuJx8brr1CZ2skQVjtcUjWbb5J9cYCJqlSop45ICG6
+	e/mClfedQoKvWbsusTZWQNfriiTOlFH8A5bwryf11y+jUBlwpX7bbZv05o7igUtFdaGJMLHTpSp
+	zgMI5618e0KXrPXAiSpl3+jimr/fGRpdkncrfBm2VA2Fp43N+zXR7duuXwIxEgCk7dd1yp+uWGV
+	PBUAHci1AbgC64eLxzSJr6rbdZvMgrt8ymt/528wKrsAJX8cpORYHeGOo7+45JJiRyO3vt6GtWi
+	HFe21U0KoXcKUihVxaGArW2Kf2xeWQTh3c97bTrXHfURiTolo5parlAXsgcmRkbdkmCTTvYtm6n
+	DT7bcob+ad/XAGVoAXNhUmbxgK4A8tXDW6HmtUaduiOGojTahUnAdxo+xvGjF/K7O6v9KeACXpU
+	1vWaJlVOuF4fxNdXn7AiVJ+VrH49x9cs4MyrhhZ7retXxpkro5to3P7ZsMN7eRufq0Y9mqa7hDR
+	dr1uLZCmTvdltldup8NLCnEdSNsizaBIvWrZtgV0hb790RYQj5M=
+X-Received: by 2002:a17:90b:3e8a:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b97000705dmr541120a91.14.1797493822211;
+        Wed, 16 Dec 2026 23:50:22 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94aee70ebsm5137648a91.3.2026.12.16.23.50.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:40:23 -0800 (PST)
-From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Drew Fustini <fustini@kernel.org>,
-	Guo Ren <guoren@kernel.org>,
-	Fu Wei <wefu@redhat.com>,
-	Michal Wilczynski <m.wilczynski@samsung.com>,
-	=?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	Elle Rhumsaa <elle@weathered-steel.dev>
-Cc: linux-riscv@lists.infradead.org,
-	linux-pwm@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] pwm: th1520: choose polarity from rounded cycle counts
-Date: Thu, 17 Dec 2026 15:39:45 +0800
-Message-ID: <20261217-batch4-work-v1-2-aace55174d80@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217-batch4-work-v1-0-aace55174d80@gmail.com>
-References: <20261217-batch4-work-v1-0-aace55174d80@gmail.com>
+        Wed, 16 Dec 2026 23:50:21 -0800 (PST)
+Date: Thu, 17 Dec 2026 13:20:19 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Shuwei Wu <shuwei.wu@mailbox.org>,
+	Natanael Copa <ncopa@alpinelinux.org>
+Cc: Yixun Lan <dlan@kernel.org>, Viresh Kumar <vireshk@kernel.org>,
+	Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Aurelien Jarno <aurelien@aurel32.net>, linux-pm@vger.kernel.org,
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev
+Subject: Re: [PATCH 2/3] cpufreq: dt: Support initial OPP synchronization
+Message-ID: <ayOUO7Av8-yH8Iog@vireshk-B250M-D3H>
+References: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
+ <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
+ <20261215221310-GKD253862@kernel.org>
+ <DNLV12IRAWKF.37FCV2ALIY6K6@mailbox.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: b4 0.15.2
+Content-Disposition: inline
+In-Reply-To: <DNLV12IRAWKF.37FCV2ALIY6K6@mailbox.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_234025_071189_7AC7FBD4 
-X-CRM114-Status: GOOD (  11.51  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261216_235023_599092_A2334F1D 
+X-CRM114-Status: GOOD (  13.09  )
+X-Spam-Score: 1.2 (+)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,61 +110,41 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For a 3000 ns period, 1500 ns duty and 1500 ns offset at 1 MHz, selecting
-inverted polarity from the requested nanoseconds produces a 2000 ns
-offset after rounding. The callback returns status zero even though the
-offset grew. A duty shorter than one clock cycle can also produce an
-offset equal to the period, which is an invalid waveform.
++Natanael,
 
-Select inverted polarity only when the rounded duty and offset cycles
-reach the rounded period. Otherwise use an offset of zero so that the
-reported offset remains within the requested value.
+On 16-12-26, 12:08, Shuwei Wu wrote:
+> Hi Yixun,
+> 
+> Thanks for the feedback.
+> 
+> On Wed Dec 16, 2026 at 6:13 AM CST, Yixun Lan wrote:
+> > Hi Shuwei,
+> >
+> > On 20:24 Tue 15 Dec     , Shuwei Wu wrote:
+> >> Add a sync_initial_opp flag for platforms where multiple policies
+> >
+> > I'm just wondering if introducing the flag is really necessary?
+> 
+> As Viresh suggested earlier [1], I use the flag simply limited the
+> change to K1, the only platform where multiple policies share
+> a regulator.
+> 
+> [1] https://lore.kernel.org/spacemit/20261205195637.GA35858@air/T/#t
 
-Fixes: e03724aac758 ("pwm: Add Rust driver for T-HEAD TH1520 SoC")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
----
- drivers/pwm/pwm_th1520.rs | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/pwm/pwm_th1520.rs b/drivers/pwm/pwm_th1520.rs
-index 1c05df338e43..3ea0c2e6e578 100644
---- a/drivers/pwm/pwm_th1520.rs
-+++ b/drivers/pwm/pwm_th1520.rs
-@@ -139,12 +139,18 @@ fn round_waveform_tohw(
-         }
- 
-         let mut duty_cycles = ns_to_cycles(wf.duty_length_ns, rate_hz).min(u64::from(u32::MAX));
-+        let offset_cycles = ns_to_cycles(wf.duty_offset_ns, rate_hz).min(u64::from(u32::MAX));
- 
-         let mut ctrl_val = TH1520_PWM_CONTINUOUS_MODE;
- 
--        let is_inversed = wf.duty_length_ns > 0
--            && wf.duty_offset_ns > 0
--            && wf.duty_offset_ns >= wf.period_length_ns.saturating_sub(wf.duty_length_ns);
-+        // Select the hardware polarity from the rounded cycle counts, not from
-+        // the requested nanoseconds: truncation during the conversion can make
-+        // `duty_cycles + offset_cycles < period_cycles` even when
-+        // `duty_length_ns + duty_offset_ns >= period_length_ns`. Choosing
-+        // inverted polarity in that case would round the reported offset up
-+        // above the requested value, violating the PWM rounding contract.
-+        let is_inversed =
-+            duty_cycles > 0 && offset_cycles > 0 && duty_cycles + offset_cycles >= period_cycles;
-         if is_inversed {
-             duty_cycles = period_cycles - duty_cycles;
-         } else {
+I was expecting Natanael to come up with a solution this problem as a
+V2 of his earlier patch. Do both of you work for the same organization
+? Natanael, are you also looking to send a proposal for this or want
+Shuwei to go ahead instead ?
 
 -- 
-2.43.0
-
+viresh
 
 _______________________________________________
 linux-riscv mailing list
