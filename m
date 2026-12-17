@@ -2,68 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E76E606A31D
-	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 07:37:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93815606A31D
+	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 07:40:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A2PDyFWq;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pcWyoI4W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eQ5NDFWo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SB2tqUIR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=X24P48A8ki9Zb9MSup1vhYwcmu7Q2PSlJqC+F3te9y8=; b=A2PDyFWqnWFiOFen4s+oL/Gyab
-	tqw3SiORllJw+98FJXAuZUsLqf3gem9wfRffxbt7JfUnNfGnQi330tcR5T7W4XEJNKMpNnU57go0A
-	w8+moG4NT9aYUfmrOVeESTsGzKAI08RRx0Ns7UcFPYzqOyelGBtnHot5xRBUsdodviWpxAZdYAEub
-	kQaYrqe1FFS0WXUY6Ov+7rGefXIQb3euDnz1gAxtSeQH2MCx84maS892ul5hgz7PVfUsZojTZrKcw
-	KJFvfCpH/GBDSpakUaUrV89iDmzMgUn9On8Lp/++vcyem+BVU7f/zOyXrzORfCy/iOVVh3QSj85gE
-	I/6rgKwA==;
+	bh=cStVZPqTpz8oQv6Qq/mTkN131cy8EgfJkcYg94KmPVg=; b=eQ5NDFWomN8lKkZmHOU+AJN++p
+	Ttyb1fzIgoTPunK+8YbWBkU0PeyS1FXX9QbMSvxuK9HfxjqtCRohHASny3ek9Amkxmhd/2BBE4uHr
+	/+OdxHgxgvfyQLmc8rDBzIrnKFnYqOqSZ6QwHIp53ZC5nkEkZrmTk/lCoRTd+6PNKMeLfXfHIQGw9
+	TnQgUyj51HXYJuwi9Nn+mXVcLQWnzpb01A/CDUJMH7PDSzDKZJYWajDInjtCrH5hRWaaCUbsHANjd
+	Ai/maDTdEzMd6ZVC8+2iwpUNLBQYL86OXPmzrPO2O09vz1opWX4bUYFpiNbB9XyP3ANEMpNjVnHdp
+	bj4Ndc4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe63Q-0000000Fymp-0BRw;
-	Thu, 17 Dec 2026 07:37:32 +0000
-Received: from m16.mail.163.com ([220.197.31.3])
+	id 1xe65x-0000000Fz6Z-35yl;
+	Thu, 17 Dec 2026 07:40:10 +0000
+Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe63M-0000000Fyli-3NCG
+	id 1xe65v-0000000Fz5y-32iM
 	for linux-riscv@lists.infradead.org;
-	Thu, 17 Dec 2026 07:37:30 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=+XKhS2W61oTkWeCJYhiCDYcTx7hJBErCBMHcrQ1GCGk=;
-	b=pcWyoI4WL8PJExFeP54TvjjSRDAYi9reiwPK0mKiVWTKKVvm3nsAgT3pnIFqWE
-	J43MilItACrSqB8XrWwppRriHYI4LSeGacr8vvpMWQ+qIbaABBLFX4NkVwlo4Q62
-	DA0U8YOPNvSQiXy4tyhXNgFR7UgLKxsdWo9WNfKZDVfTM=
-Message-ID: <4d276807-4c10-4d94-bcef-c18c5e7892fd@163.com>
-Date: Thu, 17 Dec 2026 15:36:59 +0800
+	Thu, 17 Dec 2026 07:40:09 +0000
+Received: by mail-pl1-x631.google.com with SMTP id d9443c01a7336-2f07a960666so4330445ad.1
+        for <linux-riscv@lists.infradead.org>; Wed, 16 Dec 2026 23:40:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797493207; x=1798098007; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MGWLYikB4duWtDTVgMbchhSInEf8trXff4OVedGdZ7g=;
+        b=SB2tqUIRgE1u6PRNeV6ISc54vXmLPMy9JiL/zopjGUM6ZCPcfSKJSEvW10y0dHBLtx
+         lVDJoMiFTXmu2xzYWZQ9FU24VK8U7v7clfMtefZhyCyK2EYvgm7jlSz6s54OaXmlMWvx
+         2/abDjg2rcdQanAmBPLS6h7VKfc4bGLonWBpZQiBj5FgGIVVAr/ZOdB2z4jRL9syo0jw
+         mrKNETxRjD2dOveLXaKVzO1prCDqxNaMseQP6/AmZOM3pATXjAynvMsdYkYTNJbh+MBG
+         nOW56RcHUrkJzTSwGK/gZQWmUtmy4zbZ805PNwh9ly2xGCaZrYa5V4acpIge2gvICf1Z
+         uwbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493207; x=1798098007;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MGWLYikB4duWtDTVgMbchhSInEf8trXff4OVedGdZ7g=;
+        b=T7PLz7KoED3LpTaTP0uTy1LdcRxPHTKuX46C69l0sHQD6a4/KrfsEv8nC0KUh82+PP
+         dcIp2cHrTb6LM/6JrQQvM7iqwizZXK6vyYlyfixuuMEPKThWRWzx7wPRouaqNlPezbgE
+         FAYG51lRxwdJbHXwXC4YuKx3rqwB5viVFDRb+39s4cSHRf6+nhYwO3A9EDgPpSuaa+em
+         tjgiq2wwcVtBWzmFR+Sz69R8gbC7XjtiLULA3N+sM36C6U0xDQVaahdvr5Rj2JQXD0Mb
+         m5mG8owybvyARNUNfi4eaWvlRtHx12FiKWSITUK8Iro10WUN+SuAhWIt4rvHY3P3XDK6
+         XZRA==
+X-Gm-Message-State: AB4q+uFXPy7JvWgwG4NwJ/IzWjGDdQbPikJ2ZeN/BEn6GMYY87Ube/Ea
+	onBrsvotkxppt1szoV7d7sn6oi5+bdb5p0o+7IdCNeeufmz1GOcmkJ1I
+X-Gm-Gg: AZFdTZeK8F89x0+ske29hCI59VjNHKDVQSt+NKDBTRtWRzbBTU3WTSf5rhvSu0mviwj
+	s6UFSGVsrc8LedOUMaXCYsp/9goIwRGjsRu7xhPdaewcADAye8MZyjaRLBWG+h1L5BIAIy2NpGD
+	yMrRLcEMXWBKT56NX7R5Wj4q2laSJiMp341FPedYqEPBYulX2eeJ6s5RI0MIaqDlWBOtb9sKszo
+	BkEWXsalH6rBvXYHmDRYcRbYwiZOhHoZ9pT4G7wCHRhq7bdmP40/42KGaqBeDCkNcmRIVbnwb6i
+	Ya9Gkmd2qPVBVIggKSjV2UJ/LhyKZpncy0+mibZeS/8W5k3HO4D+w94o/AqgoUkwFeb2UuWDbW9
+	oq5AnEFuK9lwrSJDalqlXEwQomgg3oOUMN1CUUxVroiSKq/mymszxDiuNyw+aGZ+ALDMSdplcYh
+	5WkztWo8LHssl0DKHIR8yCztjDY2tByoSDy+V5HCLnYVJbvF4nJ3Q6yeW8B7yL6TnePOZEonjWH
+	G9FdCZua1dBtZjHFQr7gJksIRR3E11mFK2UwN+qk9q17E0cOyTAgckkMssJUyImGWLM4REsNkdf
+	LspB4948o/1pTV7szr/RfYuJrFYeD0V3TVuwjfXS17qOjEr3zkP07ECK/Fox0icTmnxoI6yWRzp
+	NAVmzzYc5mGzLeof2BF9AB0fbrrQEywte2+KX0jZsrMmuLL0R2uYyTzAnf3o0M0RO8SwD
+X-Received: by 2002:a17:903:2b0d:b0:2ef:f656:2dc2 with SMTP id d9443c01a7336-2f548ed3c01mr12142105ad.31.1797493206442;
+        Wed, 16 Dec 2026 23:40:06 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56c2fsm73163855ad.31.2026.12.16.23.39.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 23:40:05 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Drew Fustini <fustini@kernel.org>,
+	Guo Ren <guoren@kernel.org>,
+	Fu Wei <wefu@redhat.com>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	=?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	Elle Rhumsaa <elle@weathered-steel.dev>
+Cc: linux-riscv@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 0/2] pwm: th1520: fix polarity handling and waveform rounding
+Date: Thu, 17 Dec 2026 15:39:43 +0800
+Message-ID: <20261217-batch4-work-v1-0-aace55174d80@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] kgdboc: Intermittent GDB connection failures with
- nokgdbroundup
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Daniel Thompson <daniel@riscstar.com>, jason.wessel@windriver.com,
- danielt@kernel.org, jirislaby@kernel.org, dianders@chromium.org,
- kgdb-bugreport@lists.sourceforge.net, linux-serial@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
- chenxionggui@lanxincomputing.com
-References: <20261216120825.1396323-1-evers_chen@163.com>
- <2026121620-gallery-stoppage-0cf0@gregkh> <ayKWIW18A2bZ9zjz@aspen.lan>
- <db423def-2a0c-4acf-a48a-6e1f6a74c663@163.com>
- <2026121704-grinning-reproach-5866@gregkh>
-Content-Language: en-US
-From: Xionggui Chen <evers_chen@163.com>
-In-Reply-To: <2026121704-grinning-reproach-5866@gregkh>
-X-CM-TRANSID: PigvCgDnvTwbkSNrIR7gMQ--.65195S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Xr1kAF1xKrWUCF47uF1kAFb_yoWDJrbEy3
-	Wq9390ka9rAayjqFnrtr95XFZ2g3y09rn7J34jvrZayas7JrZxKa9FkrsYvF15JrZ5ZFsa
-	yr18Z397J3srWjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUjVT5JUUUUU==
-X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC6x0PGWsjkR3BcAAA3V
+X-Change-ID: 20261217-batch4-work-8b0ed732ed2d
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_233729_356459_B2990F54 
-X-CRM114-Status: GOOD (  11.70  )
+X-CRM114-CacheID: sfid-20261216_234007_769517_E64C83B9 
+X-CRM114-Status: UNSURE (   5.49  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -74,52 +108,43 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-2.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Greg,
+Track channels that have started so that subsequent writes preserve
+their output polarity, including when disabling them. Select polarity
+from rounded cycle counts so that an inverted request cannot produce
+an offset above the requested value.
 
-Thanks! I'll send a documentation patch and place the note
-near the serial console sharing example.
+The series applies to v7.4-rc5. Each intermediate commit was
+build-tested on x86_64 with COMPILE_TEST, LLVM=1 and CLIPPY=1 for
+rust/kernel.o and drivers/pwm/pwm_th1520.o. Source-derived host tests
+passed six-channel start, disable and restart cases and 1,333,208
+waveform conversion inputs. The final exported patch emails pass
+git am --whitespace=error on a clean base.
 
-Thanks,
-Xionggui
+---
+Shengqiang Zeng (2):
+      pwm: th1520: preserve polarity after a channel has started
+      pwm: th1520: choose polarity from rounded cycle counts
 
-On 12/17/26 14:38, Greg KH wrote:
-> On Thu, Dec 17, 2026 at 10:10:57AM +0800, cxg wrote:
->> Hi Greg, Daniel,
->>
->> Thanks for the clarification.
->>
->> With the default CPU roundup enabled, sharing ttyS0 between
->> the console and kgdboc worked in all my tests on Linux
->> 7.4-rc1.
->>
->> With nokgdbroundup, I observed failures in 7 out of 8 runs
->> when the UART IRQ and KGDB ran on different CPUs, while all
->> 8 runs with both on the same CPU passed.
->>
->> I have not tested earlier kernel versions, so I cannot say
->> whether this is a regression.
->>
->> Your explanation is consistent with my observations.
->>
->> Would it be useful to submit a documentation patch to clarify
->> that a dedicated serial port should be used for kgdboc when
->> nokgdbroundup is enabled?
-> If you think someone will actually read it, sure, please do!
->
-> thanks,
->
-> greg k-h
+ drivers/pwm/pwm_th1520.rs | 62 ++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 53 insertions(+), 9 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261217-batch4-work-8b0ed732ed2d
+
+Best regards,
+--  
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
 
 _______________________________________________
