@@ -2,81 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D09606A323
-	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 13:56:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C7F606A31D
+	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 13:57:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WjsgQr9U;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6RipJbD0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SRPUetFz;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0/IIGN0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1yNhZn/ISNoKkp5TsiRGzG5wXzBevfRXt0epG7cmgtU=; b=WjsgQr9ULrz2fO6z+Ytnu6vCiQ
-	MCLTs2HGaxGEve/mLPhJX2kdnlJ9PWCuqnzZl/Hozz/ueZCJig+oQPWda+iECgtHraCG8sAeqlbYp
-	HQ6kiwx5A4wvlDJx1mPU7pgQMKKoqHuwso2jMvPZnVpaT0sywth3hwYkgHBjcZf7wWzRc8S32uKBU
-	RlPEy3HeQk7eUwt5mVshlMfyJEy+/CuAscx+DzVFEsZFXqUUpqW48f8mduO1UgtVEtHiW2aNz44UE
-	nAd3vV6mvAsJdnWSQL1P33q50PoAT39RMrmD2mJUrswSM7BqaSwKDffScR215+tiCfvA98cO52sa7
-	OSnBWomw==;
+	bh=y+DbELBKBqfLGYrGbwSfY83WwRCIBIBJ5W+vmAA7Vp4=; b=SRPUetFzOyMT+IiHuSAfit7iAF
+	fCjEOuUWRhGjV6/RpfNru7P/Mc8KGTWMO9w3hdnbUU95ofVj8O7MrSFFYplN7NniP2bx7FgmjPi6s
+	VtQ00WejeIHeFtgofLkRylWI8gycfhrw7rV0Ce6qhb6XWjj1hMxH6s+iZf4lDtGxoR0dn+6XQ3nHT
+	VxlOg4x9x3V+5fOw6yfARmlgVd9lOHnKILo3eYPNou+spH3osljgdBkWoJEoQqh+rssvUVJWp91zQ
+	jkU2FdFqSC8dSynSq6Hkf7YcnQ8sCsz+MyxT/73rW7Vs7RyQQmBtiu7WA7vn0RAzWDWN6SLLZ0rt3
+	eT2hOxPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBy8-0000000GwpB-1EjA;
-	Thu, 17 Dec 2026 13:56:28 +0000
-Received: from smtprelay0013.hostedemail.com ([216.40.44.13] helo=relay.hostedemail.com)
+	id 1xeBz8-0000000Gx3O-2EGg;
+	Thu, 17 Dec 2026 13:57:30 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBy4-0000000GwoV-3O1R;
-	Thu, 17 Dec 2026 13:56:26 +0000
-Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0BEDD1202B8;
-	Thu, 17 Dec 2026 13:56:17 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id B330C20027;
-	Thu, 17 Dec 2026 13:56:08 +0000 (UTC)
-Date: Thu, 17 Dec 2026 08:56:07 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Mark Rutland <mark.rutland@arm.com>
-Cc: Ian Rogers <irogers@google.com>, Borislav Petkov <bp@alien8.de>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
- mingo@redhat.com, tglx@kernel.org, dave.hansen@linux.intel.com,
- x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org,
- linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org,
- luis.augenstein@tngtech.com, maximilian.huber@tngtech.com,
- gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org,
- shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org,
- namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com,
- dylanbhatch@google.com
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-Message-ID: <20261217085607.24ae69f8@gandalf.local.home>
-In-Reply-To: <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
-References: <20261217054630.1711222-1-irogers@google.com>
-	<20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
-	<CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
-	<ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	id 1xeBz6-0000000Gx2x-3f8k
+	for linux-riscv@lists.infradead.org;
+	Thu, 17 Dec 2026 13:57:29 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4229F43960;
+	Thu, 17 Dec 2026 13:57:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBCAF1F00936;
+	Thu, 17 Dec 2026 13:57:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515848;
+	bh=EbZij3X03f+oPwUn1J5UoOVjsGEKKjOP2zJxWAgX+v8=;
+	h=From:To:Cc:Subject:Date;
+	b=F0/IIGN0RllFzUoz+MMxyd1CXoZngGSTeBfROj/EWnfDgGuWWyEL3YNQmldJIznAT
+	 3QRNnI2xYTL8nAr/Rn8Z5MFs2V3TGfBl3ZTtkb48Jq/lRPubAteYuhfUjc7+N0a/aA
+	 fUoiW02z8DWIgDiyOUV0t3v5vWIVKdlCmj4WaU+kJe6FCyZ6l2L5zhXnw/x5/cNEiK
+	 dY13lOOXSmx/Sv+sUe78SP+McB46BVY0bT+A3I1xmZsBlfP7WHaYFJnS+HzCtUrm2N
+	 2wENCa/uNtI2s5JbU3fUyGD5DGp5pT4qqEGs6Kf4I1JwfB3Mz2y7BuycFOe3CEURzX
+	 BVRBXa31TZ20A==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] riscv: skip sstatus CSR writes during ctxt switch when SR_SUM is clear
+Date: Thu, 17 Dec 2026 21:37:00 +0800
+Message-ID: <20261217133700.21862-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Stat-Signature: bywzzihzzf4nruu5xwdc1mx4jiisqg3q
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: B330C20027
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19V4Rc9q1PVzfKsddUeueG8ADn+vGnBpxg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=tHhiCqerAglPy5c/EPJpmdVaMRUgMR4XOdozlTmhvLY=; b=6RipJbD0mUqdiaEFI52XvlXECRFt6GDHl/ieN1k1qh53HQmq4GSH9z3MJfGzcJT87wQ0tdQKldlsNZhYQZDnE4GY2SZmYtCBkcZ9v+nmq9B6sEvZ2hm/NHIpcNxbpcFlkbatWln0ArMQlZArwOqIfih2O8xFkj4vPwf40A1o5Vg=
-X-HE-Tag: 1797515768-479139
-X-HE-Meta: U2FsdGVkX19vt9Ok6ke/454aTNjqAvabXvolTDLu3RcCeReRgWPpFQiF0uViQwv7tDIMY5QQ6aihr1RMtIaXpVqXMc+mad7avhMTswe8UW06y7Fe78FGKU1Fx+l8rtZ1hgep8U7FNwJcMfGNSeo07oPcVskTSay6sUYEtE3dcyu+TZvZZ43VU8aQAAhGZQwGj2euQ9gQM/Snb2O/s0j8gnL5rASov52D9BANRv7tI3/QRs6qRQ4PhHQx6CRNFspjfy7OTXFYLswHXMYWNw/k8FjzNfq5GajEfEqtbqKr89S9NRBSCjdXF6QSuguOWv5oHM2gT0D+s+de+oMwzAwY92ORWASyQ1IBYyR3pjQc9DWIwkSdDQPj8Cgtj6X8zU5E
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_055624_999863_F638FDE5 
-X-CRM114-Status: GOOD (  15.37  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,48 +69,74 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 09:21:51 +0000
-Mark Rutland <mark.rutland@arm.com> wrote:
+Modifying supervisor CSR registers introduces pipeline stalls and
+execution overhead. In the vast majority of Linux context switches,
+tasks execute with the SR_SUM (Supervisor User Memory access) bit
+disabled.
 
-> Ian, that wasn't a universal sentiment from the people present in that
-> meeting.
-> 
-> Steven had said that since you planned to delete stuff, it was worth
-> sending a new version with that deleted before he would review. That
-> didn't need to be *today*.
-> 
-> I requested that you wait until January, given that people needed time
-> to ingest the series, and it would trivially take days to go over one
-> version of the series.
-> 
-> Going forwards, please wait. This is on my queue to look at in January.
+Optimize __switch_to by adding inline conditional checks for both the
+save and restore legs. By testing the isolated SR_SUM bit before
+execution, we can entirely bypass costly csrrc and csrs instructions
+for typical tasks, avoiding unnecessary CSR writes and their
+associated pipeline serialization overhead.
 
-This is my fault. I did request this to be sent as soon as he had it ready.
-Most everyone else is busy doing other things and then they are going to
-take a holiday break (as Linus requested). I just started a new job and do
-not have the vacation to take off so I get Christmas and New Years off and
-nothing more. During this time I will be working.
+Tested below cmd on TH1520 Lichee Pi4A:
+./perf bench sched pipe -l 1000000
 
-Since everyone else will be off, I'll actually have time to look at Ian's
-code so I asked him to send what he has now. Because I want to be reviewing
-his latest work and not something that is already going to change.
+Before the patch:
+56587 ops/sec
 
-Waiting for January means I'll likely be swamped with other things by then
-and will have wasted the time between Christmas and New Years. So I really
-did want him to send it again now (well, he could have waited until next
-week, because I won't be able to get to it until after Christmas).
+After the patch:
+57489 ops/sec
 
-So let Ian off the hook this time ;-)
+Improved by 1.59%
 
-Ian,
+Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+---
+ arch/riscv/kernel/entry.S | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-If you do have changes before Christmas, I'd like you to send another
-revision. But perhaps trim the Cc list.
+diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
+index 628b85e3915a..4afeff82a01f 100644
+--- a/arch/riscv/kernel/entry.S
++++ b/arch/riscv/kernel/entry.S
+@@ -443,17 +443,23 @@ SYM_FUNC_START(__switch_to)
+ 	REG_S s10, TASK_THREAD_S10_RA(a3)
+ 	REG_S s11, TASK_THREAD_S11_RA(a3)
+ 
+-	/* Save and clear the user space access flag. */
++	/* Save and clear the user space access flag if set */
++	csrr  s0, CSR_STATUS
+ 	li    s1, SR_SUM
+-	csrrc s0, CSR_STATUS, s1
++	and   s0, s0, s1
++	beqz  s0, 1f
++	csrc  CSR_STATUS, s1
++1:
+ 	REG_S s0, TASK_THREAD_SUM_RA(a3)
+ 
+ 	/* Save the kernel shadow call stack pointer */
+ 	scs_save_current
+ 	/* Restore context from next->thread */
+ 	REG_L s0,  TASK_THREAD_SUM_RA(a4)
+-	and   s0,  s0, s1
++	/* Restore user space access flag if set */
++	beqz  s0, 2f
+ 	csrs  CSR_STATUS, s0
++2:
+ 	REG_L ra,  TASK_THREAD_RA_RA(a4)
+ 	REG_L sp,  TASK_THREAD_SP_RA(a4)
+ 	REG_L s0,  TASK_THREAD_S0_RA(a4)
+-- 
+2.55.0
 
--- Steve
 
 _______________________________________________
 linux-riscv mailing list
