@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE21606A31D
-	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 09:32:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD856606A329
+	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 09:32:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g7ynMOT2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vuycqz1d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CSA4hnNS;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B83YE4bU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,67 +14,67 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=I22J5x3pSHVTMiHU1PhyUpAg+8JGsnif4TBKQJlOmWE=; b=g7ynMOT2GkIRPr0y6hQoTXDwF6
-	+yXXbYEh5Lmv9gUy+GdYqJtiXPDbkN1ckrtVcUphZjDYQaGtW+frP1XxcAFHHrOXVVOC7gZ4q68QS
-	PyUiqTeQY36NV998FnfwgYet7uEOKWDQzCJsLjWXABeWiTQnLXsUBMiPdj1WrF+axq0+ozS5nIdgY
-	yad2k2vI4sZ4Opma1oD9cWm1wgyVFv52cqMwqxULY3KCgCIH1vU7pB64wh3BbjNRkeEbYF1BTZPGH
-	nApdse8aWC8fDMuY6gMAeYuADGXDvcigOyLSFa7pxWjOaT6G3f1zRobpSxrzqsVEI9ytG373uC7z2
-	mjugSPZA==;
+	bh=INIge7nqg5adp0Q7DJNpM4ctgl7n340kL9Bxflx4WQE=; b=CSA4hnNSZzf8eAtH28je5KBCLU
+	W2+EB5gIS1xVjWm8wDPRBYqhDiRO/EGM5KBfT+fvUlTEhFd3UBD3aVMQiMHiz8mWX3KsJ5iQp4fV+
+	oec4Djfx1HNjUsVCQYDZZANcnxFb8xyTTUs+WBTAzhNw5PHvTA06f5YnsIbBSMeF7e5MhJbUnQF7n
+	vczU9ajwqCqP692eMrPWOcIXw0lRdhkyHuuDxQ7oD52UBkgvC9Fv85ZoHrv+3gaJhRk2bLPC2Gmuj
+	EiJrfJNN0Cki1JSeGvC8POoP8axjsaGuv7tryfpXnu7H71F+M5Nn2GpzdZnx4wZOlgTMJX0zHa+7Y
+	y5v0tisA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7qL-0000000GEow-2mBc;
-	Thu, 17 Dec 2026 09:32:11 +0000
-Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
+	id 1xe7qh-0000000GEuy-1nF5;
+	Thu, 17 Dec 2026 09:32:31 +0000
+Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7qI-0000000GEnl-1mjd
+	id 1xe7qd-0000000GEu4-33aI
 	for linux-riscv@lists.infradead.org;
-	Thu, 17 Dec 2026 09:32:07 +0000
-Received: by mail-pl1-x62f.google.com with SMTP id d9443c01a7336-2f052ae3c86so3220655ad.1
-        for <linux-riscv@lists.infradead.org>; Thu, 17 Dec 2026 01:32:06 -0800 (PST)
+	Thu, 17 Dec 2026 09:32:29 +0000
+Received: by mail-pl1-x62c.google.com with SMTP id d9443c01a7336-2f052ae3c86so3222275ad.1
+        for <linux-riscv@lists.infradead.org>; Thu, 17 Dec 2026 01:32:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797499925; x=1798104725; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797499947; x=1798104747; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ubQiQzhoz/a/axIBJ24L5hLt2fWdjpD7677h/PAct8Q=;
-        b=vuycqz1d3lLFXcQrDau9oxa58mq8+OMbNPXuI9HHsaTx29RLiQfE70vDwnvq4ie7KD
-         JunTU9mmdOI61KrKPdQ1HjQngmAx6PzS3hFA5y2BkgCMOnuENoLdYJsKYGFsLVzNdpBw
-         /9ZxWJTDEsfDfZDEhH5U2bjHZl7qI8/lj4yf6EEThlUp/SNdcf2XlpAvN/SN+bYkpQhd
-         jABSVdvqHRctN3mkBjqHkLHJ/c1cxps8uoPSHN6CYYYfP+Rv6WgH71voJr+ArYLmrLLg
-         4jog5gth+7oy7fjFYx5fyjUssujevGWUHtOyRoJoeKg20UMPp7TuaPNb2xsvcAw15od1
-         2iZw==
+        bh=xsX8ir+H+ngd45VO+JZb5rWY4NrciaD+V6J5WWRimzo=;
+        b=B83YE4bUQc+3DBGtj4x8Q/Kgbghib9uw1BZqSKei5mBYD9Z6YBN03g4dYNGYKL+0b3
+         fUVlnQJ2cksfXrvzDGkDYbSxRBFPWCO/XSxOwEE5K7yggeljsTWv4MpikI0FDsuUVcII
+         fVtIPh26Hs2gYjpMvQUMQbWNdwsU2Ppwb9dUdRs7nwQz3ixfkk7oBnxNjUY9G3EmAR6m
+         BmcrazOOUrneBM7/4NTAn/vvqpAPZ7jY56FkwKLa31k1JyxYQ+OWifI5AER9Ve2fduAF
+         HSvdYpqdOgBp+pr/wPyoTjd631SU5Wp+5WM5iP8MjuJMRrWLUeX0FEEGQK8OFThQSZKT
+         rwpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499925; x=1798104725;
+        d=1e100.net; s=20260707; t=1797499947; x=1798104747;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ubQiQzhoz/a/axIBJ24L5hLt2fWdjpD7677h/PAct8Q=;
-        b=teGR1RrnTGC45c4C61NQNRR5eRqOQLw04LwsuVwH6nPZOA5eGcE9LsX3rneTXfO4Xf
-         irU5Zi7EtVXRB5ibI9pG1G0uX3pESTiYmO9mptDNevhSh0nH+fLECe7EmZI1sz5CtFCq
-         oWwUkByd0yYE91gUovVm1gQHD+xXXdDrNw1DtjQefQSE4nPPr0+Y1UacyS5yTOCScyWw
-         gjh4qH3e3z3WLp5A5ET1/sG2/sw5QQDk2sIxpyHiggFuk3sT2a1gU55Bqu4KC0VKNlne
-         ap+VFuKDxcP1sKHb3IerUNLl7rNwSU6aFQMt6gF8jDcpqqRPt7uKTYS5kvp95+OsbBQi
-         vAwQ==
-X-Forwarded-Encrypted: i=1; AL+hErFrKBOzRPJ/tAitQALALVBk4ZpRsC8bV5V1FP53+oTSH+yBVTgsvUEN0gY2QdnHqsYX+huiK+jol7xC7Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGj4HCAy8rJ4JAOOtFs21FFwV9Q2SUe1qNoAe7Al6IWvROLNyIT
-	Y0aHKNLWxzr/+tjQu4ILsc7oW4MzN7RipBrt6cMloIN1BFsT45o/sRfU
-X-Gm-Gg: AZFdTZcvHQaOfbXe+gbUEp8k2+muc4ANG2qydt4jiKzbyaggI/3exCX09Eee8hA5Ed8
-	v2w14wkyoCWD6FTlRIxldHdrv574cpzCoybrSAi/C4+K/JVAW6mycHlXNAIOCCPstoo3ieHwdS2
-	3oP9I9vV3RgM58w7EcPiEdV+I20gu6F+cJr6ah2QGekjNE968HBCs111bBEWlNUB+Os7iVMwIDL
-	97oC44cAAh9KbxBe7nK4WsPgCqM7bSb/k/Fl98P59HFmiPysOChOm5C7C/Cx+suBTTROJam32oY
-	NaiI4MyioTFE/fDwllOvUzZQ4OhcBLzGcQuQ1a1AVi9qpaeUP1i+DtjWUrrRj1jzTqu7TnPz2Q1
-	f7kh4IjM4OVEyazvVHQ8rOQ00iwgo3RCtDTzJrCkWmWSRtGVpPnuL+qMFbqkVwVrl+WlWsbrb+0
-	2qa18sqntVGZ6tWUhJEdfuLaGTAKF7oQnHq4Jtyo3miYx9F6WePHDB3wh3jRp+h7mvQijIkHFoL
-	gbD4WzRCofZpquzRHzAhsT3GJptASRIOjDPseyBh3fV80dMjPVWl0i+iZFm57N5Nv9HNcT5E09u
-	0wrabKkW5WY7+RtSQeQXIrSuef1nBlpxyF8OEoDuoGJFVYNwCCvV9u9Nq43ffafdCkHAi5Cq1hE
-	kBMBxJg/OT96+UPT90rAZBezSwobmpt5q2OsEgaku4YLJsRc6
-X-Received: by 2002:a17:903:2301:b0:2f0:2250:7abd with SMTP id d9443c01a7336-2f548b6c038mr14504785ad.10.1797499924473;
-        Thu, 17 Dec 2026 01:32:04 -0800 (PST)
+        bh=xsX8ir+H+ngd45VO+JZb5rWY4NrciaD+V6J5WWRimzo=;
+        b=HwS3KrslL3Atgij8YzzuQvhftFeOZM0YnQNukauTzxe7RyQOwi69oEyGloo5gBZqls
+         AXZ7u15mdDqrm0yBdXbxcxj1ZALMHVRtQ5Is6LXRQI5RYFvy267pp6ghHqgCOFmrfpyx
+         sT8EltKmI7yXd6JMOaTmcI9lNYldD+eH2TlkTZp2nV2r8ojxeaCUPjR5HKYU7Zw+LU3E
+         fJgSB/n5VfYUq3IJNu4m/LjoDpWRqV7M5uZA9gbTlY5TQhkLHGGpAJ5U/e69xRUmcsny
+         8N7wi40KQWLNU1UfhqMLZyrLUOR2QPICpI09dL1bYOKLPZulntt7+A9GF1kYKDLRNqLI
+         QyDg==
+X-Forwarded-Encrypted: i=1; AL+hErFy6iwHZcxY2KSVcfLaNME93I9rk4kJhiIZDBWhQYnCix9pMCsQo+Wod2JRieNelgktS5t13mabf2pucw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFfvZOYJcz7t/+YacbLfZhcBV59wAP5zpRRNKT5nJrg/r1Uj1w6
+	XmsXqfYkU+ZT9lpy1OGD6RjgUqYbiLGgr/ByTr3xj/2idGJiMrOIti+cmwxeCYZAamOiRVb3
+X-Gm-Gg: AZFdTZfcDcL2tcbOsayzWE4v08otXqYRlOClqnceEDeB0uKKCcJDQDFq8oqnplm9I6P
+	XIhjVRtVHNjY9LmRJmIZyxdah81UTWsawp7JayPKr6VWnxUxTJ/jtbwsxO00zFYQm88SMMRqYLS
+	PrMKNVHmXtHmskYX9N1dIi2A1APVvxkaEQa5tnmPkutco++/knBBoaguLSxVq06qrUQuEfc8bEr
+	f+BB4fwRb2+omRhW9vvjT04J5Jr/uw9Hd13EO6C2qdYNiBr7LAD4H9cCueZHCw6I0cHckFOyMnq
+	LHdvPfKgrflCkA4hFt0faT0qkOnYkMkqrkKANFa6nJL7w0vEoMGcpaJk/nLYf2UR0zIY/S7ffpf
+	FLtkvBKmkJRcEApzrp+EYRBfXbkf08ZJElNjM5oO+vvJiS68sVAY1RZ0yVkj+jd/eyXgeyjrfXU
+	a68+lh+FzKrWtV7E9FkJRPsLn+oefyp3EkItCJw7t0cbQo8SnhgxJvak1LTpmmj1O0VbElx+RDk
+	js+PBqmSmC/5QqBshFCSVLGIl7N7zja4+cnCOrjZCzRhP+O5gscXbhn92jD8sUvkFYRzFV4aRxb
+	Z9P4WXMygL7azdtlBsrX8GtV4SAq+STJMc43nQnC2GQ0NHiUzvwDXwh4p9mjBG8Fa/169GETXWy
+	SJKoIukUof8cESD9tuyj/ZVDojYWbiNgQQYcXbG/6L3tQCYY=
+X-Received: by 2002:a17:903:2350:b0:2f5:3d6:8756 with SMTP id d9443c01a7336-2f548ed8e96mr13018655ad.51.1797499946676;
+        Thu, 17 Dec 2026 01:32:26 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5332fc90bsm31823015ad.21.2026.12.17.01.31.57
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5332fc90bsm31823015ad.21.2026.12.17.01.32.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:32:03 -0800 (PST)
+        Thu, 17 Dec 2026 01:32:26 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,
 	=?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
@@ -88,9 +88,9 @@ Cc: Drew Fustini <fustini@kernel.org>,
 	linux-pwm@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] pwm: th1520: preserve latched polarity when rounding waveforms
-Date: Thu, 17 Dec 2026 17:31:37 +0800
-Message-ID: <20261217-batch4-work-v2-1-41a94471a302@gmail.com>
+Subject: [PATCH v2 2/2] pwm: th1520: choose polarity from rounded cycle counts
+Date: Thu, 17 Dec 2026 17:31:38 +0800
+Message-ID: <20261217-batch4-work-v2-2-41a94471a302@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217-batch4-work-v2-0-41a94471a302@gmail.com>
 References: <20261217-batch4-work-v2-0-41a94471a302@gmail.com>
@@ -98,8 +98,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_013206_480901_227F7450 
-X-CRM114-Status: GOOD (  19.46  )
+X-CRM114-CacheID: sfid-20261217_013227_773351_1AB0D05A 
+X-CRM114-Status: UNSURE (   9.71  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,251 +122,49 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The TH1520 latches output polarity when a channel first starts. Checking
-for polarity changes only in write_waveform() allows the rounding
-callback to advertise configurations that cannot be applied. Constant
-levels on a previously inverted channel are also rejected, and a zero
-first-phase register is mistaken for a disabled channel.
+For a 3000 ns period, 1500 ns duty and 1500 ns offset at 1 MHz, selecting
+inverted polarity from requested nanoseconds produces a 2000 ns offset
+after rounding. The callback reports success even though the offset grew.
 
-Remember the selected polarity and logical enable state per channel.
-Apply the polarity constraint during rounding, represent constant levels
-with that polarity, and report any unavoidable offset rounding up.
-Disabling produces static low for either polarity and clears START from
-configuration-update writes. Track enable state independently of the
-first-phase count, which can be zero for constant high.
-
-Seed the polarity state conservatively from retained control, period and
-first-phase registers. Live updates can clear START and zero-duty output
-can clear the first-phase count, so those two registers alone do not
-identify all configured channels after rebind.
+Select the initial polarity from rounded cycle counts and require the
+rounded high time to be strictly below the period before selecting an
+inverted nonconstant waveform. Saturated counts must not turn a full-duty
+request into an inverted zero first-phase value. Already started channels
+retain the polarity used by the rounding and write paths.
 
 Fixes: e03724aac758 ("pwm: Add Rust driver for T-HEAD TH1520 SoC")
 Cc: stable@vger.kernel.org
 Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
- drivers/pwm/pwm_th1520.rs | 112 +++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 90 insertions(+), 22 deletions(-)
+ drivers/pwm/pwm_th1520.rs | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/pwm/pwm_th1520.rs b/drivers/pwm/pwm_th1520.rs
-index 728993998446..020b4eb1a674 100644
+index 020b4eb1a674..64af5b093bd0 100644
 --- a/drivers/pwm/pwm_th1520.rs
 +++ b/drivers/pwm/pwm_th1520.rs
-@@ -14,8 +14,10 @@
- //!   latched and take effect at the start of the next period.
- //! - Polarity is handled via a simple hardware inversion bit; arbitrary
- //!   duty cycle offsets are not supported.
--//! - Disabling a channel is achieved by configuring its duty cycle to zero to
--//!   produce a static low output. Clearing the `start` does not reliably
-+//! - Polarity can only be changed before a channel has been started for the first time.
-+//!   Configured channels are conservatively treated as having started on probe.
-+//! - Disabling a channel is achieved by configuring a static low output
-+//!   according to its latched polarity. Clearing the `start` does not reliably
- //!   force the static inactive level defined by the `INACTOUT` bit. Hence
- //!   this method is not used in this driver.
- //!
-@@ -31,10 +33,12 @@
-         mem::DevresIoMem,
-         Io, //
-     },
-+    new_mutex,
-     of,
-     platform,
-     prelude::*,
-     pwm,
-+    sync::Mutex,
-     time, //
- };
+@@ -148,6 +148,7 @@ fn round_waveform_tohw(
+         }
  
-@@ -86,12 +90,22 @@ struct Th1520WfHw {
-     enabled: bool,
- }
- 
-+/// Polarity and requested output state for one channel.
-+#[derive(Copy, Clone, Default)]
-+struct ChannelState {
-+    started: bool,
-+    inverted: bool,
-+    enabled: bool,
-+}
-+
- /// The driver's private data struct. It holds all necessary devres managed resources.
- #[pin_data(PinnedDrop)]
- struct Th1520PwmDriverData {
-     #[pin]
-     iomem: DevresIoMem<TH1520_PWM_REG_SIZE>,
-     clk: Clk,
-+    #[pin]
-+    channels: Mutex<[ChannelState; TH1520_MAX_PWM_NUM as usize]>,
- }
- 
- impl pwm::PwmOps for Th1520PwmDriverData {
-@@ -99,7 +113,7 @@ impl pwm::PwmOps for Th1520PwmDriverData {
- 
-     fn round_waveform_tohw(
-         chip: &pwm::Chip<Self>,
--        _pwm: &pwm::Device,
-+        pwm: &pwm::Device,
-         wf: &pwm::Waveform,
-     ) -> Result<pwm::RoundedWaveform<Self::WfHw>> {
-         let data = chip.drvdata();
-@@ -137,11 +151,26 @@ fn round_waveform_tohw(
+         let mut duty_cycles = ns_to_cycles(wf.duty_length_ns, rate_hz).min(u64::from(u32::MAX));
++        let offset_cycles = ns_to_cycles(wf.duty_offset_ns, rate_hz).min(u64::from(u32::MAX));
  
          let mut ctrl_val = TH1520_PWM_CONTINUOUS_MODE;
  
--        let is_inversed = wf.duty_length_ns > 0
--            && wf.duty_offset_ns > 0
--            && wf.duty_offset_ns >= wf.period_length_ns.saturating_sub(wf.duty_length_ns);
-+        // A channel's polarity is latched by its first start. Apply the constraint here
-+        // so that the rounding and write callbacks describe the same configurations.
-+        let channel = data.channels.lock()[pwm.hwpwm() as usize];
-+        let is_inversed = if channel.started {
-+            channel.inverted
-+        } else {
-+            wf.duty_length_ns > 0
-+                && wf.duty_offset_ns > 0
-+                && wf.duty_offset_ns >= wf.period_length_ns.saturating_sub(wf.duty_length_ns)
-+        };
+@@ -157,9 +158,10 @@ fn round_waveform_tohw(
+         let is_inversed = if channel.started {
+             channel.inverted
+         } else {
+-            wf.duty_length_ns > 0
+-                && wf.duty_offset_ns > 0
+-                && wf.duty_offset_ns >= wf.period_length_ns.saturating_sub(wf.duty_length_ns)
++            duty_cycles > 0
++                && duty_cycles < period_cycles
++                && offset_cycles > 0
++                && duty_cycles + offset_cycles >= period_cycles
+         };
          if is_inversed {
              duty_cycles = period_cycles - duty_cycles;
-+            // The offset is unique once the period, high time and polarity are fixed.
-+            // Constant levels have no edge and use the canonical zero offset.
-+            if duty_cycles > 0
-+                && duty_cycles < period_cycles
-+                && cycles_to_ns(duty_cycles as u32, rate_hz) > wf.duty_offset_ns
-+            {
-+                status = 1;
-+            }
-         } else {
-             ctrl_val |= TH1520_PWM_FPOUT;
-         }
-@@ -181,7 +210,7 @@ fn round_waveform_fromhw(
-         let data = chip.drvdata();
-         let rate_hz = data.clk.rate().as_hz() as u64;
- 
--        if wfhw.period_cycles == 0 {
-+        if !wfhw.enabled || wfhw.period_cycles == 0 {
-             dev_dbg!(
-                 chip.device(),
-                 "HW state has zero period, reporting as disabled.\n"
-@@ -204,7 +233,11 @@ fn round_waveform_fromhw(
-             // For an inverted signal, `duty_length_ns` is the high time (period - low_time).
-             wf.duty_length_ns = cycles_to_ns(original_duty_cycles, rate_hz);
-             // The offset is the initial low time, which is what the hardware register provides.
--            wf.duty_offset_ns = cycles_to_ns(duty_cycles, rate_hz);
-+            wf.duty_offset_ns = if original_duty_cycles == 0 || duty_cycles == 0 {
-+                0
-+            } else {
-+                cycles_to_ns(duty_cycles, rate_hz)
-+            };
-         }
- 
-         Ok(())
-@@ -227,7 +260,7 @@ fn read_waveform(
-             period_cycles,
-             duty_cycles,
-             ctrl_val: ctrl,
--            enabled: duty_cycles != 0,
-+            enabled: data.channels.lock()[hwpwm as usize].enabled,
-         };
- 
-         dev_dbg!(
-@@ -252,22 +285,31 @@ fn write_waveform(
-         let data = chip.drvdata();
-         let hwpwm = pwm.hwpwm();
-         let iomap = data.iomem.access(parent_dev)?;
--        let duty_cycles = iomap.try_read32(th1520_pwm_fp(hwpwm))?;
--        let was_enabled = duty_cycles != 0;
-+        let ctrl = iomap.try_read32(th1520_pwm_ctrl(hwpwm))?;
-+        let mut channels = data.channels.lock();
-+        let channel = &mut channels[hwpwm as usize];
-+        let was_started = channel.started;
-+        let was_enabled = channel.enabled;
- 
-         if !wfhw.enabled {
--            dev_dbg!(chip.device(), "PWM-{}: Disabling channel.\n", hwpwm);
--            if was_enabled {
--                iomap.try_write32(wfhw.ctrl_val, th1520_pwm_ctrl(hwpwm))?;
--                iomap.try_write32(0, th1520_pwm_fp(hwpwm))?;
--                iomap.try_write32(
--                    wfhw.ctrl_val | TH1520_PWM_CFG_UPDATE,
--                    th1520_pwm_ctrl(hwpwm),
--                )?;
-+            if was_started {
-+                // Keep the latched polarity and never issue START together with CFG_UPDATE.
-+                let ctrl = ctrl & !(TH1520_PWM_START | TH1520_PWM_CFG_UPDATE);
-+                let period = iomap.try_read32(th1520_pwm_per(hwpwm))?;
-+                let low_cycles = if channel.inverted { period } else { 0 };
-+                iomap.try_write32(ctrl, th1520_pwm_ctrl(hwpwm))?;
-+                iomap.try_write32(low_cycles, th1520_pwm_fp(hwpwm))?;
-+                iomap.try_write32(ctrl | TH1520_PWM_CFG_UPDATE, th1520_pwm_ctrl(hwpwm))?;
-             }
-+            channel.enabled = false;
-             return Ok(());
-         }
- 
-+        let inverted = wfhw.ctrl_val & TH1520_PWM_FPOUT == 0;
-+        if was_started && channel.inverted != inverted {
-+            return Err(EINVAL);
-+        }
-+
-         iomap.try_write32(wfhw.ctrl_val, th1520_pwm_ctrl(hwpwm))?;
-         iomap.try_write32(wfhw.period_cycles, th1520_pwm_per(hwpwm))?;
-         iomap.try_write32(wfhw.duty_cycles, th1520_pwm_fp(hwpwm))?;
-@@ -276,12 +318,15 @@ fn write_waveform(
-             th1520_pwm_ctrl(hwpwm),
-         )?;
- 
--        // The `TH1520_PWM_START` bit must be written in a separate, final transaction, and
--        // only when enabling the channel from a disabled state.
-+        // Issue START separately when enabling. FP == 0 can also mean constant high.
-         if !was_enabled {
-             iomap.try_write32(wfhw.ctrl_val | TH1520_PWM_START, th1520_pwm_ctrl(hwpwm))?;
-         }
- 
-+        channel.started = true;
-+        channel.inverted = inverted;
-+        channel.enabled = true;
-+
-         dev_dbg!(
-             chip.device(),
-             "PWM-{}: Wrote {}/{} cycles",
-@@ -343,12 +388,35 @@ fn probe<'bound>(
-             return Err(EINVAL);
-         }
- 
-+        let iomap = request.iomap_sized::<TH1520_PWM_REG_SIZE>()?;
-+
-+        // START is not a persistent history bit. Live updates can clear it and a
-+        // zero-duty output can clear FP, so also recognize retained configuration.
-+        // Treating configured channels as started avoids changing a latched polarity
-+        // after unbind/rebind. A completely reset register bank starts afresh.
-+        let mut channels = [ChannelState::default(); TH1520_MAX_PWM_NUM as usize];
-+        for channel in 0..TH1520_MAX_PWM_NUM {
-+            let ctrl = iomap.try_read32(th1520_pwm_ctrl(channel))?;
-+            let period = iomap.try_read32(th1520_pwm_per(channel))?;
-+            let duty = iomap.try_read32(th1520_pwm_fp(channel))?;
-+            channels[channel as usize] = ChannelState {
-+                started: ctrl
-+                    & (TH1520_PWM_START | TH1520_PWM_CFG_UPDATE | TH1520_PWM_CONTINUOUS_MODE)
-+                    != 0
-+                    || period != 0
-+                    || duty != 0,
-+                inverted: ctrl & TH1520_PWM_FPOUT == 0,
-+                enabled: period != 0,
-+            };
-+        }
-+
-         let chip = pwm::Chip::new(
-             dev,
-             TH1520_MAX_PWM_NUM,
-             try_pin_init!(Th1520PwmDriverData {
--                iomem <- request.iomap_sized::<TH1520_PWM_REG_SIZE>()?.into_devres(),
-+                iomem <- iomap.into_devres(),
-                 clk <- clk,
-+                channels <- new_mutex!(channels),
-             }),
-         )?;
- 
 
 -- 
 2.43.0
