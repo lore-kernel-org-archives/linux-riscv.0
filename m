@@ -2,77 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8F460A2616
-	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 13:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D09606A323
+	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 13:56:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ErHcw7hG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WjsgQr9U;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6RipJbD0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=m8it1MO5sg3ymakp53EiSS/3EFfP7b4EJ/Nk9KPL5GY=; b=ErHcw7hGuoLOwag8oSD7QdNZ80
-	sNGVMBtuWkIdqfcwaf6dgZ64WwGGc6CcZ7RYtgkqimeUI3VYltwc51fGUqTPaiA37KK/VR9fZxthg
-	oboYVxxs04uU9ma/7z95oV6kTbtc6WL7EA7bTKVj2vnLwtFSPzU8j/NW1pcjGa4lXVm0dCszd6VXS
-	kWtlt77nXzvgorYWx6lurLZFYJSYSyvKZHxqF73BvQH2RVietebbrcIDWk+LZ0jvpByBKbB0bZxeS
-	8PkaVhdzN7l57LmDzOczsFakMUtnVj/+kgMZAhwd9rI8YL4ADUz12qNvNgkx1dnil/qS0Wuv5V8BO
-	mOnsoP0g==;
+	bh=1yNhZn/ISNoKkp5TsiRGzG5wXzBevfRXt0epG7cmgtU=; b=WjsgQr9ULrz2fO6z+Ytnu6vCiQ
+	MCLTs2HGaxGEve/mLPhJX2kdnlJ9PWCuqnzZl/Hozz/ueZCJig+oQPWda+iECgtHraCG8sAeqlbYp
+	HQ6kiwx5A4wvlDJx1mPU7pgQMKKoqHuwso2jMvPZnVpaT0sywth3hwYkgHBjcZf7wWzRc8S32uKBU
+	RlPEy3HeQk7eUwt5mVshlMfyJEy+/CuAscx+DzVFEsZFXqUUpqW48f8mduO1UgtVEtHiW2aNz44UE
+	nAd3vV6mvAsJdnWSQL1P33q50PoAT39RMrmD2mJUrswSM7BqaSwKDffScR215+tiCfvA98cO52sa7
+	OSnBWomw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBkc-0000000Gv0m-3m26;
-	Thu, 17 Dec 2026 13:42:31 +0000
-Received: from atcsqr.andestech.com ([220.128.198.184])
+	id 1xeBy8-0000000GwpB-1EjA;
+	Thu, 17 Dec 2026 13:56:28 +0000
+Received: from smtprelay0013.hostedemail.com ([216.40.44.13] helo=relay.hostedemail.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBkS-0000000Guto-3vQD
-	for linux-riscv@lists.infradead.org;
-	Thu, 17 Dec 2026 13:42:28 +0000
-Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
-	by Atcsqr.andestech.com with ESMTPS id 6BHDfc01036835
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 17 Dec 2026 21:41:38 +0800 (+08)
-	(envelope-from cl634@andestech.com)
-Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
- (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 17 Dec
- 2026 21:41:39 +0800
-Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
- (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 17 Dec
- 2026 21:41:38 +0800
-From: CL Wang <cl634@andestech.com>
-To: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-        Palmer Dabbelt <palmer@dabbelt.com>,
-        "Albert
- Ou" <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
-CC: <linux-i2c@vger.kernel.org>, <devicetree@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
-        "Ben
- Zong-You Xie" <ben717@andestech.com>,
-        Tim Shih-Ting Ouyang
-	<tim609@andestech.com>,
-        CL Wang <cl634@andestech.com>
-Subject: [PATCH v6 2/4] i2c: atciic100: Add ATCIIC100 I2C driver
-Date: Thu, 17 Dec 2026 21:41:23 +0800
-Message-ID: <20261217134125.370158-3-cl634@andestech.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261217134125.370158-1-cl634@andestech.com>
-References: <20261217134125.370158-1-cl634@andestech.com>
+	id 1xeBy4-0000000GwoV-3O1R;
+	Thu, 17 Dec 2026 13:56:26 +0000
+Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0BEDD1202B8;
+	Thu, 17 Dec 2026 13:56:17 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id B330C20027;
+	Thu, 17 Dec 2026 13:56:08 +0000 (UTC)
+Date: Thu, 17 Dec 2026 08:56:07 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Mark Rutland <mark.rutland@arm.com>
+Cc: Ian Rogers <irogers@google.com>, Borislav Petkov <bp@alien8.de>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
+ mingo@redhat.com, tglx@kernel.org, dave.hansen@linux.intel.com,
+ x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org,
+ linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org,
+ hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
+ borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org,
+ luis.augenstein@tngtech.com, maximilian.huber@tngtech.com,
+ gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org,
+ namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com,
+ dylanbhatch@google.com
+Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
+ unwinding
+Message-ID: <20261217085607.24ae69f8@gandalf.local.home>
+In-Reply-To: <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
+References: <20261217054630.1711222-1-irogers@google.com>
+	<20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
+	<CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+	<ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
- ATCPCS34.andestech.com (10.0.1.134)
-X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL: Atcsqr.andestech.com 6BHDfc01036835
+X-Stat-Signature: bywzzihzzf4nruu5xwdc1mx4jiisqg3q
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: B330C20027
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19V4Rc9q1PVzfKsddUeueG8ADn+vGnBpxg=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=tHhiCqerAglPy5c/EPJpmdVaMRUgMR4XOdozlTmhvLY=; b=6RipJbD0mUqdiaEFI52XvlXECRFt6GDHl/ieN1k1qh53HQmq4GSH9z3MJfGzcJT87wQ0tdQKldlsNZhYQZDnE4GY2SZmYtCBkcZ9v+nmq9B6sEvZ2hm/NHIpcNxbpcFlkbatWln0ArMQlZArwOqIfih2O8xFkj4vPwf40A1o5Vg=
+X-HE-Tag: 1797515768-479139
+X-HE-Meta: U2FsdGVkX19vt9Ok6ke/454aTNjqAvabXvolTDLu3RcCeReRgWPpFQiF0uViQwv7tDIMY5QQ6aihr1RMtIaXpVqXMc+mad7avhMTswe8UW06y7Fe78FGKU1Fx+l8rtZ1hgep8U7FNwJcMfGNSeo07oPcVskTSay6sUYEtE3dcyu+TZvZZ43VU8aQAAhGZQwGj2euQ9gQM/Snb2O/s0j8gnL5rASov52D9BANRv7tI3/QRs6qRQ4PhHQx6CRNFspjfy7OTXFYLswHXMYWNw/k8FjzNfq5GajEfEqtbqKr89S9NRBSCjdXF6QSuguOWv5oHM2gT0D+s+de+oMwzAwY92ORWASyQ1IBYyR3pjQc9DWIwkSdDQPj8Cgtj6X8zU5E
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_054221_318335_F7A7F22D 
-X-CRM114-Status: GOOD (  32.01  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261217_055624_999863_F638FDE5 
+X-CRM114-Status: GOOD (  15.37  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,691 +89,48 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ben Zong-You Xie <ben717@andestech.com>
+On Thu, 17 Dec 2026 09:21:51 +0000
+Mark Rutland <mark.rutland@arm.com> wrote:
 
-Add driver for the Andes ATCIIC100 I2C controller.
+> Ian, that wasn't a universal sentiment from the people present in that
+> meeting.
+> 
+> Steven had said that since you planned to delete stuff, it was worth
+> sending a new version with that deleted before he would review. That
+> didn't need to be *today*.
+> 
+> I requested that you wait until January, given that people needed time
+> to ingest the series, and it would trivially take days to go over one
+> version of the series.
+> 
+> Going forwards, please wait. This is on my queue to look at in January.
 
-This controller supports:
- - Controller mode
- - Interrupt and polling transfers
- - Up to 256 bytes per message
- - Configurable bus speed
+This is my fault. I did request this to be sent as soon as he had it ready.
+Most everyone else is busy doing other things and then they are going to
+take a holiday break (as Linus requested). I just started a new job and do
+not have the vacation to take off so I get Christmas and New Years off and
+nothing more. During this time I will be working.
 
-Signed-off-by: Ben Zong-You Xie <ben717@andestech.com>
-Co-developed-by: CL Wang <cl634@andestech.com>
-Signed-off-by: CL Wang <cl634@andestech.com>
----
-Changes in v6:
-  - Renamed the driver to i2c-atciic100.c, the Kconfig symbol to
-    I2C_ATCIIC100 and the function prefix to atciic.
-  - Made the i2c_algorithm const.
-  - Selected REGMAP_MMIO.
-  - Reset and set up the controller before requesting the IRQ and
-    adding the adapter, and disabled the controller on unbind.
-  - Disabled the interrupts and waited for the IRQ handler at the end
-    of every transfer.
-  - Reset the controller on errors.
-  - Replaced the spinlock with synchronize_irq().
-  - Handled the FIFO according to the transfer direction and bounded
-    it by the remaining length.
-  - Sent a STOP only after the last message, so combined transfers use
-    a repeated START.
-  - Programmed the bus timing from the APB clock and the
-    clock-frequency property.
-  - Dropped SMBus Quick (zero-length messages are not supported).
-  - Checked the return value of the regmap calls in probe and in the
-    transfer path.
+Since everyone else will be off, I'll actually have time to look at Ian's
+code so I asked him to send what he has now. Because I want to be reviewing
+his latest work and not something that is already going to change.
 
- drivers/i2c/busses/Kconfig         |  12 +
- drivers/i2c/busses/Makefile        |   1 +
- drivers/i2c/busses/i2c-atciic100.c | 593 +++++++++++++++++++++++++++++
- 3 files changed, 606 insertions(+)
- create mode 100644 drivers/i2c/busses/i2c-atciic100.c
+Waiting for January means I'll likely be swamped with other things by then
+and will have wasted the time between Christmas and New Years. So I really
+did want him to send it again now (well, he could have waited until next
+week, because I won't be able to get to it until after Christmas).
 
-diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
-index 1bebffc7d1b8..d828ebbfbf46 100644
---- a/drivers/i2c/busses/Kconfig
-+++ b/drivers/i2c/busses/Kconfig
-@@ -446,6 +446,18 @@ config I2C_AT91_SLAVE_EXPERIMENTAL
- 	    - There are some mismatches with a SAMA5D4 as slave and a SAMA5D2 as
- 	    master.
- 
-+config I2C_ATCIIC100
-+	tristate "Andes ATCIIC100 I2C controller"
-+	depends on ARCH_ANDES || COMPILE_TEST
-+	select REGMAP_MMIO
-+	help
-+	  If you say yes to this option, support will be included for the
-+	  Andes ATCIIC100 I2C controller, found in the AE350 platform and the
-+	  QiLai SoC.
-+
-+	  This support is also available as a module. If so, the module
-+	  will be called i2c-atciic100.
-+
- config I2C_AU1550
- 	tristate "Au1550/Au1200/Au1300 SMBus interface"
- 	depends on MIPS_ALCHEMY
-diff --git a/drivers/i2c/busses/Makefile b/drivers/i2c/busses/Makefile
-index f19df25eb9e2..efe0d2c195e6 100644
---- a/drivers/i2c/busses/Makefile
-+++ b/drivers/i2c/busses/Makefile
-@@ -41,6 +41,7 @@ obj-$(CONFIG_I2C_ASPEED)	+= i2c-aspeed.o
- obj-$(CONFIG_I2C_AT91)		+= i2c-at91.o
- i2c-at91-y			:= i2c-at91-core.o i2c-at91-master.o
- i2c-at91-$(CONFIG_I2C_AT91_SLAVE_EXPERIMENTAL)	+= i2c-at91-slave.o
-+obj-$(CONFIG_I2C_ATCIIC100)	+= i2c-atciic100.o
- obj-$(CONFIG_I2C_AU1550)	+= i2c-au1550.o
- obj-$(CONFIG_I2C_AXXIA)		+= i2c-axxia.o
- obj-$(CONFIG_I2C_BCM2835)	+= i2c-bcm2835.o
-diff --git a/drivers/i2c/busses/i2c-atciic100.c b/drivers/i2c/busses/i2c-atciic100.c
-new file mode 100644
-index 000000000000..a1658e941887
---- /dev/null
-+++ b/drivers/i2c/busses/i2c-atciic100.c
-@@ -0,0 +1,593 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Driver for Andes ATCIIC100 I2C controller, used in Andes AE350 platform and
-+ * QiLai SoC
-+ *
-+ * Copyright (C) 2026 Andes Technology Corporation.
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/completion.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/i2c.h>
-+#include <linux/interrupt.h>
-+#include <linux/jiffies.h>
-+#include <linux/math.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/string.h>
-+#include <linux/time64.h>
-+#include <linux/types.h>
-+
-+#define ATCIIC_ID_REG			0x0
-+#define ATCIIC_ID_MASK			GENMASK(31, 8)
-+#define ATCIIC_ID			0x020210
-+
-+#define ATCIIC_CFG_REG			0x10
-+#define ATCIIC_CFG_FIFOSIZE		GENMASK(1, 0)
-+
-+#define ATCIIC_INTEN_REG		0x14
-+#define ATCIIC_INTEN_FIFO_EMPTY		BIT(0)
-+#define ATCIIC_INTEN_FIFO_FULL		BIT(1)
-+#define ATCIIC_INTEN_CMPL		BIT(9)
-+
-+#define ATCIIC_STATUS_REG		0x18
-+#define ATCIIC_STATUS_FIFO_EMPTY	BIT(0)
-+#define ATCIIC_STATUS_FIFO_FULL		BIT(1)
-+#define ATCIIC_STATUS_ADDR_HIT		BIT(3)
-+#define ATCIIC_STATUS_CMPL		BIT(9)
-+#define ATCIIC_STATUS_W1C		GENMASK(9, 3)
-+
-+#define ATCIIC_ADDR_REG			0x1C
-+
-+#define ATCIIC_DATA_REG			0x20
-+
-+#define ATCIIC_CTRL_REG			0x24
-+#define ATCIIC_CTRL_DATA_CNT		GENMASK(7, 0)
-+#define ATCIIC_CTRL_DIR			BIT(8)
-+#define ATCIIC_CTRL_PHASE_STOP		BIT(9)
-+#define ATCIIC_CTRL_PHASE_DATA		BIT(10)
-+#define ATCIIC_CTRL_PHASE_ADDR		BIT(11)
-+#define ATCIIC_CTRL_PHASE_START		BIT(12)
-+
-+#define ATCIIC_CMD_REG			0x28
-+#define ATCIIC_CMD_TRANS		0x1
-+#define ATCIIC_CMD_CLEAR_FIFO		0x4
-+#define ATCIIC_CMD_RESET		0x5
-+
-+#define ATCIIC_SETUP_REG		0x2C
-+#define ATCIIC_SETUP_IICEN		BIT(0)
-+#define ATCIIC_SETUP_REQ		BIT(2)
-+#define ATCIIC_SETUP_T_SCLHI		GENMASK(12, 4)
-+#define ATCIIC_SETUP_T_SCLRATIO		BIT(13)
-+#define ATCIIC_SETUP_T_HDDAT		GENMASK(20, 16)
-+#define ATCIIC_SETUP_T_SP		GENMASK(23, 21)
-+#define ATCIIC_SETUP_T_SUDAT		GENMASK(28, 24)
-+
-+#define ATCIIC_TPM_REG			0x30
-+#define ATCIIC_TPM			GENMASK(4, 0)
-+
-+#define ATCIIC_SPIKE_NS			50
-+
-+#define ATCIIC_TIMEOUT_US		400000
-+#define ATCIIC_TIMEOUT			usecs_to_jiffies(ATCIIC_TIMEOUT_US)
-+
-+#define ATCIIC_MAX_DATA_LEN		256
-+
-+struct atciic {
-+	struct i2c_adapter adap;
-+	struct completion completion;
-+	struct regmap *map;
-+	u8 *buf;
-+	unsigned int fifo_size;
-+	int irq;
-+	u16 buf_len;
-+	bool addr_hit;
-+	bool xfer_done;
-+	bool read;
-+};
-+
-+static const struct regmap_config atciic_regmap_config = {
-+	.name = "atciic100",
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.pad_bits = 0,
-+	.max_register = ATCIIC_TPM_REG,
-+	.cache_type = REGCACHE_NONE,
-+};
-+
-+static bool atciic_xfer_common(struct atciic *i2c, unsigned int status)
-+{
-+	unsigned int fsize = i2c->fifo_size;
-+	unsigned int val;
-+
-+	/* Ignore late events once the transfer has been torn down */
-+	if (!i2c->buf)
-+		return false;
-+
-+	if (i2c->read) {
-+		if (status & ATCIIC_STATUS_FIFO_FULL) {
-+			fsize = min(fsize, i2c->buf_len);
-+			while (fsize--) {
-+				regmap_read(i2c->map, ATCIIC_DATA_REG, &val);
-+				*i2c->buf++ = (u8)val;
-+				i2c->buf_len--;
-+			}
-+		}
-+	} else if ((status & ATCIIC_STATUS_FIFO_EMPTY) && i2c->buf_len) {
-+		/* Disable the FIFO empty interrupt for the last write */
-+		if (i2c->buf_len <= fsize) {
-+			fsize = i2c->buf_len;
-+			regmap_clear_bits(i2c->map, ATCIIC_INTEN_REG,
-+					  ATCIIC_INTEN_FIFO_EMPTY);
-+		}
-+
-+		while (fsize--) {
-+			val = *i2c->buf++;
-+			regmap_write(i2c->map, ATCIIC_DATA_REG, val);
-+			i2c->buf_len--;
-+		}
-+	}
-+
-+	if (status & ATCIIC_STATUS_CMPL) {
-+		/* For a read, retrieve the remaining data in the FIFO */
-+		while (i2c->read && i2c->buf_len) {
-+			regmap_read(i2c->map, ATCIIC_STATUS_REG, &val);
-+			if (val & ATCIIC_STATUS_FIFO_EMPTY)
-+				break;
-+
-+			regmap_read(i2c->map, ATCIIC_DATA_REG, &val);
-+			*i2c->buf++ = (u8)val;
-+			i2c->buf_len--;
-+		}
-+
-+		i2c->addr_hit = status & ATCIIC_STATUS_ADDR_HIT;
-+		i2c->xfer_done = true;
-+
-+		regmap_write(i2c->map, ATCIIC_INTEN_REG, 0);
-+		/* Write 1 to clear the status */
-+		regmap_write(i2c->map, ATCIIC_STATUS_REG,
-+			     status & ATCIIC_STATUS_W1C);
-+		return true;
-+	}
-+
-+	return false;
-+}
-+
-+static irqreturn_t atciic_irq_handler(int irq, void *data)
-+{
-+	struct atciic *i2c = data;
-+	unsigned int i2c_status;
-+
-+	regmap_read(i2c->map, ATCIIC_STATUS_REG, &i2c_status);
-+	if (atciic_xfer_common(i2c, i2c_status))
-+		complete(&i2c->completion);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int atciic_send_stop(struct atciic *i2c)
-+{
-+	unsigned int val;
-+	int ret;
-+
-+	ret = regmap_write(i2c->map, ATCIIC_CTRL_REG, ATCIIC_CTRL_PHASE_STOP);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(i2c->map, ATCIIC_CMD_REG, ATCIIC_CMD_TRANS);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read_poll_timeout(i2c->map, ATCIIC_STATUS_REG, val,
-+				       val & ATCIIC_STATUS_CMPL, 10,
-+				       ATCIIC_TIMEOUT_US);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_write(i2c->map, ATCIIC_STATUS_REG,
-+			    val & ATCIIC_STATUS_W1C);
-+}
-+
-+static int atciic_xfer_wait(struct atciic *i2c, struct i2c_msg *msg,
-+			    bool stop)
-+{
-+	bool read = msg->flags & I2C_M_RD;
-+	unsigned int ctrl;
-+	unsigned int mask;
-+	unsigned int val;
-+	int ret;
-+
-+	i2c->buf = msg->buf;
-+	i2c->buf_len = msg->len;
-+	i2c->read = read;
-+	i2c->addr_hit = false;
-+	i2c->xfer_done = false;
-+	reinit_completion(&i2c->completion);
-+
-+	/* Zero in the data count field means 256 bytes */
-+	ctrl = FIELD_PREP(ATCIIC_CTRL_DATA_CNT, msg->len);
-+	ctrl |= ATCIIC_CTRL_PHASE_START | ATCIIC_CTRL_PHASE_ADDR |
-+		ATCIIC_CTRL_PHASE_DATA;
-+	/* Leave the bus held for a repeated START unless this is the last */
-+	if (stop)
-+		ctrl |= ATCIIC_CTRL_PHASE_STOP;
-+	if (read)
-+		ctrl |= ATCIIC_CTRL_DIR;
-+
-+	ret = regmap_write(i2c->map, ATCIIC_CTRL_REG, ctrl);
-+	if (ret)
-+		goto out;
-+
-+	ret = regmap_write(i2c->map, ATCIIC_ADDR_REG, msg->addr);
-+	if (ret)
-+		goto out;
-+
-+	if (i2c->irq > 0) {
-+		mask = ATCIIC_INTEN_CMPL;
-+		mask |= read ? ATCIIC_INTEN_FIFO_FULL : ATCIIC_INTEN_FIFO_EMPTY;
-+		ret = regmap_write(i2c->map, ATCIIC_INTEN_REG, mask);
-+		if (ret)
-+			goto out;
-+	}
-+
-+	ret = regmap_write(i2c->map, ATCIIC_CMD_REG, ATCIIC_CMD_TRANS);
-+	if (ret)
-+		goto out;
-+
-+	if (i2c->irq > 0) {
-+		if (!wait_for_completion_timeout(&i2c->completion,
-+						 ATCIIC_TIMEOUT)) {
-+			ret = -ETIMEDOUT;
-+			goto out;
-+		}
-+	} else {
-+		while (!i2c->xfer_done) {
-+			mask = ATCIIC_STATUS_CMPL;
-+			if (i2c->buf_len)
-+				mask |= read ? ATCIIC_STATUS_FIFO_FULL
-+					     : ATCIIC_STATUS_FIFO_EMPTY;
-+
-+			ret = regmap_read_poll_timeout(i2c->map,
-+						       ATCIIC_STATUS_REG,
-+						       val, val & mask, 2000,
-+						       ATCIIC_TIMEOUT_US);
-+			if (ret)
-+				goto out;
-+
-+			atciic_xfer_common(i2c, val);
-+		}
-+	}
-+
-+	if (!i2c->addr_hit) {
-+		ret = -ENXIO;
-+		goto out;
-+	}
-+
-+	/* Check if all data is successfully transferred */
-+	ret = regmap_read(i2c->map, ATCIIC_CTRL_REG, &ctrl);
-+	if (!ret && FIELD_GET(ATCIIC_CTRL_DATA_CNT, ctrl))
-+		ret = -EIO;
-+
-+out:
-+	/* Stop new interrupts and wait for a running handler to finish */
-+	regmap_write(i2c->map, ATCIIC_INTEN_REG, 0);
-+	if (i2c->irq > 0)
-+		synchronize_irq(i2c->irq);
-+
-+	i2c->buf = NULL;
-+	i2c->buf_len = 0;
-+
-+	/*
-+	 * On a NACK the transaction has completed: drop the unsent data and
-+	 * release the bus with a STOP if this message did not send one.
-+	 */
-+	if (ret == -ENXIO || ret == -EIO) {
-+		regmap_write(i2c->map, ATCIIC_CMD_REG, ATCIIC_CMD_CLEAR_FIFO);
-+		if (stop || !atciic_send_stop(i2c))
-+			return ret;
-+	}
-+
-+	/* Abort the transaction and flush the FIFO on other errors */
-+	if (ret)
-+		regmap_write(i2c->map, ATCIIC_CMD_REG, ATCIIC_CMD_RESET);
-+
-+	return ret;
-+}
-+
-+static int atciic_xfer(struct i2c_adapter *adap, struct i2c_msg *msg,
-+		       int num)
-+{
-+	struct atciic *i2c = i2c_get_adapdata(adap);
-+	int ret;
-+	int i;
-+
-+	for (i = 0; i < num; i++) {
-+		ret = atciic_xfer_wait(i2c, &msg[i], i == num - 1);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return num;
-+}
-+
-+static u32 atciic_func(struct i2c_adapter *adap)
-+{
-+	/* Zero-length messages are not supported, so no SMBus Quick */
-+	return I2C_FUNC_I2C | (I2C_FUNC_SMBUS_EMUL & ~I2C_FUNC_SMBUS_QUICK);
-+}
-+
-+static const struct i2c_algorithm atciic_algo = {
-+	.xfer = atciic_xfer,
-+	.functionality = atciic_func,
-+};
-+
-+static const struct i2c_adapter_quirks atciic_quirks = {
-+	.flags = I2C_AQ_NO_ZERO_LEN,
-+	.max_write_len = ATCIIC_MAX_DATA_LEN,
-+	.max_read_len = ATCIIC_MAX_DATA_LEN,
-+};
-+
-+/* Minimum SCL high/low, data setup and data hold times of a bus mode */
-+struct atciic_bus_spec {
-+	unsigned int high_ns;
-+	unsigned int low_ns;
-+	unsigned int su_ns;
-+	unsigned int hd_ns;
-+};
-+
-+static const struct atciic_bus_spec atciic_std_spec = {
-+	.high_ns = 4000,
-+	.low_ns = 4700,
-+	.su_ns = 250,
-+	.hd_ns = 300,
-+};
-+
-+static const struct atciic_bus_spec atciic_fast_spec = {
-+	.high_ns = 600,
-+	.low_ns = 1300,
-+	.su_ns = 100,
-+	.hd_ns = 300,
-+};
-+
-+static const struct atciic_bus_spec atciic_fastplus_spec = {
-+	.high_ns = 260,
-+	.low_ns = 500,
-+	.su_ns = 50,
-+	.hd_ns = 0,
-+};
-+
-+static unsigned int atciic_ns_to_cycles(unsigned long rate, unsigned int ns)
-+{
-+	return DIV_ROUND_UP_ULL((u64)ns * rate, NSEC_PER_SEC);
-+}
-+
-+/*
-+ * A Setup register timing lasts 2 + (2 + T_SP + n * k) * mult pclk cycles.
-+ * Return the smallest n that covers @cycles.
-+ */
-+static unsigned int atciic_timing_field(unsigned int cycles, unsigned int sp,
-+					unsigned int mult, unsigned int k)
-+{
-+	unsigned int units = DIV_ROUND_UP(cycles > 2 ? cycles - 2 : 0, mult);
-+
-+	if (units <= 2 + sp)
-+		return 0;
-+
-+	return DIV_ROUND_UP(units - 2 - sp, k);
-+}
-+
-+static int atciic_init_hw(struct atciic *i2c, unsigned long rate,
-+			  unsigned int bus_freq)
-+{
-+	const struct atciic_bus_spec *spec;
-+	unsigned int high, low, su, hd, spike;
-+	unsigned int sclhi, sudat, hddat;
-+	unsigned int period, units;
-+	unsigned int ratio, mult;
-+	unsigned int setup;
-+	unsigned int sp;
-+	int ret;
-+
-+	if (!rate || !bus_freq || bus_freq > I2C_MAX_FAST_MODE_PLUS_FREQ)
-+		return -EINVAL;
-+
-+	if (bus_freq <= I2C_MAX_STANDARD_MODE_FREQ) {
-+		spec = &atciic_std_spec;
-+		ratio = 1;
-+	} else if (bus_freq <= I2C_MAX_FAST_MODE_FREQ) {
-+		spec = &atciic_fast_spec;
-+		ratio = 2;
-+	} else {
-+		spec = &atciic_fastplus_spec;
-+		ratio = 2;
-+	}
-+
-+	/* All in pclk cycles */
-+	period = DIV_ROUND_UP(rate, bus_freq);
-+	high = atciic_ns_to_cycles(rate, spec->high_ns);
-+	low = atciic_ns_to_cycles(rate, spec->low_ns);
-+	su = atciic_ns_to_cycles(rate, spec->su_ns);
-+	hd = atciic_ns_to_cycles(rate, spec->hd_ns);
-+	spike = atciic_ns_to_cycles(rate, ATCIIC_SPIKE_NS);
-+
-+	/* Use the smallest timing multiplier that fits every field */
-+	for (mult = 1; mult <= FIELD_MAX(ATCIIC_TPM) + 1; mult++) {
-+		sp = DIV_ROUND_UP(spike, mult);
-+		sudat = atciic_timing_field(su, sp, mult, 1);
-+		hddat = atciic_timing_field(hd, sp, mult, 1);
-+		sclhi = max(atciic_timing_field(high, sp, mult, 1),
-+			    atciic_timing_field(low, sp, mult, ratio));
-+
-+		/* SCL period: 4 + (4 + 2 * T_SP + n * (1 + ratio)) * mult */
-+		units = DIV_ROUND_UP(period > 4 ? period - 4 : 0, mult);
-+		if (units > 4 + 2 * sp)
-+			sclhi = max(sclhi, DIV_ROUND_UP(units - 4 - 2 * sp,
-+							1 + ratio));
-+
-+		/* T_SCLHi must be greater than T_SP and T_HDDAT */
-+		sclhi = max3(sclhi, sp + 1, hddat + 1);
-+
-+		if (sp <= FIELD_MAX(ATCIIC_SETUP_T_SP) &&
-+		    sudat <= FIELD_MAX(ATCIIC_SETUP_T_SUDAT) &&
-+		    hddat <= FIELD_MAX(ATCIIC_SETUP_T_HDDAT) &&
-+		    sclhi <= FIELD_MAX(ATCIIC_SETUP_T_SCLHI))
-+			break;
-+	}
-+
-+	if (mult > FIELD_MAX(ATCIIC_TPM) + 1)
-+		return -ERANGE;
-+
-+	/* The multiplier may only be changed while the controller is off */
-+	ret = regmap_write(i2c->map, ATCIIC_SETUP_REG, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(i2c->map, ATCIIC_TPM_REG,
-+			   FIELD_PREP(ATCIIC_TPM, mult - 1));
-+	if (ret)
-+		return ret;
-+
-+	setup = FIELD_PREP(ATCIIC_SETUP_T_SUDAT, sudat) |
-+		FIELD_PREP(ATCIIC_SETUP_T_SP, sp) |
-+		FIELD_PREP(ATCIIC_SETUP_T_HDDAT, hddat) |
-+		FIELD_PREP(ATCIIC_SETUP_T_SCLHI, sclhi) |
-+		ATCIIC_SETUP_REQ | ATCIIC_SETUP_IICEN;
-+	if (ratio == 2)
-+		setup |= ATCIIC_SETUP_T_SCLRATIO;
-+
-+	return regmap_write(i2c->map, ATCIIC_SETUP_REG, setup);
-+}
-+
-+static void atciic_disable(void *data)
-+{
-+	struct atciic *i2c = data;
-+
-+	regmap_write(i2c->map, ATCIIC_INTEN_REG, 0);
-+	regmap_clear_bits(i2c->map, ATCIIC_SETUP_REG, ATCIIC_SETUP_IICEN);
-+}
-+
-+static int atciic_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct i2c_timings timings;
-+	struct i2c_adapter *adap;
-+	struct atciic *i2c;
-+	void __iomem *reg_base;
-+	struct clk *clk;
-+	unsigned int i2c_id;
-+	unsigned int cfg;
-+	int ret;
-+
-+	i2c = devm_kzalloc(dev, sizeof(*i2c), GFP_KERNEL);
-+	if (!i2c)
-+		return -ENOMEM;
-+
-+	reg_base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(reg_base))
-+		return dev_err_probe(dev, PTR_ERR(reg_base),
-+				     "failed to map I/O space\n");
-+
-+	i2c->map = devm_regmap_init_mmio(dev, reg_base,
-+					 &atciic_regmap_config);
-+	if (IS_ERR(i2c->map))
-+		return dev_err_probe(dev, PTR_ERR(i2c->map),
-+				     "failed to initialize regmap\n");
-+
-+	clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to get clock\n");
-+
-+	ret = regmap_read(i2c->map, ATCIIC_ID_REG, &i2c_id);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read hardware ID\n");
-+
-+	if (FIELD_GET(ATCIIC_ID_MASK, i2c_id) != ATCIIC_ID)
-+		return dev_err_probe(dev, -ENODEV,
-+				     "unmatched hardware ID 0x%x\n", i2c_id);
-+
-+	ret = regmap_write(i2c->map, ATCIIC_CMD_REG, ATCIIC_CMD_RESET);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to reset controller\n");
-+
-+	ret = regmap_read(i2c->map, ATCIIC_CFG_REG, &cfg);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to read configuration\n");
-+
-+	i2c->fifo_size = 2 << FIELD_GET(ATCIIC_CFG_FIFOSIZE, cfg);
-+
-+	init_completion(&i2c->completion);
-+
-+	i2c_parse_fw_timings(dev, &timings, true);
-+	ret = atciic_init_hw(i2c, clk_get_rate(clk), timings.bus_freq_hz);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to set up bus timing\n");
-+
-+	ret = devm_add_action_or_reset(dev, atciic_disable, i2c);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to register disable action\n");
-+
-+	i2c->irq = platform_get_irq_optional(pdev, 0);
-+	if (i2c->irq > 0) {
-+		ret = devm_request_irq(dev, i2c->irq, atciic_irq_handler, 0,
-+				       dev_name(dev), i2c);
-+		if (ret)
-+			return dev_err_probe(dev, ret,
-+					     "unable to request IRQ %d\n",
-+					     i2c->irq);
-+	} else if (i2c->irq == -ENXIO) {
-+		dev_warn(dev, "no IRQ resource, falling back to poll mode\n");
-+	} else {
-+		return dev_err_probe(dev, i2c->irq, "failed to get IRQ\n");
-+	}
-+
-+	adap = &i2c->adap;
-+	strscpy(adap->name, pdev->name, sizeof(adap->name));
-+	adap->algo = &atciic_algo;
-+	adap->class = I2C_CLASS_HWMON;
-+	adap->dev.parent = dev;
-+	adap->dev.of_node = dev->of_node;
-+	adap->owner = THIS_MODULE;
-+	adap->quirks = &atciic_quirks;
-+	adap->retries = 1;
-+	adap->timeout = ATCIIC_TIMEOUT;
-+	i2c_set_adapdata(adap, i2c);
-+	platform_set_drvdata(pdev, i2c);
-+
-+	ret = devm_i2c_add_adapter(dev, adap);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to add adapter\n");
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id atciic_of_match[] = {
-+	{ .compatible = "andestech,ae350-i2c" },
-+	{ /* sentinel */ }
-+};
-+
-+MODULE_DEVICE_TABLE(of, atciic_of_match);
-+
-+static struct platform_driver atciic_platform_driver = {
-+	.driver = {
-+		.name = "atciic100",
-+		.of_match_table	= atciic_of_match,
-+	},
-+	.probe = atciic_probe,
-+};
-+
-+module_platform_driver(atciic_platform_driver);
-+
-+MODULE_AUTHOR("Ben Zong-You Xie <ben717@andestech.com>");
-+MODULE_AUTHOR("CL Wang <cl634@andestech.com>");
-+MODULE_DESCRIPTION("Andes ATCIIC100 I2C controller driver");
-+MODULE_LICENSE("GPL");
--- 
-2.34.1
+So let Ian off the hook this time ;-)
 
+Ian,
+
+If you do have changes before Christmas, I'd like you to send another
+revision. But perhaps trim the Cc list.
+
+-- Steve
 
 _______________________________________________
 linux-riscv mailing list
