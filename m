@@ -2,85 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790C5606A31D
-	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 15:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D33606A68D
+	for <linux-riscv@archiver.kernel.org>; Thu, 17 Dec 2026 16:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ii5UUUdp;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Dpxvn5/u
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZESk+CZj;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=mVv/SrVv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yz3JZv75XqEbrRduH7fjJiLaDvlMZrEoTV+eMIr79Vs=; b=ii5UUUdp7P4rs9HRUqtcCZ7cQ1
-	WiAZM5eblubIFGeK9VD7Rs2CSEFO1xkowfUutYVBfG0XZladIRCj6II0FNpToWbjWQcRXupSBvTmC
-	xbk2P1M4hnCIbSBM2nFLEVRUu7fw/mwlBFzJcTfjrqUjuERJ7hkfzzgvIfKDqQJNx7kN2m0QFhMoH
-	p+/w6kyJNzW2JxEeRqLzEJ3MVGOCj6l5TE+wMFeFfjr3jHIVQRJ92G6EpgWIu7di1ElCVU/j6yKwj
-	64zzWLc0vIFNul2cjVfxfMFeBKPJyKwV0lTbvYm5U6NiSXoLHMmtNfV7jt93QZo2+j0sqHJgjV6+o
-	SBExK0BQ==;
+	bh=ttBTtKszlmUshI5FnrlJcH36IfYHQI42pNYBU7ySkB8=; b=ZESk+CZjn3OlGiVZ0or/Xigc6X
+	xt9MAuqJ5MPZpQG0JMijeF/ESXjJgaNahGKshTx7DYhnaCyD+KQ3VslUWt2A/309/+quohP1maJ1G
+	WgzVi/Fl69Q6aRH55Z7lesMdHqRUKmxo7yh0iTG4+tk3RINUSirEvdPhCrXcG84Yoa9SmxaMJ8X6f
+	1N+GrYEBMaXaNkHmoL6yrEg3Qv+4VMjAQnMjhu1smZwYq6868oBB43bjWt+nlMXa2svUU7G3LG8M2
+	oMfO5qmB+PGUNq4ybxXTzO2lDNB2CDfNoylI0HIlt+ahPFlsKK5EdrOkF4c1BhDyrdzCFXag/BPw5
+	dyJQihMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeD9a-0000000HAxp-0fnR;
-	Thu, 17 Dec 2026 15:12:22 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeD9X-0000000HAwn-1Vxj;
-	Thu, 17 Dec 2026 15:12:20 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D5EC1143D;
-	Thu, 17 Dec 2026 07:12:15 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4C6D63F632;
-	Thu, 17 Dec 2026 07:12:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797520338; bh=iBXAgzni2PfACNLu7jEhT9ihpsbYQyVQB0abPYZVLP0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Dpxvn5/ujki8vjPpFSQxAqspFpjVs3knv/NUw4euQwVesAz/uFoDHqMjOOLVTFxod
-	 PFXrFhY/5zOyT0+gsN4HNKasW9GK1ZJyC3KLLTLx8rVS7qY2NH9ESA4bL0pCpFXfZ5
-	 bRue0k8cSvC2E26W7bj/CSP6Lh8NDUcgDNq1uLBc=
-Date: Thu, 17 Dec 2026 15:12:06 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org,
-	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au,
-	npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
-	sshegde@linux.ibm.com, pjw@kernel.org, palmer@dabbelt.com,
-	aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org,
-	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com,
-	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org,
-	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org,
-	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev,
-	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com,
-	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com,
-	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com,
-	blum@kernel.org, hbathini@linux.ibm.com, qirui.001@bytedance.com,
-	hui.wang@canonical.com, sohammetha01@gmail.com, guoren@kernel.org,
-	gaohan@iscas.ac.cn, ionut.nechita@windriver.com,
-	vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org,
-	arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org,
-	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com,
-	shradhagupta@linux.microsoft.com, thuth@redhat.com,
-	ebiggers@kernel.org, me@linux.beauty, mclapinski@google.com,
-	graf@amazon.com, tangyouling@kylinos.cn, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	kexec@lists.infradead.org
-Subject: Re: [PATCH v9 10/11] arm64: kexec_file: Fix CMA segment placement
- retries
-Message-ID: <ayP7xut2AUUv3AJg@arm.com>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-11-ruanjinjie@huawei.com>
+	id 1xeDtd-0000000HGL3-1H7n;
+	Thu, 17 Dec 2026 15:59:57 +0000
+Received: from smtprelay0010.hostedemail.com ([216.40.44.10] helo=relay.hostedemail.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeDta-0000000HGKA-1gMF;
+	Thu, 17 Dec 2026 15:59:55 +0000
+Received: from omf19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1CF98C0221;
+	Thu, 17 Dec 2026 15:59:48 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf19.hostedemail.com (Postfix) with ESMTPA id D4FF320026;
+	Thu, 17 Dec 2026 15:59:38 +0000 (UTC)
+Date: Thu, 17 Dec 2026 10:59:37 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Mark Rutland <mark.rutland@arm.com>
+Cc: Ian Rogers <irogers@google.com>, Borislav Petkov <bp@alien8.de>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
+ mingo@redhat.com, tglx@kernel.org, dave.hansen@linux.intel.com,
+ x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org,
+ linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org,
+ hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
+ borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org,
+ luis.augenstein@tngtech.com, maximilian.huber@tngtech.com,
+ gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org,
+ namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com,
+ dylanbhatch@google.com
+Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
+ unwinding
+Message-ID: <20261217105937.13df4392@gandalf.local.home>
+In-Reply-To: <20261217085607.24ae69f8@gandalf.local.home>
+References: <20261217054630.1711222-1-irogers@google.com>
+	<20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
+	<CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+	<ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
+	<20261217085607.24ae69f8@gandalf.local.home>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261127100925.3019877-11-ruanjinjie@huawei.com>
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: D4FF320026
+X-Stat-Signature: mkjktukwb5rejhcpbsi8exj43gzywwa1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+knqOprGFj+vQYnU75okT0oPvum9h6uQ4=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=T06SnPUU9PmRQLF6vXDRDKK0BwJ6CZ7DwB8ahaJY3os=; b=mVv/SrVvJ1e+fxQb9EDqGtpbbqNkz4zfkKCg/adCJtTRZ+jJgxgM3e9IIBDS5PSJHOo3qIUdEKBFjy8YmqVnx9lR5ApspfVScoOKReGfWfxB6F5xx8RrkCtXzewAnXaSP/Z8WoOA33U1GLenppxaMpwEdzNCdvtzmfwqD/72fYA=
+X-HE-Tag: 1797523178-454504
+X-HE-Meta: U2FsdGVkX1+h0UFZvMiL1h9Q5ptJZ5X17nUiiQ0PsSgfFaxWJHBwsjTyHKBlvQd1jcnXWKb6Hlgocy9nxfWRCjE4hOifm3sOEn+4JinzuNNFaTaA31YnaLz4jwnpCfOT7wI9AyNtiJXvGSd28HD53GXq6qoMmj+ASb2BTKKE69z8gzNjgfGNqfm/tpYT+B49WmQM5lWKsVa1LCU/K3X/FuFmeNbvlNB/Hkk5MiLNDCkAl7ujTDvw+f7iY0O0gDr3NZ7enO9igp3RtA6cNCwj92KpFZENF6E0t+AE173IINXPpxwMgE1FK6MNlKsLR9dPO3uX8gVEYGaY6gCa2URFZ7ED+T1CxcZn1xed9//jLK7HTgMeVzFBktSQvy4Fb3gTMHhzGgSCws2TqTt6ZGruCymfbaXh5s3gmWeNDz77CKlbbVt8XhfV8w==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_071219_482874_86061423 
-X-CRM114-Status: GOOD (  12.64  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261217_075954_667165_2CFF5BC5 
+X-CRM114-Status: GOOD (  11.09  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,49 +90,30 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 06:09:24PM +0800, Jinjie Ruan wrote:
-> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
-> index a2a7c283b331..1cbb3c73c6e9 100644
-> --- a/arch/arm64/kernel/kexec_image.c
-> +++ b/arch/arm64/kernel/kexec_image.c
-> @@ -109,11 +109,15 @@ static void *image_load(struct kimage *image,
->  			break;
->  
->  		/*
-> -		 * We couldn't find space for the other segments; erase the
-> -		 * kernel segment and try the next available hole.
-> +		 * kexec_alloc_contig() ignores buf_min and always returns
-> +		 * CMA memory, so disable it and keep buf_min.
->  		 */
+On Thu, 17 Dec 2026 08:56:07 -0500
+Steven Rostedt <rostedt@goodmis.org> wrote:
 
-As per Mike's point, maybe something like:
+> Ian,
+> 
+> If you do have changes before Christmas, I'd like you to send another
+> revision. But perhaps trim the Cc list.
 
-		/*
-		 * kexec_alloc_contig() ignores buf_min, so a retry could get
-		 * the same CMA block again. Disable CMA for the rest of this
-		 * load and search from the current buf_min.
-		 */
+If you want, just send them to LKML and linux-trace-kernel@vger.kernel.org
+and leave off everyone else to not bother them. That way they will still get
+reviewed by sashiko and I'll have easy access to them via patchwork.
 
-> -		image->nr_segments -= 1;
-> -		kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
-> +		if (image->segment_cma[kernel_segment_number])
-> +			image->no_cma = true;
-> +		else
-> +			kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
-> +
-> +		kexec_rollback_segments(image, kernel_segment_number);
->  		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+I'm surprised that the x86 mailing list doesn't have a patchwork component.
+Well, I'm not really surprised, as I know the x86 maintainers hate web
+interfaces ;-)
 
-I don't have a better idea, so:
+But what is really nice about patchwork, is that it only displays the last
+version, so if someone does send 10 versions in one day, only the last one
+is displayed. Hence, I'm more immune to the multi-sends than others are. :-)
 
-Acked-by: Catalin Marinas <catalin.marinas@arm.com>
+-- Steve
 
 _______________________________________________
 linux-riscv mailing list
