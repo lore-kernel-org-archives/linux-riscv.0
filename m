@@ -2,88 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0473606A686
-	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 09:57:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 948CD606A337
+	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 10:10:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nPlvo/8e;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McT4D+gj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zyeSbHzQ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zOM7xuP/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:References:From:Cc:Subject:To:Message-Id:Date:Mime-Version:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
+	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TrXm3knUhCCgooiv6SF9B2+jK/jUNRPfnRmEPosAY/g=; b=nPlvo/8eLV+M2Kjs01QnFkeTgu
-	ONKDuioU+4KX0eVsJbiHu2VfvFZrogy9C0AmwQO6RgjVbiIRvOBUyYBeV4jisIRwXp7JYxqAt2YUW
-	7p+4hU+S7fjstPGdA3ShIxAMYzQSzYnqtH4o7rqxSYTr2lZz6hcM/HVOW6WnddFQQcNpFEBtWcPdJ
-	g1sAOGl+q6vvcAcNzbHO9eveDpehCuSBuM8k3EJI9svK1vuH4YRU8kjNhW0dBgj2YajrMxA42jRon
-	pF4jvjGLLXuxJdxeiNFolGfcDdZeZALYjrSdwTHr3o+N9sgnv2szuSrC4Pr8WHkcJ3YMSscXumg1P
-	Bq54mKGA==;
+	bh=yesYbkXxKKha3WkJHxeSdD3enMKpMhR32UTMU42+7Tw=; b=zyeSbHzQK0fFoi2sjShGvMcWrX
+	3wVW9CUJQ56Speg0ZFrTQLSJeOPWPQIlVfLzJOGTMxxXxidJeJxhgZYO1F6RY515jug+Ikkiup2fF
+	czq1neP/aw7yx3lu2mgku1f8//RjjzLAT54JMZaXQmPAeVx9W1zVR3k215JN1ldc4UfX7uQ78Zor5
+	GavA2b3DlkoPXAWCAJpb8j/BOboI6VQYMfAT9FRr3DmZXxqcZqFaze1mcp61OsRuZDOc8uztTHMhY
+	ED34on6auuTYxB8H9gF5/lkI4cp8eM5qKQ7/IO/XxdyGFwae0d7+y1lGQmOji2Z8DAZnHHu+ZKc04
+	jNfGosfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUiB-00000001ulS-0JZO;
-	Fri, 18 Dec 2026 09:57:15 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeUv5-00000001yr7-39OP;
+	Fri, 18 Dec 2026 10:10:36 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUhu-00000001ubd-3Emo;
-	Fri, 18 Dec 2026 09:56:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id CD95362119;
-	Fri, 18 Dec 2026 09:56:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CF77C1F000DA;
-	Fri, 18 Dec 2026 09:56:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797587817;
-	bh=BYDRRN2i5TzuXlWUohpN7RCGIS/LWXdNXT9pvrQVfpE=;
-	h=Date:To:Subject:Cc:From:References:In-Reply-To;
-	b=McT4D+gjcfhEdshIM5HJPojZYNaNvkRuS5BnEcALenVWjwnbEewvhfQ76f7xlEL1Q
-	 CJlc/WOC8DoVEkhBv/cOrvNkw2V5NsVEztTamWpUU3uFlESWehEq/zY8KXYfDGxg1p
-	 PIfOuaDih4EKq5aS0XTrE4fYPv+nqfH9SJE0ApnXFR7efjS6ZPMVX33Ao+iMOlQI5N
-	 1jftOU5eYu2r2pbszED49mMlvz0GUD5KFd1F961Y4skxaOmwAXXaxlOruv3MDjqf2e
-	 xEgl8Ipwn7RozCjyuMjler1AADz9EEnyfHnqEgXZIdvJNEY6fbcq7ex0Fnu/2T4+9+
-	 +uvEzJU/VLGgQ==
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Fri, 18 Dec 2026 10:56:53 +0100
-Message-Id: <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>
+	id 1xeUv0-00000001yoJ-01og;
+	Fri, 18 Dec 2026 10:10:33 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id AB15E1A1B1B;
+	Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 76D266054E;
+	Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 87D9F103C1D10;
+	Fri, 18 Dec 2026 11:10:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797588624; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=;
+	b=zOM7xuP/RlIKIgI6guCrE2HV7zawueUrSbp0r1OaEtPSASEhkv/+1oYMR5hpkBdwE9BC6R
+	RdVvszd7qOCx6WsdcTzmcFFHAlHhurV/V74xmNoC8KXaMWVoiOrzPUOHJfA6k6kGRU58oE
+	ibOSrqqrBnxBXMA2YYxRg+TeZzIAVH0JOTdGIZueCxhsmsc11A2zEGgPP6ZwmJ0xiBYf/S
+	1D6htqiOkDrEj0OnNt2nXoViPCpW3YbBH0yJlg/oQVi6qv9SykwsbTyaMBmxBECJ0kDfOI
+	Y+e8k+SJb8AL9LHAg73gju8MYU7glIx7cMrurtr2Ltps4OwIT9eLQDW1TOruvA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: "Michael Walle" <mwalle@kernel.org>
+Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
+ <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
+ Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
+ <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
+ Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
+  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
+ <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
+ Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
+ <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
+  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
+  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
+  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
+  <linux-riscv@lists.infradead.org>,
+  <linux-stm32@st-md-mailman.stormreply.com>,
+  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
+  <linux-trace-kernel@vger.kernel.org>,
+  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
 Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
  using cycles when relevant
-Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
- <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
- <conor.dooley@microchip.com>, "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
- <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
- Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
- "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
- <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-From: "Michael Walle" <mwalle@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
-In-Reply-To: <87qzffaqit.fsf@bootlin.com>
+In-Reply-To: <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> (Michael Walle's message
+	of "Fri, 18 Dec 2026 10:56:53 +0100")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
+	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Fri, 18 Dec 2026 11:10:06 +0100
+Message-ID: <87ld5mc329.fsf@bootlin.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_021030_182310_6D238408 
+X-CRM114-Status: GOOD (  20.22  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,7 +103,8 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============2604985689268731333=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -102,72 +113,50 @@ X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2604985689268731333==
-Content-Type: multipart/signed;
- boundary=a9850549ffd697296f1d9181ac7757404e4fa5e2986850288e96ca7989b5;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-
---a9850549ffd697296f1d9181ac7757404e4fa5e2986850288e96ca7989b5
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-
-On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
->> That being said, there is another angle to this: mode bits. At the
->> moment, spi-nor just conflate both phases into the dummy phase,
->> assuming they are only used for xip, which we don't support or ever
->> intent to support. *But* the jedec standard says the controller
->> shall tristate their output during dummy cycles, so they are not
->> just wait states but also a turnaround time for bidirectional signal
->> lines (so you don't have two drivers on one signal line). So if a
->> controller will tristate it's output the (conflated) mode bits might
->> sample as random values. Thus I think we must not conflate the mode
->> cycles and the dummy cycles. During mode cycles the controller has
->> to drive a known value on the bus; that is also what the standard
->> says. If you prepare such a large series, I think it makes sense to
->> then have both a ncycles for dummy and ncycles for the mode. For
->> both, buswidth and dtr should be ignored. If I read the standard
->> correct, it assumes the mode bit width follows the bit width of the
->> address phase.
->
-> There are no users of those mode bits, so I didn't plan to describe use
-> them. But if we ever have such a need, the conversion will be much
-> easier than today. I am also not aware of any mode bits in SPI NAND at
-> this stage.
-
-Even if there are no users of the mode bits, they actively has to be
-driven as either 0 or 1. While during the dummy cycles the IO lines
-has to be tristate. Yes, we probably don't do this today either -
-maybe some controllers do some magic - but that doesn't mean it is
-correct. Thus we need do distinguish between the dummy cycles and
-the mode cycles.
-
--michael
-
---a9850549ffd697296f1d9181ac7757404e4fa5e2986850288e96ca7989b5
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCayUDZRIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/hG/QGAnW59qjY/v2NnOUecD5pzr1sOKwe1cOsY
-k584IUdFLMW3ud1MAJMeeLtyZHj7hpBoAX4gWQ+4uxEnIg/0kJrykKIL8P7OsJET
-5oW3FEK2OJccRB/6dSgr0nyNmQqFv/7OIlU=
-=rGMc
------END PGP SIGNATURE-----
-
---a9850549ffd697296f1d9181ac7757404e4fa5e2986850288e96ca7989b5--
-
-
---===============2604985689268731333==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
-
---===============2604985689268731333==--
-
+T24gMTgvMTIvMjAyNiBhdCAxMDo1Njo1MyArMDEsICJNaWNoYWVsIFdhbGxlIiA8bXdhbGxlQGtl
+cm5lbC5vcmc+IHdyb3RlOgoKPiBPbiBGcmkgRGVjIDE4LCAyMDI2IGF0IDEwOjI2IEFNIENFVCwg
+TWlxdWVsIFJheW5hbCB3cm90ZToKPj4+IFRoYXQgYmVpbmcgc2FpZCwgdGhlcmUgaXMgYW5vdGhl
+ciBhbmdsZSB0byB0aGlzOiBtb2RlIGJpdHMuIEF0IHRoZQo+Pj4gbW9tZW50LCBzcGktbm9yIGp1
+c3QgY29uZmxhdGUgYm90aCBwaGFzZXMgaW50byB0aGUgZHVtbXkgcGhhc2UsCj4+PiBhc3N1bWlu
+ZyB0aGV5IGFyZSBvbmx5IHVzZWQgZm9yIHhpcCwgd2hpY2ggd2UgZG9uJ3Qgc3VwcG9ydCBvciBl
+dmVyCj4+PiBpbnRlbnQgdG8gc3VwcG9ydC4gKkJ1dCogdGhlIGplZGVjIHN0YW5kYXJkIHNheXMg
+dGhlIGNvbnRyb2xsZXIKPj4+IHNoYWxsIHRyaXN0YXRlIHRoZWlyIG91dHB1dCBkdXJpbmcgZHVt
+bXkgY3ljbGVzLCBzbyB0aGV5IGFyZSBub3QKPj4+IGp1c3Qgd2FpdCBzdGF0ZXMgYnV0IGFsc28g
+YSB0dXJuYXJvdW5kIHRpbWUgZm9yIGJpZGlyZWN0aW9uYWwgc2lnbmFsCj4+PiBsaW5lcyAoc28g
+eW91IGRvbid0IGhhdmUgdHdvIGRyaXZlcnMgb24gb25lIHNpZ25hbCBsaW5lKS4gU28gaWYgYQo+
+Pj4gY29udHJvbGxlciB3aWxsIHRyaXN0YXRlIGl0J3Mgb3V0cHV0IHRoZSAoY29uZmxhdGVkKSBt
+b2RlIGJpdHMgbWlnaHQKPj4+IHNhbXBsZSBhcyByYW5kb20gdmFsdWVzLiBUaHVzIEkgdGhpbmsg
+d2UgbXVzdCBub3QgY29uZmxhdGUgdGhlIG1vZGUKPj4+IGN5Y2xlcyBhbmQgdGhlIGR1bW15IGN5
+Y2xlcy4gRHVyaW5nIG1vZGUgY3ljbGVzIHRoZSBjb250cm9sbGVyIGhhcwo+Pj4gdG8gZHJpdmUg
+YSBrbm93biB2YWx1ZSBvbiB0aGUgYnVzOyB0aGF0IGlzIGFsc28gd2hhdCB0aGUgc3RhbmRhcmQK
+Pj4+IHNheXMuIElmIHlvdSBwcmVwYXJlIHN1Y2ggYSBsYXJnZSBzZXJpZXMsIEkgdGhpbmsgaXQg
+bWFrZXMgc2Vuc2UgdG8KPj4+IHRoZW4gaGF2ZSBib3RoIGEgbmN5Y2xlcyBmb3IgZHVtbXkgYW5k
+IG5jeWNsZXMgZm9yIHRoZSBtb2RlLiBGb3IKPj4+IGJvdGgsIGJ1c3dpZHRoIGFuZCBkdHIgc2hv
+dWxkIGJlIGlnbm9yZWQuIElmIEkgcmVhZCB0aGUgc3RhbmRhcmQKPj4+IGNvcnJlY3QsIGl0IGFz
+c3VtZXMgdGhlIG1vZGUgYml0IHdpZHRoIGZvbGxvd3MgdGhlIGJpdCB3aWR0aCBvZiB0aGUKPj4+
+IGFkZHJlc3MgcGhhc2UuCj4+Cj4+IFRoZXJlIGFyZSBubyB1c2VycyBvZiB0aG9zZSBtb2RlIGJp
+dHMsIHNvIEkgZGlkbid0IHBsYW4gdG8gZGVzY3JpYmUgdXNlCj4+IHRoZW0uIEJ1dCBpZiB3ZSBl
+dmVyIGhhdmUgc3VjaCBhIG5lZWQsIHRoZSBjb252ZXJzaW9uIHdpbGwgYmUgbXVjaAo+PiBlYXNp
+ZXIgdGhhbiB0b2RheS4gSSBhbSBhbHNvIG5vdCBhd2FyZSBvZiBhbnkgbW9kZSBiaXRzIGluIFNQ
+SSBOQU5EIGF0Cj4+IHRoaXMgc3RhZ2UuCj4KPiBFdmVuIGlmIHRoZXJlIGFyZSBubyB1c2VycyBv
+ZiB0aGUgbW9kZSBiaXRzLCB0aGV5IGFjdGl2ZWx5IGhhcyB0byBiZQo+IGRyaXZlbiBhcyBlaXRo
+ZXIgMCBvciAxLiBXaGlsZSBkdXJpbmcgdGhlIGR1bW15IGN5Y2xlcyB0aGUgSU8gbGluZXMKPiBo
+YXMgdG8gYmUgdHJpc3RhdGUuIFllcywgd2UgcHJvYmFibHkgZG9uJ3QgZG8gdGhpcyB0b2RheSBl
+aXRoZXIgLQo+IG1heWJlIHNvbWUgY29udHJvbGxlcnMgZG8gc29tZSBtYWdpYyAtIGJ1dCB0aGF0
+IGRvZXNuJ3QgbWVhbiBpdCBpcwo+IGNvcnJlY3QuIFRodXMgd2UgbmVlZCBkbyBkaXN0aW5ndWlz
+aCBiZXR3ZWVuIHRoZSBkdW1teSBjeWNsZXMgYW5kCj4gdGhlIG1vZGUgY3ljbGVzLgoKWWVzLCBi
+dXQgbWF5YmUgbm90IG5vdz8gSSBob25lc3RseSBkb24ndCB0aGluayBjb250cm9sbGVycyB0b2Rh
+eSBtYWtlCmFueSB1c2Ugb2YgaXQsIGJlY2F1c2UgaXQgaXMgdG9vIGVhc3kgdG8ganVzdCB0dXJu
+IHRoZSBsaW5lcyB0cmlzdGF0ZQpzb21ldGltZXMgZHVyaW5nIHRoZSBkdW1teSBwaGFzZS4gSWYg
+d2UgZXZlciBuZWVkIHRoaXMsIHdlIGNhbiBhZGQgYQpzcGktbWVtIGNhcGFiaWxpdHkgJ21vZGUt
+Yml0cycgYW5kIGFkZCBhIHNlY29uZCBmaWVsZCAnbm1vZGVzJyBuZXh0IHRvCiduY3ljbGVzJyBp
+biB0aGUgZHVtbXkgc3RydWN0dXJlIGFuZCBmaWxsIHRob3NlIGZpZWxkcyBiYXNlZCBvbiBTUEkg
+Tk9SClNGRFAgZGF0YS4KCkJ1dCBhdCB0aGlzIHN0YWdlIEkgd291bGQgbGlrZSB0byBzcGFyZSBt
+eXNlbGYgdGhlIG5lZWQgdG8gdGhpbmsgYWJvdXQKdGhvc2Ugb3RoZXIgcG9zc2libGUgdXNlIGNh
+c2VzLiBJdCdzIGFscmVhZHkgcXVpdGUgY29tcGxleCB0byBzdG9wIHVzaW5nCmJ5dGVzLCBidXMg
+d2lkdGggYW5kIERUUiBpbmZvcm1hdGlvbiBldmVyeXdoZXJlIHdpdGhvdXQgYnJlYWtpbmcgYWxs
+CnRob3NlIGNvbnRyb2xsZXIgZHJpdmVycy4gTGV0J3Mgbm90IGV4dGVuZCB0aGlzIDcwLXBhdGNo
+IHNlcmllcyB3aXRoIGEKZmVhdHVyZSBub2JvZHkgdXNlcyB0b2RheT8KClRoYW5rcywKTWlxdcOo
+bAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgt
+cmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDov
+L2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yaXNjdgo=
