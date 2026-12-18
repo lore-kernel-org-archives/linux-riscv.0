@@ -2,98 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 948CD606A337
-	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 10:10:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA060606A32D
+	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 10:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zyeSbHzQ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zOM7xuP/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IIwVlW7n;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HT0of5XV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
-	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yesYbkXxKKha3WkJHxeSdD3enMKpMhR32UTMU42+7Tw=; b=zyeSbHzQK0fFoi2sjShGvMcWrX
-	3wVW9CUJQ56Speg0ZFrTQLSJeOPWPQIlVfLzJOGTMxxXxidJeJxhgZYO1F6RY515jug+Ikkiup2fF
-	czq1neP/aw7yx3lu2mgku1f8//RjjzLAT54JMZaXQmPAeVx9W1zVR3k215JN1ldc4UfX7uQ78Zor5
-	GavA2b3DlkoPXAWCAJpb8j/BOboI6VQYMfAT9FRr3DmZXxqcZqFaze1mcp61OsRuZDOc8uztTHMhY
-	ED34on6auuTYxB8H9gF5/lkI4cp8eM5qKQ7/IO/XxdyGFwae0d7+y1lGQmOji2Z8DAZnHHu+ZKc04
-	jNfGosfQ==;
+	bh=N4HFxiYNU3F0tW/HQArXhCx0l4A64xYQGP7BF8kStr4=; b=IIwVlW7nnJKSdf1Rk64Csa/8Bg
+	fVM2VXUFyF3aar8b8FBKssM1mIJ1kRBsdY+8pUk7Q3xFekQGOaQU96Ofk3+K9H3rnyS9SsfnqFsNT
+	FkfPSQxRyXvoY7ywKgXfHvQnmvsgy5Ak4pRWHFSXmpI8RnuOLXT7XX4QsG+y5bpnrrSRGiTmJIWFE
+	sA14lG5OROvk+psHiCWJZYFDledj7n804Km/pf8cDfHKigmMdB3imgFGbXxyQVNOvQa7WQBAdUAze
+	9WuYOWa4U+O6GPgFciG3wPGXPoubiA//RL9Lqez+X0zeS6jayqOgZX5C1vcxgSAvGbOBkaS0wmS+u
+	0Cq+3AXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUv5-00000001yr7-39OP;
-	Fri, 18 Dec 2026 10:10:36 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xeVGW-000000022qg-3YNW;
+	Fri, 18 Dec 2026 10:32:44 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUv0-00000001yoJ-01og;
-	Fri, 18 Dec 2026 10:10:33 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id AB15E1A1B1B;
-	Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 76D266054E;
-	Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 87D9F103C1D10;
-	Fri, 18 Dec 2026 11:10:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797588624; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=;
-	b=zOM7xuP/RlIKIgI6guCrE2HV7zawueUrSbp0r1OaEtPSASEhkv/+1oYMR5hpkBdwE9BC6R
-	RdVvszd7qOCx6WsdcTzmcFFHAlHhurV/V74xmNoC8KXaMWVoiOrzPUOHJfA6k6kGRU58oE
-	ibOSrqqrBnxBXMA2YYxRg+TeZzIAVH0JOTdGIZueCxhsmsc11A2zEGgPP6ZwmJ0xiBYf/S
-	1D6htqiOkDrEj0OnNt2nXoViPCpW3YbBH0yJlg/oQVi6qv9SykwsbTyaMBmxBECJ0kDfOI
-	Y+e8k+SJb8AL9LHAg73gju8MYU7glIx7cMrurtr2Ltps4OwIT9eLQDW1TOruvA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: "Michael Walle" <mwalle@kernel.org>
-Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
- <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
- Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
- <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
- Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
-  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
-  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
- <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
- Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
- <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
-  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
- <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
-  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
-  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
- <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
-  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
-  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
-  <linux-riscv@lists.infradead.org>,
-  <linux-stm32@st-md-mailman.stormreply.com>,
-  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
-  <linux-trace-kernel@vger.kernel.org>,
-  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> (Michael Walle's message
-	of "Fri, 18 Dec 2026 10:56:53 +0100")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
-	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 18 Dec 2026 11:10:06 +0100
-Message-ID: <87ld5mc329.fsf@bootlin.com>
+	id 1xeVGV-000000022qA-22LL
+	for linux-riscv@lists.infradead.org;
+	Fri, 18 Dec 2026 10:32:43 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3FAAA41E7C;
+	Fri, 18 Dec 2026 10:32:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40A371F000D9;
+	Fri, 18 Dec 2026 10:32:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797589963;
+	bh=M+iuT/84FbldFGfNHW2IfcfS0QZu0wjKrgV4zb6lqtM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HT0of5XVZuE5Tjw6zXAJ7NnL8mVhcitHYF4PQtApguf8q/Uj+scNzy/BzOvYiL0sx
+	 d18f8/NrHn3cJFhKclMmUcoHFtV/gQ4NIUs/K+QPkoPyB8Au0UPeku4IXYGaEsrLt3
+	 sSyAiPCUiP4e8hrUTmrIixH7nw2e9M0b9ujurjBAbZwWU9pT4xttn4W1cjia/QE4rc
+	 vy9RDTuBiStOl3dHkHbg8Qlhu+MU+aVLD/HGnpvVVdJ9ifxLUt5BKk+G0+Q8J+APer
+	 xjsvxpdj9HZXeU2qoXr6pVQcI3TKrbc69m37TyRWXxnjteuu+eqFxIpqrRZlpzJpRr
+	 ab5K+i+sxhGig==
+Date: Fri, 18 Dec 2026 11:32:39 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Ze Huang <huang.ze@linux.dev>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Ze Huang <18771902331@163.com>, Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Xukai Wang <kingxukai@zohomail.com>, 
+	Troy Mitchell <TroyMitchell988@gmail.com>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v2 1/4] dt-bindings: pinctrl: canaan,k230: Require the
+ APB clock
+Message-ID: <20261218-pastoral-finch-of-correction-722d2e@quoll>
+References: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev>
+ <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_021030_182310_6D238408 
-X-CRM114-Status: GOOD (  20.22  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,8 +73,8 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -113,50 +83,23 @@ X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gMTgvMTIvMjAyNiBhdCAxMDo1Njo1MyArMDEsICJNaWNoYWVsIFdhbGxlIiA8bXdhbGxlQGtl
-cm5lbC5vcmc+IHdyb3RlOgoKPiBPbiBGcmkgRGVjIDE4LCAyMDI2IGF0IDEwOjI2IEFNIENFVCwg
-TWlxdWVsIFJheW5hbCB3cm90ZToKPj4+IFRoYXQgYmVpbmcgc2FpZCwgdGhlcmUgaXMgYW5vdGhl
-ciBhbmdsZSB0byB0aGlzOiBtb2RlIGJpdHMuIEF0IHRoZQo+Pj4gbW9tZW50LCBzcGktbm9yIGp1
-c3QgY29uZmxhdGUgYm90aCBwaGFzZXMgaW50byB0aGUgZHVtbXkgcGhhc2UsCj4+PiBhc3N1bWlu
-ZyB0aGV5IGFyZSBvbmx5IHVzZWQgZm9yIHhpcCwgd2hpY2ggd2UgZG9uJ3Qgc3VwcG9ydCBvciBl
-dmVyCj4+PiBpbnRlbnQgdG8gc3VwcG9ydC4gKkJ1dCogdGhlIGplZGVjIHN0YW5kYXJkIHNheXMg
-dGhlIGNvbnRyb2xsZXIKPj4+IHNoYWxsIHRyaXN0YXRlIHRoZWlyIG91dHB1dCBkdXJpbmcgZHVt
-bXkgY3ljbGVzLCBzbyB0aGV5IGFyZSBub3QKPj4+IGp1c3Qgd2FpdCBzdGF0ZXMgYnV0IGFsc28g
-YSB0dXJuYXJvdW5kIHRpbWUgZm9yIGJpZGlyZWN0aW9uYWwgc2lnbmFsCj4+PiBsaW5lcyAoc28g
-eW91IGRvbid0IGhhdmUgdHdvIGRyaXZlcnMgb24gb25lIHNpZ25hbCBsaW5lKS4gU28gaWYgYQo+
-Pj4gY29udHJvbGxlciB3aWxsIHRyaXN0YXRlIGl0J3Mgb3V0cHV0IHRoZSAoY29uZmxhdGVkKSBt
-b2RlIGJpdHMgbWlnaHQKPj4+IHNhbXBsZSBhcyByYW5kb20gdmFsdWVzLiBUaHVzIEkgdGhpbmsg
-d2UgbXVzdCBub3QgY29uZmxhdGUgdGhlIG1vZGUKPj4+IGN5Y2xlcyBhbmQgdGhlIGR1bW15IGN5
-Y2xlcy4gRHVyaW5nIG1vZGUgY3ljbGVzIHRoZSBjb250cm9sbGVyIGhhcwo+Pj4gdG8gZHJpdmUg
-YSBrbm93biB2YWx1ZSBvbiB0aGUgYnVzOyB0aGF0IGlzIGFsc28gd2hhdCB0aGUgc3RhbmRhcmQK
-Pj4+IHNheXMuIElmIHlvdSBwcmVwYXJlIHN1Y2ggYSBsYXJnZSBzZXJpZXMsIEkgdGhpbmsgaXQg
-bWFrZXMgc2Vuc2UgdG8KPj4+IHRoZW4gaGF2ZSBib3RoIGEgbmN5Y2xlcyBmb3IgZHVtbXkgYW5k
-IG5jeWNsZXMgZm9yIHRoZSBtb2RlLiBGb3IKPj4+IGJvdGgsIGJ1c3dpZHRoIGFuZCBkdHIgc2hv
-dWxkIGJlIGlnbm9yZWQuIElmIEkgcmVhZCB0aGUgc3RhbmRhcmQKPj4+IGNvcnJlY3QsIGl0IGFz
-c3VtZXMgdGhlIG1vZGUgYml0IHdpZHRoIGZvbGxvd3MgdGhlIGJpdCB3aWR0aCBvZiB0aGUKPj4+
-IGFkZHJlc3MgcGhhc2UuCj4+Cj4+IFRoZXJlIGFyZSBubyB1c2VycyBvZiB0aG9zZSBtb2RlIGJp
-dHMsIHNvIEkgZGlkbid0IHBsYW4gdG8gZGVzY3JpYmUgdXNlCj4+IHRoZW0uIEJ1dCBpZiB3ZSBl
-dmVyIGhhdmUgc3VjaCBhIG5lZWQsIHRoZSBjb252ZXJzaW9uIHdpbGwgYmUgbXVjaAo+PiBlYXNp
-ZXIgdGhhbiB0b2RheS4gSSBhbSBhbHNvIG5vdCBhd2FyZSBvZiBhbnkgbW9kZSBiaXRzIGluIFNQ
-SSBOQU5EIGF0Cj4+IHRoaXMgc3RhZ2UuCj4KPiBFdmVuIGlmIHRoZXJlIGFyZSBubyB1c2VycyBv
-ZiB0aGUgbW9kZSBiaXRzLCB0aGV5IGFjdGl2ZWx5IGhhcyB0byBiZQo+IGRyaXZlbiBhcyBlaXRo
-ZXIgMCBvciAxLiBXaGlsZSBkdXJpbmcgdGhlIGR1bW15IGN5Y2xlcyB0aGUgSU8gbGluZXMKPiBo
-YXMgdG8gYmUgdHJpc3RhdGUuIFllcywgd2UgcHJvYmFibHkgZG9uJ3QgZG8gdGhpcyB0b2RheSBl
-aXRoZXIgLQo+IG1heWJlIHNvbWUgY29udHJvbGxlcnMgZG8gc29tZSBtYWdpYyAtIGJ1dCB0aGF0
-IGRvZXNuJ3QgbWVhbiBpdCBpcwo+IGNvcnJlY3QuIFRodXMgd2UgbmVlZCBkbyBkaXN0aW5ndWlz
-aCBiZXR3ZWVuIHRoZSBkdW1teSBjeWNsZXMgYW5kCj4gdGhlIG1vZGUgY3ljbGVzLgoKWWVzLCBi
-dXQgbWF5YmUgbm90IG5vdz8gSSBob25lc3RseSBkb24ndCB0aGluayBjb250cm9sbGVycyB0b2Rh
-eSBtYWtlCmFueSB1c2Ugb2YgaXQsIGJlY2F1c2UgaXQgaXMgdG9vIGVhc3kgdG8ganVzdCB0dXJu
-IHRoZSBsaW5lcyB0cmlzdGF0ZQpzb21ldGltZXMgZHVyaW5nIHRoZSBkdW1teSBwaGFzZS4gSWYg
-d2UgZXZlciBuZWVkIHRoaXMsIHdlIGNhbiBhZGQgYQpzcGktbWVtIGNhcGFiaWxpdHkgJ21vZGUt
-Yml0cycgYW5kIGFkZCBhIHNlY29uZCBmaWVsZCAnbm1vZGVzJyBuZXh0IHRvCiduY3ljbGVzJyBp
-biB0aGUgZHVtbXkgc3RydWN0dXJlIGFuZCBmaWxsIHRob3NlIGZpZWxkcyBiYXNlZCBvbiBTUEkg
-Tk9SClNGRFAgZGF0YS4KCkJ1dCBhdCB0aGlzIHN0YWdlIEkgd291bGQgbGlrZSB0byBzcGFyZSBt
-eXNlbGYgdGhlIG5lZWQgdG8gdGhpbmsgYWJvdXQKdGhvc2Ugb3RoZXIgcG9zc2libGUgdXNlIGNh
-c2VzLiBJdCdzIGFscmVhZHkgcXVpdGUgY29tcGxleCB0byBzdG9wIHVzaW5nCmJ5dGVzLCBidXMg
-d2lkdGggYW5kIERUUiBpbmZvcm1hdGlvbiBldmVyeXdoZXJlIHdpdGhvdXQgYnJlYWtpbmcgYWxs
-CnRob3NlIGNvbnRyb2xsZXIgZHJpdmVycy4gTGV0J3Mgbm90IGV4dGVuZCB0aGlzIDcwLXBhdGNo
-IHNlcmllcyB3aXRoIGEKZmVhdHVyZSBub2JvZHkgdXNlcyB0b2RheT8KClRoYW5rcywKTWlxdcOo
-bAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgt
-cmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDov
-L2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yaXNjdgo=
+On Thu, Dec 17, 2026 at 12:59:48AM +0800, Ze Huang wrote:
+> The K230 IOMUX registers cannot be accessed with the APB clock gated.
+> Require the clock in the binding so DTs describe the hardware
+> dependency.
+
+So how did it ever work if it cannot be accessed?
+
+> 
+> Fixes: 561f3e9d21a1 ("dt-bindings: pinctrl: Add support for canaan,k230 SoC")
+
+Describe observable bug - device was never working?
+
+Best regards,
+Krzysztof
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
