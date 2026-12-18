@@ -2,71 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091F4606A32E
-	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 15:39:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1804606A32D
+	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 15:56:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MvuRqFcg;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H3IAVNtB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0RHhQI7N;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HIMOmNM1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=42pf6yqEQWbH6IryNoU9wDiWU1SznC+aUJjw2/H11jc=; b=MvuRqFcgPgEyJP4sFqUtqu38MI
-	+M2wowk2va8YZvmln2uMJHgyow72LLF3HNYMLz+ohLiXCGEnf4HSFoU6LBTg70uH6QONxt5zNKuIO
-	hCV0Cbs0An3ddSqN4NiolXBPqRoNoqjy4U3uwqmw56DAC9dKkss+NQ14bZN1AvD2oVB/FU6pzdLgi
-	NsN7ZKErwhWWKgkZTw7qo5Ljraum0GJ0Tcsi6iOjP9KAZPSLTnm/VYfHhnRjWYUR+cPAXiC5uQCWE
-	Yk0k0DEY/S0PV/aEIx/r00EIuIJ0lwEUcwnuktQ3QGXwLYK84j7xwiySrbPqTih2dn45dCRrRXR4e
-	jfEm7etA==;
+	bh=AlCMIz4FMGzgEOEiHzDVe6FCyo9onzEdrg2Gpy9xVC0=; b=0RHhQI7N7StVG/qkSi+zLm2Y57
+	aGd+ZdoA9g9+wL5FeEEJQHUfz/XLYVl5hCTzKUKxXi+nGUHL8uxfRgDsjw3a48zwjkhSw3vx/m2tO
+	tk+swksnBZB+BYVsTtDnEbtSzJJa5ZdL9rqtT9aqYZrU0o4DE016quxk1VllSbMfCkPn2Fw1PCVzX
+	vfkXiicHlhuqZcyRfR0UwFReN5NDri96anVkJQyTXF0OKQWixoGu2+Wu1QXKGw0TT7FfV/v4Oqwwg
+	pEBjFJO8XTW1p/TDZpTGf+1vylKPsF2aVqPMg9j3I/Q4r2FDZdS4rf/K64NoVsQDfXBoa2l3yEQ1d
+	t54VQqxw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xea2l-00000002wpM-07Ay;
-	Fri, 18 Dec 2026 15:38:51 +0000
-Received: from out-248.mta0.migadu.com ([2001:41d0:1004:224b::f8] helo=mta0.migadu.com)
+	id 1xeaJj-000000030ud-4BXL;
+	Fri, 18 Dec 2026 15:56:24 +0000
+Received: from [117.135.210.4] (helo=m16.mail.163.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xea2h-00000002wiM-0e6z
-	for linux-riscv@lists.infradead.org;
-	Fri, 18 Dec 2026 15:38:50 +0000
-X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=knaslzPfgMYCTlTXfgP3ZsLFY3y9K4b2HY9A9q+oVF0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797608323; v=1; x=1798213123;
- b=H3IAVNtBuzl3q4GNdBQiZ9utNRJWj+i/78IlPaFpuSrRh528iv06j+9FXPMonMiNBNk8gfgO
- U2kA/1pEh6NRUJPZMRlmKBwdmGPKF+U7qIbJthql4JRpsMEQywyxgUjsG0FCEBx/WEnEehdSlqI
- 0Ov0F7T7Y9N9FKGZBSltfRO8=
-X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id a780391a86fb1f81;
-	Fri, 18 Dec 2026 15:38:42 +0000
-X-Mizu-Trace-ID: a780391a86fb1f81
-X-Migadu-Flow: FLOW_OUT
+	id 1xeaJg-000000030sS-1N2K;
+	Fri, 18 Dec 2026 15:56:22 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=DU
+	RD3Fjh7IU+dT5oAvRnFJvTwAGCCxkpvgNyj3/mb+8=; b=HIMOmNM1kFCXz0hJL+
+	nz5wmQBNaAtqEMpk3fEtAX7JFuBLF124PZnzMlBYaQViWg0rDROuBTu8H6PGdAdC
+	KaWWWG6YA7WceZI9TKMf/bxG3bROHFWNA+Qo9vX8Ky5jA+mkzlw7DckIzG+UHfIw
+	FUwKun9nHoCZy1pvXTlvX2qag=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDHq3VgVyVrShd1Mg--.28873S2;
+	Fri, 18 Dec 2026 23:55:13 +0800 (CST)
+From: Jinyu Tang <tjytimi@163.com>
+To: Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Andrew Jones <andrew.jones@oss.qualcomm.com>,
+	Yong-Xuan Wang <yongxuan.wang@sifive.com>,
+	Nutty Liu <nutty.liu@hotmail.com>,
+	Gong Shuai <gong.shuai@sanechips.com.cn>,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jinyu Tang <tjytimi@163.com>
+Subject: [PATCH] KVM: riscv: Preserve lower-level G-stage tables on huge-page mappings
+Date: Fri, 18 Dec 2026 23:55:07 +0800
+Message-ID: <20261218155507.1136314-1-tjytimi@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Fri, 18 Dec 2026 23:38:01 +0800
-Message-Id: <DNNYYC26HE6D.3OW51WV3J6RLS@linux.dev>
-Cc: "Linus Walleij" <linusw@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley"
- <conor+dt@kernel.org>, "Ze Huang" <18771902331@163.com>, "Conor Dooley"
- <conor@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt"
- <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre
- Ghiti" <alex@ghiti.fr>, "Xukai Wang" <kingxukai@zohomail.com>, "Troy
- Mitchell" <TroyMitchell988@gmail.com>, <linux-gpio@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-riscv@lists.infradead.org>, "Conor Dooley"
- <conor.dooley@microchip.com>
-Subject: Re: [PATCH v2 1/4] dt-bindings: pinctrl: canaan,k230: Require the
- APB clock
-From: "Ze Huang" <huang.ze@linux.dev>
-To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Ze Huang" <huang.ze@linux.dev>
-X-Mailer: aerc 0.22.1.r2.gd81c772c
-References: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev> <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev> <20261218-pastoral-finch-of-correction-722d2e@quoll>
-In-Reply-To: <20261218-pastoral-finch-of-correction-722d2e@quoll>
+MIME-Version: 1.0
+X-CM-TRANSID: PygvCgDHq3VgVyVrShd1Mg--.28873S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXw4kCrW8Cw1xuF4fJrWxCrg_yoWrZr1xpF
+	srGFy5Crs5tFnakr1aq39rurySkws5W34UAry7Ca45ZrsxKFyvvws5WasFyFy5GrykXay2
+	vFZIqryDurWrtwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0ziYFAPUUUUU=
+X-CM-SenderInfo: xwm13xlpl6il2tof0z/xtbC8gESimslV2Gx5gAA3E
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_073847_599855_9E1432CB 
-X-CRM114-Status: GOOD (  11.14  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261218_075620_808273_234A87F6 
+X-CRM114-Status: GOOD (  15.52  )
+X-Spam-Score: -1.3 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,44 +83,122 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri Dec 18, 2026 at 6:32 PM CST, Krzysztof Kozlowski wrote:
-> On Thu, Dec 17, 2026 at 12:59:48AM +0800, Ze Huang wrote:
->> The K230 IOMUX registers cannot be accessed with the APB clock gated.
->> Require the clock in the binding so DTs describe the hardware
->> dependency.
->
-> So how did it ever work if it cannot be accessed?
->
+RISC-V KVM can overwrite an existing G-stage table entry when installing
+a huge leaf mapping. If the target huge range already has lower-level
+page tables, kvm_riscv_gstage_set_pte() can replace the non-leaf entry
+with a leaf PTE, disconnecting and leaking the lower-level page tables.
 
-This issue only showed up after the K230 clock driver was merged into
-mainline. Linux did not manage IOMUX APB clk before the clock driver was
-added.
+For THP-backed memory, transparent_hugepage_adjust() also rewrites the
+fault GPA to the PMD base. If a PMD mapping was split for dirty logging
+and dirty logging is later disabled, a fault above the PMD base looks up
+and updates the wrong 4K entry because aligning the GPA drops the 4K
+offset before the G-stage lookup. As a result, the faulting 4K entry can
+remain write-protected, causing the vCPU to repeatedly fault on the same
+instruction. Aligning the GPA there is unnecessary because
+kvm_riscv_gstage_map_page() already aligns out_map->addr to page_size.
 
->> 
->> Fixes: 561f3e9d21a1 ("dt-bindings: pinctrl: Add support for canaan,k230 SoC")
->
-> Describe observable bug - device was never working?
+Keep the original fault GPA in transparent_hugepage_adjust() and bound
+kvm_riscv_gstage_map_page() to the level reached by
+kvm_riscv_gstage_get_leaf(), advancing hpa to the sub-page offset. For a
+1G range this tries 2M at an empty PMD entry before falling back to 4K
+where a PTE table is already present.
 
-Once the K230 clock driver registers the gate, the common clock
-framework can disable it during late boot because the pinctrl node has
-no clock reference. After that, pinctrl can no longer change the pin
-mux.
+Suggested-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: 9d05c1fee837 ("RISC-V: KVM: Implement stage2 page table programming")
+Fixes: 6ad36f39a769 ("RISC-V: KVM: Split huge pages during fault handling for dirty logging")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jinyu Tang <tjytimi@163.com>
+---
+This combines and reworks the remaining two G-stage huge-page fixes
+(patches 1/5 and 2/5) from the earlier KVM_PRE_FAULT_MEMORY series [1],
+whose patches 3/5 through 5/5 have already been merged:
+  - Combine both fixes into one commit and bound the mapping level to
+    ptep_level in kvm_riscv_gstage_map_page(), trying 2M before 4K for
+    1G ranges instead of falling straight back to 4K on -EEXIST (Anup).
 
-I'll explain this in the commit message.
+[1] https://lore.kernel.org/r/20260815102833.864330-1-jinyu.tang@linux.dev
 
->
-> Best regards,
-> Krzysztof
+ arch/riscv/kvm/gstage.c | 16 ++++++++++++++++
+ arch/riscv/kvm/mmu.c    |  5 ++---
+ 2 files changed, 18 insertions(+), 3 deletions(-)
 
-Thanks,
-Ze
+diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+index 8aba426a3290..728044177252 100644
+--- a/arch/riscv/kvm/gstage.c
++++ b/arch/riscv/kvm/gstage.c
+@@ -233,6 +233,7 @@ int kvm_riscv_gstage_map_page(struct kvm_gstage *gstage,
+ 			      struct kvm_gstage_mapping *out_map)
+ {
+ 	bool found_leaf;
++	unsigned long leaf_size;
+ 	u32 ptep_level;
+ 	pgprot_t prot;
+ 	pte_t *ptep;
+@@ -309,6 +310,21 @@ int kvm_riscv_gstage_map_page(struct kvm_gstage *gstage,
+ 		}
+ 	}
+ 
++	/*
++	 * If lower-level page tables already exist, map at ptep_level to avoid
++	 * overwriting them in kvm_riscv_gstage_set_pte(). For example, for a
++	 * 1G range, map 2M at an empty PMD entry or 4K at an empty PTE entry.
++	 */
++	if (unlikely(ptep_level < out_map->level)) {
++		ret = gstage_level_to_page_size(gstage, ptep_level, &leaf_size);
++		if (ret)
++			return ret;
++
++		out_map->level = ptep_level;
++		out_map->addr = ALIGN_DOWN(gpa, leaf_size);
++		hpa += out_map->addr - ALIGN_DOWN(gpa, page_size);
++	}
++
+ 	out_map->pte = pfn_pte(PFN_DOWN(hpa), prot);
+ 	out_map->pte = pte_mkdirty(out_map->pte);
+ 
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index c2a151974166..10b4229e6e06 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -485,7 +485,7 @@ static int get_hva_mapping_size(struct kvm *kvm,
+ static unsigned long transparent_hugepage_adjust(struct kvm *kvm,
+ 						 struct kvm_memory_slot *memslot,
+ 						 unsigned long hva,
+-						 kvm_pfn_t *hfnp, gpa_t *gpa)
++						 kvm_pfn_t *hfnp)
+ {
+ 	kvm_pfn_t hfn = *hfnp;
+ 
+@@ -501,7 +501,6 @@ static unsigned long transparent_hugepage_adjust(struct kvm *kvm,
+ 		if (sz < PMD_SIZE)
+ 			return sz;
+ 
+-		*gpa &= PMD_MASK;
+ 		hfn &= ~(PTRS_PER_PMD - 1);
+ 		*hfnp = hfn;
+ 
+@@ -727,7 +726,7 @@ int kvm_riscv_mmu_map(struct kvm_vcpu *vcpu, struct kvm_memory_slot *memslot,
+ 	 * so do not promote them through the THP helper.
+ 	 */
+ 	if (!logging && !is_hugetlb && vma_pagesize == PAGE_SIZE)
+-		vma_pagesize = transparent_hugepage_adjust(kvm, memslot, hva, &hfn, &gpa);
++		vma_pagesize = transparent_hugepage_adjust(kvm, memslot, hva, &hfn);
+ 
+ 	if (writable) {
+ 		mark_page_dirty_in_slot(kvm, memslot, gfn);
+
+base-commit: 8511a85fc7949d54d01f724982d7ff669499607b
+-- 
+2.43.0
+
 
 _______________________________________________
 linux-riscv mailing list
