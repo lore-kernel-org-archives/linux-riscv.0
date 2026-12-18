@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDAE7606A32E
-	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 18:04:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C147606A32D
+	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 18:04:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1dUcdmaI;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXw1pojH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AVkK3vlB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO79CB0N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qT8weiZkIZXSRfh+BxBT228kNnm07NSIqbchhyhngLE=; b=1dUcdmaIkwpWMP/Jz5onSrnh3z
-	SCKfAVvp00XyvYZ5j3frAGpOYx89JM7z68hrZEtKEUCq0LAE66q1wBNMHrSBryPUJsvbCZh8nZBmR
-	3AOwh1RXnC5CeQH1bceG9pfzTU/juoN/uQP90Wf+aqPZapIP/QQ9jIET2PQsTFvaT+OjKiauZ9PBl
-	lgdcDJOxJx25aEraNceXGWP6dPgTHsxpeAwD8VDPeaEHZAqNduqcyq7xktaVzskFrKT+5nXtQBPZI
-	BqM2EAPkKsJyF2Vl1/KZ6BuLo9+z85OqRFcTFOJT050PLCdWZUSCxLrRQEY3ho1bNRAZCgn1tFwEQ
-	1D+y5yig==;
+	bh=AkQFU2q294D6/dNBSK3fCHtqRlAkKNjz2bMTt+p7+/c=; b=AVkK3vlByUsD28Hvd3q1JR8sou
+	YTE5kC1gWZKvsYT4sKJ877dKSy1S09FV36ZC6Fh8K9wrEbQtLGNjL2tw5UbTXChZ3SbiPRPPYzY2N
+	wYFm4LGg7ech2Zxo0S368s5Ltc6+7ucD0k+AdVhkGVrwY4zxjxk6fv8MwFRHXdHq1cL84QzC3XUBc
+	TsSdezseANlyBDliyAPFyyE5kGEV8Yedg9Em5Bpt9+l754gwmWy+2SAO8nSf8+52xPZyo9812Ktdi
+	4SDv/oaZLfpknxuog4qsLQJMx+2IeahjhQz/Jye+0YHutEKorIQWD/64QGAvuWJBiq2ge/Hr89ykz
+	SEQYyQPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecJf-00000003KWZ-059m;
-	Fri, 18 Dec 2026 18:04:27 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xecJn-00000003KZm-2tW1;
+	Fri, 18 Dec 2026 18:04:35 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecJe-00000003KVw-0D2f
+	id 1xecJf-00000003KWt-3KtJ
 	for linux-riscv@lists.infradead.org;
-	Fri, 18 Dec 2026 18:04:26 +0000
+	Fri, 18 Dec 2026 18:04:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 85D75433C5;
-	Fri, 18 Dec 2026 18:04:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8BC79434B7;
+	Fri, 18 Dec 2026 18:04:27 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797617065;
-	b=WU3s3PLfwdXK1q6NYpbc4vX0JTsQxFBILJvafLphl4pQpZSqhoOQR6iKffyBfuPIJ/q4
-	 hqwppvKiUFLKeok53EkicQ6PiMAf3QHBSP1fN6e9KFtubyPJD6A5FItrfOB7Z2bppjZWj
-	 M/2PBh3h0E3E8EclwpHaBaxvcaTptKq/PKoZSRGZh+jEkYe3aPYBpvB2x7roOtCxpxvRy
-	 k45MZoYxbGfegUlfoet9SDC7wUX+D+mossnfPj9ejtI2bOBaHNa0AuXHAFaPFA6oBjw24
-	 t33hjLkbbrJ1rRa3Y2Bpr+wWaUSMBTS7M2PTPqLcDKL+KyAes1DVlCHRYuyDP2j+WuA==
+	t=1797617067;
+	b=jQFvqqsjkL7FGaiy1yRo7sixkeNfLgiUZzk/bsP10XU7TO63Eqojj/NmCBZ+ltgm4grY
+	 EYMc3KRoBgZ73+BOKLMuPQcNtPr0aE17X8QY5LxzjcrXHicQYXlcjbaKa1+We+IRbrR8O
+	 2/1G7qpNerVZWJtgUHX8jrODdhOyT8r1Hev0Xyh/+4ygHB5CiuBJX+0sHZNnuD/4xY690
+	 +vQpPe7waFf0TxiSckyWZghdbR5JIupszg/5XyC8GMw2XAD03876uG6rpEdTKBxdVmt4K
+	 LidY8Umc4w/InD/QlGFHrpM8s84/L3XzQceFvbW42+ZjLa/kt+ItUiK3fsOJ6iBbMcA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797617065;
+	c=relaxed/relaxed; t=1797617067;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GdQi1w+VCZuSau6gAF8coTk89JmwPcXeC+qrb0wcAqs=;
-	b=BW8yYVLN7I29Ge8EDyfb3lafyW7Ks21xMMl5qvRcCedn4odf62xraX+8AIPlZTDT/ptl
-	 /KwhYxSdrFo9ar+U+uV9ove25P/Ue86zWGPnqgKmW2c8i00FA11H/ZB1Ksuiby7N0QtTX
-	 zHYugZaVVXJQet0dROFP0XN6aZ/nwJU5yp4zF7by7uieIHyF6HyZu7lwsGN9DJZSXioZ5
-	 Bf00OI36+vmmipLy7oN2TIMyN1H9qJPM1azpO3Xwks7bNE0cQf6fG2xeeKBfmO3UM/wHP
-	 AtAy3/WphLpAtQCF16Alvk6DKeLXbV6oSFyS4FgNapKIgX/88iD5ZOFbd+Cb7MM30XQ==
+	bh=vEV4D25Fhgpamh0TEtdFCQ0DYhMSM/brWERtwZMU4HM=;
+	b=Iv9eN510eS37faxDlgC5P35T1WrWr8b21DhWV/PMUM1A32EnYkQ5sdWDj8c/3qgTz4V7
+	 ahttoe2oXgxsmObZ9fQMMiYl6VP2rpuvsqoBivaAI9G635zL2qSBlr54WcCmqPX/VqbLD
+	 jktaWBH2gJPctSwxH+UepPO97rftWu088kqcR35uthayMUkt8U/lYHzqNjVY6wnJaEcXf
+	 eX6EHUsETSki8Ji5mh1nPYI5cjZ5jANwMcdjt6u5gkBW7jjq3D32CHBEbGlldKh3QLbb6
+	 NNa1MHHhcMr4SNug4m5P+hlYXSL1/X6DcQlSV5JU9lXkpyz0P86jogOsNq9YCJ7+b4g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B88FB1F000DA;
-	Fri, 18 Dec 2026 18:04:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 413EA1F000D9;
+	Fri, 18 Dec 2026 18:04:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617065;
-	bh=GdQi1w+VCZuSau6gAF8coTk89JmwPcXeC+qrb0wcAqs=;
+	s=k20260515; t=1797617067;
+	bh=vEV4D25Fhgpamh0TEtdFCQ0DYhMSM/brWERtwZMU4HM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WXw1pojHm1JJ5H6w6Xg0OKerzdxrhJsX4IVqnbNi4LmGyeI8idOb7dlNIyhE6teRS
-	 hYrR6mxhAcDK4SV1jX6/jpnGqy86Fpq9sV9bEwy6SJJVjQ3y+p8vaIFpDOz7P4jU0G
-	 Vxq9UU0BTRcYcXWAco0CWr98PGLHSnhb6OubRMK3vmupW5iEQ3XqUnehzknM6rI9as
-	 Xb6DkP+20rbCTtBOBMnXR9321fpsWpTP8ktQA92CTrwe0aIEG3TQv8ilkx076pQYSm
-	 RpKTW0gdVWTNf8qWH8+uOGWta7HaCLXAtfqlxpzXS6FoXEp5OEGmZ+efEQ82yEzATW
-	 JDXu5GIDHzQTg==
+	b=lO79CB0NKyyXLgoivh56YPjxnc9EH3uo739G8RMSQNAVLRxASrkUK/wzT4us7vGNY
+	 s0ipJRz9Pk1/HZmR2LlDqkdTjgOO9KRckxeLdoyq9vWwixG/5pi+7//dpu7tXrUAa/
+	 v8Yn3LMBV9GvUXN5SA4tNuM6sFRk4mFcPmDAPVZy3UxvKFLUm/FSSegCZWnkMT71Og
+	 q9rYpNRa+njJjUQVRYcdzKlMT0BKMXh6LEJkI3hbTlh4eS1Gf2WEXPTlYQnclYI1Tt
+	 lich1p84gKidK0ixsDdr4FfTB7jd7+iKTZ5T6oIZ7wlkGjPzzreTjx+uQLhszl2AaP
+	 kxLbGLxF/IRNw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 448C155430;
-	Fri, 18 Dec 2026 18:04:24 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B503F55452;
+	Fri, 18 Dec 2026 18:04:25 +0000 (UTC)
 From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 11:04:22 -0700
-Subject: [PATCH v4 1/7] jump_label: Hold text_mutex across static_key_batch
+Date: Fri, 18 Dec 2026 11:04:28 -0700
+Subject: [PATCH v4 7/7] selftests/ftrace: Add concurrent static_call and
+ jump_label batch test
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261218-tracepoint-batch-v4-1-332f72c47853@gmail.com>
+Message-Id: <20261218-tracepoint-batch-v4-7-332f72c47853@gmail.com>
 References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
 In-Reply-To: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
 To: Peter Zijlstra <peterz@infradead.org>, 
@@ -96,11 +97,11 @@ Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
  linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org, 
  Jim Cromie <jim.cromie@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617063; l=5595;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617063; l=4147;
  i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=o+ncVVffqG5ojIWhvgKnVxl4lOl+kEsKZIdOxHF07nQ=;
- b=uERMLk+SEglpdN5/l9mFYe22W9WWZKZ3ARIpc0VUFTQt3jHNixYy5tqMe0si2pJmMQuTLuZLh
- NkO5imdFaoWB9p1aoVm27cPdIb0OjjUaeINMGAyYjjh34740OpHA0zj
+ bh=gOO+sGoqA2K0b6JkwMwBNBSxkhHLjJybZURrLgKqqRk=;
+ b=p2hTG70FEkJONPsUWFM24evDINM/VZaLOR9xC8n7DUv01tVsBb2/87cLZx2EIyPatIl2882mZ
+ OJ2gBYWo2PyA7g6xIGncaieKGkJvdLeEngdFaa7iRtGt4cKKzaKKdlY
 X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
  pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
 X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
@@ -128,173 +129,152 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jim Cromie <jim.cromie@gmail.com>
 
-arch_jump_label_transform_queue() on x86 and riscv currently acquires
-and releases text_mutex per callsite while jump_label_mutex stays held
-across static_key_batch. That leaves x86's shared text_poke_array
-unprotected between queue() and apply() against concurrent text_poke
-batch users (such as static_call_batch).
+Add an ftrace selftest that concurrently toggles mass set_event
+enable/clear (static_call_batch via tracepoint_batch) and
+function_graph tracing (static_call_update) against dynamic_debug
+pr_debug enabling/disabling (static_key_batch under jump_label_mutex),
+then verifies set_event enable/clear counts, to catch cross-subsystem
+races on x86 text patching.  Enable CONFIG_DYNAMIC_DEBUG=y in
+tools/testing/selftests/ftrace/config so kselftest-merge kernels run
+the test.
 
-Acquire text_mutex under jump_label_mutex across static_key_batch and
-jump_label_batch_lock() when HAVE_JUMP_LABEL_BATCH is defined, and
-assert text_mutex held in x86 arch_jump_label_transform_queue()/apply()
-and riscv arch_jump_label_transform_queue() so text_poke_array remains
-exclusively owned for the duration of a batch.
-
-Suggested-by: Peter Zijlstra <peterz@infradead.org>
 Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- arch/riscv/kernel/jump_label.c |  3 +--
- arch/x86/kernel/jump_label.c   | 19 ++++++++-----------
- kernel/jump_label.c            | 38 +++++++++++++++++++++++++++++++++-----
- 3 files changed, 42 insertions(+), 18 deletions(-)
+ tools/testing/selftests/ftrace/config              |   1 +
+ .../ftrace/test.d/event/event-batch-race.tc        | 113 +++++++++++++++++++++
+ 2 files changed, 114 insertions(+)
 
-diff --git a/arch/riscv/kernel/jump_label.c b/arch/riscv/kernel/jump_label.c
-index b4c1a6a3fbd2..e985d55f9258 100644
---- a/arch/riscv/kernel/jump_label.c
-+++ b/arch/riscv/kernel/jump_label.c
-@@ -41,9 +41,8 @@ bool arch_jump_label_transform_queue(struct jump_entry *entry,
- 		patch_insn_write(addr, &insn, sizeof(insn));
- 		riscv_patch_in_stop_machine = 0;
- 	} else {
--		mutex_lock(&text_mutex);
-+		lockdep_assert_held(&text_mutex);
- 		patch_insn_write(addr, &insn, sizeof(insn));
--		mutex_unlock(&text_mutex);
- 	}
- 
- 	return true;
-diff --git a/arch/x86/kernel/jump_label.c b/arch/x86/kernel/jump_label.c
-index 4a7daea5ce6e..89068499e292 100644
---- a/arch/x86/kernel/jump_label.c
-+++ b/arch/x86/kernel/jump_label.c
-@@ -120,31 +120,28 @@ void arch_jump_label_transform(struct jump_entry *entry,
- 	jump_label_transform(entry, type, 0);
- }
- 
--bool arch_jump_label_transform_queue(struct jump_entry *entry,
--				     enum jump_label_type type)
-+bool __ref arch_jump_label_transform_queue(struct jump_entry *entry,
-+					   enum jump_label_type type)
- {
- 	struct jump_label_patch jlp;
--	bool queued;
+diff --git a/tools/testing/selftests/ftrace/config b/tools/testing/selftests/ftrace/config
+index 29f05f7c6e2c..a6f42664aba9 100644
+--- a/tools/testing/selftests/ftrace/config
++++ b/tools/testing/selftests/ftrace/config
+@@ -3,6 +3,7 @@ CONFIG_BOOTTIME_TRACING=y
+ CONFIG_BPF_SYSCALL=y
+ CONFIG_DEBUG_INFO_BTF=y
+ CONFIG_DEBUG_INFO_DWARF4=y
++CONFIG_DYNAMIC_DEBUG=y
+ CONFIG_EPROBE_EVENTS=y
+ CONFIG_FPROBE=y
+ CONFIG_FPROBE_EVENTS=y
+diff --git a/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
+new file mode 100644
+index 000000000000..7d5a315b3928
+--- /dev/null
++++ b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
+@@ -0,0 +1,113 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0
++# description: event tracing - concurrent static_call and jump_label batching
++# requires: set_event function_graph:tracer
 +
-+	lockdep_assert_held(&text_mutex);
- 
- 	if (system_state == SYSTEM_BOOTING) {
- 		/*
- 		 * Fallback to the non-batching mode.
- 		 */
--		arch_jump_label_transform(entry, type);
-+		__jump_label_transform(entry, type, 0);
- 		return true;
- 	}
- 
--	mutex_lock(&text_mutex);
- 	jlp = __jump_label_patch(entry, type);
--	queued = smp_text_poke_batch_try_add((void *)jump_entry_code(entry),
--					     jlp.code, jlp.size, NULL);
--	mutex_unlock(&text_mutex);
--	return queued;
-+	return smp_text_poke_batch_try_add((void *)jump_entry_code(entry),
-+					    jlp.code, jlp.size, NULL);
- }
- 
- void arch_jump_label_transform_apply(void)
- {
--	mutex_lock(&text_mutex);
-+	lockdep_assert_held(&text_mutex);
- 	smp_text_poke_batch_finish();
--	mutex_unlock(&text_mutex);
- }
-diff --git a/kernel/jump_label.c b/kernel/jump_label.c
-index 68f2002b810e..6cc63fa71c49 100644
---- a/kernel/jump_label.c
-+++ b/kernel/jump_label.c
-@@ -119,18 +119,40 @@ static void jump_label_queue_key(struct static_key *key, bool pokes_queued);
- 
- static struct task_struct *batch_owner;
- 
-+#ifdef HAVE_JUMP_LABEL_BATCH
-+static inline void jump_label_text_lock(void)
-+{
-+	mutex_lock(&text_mutex);
++do_reset() {
++	reset_tracer || :
++	echo > set_event || :
++	clear_trace || :
 +}
 +
-+static inline void jump_label_text_unlock(void)
-+{
-+	mutex_unlock(&text_mutex);
++fail() { #msg
++	echo "$1"
++	exit_fail
 +}
 +
-+static inline void jump_label_text_assert_held(void)
-+{
-+	lockdep_assert_held(&text_mutex);
-+}
-+#else
-+static inline void jump_label_text_lock(void) { }
-+static inline void jump_label_text_unlock(void) { }
-+static inline void jump_label_text_assert_held(void) { }
-+#endif
++DD_CTL="/proc/dynamic_debug/control"
++if [ ! -w "$DD_CTL" ]; then
++	echo "$DD_CTL not writable"
++	exit_unsupported
++fi
 +
- /*
-- * static_key_batch_begin{,_cpuslocked}() hold jump_label_mutex (and
-- * cpus_read_lock() for the non-_cpuslocked variant) until the matching
-- * _end(), and record the owning task so static_key_{enable,disable,
-- * slow_inc,slow_dec}{,_cpuslocked}() calls from that task queue their
-- * text pokes instead of applying them. Pokes are applied, and newly
-+ * static_key_batch_begin{,_cpuslocked}() hold jump_label_mutex and
-+ * text_mutex (and cpus_read_lock() for the non-_cpuslocked variant) until
-+ * the matching _end(), and record the owning task so static_key_{enable,
-+ * disable,slow_inc,slow_dec}{,_cpuslocked}() calls from that task queue
-+ * their text pokes instead of applying them. Pokes are applied, and newly
-  * enabled keys publish 1, when _end() runs __jump_label_finish().
-  */
- void static_key_batch_begin_cpuslocked(void)
- {
- 	lockdep_assert_cpus_held();
- 	jump_label_lock();
-+	jump_label_text_lock();
- 	WRITE_ONCE(batch_owner, current);
- }
- 
-@@ -144,10 +166,12 @@ void static_key_batch_end_cpuslocked(void)
- {
- 	lockdep_assert_cpus_held();
- 	lockdep_assert_held(&jump_label_mutex);
-+	jump_label_text_assert_held();
- 	WARN_ON_ONCE(READ_ONCE(batch_owner) != current);
- 
- 	__jump_label_finish();
- 	WRITE_ONCE(batch_owner, NULL);
-+	jump_label_text_unlock();
- 	jump_label_unlock();
- }
- 
-@@ -161,20 +185,24 @@ static void jump_label_batch_lock(void)
- {
- 	if (READ_ONCE(batch_owner) == current) {
- 		lockdep_assert_held(&jump_label_mutex);
-+		jump_label_text_assert_held();
- 		return;
- 	}
- 
- 	jump_label_lock();
-+	jump_label_text_lock();
- }
- 
- static void jump_label_batch_unlock(void)
- {
- 	if (READ_ONCE(batch_owner) == current) {
- 		lockdep_assert_held(&jump_label_mutex);
-+		jump_label_text_assert_held();
- 		return;
- 	}
- 
- 	__jump_label_finish();
-+	jump_label_text_unlock();
- 	jump_label_unlock();
- }
- 
++dd_prefix=
++for p in drivers/base/ drivers/acpi/ kernel/ fs/ net/; do
++	if awk -v pfx="$p" '!/^#/ && index($1, pfx) == 1 && $NF !~ /^class:/ { found=1; exit } END { exit !found }' "$DD_CTL"; then
++		dd_prefix=$p
++		break
++	fi
++done
++if [ -z "$dd_prefix" ]; then
++	dd_prefix=$(awk '!/^#/ && $NF !~ /^class:/ {
++		sub(/:.*/, "", $1); sub(/[^\/]+$/, "", $1); print $1; exit
++	}' "$DD_CTL")
++fi
++if [ -z "$dd_prefix" ]; then
++	echo "no dynamic_debug callsites"
++	exit_unsupported
++fi
++
++saved_dd=$(awk -v pfx="$dd_prefix" '
++	!/^#/ && index($1, pfx) == 1 && $3 ~ /p/ && $NF !~ /^class:/ {
++		print "file " $1 " +p"
++	}' "$DD_CTL")
++
++# Stress concurrent static_call_batch() (via set_event) and
++# static_call_update() (via function_graph) against jump_label
++# static_key_batch() (via dynamic_debug).
++cleanup() {
++	if [ -n "${pid_sc:-}" ]; then
++		kill "$pid_sc" 2>/dev/null || :
++		wait "$pid_sc" 2>/dev/null || :
++		pid_sc=
++	fi
++	if [ -n "${pid_dd:-}" ]; then
++		kill "$pid_dd" 2>/dev/null || :
++		wait "$pid_dd" 2>/dev/null || :
++		pid_dd=
++	fi
++	echo "file ${dd_prefix}* -p" > "$DD_CTL" 2>/dev/null || :
++	if [ -n "$saved_dd" ]; then
++		printf '%s\n' "$saved_dd" | while IFS= read -r q; do
++			echo "$q" > "$DD_CTL" 2>/dev/null || :
++		done
++	fi
++	do_reset
++}
++trap cleanup EXIT
++trap 'exit 1' INT TERM HUP
++
++(
++	i=0
++	while [ "$i" -lt 6 ]; do
++		echo '*:*' > set_event
++		echo > set_event
++		echo function_graph > current_tracer
++		echo nop > current_tracer
++		i=$((i + 1))
++	done
++) &
++pid_sc=$!
++
++(
++	i=0
++	while [ "$i" -lt 6 ]; do
++		echo "file ${dd_prefix}* +p" > "$DD_CTL"
++		echo "file ${dd_prefix}* -p" > "$DD_CTL"
++		i=$((i + 1))
++	done
++) &
++pid_dd=$!
++
++rc=0
++wait "$pid_sc" || rc=$?
++pid_sc=
++wait "$pid_dd" || rc=$?
++pid_dd=
++if [ "$rc" -ne 0 ]; then
++	fail "background worker failed ($rc)"
++fi
++
++# Verify mass event enable armed events and clear_events disarms them.
++echo '*:*' > set_event
++count=$(wc -l < set_event)
++if [ "$count" -eq 0 ]; then
++	fail "set_event empty after enable"
++fi
++echo > set_event
++count=$(wc -l < set_event)
++if [ "$count" -ne 0 ]; then
++	fail "set_event not empty after clear"
++fi
++
++exit 0
 
 -- 
 2.56.1
