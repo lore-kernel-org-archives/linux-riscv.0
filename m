@@ -2,106 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A0A606A32F
-	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 09:05:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D21606A338
+	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 09:12:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R7Kjv8UX;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z3KwHFPK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LsMixUot;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3+j9ogC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
+	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fgh0wc4GeRYLMyKLn+y3JSy6qaZmeMGEIomUSPJYHXA=; b=R7Kjv8UXg2j14BbiE1ZLEjcNmn
-	ZR188U4TG73McEi6u13ryXRNmErA99U+MoHs9mnXOyR0h4xJiivTMWrs3PEqZxSSkMKavoXfgfymS
-	g5j6zO9IMdznxsVENg3rAogw+m0DMM0KjlahlG7iI1LuUWTIQmo+u9SePETKZmi4nthznOE6Vzdqr
-	4C5jb+6A5Jf3jOiYX1zMoBPKftautrQ14O6oHSVvtXlCCxdVtdHEpOr9udXenvBmA/HvaRJEI2nZj
-	aZ9vmtQ0Su4gg0LHVmOJQvQZMVC1aJAS2fx8PBzj+K02EpH4Brkbh7w65VLSVl2kD75z/j/etvcL7
-	VAzHOOtA==;
+	bh=g4Wu3+plzncdbxnUrAF+kWJbt+XF4qsDK7/b3kObiVU=; b=LsMixUoths7H4B7jiTS+GOD/yf
+	WLj9fBwzbh/FKNH5LjzGmwhRFY7z6LD7ckdtgW9ds3VKUS0ES2VNA9sjKZOp9ndwd785BUb+X4LMM
+	45vXmBhw5Zzbct9MFa0J7hEorzgxepQyuf8USOPA7ikKoIVueWSVBjhZNFPucdAAf2US8XWYBMDP6
+	6MSnSUstq9NKknTWYGo6IzfrqKYevGjFiubCqjPZGVL15M/HaXuvMpP+MWmxU1hdp4cssqjMA1CyT
+	PYKo7nYJkS/c8oL6L5BD0j7tIBWQKOQcUhhFUSbA91SK8EPZC8fOokwDj7T9zL5uIfOTZO8jiNU8k
+	N93Ku7zg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTtP-00000001iuk-1ZVK;
-	Fri, 18 Dec 2026 09:04:47 +0000
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+	id 1xeU0o-00000001kmL-2j5T;
+	Fri, 18 Dec 2026 09:12:26 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTtJ-00000001itG-21oZ
-	for linux-riscv@lists.infradead.org;
-	Fri, 18 Dec 2026 09:04:44 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797584679;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vZSFwL7YvkwZ3LXPWZb2v3igsOj+ZI1jVKysEWvAiwA=;
-	b=Z3KwHFPKaVE6qTIntHPHJd/Dsko4OOxm2Hr5w4Winy8Dy9ptN1S1W80cYsDOVl723r8Om8
-	epZ+znd+ra2f9kfVRf1gLWTMKQ7IrXNgrM1aYQ5Nx7Uynu21LtGuV4J3f7+Ma/g8+OTTZI
-	f/7rD6s5rP4odmkEr9BdfVkQvLHHCHs=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-210-pgQkzwdXO7S-yD081K9HfQ-1; Fri, 18 Dec 2026 09:03:08 +0000
-X-MC-Unique: pgQkzwdXO7S-yD081K9HfQ-1
-X-Mimecast-MFC-AGG-ID: pgQkzwdXO7S-yD081K9HfQ_1797584587
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-49337a224a8so986781f8f.3
-        for <linux-riscv@lists.infradead.org>; Fri, 18 Dec 2026 01:03:08 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797584587; x=1798189387;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vZSFwL7YvkwZ3LXPWZb2v3igsOj+ZI1jVKysEWvAiwA=;
-        b=PE/pJN2L/pZw28SKB2gfTPQzRGHMzh7rokPdxzr4B0ccubDTdXFrADWRKb796yTd7o
-         QLq43PnqJlUfHQYt/AKmpm0g/iPtt3jb8FR4n7Uf4tnFpMTIqF1R7npGvgFECfel+NuX
-         cR5RwVrknNvG58oU+qGlPePbd5ldSvkoCYccrLasN0mjg59oChvYmJKJli4RqZTA5Urr
-         FjJ/uTJETCdov9E4DzdcjZt42F6a8oQGcTAip4R77JZ1EaH4eKxx7BTFIx6cWF7Fatfp
-         RNP7Zc5o7OGsalk68QFpS+gkQ3vY+8Fq74ZFUoz179U7FhVTLcWtPmrNq0qak5iaUpWb
-         aOiA==
-X-Forwarded-Encrypted: i=1; AL+hErHjowLsPTpWkahEgK3qG/JH+qWOesTUP82yVvjCCJ1THbCmQtcDx+Wckal5SauaRfoNESGSgndBxOGH7Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEKDD1PCULfDh9FSerEN2sVEfn1iLofglOhw3p82YyBGoTZyHWo
-	6gWZyP94K0FP77/AG8CJJk7kDL5R8uUz+ETMN4zWs8uX3LC9L1Wor8Y4A5cJ5ux6wgQPO82W7ZY
-	CQT+GeF0Zkr60IdOupYFSzSEUIsweHhY9lxkXd0CYpvpJudPFH8KtxUwDTsxueOV1+E4YKg==
-X-Gm-Gg: AZFdTZct/GskCFVJ5wZ2TQKspnAQ62eDRb4HpgeEjdaOo4iRZQukhqkGLUTdScsbl+I
-	TzmWkA2IQJo907s0CvlET8LctdCueRY/hoP1M+VYSTLbwE1Y2pkYo75DLmJmVyMSlZejZlo2xEv
-	amw6lSd8Q2aYU8xpAbLzRRHAyr0ML5zifivA1Fo4un01sylyCmlIAYWxDZrGZyR3OwGnvKJSDnR
-	RGhd58+u2GDXKNYsA5DCf1lT5NHHd29JPQkSzXNd5lvs5TzWBvcX3VYEi3S2x0q5wifoV/qdE1t
-	1rct4Uv80dKNmn8YxXbPEhQWggM+U7uJcHsxe/2nhDxR/OX96AT6NdE+PO6jFrg123yADw4gr7y
-	vL7nxviEnRHNxjO7QvXap4lDIZ44KrAQ8lwgggwYY2BcPUyvM8UmYAI5cTNPRgGmOYws++fo0Df
-	1336R1dh5JU5xi1UIDmeB9uHM0lTxVPe4bB0/6U3C3F3cNOiYlM4jNhmBb+/gcmCeU+m02woHtN
-	dfKaW8KvMYiKAMp3A2zbbFn4TUiLZf9WFUXZR3iQaIAAkkT2SyH2fWPJPbksDhq/Q==
-X-Received: by 2002:a05:6000:2508:b0:4b3:e605:15d6 with SMTP id ffacd0b85a97d-4ed7201c65fmr2016802f8f.55.1797584587039;
-        Fri, 18 Dec 2026 01:03:07 -0800 (PST)
-X-Received: by 2002:a05:6000:2508:b0:4b3:e605:15d6 with SMTP id ffacd0b85a97d-4ed7201c65fmr2016735f8f.55.1797584586570;
-        Fri, 18 Dec 2026 01:03:06 -0800 (PST)
-Received: from [192.168.1.99] ([67.218.232.10])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89f134sm19571686f8f.19.2026.12.18.01.03.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 01:03:06 -0800 (PST)
-Message-ID: <54541b31-6364-4b6c-9489-3f191196e1b6@redhat.com>
-Date: Fri, 18 Dec 2026 10:03:03 +0100
+	id 1xeU0a-00000001kfA-3SYf;
+	Fri, 18 Dec 2026 09:12:13 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1DE3F446D4;
+	Fri, 18 Dec 2026 09:12:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A332D1F000DA;
+	Fri, 18 Dec 2026 09:11:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797585132;
+	bh=zy4gzn5108PKD/QZbZ/wYZ20obQrfXVnshLJYklcPCQ=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=M3+j9ogCTy4fKBF+W1Pe7v7pBOnM+ShR+GKlFy690FBXp5g1UXWPe4AWOA3oqBMeF
+	 cOmwTAwXtlzfD9aI3iru/7HISlB9qLWotzGsipc1CxIW51Pqc9AUSFczW6v9ZHNXjW
+	 efNVeOZdhCnDMHmtvjn3UybiIjwLCssNukHzZ+lU44oG8p4vw8phu2Qk2Y/RZY94g8
+	 c3Huu8mt4qH1uwzYU5P8zxjB6Lh03ycKoF5bAb0u+o7undR2GQx/aNcf0c7gwnKIj2
+	 RaiGXIv+FBkD2ooC2DSj0khiimHJmacpgzg1F8pYkE/zesOVItFQkY+ajH+zhnMqUi
+	 KPglRQs7Qr/Mg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
- K3
-To: Jiayu Du <duge1256@gmail.com>
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <b34e7630-412b-4242-8f85-ca32b3074157@redhat.com>
- <bsbtm5afdsu7wkt2dfdqk5fzpftxb5e4wqiuy5q7k734vxrp24@dyqjwlpwjur3>
-From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <bsbtm5afdsu7wkt2dfdqk5fzpftxb5e4wqiuy5q7k734vxrp24@dyqjwlpwjur3>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: Cm8owWnEyvWR3Nqsf29JUrsF3BMThu-Oo0Sq4OwghFc_1797584587
-X-Mimecast-Originator: redhat.com
-Content-Language: en-GB
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_010441_617982_3E3651F7 
-X-CRM114-Status: UNSURE (   9.21  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+Subject: Re: [PATCH v2 12/15] optee, cpu/hotplug: Update name to match the
+ CPU hotplug state
+From: Sumit Garg <sumit.garg@kernel.org>
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, 
+ linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, 
+ linux-pm@vger.kernel.org, coresight@lists.linaro.org, 
+ linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
+ linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, 
+ linux-s390@vger.kernel.org, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-12-c358f263e6de@csail.mit.edu>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+ <20261208-fix-cpuhp-state-names-v2-12-c358f263e6de@csail.mit.edu>
+Date: Fri, 18 Dec 2026 14:41:39 +0530
+Message-Id: <179758509915.13118.17419826883399226020.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1320; i=sumit.garg@kernel.org;
+ h=from:subject:message-id; bh=iWR1pPgQcFT+8B6krijl2dXRvjrgkTVbqYQTiGw+R18=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVfpyfu6x9jsoUOVeF41PzL5ScMP4fUvd5+/sTT/s6m
+ GuFSrde6ihlYRDjYpAVU2RJ/fpt2jahf7WhVid4YOawMoEMYeDiFICJzJdmZDhXVjsjXK9TjS+/
+ fP7UO95HU41SboW4ack8m3B6Ddc/hb+MDPcXrl1yt2nDX08n3S2Jp2OmZnA0VVxadfzr/hnrli8
+ +uZYHAA==
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,41 +124,51 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Cc: rafael@kernel.org, me@ziyao.cc, linux-riscv@lists.infradead.org, robh@kernel.org, alex@ghiti.fr, dlan@kernel.org, rui.zhang@intel.com, devicetree@vger.kernel.org, conor+dt@kernel.org, aou@eecs.berkeley.edu, srini@kernel.org, linux-pm@vger.kernel.org, aurelien@aurel32.net, daniel.lezcano@kernel.org, spacemit@lists.linux.dev, krzk+dt@kernel.org, linux-kernel@vger.kernel.org, shuwei.wu@mailbox.org, palmer@dabbelt.com, troy.mitchell@linux.spacemit.com, p.zabel@pengutronix.de, pjw@kernel.org, lukasz.luba@arm.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jiayu,
-
-On 16/12/26 17:59, Jiayu Du wrote:
-> SpacemiT confirmed that setting CFG bit 25 enables auto-zero
-> calibration. With bit 26 clear, TSEN reports temperature. Setting
-> bit 26 selects an internal voltage for debugging.
+> The per-CPU notification IRQ callbacks are registered at
+> CPUHP_AP_ONLINE_DYN, but their state name is
+> "optee/pcpu-notif:starting". This is misleading because the 'starting'
+> suffix denotes the earlier, interrupts-disabled STARTING section, and
+> not the ONLINE section.
 > 
-> On my COM260, bit 25 was already set and bit 26 was clear at probe.
-> For v1, I've set bit 25 and cleared bit 26 explicitly before enabling
-> TSEN. There's no need to toggle them afterwards.
+> Rename it to "optee/pcpu-notif:online", following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
 > 
-> Would you mind repeating the load test when I post v1?
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+>
+> diff --git a/drivers/tee/optee/smc_abi.c b/drivers/tee/optee/smc_abi.c
+> index 51624443359b..152f51b526e6 100644
+> --- a/drivers/tee/optee/smc_abi.c
+> +++ b/drivers/tee/optee/smc_abi.c
+> @@ -1153,7 +1153,7 @@ static int init_pcpu_irq(struct optee *optee, u_int irq)
+>  	optee->smc.notif_irq = irq;
+>  
+>  	pcpu_irq_num = irq;
+> -	rc = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "optee/pcpu-notif:starting",
 
-Happy to repeat the load test on the Pico-ITX once v1 is posted.
+nit for subject: s/optee, cpu\/hotplug:/tee: optee:/
 
-One question for v1 or for the SpacemiT thread: does auto-zero need a
-settling time after being enabled before the first DATA read is valid?
-Is the 1-2 ms channel-settle window enough to cover a full
-calibration cycle?
+With that fixed, feel free to add:
+
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+
+-Sumit
 
 -- 
-Best regards,
-Iker Pedrosa
-
+Sumit Garg <sumit.garg@kernel.org>
 
 _______________________________________________
 linux-riscv mailing list
