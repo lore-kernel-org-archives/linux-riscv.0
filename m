@@ -2,108 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BFCA606A32D
-	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 17:39:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 909D2606A32D
+	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 17:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v1HvcA4A;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gbqvc19Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CVuYApnm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZqHBrKrV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9BBIKIi3Im50MvkPDkVqqxhCRsl6IsHgIM89yqtadc8=; b=v1HvcA4AxlFmQNT4W1XPiwf/do
-	vueomAuNgrNR4TN7yUYS8ajcU4VnY9H31N8MHWe4Nan9kYrppTG5jIuZZY7OXxf2FfLZbQrORfjii
-	b+HaMZ3T316E+x5tixVhqZ3wjY1M+NZkFkuRRK06hqt7nc/18g9Dlck9zYVAdtrRBfwNu8WdVmGra
-	FuDyQQNqu8lnwEBUFA3IKbwgUgJU138ZzPXcTkQ5SCfgeIWUmrfRm1U8iyV2G+oXp2lvK9s2jE/vA
-	t1O12Qwr0HU+oe3mVI14E/aD7nuznQVWGPKSo5pgS9tW3PURqRAVll12ufkJZi8szqn+s4sj9d7nx
-	CaV9jYPw==;
+	bh=fLICAdsik8xsQxBCGghP0iqPhIMA21hiXIoRYZysC4k=; b=CVuYApnm+/A4alM3c2UNKIZ7XR
+	NNeSy1F+18gk6kQiCm5EKwoMArvAMWSadJjJy6coOT9piZS90HyYGbt3ZcU9TRweE09zLaTO9armw
+	5/PPFIkpC01a6I0qZyqsDwkTomjmbXDG3hzv9sSZDja575EvSXL9zWOFEFd0FH3aRGCnhXgsweUGc
+	L0531eBOB3gfVhu5UEmN4Xqzl4O29svkQwCd9JdOA/2FuVzo15qlK3sUMfQm0KB27+p5W6mekWhPE
+	+KMrUMniwT2X67C+VduaGFPxMVkOmO4sEDHmhh8oEttH8V78aLhtDe6ViaDsp/1higo9YaIbsTFyJ
+	xfEG6R/A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xebuw-00000003Hr2-3f74;
-	Fri, 18 Dec 2026 17:38:54 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xec92-00000003JjC-3oMz;
+	Fri, 18 Dec 2026 17:53:28 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xebuv-00000003Hqg-1EqF
+	id 1xec8z-00000003JiV-2lBi
 	for linux-riscv@lists.infradead.org;
-	Fri, 18 Dec 2026 17:38:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D32F9447FC;
-	Fri, 18 Dec 2026 17:38:52 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797615532;
-	b=sd4de7cxY/goU2pmvPmWk5fHfQlch/8qJcyQEuJQqvHfJabr5iXufH/rOw1AkkGIQLbu
-	 GBGwjhmZV8fGABQvYqfo8DHcu2AvY9bmCDdseD98g27NEJzUrN42/SXmA78GamJAHI+zP
-	 y9etUsGl1unV6J1A4aIh0K0BJxFRL6iE5cUub5t6OFPCF2IhHfHquAUsppWFCO522GDuY
-	 /ZKGfrpANrZdDIpBc6FTcO984sNMI7lVxiDviFNeTgpaVMCJB2mrlGggWVEp6/twH9f9r
-	 KW5DfNAd31JnCL+gsLUW0C8ZlQ7K1gvAx0RdCLNyN61uAbr65TLR73iXxtmsDtfelgQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797615532;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cwujviXBLN+cpB9j9TCcExlySECFSYUFlf4ggs6DfXk=;
-	b=ycShzHxLW0dvG5zL7usOXITDuR4K8ku7ovqJhxuybHz8iqTrN1UUZMUOtADSYqIBHvCR
-	 F+2guZYoFcnYYGIi/bZm08o/oKMRdg1jvTYXcPC+mZJ/L/pIWeF5xT+EWQQrSREmdoedj
-	 pa3jHVv7akKVlZYJkoUi8QF5ocg0Fk8Z+C8chbKvoQSBR2nGZYZOzaq3W5hL0ZzQQw9sk
-	 9AFwELPRP9MCPYU/6gMFkcGGOhRhZzA2D052Phrkpz16xdCuO+CY66iSGNoXxAsa1yvE8
-	 aN0agcoMd7gT0YbUMuM9mIGpJaDxlKkbJMjE36bHKvsXdXm1Dsc05LPNPE8MBDY5Yjw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3308F1F000DA;
-	Fri, 18 Dec 2026 17:38:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615532;
-	bh=cwujviXBLN+cpB9j9TCcExlySECFSYUFlf4ggs6DfXk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Gbqvc19Zu0Filb41HcZs78N/G1tV03xBBitIxV5d87M0boxaasUYxx9XokLS3Dm6q
-	 iwaY6RMKcRGezd6Z9Ms0VacaSeOXgGzXR1HLnj7bauQub/aVAZZO+F2lltCOucIFN2
-	 7znZpiT0PlowYFoNCA7MM7naLkDozT4YZpramprj+F/za5uPEdMxUzXtpq8hmgttru
-	 r2jimg0BGmNDqphUZE/Jt5PKV11/151ql1OXNIIVepbJejCjfSRKp56jhLHZNJ02Eg
-	 IZgtqP8EKW4iqwOEaE6oppU+/N7p/Ae3HkoFSC8NsZbZyG8Nli8cRlb0ttUR5TTv5j
-	 qiNYX4rfiXPiQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AFBD955416;
-	Fri, 18 Dec 2026 17:38:51 +0000 (UTC)
-From: Peng Shun via B4 Relay <devnull+pengshun2007.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:38:47 +0800
-Subject: [PATCH 1/2] dt-bindings: can: flexcan: Document the SpacemiT K3
- controller
+	Fri, 18 Dec 2026 17:53:27 +0000
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 330BF205BC5;
+	Fri, 18 Dec 2026 18:53:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797616397;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6OYwowDEA6IFsvxI1SM0RizwhkGT+7g8OEwgMoNbAD8=;
+	b=ZqHBrKrVsK6aTYi1iqG5eY6QtUFcXoEnwdP6bzphkGEPgsmSJjpOaXqqehLSXLjn7vgKrd
+	poIqwYeuVAkHnGKokCbXw+GHdocVBDg8qDoq5Z8VccokLUTh1M5XW8HYCcYvN63iQ+rcjR
+	JYIRU/GbBMgpsbyiUmUk1ce5t6z5LExw2y0iK8llloiZJ1G033KfbeU9mc+hxEz++rR3ww
+	rHEi7N72qxXa3Ldh2F0w/UWuoLYVIvCJtrtu7i7e2rXm864c22X/GSTyC14XNxQoUsfTop
+	4h9Kv0KdN+3JOjyW7OTcwc9vZmcV5EZ4rupNJEke/h49LzxBRCS7XS/z7TwJzA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797616397; a=rsa-sha256;
+	cv=none;
+	b=UFZFK2bpzHbGn7J3T16Qqph38bjJO8XU00bADkbA1nY3DVRA4W88aRI+qve/BnOiGNt/2a
+	6da8uec9REou1PS/4NAqVy2fw7ZsUGMhiHX56ab6zVf1LTPW2AesLZbctoFaxbdlTx9VdB
+	13Gny9g/MI4/VNvVRk09Uv8FAiJt2ijAWJqqtTgH5o9C3cLFYsa0/FBpP3Z+MFwDUQCXxL
+	Utrv1SGC04SyjYqkP9PeT3wK0OHrX8h9t0sznrztpiaYeY5dFo4VXpIirDEmVeOcZdjyHf
+	7xR2NeR0llJ5CJMljNbVxOTiaOkGXfyw9e2vw1lLveIBg6koXjw/htyguLQjDg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797616397;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6OYwowDEA6IFsvxI1SM0RizwhkGT+7g8OEwgMoNbAD8=;
+	b=d9ddE6jlI34QASMROOxlAtrgoKKcPPTDfnIrXVEimKWsR0HXprbjnTjZSzr3JisOaSL0CD
+	TgcI9/7fMNZjrEZ4A8jhzyS9xSLDqMZ7w4iUM/pQi0raKM4Uzf3O1Gw4B89LKPhfyQuI7D
+	QIsDfzOUXOQyuvnWdqp4cjT2cPOzDdw4RsJIk4dbOyRRdcgkBb2qza+MNJ8U/h3Zro2lxM
+	1oNpNMb1D6Tvjz/FiYkXFWrFv9rBDzviDri08Eq+j9tmdDg2qP4aC2p2qfnfY/d//iIuBQ
+	xNAkw39uBc8SeiRZJfS3dnBMRAMdHvqiezNpGXF75rjrK4eJdNqk6+ROGYBQdw==
+Date: Fri, 18 Dec 2026 18:53:16 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Peng Shun via B4 Relay <devnull+pengshun2007.gmail.com@kernel.org>
+Cc: Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>, 
+	Peng Shun <pengshun2007@gmail.com>
+Subject: Re: [PATCH 0/2] Add CAN support for SpacemiT K3
+Message-ID: <20261218-admirable-loutish-coucal-7df181-mkl@pengutronix.de>
+References: <20261219-k3-flexcan-v1-0-420f5025a676@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261219-k3-flexcan-v1-1-420f5025a676@gmail.com>
-References: <20261219-k3-flexcan-v1-0-420f5025a676@gmail.com>
 In-Reply-To: <20261219-k3-flexcan-v1-0-420f5025a676@gmail.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>, Yixun Lan <dlan@kernel.org>
-Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
- spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>, 
- Peng Shun <pengshun2007@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797615530; l=1026;
- i=pengshun2007@gmail.com; h=from:subject:message-id;
- bh=6CpGTU0FbAMBJSH4HTeAHW3sCyfhql469UVmCJKfqFQ=;
- b=6Tr6h3SnX5xqbRIRTrENKdEneTdJzq6L9ULYHD9rhQjnYv+v+V43QfuqSdqkPJYe8PVb8xbe3
- 6nwck45LSf4BJCWTAYTgS0u0mUMCBVYctN6UoBzM11ZDFwDYYwPcS2p
-X-Developer-Key: i=pengshun2007@gmail.com; a=ed25519;
- pk=PcxB1P611n3ND8UiPiuKGNas9VBq2nchxephyca3YYk=
-X-Endpoint-Received: by B4 Relay for pengshun2007@gmail.com/default with
- auth_id=1927
-X-Original-From: Peng Shun <pengshun2007@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_095325_853059_DA274118 
+X-CRM114-Status: GOOD (  18.52  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,51 +95,99 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Reply-To: pengshun2007@gmail.com
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============8572612291837899845=="
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Peng Shun <pengshun2007@gmail.com>
 
-The application processor FlexCAN controllers on the SpacemiT K3
-use the same register interface, two clocks and reset as the K1
-controller. Add a K3 compatible with a K1 fallback so that the
-existing K1 driver can bind to these controllers.
-
-Signed-off-by: Peng Shun <pengshun2007@gmail.com>
----
- Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-index eeb5272..f28caa5 100644
---- a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-+++ b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-@@ -27,6 +27,9 @@ properties:
-           - fsl,lx2160ar1-flexcan
-           - nxp,s32g2-flexcan
-           - spacemit,k1-flexcan
-+      - items:
-+          - const: spacemit,k3-flexcan
-+          - const: spacemit,k1-flexcan
-       - items:
-           - enum:
-               - fsl,imx53-flexcan
-
--- 
-2.56.1
+--===============8572612291837899845==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3upvby7mboh7o5u4"
+Content-Disposition: inline
 
 
+--3upvby7mboh7o5u4
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 0/2] Add CAN support for SpacemiT K3
+MIME-Version: 1.0
+
+On 19.12.2026 01:38:46, Peng Shun via B4 Relay wrote:
+> Add the five FlexCAN controllers in the application processor domain
+> of the SpacemiT K3. The separate RCPU controllers are out of scope.
+>
+> The binding builds on Liu Changjie's K1 series [1] in Marc's
+> flexcan-spacemit branch (3e4f6134a287). The DTS change is against
+> SpacemiT for-next (88a521f887ab). Please take the binding through
+> the CAN tree and the DTS through the SpacemiT tree once the binding
+> dependency is in place.
+>
+> I booted a K3 BS01DCMA with a 7.4-rc1 based kernel combining the
+> SpacemiT tree, the FlexCAN driver and binding from [1], and these
+> changes. I enabled all five controllers in a test copy of the RV2768
+> DTB and ran internal loopback on each in turn. With SocketCAN local
+> echo disabled, each port passed 100 Classical CAN frames, 100 CAN FD
+> frames without BRS and 100 with BRS (500 kbit/s nominal, 2 Mbit/s
+> data). No RX/TX errors or drops were reported. I had no external bus.
+>
+> The K3 interrupt table [2] lists INT0 and INT1 per port. The vendor
+> DTS uses INT0, and all five INT0 lines delivered interrupts in the
+> test. I couldn't find the event mapping for INT1. Does anyone have
+> documentation on that line?
+
+> Checks: dt_binding_check for fsl,flexcan.yaml and riscv dtbs_check.
+>
+> I used OpenAI Codex to compare the BSP with the K1 series, draft the
+> binding, DTS and commit messages, and build and run the tests over
+> SSH and serial.
+
+Please document SpacemiT K3 hardware features like in:
+
+| https://lore.kernel.org/all/CH5PR19MB997156B61660E31688E1F05772AC4C2@CH5P=
+R19MB997156.namprd19.prod.outlook.com/
+
+Hopefully you figure out what INT1 means, so that you can add it to the
+table as well.
+
+regards,
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--3upvby7mboh7o5u4
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayVzCgAKCRDMOmT6rpmt
+0hiGAP9wc6fSJWahhj6Nda6ckaaPjkdu/Y2ruw/mO061A6IhSgEA27yEtVst9wBJ
+3r2knbwbuAicgwjv2xytLfV1JUcUAws=
+=+c/2
+-----END PGP SIGNATURE-----
+
+--3upvby7mboh7o5u4--
+
+
+--===============8572612291837899845==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
+
+--===============8572612291837899845==--
+
