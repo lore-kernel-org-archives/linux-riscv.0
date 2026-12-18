@@ -2,112 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD11606A31D
-	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 06:00:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A996E606A338
+	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 06:30:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FnGj3Vr7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B3oXBGAO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ir5E4ZbV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dJ03GaW/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Date:Subject:To:References:
+	Mime-Version:Message-Id:Cc:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vr1G+STBUGr0gJ0yASfGZ23xaQOgzoQWxXHo9+JJfBY=; b=FnGj3Vr7gu8V/M+QTY4FtAEas9
-	tfZrtDCkqqooq2GlDxfgu19jEI0LF4NBVKlJV3o3uxQlpv0T3JOYm6VUplES8agh7YNfynHRFaOuB
-	mRx4ifiSZs2+L5Dn7Z5XR93oSM2JoYdnh7xqa5qtoxQ9pi58YRvzfbG5HPeAk211n3MgLC9eqUMBQ
-	hKI7GFwBm3c/pROgZluoBfI+gdxsqjSr5pzV3qlBLA+EGAjQz0X+kC1XusKDpIn3FD1XkOvTB3ZH3
-	IfPAXLKEs3UXpvDhN0Qs0Tk+EOOwtxMf2NPLWnVVi7B7qiOA+3JZoUJSz0Eb0aiPS3Tvk0xOV7ilM
-	Q83nH7/g==;
+	bh=H6BsmMW5FYwcS2n6TOBhLwjsVINCWskP7VWGube//2U=; b=Ir5E4ZbVQ3xW8t+hMSrSE+Pckb
+	L3ejnI4K6vMibGRqIBkGTb8TLJAll9PoxvLRrwdcj8Aqn4Nsvw+Nn5TM7J+ySUkS2IEroOZcyYsTY
+	DSuqBusl/3xmALoII1e+QPxxe3xjC0fyOnBtt1Z8awuMkfbgLfxdGPFOAtyWgikS91WllqAQrmQkC
+	Ks50vodqPnr0TaKg9TerHRX6/r1H0+5oP7kLkMe0CIxHXVwRmyAZwy5Gs+6kjTRGQxbNe+ZV2Pi21
+	t4kSC38+5Li9JWiXcALDLXEe+Opyx7dfCoMWteNp/3v/xwq857Mbu5yBfduTqhzeH1p1/p8KjcTCn
+	Q39mpfUw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeR19-00000001Gmi-2T9m;
-	Fri, 18 Dec 2026 06:00:35 +0000
-Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
+	id 1xeRTx-00000001Knn-1os1;
+	Fri, 18 Dec 2026 06:30:21 +0000
+Received: from va-1-112.ptr.blmpb.com ([209.127.230.112])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeR15-00000001GmH-0XHj
+	id 1xeRTp-00000001Klp-0zWU
 	for linux-riscv@lists.infradead.org;
-	Fri, 18 Dec 2026 06:00:33 +0000
-Received: by mail-pl1-x636.google.com with SMTP id d9443c01a7336-2f048bc09d7so45375ad.0
-        for <linux-riscv@lists.infradead.org>; Thu, 17 Dec 2026 22:00:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797573630; x=1798178430; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J4zSVJxnc6lX3PPCxziKynUG6lK7pRBLv8JuAHz8lxo=;
-        b=B3oXBGAO0o4QoL24EX4//0zRmSDAX89+KrtOrJXD5OiX45vUqaluqQUNjBqJR9b7mx
-         HtAXLi95pwX4RE1R6JrXjlgjEXBhMMCZ7EwPCVm6IYQpo19N/wPckAokT/72gHKIbYDM
-         S4wX2HZ+S+HsOfldQXQErJ5uWq5mBlK8w7nPr3Y39BfW2evDEnQ5TjvM9/Hng5h5YV+7
-         2n57VryPkBDWdRRjSTUSDWA5xCO3SMS63VCx7g1RN3dDh79ACqkeTfei+7miANuIDdPC
-         /qHqB7CZ0t6FhKM9EZDRLsaq+3fpfnjvo4s15TX6mz814HRRqiCaDWuM3JF1dKlmnHEP
-         mGuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797573630; x=1798178430;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J4zSVJxnc6lX3PPCxziKynUG6lK7pRBLv8JuAHz8lxo=;
-        b=KEvhBcbDI9vck/ZAhXeMhGjqo4vu3cjreJDr3KSmsokU9ELQhwVE+IwQOVv2whsVAG
-         P1zLT/1aY1EpV7n4OBgUjte9XYASwddiY8/gka9p3Qw1aChIrvk7O2vhVBtMgTwrnL9J
-         WPZWJnttG+/7YQnMAzmwJ5uKeVr+41bLAg2bw8YguZxOZqFop59TIy7WM2nsRrSJCsZb
-         sBjj6TKvQUs24YvGBzBznIVrmayQt8Tt0nY20KqLqboBb0J4mayjNots7eNuezMelNyL
-         JEVaWvoVm1xYFcWmaSJrCrkcaRQIRyJboE3rd3rlsZ3xq3NPswUhQK+yJSMWqWiHBsJC
-         5gxw==
-X-Forwarded-Encrypted: i=1; AL+hErGlQJted35UqzNQ31fQs94w1V+zKQOhVOMiCG1Wha2YouD1aHQDXPoBKymP1Cs7owVHg1WQQx4jibtPVA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGtxtp9s/TG3mu+L229hHIGFJeSSh/xcWbuQ2qHUWMVD3FoTg4+
-	j8W1bW5Vwix2BNP6E3a5FnqBk3MmA54ZzeXo1yikBpjlvpZOvPCALoihEG+fzESy1A==
-X-Gm-Gg: AZFdTZeuGJY6KUvPjXTfoyYqOwwn3TRuQaORzgUMKEf3F9GYPeE3nH7HbZNoOPI/B3W
-	erSusX1hIqeILQPOEg/tT4vqa7rAh5/CxRdblTr5fEyGa/FfkwQ8SVXwrZbwem5rZf5yEImGWM7
-	uQnKgc1fJmlC9zHUI2lyXg8e8MOpnr/3VA+khMLXYIenawYV00CDL/1WY9zlL0BP4KFVrD+4kO9
-	9JW335Fv4FyZ4VKlFP7oX9tySCoizzpHPgMgfcGnIv5zEL9xRGbaj7Cuj3lUbYHeOqLi0L25/qG
-	4PyRotYxrMmIywPkX9kpCpMOfWT/SO9YQV8HfE5Q+JpJo+bDLG1wSsA85Rhd5ZiUjhOUI7/EEzC
-	61ncp3q+Sh4enqB4wcwmj2x8+g5X4LCbg6XD66VH2gFdVhghM+e3/XXVK6S0cZZh6Ku2III2hEU
-	zhEWMZZy4hD1pOdvuTOL7Yf9qGpGhcMdN+8cNy58725+blgJrDhC3KX2/roVpo4RPgry/aP3/Dy
-	L6uXhZ7Nn4EOanEmB+vKdJ0A4XmXwwynALklhwvpuQkNUjU8F8qaue5VxltsqpnpVi5d5ThG2uu
-	VQ8VKcLeCDjt0ooWQTaUZcBhPeQ3cPe5tnh7zNlmxfXEQEVn2mq0DES4aSKaizI6yw1XOkhivt5
-	WzmWGHhzFzm2m
-X-Received: by 2002:a17:903:120b:b0:2f1:b846:7bf with SMTP id d9443c01a7336-2f568a45fb5mr1679455ad.25.1797573629638;
-        Thu, 17 Dec 2026 22:00:29 -0800 (PST)
-Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm86569635ad.16.2026.12.17.22.00.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:00:29 -0800 (PST)
-Date: Fri, 18 Dec 2026 06:00:21 +0000
-From: Pranjal Shrivastava <praan@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org,
-	liveupdate@lists.linux.dev, Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jordan Richards <jordanrichards@google.com>,
-	Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>,
-	Mike Rapoport <rppt@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Parav Pandit <parav@nvidia.com>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 07/18] selftests/liveupdate: Support kernel modules in
- vmtest.sh
-Message-ID: <ayTL9dJHjI2yjp4f@google.com>
-References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-8-dmatlack@google.com>
+	Fri, 18 Dec 2026 06:30:19 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797575402; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=vhmR3wDKgxlecoCpzC+tCv702YAb9GPWQtMInpyKXU4=;
+ b=dJ03GaW/eEPTbtGHtDNtDqmYafuNDUsBILSeMbQFzJNXmkeE4562YfaVZfUuk1H9LJ/nru
+ DLnDaChtWfXQe4R4ABPkPRkUwCR7/Rvhk+/+MwK6pGB9uxAt5yZnFAYTXDarakbXLynHTd
+ I52hR133U0Wd47KDfx1XEuMagdvfuuZd2Amq25Xw5eKCNw3gfD/bXO+h5MQcw8U8FiQno4
+ +yhWU/DsZm6P6SLVsijphMjZFnWJN2PK20KsG4Tqic9X30LvI6ojqYMa97GfhxJ9QQS7Op
+ fWn5kMHqbgyQ9pwfU1UfhGkj6P+q3LPPfGCp0kpKAV1LKbUOe9E19Rb+P1K4XQ==
+From: "Rui Qi" <qirui.001@bytedance.com>
+X-Lms-Return-Path: <lba+26b24d2e7+3d424f+lists.infradead.org+qirui.001@bytedance.com>
+X-Original-From: Rui Qi <qirui.001@bytedance.com>
+User-Agent: Mozilla Thunderbird
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, 
+	"Catalin Marinas" <catalin.marinas@arm.com>, 
+	"Will Deacon" <will@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, 
+	"Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, 
+	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
+	"Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
+	"Borislav Petkov" <bp@alien8.de>, 
+	"Dave Hansen" <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
+	"H . Peter Anvin" <hpa@zytor.com>, "Tony Luck" <tony.luck@intel.com>, 
+	"Hanjun Guo" <guohanjun@huawei.com>, 
+	"Mauro Carvalho Chehab" <mchehab@kernel.org>, 
+	"Shuai Xue" <xueshuai@linux.alibaba.com>, "Len Brown" <lenb@kernel.org>, 
+	"Chengwen Feng" <fengchengwen@huawei.com>, 
+	"Jonathan Cameron" <jic23@kernel.org>, 
+	"Punit Agrawal" <punit.agrawal@oss.qualcomm.com>, 
+	"Osama Abdelkader" <osama.abdelkader@gmail.com>, 
+	"mrigendrachaubey" <mrigendra.chaubey@gmail.com>, 
+	"Peixin Xie" <peixin.xie@linux.spacemit.com>, 
+	"Vivian Wang" <wangruikang@iscas.ac.cn>, 
+	"Lorenzo Pieralisi" <lpieralisi@kernel.org>, 
+	"Ricardo Neri" <ricardo.neri-calderon@linux.intel.com>, 
+	"Dexuan Cui" <dexuan@kernel.org>, "Dave Jiang" <dave.jiang@intel.com>, 
+	"Fabio M . De Francesco" <fabio.m.de.francesco@linux.intel.com>, 
+	"Breno Leitao" <leitao@debian.org>, 
+	"Terry Bowman" <terry.bowman@amd.com>, "Dan Williams" <djbw@kernel.org>, 
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>, 
+	<linux-riscv@lists.infradead.org>, <linux-acpi@vger.kernel.org>
+Message-Id: <76d3673e-5ead-4c8d-82a3-f73ea2a71aea@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261214182938.3188494-8-dmatlack@google.com>
+Mime-Version: 1.0
+References: <20261022115218.1937861-1-qirui.001@bytedance.com> <20261212000604.1124127-1-rathodpriyank@google.com>
+To: "Priyank Rathod" <rathodpriyank@google.com>
+Subject: Re: [PATCH] ACPI: APEI: GHES: Cache EFI memory attributes
+Date: Fri, 18 Dec 2026 14:29:22 +0800
+In-Reply-To: <20261212000604.1124127-1-rathodpriyank@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_220032_854898_AAFC0309 
-X-CRM114-Status: GOOD (  10.45  )
-X-Spam-Score: -14.3 (--------------)
+X-CRM114-CacheID: sfid-20261217_223013_465644_95DE97FD 
+X-CRM114-Status: UNSURE (   8.92  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,30 +95,48 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 06:29:26PM +0000, David Matlack wrote:
-> Add TEST_MODULES to vmtest.sh test definitions. vmtest.sh builds the
-> modules in the Makefile's TEST_GEN_MODS_DIR against the test kernel,
-> and places the listed modules at the root of both kernels' initrds,
-> where the test binary can load them.
-> 
-> The modules are built with MO= so that their build output goes into the
-> workspace rather than the source tree. The kernel's own modules are
-> built too, since external modules need Module.symvers.
-> 
-> Signed-off-by: David Matlack <dmatlack@google.com>
+On 12/12/26 8:06 AM, Priyank Rathod wrote:
+> initializing `*end = 0` on lookup failure would keep the helper contract
+> clean for callers
 
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
+Hi Priyank,
 
-Thanks,
-Praan
+On the riscv hunk: correct, arch_apei_get_mem_attribute() is not
+upstream on riscv yet; it comes from a separate "RISC-V: Enable ACPI
+APEI support" series still in flight. The core of this patch
+(arm64 + x86 + ghes.c) is self-contained on mainline, so v2 drops the
+riscv hunk here and folds the 2-arg definition into that riscv series
+instead.
+
+On *end on lookup failure: agreed the helper should always write *end so
+callers need not special-case "was it written". But 0 is the wrong
+value. On a failed EFI lookup the function still returns a usable
+prot (the PROT_DEVICE_nGnRnE fallthrough on arm64) and
+ghes_copy_tofrom_phys()
+applies it to the current kernel page, so *end = 0 ("prot valid nowhere")
+contradicts that. The loop consumes one kernel page per fixmap and
+re-queries
+at each page boundary, so bounding *end at the current page end is the
+maximal
+value that never carries the cached prot into the next page.
+
+v2 will set
+
+*end = (addr & PAGE_MASK) + PAGE_SIZE;
+
+on the arm64 failure path, which is correct on all page sizes and lets
+the "if (prot_end <= paddr) prot_end = paddr + PAGE_SIZE;" fallback in
+ghes_copy_tofrom_phys() be dropped entirely. x86 and riscv already
+write *end unconditionally, so only arm64 changes.
+
+Rui Qi
 
 _______________________________________________
 linux-riscv mailing list
