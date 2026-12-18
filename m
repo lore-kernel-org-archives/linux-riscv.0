@@ -2,111 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26473606A32F
-	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 18:04:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68911606A32E
+	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 18:12:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=biFS9Uu1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRr1Uq1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ppLm/dAs;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNo+sbjy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=s5pKl/B+1k56UVwlpXhg5VQIecrwXoJIj23NeHLMuAA=; b=biFS9Uu173REu7zOwDrBJsm4ZU
-	0DYG+wjpidD32PiuNRQFDwmkGTtREs9E6t9rsjUvJ2j+7rA6yjJn72xrx9+tuB+7wLjgzF8c3hUOQ
-	G659m2aLQvE/aSRJhRI3YT+XTP21rLW8PbgZ8pW9R8/8o7VG+2CmXGS09U/zQqVKBrm96WqAZJaPy
-	cSDxXTexYl0AyyAE7GhfDh+4zm7kAJNR4appS7+E0OZQYVQBWwNoPvoy36wcLqgwoq0n9SgEmfRGf
-	Pdc8HphCB5hIXWKXlv7rxXd5AppjgNu2wVyxzls8ZCbtUw8GdqZbQ6uOH7IKejF7twnXkJmRF42/f
-	I7ZLGOXQ==;
+	bh=eN6jiGxdj9NX2vfcWDutcqd1Jd/8W6A8qXhY3Tw6sTc=; b=ppLm/dAssNGtOe2NuJoghgZl/A
+	azlJ3RY2lc22scE6i+d7XanQ8cU3hyD5HutDnjsJI49xRjCBUDcJcO1pZhmoJ0hLiywUyAbv8OszO
+	96p7JGMWQCHm8JSmaX4HH+cOgTkdEuIlrLkNaLtO1HIQM6A9BgBHdr1/v58m3W8eBIzAMtNzJyF4m
+	hgSXK3yALTEO4vOT/xOOSeR/nkw9jjrCVOCO/qXm32BzCwKE7MbDyq7QZ3QINjcNCte4cEB3i7GvQ
+	iYJv8Qsm4pQiBpkeIKGpfgQub67cgqp7JWacbBQL00ITUQWCLLaJWGOPyIKNh3rENup5B2D+Bj18x
+	RPktSNig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecJo-00000003Kao-0gi1;
-	Fri, 18 Dec 2026 18:04:36 +0000
+	id 1xecRN-00000003LxY-0OuS;
+	Fri, 18 Dec 2026 18:12:25 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecJg-00000003KXL-2kvE
+	id 1xecRL-00000003LxE-193y
 	for linux-riscv@lists.infradead.org;
-	Fri, 18 Dec 2026 18:04:28 +0000
+	Fri, 18 Dec 2026 18:12:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5B7F245F4C;
-	Fri, 18 Dec 2026 18:04:28 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797617068;
-	b=WZlC7VH9rlRm120OuB1ifYvlCXU8lVIn55nJfUHzNLSkZUOFUUUV7UJBo1h3eQzi9D4v
-	 cqQPt838odFLEb/dr8gmsRWuZM3wSc5t0Ol1RwdnfxF6+jEMl+cwwnn7P5wEsvZqduXt2
-	 uqHj0i/EPXaZduWHNL3k54Rgm3c7HqcLaqhdyS1E4WbG8EVht5vO3dvlPD+OMVXUgPjjH
-	 AyYmUipyi+FXQbvNGtEsOlmU9JpMNlDRBReBOnsujZan+gWq0M1IMQ9NjJ0yo4fhnLkQc
-	 kSs4ae65r9iLBrYvr/qJlUMxrOez9WIdP+lTib1a29t5gL5u+3d/Z4fXlZhM0rEHZRg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797617068;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rORI2z8BMMl5jXSZui8RGm8jx1OWaBPxpA2C+FAvTkQ=;
-	b=JVPaBxymD+h9KwvvNh49ZmGihFau+cR3PxbiN378k2cKI2eO0y2yuAsEPv0EkVI6HLPu
-	 76uuoK/aGx8aXr5ACr3l3dGvlyPFL1GLsfpNJC+N463LPFwCI7CNDUxrK2e64/wOcIvUl
-	 iGfB1Rt7kSWiFhpKLC81qRVL5qH0bz7ofDvJAzkqAeGW49Nvus0i5iUbaNfKK3KsMNkad
-	 QeQHvm/X2zyNNY2ocnFfShlxgxapGxISIiswkUL5JJPc6MsrKskt6GdTwcpYph/ONu20M
-	 dnlgXimv+4ncCjbkh3T9JBeA5XUcsnVimjo2D7QDEJk4lEZKSN2rNtUE2gxITy81X3g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 052F61F000E4;
-	Fri, 18 Dec 2026 18:04:26 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A1E87434C6;
+	Fri, 18 Dec 2026 18:12:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C7781F000DA;
+	Fri, 18 Dec 2026 18:12:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617068;
-	bh=rORI2z8BMMl5jXSZui8RGm8jx1OWaBPxpA2C+FAvTkQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ExRr1Uq1Mt8oCCo+0m0dDiKlzy803PqEWRUb/tE/4VNf2jUNSAu/Ij5kNTotMJxtN
-	 VAOeiHt5C5OgiZTS3GsftzlWCvQIaj8KntRFofAum5XYvZV0xP9Pmob336dVgnxoV9
-	 FVvNdi513GPyzGnTCI9bdDYnTUS4LJ0T7Q5TXbrCfc0k6ykZLMl+ISRElHSD5RYIVp
-	 kLz8pXDb1FJX0hzdskzpONGv8GUBRP23UNxOynJR63UWgvNMooj9WN026PA1Dprt1G
-	 ZLmXsrnpZgjg19dGWTlMRDBOw2ILK6HUSw7qDTc41EdoMVzI0KFWoWGTscq3Hu9M/Q
-	 Kh+FIHXd31jDA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 752705544E;
-	Fri, 18 Dec 2026 18:04:25 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 11:04:27 -0700
-Subject: [PATCH v4 6/7] tracing: Batch tracepoint updates in
- ftrace_clear_events()
+	s=k20260515; t=1797617542;
+	bh=enThGXEzLczGeknuzq7uH1vYM321Sy3G8FIG8Ec+Lac=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LNo+sbjyK3Gv42esA/pnDm8Y7H9fgmIBXAHmdLLw989G3p986TxQMPERfdttc/46C
+	 xumkCyZQ+nQpPcwfj2ddbQEJOo31TF4Eo/FuTkhoHnfF9F7ryTdkqRQJB+iu5M4Kyc
+	 qp91syaPjlKCU1rtqDYmVvcfR2ncSKuidbHd5J7ZiLL9NyzqPnpsL4fdN3mGOhZ2/b
+	 7uDTSeMsjjU1ygcblc46nAyf1i0EONiUPXXrwyPk/RNKTV7KbHKGz9t1eMwvCi2unu
+	 Gs+3sIX5trsVmRlPwIDJspR+fQo8Hpr6nijLBKl7oV7tMuVgZnRqnLuy9BGUuOXBo6
+	 QJ4RTqkuu+OVA==
+Date: Fri, 18 Dec 2026 18:12:17 +0000
+From: Conor Dooley <conor@kernel.org>
+To: pengshun2007@gmail.com
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>, Yixun Lan <dlan@kernel.org>,
+	Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	linux-can@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>
+Subject: Re: [PATCH 1/2] dt-bindings: can: flexcan: Document the SpacemiT K3
+ controller
+Message-ID: <20261218-thrift-crazily-540c2c85d330@spud>
+References: <20261219-k3-flexcan-v1-0-420f5025a676@gmail.com>
+ <20261219-k3-flexcan-v1-1-420f5025a676@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261218-tracepoint-batch-v4-6-332f72c47853@gmail.com>
-References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
-In-Reply-To: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>, 
- Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
- Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
- Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org, 
- Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617063; l=4622;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=OVLaXHrkGJ0PJu4jNSAhetCkbU3dLhW0QYuLmFd6hz8=;
- b=026wuvG3VdAh5JDSLYREKRyfsMjzlPu5oIQiyvdMYYxhZqKv9ZuEop0+EgmSrvemOMxY/3ymG
- 1QnTfaBnM0EBxv/qWXY24IH10Mk02MkwxVWDKPSWfBzmdgTV34qGSA5
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
+In-Reply-To: <20261219-k3-flexcan-v1-1-420f5025a676@gmail.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,157 +74,51 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Reply-To: jim.cromie@gmail.com
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============7789665929302276759=="
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jim Cromie <jim.cromie@gmail.com>
+--===============7789665929302276759==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="nwWO7qKpzTvQkEAh"
+Content-Disposition: inline
 
-Truncating set_event (such as "echo > set_event") invokes
-ftrace_clear_events() on open, which walks the trace array's event list
-and disables every event one at a time. When many events are armed,
-this triggers per-event static_call and jump_label text-poke IPIs
-even though mass enable/disable via events/enable is already batched.
+--nwWO7qKpzTvQkEAh
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On a 4-CPU virtme-ng VM with 1,533 events enabled, truncating set_event
-drops from 14,638 CAL IPIs (29,539 on master) to 413 CAL IPIs, and
-ftracetest's toplevel-enable.tc drops from 63,477 to 6,553 CAL IPIs.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Move the 256-entry queue/flush/fallback logic out of
-__ftrace_set_clr_event_nolock() into a shared ftrace_event_batch_add()
-helper that filters no-ops and updates soft-disabled state before
-queueing, and use it in ftrace_clear_events() with the batch array
-allocated before taking event_mutex.
+--nwWO7qKpzTvQkEAh
+Content-Type: application/pgp-signature; name=signature.asc
 
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
----
- kernel/trace/trace_events.c | 68 ++++++++++++++++++++++++++++++++-------------
- 1 file changed, 48 insertions(+), 20 deletions(-)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index dc43a482dff7..7f35e8d9bd2d 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -1069,6 +1069,42 @@ static int ftrace_event_enable_disable_batch(struct trace_array *tr,
- 	return ret;
- }
- 
-+static int ftrace_event_batch_add(struct trace_array *tr,
-+				  struct trace_event_file **batch,
-+				  unsigned int *nr_batch,
-+				  struct trace_event_file *file, int set)
-+{
-+	struct trace_event_call *call = file->event_call;
-+
-+	if (!batch || !call->class || call->class->reg != trace_event_reg)
-+		return ftrace_event_enable_disable(file, set);
-+
-+	if (!set) {
-+		bool soft_mode = atomic_read(&file->sm_ref) != 0;
-+
-+		if (soft_mode) {
-+			set_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+			return 0;
-+		}
-+		clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+		if (!test_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags))
-+			return 0;
-+	} else {
-+		clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+		if (test_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags))
-+			return 0;
-+	}
-+
-+	batch[(*nr_batch)++] = file;
-+	if (*nr_batch == EVENT_TP_BATCH_SIZE) {
-+		int ret = ftrace_event_enable_disable_batch(tr, batch,
-+							    *nr_batch, set);
-+		*nr_batch = 0;
-+		return ret;
-+	}
-+	return 0;
-+}
-+
- #ifdef CONFIG_MODULES
- struct event_mod_load {
- 	struct list_head	list;
-@@ -1193,12 +1229,16 @@ static int cache_mod(struct trace_array *tr, const char *mod, int set,
- 
- static void ftrace_clear_events(struct trace_array *tr)
- {
-+	struct trace_event_file **batch __free(kfree) =
-+		kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
- 	struct trace_event_file *file;
-+	unsigned int nr_batch = 0;
- 
- 	mutex_lock(&event_mutex);
--	list_for_each_entry(file, &tr->events, list) {
--		ftrace_event_enable_disable(file, 0);
--	}
-+	list_for_each_entry(file, &tr->events, list)
-+		ftrace_event_batch_add(tr, batch, &nr_batch, file, 0);
-+	if (nr_batch)
-+		ftrace_event_enable_disable_batch(tr, batch, nr_batch, 0);
- 	clear_mod_events(tr);
- 	mutex_unlock(&event_mutex);
- }
-@@ -1497,7 +1537,8 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 			      const char *mod, char *filter)
- {
- 	struct trace_event_file *file;
--	struct trace_event_file **batch __free(kfree) = NULL;
-+	struct trace_event_file **batch __free(kfree) =
-+		kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
- 	struct trace_event_call *call;
- 	char *module __free(kfree) = NULL;
- 	const char *name;
-@@ -1505,8 +1546,6 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 	int ret = -EINVAL;
- 	int eret = 0;
- 
--	batch = kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
--
- 	if (mod) {
- 		char *p;
- 
-@@ -1551,20 +1590,9 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 		if (filter)
- 			ret = apply_event_filter(file, filter);
- 
--		if (!filter || !ret) {
--			if (batch && call->class->reg == trace_event_reg) {
--				batch[nr_batch++] = file;
--				if (nr_batch == EVENT_TP_BATCH_SIZE) {
--					ret = ftrace_event_enable_disable_batch(tr, batch,
--										nr_batch, set);
--					nr_batch = 0;
--				} else {
--					ret = 0;
--				}
--			} else {
--				ret = ftrace_event_enable_disable(file, set);
--			}
--		}
-+		if (!filter || !ret)
-+			ret = ftrace_event_batch_add(tr, batch, &nr_batch,
-+						     file, set);
- 
- 		/*
- 		 * Save the first error and return that. Some events
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV3gAAKCRB4tDGHoIJi
+0p1kAQDabmehfK8cYtWdgk/hGL2w9xpNmlB7lT1xlQ6okjDm6wEAueny9QVKmZB3
+GbZx3rWYJySBOBtKtzA6Ak+7m4DcMAA=
+=j6Y5
+-----END PGP SIGNATURE-----
 
--- 
-2.56.1
+--nwWO7qKpzTvQkEAh--
 
 
+--===============7789665929302276759==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
+
+--===============7789665929302276759==--
+
