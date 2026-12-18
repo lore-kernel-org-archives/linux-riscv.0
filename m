@@ -2,90 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7336B606A32D
-	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 18:35:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB27606A32D
+	for <linux-riscv@archiver.kernel.org>; Fri, 18 Dec 2026 19:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SE63802n;
-	dkim=fail reason="signature verification failed" (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=DnECAkAN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Stb6Vo7R;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQ9y6e42
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HUtjClQxpFhJj5KDhY0e/Kr0JdM2DUFFZUeiIHkEE6A=; b=SE63802n2uSTgs+2W4wVK7II76
-	ju0WQDhx5I5qY3EtRXl/eI0stqBkvxBi6hMlHnftXcXpelApVAhbH8zEnb+f7kgTn8N3b6N5/YVYm
-	GBPa9cJgZs4CIyJkK2kNdsXn3cQSaw/3QW/qJKDQ5BcDPqxTE2213LB7QMuQV2wGaoi/Z6rhd4mdG
-	FBD8FYDXaslUOhIU/TV4ZBvdhycD5VlDonX9o3X51w8Jg9otIyc9K52TjQAPUwS+ZWHDZFwdGVFUJ
-	fHwvSl8e6lOq+Re5giKluZhkWcJXODjwdcQ+I14K4GAyxdspvDiEMSiTsUXAJdPs9FZv202dtO87Q
-	ATYYCq3A==;
+	bh=GyOpk81gUPTRl3IC4pACMmqZYPLFJ+TryZAR2fA7YZI=; b=Stb6Vo7RmwCSESK0Bfllo7oF9L
+	z/fFTSRZ/6j86AxmD1l6xnHGBF3UXfXau7HodBtVwvel8MTmTJgux8QP6B8yIKDaNaOTKLwRE3Hyg
+	dOGFEvN3OGxzJ35a4pOCB39d3It9xTOV9QsVsxUL1CRztdzihuls2eVm/48V3ax+mYTeMor3XYazX
+	SReYLtl0vK5xL1fGmHMc7unKEUE56c4KKrE9hQV8F6dUZuFyCxtX65a3K6OgvwNm+jFMCJE6r1bcH
+	nBDSDTnsjszkLDxty92eYsihyRInU4w9yjbYj8S3A0Lmtu88RNDAepEVXyhy0nVZjXOwh6/z2vQHy
+	TZsrQklA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeco1-00000003PED-3VVF;
-	Fri, 18 Dec 2026 18:35:49 +0000
-Received: from mail.alien8.de ([65.109.113.108])
+	id 1xedBk-00000003Sae-3r9s;
+	Fri, 18 Dec 2026 19:00:21 +0000
+Received: from mail-yw1-x1131.google.com ([2607:f8b0:4864:20::1131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecny-00000003PCs-0wv0
+	id 1xedBh-00000003SZj-3IuG
 	for linux-riscv@lists.infradead.org;
-	Fri, 18 Dec 2026 18:35:48 +0000
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2EC3340E0217;
-	Fri, 18 Dec 2026 18:35:39 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id rFlbzzx8u5xO; Fri, 18 Dec 2026 18:35:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797618934; bh=Zudqtq1XZlsFR9LSrrMnUX68YjhWPAAJ67KMjZ3WDlA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=DnECAkANRU00iZQHfGNIhVE/pBH7nsXpL7oUf6egfJ8TqJk5zLdvo1739AIdDJ2Cz
-	 c+yqwTSJDgS18YtmTDp6roPLjdtIMNCmtsDymMNIXz3zMkDy+FKFd/BKCb7/DZ9KZG
-	 M+GvvGEU/aK1aP37fRsFl4Bp8RumecdTvAqzRpqDhnol5MLZtdKUROpFpcd0qVZCHM
-	 6GumlnI8xZ0AtPXiglpsFfHkBm7Uz+OiOqYAqZ1GZKxJzr0EqKjR3TNdje77vrPnGo
-	 WXWR//YdJyOoI91sER9jkhfv7P7IcN9tjcbAU9We5NJkHlO67+YUopNAJL+S29B3gG
-	 VETZYs8uLFZX78q9RL8Uw0a6Fu2e8dj2NeQpUv7W2qaoBIU3DfHWc361ixvhshWzDb
-	 tPSO+N5VKUb3Hfu3nR330vm5f4+FGjJJwYGtn9T2qKiusiwl3gyBBqUS3S03iQVhQT
-	 IzYPg5JN8LqyV9JMIc55vhXkvmudMdF6FKBkDcuU+RvJV63auvvoNCdNjdpVn467Bi
-	 df3du0EnYJA4ZZlCfIpudFPlgLUXBj7Bf82ttJ8izqtQ8WFPWpVh4aaL+irgRKN/DI
-	 9H/HQBzr4OIzMjbGZ8lkO885uWzkbvP7KSoNenj+r/9+w6rCA0sEuUj37gO5tutqsK
-	 vYiFViTf4Sisq6hz/BTpsSx0=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 114E140E01B4;
-	Fri, 18 Dec 2026 18:35:09 +0000 (UTC)
-Date: Fri, 18 Dec 2026 10:35:06 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Jim Cromie <jim.cromie@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Jason Baron <jbaron@akamai.com>, Alice Ryhl <aliceryhl@google.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org,
-	Jim Cromie <jim.cromie@gmail.com>
-Subject: Re: [PATCH v4 0/7] static_call, tracepoint, tracing: Batch
- multi-event tracepoint updates
-Message-ID: <20261218183506.GFayV82mJx8YAZyVKJ@fat_crate.local>
-References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
+	Fri, 18 Dec 2026 19:00:19 +0000
+Received: by mail-yw1-x1131.google.com with SMTP id 00721157ae682-8b4f4095a7aso22322027b3.0
+        for <linux-riscv@lists.infradead.org>; Fri, 18 Dec 2026 11:00:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797620416; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Rekh67YiQmoyECX6xz+IvzWvpkd6wKCxttq+1N7Bm4DrvfzccP9eDyfJ+kV1yZo1Rq
+         2XQui/OGJpWpE3L2Q/iEON2y9jt8wetQzjdFrR/R2veIlw2kC0morLW1iDkYq8uE0ZwO
+         aQ/3A7Gr6eR5rFEPcW0d9yTb44Fje+ACBHukQ7UZWgP9AKrXs1tjo22qOum3vlsLUN9y
+         KLmKO4MMM7bARtzwX4TVnjd/NP6L0ksQKD5Bnoy81znYYjGLE2YfnV1g4DAs1C7xRaOO
+         dfak7jZroCkfkwk7m03DgSTPnhwGT1agGSNrK5DAa6m/hCk8EKJgKZ2Ab/opslihPG7J
+         xg9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=c1Fd6+9WKESKrJ/gjfA15J+sRV3R9ccnffL4W9Qiy00=;
+        fh=AhG2AEiI/YAY8cBFWwcE4pZFGPA8caBYuQQQWBgzhpM=;
+        b=bQZavUHaxbhtAgya0hiED8JUP7ns816JVfF/t18HyGfJNzOOTtjlVp9EBXQB/lTzuY
+         ev7l81mJrgXHHuU/wa8RudFekVCwqR4WhdZfc+vgIRr1cJfW0FsB/VXgeOjEGjhfH4hb
+         srLcx15cfq6RX7peCb+xEZ14GvRZkO3VZNVmI1sACvRZmEKcat2d4OC9VxSsGtjdDVMf
+         rzmoOom+kh89eT5CtT3P9Gl8YFMrWtGSiN9/2GPagLlToQNez84K0LhZ41RWP3buoKIM
+         zwdbKUH5ZH2SoZqiuPsss7GngiPBSKHu/w1syFjSdWmpyvDbcT3Fkiplc1t6I9cMV0Ub
+         8jlg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797620416; x=1798225216; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c1Fd6+9WKESKrJ/gjfA15J+sRV3R9ccnffL4W9Qiy00=;
+        b=aQ9y6e42FI7dcotPY1CNLQ+0hKATr83YyKR7ZmQVY4AFBPevdJ7A+QjhtMzQenL4v3
+         HQCNVluRBqqHzfeFeBOVjEUgjeP+cM+jkgFjTYXQ9w4TQlOWyC7q5bMJdVLPTPXP6Nc6
+         xDsAEuyfPZw74OylgSeRtclm5LUt2tOBNgZBnnkkrYVc56l2ayYTO3WWxnRXD+bW0AGT
+         iJiz8CdaFosvVzJq8KOpyp8BDKn1mOkZqooAVRC5OnraO5J1ATajW+fPQmHpRs8FZhBh
+         3+Y7kC0Whb8Jy83zJPymi+Avd2t3xHes2cyR3k0eHDRJX0TezY+PIob7L19MLeOuQBEM
+         b8Sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797620416; x=1798225216;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c1Fd6+9WKESKrJ/gjfA15J+sRV3R9ccnffL4W9Qiy00=;
+        b=ySaFO8vcLDlXgfH1yW9v6OU8msJROqI1QgPnVxQAZvbK1YqMkS0tZh3/RL9/AFPumV
+         pxKWocIFpNDzTpC4ucuVJQYzNp0BRLeVSgS0WXlICGoufhJCGB4utoCjqlQXr5tojv7L
+         g/cLbdzOuEZ3ye2kLzAv8vdHGajHebS9HwvLkWvSQclivnib/b4RrYywRd+k1wHvjohX
+         XiavW4kunFWm5rWNM/VKdCq7porS4aXGLV7j9kYFDTT8x8aa6mHnQcgZScixLr7scD9z
+         mtbQhUu0Q4s9ff/oVH/EUdcrIr0wF3DxqGjUJHkuMbsgm5gopYnL0v2hTaowVlTim8F4
+         hZVQ==
+X-Forwarded-Encrypted: i=1; AL+hErG4Y7pBgH9kKv0D8hF12AEDIloC5wfmAl3RljqWa35MdsQxMMUfvcq3k9gIse1/8O1EDqg8Ovx/xjHslg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHe+WJhXUxmXiAkhTtepTmDJx9wo20oQ9HO15shdAb06O37Zgs3
+	iQBFi8OHv43lQugmvw8sk1m7QVuhM0X8adFvHYldhBxvCo3vn/2pBzSfDqNptDi1IUL2Q0qo6S0
+	1cIN44skJOVem/K9WYD2GgO5NjvJ8Giw=
+X-Gm-Gg: AZFdTZckRL7DsfSW+quVIYQ/AH7mtxsChK3xzSuKC9kX03H1oSAJHSKxF04sl3/ML54
+	EbpZx7deTtHCg/E6HXzYikqaZwI0fzFPkTuWSt6Fkw797jpFsOyPGxUym1hBdxiID/A2XvJ1I0B
+	S6j744lmGLmck/mCNj+2AkNCW+Enh1q1NStI2j3P2xCxS/k+qvOYwi76YCLrftEqdviJF40RENE
+	hcnCVPX5AFVvefBl2FsdTXUHGGKu/DsQDoNmFSp9HWVSuEpZveXvAu+Qp1PU16pMXRP6Xrke6tX
+	lUJtHUbgtzaw+5lpm4iqTwBF0rc6P4HGQKn2Yr4t6zyzL7JYcpPLOEHHo9N2YlzHLEfLvT8Jymc
+	u88oe2iFDIOm7F23jMxW4HBAOFTXZ4665MgPPPhxdPOYBxMoWDJ3qxS2yY+0xLwQupOpmTQgodX
+	Ig6DbFh+fN3l2TBoJJg+g3oGio/qh2iZXyJ9Dk
+X-Received: by 2002:a53:d00a:0:b0:67d:b8a9:2574 with SMTP id
+ 956f58d0204a3-680cf884213mr1171651d50.20.1797620415653; Fri, 18 Dec 2026
+ 11:00:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
+References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com> <20261218183506.GFayV82mJx8YAZyVKJ@fat_crate.local>
+In-Reply-To: <20261218183506.GFayV82mJx8YAZyVKJ@fat_crate.local>
+From: jim.cromie@gmail.com
+Date: Fri, 18 Dec 2026 11:59:49 -0700
+X-Gm-Features: Aa3M54pxNCEv4hjd6JFhdCSuPfjRqGPLXKbaXkk8bkYsik66XMtNlKLrMqLHpDM
+Message-ID: <CAJfuBxwpXGTEF-TzRhyEmu-4dxfbzsqhZ7_O2S1nj3J2Kx+Xsw@mail.gmail.com>
+Subject: Re: [PATCH v4 0/7] static_call, tracepoint, tracing: Batch
+ multi-event tracepoint updates
+To: Borislav Petkov <bp@alien8.de>
+Cc: Peter Zijlstra <peterz@infradead.org>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+	Jason Baron <jbaron@akamai.com>, Alice Ryhl <aliceryhl@google.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Shuah Khan <shuah@kernel.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-riscv@lists.infradead.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_103546_926156_46E60775 
-X-CRM114-Status: GOOD (  28.90  )
+X-CRM114-CacheID: sfid-20261218_110017_908953_664088CC 
+X-CRM114-Status: GOOD (  31.75  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -96,259 +125,252 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hey,
-
-which part of: "Wait for a minimum of one week before resubmitting or pinging
-reviewers" don't you understand?
-
-Is your set that important that you need to send it every other day?
-
-Dec 15   Jim Cromie via B4 Relay [PATCH RFC 0/5] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
-Dec 15   Jim Cromie via B4 Relay [PATCH RFC v2 0/6] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
-Dec 16   Jim Cromie via B4 Relay [PATCH RFC v3 0/6] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
-Dec 18   Jim Cromie via B4 Relay [PATCH v4 0/7] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
-
-We have a merge window coming up so no one will look at your patches now.
-
-Or did you have some offlist agreement with someone and you're dumping the set
-again?
-
-In any case, I would suggest you stop spamming because what usually happens is
-the opposite of what you're trying to achieve, if you keep sending
-uncontrollably.
-
-From: Documentation/process/submitting-patches.rst
-
-Don't get discouraged - or impatient
-------------------------------------
-
-After you have submitted your change, be patient and wait.  Reviewers are
-busy people and may not get to your patch right away.
-
-Once upon a time, patches used to disappear into the void without comment,
-but the development process works more smoothly than that now.  You should
-receive comments within a week or so; if that does not happen, make sure
-that you have sent your patches to the right place.  Wait for a minimum of
-						     ^^^^^^^^^^^^^^^^^^^^^
-
-one week before resubmitting or pinging reviewers - possibly longer during
-^^^^^^^^
-
-busy times like merge windows.
-
-On Fri, Dec 18, 2026 at 11:04:21AM -0700, Jim Cromie via B4 Relay wrote:
-> Enabling or disabling many tracepoints at once -- via events/enable,
-> set_event, or tracefs instance teardown -- currently sends separate
-> static_call and static_key text-poke IPIs for every tracepoint.
-> 
-> On a bare-metal 24-CPU Ryzen 9 3900X (vs v7.4-rc6 master, LOCKDEP=n,
-> 5-iter medians, idle), batching cuts mass-event text-poke IPIs by ~142x
-> and wallclock by 2.6-6.1x:
-> 
->   Workload              master              tp-batch            Gain
->   ------------------------------------------------------------------
->   events/enable=1    447,456 / 158.75 ms   3,155 / 56.75 ms   141.8x CAL, 2.80x ms
->   events/enable=0    447,435 / 114.17 ms   3,141 / 18.95 ms   142.4x CAL, 6.02x ms
->   set_event=*:*      447,459 / 164.15 ms   3,157 / 60.53 ms   141.7x CAL, 2.71x ms
->   set_event=trunc    447,453 / 114.24 ms   3,144 / 18.84 ms   142.3x CAL, 6.06x ms
->   inst events=1      447,454 / 246.57 ms   3,148 / 62.72 ms   142.1x CAL, 3.93x ms
->   inst rmdir         447,505 / 154.17 ms   3,169 / 58.85 ms   141.2x CAL, 2.62x ms
->   events/sched=1       6,938 /  48.46 ms     172 / 28.57 ms    40.3x CAL, 1.70x ms
->   events/sched=0       6,914 /   2.39 ms     154 /  1.28 ms    44.9x CAL, 1.87x ms
->   events/kmem=1        5,690 /  42.77 ms     170 / 35.50 ms    33.5x CAL, 1.20x ms
->   events/kmem=0        5,671 /   2.24 ms     154 /  1.29 ms    36.8x CAL, 1.74x ms
->   record-cmd=1           771 /   1.22 ms     152 /  1.06 ms     5.1x CAL, 1.15x ms
->   record-cmd=0           773 /   1.22 ms     153 /  1.02 ms     5.1x CAL, 1.20x ms
-> 
-> Also verified on a 16-CPU Ryzen 9 6900HX (2,698 events, CONFIG_LOCKDEP=y)
-> with similar ~141-143x CAL reductions, 3.1-5.6x mass-event speedups, and
-> zero lockdep splats across idle and loaded runs.
-> 
-> In 4-vCPU virtme-ng ftracetests (1,533 events):
-> - toplevel-enable.tc: 239,592 -> 6,556 CAL (36.5x), 1,654.6 -> 1,309.5 ms
-> - event-mod.tc:       133,173 -> 9,779 CAL (13.6x), 2,268.4 -> 2,112.2 ms
-> - event-no-pid.tc:     43,499 -> 8,490 CAL ( 5.1x), 1,679.6 -> 1,654.0 ms
-> 
-> Based on tip/locking/core (98b4d9a1ea9e, which carries the v6 jump_label
-> batching series [1]), reusing x86's sorted smp_text_poke_batch_finish()
-> and static_key_batch, this series adds batching across all three layers
-> of the tracepoint stack:
-> 
-> 1. jump_label (1/7): Hold text_mutex under jump_label_mutex across
->    static_key_batch and jump_label_batch_lock() when
->    HAVE_JUMP_LABEL_BATCH is enabled, and assert text_mutex held in x86
->    and riscv arch_jump_label_transform_queue() (and x86 apply()) so the shared
->    text_poke_array remains exclusively owned across a batch.
-> 
-> 2. x86/static_call (2/7): Define HAVE_STATIC_CALL_BATCH and add
->    arch_static_call_transform_queue() / _apply() on the shared
->    text_poke_array, adding smp_text_poke_batch_queued() and asserting
->    text_mutex held across queue and apply calls.
-> 
-> 3. static_call (3/7): Add non-nesting static_call_batch_begin/end(),
->    DEFINE_LOCK_GUARD_0(static_call_batch, ...), and internal
->    static_call_batch_lock/unlock() under cpus_read_lock(),
->    static_call_mutex, and text_mutex (when HAVE_STATIC_CALL_BATCH is
->    enabled). Flush early on same-key revisits (A -> B -> A) and convert
->    __static_call_update(), static_call_init(), and
->    static_call_module_notify() to batching.
-> 
-> 4. tracepoint (4/7): Add non-nesting tracepoint_batch_begin/end() and
->    DEFINE_LOCK_GUARD_0(tracepoint_batch, ...) under tracepoints_mutex.
->    Stage up to 256 TP_FUNC_{0,1,2} transitions, flushing early on
->    direction change, duplicate tracepoint revisit, or queue full, and
->    run one tp_rcu_cond_sync() plus ordered static_call_batch and
->    static_key_batch phases per flush.
-> 
-> 5. tracing (5/7): Batch tracing_sched_{register,unregister}() with
->    tracepoint_batch and collect matching trace_event_reg() files in
->    256-entry chunks inside __ftrace_set_clr_event_nolock(), keeping
->    cmdline/tgid refcounts and non-tracepoint callbacks outside
->    tracepoints_mutex to preserve existing lock ordering.
-> 
-> 6. tracing (6/7): Extract ftrace_event_batch_add() (filtering no-ops
->    and soft_mode entries before queueing) and batch
->    ftrace_clear_events() (triggered on O_TRUNC of set_event, e.g.
->    "echo > set_event").
-> 
-> 7. selftests/ftrace (7/7): Add event-batch-race.tc stressing concurrent
->    static_call (set_event + function_graph) and jump_label
->    (dynamic_debug) batching.
-> 
-> Verification & Tooling Disclosure:
-> 
-> 1. Tested bare-metal on 24-CPU Ryzen 9 3900X (LOCKDEP=n) and 16-CPU
->    Ryzen 9 6900HX (CONFIG_LOCKDEP=y) on v3; on v4 (4-vCPU
->    virtme-ng), verified lockdep (PROVE_LOCKING=y + CALL_THUNKS=y +
->    STATIC_CALL_SELFTEST=y, full ftracetest 89/89 PASS, 0 lockdep/WARN/
->    BUG splats) and b0-ftrace (full ftracetest ~180 PASS, 0 FAIL,
->    2 expected XFAILs, 0 warnings).
-> 
-> 2. AI coding assistants (Gemini CLI / Antigravity) assisted with
->    implementing the static_call_batch and tracepoint_batch plumbing,
->    commit splitting, and verification; all code and commit messages
->    were reviewed and tested by the author.
-> 
-> [1] https://lore.kernel.org/r/20261212-jump-batch-261128-v6-0-3c6a1664e80e@gmail.com
-> 
-> Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
-> ---
-> Changes in v4:
-> - Drop RFC prefix now that jump-batch is in tip/locking/core and
->   single text_poke_array alignment is resolved.
-> - Implement Peter Zijlstra's single text_poke_array preference:
->   drop sc_poke_array and smp_text_poke_array_*() duplication in
->   jump_label, x86/static_call, and static_call, serializing the shared
->   text_poke_array by holding text_mutex across both static_key_batch
->   and static_call_batch.
-> - x86/static_call: guard arch_static_call_transform_{queue,apply}()
->   under #ifdef HAVE_STATIC_CALL_BATCH for CONFIG_X86_32 builds.
-> - static_call: document static_call_batch_begin/end() locking rules;
->   add WARN_ONCE() on non-init !kernel_text_address() sites in
->   __static_call_init(); check test_sc_fill_sum() after overflow batch
->   and fix stale selftest comments.
-> - tracing: capture tr->trace_flags booleans before enabling in
->   ftrace_event_enable_disable_batch() to avoid stale RECORDED_CMD/TGID
->   rollback underflows; use explicit tracepoint_batch_begin/end() around
->   goto error paths in tracing_sched_register().
-> - selftests/ftrace: trap INT/TERM/HUP to exit 1 instead of returning
->   from cleanup(); select dynamic_debug prefix dynamically and preserve
->   file:lineno excluding class: entries; race set_event (*:*) alongside
->   function_graph and verify set_event non-empty before clear; enable
->   CONFIG_DYNAMIC_DEBUG=y in tools/testing/selftests/ftrace/config.
-> - Link to v3: https://lore.kernel.org/r/20261216-tracepoint-batch-v3-0-ec68132b0a41@gmail.com
-> 
-> Changes in v3:
-> - x86/static_call: keep text_mutex held across
->   arch_static_call_transform_queue() (fixes callthunks_translate_call_dest()
->   and text_gen_insn() static-buffer race); parameterize active_poke_array
->   in smp_text_poke_array_finish() so sc_poke_array flushes without
->   touching text_poke_array; elide memcmp() no-ops unless already queued
->   in sc_poke_array; guard HAVE_STATIC_CALL_BATCH on
->   CONFIG_HAVE_STATIC_CALL_INLINE and add API locking kernel-docs.
-> - static_call: move static_call_pokes_queued check into
->   static_call_queue_key() (fixes !HAVE_STATIC_CALL_BATCH builds such as
->   PPC32) and append key before checking batch limit; skip
->   !kernel_text_address() sites in __static_call_init() post-boot.
-> - tracing: use test_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags) in
->   ftrace_event_batch_add() to avoid KCSAN unmarked read.
-> - selftests/ftrace: hardened event-batch-race.tc against CONFIG_ACPI=n
->   false passes, host +p state clobbering, and signal/cleanup leaks.
-> - Link to v2: https://lore.kernel.org/r/20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com
-> 
-> Changes in v2:
-> - x86/static_call: skip live-text memcmp() in batch mode and isolate
->   static_call into its own sc_poke_array via
->   smp_text_poke_array_{try_add,finish}() to avoid text_poke_array races
->   with jump_label and kgdb.
-> - static_call: move static_call_queue_key() after all
->   static_call_transform_queue() calls to prevent mid-key overflow from
->   evicting key; drop batch_depth in favor of non-nesting
->   static_call_batch_begin/end() and static_call_batch_lock/unlock();
->   add test_static_call_batch_late() under CONFIG_STATIC_CALL_SELFTEST
->   (reproduced the v1 mid-key overflow+revert bug: 138 vs 120; passes
->   since v2).
-> - tracepoint: drop tp_batch_depth for non-nesting semantics matching
->   static_key_batch, and add kernel-doc to tracepoint_batch_begin/end().
-> - tracing: filter no-ops/soft_mode in ftrace_event_batch_add() before
->   queueing, and initialize __free(kfree) batch at declaration.
-> - selftests/ftrace: added event-batch-race.tc to catch the
->   text_poke_array race flagged by sashiko on v1.
-> - Link to v1: https://lore.kernel.org/r/20261215-tracepoint-batch-v1-0-ba652060c3f6@gmail.com
-> 
-> ---
-> Jim Cromie (7):
->       jump_label: Hold text_mutex across static_key_batch
->       x86/static_call: Add arch_static_call_transform_queue() and apply()
->       static_call: Add static_call_batch API
->       tracepoint: Add tracepoint_batch API
->       tracing: Batch tracepoint updates across mass event enable/disable
->       tracing: Batch tracepoint updates in ftrace_clear_events()
->       selftests/ftrace: Add concurrent static_call and jump_label batch test
-> 
->  arch/riscv/kernel/jump_label.c                     |   3 +-
->  arch/x86/include/asm/static_call.h                 |   4 +
->  arch/x86/include/asm/text-patching.h               |   1 +
->  arch/x86/kernel/alternative.c                      |  16 ++
->  arch/x86/kernel/jump_label.c                       |  19 +-
->  arch/x86/kernel/static_call.c                      |  74 ++++-
->  include/linux/static_call.h                        |  15 +
->  include/linux/tracepoint.h                         |   8 +
->  kernel/jump_label.c                                |  38 ++-
->  kernel/static_call_inline.c                        | 303 +++++++++++++++++++--
->  kernel/trace/trace_events.c                        | 185 ++++++++++++-
->  kernel/trace/trace_sched_switch.c                  |  10 +-
->  kernel/tracepoint.c                                | 267 ++++++++++++++++--
->  tools/testing/selftests/ftrace/config              |   1 +
->  .../ftrace/test.d/event/event-batch-race.tc        | 113 ++++++++
->  15 files changed, 983 insertions(+), 74 deletions(-)
-> ---
-> base-commit: 98b4d9a1ea9e39beb76bd86bf779ceb13e60d5d3
-> change-id: 20261204-tracepoint-batch-04354e079fc8
-> 
-> Best regards,
-> -- 
-> Jim Cromie <jim.cromie@gmail.com>
-> 
-> 
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+T24gRnJpLCBEZWMgMTgsIDIwMjYgYXQgMTE6MzXigK9BTSBCb3Jpc2xhdiBQZXRrb3YgPGJwQGFs
+aWVuOC5kZT4gd3JvdGU6Cj4KPiBIZXksCj4KPiB3aGljaCBwYXJ0IG9mOiAiV2FpdCBmb3IgYSBt
+aW5pbXVtIG9mIG9uZSB3ZWVrIGJlZm9yZSByZXN1Ym1pdHRpbmcgb3IgcGluZ2luZwo+IHJldmll
+d2VycyIgZG9uJ3QgeW91IHVuZGVyc3RhbmQ/Cj4KClBldGVyWiBoYWQgcmVwbGllZCBhc2tpbmcg
+Zm9yIGEgc2luZ2xlIHRleHRfcG9rZV9hcnJheSBpbnN0ZWFkCm9mIHNjX3Bva2VfYXJyYXksIHNv
+IEkgcmV3b3JrZWQgYW5kIHRlc3RlZCB0aGF0LAphbmQgcmVwbGllZCB3aXRoIGEgbmV3IHJldmlz
+aW9uLgoKSSdsbCB3YWl0IGZvciBmdXJ0aGVyIGZlZWRiYWNrLgoKCj4gSXMgeW91ciBzZXQgdGhh
+dCBpbXBvcnRhbnQgdGhhdCB5b3UgbmVlZCB0byBzZW5kIGl0IGV2ZXJ5IG90aGVyIGRheT8KPgo+
+IERlYyAxNSAgIEppbSBDcm9taWUgdmlhIEI0IFJlbGF5IFtQQVRDSCBSRkMgMC81XSBzdGF0aWNf
+Y2FsbCwgdHJhY2Vwb2ludCwgdHJhY2luZzogQmF0Y2ggbXVsdGktZXZlbnQgdHJhY2Vwb2ludCB1
+cGRhdGVzCj4gRGVjIDE1ICAgSmltIENyb21pZSB2aWEgQjQgUmVsYXkgW1BBVENIIFJGQyB2MiAw
+LzZdIHN0YXRpY19jYWxsLCB0cmFjZXBvaW50LCB0cmFjaW5nOiBCYXRjaCBtdWx0aS1ldmVudCB0
+cmFjZXBvaW50IHVwZGF0ZXMKPiBEZWMgMTYgICBKaW0gQ3JvbWllIHZpYSBCNCBSZWxheSBbUEFU
+Q0ggUkZDIHYzIDAvNl0gc3RhdGljX2NhbGwsIHRyYWNlcG9pbnQsIHRyYWNpbmc6IEJhdGNoIG11
+bHRpLWV2ZW50IHRyYWNlcG9pbnQgdXBkYXRlcwo+IERlYyAxOCAgIEppbSBDcm9taWUgdmlhIEI0
+IFJlbGF5IFtQQVRDSCB2NCAwLzddIHN0YXRpY19jYWxsLCB0cmFjZXBvaW50LCB0cmFjaW5nOiBC
+YXRjaCBtdWx0aS1ldmVudCB0cmFjZXBvaW50IHVwZGF0ZXMKPgo+IFdlIGhhdmUgYSBtZXJnZSB3
+aW5kb3cgY29taW5nIHVwIHNvIG5vIG9uZSB3aWxsIGxvb2sgYXQgeW91ciBwYXRjaGVzIG5vdy4K
+Pgo+IE9yIGRpZCB5b3UgaGF2ZSBzb21lIG9mZmxpc3QgYWdyZWVtZW50IHdpdGggc29tZW9uZSBh
+bmQgeW91J3JlIGR1bXBpbmcgdGhlIHNldAo+IGFnYWluPwo+Cj4gSW4gYW55IGNhc2UsIEkgd291
+bGQgc3VnZ2VzdCB5b3Ugc3RvcCBzcGFtbWluZyBiZWNhdXNlIHdoYXQgdXN1YWxseSBoYXBwZW5z
+IGlzCj4gdGhlIG9wcG9zaXRlIG9mIHdoYXQgeW91J3JlIHRyeWluZyB0byBhY2hpZXZlLCBpZiB5
+b3Uga2VlcCBzZW5kaW5nCj4gdW5jb250cm9sbGFibHkuCj4KPiBGcm9tOiBEb2N1bWVudGF0aW9u
+L3Byb2Nlc3Mvc3VibWl0dGluZy1wYXRjaGVzLnJzdAo+Cj4gRG9uJ3QgZ2V0IGRpc2NvdXJhZ2Vk
+IC0gb3IgaW1wYXRpZW50Cj4gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCj4K
+PiBBZnRlciB5b3UgaGF2ZSBzdWJtaXR0ZWQgeW91ciBjaGFuZ2UsIGJlIHBhdGllbnQgYW5kIHdh
+aXQuICBSZXZpZXdlcnMgYXJlCj4gYnVzeSBwZW9wbGUgYW5kIG1heSBub3QgZ2V0IHRvIHlvdXIg
+cGF0Y2ggcmlnaHQgYXdheS4KPgo+IE9uY2UgdXBvbiBhIHRpbWUsIHBhdGNoZXMgdXNlZCB0byBk
+aXNhcHBlYXIgaW50byB0aGUgdm9pZCB3aXRob3V0IGNvbW1lbnQsCj4gYnV0IHRoZSBkZXZlbG9w
+bWVudCBwcm9jZXNzIHdvcmtzIG1vcmUgc21vb3RobHkgdGhhbiB0aGF0IG5vdy4gIFlvdSBzaG91
+bGQKPiByZWNlaXZlIGNvbW1lbnRzIHdpdGhpbiBhIHdlZWsgb3Igc287IGlmIHRoYXQgZG9lcyBu
+b3QgaGFwcGVuLCBtYWtlIHN1cmUKPiB0aGF0IHlvdSBoYXZlIHNlbnQgeW91ciBwYXRjaGVzIHRv
+IHRoZSByaWdodCBwbGFjZS4gIFdhaXQgZm9yIGEgbWluaW11bSBvZgo+ICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXl5eXl5eXl5eXl5eXl5eXl5e
+Xl5eCj4KPiBvbmUgd2VlayBiZWZvcmUgcmVzdWJtaXR0aW5nIG9yIHBpbmdpbmcgcmV2aWV3ZXJz
+IC0gcG9zc2libHkgbG9uZ2VyIGR1cmluZwo+IF5eXl5eXl5eCj4KPiBidXN5IHRpbWVzIGxpa2Ug
+bWVyZ2Ugd2luZG93cy4KPgo+IE9uIEZyaSwgRGVjIDE4LCAyMDI2IGF0IDExOjA0OjIxQU0gLTA3
+MDAsIEppbSBDcm9taWUgdmlhIEI0IFJlbGF5IHdyb3RlOgo+ID4gRW5hYmxpbmcgb3IgZGlzYWJs
+aW5nIG1hbnkgdHJhY2Vwb2ludHMgYXQgb25jZSAtLSB2aWEgZXZlbnRzL2VuYWJsZSwKPiA+IHNl
+dF9ldmVudCwgb3IgdHJhY2VmcyBpbnN0YW5jZSB0ZWFyZG93biAtLSBjdXJyZW50bHkgc2VuZHMg
+c2VwYXJhdGUKPiA+IHN0YXRpY19jYWxsIGFuZCBzdGF0aWNfa2V5IHRleHQtcG9rZSBJUElzIGZv
+ciBldmVyeSB0cmFjZXBvaW50Lgo+ID4KPiA+IE9uIGEgYmFyZS1tZXRhbCAyNC1DUFUgUnl6ZW4g
+OSAzOTAwWCAodnMgdjcuNC1yYzYgbWFzdGVyLCBMT0NLREVQPW4sCj4gPiA1LWl0ZXIgbWVkaWFu
+cywgaWRsZSksIGJhdGNoaW5nIGN1dHMgbWFzcy1ldmVudCB0ZXh0LXBva2UgSVBJcyBieSB+MTQy
+eAo+ID4gYW5kIHdhbGxjbG9jayBieSAyLjYtNi4xeDoKPiA+Cj4gPiAgIFdvcmtsb2FkICAgICAg
+ICAgICAgICBtYXN0ZXIgICAgICAgICAgICAgIHRwLWJhdGNoICAgICAgICAgICAgR2Fpbgo+ID4g
+ICAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0KPiA+ICAgZXZlbnRzL2VuYWJsZT0xICAgIDQ0Nyw0NTYgLyAxNTguNzUgbXMg
+ICAzLDE1NSAvIDU2Ljc1IG1zICAgMTQxLjh4IENBTCwgMi44MHggbXMKPiA+ICAgZXZlbnRzL2Vu
+YWJsZT0wICAgIDQ0Nyw0MzUgLyAxMTQuMTcgbXMgICAzLDE0MSAvIDE4Ljk1IG1zICAgMTQyLjR4
+IENBTCwgNi4wMnggbXMKPiA+ICAgc2V0X2V2ZW50PSo6KiAgICAgIDQ0Nyw0NTkgLyAxNjQuMTUg
+bXMgICAzLDE1NyAvIDYwLjUzIG1zICAgMTQxLjd4IENBTCwgMi43MXggbXMKPiA+ICAgc2V0X2V2
+ZW50PXRydW5jICAgIDQ0Nyw0NTMgLyAxMTQuMjQgbXMgICAzLDE0NCAvIDE4Ljg0IG1zICAgMTQy
+LjN4IENBTCwgNi4wNnggbXMKPiA+ICAgaW5zdCBldmVudHM9MSAgICAgIDQ0Nyw0NTQgLyAyNDYu
+NTcgbXMgICAzLDE0OCAvIDYyLjcyIG1zICAgMTQyLjF4IENBTCwgMy45M3ggbXMKPiA+ICAgaW5z
+dCBybWRpciAgICAgICAgIDQ0Nyw1MDUgLyAxNTQuMTcgbXMgICAzLDE2OSAvIDU4Ljg1IG1zICAg
+MTQxLjJ4IENBTCwgMi42MnggbXMKPiA+ICAgZXZlbnRzL3NjaGVkPTEgICAgICAgNiw5MzggLyAg
+NDguNDYgbXMgICAgIDE3MiAvIDI4LjU3IG1zICAgIDQwLjN4IENBTCwgMS43MHggbXMKPiA+ICAg
+ZXZlbnRzL3NjaGVkPTAgICAgICAgNiw5MTQgLyAgIDIuMzkgbXMgICAgIDE1NCAvICAxLjI4IG1z
+ICAgIDQ0Ljl4IENBTCwgMS44N3ggbXMKPiA+ICAgZXZlbnRzL2ttZW09MSAgICAgICAgNSw2OTAg
+LyAgNDIuNzcgbXMgICAgIDE3MCAvIDM1LjUwIG1zICAgIDMzLjV4IENBTCwgMS4yMHggbXMKPiA+
+ICAgZXZlbnRzL2ttZW09MCAgICAgICAgNSw2NzEgLyAgIDIuMjQgbXMgICAgIDE1NCAvICAxLjI5
+IG1zICAgIDM2Ljh4IENBTCwgMS43NHggbXMKPiA+ICAgcmVjb3JkLWNtZD0xICAgICAgICAgICA3
+NzEgLyAgIDEuMjIgbXMgICAgIDE1MiAvICAxLjA2IG1zICAgICA1LjF4IENBTCwgMS4xNXggbXMK
+PiA+ICAgcmVjb3JkLWNtZD0wICAgICAgICAgICA3NzMgLyAgIDEuMjIgbXMgICAgIDE1MyAvICAx
+LjAyIG1zICAgICA1LjF4IENBTCwgMS4yMHggbXMKPiA+Cj4gPiBBbHNvIHZlcmlmaWVkIG9uIGEg
+MTYtQ1BVIFJ5emVuIDkgNjkwMEhYICgyLDY5OCBldmVudHMsIENPTkZJR19MT0NLREVQPXkpCj4g
+PiB3aXRoIHNpbWlsYXIgfjE0MS0xNDN4IENBTCByZWR1Y3Rpb25zLCAzLjEtNS42eCBtYXNzLWV2
+ZW50IHNwZWVkdXBzLCBhbmQKPiA+IHplcm8gbG9ja2RlcCBzcGxhdHMgYWNyb3NzIGlkbGUgYW5k
+IGxvYWRlZCBydW5zLgo+ID4KPiA+IEluIDQtdkNQVSB2aXJ0bWUtbmcgZnRyYWNldGVzdHMgKDEs
+NTMzIGV2ZW50cyk6Cj4gPiAtIHRvcGxldmVsLWVuYWJsZS50YzogMjM5LDU5MiAtPiA2LDU1NiBD
+QUwgKDM2LjV4KSwgMSw2NTQuNiAtPiAxLDMwOS41IG1zCj4gPiAtIGV2ZW50LW1vZC50YzogICAg
+ICAgMTMzLDE3MyAtPiA5LDc3OSBDQUwgKDEzLjZ4KSwgMiwyNjguNCAtPiAyLDExMi4yIG1zCj4g
+PiAtIGV2ZW50LW5vLXBpZC50YzogICAgIDQzLDQ5OSAtPiA4LDQ5MCBDQUwgKCA1LjF4KSwgMSw2
+NzkuNiAtPiAxLDY1NC4wIG1zCj4gPgo+ID4gQmFzZWQgb24gdGlwL2xvY2tpbmcvY29yZSAoOThi
+NGQ5YTFlYTllLCB3aGljaCBjYXJyaWVzIHRoZSB2NiBqdW1wX2xhYmVsCj4gPiBiYXRjaGluZyBz
+ZXJpZXMgWzFdKSwgcmV1c2luZyB4ODYncyBzb3J0ZWQgc21wX3RleHRfcG9rZV9iYXRjaF9maW5p
+c2goKQo+ID4gYW5kIHN0YXRpY19rZXlfYmF0Y2gsIHRoaXMgc2VyaWVzIGFkZHMgYmF0Y2hpbmcg
+YWNyb3NzIGFsbCB0aHJlZSBsYXllcnMKPiA+IG9mIHRoZSB0cmFjZXBvaW50IHN0YWNrOgo+ID4K
+PiA+IDEuIGp1bXBfbGFiZWwgKDEvNyk6IEhvbGQgdGV4dF9tdXRleCB1bmRlciBqdW1wX2xhYmVs
+X211dGV4IGFjcm9zcwo+ID4gICAgc3RhdGljX2tleV9iYXRjaCBhbmQganVtcF9sYWJlbF9iYXRj
+aF9sb2NrKCkgd2hlbgo+ID4gICAgSEFWRV9KVU1QX0xBQkVMX0JBVENIIGlzIGVuYWJsZWQsIGFu
+ZCBhc3NlcnQgdGV4dF9tdXRleCBoZWxkIGluIHg4Ngo+ID4gICAgYW5kIHJpc2N2IGFyY2hfanVt
+cF9sYWJlbF90cmFuc2Zvcm1fcXVldWUoKSAoYW5kIHg4NiBhcHBseSgpKSBzbyB0aGUgc2hhcmVk
+Cj4gPiAgICB0ZXh0X3Bva2VfYXJyYXkgcmVtYWlucyBleGNsdXNpdmVseSBvd25lZCBhY3Jvc3Mg
+YSBiYXRjaC4KPiA+Cj4gPiAyLiB4ODYvc3RhdGljX2NhbGwgKDIvNyk6IERlZmluZSBIQVZFX1NU
+QVRJQ19DQUxMX0JBVENIIGFuZCBhZGQKPiA+ICAgIGFyY2hfc3RhdGljX2NhbGxfdHJhbnNmb3Jt
+X3F1ZXVlKCkgLyBfYXBwbHkoKSBvbiB0aGUgc2hhcmVkCj4gPiAgICB0ZXh0X3Bva2VfYXJyYXks
+IGFkZGluZyBzbXBfdGV4dF9wb2tlX2JhdGNoX3F1ZXVlZCgpIGFuZCBhc3NlcnRpbmcKPiA+ICAg
+IHRleHRfbXV0ZXggaGVsZCBhY3Jvc3MgcXVldWUgYW5kIGFwcGx5IGNhbGxzLgo+ID4KPiA+IDMu
+IHN0YXRpY19jYWxsICgzLzcpOiBBZGQgbm9uLW5lc3Rpbmcgc3RhdGljX2NhbGxfYmF0Y2hfYmVn
+aW4vZW5kKCksCj4gPiAgICBERUZJTkVfTE9DS19HVUFSRF8wKHN0YXRpY19jYWxsX2JhdGNoLCAu
+Li4pLCBhbmQgaW50ZXJuYWwKPiA+ICAgIHN0YXRpY19jYWxsX2JhdGNoX2xvY2svdW5sb2NrKCkg
+dW5kZXIgY3B1c19yZWFkX2xvY2soKSwKPiA+ICAgIHN0YXRpY19jYWxsX211dGV4LCBhbmQgdGV4
+dF9tdXRleCAod2hlbiBIQVZFX1NUQVRJQ19DQUxMX0JBVENIIGlzCj4gPiAgICBlbmFibGVkKS4g
+Rmx1c2ggZWFybHkgb24gc2FtZS1rZXkgcmV2aXNpdHMgKEEgLT4gQiAtPiBBKSBhbmQgY29udmVy
+dAo+ID4gICAgX19zdGF0aWNfY2FsbF91cGRhdGUoKSwgc3RhdGljX2NhbGxfaW5pdCgpLCBhbmQK
+PiA+ICAgIHN0YXRpY19jYWxsX21vZHVsZV9ub3RpZnkoKSB0byBiYXRjaGluZy4KPiA+Cj4gPiA0
+LiB0cmFjZXBvaW50ICg0LzcpOiBBZGQgbm9uLW5lc3RpbmcgdHJhY2Vwb2ludF9iYXRjaF9iZWdp
+bi9lbmQoKSBhbmQKPiA+ICAgIERFRklORV9MT0NLX0dVQVJEXzAodHJhY2Vwb2ludF9iYXRjaCwg
+Li4uKSB1bmRlciB0cmFjZXBvaW50c19tdXRleC4KPiA+ICAgIFN0YWdlIHVwIHRvIDI1NiBUUF9G
+VU5DX3swLDEsMn0gdHJhbnNpdGlvbnMsIGZsdXNoaW5nIGVhcmx5IG9uCj4gPiAgICBkaXJlY3Rp
+b24gY2hhbmdlLCBkdXBsaWNhdGUgdHJhY2Vwb2ludCByZXZpc2l0LCBvciBxdWV1ZSBmdWxsLCBh
+bmQKPiA+ICAgIHJ1biBvbmUgdHBfcmN1X2NvbmRfc3luYygpIHBsdXMgb3JkZXJlZCBzdGF0aWNf
+Y2FsbF9iYXRjaCBhbmQKPiA+ICAgIHN0YXRpY19rZXlfYmF0Y2ggcGhhc2VzIHBlciBmbHVzaC4K
+PiA+Cj4gPiA1LiB0cmFjaW5nICg1LzcpOiBCYXRjaCB0cmFjaW5nX3NjaGVkX3tyZWdpc3Rlcix1
+bnJlZ2lzdGVyfSgpIHdpdGgKPiA+ICAgIHRyYWNlcG9pbnRfYmF0Y2ggYW5kIGNvbGxlY3QgbWF0
+Y2hpbmcgdHJhY2VfZXZlbnRfcmVnKCkgZmlsZXMgaW4KPiA+ICAgIDI1Ni1lbnRyeSBjaHVua3Mg
+aW5zaWRlIF9fZnRyYWNlX3NldF9jbHJfZXZlbnRfbm9sb2NrKCksIGtlZXBpbmcKPiA+ICAgIGNt
+ZGxpbmUvdGdpZCByZWZjb3VudHMgYW5kIG5vbi10cmFjZXBvaW50IGNhbGxiYWNrcyBvdXRzaWRl
+Cj4gPiAgICB0cmFjZXBvaW50c19tdXRleCB0byBwcmVzZXJ2ZSBleGlzdGluZyBsb2NrIG9yZGVy
+aW5nLgo+ID4KPiA+IDYuIHRyYWNpbmcgKDYvNyk6IEV4dHJhY3QgZnRyYWNlX2V2ZW50X2JhdGNo
+X2FkZCgpIChmaWx0ZXJpbmcgbm8tb3BzCj4gPiAgICBhbmQgc29mdF9tb2RlIGVudHJpZXMgYmVm
+b3JlIHF1ZXVlaW5nKSBhbmQgYmF0Y2gKPiA+ICAgIGZ0cmFjZV9jbGVhcl9ldmVudHMoKSAodHJp
+Z2dlcmVkIG9uIE9fVFJVTkMgb2Ygc2V0X2V2ZW50LCBlLmcuCj4gPiAgICAiZWNobyA+IHNldF9l
+dmVudCIpLgo+ID4KPiA+IDcuIHNlbGZ0ZXN0cy9mdHJhY2UgKDcvNyk6IEFkZCBldmVudC1iYXRj
+aC1yYWNlLnRjIHN0cmVzc2luZyBjb25jdXJyZW50Cj4gPiAgICBzdGF0aWNfY2FsbCAoc2V0X2V2
+ZW50ICsgZnVuY3Rpb25fZ3JhcGgpIGFuZCBqdW1wX2xhYmVsCj4gPiAgICAoZHluYW1pY19kZWJ1
+ZykgYmF0Y2hpbmcuCj4gPgo+ID4gVmVyaWZpY2F0aW9uICYgVG9vbGluZyBEaXNjbG9zdXJlOgo+
+ID4KPiA+IDEuIFRlc3RlZCBiYXJlLW1ldGFsIG9uIDI0LUNQVSBSeXplbiA5IDM5MDBYIChMT0NL
+REVQPW4pIGFuZCAxNi1DUFUKPiA+ICAgIFJ5emVuIDkgNjkwMEhYIChDT05GSUdfTE9DS0RFUD15
+KSBvbiB2Mzsgb24gdjQgKDQtdkNQVQo+ID4gICAgdmlydG1lLW5nKSwgdmVyaWZpZWQgbG9ja2Rl
+cCAoUFJPVkVfTE9DS0lORz15ICsgQ0FMTF9USFVOS1M9eSArCj4gPiAgICBTVEFUSUNfQ0FMTF9T
+RUxGVEVTVD15LCBmdWxsIGZ0cmFjZXRlc3QgODkvODkgUEFTUywgMCBsb2NrZGVwL1dBUk4vCj4g
+PiAgICBCVUcgc3BsYXRzKSBhbmQgYjAtZnRyYWNlIChmdWxsIGZ0cmFjZXRlc3QgfjE4MCBQQVNT
+LCAwIEZBSUwsCj4gPiAgICAyIGV4cGVjdGVkIFhGQUlMcywgMCB3YXJuaW5ncykuCj4gPgo+ID4g
+Mi4gQUkgY29kaW5nIGFzc2lzdGFudHMgKEdlbWluaSBDTEkgLyBBbnRpZ3Jhdml0eSkgYXNzaXN0
+ZWQgd2l0aAo+ID4gICAgaW1wbGVtZW50aW5nIHRoZSBzdGF0aWNfY2FsbF9iYXRjaCBhbmQgdHJh
+Y2Vwb2ludF9iYXRjaCBwbHVtYmluZywKPiA+ICAgIGNvbW1pdCBzcGxpdHRpbmcsIGFuZCB2ZXJp
+ZmljYXRpb247IGFsbCBjb2RlIGFuZCBjb21taXQgbWVzc2FnZXMKPiA+ICAgIHdlcmUgcmV2aWV3
+ZWQgYW5kIHRlc3RlZCBieSB0aGUgYXV0aG9yLgo+ID4KPiA+IFsxXSBodHRwczovL2xvcmUua2Vy
+bmVsLm9yZy9yLzIwMjYxMjEyLWp1bXAtYmF0Y2gtMjYxMTI4LXY2LTAtM2M2YTE2NjRlODBlQGdt
+YWlsLmNvbQo+ID4KPiA+IFNpZ25lZC1vZmYtYnk6IEppbSBDcm9taWUgPGppbS5jcm9taWVAZ21h
+aWwuY29tPgo+ID4gLS0tCj4gPiBDaGFuZ2VzIGluIHY0Ogo+ID4gLSBEcm9wIFJGQyBwcmVmaXgg
+bm93IHRoYXQganVtcC1iYXRjaCBpcyBpbiB0aXAvbG9ja2luZy9jb3JlIGFuZAo+ID4gICBzaW5n
+bGUgdGV4dF9wb2tlX2FycmF5IGFsaWdubWVudCBpcyByZXNvbHZlZC4KPiA+IC0gSW1wbGVtZW50
+IFBldGVyIFppamxzdHJhJ3Mgc2luZ2xlIHRleHRfcG9rZV9hcnJheSBwcmVmZXJlbmNlOgo+ID4g
+ICBkcm9wIHNjX3Bva2VfYXJyYXkgYW5kIHNtcF90ZXh0X3Bva2VfYXJyYXlfKigpIGR1cGxpY2F0
+aW9uIGluCj4gPiAgIGp1bXBfbGFiZWwsIHg4Ni9zdGF0aWNfY2FsbCwgYW5kIHN0YXRpY19jYWxs
+LCBzZXJpYWxpemluZyB0aGUgc2hhcmVkCj4gPiAgIHRleHRfcG9rZV9hcnJheSBieSBob2xkaW5n
+IHRleHRfbXV0ZXggYWNyb3NzIGJvdGggc3RhdGljX2tleV9iYXRjaAo+ID4gICBhbmQgc3RhdGlj
+X2NhbGxfYmF0Y2guCj4gPiAtIHg4Ni9zdGF0aWNfY2FsbDogZ3VhcmQgYXJjaF9zdGF0aWNfY2Fs
+bF90cmFuc2Zvcm1fe3F1ZXVlLGFwcGx5fSgpCj4gPiAgIHVuZGVyICNpZmRlZiBIQVZFX1NUQVRJ
+Q19DQUxMX0JBVENIIGZvciBDT05GSUdfWDg2XzMyIGJ1aWxkcy4KPiA+IC0gc3RhdGljX2NhbGw6
+IGRvY3VtZW50IHN0YXRpY19jYWxsX2JhdGNoX2JlZ2luL2VuZCgpIGxvY2tpbmcgcnVsZXM7Cj4g
+PiAgIGFkZCBXQVJOX09OQ0UoKSBvbiBub24taW5pdCAha2VybmVsX3RleHRfYWRkcmVzcygpIHNp
+dGVzIGluCj4gPiAgIF9fc3RhdGljX2NhbGxfaW5pdCgpOyBjaGVjayB0ZXN0X3NjX2ZpbGxfc3Vt
+KCkgYWZ0ZXIgb3ZlcmZsb3cgYmF0Y2gKPiA+ICAgYW5kIGZpeCBzdGFsZSBzZWxmdGVzdCBjb21t
+ZW50cy4KPiA+IC0gdHJhY2luZzogY2FwdHVyZSB0ci0+dHJhY2VfZmxhZ3MgYm9vbGVhbnMgYmVm
+b3JlIGVuYWJsaW5nIGluCj4gPiAgIGZ0cmFjZV9ldmVudF9lbmFibGVfZGlzYWJsZV9iYXRjaCgp
+IHRvIGF2b2lkIHN0YWxlIFJFQ09SREVEX0NNRC9UR0lECj4gPiAgIHJvbGxiYWNrIHVuZGVyZmxv
+d3M7IHVzZSBleHBsaWNpdCB0cmFjZXBvaW50X2JhdGNoX2JlZ2luL2VuZCgpIGFyb3VuZAo+ID4g
+ICBnb3RvIGVycm9yIHBhdGhzIGluIHRyYWNpbmdfc2NoZWRfcmVnaXN0ZXIoKS4KPiA+IC0gc2Vs
+ZnRlc3RzL2Z0cmFjZTogdHJhcCBJTlQvVEVSTS9IVVAgdG8gZXhpdCAxIGluc3RlYWQgb2YgcmV0
+dXJuaW5nCj4gPiAgIGZyb20gY2xlYW51cCgpOyBzZWxlY3QgZHluYW1pY19kZWJ1ZyBwcmVmaXgg
+ZHluYW1pY2FsbHkgYW5kIHByZXNlcnZlCj4gPiAgIGZpbGU6bGluZW5vIGV4Y2x1ZGluZyBjbGFz
+czogZW50cmllczsgcmFjZSBzZXRfZXZlbnQgKCo6KikgYWxvbmdzaWRlCj4gPiAgIGZ1bmN0aW9u
+X2dyYXBoIGFuZCB2ZXJpZnkgc2V0X2V2ZW50IG5vbi1lbXB0eSBiZWZvcmUgY2xlYXI7IGVuYWJs
+ZQo+ID4gICBDT05GSUdfRFlOQU1JQ19ERUJVRz15IGluIHRvb2xzL3Rlc3Rpbmcvc2VsZnRlc3Rz
+L2Z0cmFjZS9jb25maWcuCj4gPiAtIExpbmsgdG8gdjM6IGh0dHBzOi8vbG9yZS5rZXJuZWwub3Jn
+L3IvMjAyNjEyMTYtdHJhY2Vwb2ludC1iYXRjaC12My0wLWVjNjgxMzJiMGE0MUBnbWFpbC5jb20K
+PiA+Cj4gPiBDaGFuZ2VzIGluIHYzOgo+ID4gLSB4ODYvc3RhdGljX2NhbGw6IGtlZXAgdGV4dF9t
+dXRleCBoZWxkIGFjcm9zcwo+ID4gICBhcmNoX3N0YXRpY19jYWxsX3RyYW5zZm9ybV9xdWV1ZSgp
+IChmaXhlcyBjYWxsdGh1bmtzX3RyYW5zbGF0ZV9jYWxsX2Rlc3QoKQo+ID4gICBhbmQgdGV4dF9n
+ZW5faW5zbigpIHN0YXRpYy1idWZmZXIgcmFjZSk7IHBhcmFtZXRlcml6ZSBhY3RpdmVfcG9rZV9h
+cnJheQo+ID4gICBpbiBzbXBfdGV4dF9wb2tlX2FycmF5X2ZpbmlzaCgpIHNvIHNjX3Bva2VfYXJy
+YXkgZmx1c2hlcyB3aXRob3V0Cj4gPiAgIHRvdWNoaW5nIHRleHRfcG9rZV9hcnJheTsgZWxpZGUg
+bWVtY21wKCkgbm8tb3BzIHVubGVzcyBhbHJlYWR5IHF1ZXVlZAo+ID4gICBpbiBzY19wb2tlX2Fy
+cmF5OyBndWFyZCBIQVZFX1NUQVRJQ19DQUxMX0JBVENIIG9uCj4gPiAgIENPTkZJR19IQVZFX1NU
+QVRJQ19DQUxMX0lOTElORSBhbmQgYWRkIEFQSSBsb2NraW5nIGtlcm5lbC1kb2NzLgo+ID4gLSBz
+dGF0aWNfY2FsbDogbW92ZSBzdGF0aWNfY2FsbF9wb2tlc19xdWV1ZWQgY2hlY2sgaW50bwo+ID4g
+ICBzdGF0aWNfY2FsbF9xdWV1ZV9rZXkoKSAoZml4ZXMgIUhBVkVfU1RBVElDX0NBTExfQkFUQ0gg
+YnVpbGRzIHN1Y2ggYXMKPiA+ICAgUFBDMzIpIGFuZCBhcHBlbmQga2V5IGJlZm9yZSBjaGVja2lu
+ZyBiYXRjaCBsaW1pdDsgc2tpcAo+ID4gICAha2VybmVsX3RleHRfYWRkcmVzcygpIHNpdGVzIGlu
+IF9fc3RhdGljX2NhbGxfaW5pdCgpIHBvc3QtYm9vdC4KPiA+IC0gdHJhY2luZzogdXNlIHRlc3Rf
+Yml0KEVWRU5UX0ZJTEVfRkxfRU5BQkxFRF9CSVQsICZmaWxlLT5mbGFncykgaW4KPiA+ICAgZnRy
+YWNlX2V2ZW50X2JhdGNoX2FkZCgpIHRvIGF2b2lkIEtDU0FOIHVubWFya2VkIHJlYWQuCj4gPiAt
+IHNlbGZ0ZXN0cy9mdHJhY2U6IGhhcmRlbmVkIGV2ZW50LWJhdGNoLXJhY2UudGMgYWdhaW5zdCBD
+T05GSUdfQUNQST1uCj4gPiAgIGZhbHNlIHBhc3NlcywgaG9zdCArcCBzdGF0ZSBjbG9iYmVyaW5n
+LCBhbmQgc2lnbmFsL2NsZWFudXAgbGVha3MuCj4gPiAtIExpbmsgdG8gdjI6IGh0dHBzOi8vbG9y
+ZS5rZXJuZWwub3JnL3IvMjAyNjEyMTUtdHJhY2Vwb2ludC1iYXRjaC12Mi0wLTE2Mzk4YjU2Njlj
+YUBnbWFpbC5jb20KPiA+Cj4gPiBDaGFuZ2VzIGluIHYyOgo+ID4gLSB4ODYvc3RhdGljX2NhbGw6
+IHNraXAgbGl2ZS10ZXh0IG1lbWNtcCgpIGluIGJhdGNoIG1vZGUgYW5kIGlzb2xhdGUKPiA+ICAg
+c3RhdGljX2NhbGwgaW50byBpdHMgb3duIHNjX3Bva2VfYXJyYXkgdmlhCj4gPiAgIHNtcF90ZXh0
+X3Bva2VfYXJyYXlfe3RyeV9hZGQsZmluaXNofSgpIHRvIGF2b2lkIHRleHRfcG9rZV9hcnJheSBy
+YWNlcwo+ID4gICB3aXRoIGp1bXBfbGFiZWwgYW5kIGtnZGIuCj4gPiAtIHN0YXRpY19jYWxsOiBt
+b3ZlIHN0YXRpY19jYWxsX3F1ZXVlX2tleSgpIGFmdGVyIGFsbAo+ID4gICBzdGF0aWNfY2FsbF90
+cmFuc2Zvcm1fcXVldWUoKSBjYWxscyB0byBwcmV2ZW50IG1pZC1rZXkgb3ZlcmZsb3cgZnJvbQo+
+ID4gICBldmljdGluZyBrZXk7IGRyb3AgYmF0Y2hfZGVwdGggaW4gZmF2b3Igb2Ygbm9uLW5lc3Rp
+bmcKPiA+ICAgc3RhdGljX2NhbGxfYmF0Y2hfYmVnaW4vZW5kKCkgYW5kIHN0YXRpY19jYWxsX2Jh
+dGNoX2xvY2svdW5sb2NrKCk7Cj4gPiAgIGFkZCB0ZXN0X3N0YXRpY19jYWxsX2JhdGNoX2xhdGUo
+KSB1bmRlciBDT05GSUdfU1RBVElDX0NBTExfU0VMRlRFU1QKPiA+ICAgKHJlcHJvZHVjZWQgdGhl
+IHYxIG1pZC1rZXkgb3ZlcmZsb3crcmV2ZXJ0IGJ1ZzogMTM4IHZzIDEyMDsgcGFzc2VzCj4gPiAg
+IHNpbmNlIHYyKS4KPiA+IC0gdHJhY2Vwb2ludDogZHJvcCB0cF9iYXRjaF9kZXB0aCBmb3Igbm9u
+LW5lc3Rpbmcgc2VtYW50aWNzIG1hdGNoaW5nCj4gPiAgIHN0YXRpY19rZXlfYmF0Y2gsIGFuZCBh
+ZGQga2VybmVsLWRvYyB0byB0cmFjZXBvaW50X2JhdGNoX2JlZ2luL2VuZCgpLgo+ID4gLSB0cmFj
+aW5nOiBmaWx0ZXIgbm8tb3BzL3NvZnRfbW9kZSBpbiBmdHJhY2VfZXZlbnRfYmF0Y2hfYWRkKCkg
+YmVmb3JlCj4gPiAgIHF1ZXVlaW5nLCBhbmQgaW5pdGlhbGl6ZSBfX2ZyZWUoa2ZyZWUpIGJhdGNo
+IGF0IGRlY2xhcmF0aW9uLgo+ID4gLSBzZWxmdGVzdHMvZnRyYWNlOiBhZGRlZCBldmVudC1iYXRj
+aC1yYWNlLnRjIHRvIGNhdGNoIHRoZQo+ID4gICB0ZXh0X3Bva2VfYXJyYXkgcmFjZSBmbGFnZ2Vk
+IGJ5IHNhc2hpa28gb24gdjEuCj4gPiAtIExpbmsgdG8gdjE6IGh0dHBzOi8vbG9yZS5rZXJuZWwu
+b3JnL3IvMjAyNjEyMTUtdHJhY2Vwb2ludC1iYXRjaC12MS0wLWJhNjUyMDYwYzNmNkBnbWFpbC5j
+b20KPiA+Cj4gPiAtLS0KPiA+IEppbSBDcm9taWUgKDcpOgo+ID4gICAgICAganVtcF9sYWJlbDog
+SG9sZCB0ZXh0X211dGV4IGFjcm9zcyBzdGF0aWNfa2V5X2JhdGNoCj4gPiAgICAgICB4ODYvc3Rh
+dGljX2NhbGw6IEFkZCBhcmNoX3N0YXRpY19jYWxsX3RyYW5zZm9ybV9xdWV1ZSgpIGFuZCBhcHBs
+eSgpCj4gPiAgICAgICBzdGF0aWNfY2FsbDogQWRkIHN0YXRpY19jYWxsX2JhdGNoIEFQSQo+ID4g
+ICAgICAgdHJhY2Vwb2ludDogQWRkIHRyYWNlcG9pbnRfYmF0Y2ggQVBJCj4gPiAgICAgICB0cmFj
+aW5nOiBCYXRjaCB0cmFjZXBvaW50IHVwZGF0ZXMgYWNyb3NzIG1hc3MgZXZlbnQgZW5hYmxlL2Rp
+c2FibGUKPiA+ICAgICAgIHRyYWNpbmc6IEJhdGNoIHRyYWNlcG9pbnQgdXBkYXRlcyBpbiBmdHJh
+Y2VfY2xlYXJfZXZlbnRzKCkKPiA+ICAgICAgIHNlbGZ0ZXN0cy9mdHJhY2U6IEFkZCBjb25jdXJy
+ZW50IHN0YXRpY19jYWxsIGFuZCBqdW1wX2xhYmVsIGJhdGNoIHRlc3QKPiA+Cj4gPiAgYXJjaC9y
+aXNjdi9rZXJuZWwvanVtcF9sYWJlbC5jICAgICAgICAgICAgICAgICAgICAgfCAgIDMgKy0KPiA+
+ICBhcmNoL3g4Ni9pbmNsdWRlL2FzbS9zdGF0aWNfY2FsbC5oICAgICAgICAgICAgICAgICB8ICAg
+NCArCj4gPiAgYXJjaC94ODYvaW5jbHVkZS9hc20vdGV4dC1wYXRjaGluZy5oICAgICAgICAgICAg
+ICAgfCAgIDEgKwo+ID4gIGFyY2gveDg2L2tlcm5lbC9hbHRlcm5hdGl2ZS5jICAgICAgICAgICAg
+ICAgICAgICAgIHwgIDE2ICsrCj4gPiAgYXJjaC94ODYva2VybmVsL2p1bXBfbGFiZWwuYyAgICAg
+ICAgICAgICAgICAgICAgICAgfCAgMTkgKy0KPiA+ICBhcmNoL3g4Ni9rZXJuZWwvc3RhdGljX2Nh
+bGwuYyAgICAgICAgICAgICAgICAgICAgICB8ICA3NCArKysrLQo+ID4gIGluY2x1ZGUvbGludXgv
+c3RhdGljX2NhbGwuaCAgICAgICAgICAgICAgICAgICAgICAgIHwgIDE1ICsKPiA+ICBpbmNsdWRl
+L2xpbnV4L3RyYWNlcG9pbnQuaCAgICAgICAgICAgICAgICAgICAgICAgICB8ICAgOCArCj4gPiAg
+a2VybmVsL2p1bXBfbGFiZWwuYyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgfCAgMzgg
+KystCj4gPiAga2VybmVsL3N0YXRpY19jYWxsX2lubGluZS5jICAgICAgICAgICAgICAgICAgICAg
+ICAgfCAzMDMgKysrKysrKysrKysrKysrKysrKy0tCj4gPiAga2VybmVsL3RyYWNlL3RyYWNlX2V2
+ZW50cy5jICAgICAgICAgICAgICAgICAgICAgICAgfCAxODUgKysrKysrKysrKysrLQo+ID4gIGtl
+cm5lbC90cmFjZS90cmFjZV9zY2hlZF9zd2l0Y2guYyAgICAgICAgICAgICAgICAgIHwgIDEwICst
+Cj4gPiAga2VybmVsL3RyYWNlcG9pbnQuYyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+fCAyNjcgKysrKysrKysrKysrKysrKy0tCj4gPiAgdG9vbHMvdGVzdGluZy9zZWxmdGVzdHMvZnRy
+YWNlL2NvbmZpZyAgICAgICAgICAgICAgfCAgIDEgKwo+ID4gIC4uLi9mdHJhY2UvdGVzdC5kL2V2
+ZW50L2V2ZW50LWJhdGNoLXJhY2UudGMgICAgICAgIHwgMTEzICsrKysrKysrCj4gPiAgMTUgZmls
+ZXMgY2hhbmdlZCwgOTgzIGluc2VydGlvbnMoKyksIDc0IGRlbGV0aW9ucygtKQo+ID4gLS0tCj4g
+PiBiYXNlLWNvbW1pdDogOThiNGQ5YTFlYTllMzliZWI3NmJkODZiZjc3OWNlYjEzZTYwZDVkMwo+
+ID4gY2hhbmdlLWlkOiAyMDI2MTIwNC10cmFjZXBvaW50LWJhdGNoLTA0MzU0ZTA3OWZjOAo+ID4K
+PiA+IEJlc3QgcmVnYXJkcywKPiA+IC0tCj4gPiBKaW0gQ3JvbWllIDxqaW0uY3JvbWllQGdtYWls
+LmNvbT4KPiA+Cj4gPgo+Cj4gLS0KPiBSZWdhcmRzL0dydXNzLAo+ICAgICBCb3Jpcy4KPgo+IGh0
+dHBzOi8vcGVvcGxlLmtlcm5lbC5vcmcvdGdseC9ub3Rlcy1hYm91dC1uZXRpcXVldHRlCgpfX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1yaXNjdiBt
+YWlsaW5nIGxpc3QKbGludXgtcmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMu
+aW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
