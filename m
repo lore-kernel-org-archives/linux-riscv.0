@@ -2,76 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBED606A684
-	for <linux-riscv@archiver.kernel.org>; Sat, 19 Dec 2026 15:57:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD0D606A684
+	for <linux-riscv@archiver.kernel.org>; Sat, 19 Dec 2026 15:57:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AuQdYyi5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K/tJND4U
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i5gIapS1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I9zgZCX9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zNk6Z2xGfQHD4SaCTeD6TKVknHzRaQHBoQr0SvX8nMs=; b=AuQdYyi5eGn3uoXEynKqc8zQw6
-	SUY7K0Mow5QFC0ENgP+H4vxNgWrpwt4LZFxW7GfqsE6DnU/FZvE2h6wCWfantGSEk0U9gHtqpaTD5
-	tY6xKerSMT7BqXPB5aPVf6jmaIxzsYQ4osMwlc7no7nkvV3KUPefJNVd45GFjdcfZyULwJAqgOup+
-	x5yLND3j1AJ6i6nPyuTc3kqBKcCKfZtxATBZQVxm5pw5v36zEFF5hWdgMCM5x9bzjY1WFXDFTlOEe
-	oZIBM6nVGccMIOqratrYIxt4WOKmNCYAh28/Qs8II+yJqLQwtYGPzi6XUI/OTLJNGah/wblXZzPxC
-	/AuNq91A==;
+	bh=s35f0KeXthdEdWKYMjATLvWZEBUL0fi4qxZHFWBijoQ=; b=i5gIapS1Lb7GL+P7MNVzCq/DKm
+	Qx1u0cXVJ6TLL1j9ftK1PIw3v2ZLkmkZ/S5vwW6LaHN7Wl36lyCJSs4rh66Q+Uqs8gyNkRMfyq6Aa
+	I5pfQagjLjBdxebaN0yr5HFKYpP70v2hJ5cnW9BKZyDH1z0BukxWX+nYn9lBazuG1Ydhvez5jQVpT
+	8qzacdrZ8193/09ls3v11UaiZRHbHUtXfmLo2aoTd2nxAC0pCf2RNP3uk4YVUB0h8bnzoAQ5xQ7iR
+	DA6Y+Osz0cqncIeFxBqHzMyXJGj4poOm3KTGdLasyW+wLs8ODZs1iU/OV+MCg2y/grOkICM6I+vbk
+	giMOonmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewnw-00000005552-10EZ;
-	Sat, 19 Dec 2026 15:57:04 +0000
-Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
+	id 1xewnz-00000005568-0dBh;
+	Sat, 19 Dec 2026 15:57:07 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewnr-0000000553Y-1b1Y
+	id 1xewns-0000000553x-3bKz
 	for linux-riscv@lists.infradead.org;
-	Sat, 19 Dec 2026 15:57:00 +0000
-Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-4a32576da88so1702569f8f.3
-        for <linux-riscv@lists.infradead.org>; Sat, 19 Dec 2026 07:56:58 -0800 (PST)
+	Sat, 19 Dec 2026 15:57:03 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so22460675e9.0
+        for <linux-riscv@lists.infradead.org>; Sat, 19 Dec 2026 07:57:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797695817; x=1798300617; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8UmRkZqCqX4ElQ7KpUqZUSK3kI9DOpXSiyW/K4bMUHE=;
-        b=K/tJND4USm2ZiwfJ63zNZ9U3TgW6atAzqnS7TcF/uDywwOIoJcVLzJ/x3RP8mWlUTZ
-         ytJJRcAc9AERYe0iDZE0ezGOaujPhGEglSTcMkQwTBnXoS6S5DK9AkEG9mNaaQNsHcGn
-         n1QxgU3TPnOgCX6JdDT2j5S1Azo3B7LjawACZj8sNe7C0SWZTLG2X++mLeISRui2pCGu
-         Fb9L0wP87fF0UItR/Ux9GSxcj9ue0OWVG79xc1ly6BcPNkfv1BwY3WLpVHrQtn4BAu/B
-         ZQTQt3RgBrb/wS6kHe/v5b+RQ9UBMzpuafz80m02aLDIFXU/wJbWuZ/IuD3gI8xaobFJ
-         tY6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797695817; x=1798300617;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797695819; x=1798300619; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8UmRkZqCqX4ElQ7KpUqZUSK3kI9DOpXSiyW/K4bMUHE=;
-        b=EkyNqXsyUWZds7B9lItrLc8pIFalVxRZL9wVTuT3i7ZYJ35E1aOGQvkZDZ9G6HUcUA
-         oqfUEWPpfAn9wRysrhEHFe4XFt3LHvybjC3aqrsz0B3HYvT+Ey9mEVJ1Fr66TugzLk18
-         oKGgbTtOjhX6+3wN4x/bD94j0rYQ3+ysW6owHT7RvOttoCGYBGThQyIM2u3C54w0jSAc
-         /VP/AyT+fgUi0csDoGLhs8aZV5oViC4E2gUDGCaikDBbOXdx6X2OeedRTAZFTqGoh9Re
-         8MOYcGp2Rw5Y3J2kFdlTPhvT5JOfCKoD4mzql5AZVaWdoR1B/EbJ5lK3Cy2n0R5+c02n
-         1UfQ==
-X-Forwarded-Encrypted: i=1; AL+hErGiP/JINvfMaNhrkfznG+tx94ZArlxdK/h1d3qHiU6PEap96hVf4cVUUfFCiulRGpHJLGUncReOLRiJjw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHw+/E2r/9zowxUWIPGXCRZVGwAY0JkiRnJv3HiPMpBPewLhH1O
-	d3+9eL9hteNz0O2eKEgJgn+25V1wSj1s5pejdQzAQSnu2zP1gtLi4LGC
-X-Gm-Gg: AZFdTZd2aC38vk+7VdlMJEoFEOpkLUcoXLDo4uiyRukOrCOc9M33FFuNCnTNDsL47SK
-	yskH4/hFo+KvNuAuMC5Ns8wLurddd1pddvzueE6WoMUp5ahLnN+98paubmHxvEXmmPQU23/Jshe
-	ISdJLbJFNY8a+ynkSmI7MHPqYrqqypXCyNnqx3+Ux1c4tXENhcuCKJd00JdxGseAfJ8u4wGYo12
-	0h3shCnmc8v7Usjo84cQVxrSB38na8h1MAHc21Uu+asMkc5pjQDOIDJjBUx/Efp0hMumFwfat0p
-	A3QOrBPIw6WSX2fuq9qUuK9Om6MJin7ofiXkjRa3va7iu4RUlt57YgtkvioFbpTGxBKEiXC6fxh
-	Ds3QM5ecoRY4jGPiCcaTsaYHZp8dgKVEYhqpdeshkwL4bD/NNgzvDUEGKc1STJVkY5HFkNS4GYH
-	LSWuN744W2+NRmSdb6BUbZJWbyGMNa46VtRgrY6mE/tK+QgFPL0mRbqHZ1Vp/jUFtxS/Uq4cY7T
-	vl4X2EmnD6H0H8+GDfeHCdrKz2FLVv8wuwF9F0tkf0ZTqBysmToh/4Qs1d/QQ0kAUgsdwSme/8B
-	fD64sI6oHg4LvI6vj6bz080+NwxPDUm/CyNIHba/WXmx7xBUKEionLlY66bv1reLxFQ=
-X-Received: by 2002:a05:600c:8b31:b0:4bc:c059:a342 with SMTP id 5b1f17b1804b1-4bdb2890e96mr36663225e9.9.1797695816632;
-        Sat, 19 Dec 2026 07:56:56 -0800 (PST)
+        bh=7bK6XBFz3prwmSthn2pvCUMb7FvbCqsuibA1u7f1xy4=;
+        b=I9zgZCX9sZZdT9n6TKiT3tsUf3bu1fPNUF7utcIMLgshEmFxScY1P1ugVirCP1Wywd
+         W/Y9VVgA8PJZg0Epl1OTTWVJat3ozPfdpeBtt2QVqMwHG4uEhEnS+GgOehTmuZ7KYxq/
+         HMnOMfk6qZvvDnRneMmk9NFijbbBu9EkjmNSAT13klD+cuLzStbcTFQYKNjUdgydFDio
+         DRwfueGFhU64ue+xpPaXHqjoKTOOrrqadUDCarx4Pc6OX3WKM6GNNCl60ovr5CLvChRd
+         uNFV3g60vBBh+Oo0hq5mk9HCTPbeks5ONtnXlN0ERcfpbP4nQXjjqQL+WbpbHHgEQBwL
+         EZhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797695819; x=1798300619;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7bK6XBFz3prwmSthn2pvCUMb7FvbCqsuibA1u7f1xy4=;
+        b=PqUwJKrNSkcyw5Rqw7mFJt5xeNU7LkwOpl4XW9bgeQrW31Pm3bNQ868uaZaF3Piu2K
+         5zbXE7RTvUkgpG3rs6FVVC/jdPcSYrCYj7NBJ7WOxyVVeSBJQ8hEsO8hMk65Kooq1oci
+         8k9sFP7AdZtrzZz2/Z5Zd3QCwvxnejaA/6QDaIiSNTNvS/ZEHEVEJSIdmMNuzyTNxRwV
+         5yMTYfg4cnBNtWFvXHeOSafERRyLravK2/PkaocBiQvLR0N6OSamzsZKftbJNEie8Smf
+         A/ojlptCBH1v9eynQgR8KFiVIphdmcDilyIVadVlZmYhJ4ux9rdhAnO1gmjk1RXSkpt9
+         OzNw==
+X-Forwarded-Encrypted: i=1; AL+hErFeDLH7QI+Tw1JFBGtcHIIg9ShYqjS2hzK+WAvxIhiJ1DEdYG73Xz7xl1WGw6ACcvxXwg/KOAiT/OFXgA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uF/+W6thyt+oAoNA4sN6cHiW8ZZRI99I/bRmcyk8/pxwr5Xiv55
+	Y5k7Qu4HS6SnU0vvPgGZlST4x2PmMElnPX4xrZKPE5S3iBMEOK6LuSrU
+X-Gm-Gg: AZFdTZfsZmTRwyUEckQYPlC0lHOee2PlTv+udYU77zgL+1uqOWJMKQ32TNCeNDHNc9c
+	UMlvDFK3ea50Tmgk8i7Uuabdc6gRakPsBCP+z9kMPFRJZQL3//FphO5/IPUBr9EvMzJo6ZDXxTz
+	j1rqzhM+O6bx8ViyakeQiTE/uQYg76JDUv/5MXLI7AsIBshBB3nG6XasO9yr1fVRtlgolsFpLIb
+	+aY5CpuL9XNbLZbxHm5TqzOU0Wx7Hbu8LWZ6/fgtA9hh5l+SxF5dABUNIwUoCQ6152iq5IVqKg3
+	wwT4tfvK5vXiIpCm4E626LUb7llro7eqvXjYdOC9H7kY3FIAfE5rOji4wclSOLf9KFaSpXeYPgs
+	2q7ELkzIRYoiYl2I9FKZf9Pon6vVmZS9mH3o1CujgQSVaJDUm7TodCMMbP5O22siR8fkhhUyVC3
+	WDdWd9XIJyAM95PtiRY/S77oRmYL9OYhhv7O8Z9cJyMSUeMmPrUtjagcpBPq55VwS556p/nLqFv
+	DcdZBpTTsDISC8G9tLUW0Kp97M+yV0drHKhb8cfx/pgnWRLhvfKzobmHULDpvAYpgdgdGlUwD5l
+	jn9MzyO23AW2PJ5uSffO9YhY6L6AMwvFrBXkWfifYmDT7vBYrobjPmgEyuGHN0MtKOM=
+X-Received: by 2002:a05:600c:8a18:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdb27346aamr25116195e9.1.1797695818893;
+        Sat, 19 Dec 2026 07:56:58 -0800 (PST)
 Received: from hp-z640.tail1303c4.ts.net ([109.77.137.170])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056841sm51763755e9.13.2026.12.19.07.56.55
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056841sm51763755e9.13.2026.12.19.07.56.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 07:56:55 -0800 (PST)
+        Sat, 19 Dec 2026 07:56:57 -0800 (PST)
 From: Owen O'Hehir <oo.hehir@gmail.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	linux-rtc@vger.kernel.org
@@ -93,15 +94,17 @@ Cc: Rob Herring <robh@kernel.org>,
 	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
 	E Shattow <e@freeshell.de>,
 	Kevin Hilman <khilman@baylibre.com>
-Subject: [PATCH v4 0/4] rtc: Add StarFive JH7110 RTC support
-Date: Sat, 19 Dec 2026 15:56:50 +0000
-Message-ID: <20261219155654.97927-1-oo.hehir@gmail.com>
+Subject: [PATCH v4 1/4] dt-bindings: rtc: Add StarFive JH7110 RTC
+Date: Sat, 19 Dec 2026 15:56:51 +0000
+Message-ID: <20261219155654.97927-2-oo.hehir@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261219155654.97927-1-oo.hehir@gmail.com>
+References: <20261219155654.97927-1-oo.hehir@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_075659_447477_0A5F3798 
-X-CRM114-Status: GOOD (  20.19  )
+X-CRM114-CacheID: sfid-20261219_075702_257413_1140283B 
+X-CRM114-Status: GOOD (  11.40  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,100 +118,116 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The JH7110 has an RTC in its always-on domain that mainline does not
-support. This series adds a binding, a driver, a MAINTAINERS entry and
-the SoC DT node.
+Describe the RTC in the always-on domain of the StarFive JH7110 SoC.
 
-The driver is based on the StarFive vendor driver (rtc-starfive.c,
-commit ebac2b5 in the StarFive 6.12 tree), reworked for mainline:
-- hardware calibration and the default time set in probe are dropped
-- wakeup uses the generic wake IRQ helpers instead of the irq_desc hack
-- set_time waits for the counter to load the new time
-- read_time re-reads if the time rolls over between TIME and DATE
-- the offset rounds to the nearest step and follows the sysfs sign
-  convention (positive = slower)
-- the 32.768 kHz counter clock is described in the binding and enabled
-- a stopped counter is left stopped and its time reported as invalid
-
-Thanks to ziv.xu, Samin Guo and Hal Feng at StarFive for the original
-driver.
-
-After any reset, warm or cold, the counter is found stopped (the CFG
-enable bit is clear). After a warm reset TIME and DATE still hold the
-value the counter had when it stopped. v3 restarted the counter from
-there, which is why it lost about the length of a reboot. v4 reports
-the time as invalid until it is set. The invalid time Kevin saw after a
-cold power-on is expected, as the VisionFive 2 has no RTC battery. I do
-not know whether the reset or the boot firmware clears the enable bit.
-
-Tested on a VisionFive 2 v1.3B with next-20261218: the time read as
-invalid after warm reboots and a cold power-on, setting and reading the
-time, the rate over 10 s, the alarm interrupt, the offset, and the
-register state at probe. The 2000-2099 range, leap day and century
-rollover were tested on v3 and not repeated. Not tested: alarm pending
-reported as set, the set_time timeout path, suspend wakeup and drift
-over hours.
-
-Changes in v4:
-- rebase on next-20261218
-- dt-bindings: add Hal as maintainer (as requested by Hal); add Hal's
-  Reviewed-by
-- driver: make myself the author and credit StarFive in the commit
-  message; drop the invalid address from Samin Guo's MODULE_AUTHOR;
-  report a pending alarm (all as suggested by Hal)
-- driver: leave a stopped counter stopped and return -EINVAL from
-  read_time until set_time starts it; replace hardware calibration left
-  on by an earlier kernel with software calibration at the same value;
-  disable and clear interrupts left by an earlier kernel before
-  requesting the IRQ
-- driver: Hal's Reviewed-by and Kevin's Tested-by not carried, as the
-  driver changed
-- MAINTAINERS: add Hal as maintainer (as requested by Hal)
-- dts: add Hal's Reviewed-by and Kevin's Tested-by
-
-Changes in v3:
-- dt-bindings: add Conor's Acked-by
-- driver: add my copyright line; drop the extra space before the
-  register bit field defines (as requested by E Shattow)
-- dts: rename the node label from rtc to soc_rtc, leaving rtc free for
-  a carrier board's RTC (as requested by E Shattow)
-
-Changes in v2:
-- dt-bindings: list myself as maintainer instead of the RTC subsystem
-  maintainer (as requested by Conor)
-- MAINTAINERS: new patch adding an entry for the driver & binding
-- driver: drop the <linux/mod_devicetable.h> include (as requested by Uwe)
-
-v1: https://lore.kernel.org/r/20261106175600.3877614-0-oo.hehir@gmail.com
-v2: https://lore.kernel.org/r/20261108212826.15890-1-oo.hehir@gmail.com
-v3: https://lore.kernel.org/r/20261109154501.63762-1-oo.hehir@gmail.com
-
-Owen O'Hehir (4):
-  dt-bindings: rtc: Add StarFive JH7110 RTC
-  rtc: Add StarFive JH7110 RTC driver
-  MAINTAINERS: Add entry for the StarFive JH7110 RTC driver
-  riscv: dts: starfive: jh7110: Add the RTC node
-
- .../bindings/rtc/starfive,jh7110-rtc.yaml     |  86 +++++
- MAINTAINERS                                   |   8 +
- arch/riscv/boot/dts/starfive/jh7110.dtsi      |  14 +
- drivers/rtc/Kconfig                           |  11 +
- drivers/rtc/Makefile                          |   1 +
- drivers/rtc/rtc-jh7110.c                      | 362 ++++++++++++++++++
- 6 files changed, 482 insertions(+)
+Signed-off-by: Owen O'Hehir <oo.hehir@gmail.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Reviewed-by: Hal Feng <hal.feng@starfivetech.com>
+---
+ .../bindings/rtc/starfive,jh7110-rtc.yaml     | 86 +++++++++++++++++++
+ 1 file changed, 86 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
- create mode 100644 drivers/rtc/rtc-jh7110.c
 
-
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+diff --git a/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml b/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
+new file mode 100644
+index 0000000000..ec69203f46
+--- /dev/null
++++ b/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
+@@ -0,0 +1,86 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/rtc/starfive,jh7110-rtc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: StarFive JH7110 Real Time Clock
++
++maintainers:
++  - Hal Feng <hal.feng@starfivetech.com>
++  - Owen O'Hehir <oo.hehir@gmail.com>
++
++description:
++  The RTC in the always-on domain of the StarFive JH7110 SoC. It counts BCD
++  time and date from a 32.768 kHz clock and has an alarm, a frequency offset
++  adjustment and millisecond and one-second pulse outputs.
++
++allOf:
++  - $ref: rtc.yaml#
++
++properties:
++  compatible:
++    const: starfive,jh7110-rtc
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    items:
++      - description: Millisecond pulse
++      - description: One-second pulse
++      - description: Alarm and calibration events
++
++  interrupt-names:
++    items:
++      - const: ms-pulse
++      - const: sec-pulse
++      - const: rtc
++
++  clocks:
++    items:
++      - description: APB bus clock
++      - description: Calibration reference clock
++      - description: 32.768 kHz counter clock
++
++  clock-names:
++    items:
++      - const: apb
++      - const: cal
++      - const: 32k
++
++  resets:
++    items:
++      - description: 32.768 kHz counter domain reset
++      - description: APB bus reset
++      - description: Calibration reset
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - interrupt-names
++  - clocks
++  - clock-names
++  - resets
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/starfive,jh7110-crg.h>
++    #include <dt-bindings/reset/starfive,jh7110-crg.h>
++
++    rtc@17040000 {
++        compatible = "starfive,jh7110-rtc";
++        reg = <0x17040000 0x10000>;
++        interrupts = <10>, <11>, <12>;
++        interrupt-names = "ms-pulse", "sec-pulse", "rtc";
++        clocks = <&aoncrg JH7110_AONCLK_RTC_APB>,
++                 <&aoncrg JH7110_AONCLK_RTC_CAL>,
++                 <&aoncrg JH7110_AONCLK_RTC_32K>;
++        clock-names = "apb", "cal", "32k";
++        resets = <&aoncrg JH7110_AONRST_RTC_32K>,
++                 <&aoncrg JH7110_AONRST_RTC_APB>,
++                 <&aoncrg JH7110_AONRST_RTC_CAL>;
++    };
 -- 
 2.43.0
 
