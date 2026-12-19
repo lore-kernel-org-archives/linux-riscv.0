@@ -2,105 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049BE606A32F
-	for <linux-riscv@archiver.kernel.org>; Sat, 19 Dec 2026 15:52:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBED606A684
+	for <linux-riscv@archiver.kernel.org>; Sat, 19 Dec 2026 15:57:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ricQ9UnR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KD/aXIno
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AuQdYyi5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K/tJND4U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
-	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PerAZxm/8hB70JoLcqavfx4CKZP5MoDDW/sk5U53OmY=; b=ricQ9UnRMCkDJ/Jsy7aTVMp8dl
-	QsTPk+YeLRFbcHVWT5p/5yhAfxg3da8fFUxzYBWmAtt+0iLkheJUxgBIj8fmd6ziTWO5aTcDh/E2B
-	bht8IDBNljaF42mC6Zfg4Vrx6RpFwdqfAgdHwPSpFMbxiKVrqEVPnn2TM8JIP8x29a97FbNedQlDZ
-	TJ1Jnil/0hMvhgvrirDnJzdBUHS7i4LIyTEIIqSmwklUDgvc4NXOFf8e1+ArDCiWb9bZnD3026Fe+
-	gVP3LPAQE6hUVskOPsVECYJb4/FP0Wv5yZoy9kyro/galyxKafMiQDJkukdP7aXtqiLVmfzS9emdA
-	CWF21UlA==;
+	bh=zNk6Z2xGfQHD4SaCTeD6TKVknHzRaQHBoQr0SvX8nMs=; b=AuQdYyi5eGn3uoXEynKqc8zQw6
+	SUY7K0Mow5QFC0ENgP+H4vxNgWrpwt4LZFxW7GfqsE6DnU/FZvE2h6wCWfantGSEk0U9gHtqpaTD5
+	tY6xKerSMT7BqXPB5aPVf6jmaIxzsYQ4osMwlc7no7nkvV3KUPefJNVd45GFjdcfZyULwJAqgOup+
+	x5yLND3j1AJ6i6nPyuTc3kqBKcCKfZtxATBZQVxm5pw5v36zEFF5hWdgMCM5x9bzjY1WFXDFTlOEe
+	oZIBM6nVGccMIOqratrYIxt4WOKmNCYAh28/Qs8II+yJqLQwtYGPzi6XUI/OTLJNGah/wblXZzPxC
+	/AuNq91A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewj5-000000053iG-18cW;
-	Sat, 19 Dec 2026 15:52:03 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xewnw-00000005552-10EZ;
+	Sat, 19 Dec 2026 15:57:04 +0000
+Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewj3-000000053hj-0m2O
+	id 1xewnr-0000000553Y-1b1Y
 	for linux-riscv@lists.infradead.org;
-	Sat, 19 Dec 2026 15:52:01 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3F5C461375;
-	Sat, 19 Dec 2026 15:52:00 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797695519;
-	b=oMQNR15fDD3hDMwXp7IAaMVmwO0VsMS2YvpJpv21Lb9xXfRq9fjmMyByfQ0JtBS8Ub9e
-	 KEK/M3ue9OMbMKIvJchGv+mXk83Q6lD/GyrZ2f0OxOo1/9zsAcFc9eblcV5vHq+xsHt4Z
-	 aj82J3Ij5aCHf5kon98IQWgG4KrxCLtBZP1dhcHmhXBXujRf80VvQzvjVVDQxP68vPtqJ
-	 05mGlfR66e45hdM8EenPahMDmMkq/5D6CxjqYovF5GCBFhExEIojkSPjMwiqm4EpGE1C8
-	 /9tY/VYvZ0K46ggpga/q5sw0i3BndeQq7mjObVkPDz7msLxrUchYjVKd2Sh8rbFTwcQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797695519;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X0nk0FC+fdeOvUu5rdmUSkrhViz2jva8gSoVlv2rlcQ=;
-	b=XWjW7FctzYGo+iJKOL6rvZm84n6sg9p2pbsjilEM68+oowDVdpStZRFusgJBTMYP0N+h
-	 kV0CFW3QAtCkC3jKYItaco15sPGOfBCCwkgz3Z0r42fH0uNE4CIQcYm4OF1jiJdB+CuVE
-	 ox9LxL01NYlfh1xIh1quw5GcPmMIutQ0IfxjHBxHJbS7NmoqBpxWrvMD13yUPh96qH4Qh
-	 9vtOQhA1GALcPVePYFzhdfs4ujBJpevB+HK0SAwng5/Lx6Woo3F3N10LZTCROHPQdubwP
-	 Fa5+df7WTCTrHQG/k7+4C5anNzE6OICPp34pRqtvS6938Uvpzcj1xTcODVHkgznMjzg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7640A1F000D9;
-	Sat, 19 Dec 2026 15:51:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797695519;
-	bh=X0nk0FC+fdeOvUu5rdmUSkrhViz2jva8gSoVlv2rlcQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KD/aXIno5YeHWQb97xl5FlHjzxWDJPe2i6LWobI55cqoHcHljoKuIQCFu7QT7Q+34
-	 k8ChaLH/adjgqVMg3BgGTjWDRjO4UGItFm7qNNP3D7sPUok3cx0DtFhVSL1BPPjj5P
-	 ByqU4JB9g+XEQ+knq+vaz2+69o9UflMWmyLyuRaIgKsqD/25tS2dhwEa1ktf9JDFMw
-	 WlJHED5CN+gafbfQ9h/5FbeP1fTuv5VsUJlZaMCC1yY4NoUywSnNDzETW6UN1qCHRk
-	 zcmgtZ8caZJH3gBHcbaDDv0/q5aqMLFNFshqMKtYs+mM5gIGQq7ptOVWMhgW+7H1hP
-	 t16BXkCZvf5Pw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C89C255928;
-	Sat, 19 Dec 2026 15:51:58 +0000 (UTC)
-From: Liu Changjie via B4 Relay <devnull+liuchangjie1228.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 23:51:51 +0800
-Subject: [PATCH] riscv: dts: spacemit: k1: fix the GPIO register range
+	Sat, 19 Dec 2026 15:57:00 +0000
+Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-4a32576da88so1702569f8f.3
+        for <linux-riscv@lists.infradead.org>; Sat, 19 Dec 2026 07:56:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797695817; x=1798300617; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8UmRkZqCqX4ElQ7KpUqZUSK3kI9DOpXSiyW/K4bMUHE=;
+        b=K/tJND4USm2ZiwfJ63zNZ9U3TgW6atAzqnS7TcF/uDywwOIoJcVLzJ/x3RP8mWlUTZ
+         ytJJRcAc9AERYe0iDZE0ezGOaujPhGEglSTcMkQwTBnXoS6S5DK9AkEG9mNaaQNsHcGn
+         n1QxgU3TPnOgCX6JdDT2j5S1Azo3B7LjawACZj8sNe7C0SWZTLG2X++mLeISRui2pCGu
+         Fb9L0wP87fF0UItR/Ux9GSxcj9ue0OWVG79xc1ly6BcPNkfv1BwY3WLpVHrQtn4BAu/B
+         ZQTQt3RgBrb/wS6kHe/v5b+RQ9UBMzpuafz80m02aLDIFXU/wJbWuZ/IuD3gI8xaobFJ
+         tY6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797695817; x=1798300617;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8UmRkZqCqX4ElQ7KpUqZUSK3kI9DOpXSiyW/K4bMUHE=;
+        b=EkyNqXsyUWZds7B9lItrLc8pIFalVxRZL9wVTuT3i7ZYJ35E1aOGQvkZDZ9G6HUcUA
+         oqfUEWPpfAn9wRysrhEHFe4XFt3LHvybjC3aqrsz0B3HYvT+Ey9mEVJ1Fr66TugzLk18
+         oKGgbTtOjhX6+3wN4x/bD94j0rYQ3+ysW6owHT7RvOttoCGYBGThQyIM2u3C54w0jSAc
+         /VP/AyT+fgUi0csDoGLhs8aZV5oViC4E2gUDGCaikDBbOXdx6X2OeedRTAZFTqGoh9Re
+         8MOYcGp2Rw5Y3J2kFdlTPhvT5JOfCKoD4mzql5AZVaWdoR1B/EbJ5lK3Cy2n0R5+c02n
+         1UfQ==
+X-Forwarded-Encrypted: i=1; AL+hErGiP/JINvfMaNhrkfznG+tx94ZArlxdK/h1d3qHiU6PEap96hVf4cVUUfFCiulRGpHJLGUncReOLRiJjw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHw+/E2r/9zowxUWIPGXCRZVGwAY0JkiRnJv3HiPMpBPewLhH1O
+	d3+9eL9hteNz0O2eKEgJgn+25V1wSj1s5pejdQzAQSnu2zP1gtLi4LGC
+X-Gm-Gg: AZFdTZd2aC38vk+7VdlMJEoFEOpkLUcoXLDo4uiyRukOrCOc9M33FFuNCnTNDsL47SK
+	yskH4/hFo+KvNuAuMC5Ns8wLurddd1pddvzueE6WoMUp5ahLnN+98paubmHxvEXmmPQU23/Jshe
+	ISdJLbJFNY8a+ynkSmI7MHPqYrqqypXCyNnqx3+Ux1c4tXENhcuCKJd00JdxGseAfJ8u4wGYo12
+	0h3shCnmc8v7Usjo84cQVxrSB38na8h1MAHc21Uu+asMkc5pjQDOIDJjBUx/Efp0hMumFwfat0p
+	A3QOrBPIw6WSX2fuq9qUuK9Om6MJin7ofiXkjRa3va7iu4RUlt57YgtkvioFbpTGxBKEiXC6fxh
+	Ds3QM5ecoRY4jGPiCcaTsaYHZp8dgKVEYhqpdeshkwL4bD/NNgzvDUEGKc1STJVkY5HFkNS4GYH
+	LSWuN744W2+NRmSdb6BUbZJWbyGMNa46VtRgrY6mE/tK+QgFPL0mRbqHZ1Vp/jUFtxS/Uq4cY7T
+	vl4X2EmnD6H0H8+GDfeHCdrKz2FLVv8wuwF9F0tkf0ZTqBysmToh/4Qs1d/QQ0kAUgsdwSme/8B
+	fD64sI6oHg4LvI6vj6bz080+NwxPDUm/CyNIHba/WXmx7xBUKEionLlY66bv1reLxFQ=
+X-Received: by 2002:a05:600c:8b31:b0:4bc:c059:a342 with SMTP id 5b1f17b1804b1-4bdb2890e96mr36663225e9.9.1797695816632;
+        Sat, 19 Dec 2026 07:56:56 -0800 (PST)
+Received: from hp-z640.tail1303c4.ts.net ([109.77.137.170])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056841sm51763755e9.13.2026.12.19.07.56.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 07:56:55 -0800 (PST)
+From: Owen O'Hehir <oo.hehir@gmail.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-rtc@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Emil Renner Berthing <kernel@esmil.dk>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	Hal Feng <hal.feng@starfivetech.com>,
+	"ziv.xu" <ziv.xu@starfivetech.com>,
+	Conor Dooley <conor@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	E Shattow <e@freeshell.de>,
+	Kevin Hilman <khilman@baylibre.com>
+Subject: [PATCH v4 0/4] rtc: Add StarFive JH7110 RTC support
+Date: Sat, 19 Dec 2026 15:56:50 +0000
+Message-ID: <20261219155654.97927-1-oo.hehir@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261219-fix-k1-gpio-reg-9addt5p1-v1-1-26595e1fa49a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw7CMAwFr1J5jQXpBxGuUrFwGzc1iLRyAkKqe
- ncSWM7TvNkgsgpHuFYbKL8lyhIymEMF40zBM4rLDPWpPpvaWJzkgw+DfpUFlT1aci51q8FL05C
- 11E6u7SDfV+Xs/tL97c/xNdx5TKVXjIEi46AUxrlMi4qXcHxSTKyw719X2kuxnAAAAA==
-X-Change-ID: 20261219-fix-k1-gpio-reg-9addt5p1-833a99a4fd45
-To: Yixun Lan <dlan@kernel.org>
-Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, spacemit@lists.linux.dev, 
- linux-riscv@lists.infradead.org, devicetree@vger.kernel.org
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797695516; l=2467;
- i=liuchangjie1228@gmail.com; s=20261130; h=from:subject:message-id;
- bh=bkfgSPK44FDH+8t2qYTosyJjyBcdsXPxhnHAXgO7SWc=;
- b=qMxsVGiSKvBYhPKM4j7PoxObddJ1LALY0MRRWQtOnvgojmyBIXFZc05shN4oZjSD6Kdztyx6L
- gjrtimurhpMAPnGm9mdSlR7u9tRuAnwhTQDA7Nwmn/5bzvCfVhlOtf9
-X-Developer-Key: i=liuchangjie1228@gmail.com; a=ed25519;
- pk=i6BFrdiJNG0UOwuAiyXtF9ecxYEuqwWBjlQd1+CLrx4=
-X-Endpoint-Received: by B4 Relay for liuchangjie1228@gmail.com/20261130
- with auth_id=1931
-X-Original-From: Liu Changjie <liuchangjie1228@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_075659_447477_0A5F3798 
+X-CRM114-Status: GOOD (  20.19  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,74 +112,105 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Reply-To: liuchangjie1228@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Liu Changjie <liuchangjie1228@gmail.com>
+The JH7110 has an RTC in its always-on domain that mainline does not
+support. This series adds a binding, a driver, a MAINTAINERS entry and
+the SoC DT node.
 
-Section 6.2 of the K1 User Manual lists the K1 GPIO controller as
-0x800 bytes at 0xd4019000. The current 0x100-byte reg entry stops just
-before bank 3 at 0xd4019100, but the driver writes the bank 3
-interrupt mask at 0xd401919c during probe. Because I/O mappings on
-RISC-V are page-aligned, this register can still be accessible even
-though it falls outside the region reserved by the driver.
+The driver is based on the StarFive vendor driver (rtc-starfive.c,
+commit ebac2b5 in the StarFive 6.12 tree), reworked for mainline:
+- hardware calibration and the default time set in probe are dropped
+- wakeup uses the generic wake IRQ helpers instead of the irq_desc hack
+- set_time waits for the counter to load the new time
+- read_time re-reads if the time rolls over between TIME and DATE
+- the offset rounds to the nearest step and follows the sysfs sign
+  convention (positive = slower)
+- the 32.768 kHz counter clock is described in the binding and enabled
+- a stopped counter is left stopped and its time reported as invalid
 
-Extend the reg size to 0x800 to cover the full GPIO block through
-0xd40197ff, stopping before the separate GPIO Edge block at 0xd4019800.
+Thanks to ziv.xu, Samin Guo and Hal Feng at StarFive for the original
+driver.
 
-Fixes: 59333128999a ("riscv: dts: spacemit: add gpio support for K1 SoC")
-Link: https://github.com/spacemit-com/docs-chip/blob/ac1d1b2c32f9aa82131684c261f76d834a5ca408/en/key_stone/k1/k1_docs/k1_usermanual/6.Address_Mapping.md#L82-L83
-Link: https://github.com/spacemit-com/docs-chip/blob/ac1d1b2c32f9aa82131684c261f76d834a5ca408/en/key_stone/k1/k1_docs/k1_usermanual/16.Low-Speed_Interface_System.md#L2576-L2579
-Signed-off-by: Liu Changjie <liuchangjie1228@gmail.com>
----
-Built the Orange Pi RV2 DTBs with the RISC-V defconfig before and after
-this change; the decompiled trees differ only in the GPIO reg size
-(0x100 to 0x800). dtbs_check and a separate dt-validate run came back
-clean for all 67 DTBs in either build.
+After any reset, warm or cold, the counter is found stopped (the CFG
+enable bit is clear). After a warm reset TIME and DATE still hold the
+value the counter had when it stopped. v3 restarted the counter from
+there, which is why it lost about the length of a reboot. v4 reports
+the time as invalid until it is set. The invalid time Kevin saw after a
+cold power-on is expected, as the VisionFive 2 has no RTC battery. I do
+not know whether the reset or the boot firmware clears the enable bit.
 
-Booted both DTBs on an Orange Pi RV2 with the same kernel
-(7.4.0-rc4-rv2+) and rootfs. The live GPIO reg size went from
-0x100 to 0x800, and /proc/iomem grew from d4019000-d40190ff to
-d4019000-d40197ff. spacemit-gpio bound on both boots, though I
-didn't toggle GPIO96.
+Tested on a VisionFive 2 v1.3B with next-20261218: the time read as
+invalid after warm reboots and a cold power-on, setting and reading the
+time, the rate over 10 s, the alarm interrupt, the offset, and the
+register state at probe. The 2000-2099 range, leap day and century
+rollover were tested on v3 and not repeated. Not tested: alarm pending
+reported as set, the set_time timeout path, suspend wakeup and drift
+over hours.
 
-OpenAI Codex helped trace the bank 3 write, apply the proposed
-one-line change, verify the result and draft this email.
----
- arch/riscv/boot/dts/spacemit/k1.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v4:
+- rebase on next-20261218
+- dt-bindings: add Hal as maintainer (as requested by Hal); add Hal's
+  Reviewed-by
+- driver: make myself the author and credit StarFive in the commit
+  message; drop the invalid address from Samin Guo's MODULE_AUTHOR;
+  report a pending alarm (all as suggested by Hal)
+- driver: leave a stopped counter stopped and return -EINVAL from
+  read_time until set_time starts it; replace hardware calibration left
+  on by an earlier kernel with software calibration at the same value;
+  disable and clear interrupts left by an earlier kernel before
+  requesting the IRQ
+- driver: Hal's Reviewed-by and Kevin's Tested-by not carried, as the
+  driver changed
+- MAINTAINERS: add Hal as maintainer (as requested by Hal)
+- dts: add Hal's Reviewed-by and Kevin's Tested-by
 
-diff --git a/arch/riscv/boot/dts/spacemit/k1.dtsi b/arch/riscv/boot/dts/spacemit/k1.dtsi
-index 5d5f7f8a3..60e7266fc 100644
---- a/arch/riscv/boot/dts/spacemit/k1.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k1.dtsi
-@@ -621,7 +621,7 @@ i2c6: i2c@d4018800 {
- 
- 		gpio: gpio@d4019000 {
- 			compatible = "spacemit,k1-gpio";
--			reg = <0x0 0xd4019000 0x0 0x100>;
-+			reg = <0x0 0xd4019000 0x0 0x800>;
- 			clocks = <&syscon_apbc CLK_GPIO>,
- 				 <&syscon_apbc CLK_GPIO_BUS>;
- 			clock-names = "core", "bus";
+Changes in v3:
+- dt-bindings: add Conor's Acked-by
+- driver: add my copyright line; drop the extra space before the
+  register bit field defines (as requested by E Shattow)
+- dts: rename the node label from rtc to soc_rtc, leaving rtc free for
+  a carrier board's RTC (as requested by E Shattow)
 
----
-base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
-change-id: 20261219-fix-k1-gpio-reg-9addt5p1-833a99a4fd45
+Changes in v2:
+- dt-bindings: list myself as maintainer instead of the RTC subsystem
+  maintainer (as requested by Conor)
+- MAINTAINERS: new patch adding an entry for the driver & binding
+- driver: drop the <linux/mod_devicetable.h> include (as requested by Uwe)
 
-Best regards,
---  
-Liu Changjie <liuchangjie1228@gmail.com>
+v1: https://lore.kernel.org/r/20261106175600.3877614-0-oo.hehir@gmail.com
+v2: https://lore.kernel.org/r/20261108212826.15890-1-oo.hehir@gmail.com
+v3: https://lore.kernel.org/r/20261109154501.63762-1-oo.hehir@gmail.com
 
+Owen O'Hehir (4):
+  dt-bindings: rtc: Add StarFive JH7110 RTC
+  rtc: Add StarFive JH7110 RTC driver
+  MAINTAINERS: Add entry for the StarFive JH7110 RTC driver
+  riscv: dts: starfive: jh7110: Add the RTC node
+
+ .../bindings/rtc/starfive,jh7110-rtc.yaml     |  86 +++++
+ MAINTAINERS                                   |   8 +
+ arch/riscv/boot/dts/starfive/jh7110.dtsi      |  14 +
+ drivers/rtc/Kconfig                           |  11 +
+ drivers/rtc/Makefile                          |   1 +
+ drivers/rtc/rtc-jh7110.c                      | 362 ++++++++++++++++++
+ 6 files changed, 482 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
+ create mode 100644 drivers/rtc/rtc-jh7110.c
+
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+-- 
+2.43.0
 
 
 _______________________________________________
