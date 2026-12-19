@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD0D606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB943606A686
 	for <linux-riscv@archiver.kernel.org>; Sat, 19 Dec 2026 15:57:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i5gIapS1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I9zgZCX9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PeQHZ+5P;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G79NKe5k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,65 +14,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=s35f0KeXthdEdWKYMjATLvWZEBUL0fi4qxZHFWBijoQ=; b=i5gIapS1Lb7GL+P7MNVzCq/DKm
-	Qx1u0cXVJ6TLL1j9ftK1PIw3v2ZLkmkZ/S5vwW6LaHN7Wl36lyCJSs4rh66Q+Uqs8gyNkRMfyq6Aa
-	I5pfQagjLjBdxebaN0yr5HFKYpP70v2hJ5cnW9BKZyDH1z0BukxWX+nYn9lBazuG1Ydhvez5jQVpT
-	8qzacdrZ8193/09ls3v11UaiZRHbHUtXfmLo2aoTd2nxAC0pCf2RNP3uk4YVUB0h8bnzoAQ5xQ7iR
-	DA6Y+Osz0cqncIeFxBqHzMyXJGj4poOm3KTGdLasyW+wLs8ODZs1iU/OV+MCg2y/grOkICM6I+vbk
-	giMOonmw==;
+	bh=Byv/7Y4HNZb0rtixBjO/LZ3u4ChS2qrh0VhEeh0Y1rM=; b=PeQHZ+5P8swZgmkSTIALv8tCkm
+	iCNnJEktk/UuNusg7qLdJEHFvpr0uOAucaekQcEMpVGX8Qrr4vYMjUjNRNIjih1vnG6QxRbgtDZFJ
+	DuDGKETUdfaPPUF6rWagUena1AId2lGfJXL0SjBn1dS3n0NL6HxrIZiQkKxlrrTeqGPAgrI2ehxCr
+	idMsOrwr3MVeCEZZRk/NbdXOJNzJCLXqAaWXHyVjH2rlOmkOCxfc05S5cV0qStAshCFjjTfQ4Iuvl
+	u78K8DFT1gnFjU+OPoaFOZcmnTpX4+DkhUEaccI1sixcmibg23iaj0ZzmTEDyqB0pydO4HXUxt8v/
+	fu0FH4rA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewnz-00000005568-0dBh;
+	id 1xewnz-0000000556J-1Xy7;
 	Sat, 19 Dec 2026 15:57:07 +0000
-Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewns-0000000553x-3bKz
+	id 1xewnu-0000000553y-0ouf
 	for linux-riscv@lists.infradead.org;
-	Sat, 19 Dec 2026 15:57:03 +0000
-Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so22460675e9.0
-        for <linux-riscv@lists.infradead.org>; Sat, 19 Dec 2026 07:57:00 -0800 (PST)
+	Sat, 19 Dec 2026 15:57:05 +0000
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so23454255e9.2
+        for <linux-riscv@lists.infradead.org>; Sat, 19 Dec 2026 07:57:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797695819; x=1798300619; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797695820; x=1798300620; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7bK6XBFz3prwmSthn2pvCUMb7FvbCqsuibA1u7f1xy4=;
-        b=I9zgZCX9sZZdT9n6TKiT3tsUf3bu1fPNUF7utcIMLgshEmFxScY1P1ugVirCP1Wywd
-         W/Y9VVgA8PJZg0Epl1OTTWVJat3ozPfdpeBtt2QVqMwHG4uEhEnS+GgOehTmuZ7KYxq/
-         HMnOMfk6qZvvDnRneMmk9NFijbbBu9EkjmNSAT13klD+cuLzStbcTFQYKNjUdgydFDio
-         DRwfueGFhU64ue+xpPaXHqjoKTOOrrqadUDCarx4Pc6OX3WKM6GNNCl60ovr5CLvChRd
-         uNFV3g60vBBh+Oo0hq5mk9HCTPbeks5ONtnXlN0ERcfpbP4nQXjjqQL+WbpbHHgEQBwL
-         EZhg==
+        bh=RuxSZv157ZdLCiKvnHEmR1BfYJtzK0oHb0/XwQgZSvk=;
+        b=G79NKe5kS6wLxZpzGf4yCbaMRTCI/8sAp9oOdTVRwgt5S0unuMTfYWdeyunduvYKUn
+         Quu0u2N2v3iSYoOvTye42X2C4p7pgRuGGAliUxBQSsjRxSUuxBihlQRuGCFi1+SSpVEB
+         2xovMx/yvPhTygsijn0pGDPrTj/YKLXfzuAxvno3cypJT7buMNW2q+GH4dkuGKg4p6s4
+         eGhNfalvAvduBKP5rwEGsQCV3DockU+5PN60r9/7a6xM61C/DvVOa4Bb0mcyI4dV9rqr
+         4CvNPTg/0SXIQs24LN0vJoARZxlkEErcwY5mIGpBzKP2ZTFxbzK8ucL0p4daV9X/yt92
+         LOpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797695819; x=1798300619;
+        d=1e100.net; s=20260707; t=1797695820; x=1798300620;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7bK6XBFz3prwmSthn2pvCUMb7FvbCqsuibA1u7f1xy4=;
-        b=PqUwJKrNSkcyw5Rqw7mFJt5xeNU7LkwOpl4XW9bgeQrW31Pm3bNQ868uaZaF3Piu2K
-         5zbXE7RTvUkgpG3rs6FVVC/jdPcSYrCYj7NBJ7WOxyVVeSBJQ8hEsO8hMk65Kooq1oci
-         8k9sFP7AdZtrzZz2/Z5Zd3QCwvxnejaA/6QDaIiSNTNvS/ZEHEVEJSIdmMNuzyTNxRwV
-         5yMTYfg4cnBNtWFvXHeOSafERRyLravK2/PkaocBiQvLR0N6OSamzsZKftbJNEie8Smf
-         A/ojlptCBH1v9eynQgR8KFiVIphdmcDilyIVadVlZmYhJ4ux9rdhAnO1gmjk1RXSkpt9
-         OzNw==
-X-Forwarded-Encrypted: i=1; AL+hErFeDLH7QI+Tw1JFBGtcHIIg9ShYqjS2hzK+WAvxIhiJ1DEdYG73Xz7xl1WGw6ACcvxXwg/KOAiT/OFXgA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uF/+W6thyt+oAoNA4sN6cHiW8ZZRI99I/bRmcyk8/pxwr5Xiv55
-	Y5k7Qu4HS6SnU0vvPgGZlST4x2PmMElnPX4xrZKPE5S3iBMEOK6LuSrU
-X-Gm-Gg: AZFdTZfsZmTRwyUEckQYPlC0lHOee2PlTv+udYU77zgL+1uqOWJMKQ32TNCeNDHNc9c
-	UMlvDFK3ea50Tmgk8i7Uuabdc6gRakPsBCP+z9kMPFRJZQL3//FphO5/IPUBr9EvMzJo6ZDXxTz
-	j1rqzhM+O6bx8ViyakeQiTE/uQYg76JDUv/5MXLI7AsIBshBB3nG6XasO9yr1fVRtlgolsFpLIb
-	+aY5CpuL9XNbLZbxHm5TqzOU0Wx7Hbu8LWZ6/fgtA9hh5l+SxF5dABUNIwUoCQ6152iq5IVqKg3
-	wwT4tfvK5vXiIpCm4E626LUb7llro7eqvXjYdOC9H7kY3FIAfE5rOji4wclSOLf9KFaSpXeYPgs
-	2q7ELkzIRYoiYl2I9FKZf9Pon6vVmZS9mH3o1CujgQSVaJDUm7TodCMMbP5O22siR8fkhhUyVC3
-	WDdWd9XIJyAM95PtiRY/S77oRmYL9OYhhv7O8Z9cJyMSUeMmPrUtjagcpBPq55VwS556p/nLqFv
-	DcdZBpTTsDISC8G9tLUW0Kp97M+yV0drHKhb8cfx/pgnWRLhvfKzobmHULDpvAYpgdgdGlUwD5l
-	jn9MzyO23AW2PJ5uSffO9YhY6L6AMwvFrBXkWfifYmDT7vBYrobjPmgEyuGHN0MtKOM=
-X-Received: by 2002:a05:600c:8a18:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdb27346aamr25116195e9.1.1797695818893;
-        Sat, 19 Dec 2026 07:56:58 -0800 (PST)
+        bh=RuxSZv157ZdLCiKvnHEmR1BfYJtzK0oHb0/XwQgZSvk=;
+        b=CuUhhtVT1sn2O+HNcs98kl9aki2U+OFsxTWnLtfOnyb7ODR75x68U6vYVQgVM0YSba
+         puS7ojUc2jRqKYS+wN/kFPkkoBem2x5UhWMT5vMwOjDH8GTgFU30yr5nDalvyxH4ycRI
+         hJ8HVJKKHqBxDIk0CHApb0gdVtJBhokZ/PF9HWHVr+w2jVXzFuATjeMqaIm10Bikv2vc
+         SNXw5tc/B2/GEX7rAxiSCqZZnz9I4AWZ6PyVCWlza8gvK7lX8jg3MAF3oDSV2YzfxbEV
+         MyZCSwT2KRE6tYwH7ETaZAgEQ8pI9qNQHhiGxAdyJiSQl/9mP7+KzvDrtqKDXtydYoJo
+         2YCQ==
+X-Forwarded-Encrypted: i=1; AL+hErF2Zi6eyp4X6/LMAEDgt3JttmYLNYKzLNNaqMfu4TVOm0qMfRS9f5L4wscPVuTWeqgoWMrqqv5T5Hw+gg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uERlpOw10DRchcXQReVIW3FZxTv8PQNlBWyV+58nexDtLZqOVnG
+	Sw1G4wXefEEoGaQAtQC7sVfXNTerQg4vl6ewxNrPFQp432ygYhfV+DAo
+X-Gm-Gg: AZFdTZc9+g48T6tWAMFtV95Ih5mDRJISLITW/haKPfJluceOMEOIjfLqzxf/uR3motU
+	eZv5XcaOc6BXKuGlSubJRuJPT4OJ30K4nTOMw8VK0IE2iqqCM+HKe3H6GEPUlmsaEqqG8lvfYUO
+	4plsuMIpMmhYuRgOAt8/PhoDLdcKRbXOePWSiMKFPeRSIx4P6bWJC2zKh8jrptwp6Nmi7RNoJHr
+	13nwGyrlgmj8I2jKXRt0WPLg5MePR2yDfbuTAhc+JmkHTNG4DbpWInD92jLfjqoN8c5vv9Vgn6B
+	KlYopZK0HkgWGUleMOtXWbEQmCg3SE3yGgISdnjshBQW2OX/7+rtxJP0oN+bDP7kBJkt32hX5Ot
+	O+jZJ2Iz/CzHwss11Vcz0yCs3ERWwFFppt3mFXlbTx/wKJ4uJPJYTzUoIZKifUHrDRLCjXt9Kz0
+	OQTMP/G0bWBP1byH0KsaEa0QM/tiXsVVO339Hm5FrSY0N2QyPtLKk9jzPjGP0KIichkA/HAqRos
+	LR3qq9G+/tHYhHsAz/nmLn70Fq5c5H7a0mpOvLjC3yU/2gbBDf/XLzmdKkdXFiedu4f/1BTTDKd
+	fOtJGy21gKggcPF8BPmdoSAsrrhWpaV1bLdl2yMuMkyskwGABMCw03ocEjxt/ifuazY=
+X-Received: by 2002:a05:600c:3e8c:b0:4bd:87f3:b2c0 with SMTP id 5b1f17b1804b1-4bdb24eda83mr35868375e9.2.1797695820188;
+        Sat, 19 Dec 2026 07:57:00 -0800 (PST)
 Received: from hp-z640.tail1303c4.ts.net ([109.77.137.170])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056841sm51763755e9.13.2026.12.19.07.56.56
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056841sm51763755e9.13.2026.12.19.07.56.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 07:56:57 -0800 (PST)
+        Sat, 19 Dec 2026 07:56:59 -0800 (PST)
 From: Owen O'Hehir <oo.hehir@gmail.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	linux-rtc@vger.kernel.org
@@ -94,17 +94,17 @@ Cc: Rob Herring <robh@kernel.org>,
 	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
 	E Shattow <e@freeshell.de>,
 	Kevin Hilman <khilman@baylibre.com>
-Subject: [PATCH v4 1/4] dt-bindings: rtc: Add StarFive JH7110 RTC
-Date: Sat, 19 Dec 2026 15:56:51 +0000
-Message-ID: <20261219155654.97927-2-oo.hehir@gmail.com>
+Subject: [PATCH v4 2/4] rtc: Add StarFive JH7110 RTC driver
+Date: Sat, 19 Dec 2026 15:56:52 +0000
+Message-ID: <20261219155654.97927-3-oo.hehir@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219155654.97927-1-oo.hehir@gmail.com>
 References: <20261219155654.97927-1-oo.hehir@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_075702_257413_1140283B 
-X-CRM114-Status: GOOD (  11.40  )
+X-CRM114-CacheID: sfid-20261219_075702_423273_B2B21A74 
+X-CRM114-Status: GOOD (  27.28  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,108 +126,427 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the RTC in the always-on domain of the StarFive JH7110 SoC.
+Add a driver for the RTC in the always-on domain of the StarFive JH7110
+SoC. It supports time, alarm with wakeup, and the frequency offset.
+
+Based on the StarFive vendor driver (rtc-starfive.c) by ziv.xu, Samin
+Guo and Hal Feng, reworked for mainline: drop hardware calibration and
+the default time set in probe, use the generic wake IRQ helpers, wait
+for the update bit in set_time, re-read a time that rolls over during
+the read, round the offset to the nearest step and follow the sysfs
+offset sign, enable the 32k counter clock, and leave a stopped counter
+stopped so the time reads as invalid until it is set.
 
 Signed-off-by: Owen O'Hehir <oo.hehir@gmail.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Reviewed-by: Hal Feng <hal.feng@starfivetech.com>
 ---
- .../bindings/rtc/starfive,jh7110-rtc.yaml     | 86 +++++++++++++++++++
- 1 file changed, 86 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
+ drivers/rtc/Kconfig      |  11 ++
+ drivers/rtc/Makefile     |   1 +
+ drivers/rtc/rtc-jh7110.c | 362 +++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 374 insertions(+)
+ create mode 100644 drivers/rtc/rtc-jh7110.c
 
-diff --git a/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml b/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
+diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
+index 4e5faa3a0a..168135e10b 100644
+--- a/drivers/rtc/Kconfig
++++ b/drivers/rtc/Kconfig
+@@ -1803,6 +1803,17 @@ config RTC_DRV_MPC5121
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called rtc-mpc5121.
+ 
++config RTC_DRV_JH7110
++	tristate "StarFive JH7110 RTC"
++	depends on ARCH_STARFIVE || COMPILE_TEST
++	help
++	  If you say yes here you get support for the RTC in the always-on
++	  domain of StarFive JH7110 SoCs, with alarm and frequency offset
++	  support.
++
++	  This driver can also be built as a module. If so, the module
++	  will be called rtc-jh7110.
++
+ config RTC_DRV_JZ4740
+ 	tristate "Ingenic JZ4740 SoC"
+ 	depends on MIPS || COMPILE_TEST
+diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
+index 51e2ca2d2a..8c5a19b6fd 100644
+--- a/drivers/rtc/Makefile
++++ b/drivers/rtc/Makefile
+@@ -80,6 +80,7 @@ obj-$(CONFIG_RTC_DRV_IMX_BBM_SCMI)	+= rtc-imx-sm-bbm.o
+ obj-$(CONFIG_RTC_DRV_ISL12022)	+= rtc-isl12022.o
+ obj-$(CONFIG_RTC_DRV_ISL12026)	+= rtc-isl12026.o
+ obj-$(CONFIG_RTC_DRV_ISL1208)	+= rtc-isl1208.o
++obj-$(CONFIG_RTC_DRV_JH7110)	+= rtc-jh7110.o
+ obj-$(CONFIG_RTC_DRV_JZ4740)	+= rtc-jz4740.o
+ obj-$(CONFIG_RTC_DRV_LOONGSON)	+= rtc-loongson.o
+ obj-$(CONFIG_RTC_DRV_LP8788)	+= rtc-lp8788.o
+diff --git a/drivers/rtc/rtc-jh7110.c b/drivers/rtc/rtc-jh7110.c
 new file mode 100644
-index 0000000000..ec69203f46
+index 0000000000..1dafdfcd7d
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
-@@ -0,0 +1,86 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/rtc/starfive,jh7110-rtc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/rtc/rtc-jh7110.c
+@@ -0,0 +1,362 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * RTC driver for the StarFive JH7110 SoC
++ *
++ * Copyright (C) 2021 StarFive Technology Co., Ltd.
++ * Copyright (C) 2026 Owen O'Hehir <oo.hehir@gmail.com>
++ */
 +
-+title: StarFive JH7110 Real Time Clock
++#include <linux/bcd.h>
++#include <linux/bitfield.h>
++#include <linux/clk.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/math64.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/pm_wakeirq.h>
++#include <linux/reset.h>
++#include <linux/rtc.h>
 +
-+maintainers:
-+  - Hal Feng <hal.feng@starfivetech.com>
-+  - Owen O'Hehir <oo.hehir@gmail.com>
++#define JH7110_RTC_CFG			0x00
++#define JH7110_RTC_CFG_ENABLE		BIT(0)
++#define JH7110_RTC_CFG_CAL_SEL_HW	BIT(2)
++#define JH7110_RTC_CFG_HOUR_24H		BIT(3)
++#define JH7110_RTC_SW_CAL_VALUE		0x04
++#define JH7110_RTC_IRQ_EN		0x10
++#define JH7110_RTC_IRQ_EVENT		0x14
++#define JH7110_RTC_IRQ_ALARM		BIT(4)
++#define JH7110_RTC_IRQ_ALL		GENMASK(4, 0)
++#define JH7110_RTC_EVENT_UPDATE		BIT(31)
++#define JH7110_RTC_CAL_VALUE		0x24
++#define JH7110_RTC_CFG_TIME		0x28
++#define JH7110_RTC_CFG_DATE		0x2c
++#define JH7110_RTC_ACT_TIME		0x34
++#define JH7110_RTC_ACT_DATE		0x38
++#define JH7110_RTC_TIME			0x3c
++#define JH7110_RTC_DATE			0x40
 +
-+description:
-+  The RTC in the always-on domain of the StarFive JH7110 SoC. It counts BCD
-+  time and date from a 32.768 kHz clock and has an alarm, a frequency offset
-+  adjustment and millisecond and one-second pulse outputs.
++#define JH7110_RTC_TIME_SEC		GENMASK(6, 0)
++#define JH7110_RTC_TIME_MIN		GENMASK(13, 7)
++#define JH7110_RTC_TIME_HOUR		GENMASK(20, 14)
++#define JH7110_RTC_DATE_DAY		GENMASK(5, 0)
++#define JH7110_RTC_DATE_MON		GENMASK(10, 6)
++#define JH7110_RTC_DATE_YEAR		GENMASK(18, 11)
 +
-+allOf:
-+  - $ref: rtc.yaml#
++#define JH7110_RTC_CAL_MASK		GENMASK(15, 0)
++#define JH7110_RTC_TICKS_PER_SEC	32768
 +
-+properties:
-+  compatible:
-+    const: starfive,jh7110-rtc
++#define JH7110_RTC_SYNC_TIMEOUT_US	1000
 +
-+  reg:
-+    maxItems: 1
++struct jh7110_rtc {
++	struct rtc_device *rtc;
++	void __iomem *base;
++};
 +
-+  interrupts:
-+    items:
-+      - description: Millisecond pulse
-+      - description: One-second pulse
-+      - description: Alarm and calibration events
++static void jh7110_rtc_reg2tm(struct rtc_time *tm, u32 time, u32 date)
++{
++	tm->tm_sec = bcd2bin(FIELD_GET(JH7110_RTC_TIME_SEC, time));
++	tm->tm_min = bcd2bin(FIELD_GET(JH7110_RTC_TIME_MIN, time));
++	tm->tm_hour = bcd2bin(FIELD_GET(JH7110_RTC_TIME_HOUR, time));
++	tm->tm_mday = bcd2bin(FIELD_GET(JH7110_RTC_DATE_DAY, date));
++	tm->tm_mon = bcd2bin(FIELD_GET(JH7110_RTC_DATE_MON, date)) - 1;
++	tm->tm_year = bcd2bin(FIELD_GET(JH7110_RTC_DATE_YEAR, date)) + 100;
++}
 +
-+  interrupt-names:
-+    items:
-+      - const: ms-pulse
-+      - const: sec-pulse
-+      - const: rtc
++static u32 jh7110_rtc_tm2time(struct rtc_time *tm)
++{
++	return FIELD_PREP(JH7110_RTC_TIME_SEC, bin2bcd(tm->tm_sec)) |
++	       FIELD_PREP(JH7110_RTC_TIME_MIN, bin2bcd(tm->tm_min)) |
++	       FIELD_PREP(JH7110_RTC_TIME_HOUR, bin2bcd(tm->tm_hour));
++}
 +
-+  clocks:
-+    items:
-+      - description: APB bus clock
-+      - description: Calibration reference clock
-+      - description: 32.768 kHz counter clock
++static u32 jh7110_rtc_tm2date(struct rtc_time *tm)
++{
++	return FIELD_PREP(JH7110_RTC_DATE_DAY, bin2bcd(tm->tm_mday)) |
++	       FIELD_PREP(JH7110_RTC_DATE_MON, bin2bcd(tm->tm_mon + 1)) |
++	       FIELD_PREP(JH7110_RTC_DATE_YEAR, bin2bcd(tm->tm_year - 100));
++}
 +
-+  clock-names:
-+    items:
-+      - const: apb
-+      - const: cal
-+      - const: 32k
++static int jh7110_rtc_read_time(struct device *dev, struct rtc_time *tm)
++{
++	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
++	u32 time, date;
 +
-+  resets:
-+    items:
-+      - description: 32.768 kHz counter domain reset
-+      - description: APB bus reset
-+      - description: Calibration reset
++	/* the counter only runs once set_time has set the time */
++	if (!(readl(jrtc->base + JH7110_RTC_CFG) & JH7110_RTC_CFG_ENABLE))
++		return -EINVAL;
 +
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - interrupt-names
-+  - clocks
-+  - clock-names
-+  - resets
++	/*
++	 * re-read if the time rolled over between reading TIME & DATE, since
++	 * that rollover can also change the date.
++	 */
++	do {
++		time = readl(jrtc->base + JH7110_RTC_TIME);
++		date = readl(jrtc->base + JH7110_RTC_DATE);
++	} while (time != readl(jrtc->base + JH7110_RTC_TIME));
 +
-+unevaluatedProperties: false
++	jh7110_rtc_reg2tm(tm, time, date);
 +
-+examples:
-+  - |
-+    #include <dt-bindings/clock/starfive,jh7110-crg.h>
-+    #include <dt-bindings/reset/starfive,jh7110-crg.h>
++	return 0;
++}
 +
-+    rtc@17040000 {
-+        compatible = "starfive,jh7110-rtc";
-+        reg = <0x17040000 0x10000>;
-+        interrupts = <10>, <11>, <12>;
-+        interrupt-names = "ms-pulse", "sec-pulse", "rtc";
-+        clocks = <&aoncrg JH7110_AONCLK_RTC_APB>,
-+                 <&aoncrg JH7110_AONCLK_RTC_CAL>,
-+                 <&aoncrg JH7110_AONCLK_RTC_32K>;
-+        clock-names = "apb", "cal", "32k";
-+        resets = <&aoncrg JH7110_AONRST_RTC_32K>,
-+                 <&aoncrg JH7110_AONRST_RTC_APB>,
-+                 <&aoncrg JH7110_AONRST_RTC_CAL>;
-+    };
++static int jh7110_rtc_set_time(struct device *dev, struct rtc_time *tm)
++{
++	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
++	u32 cfg, val;
++	int ret;
++
++	cfg = readl(jrtc->base + JH7110_RTC_CFG);
++	writel(cfg | JH7110_RTC_CFG_ENABLE, jrtc->base + JH7110_RTC_CFG);
++
++	writel(jh7110_rtc_tm2time(tm), jrtc->base + JH7110_RTC_CFG_TIME);
++	writel(jh7110_rtc_tm2date(tm), jrtc->base + JH7110_RTC_CFG_DATE);
++
++	/*
++	 * The counter loads CFG_TIME & CFG_DATE on this pulse; the bit appears
++	 * to read back as 1 until the load is done.
++	 */
++	writel(JH7110_RTC_EVENT_UPDATE, jrtc->base + JH7110_RTC_IRQ_EVENT);
++
++	ret = readl_poll_timeout(jrtc->base + JH7110_RTC_IRQ_EVENT, val,
++				 !(val & JH7110_RTC_EVENT_UPDATE), 10,
++				 JH7110_RTC_SYNC_TIMEOUT_US);
++	if (ret)
++		writel(cfg, jrtc->base + JH7110_RTC_CFG);
++
++	return ret;
++}
++
++static int jh7110_rtc_alarm_irq_enable(struct device *dev, unsigned int enabled)
++{
++	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
++	u32 val;
++
++	val = readl(jrtc->base + JH7110_RTC_IRQ_EN);
++	if (enabled)
++		val |= JH7110_RTC_IRQ_ALARM;
++	else
++		val &= ~JH7110_RTC_IRQ_ALARM;
++	writel(val, jrtc->base + JH7110_RTC_IRQ_EN);
++
++	return 0;
++}
++
++static int jh7110_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alrm)
++{
++	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
++
++	jh7110_rtc_reg2tm(&alrm->time, readl(jrtc->base + JH7110_RTC_ACT_TIME),
++			  readl(jrtc->base + JH7110_RTC_ACT_DATE));
++	alrm->enabled = !!(readl(jrtc->base + JH7110_RTC_IRQ_EN) & JH7110_RTC_IRQ_ALARM);
++	alrm->pending = !!(readl(jrtc->base + JH7110_RTC_IRQ_EVENT) & JH7110_RTC_IRQ_ALARM);
++
++	return 0;
++}
++
++static int jh7110_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alrm)
++{
++	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
++	u32 val;
++	int ret;
++
++	jh7110_rtc_alarm_irq_enable(dev, 0);
++	writel(jh7110_rtc_tm2time(&alrm->time), jrtc->base + JH7110_RTC_ACT_TIME);
++	writel(jh7110_rtc_tm2date(&alrm->time), jrtc->base + JH7110_RTC_ACT_DATE);
++	writel(JH7110_RTC_IRQ_ALARM, jrtc->base + JH7110_RTC_IRQ_EVENT);
++
++	ret = readl_poll_timeout(jrtc->base + JH7110_RTC_IRQ_EVENT, val,
++				 !(val & JH7110_RTC_IRQ_ALARM), 10,
++				 JH7110_RTC_SYNC_TIMEOUT_US);
++	if (ret)
++		return ret;
++
++	return jh7110_rtc_alarm_irq_enable(dev, alrm->enabled);
++}
++
++/*
++ * 1 sec for the RTC = CAL_VALUE + 1 cycles of the 32.768 kHz clock.
++ * Default of 0x7fff = exactly one second.
++ * Each step of CAL_VALUE changes the rate by 1/32768, about 30.5 ppm.
++ */
++static int jh7110_rtc_read_offset(struct device *dev, long *offset)
++{
++	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
++	s64 ticks;
++
++	ticks = (readl(jrtc->base + JH7110_RTC_CAL_VALUE) & JH7110_RTC_CAL_MASK) + 1;
++	*offset = DIV_S64_ROUND_CLOSEST((ticks - JH7110_RTC_TICKS_PER_SEC) * NSEC_PER_SEC,
++					JH7110_RTC_TICKS_PER_SEC);
++
++	return 0;
++}
++
++static int jh7110_rtc_set_offset(struct device *dev, long offset)
++{
++	struct jh7110_rtc *jrtc = dev_get_drvdata(dev);
++	s64 ticks;
++	u32 val;
++
++	if (offset < -NSEC_PER_SEC || offset > NSEC_PER_SEC)
++		return -ERANGE;
++
++	ticks = JH7110_RTC_TICKS_PER_SEC +
++		DIV_S64_ROUND_CLOSEST((s64)offset * JH7110_RTC_TICKS_PER_SEC, NSEC_PER_SEC);
++	if (ticks < 1 || ticks > JH7110_RTC_CAL_MASK + 1)
++		return -ERANGE;
++
++	writel(ticks - 1, jrtc->base + JH7110_RTC_SW_CAL_VALUE);
++	val = readl(jrtc->base + JH7110_RTC_CFG);
++	writel(val & ~JH7110_RTC_CFG_CAL_SEL_HW, jrtc->base + JH7110_RTC_CFG);
++
++	return 0;
++}
++
++/* An event bit can take several cycles to clear after the write */
++static int jh7110_rtc_clear_events(struct jh7110_rtc *jrtc, u32 events)
++{
++	u32 val;
++
++	writel(events, jrtc->base + JH7110_RTC_IRQ_EVENT);
++
++	return readl_poll_timeout_atomic(jrtc->base + JH7110_RTC_IRQ_EVENT, val,
++					 !(val & events), 0, JH7110_RTC_SYNC_TIMEOUT_US);
++}
++
++static irqreturn_t jh7110_rtc_irq(int irq, void *data)
++{
++	struct jh7110_rtc *jrtc = data;
++	u32 events;
++
++	events = readl(jrtc->base + JH7110_RTC_IRQ_EVENT) &
++		 readl(jrtc->base + JH7110_RTC_IRQ_EN) & JH7110_RTC_IRQ_ALL;
++	if (!events)
++		return IRQ_NONE;
++
++	if (jh7110_rtc_clear_events(jrtc, events))
++		dev_warn_ratelimited(&jrtc->rtc->dev, "interrupt events 0x%x not cleared\n",
++				     events);
++
++	if (events & JH7110_RTC_IRQ_ALARM)
++		rtc_update_irq(jrtc->rtc, 1, RTC_AF | RTC_IRQF);
++
++	return IRQ_HANDLED;
++}
++
++static const struct rtc_class_ops jh7110_rtc_ops = {
++	.read_time		= jh7110_rtc_read_time,
++	.set_time		= jh7110_rtc_set_time,
++	.read_alarm		= jh7110_rtc_read_alarm,
++	.set_alarm		= jh7110_rtc_set_alarm,
++	.alarm_irq_enable	= jh7110_rtc_alarm_irq_enable,
++	.read_offset		= jh7110_rtc_read_offset,
++	.set_offset		= jh7110_rtc_set_offset,
++};
++
++static int jh7110_rtc_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct reset_control *rst;
++	struct jh7110_rtc *jrtc;
++	struct clk *clk;
++	int irq, ret;
++	u32 val;
++
++	jrtc = devm_kzalloc(dev, sizeof(*jrtc), GFP_KERNEL);
++	if (!jrtc)
++		return -ENOMEM;
++
++	jrtc->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(jrtc->base))
++		return PTR_ERR(jrtc->base);
++
++	clk = devm_clk_get_enabled(dev, "apb");
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "failed to enable apb clock\n");
++
++	clk = devm_clk_get_enabled(dev, "cal");
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "failed to enable cal clock\n");
++
++	clk = devm_clk_get_enabled(dev, "32k");
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "failed to enable 32k clock\n");
++
++	/* Never asserted again, as that would stop the clock & lose the time */
++	rst = devm_reset_control_array_get_exclusive(dev);
++	if (IS_ERR(rst))
++		return dev_err_probe(dev, PTR_ERR(rst), "failed to get resets\n");
++
++	ret = reset_control_deassert(rst);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to deassert resets\n");
++
++	irq = platform_get_irq_byname(pdev, "rtc");
++	if (irq < 0)
++		return irq;
++
++	jrtc->rtc = devm_rtc_allocate_device(dev);
++	if (IS_ERR(jrtc->rtc))
++		return PTR_ERR(jrtc->rtc);
++
++	platform_set_drvdata(pdev, jrtc);
++
++	jrtc->rtc->ops = &jh7110_rtc_ops;
++	jrtc->rtc->range_min = RTC_TIMESTAMP_BEGIN_2000;
++	jrtc->rtc->range_max = RTC_TIMESTAMP_END_2099;
++
++	/*
++	 * leave a stopped counter stopped, so read_time reports
++	 * the time invalid until it is set. Hardware calibration, if an earlier
++	 * kernel left it on, is replaced by its current value as the software
++	 * value, so the rate does not change.
++	 */
++	val = readl(jrtc->base + JH7110_RTC_CFG);
++	if (val & JH7110_RTC_CFG_CAL_SEL_HW) {
++		writel(readl(jrtc->base + JH7110_RTC_CAL_VALUE) & JH7110_RTC_CAL_MASK,
++		       jrtc->base + JH7110_RTC_SW_CAL_VALUE);
++		val &= ~JH7110_RTC_CFG_CAL_SEL_HW;
++	}
++	writel(val | JH7110_RTC_CFG_HOUR_24H, jrtc->base + JH7110_RTC_CFG);
++
++	/* drop interrupts left enabled or pending by an earlier kernel */
++	writel(0, jrtc->base + JH7110_RTC_IRQ_EN);
++	val = readl(jrtc->base + JH7110_RTC_IRQ_EVENT) & JH7110_RTC_IRQ_ALL;
++	if (val && jh7110_rtc_clear_events(jrtc, val))
++		dev_warn(dev, "interrupt events 0x%x not cleared\n", val);
++
++	ret = devm_request_irq(dev, irq, jh7110_rtc_irq, 0, dev_name(dev), jrtc);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to request irq\n");
++
++	ret = devm_device_init_wakeup(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to init wakeup\n");
++
++	ret = devm_pm_set_wake_irq(dev, irq);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to set wake irq\n");
++
++	return devm_rtc_register_device(jrtc->rtc);
++}
++
++static const struct of_device_id jh7110_rtc_of_match[] = {
++	{ .compatible = "starfive,jh7110-rtc" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, jh7110_rtc_of_match);
++
++static struct platform_driver jh7110_rtc_driver = {
++	.driver = {
++		.name = "jh7110-rtc",
++		.of_match_table = jh7110_rtc_of_match,
++	},
++	.probe = jh7110_rtc_probe,
++};
++module_platform_driver(jh7110_rtc_driver);
++
++MODULE_AUTHOR("Samin Guo");
++MODULE_AUTHOR("Hal Feng <hal.feng@starfivetech.com>");
++MODULE_DESCRIPTION("StarFive JH7110 RTC driver");
++MODULE_LICENSE("GPL");
 -- 
 2.43.0
 
