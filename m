@@ -2,87 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A56F606A31A
-	for <linux-riscv@archiver.kernel.org>; Sun, 20 Dec 2026 14:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99DE4606A685
+	for <linux-riscv@archiver.kernel.org>; Sun, 20 Dec 2026 14:47:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VXL2QIBq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=T1flfPpa;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ecUJI94M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BFKqZ6vc;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eSORJcX2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YA4KR2ql3dsZAC4nJzbB5LjzlufQvo8S3YSx8uN0Joc=; b=VXL2QIBqz1vvcomNFvupf0Fv3W
-	H3sBNDUEJXd11o9cW8d6KtXdtRJbhP3YqG4TkefVnhQgy+4q3xk/lSWrSvdYL4YIs3lli+hBU6yP0
-	a6jCID+jksj3fUyPKUglKguYD62qc6sn03K/o9oQrhZVgy2Stsv0yDSJKc5cdEMOdF8oWxBjpyH+T
-	OGhLupuyssF9TAvVTxffQXSCUuklZywhfQcOAuWp08pANCoHvxCodKAreOK9MlNAqeKbW3fuzt0XO
-	QBaAwInMfCwZrL7u1pl9QmgmNR5/+gGl0Qav4AYtOjDOiwX60zdcNm4tEhdvcb06iRRfWO74rRGYf
-	z5Dre1dg==;
+	bh=MFJvEUFhWrRDFaXl+HOY+lFrqnHZ3n+3pCpt355iA0c=; b=BFKqZ6vcPrG4BbhDzsWt/CxhFM
+	9O9atSVMHOvoohhMdj1rNpL61VDYEbQOn/Uyxzm4+kZdcOO4pkoCK9QDVdWT1uwQ9oyvb+nY91Abt
+	rbqM9pvzIpD7NHqkrXWt6VNCeuglrBBoO6KyWodb4bSXgrRrecpIVIfu8TMMCPUHozVihPhyIKqV3
+	7iGVyxo2wVcBYQiFSFCB57wOkR6kwRPJ8X3C19UqLk9QYo8u+wcU+2fWPVl+pGSAXRz+zmiqpGwJC
+	3zHtdJuzaGRkT3r8tlFQxPRUTqArJ7T9slElgGOc4nMFDxW9/9dYlfe2R5fj4XS2s/osXR20nWUbv
+	Fmy4cztQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfHZo-00000006IIv-2vKF;
-	Sun, 20 Dec 2026 14:07:52 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xfIBp-00000006Mcf-1vk0;
+	Sun, 20 Dec 2026 14:47:09 +0000
+Received: from out30-97.freemail.mail.aliyun.com ([115.124.30.97])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfHZi-00000006ICP-1Ckw
-	for linux-riscv@bombadil.infradead.org;
-	Sun, 20 Dec 2026 14:07:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
-	:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=oFXO117Fk3OWDXTcVaou0HxFvRaG2URf0tPVdXauUMk=; b=T1flfPpayDEAfYnMnIkj+/X7uM
-	EfrEKUBdHii7Ced8kQp8dKjXV74t1AuxPUON4Qg0DPdC/6S/ZqmNNcp5j0NVFO8aZ2qLXXflXAocG
-	x8lRqmmsdJPcrPDxyN94p7oQacu8PSkLuj371xeHd/TOm9ZiaYmX4/4lu5xVF38XHhWJAzSK9pCYo
-	GBbuP1p3Sc1AfrGdkulSjvTICD6Frv92FBtsoJS7sNzjcmbANV2OnwV9jIysebXlRo1qm7Wrf5Tiq
-	HO1fWbhALMI6ukBNKCmC9EODBAcQAsu5WZs/fdZZJT6vCXRV5s9FsdF8FoGXDI3PthZKg8WHudkyl
-	E741231g==;
-Received: from out-1.mta1.migadu.com ([2001:41d0:203:375::1] helo=mta1.migadu.com)
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfHZe-00000009rv5-0vYE
-	for linux-riscv@lists.infradead.org;
-	Sun, 20 Dec 2026 14:07:44 +0000
-X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=NeV12idy0AEfr70Qu7DjWJtKV2ORbvUkGE426/vyds0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797775657; v=1; x=1798380457;
- b=ecUJI94MXoRs3u5YajOMutbhIJ0JnNBiWrs5myPRdUTsLVm1+71BRhBfxlxrQ2HjnJAqTq8F
- eW5IrJBzUxTz1NrlLctm0AvSf1r5Cy8mOHGG4dtAxcxjmqpwxrUT9j9pBVmgYgfes15HUN7Eofy
- 3AZ1VI4qYCheAveFrRPS7mOA=
-X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id b3eb29d3e6022a15;
-	Sun, 20 Dec 2026 14:07:37 +0000
-X-Mizu-Trace-ID: b3eb29d3e6022a15
-X-Migadu-Flow: FLOW_OUT
-From: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>
-To: linux-riscv@lists.infradead.org,
-	kvm@vger.kernel.org,
+	id 1xfIBl-00000006MZr-3EmZ;
+	Sun, 20 Dec 2026 14:47:07 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797778019; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=d4r7rhjzaKxo6y1/DipDJzo9/7y2MjdemRr9GOi6iQg=;
+	b=eSORJcX25w6O9KE4ng7WP3TaSXN1I+1VYyKqYS73e38O4FI2hRlirwt4JPh8x0NU/O0F3ZjCcg4bL7mDUiUX3iuZvoSziLqXZ1TXVKLxZnc9YOWcA5kMeahgjojFHS0GKHXx67oEJRylScTaln7TNWQbMwdJPiHUqVNAYggsWTY=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R511e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi6T_1797778016;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi6T_1797778016 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sun, 20 Dec 2026 22:46:57 +0800
+From: fangyu.yu@linux.alibaba.com
+To: anup@brainfault.org,
+	atish.patra@linux.dev,
+	andrew.jones@linux.dev,
+	pbonzini@redhat.com,
+	seanjc@google.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr
+Cc: corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	fangyu.yu@linux.alibaba.com,
+	guoren@kernel.org,
 	kvm-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Anup Patel <anup@brainfault.org>
-Cc: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Atish Patra <atish.patra@linux.dev>,
-	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-Subject: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
-Date: Sun, 20 Dec 2026 15:07:25 +0100
-Message-ID: <20261220140727.1258131-8-clement.leger@linux.dev>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261220140727.1258131-1-clement.leger@linux.dev>
-References: <20261220140727.1258131-1-clement.leger@linux.dev>
+	kvm@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 1/7] RISC-V: KVM: Track auto-started PMU counters
+Date: Sun, 20 Dec 2026 22:46:28 +0800
+Message-Id: <20261220144634.46306-2-fangyu.yu@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
+References: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_140743_036363_ACDF0401 
-X-CRM114-Status: GOOD (  17.08  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261220_064706_885016_147E6810 
+X-CRM114-Status: UNSURE (   9.38  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,126 +81,72 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-RGVsaXZlciBQTVUgY291bnRlciBvdmVyZmxvd3MgdG8gdGhlIGd1ZXN0IGFzIExPQ0FMX1BNVV9P
-VkVSRkxPVyBTU0UKZXZlbnRzIHdoZW4gdGhlIGd1ZXN0IGhhcyBlbmFibGVkIHRoYXQgZXZlbnQs
-IGluc3RlYWQgb2YgSVJRX1BNVV9PVkYKaW50ZXJydXB0LgoKUmVnaXN0ZXIgdGhlIExPQ0FMX1BN
-VV9PVkVSRkxPVyBldmVudCBmcm9tIHRoZSBTU0UgZ2xvYmFsX2luaXQgaG9vawphbmQgcm91dGUg
-a3ZtX3Jpc2N2X3BtdV9vdmVyZmxvdygpIHRocm91Z2gKa3ZtX3NiaV9zc2VfaW5qZWN0X2V2ZW50
-X2hhcmRpcnEoKS4gRmFsbCBiYWNrIHRvIHRoZSBJUlFfUE1VX09WRgppbnRlcnJ1cHQgd2hlbiB0
-aGUgZXZlbnQgaXMgbm90IGVuYWJsZWQgZm9yIHRoZSB2Q1BVLiBUaGUgaW5qZWN0aW9uCm5lZWRz
-IGEgbmV3IGhhcmRpcnEgY29tcGxpYW50IGZ1bmN0aW9uIHRvIGluamVjdCBzdWNoIGV2ZW50IHdp
-dGhvdXQKdGFraW5nIGFueSBsb2Nrcy4KClNpZ25lZC1vZmYtYnk6IENsw6ltZW50IEzDqWdlciA8
-Y2xlbWVudC5sZWdlckBsaW51eC5kZXY+Ci0tLQogYXJjaC9yaXNjdi9pbmNsdWRlL2FzbS9rdm1f
-dmNwdV9wbXUuaCAgICAgfCAgMiArKwogYXJjaC9yaXNjdi9pbmNsdWRlL2FzbS9rdm1fdmNwdV9z
-Ymlfc3NlLmggfCAgNiArKysrCiBhcmNoL3Jpc2N2L2t2bS92Y3B1X3BtdS5jICAgICAgICAgICAg
-ICAgICB8IDM3ICsrKysrKysrKysrKysrKysrKysrKystCiBhcmNoL3Jpc2N2L2t2bS92Y3B1X3Ni
-aV9zc2UuYyAgICAgICAgICAgICB8IDI0ICsrKysrKysrKysrKysrKwogNCBmaWxlcyBjaGFuZ2Vk
-LCA2OCBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pCgpkaWZmIC0tZ2l0IGEvYXJjaC9yaXNj
-di9pbmNsdWRlL2FzbS9rdm1fdmNwdV9wbXUuaCBiL2FyY2gvcmlzY3YvaW5jbHVkZS9hc20va3Zt
-X3ZjcHVfcG11LmgKaW5kZXggOWE5MzBhZmM4ZjU3Li40NDA5ZDI2MTU5NzEgMTAwNjQ0Ci0tLSBh
-L2FyY2gvcmlzY3YvaW5jbHVkZS9hc20va3ZtX3ZjcHVfcG11LmgKKysrIGIvYXJjaC9yaXNjdi9p
-bmNsdWRlL2FzbS9rdm1fdmNwdV9wbXUuaApAQCAtMTAzLDYgKzEwMyw3IEBAIGludCBrdm1fcmlz
-Y3ZfdmNwdV9wbXVfZXZlbnRfaW5mbyhzdHJ1Y3Qga3ZtX3ZjcHUgKnZjcHUsIHVuc2lnbmVkIGxv
-bmcgc2FkZHJfbG93CiAJCQkJICB1bnNpZ25lZCBsb25nIGZsYWdzLCBzdHJ1Y3Qga3ZtX3ZjcHVf
-c2JpX3JldHVybiAqcmV0ZGF0YSk7CiB2b2lkIGt2bV9yaXNjdl92Y3B1X3BtdV9kZWluaXQoc3Ry
-dWN0IGt2bV92Y3B1ICp2Y3B1KTsKIHZvaWQga3ZtX3Jpc2N2X3ZjcHVfcG11X3Jlc2V0KHN0cnVj
-dCBrdm1fdmNwdSAqdmNwdSk7CitpbnQga3ZtX3Jpc2N2X3BtdV9zc2VfcmVnaXN0ZXJfb3ZlcmZs
-b3dfZXZlbnQodm9pZCk7CiAKICNlbHNlCiBzdHJ1Y3Qga3ZtX3BtdSB7CkBAIC0xMzEsNSArMTMy
-LDYgQEAgc3RhdGljIGlubGluZSBpbnQga3ZtX3Jpc2N2X3ZjcHVfcG11X2luY3JfZncoc3RydWN0
-IGt2bV92Y3B1ICp2Y3B1LCB1bnNpZ25lZCBsb24KIAogc3RhdGljIGlubGluZSB2b2lkIGt2bV9y
-aXNjdl92Y3B1X3BtdV9kZWluaXQoc3RydWN0IGt2bV92Y3B1ICp2Y3B1KSB7fQogc3RhdGljIGlu
-bGluZSB2b2lkIGt2bV9yaXNjdl92Y3B1X3BtdV9yZXNldChzdHJ1Y3Qga3ZtX3ZjcHUgKnZjcHUp
-IHt9CitzdGF0aWMgaW5saW5lIGludCBrdm1fcmlzY3ZfcG11X3NzZV9yZWdpc3Rlcl9vdmVyZmxv
-d19ldmVudCh2b2lkKSB7IHJldHVybiAwOyB9CiAjZW5kaWYgLyogQ09ORklHX1JJU0NWX1BNVV9T
-QkkgKi8KICNlbmRpZiAvKiAhX19LVk1fVkNQVV9SSVNDVl9QTVVfSCAqLwpkaWZmIC0tZ2l0IGEv
-YXJjaC9yaXNjdi9pbmNsdWRlL2FzbS9rdm1fdmNwdV9zYmlfc3NlLmggYi9hcmNoL3Jpc2N2L2lu
-Y2x1ZGUvYXNtL2t2bV92Y3B1X3NiaV9zc2UuaAppbmRleCA5YjExZDUzOGZhOWMuLmY1ZWQzOTlh
-MWJhMSAxMDA2NDQKLS0tIGEvYXJjaC9yaXNjdi9pbmNsdWRlL2FzbS9rdm1fdmNwdV9zYmlfc3Nl
-LmgKKysrIGIvYXJjaC9yaXNjdi9pbmNsdWRlL2FzbS9rdm1fdmNwdV9zYmlfc3NlLmgKQEAgLTQ1
-LDYgKzQ1LDcgQEAgc3RydWN0IGt2bV9zYmlfc3NlX2V2ZW50X29wcyB7CiAjaWYgSVNfRU5BQkxF
-RChDT05GSUdfUklTQ1ZfU0JJX1NTRSkKIAogaW50IGt2bV9zYmlfc3NlX2luamVjdF9ldmVudChz
-dHJ1Y3Qga3ZtX3ZjcHUgKnZjcHUsIHUzMiBldmVudF9pZCk7Citib29sIGt2bV9zYmlfc3NlX2lu
-amVjdF9ldmVudF9oYXJkaXJxKHN0cnVjdCBrdm1fdmNwdSAqdmNwdSwgdTMyIGV2ZW50X2lkKTsK
-IHZvaWQga3ZtX3NiaV9zc2VfcHJvY2Vzc19wZW5kaW5nX2V2ZW50cyhzdHJ1Y3Qga3ZtX3ZjcHUg
-KnZjcHUpOwogaW50IGt2bV9zYmlfc3NlX2FkZF9ldmVudCh1MzIgZXZlbnRfaWQsIHN0cnVjdCBr
-dm1fc2JpX3NzZV9ldmVudF9vcHMgKm9wcywgdm9pZCAqcHJpdik7CiAKQEAgLTU1LDYgKzU2LDEx
-IEBAIHN0YXRpYyBpbmxpbmUgaW50IGt2bV9zYmlfc3NlX2luamVjdF9ldmVudChzdHJ1Y3Qga3Zt
-X3ZjcHUgKnZjcHUsIHUzMiBldmVudF9pZCkKIAlyZXR1cm4gU0JJX0VSUl9OT1RfU1VQUE9SVEVE
-OwogfQogCitzdGF0aWMgaW5saW5lIGJvb2wga3ZtX3NiaV9zc2VfaW5qZWN0X2V2ZW50X2hhcmRp
-cnEoc3RydWN0IGt2bV92Y3B1ICp2Y3B1LCB1MzIgZXZlbnRfaWQpCit7CisJcmV0dXJuIGZhbHNl
-OworfQorCiBzdGF0aWMgaW5saW5lIHZvaWQga3ZtX3NiaV9zc2VfcHJvY2Vzc19wZW5kaW5nX2V2
-ZW50cyhzdHJ1Y3Qga3ZtX3ZjcHUgKnZjcHUpIHt9CiAKIHN0YXRpYyBpbmxpbmUgaW50IGt2bV9z
-Ymlfc3NlX2FkZF9ldmVudCh1MzIgZXZlbnRfaWQsIHN0cnVjdCBrdm1fc2JpX3NzZV9ldmVudF9v
-cHMgKm9wcywgdm9pZCAqcHJpdikKZGlmZiAtLWdpdCBhL2FyY2gvcmlzY3Yva3ZtL3ZjcHVfcG11
-LmMgYi9hcmNoL3Jpc2N2L2t2bS92Y3B1X3BtdS5jCmluZGV4IGVhNzg4NjE5MDkxYS4uNjE1Mzk3
-YzMyODNmIDEwMDY0NAotLS0gYS9hcmNoL3Jpc2N2L2t2bS92Y3B1X3BtdS5jCisrKyBiL2FyY2gv
-cmlzY3Yva3ZtL3ZjcHVfcG11LmMKQEAgLTE5LDYgKzE5LDcgQEAKICNpbmNsdWRlIDxhc20va3Zt
-X2lzYS5oPgogI2luY2x1ZGUgPGFzbS9rdm1fdmNwdV9zYmkuaD4KICNpbmNsdWRlIDxhc20va3Zt
-X3ZjcHVfcG11Lmg+CisjaW5jbHVkZSA8YXNtL2t2bV92Y3B1X3NiaV9zc2UuaD4KICNpbmNsdWRl
-IDxhc20vc2JpLmg+CiAKICNkZWZpbmUga3ZtX3BtdV9udW1fY291bnRlcnMocG11KSAoKHBtdSkt
-Pm51bV9od19jdHJzICsgKHBtdSktPm51bV9md19jdHJzKQpAQCAtMzI5LDcgKzMzMCw4IEBAIHN0
-YXRpYyB2b2lkIGt2bV9yaXNjdl9wbXVfb3ZlcmZsb3coc3RydWN0IHBlcmZfZXZlbnQgKnBlcmZf
-ZXZlbnQsCiAJcGVyZl9ldmVudC0+aHcuc2FtcGxlX3BlcmlvZCA9IHBlcmlvZDsKIAogCXNldF9i
-aXQocG1jLT5pZHgsIGt2cG11LT5wbWNfb3ZlcmZsb3duKTsKLQlrdm1fcmlzY3ZfdmNwdV9zZXRf
-aW50ZXJydXB0KHZjcHUsIElSUV9QTVVfT1ZGKTsKKwlpZiAoIWt2bV9zYmlfc3NlX2luamVjdF9l
-dmVudF9oYXJkaXJxKHZjcHUsIFNCSV9TU0VfRVZFTlRfTE9DQUxfUE1VX09WRVJGTE9XKSkKKwkJ
-a3ZtX3Jpc2N2X3ZjcHVfc2V0X2ludGVycnVwdCh2Y3B1LCBJUlFfUE1VX09WRik7CiAKIAlycG11
-LT5wbXUuc3RhcnQocGVyZl9ldmVudCwgUEVSRl9FRl9SRUxPQUQpOwogfQpAQCAtOTIwLDYgKzky
-MiwzOSBAQCB2b2lkIGt2bV9yaXNjdl92Y3B1X3BtdV9pbml0KHN0cnVjdCBrdm1fdmNwdSAqdmNw
-dSkKIAlrdnBtdS0+aW5pdF9kb25lID0gdHJ1ZTsKIH0KIAorLyoKKyAqIFN1cHBvcnQgY2hlY2sg
-Zm9yIHRoZSBTU0UgTE9DQUxfUE1VX09WRVJGTE9XIGV2ZW50OiB0aGUgZXZlbnQgaXMgb25seQor
-ICogdXNhYmxlIHdoZW4gdGhlIGhvc3QgcHJvdmlkZXMgaGFyZHdhcmUgY291bnRlcnMgd2l0aCBw
-cml2aWxlZ2UgbW9kZQorICogZmlsdGVyaW5nIGZvciB0aGlzIHZjcHUgKGt2bV9yaXNjdl92Y3B1
-X3BtdV9pbml0KCkgc3VjY2VlZGVkKSBhbmQgdGhlCisgKiBQTVUgU0JJIGV4dGVuc2lvbiBpcyBl
-bmFibGVkIGZvciB0aGlzIHZjcHUuIEV2YWx1YXRlZCBvbmNlIHBlciB2Y3B1CisgKiB3aGVuIGl0
-cyBjb25maWd1cmF0aW9uIGlzIGZyb3plbiAoZmlyc3QgcnVuLCBwcm9jZXNzIGNvbnRleHQpOyB0
-aGUKKyAqIHJlc3VsdCBpcyBsYXRjaGVkIGluIHRoZSBTU0UgZXZlbnQgYW5kIHJlYWQgbG9ja2xl
-c3NseSBieSB0aGUgaGFyZGlycQorICogb3ZlcmZsb3cgcGF0aC4KKyAqLworc3RhdGljIGJvb2wg
-a3ZtX3BtdV9zc2Vfb3ZlcmZsb3dfaXNfc3VwcG9ydGVkKHZvaWQgKnByaXYsIHN0cnVjdCBrdm1f
-dmNwdSAqdmNwdSkKK3sKKwlzdHJ1Y3Qga3ZtX3BtdSAqa3ZwbXUgPSB2Y3B1X3RvX3BtdSh2Y3B1
-KTsKKworCWlmICgha3ZwbXUtPmluaXRfZG9uZSkKKwkJcmV0dXJuIGZhbHNlOworCisJaWYgKHZj
-cHUtPmFyY2guc2JpX2NvbnRleHQuZXh0X3N0YXR1c1tLVk1fUklTQ1ZfU0JJX0VYVF9QTVVdICE9
-CisJICAgIEtWTV9SSVNDVl9TQklfRVhUX1NUQVRVU19FTkFCTEVEKQorCQlyZXR1cm4gZmFsc2U7
-CisKKwlyZXR1cm4gdHJ1ZTsKK30KKworc3RhdGljIHN0cnVjdCBrdm1fc2JpX3NzZV9ldmVudF9v
-cHMga3ZtX3BtdV9zc2Vfb3ZlcmZsb3dfb3BzID0geworCS5pc19zdXBwb3J0ZWQgPSBrdm1fcG11
-X3NzZV9vdmVyZmxvd19pc19zdXBwb3J0ZWQsCit9OworCitpbnQga3ZtX3Jpc2N2X3BtdV9zc2Vf
-cmVnaXN0ZXJfb3ZlcmZsb3dfZXZlbnQodm9pZCkKK3sKKwlyZXR1cm4ga3ZtX3NiaV9zc2VfYWRk
-X2V2ZW50KFNCSV9TU0VfRVZFTlRfTE9DQUxfUE1VX09WRVJGTE9XLAorCQkJCSAgICAgJmt2bV9w
-bXVfc3NlX292ZXJmbG93X29wcywgTlVMTCk7Cit9CisKIHZvaWQga3ZtX3Jpc2N2X3ZjcHVfcG11
-X2RlaW5pdChzdHJ1Y3Qga3ZtX3ZjcHUgKnZjcHUpCiB7CiAJc3RydWN0IGt2bV9wbXUgKmt2cG11
-ID0gdmNwdV90b19wbXUodmNwdSk7CmRpZmYgLS1naXQgYS9hcmNoL3Jpc2N2L2t2bS92Y3B1X3Ni
-aV9zc2UuYyBiL2FyY2gvcmlzY3Yva3ZtL3ZjcHVfc2JpX3NzZS5jCmluZGV4IGQ2NTRjMTAzMWQz
-Zi4uMWY4ZDRjZTEzYTFmIDEwMDY0NAotLS0gYS9hcmNoL3Jpc2N2L2t2bS92Y3B1X3NiaV9zc2Uu
-YworKysgYi9hcmNoL3Jpc2N2L2t2bS92Y3B1X3NiaV9zc2UuYwpAQCAtNiw2ICs2LDcgQEAKICNp
-bmNsdWRlIDxhc20vY3NyLmg+CiAjaW5jbHVkZSA8YXNtL3NiaS5oPgogI2luY2x1ZGUgPGFzbS9r
-dm1fbmFjbC5oPgorI2luY2x1ZGUgPGFzbS9rdm1fdmNwdV9wbXUuaD4KICNpbmNsdWRlIDxhc20v
-a3ZtX3ZjcHVfc2JpLmg+CiAjaW5jbHVkZSA8YXNtL2t2bV92Y3B1X3NiaV9zc2UuaD4KIApAQCAt
-NTgzLDYgKzU4NCwyMyBAQCBpbnQga3ZtX3NiaV9zc2VfaW5qZWN0X2V2ZW50KHN0cnVjdCBrdm1f
-dmNwdSAqdmNwdSwgdTMyIGV2ZW50X2lkKQogCXJldHVybiBzYmlfZXJyX21hcF9saW51eF9lcnJu
-byhyZXQpOwogfQogCitib29sIGt2bV9zYmlfc3NlX2luamVjdF9ldmVudF9oYXJkaXJxKHN0cnVj
-dCBrdm1fdmNwdSAqdmNwdSwgdTMyIGV2ZW50X2lkKQoreworCXN0cnVjdCBrdm1fc2JpX3NzZV9l
-dmVudCAqZXZlbnQ7CisKKwlldmVudCA9IGt2bV9zYmlfc3NlX2V2ZW50X2dldCh2Y3B1LCBldmVu
-dF9pZCk7CisJaWYgKElTX0VSUihldmVudCkgfHwgc3NlX2V2ZW50X2lzX2dsb2JhbChldmVudCkp
-CisJCXJldHVybiBmYWxzZTsKKworCWlmIChSRUFEX09OQ0UoZXZlbnQtPnN0YXRlKSA8IFNCSV9T
-U0VfU1RBVEVfRU5BQkxFRCkKKwkJcmV0dXJuIGZhbHNlOworCisJV1JJVEVfT05DRShldmVudC0+
-cGVuZGluZywgMSk7CisJc3NlX2V2ZW50X3JlcXVlc3RfaW5qZWN0KHZjcHUpOworCisJcmV0dXJu
-IHRydWU7Cit9CisKIHN0YXRpYyBpbnQgc2JpX3NzZV9ldmVudF9hY2Nlc3NfYXR0cl9idWYoc3Ry
-dWN0IGt2bV92Y3B1ICp2Y3B1LCBncGFfdCBnYSwKIAkJCQkJIHNpemVfdCBzaXplLCBib29sIHJl
-YWQsIHU4ICphdHRycykKIHsKQEAgLTExMjEsNiArMTEzOSwxMiBAQCBzdGF0aWMgaW50IGt2bV9z
-Ymlfc3NlX2V2ZW50c19pbml0KHZvaWQpCiAJCX0KIAl9CiAKKwlyZXQgPSBrdm1fcmlzY3ZfcG11
-X3NzZV9yZWdpc3Rlcl9vdmVyZmxvd19ldmVudCgpOworCWlmIChyZXQgJiYgcmV0ICE9IC1FRVhJ
-U1QpIHsKKwkJa3ZtX3NiaV9zc2VfZXZlbnRzX2V4aXQoKTsKKwkJcmV0dXJuIHJldDsKKwl9CisK
-IAlyZXR1cm4gMDsKIH0KIAotLSAKMi41NS4wCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX18KbGludXgtcmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2
-QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9s
-aXN0aW5mby9saW51eC1yaXNjdgo=
+From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
+
+SBI_PMU_CFG_FLAG_AUTO_START enables the perf event without setting
+pmc->started. A subsequent COUNTER_STOP can therefore report that
+the counter is already stopped while the event is still running.
+Saving the started mask would also lose the running state.
+
+Mark the counter started when enabling the event. Clear the flag
+when replacing the event or tearing down the PMU so that a new
+binding cannot inherit the previous state.
+
+Fixes: 0cb74b65d2e5 ("RISC-V: KVM: Implement perf support without sampling")
+Signed-off-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
+---
+ arch/riscv/kvm/vcpu_pmu.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/arch/riscv/kvm/vcpu_pmu.c b/arch/riscv/kvm/vcpu_pmu.c
+index ea788619091a..704a67aa5875 100644
+--- a/arch/riscv/kvm/vcpu_pmu.c
++++ b/arch/riscv/kvm/vcpu_pmu.c
+@@ -341,6 +341,7 @@ static long kvm_pmu_create_perf_event(struct kvm_pmc *pmc, struct perf_event_att
+ 	struct perf_event *event;
+ 
+ 	kvm_pmu_release_perf_event(pmc);
++	pmc->started = false;
+ 	attr->config = kvm_pmu_get_perf_event_config(eidx, evtdata);
+ 	if (flags & SBI_PMU_CFG_FLAG_CLEAR_VALUE) {
+ 		//TODO: Do we really want to clear the value in hardware counter
+@@ -360,8 +361,10 @@ static long kvm_pmu_create_perf_event(struct kvm_pmc *pmc, struct perf_event_att
+ 	}
+ 
+ 	pmc->perf_event = event;
+-	if (flags & SBI_PMU_CFG_FLAG_AUTO_START)
+-		perf_event_enable(pmc->perf_event);
++	if (flags & SBI_PMU_CFG_FLAG_AUTO_START) {
++		perf_event_enable(event);
++		pmc->started = true;
++	}
+ 
+ 	return 0;
+ }
+@@ -932,6 +935,7 @@ void kvm_riscv_vcpu_pmu_deinit(struct kvm_vcpu *vcpu)
+ 	for_each_set_bit(i, kvpmu->pmc_in_use, RISCV_KVM_MAX_COUNTERS) {
+ 		pmc = &kvpmu->pmc[i];
+ 		pmc->counter_val = 0;
++		pmc->started = false;
+ 		kvm_pmu_release_perf_event(pmc);
+ 		pmc->event_idx = SBI_PMU_EVENT_IDX_INVALID;
+ 	}
+-- 
+2.50.1
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
