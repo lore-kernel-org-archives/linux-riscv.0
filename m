@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5196606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3829606A6B7
 	for <linux-riscv@archiver.kernel.org>; Sun, 20 Dec 2026 14:47:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pmOclnCF;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=o/uZsFLP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3O3cSsHb;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Al9sJ8x4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,29 +14,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9dOybXKE6RdAVkZ5gFmoGj7Rnxu+HnnDyapJFkKiRhU=; b=pmOclnCFdImPzVSAnPPyS8tUOk
-	a5ZfzXkhUASLjbzbooEoqDkTE/DIZbzBC97+wH/fSEUjyfUQ7AwEK1qWhRpPKC4EsCXSKcBrbyWjP
-	LsQCu7wA2NXY1OOlJP5TAVqsQ0WE2x86gUTSCGGiXsxJSnTPGivhY1TKOp6VEcRHX7BOolSEDv92T
-	JtjC0zFpRRF1gpmK/zRT3/GhOTn0BysFFpLZ7G3UWdRraph3ckwGhMGJYGHIhTWCRFmSoXaKgN2dg
-	E8qklJYeYmv4BoaUPECYas9FZYGAFB7gq4Qjj5WxyIbwt5l/h2IK6mLS/iWOKP02PTWc95CWwpmso
-	MfjFpUfA==;
+	bh=mpnBYlndJHRvc38iyCWwd8HmmHgg2vwwFgVJPK0MKJM=; b=3O3cSsHb1V7Tc+CoJMF2Nha47z
+	KCQqdOsFKeADfrrd7YABoEcnxHWTfuT8ucjzz5wPariyW5yKiS4gI2u9QAC2DXWb2BYyVbm5Ddd4d
+	dVgdrZlRNgD/o3gY4DYuGhp3nKQEn+bf8zclitdjkVAbylc1vhcO+YUxeXtTRVVRGW5AT+4hMPQF0
+	ftulURSGkx8aDMLX0+HYs4/ZZxnGyM2H8zlrlSghcWoYJTMDlsK4l0f3ev+PKFTmBBGGFh0dRx3dW
+	bBBJsPyqVeHPUH725HEXTQi6rxL3ehPjV37QNZpjG8cvYAQFR/wBj4ximVRzDteQ2Tz7A1cQCqmPq
+	Qep9O40w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIBu-00000006MhT-27GH;
-	Sun, 20 Dec 2026 14:47:14 +0000
-Received: from out30-113.freemail.mail.aliyun.com ([115.124.30.113])
+	id 1xfIBv-00000006Mij-0gaZ;
+	Sun, 20 Dec 2026 14:47:15 +0000
+Received: from out30-118.freemail.mail.aliyun.com ([115.124.30.118])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIBn-00000006MZt-01lh;
-	Sun, 20 Dec 2026 14:47:09 +0000
+	id 1xfIBp-00000006MbS-3BOr;
+	Sun, 20 Dec 2026 14:47:11 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797778020; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=ytvZ4FQ7lIZT4vuj7K2W2P5INxcIxwao/2qMpwSNKyM=;
-	b=o/uZsFLP9rCC6xbU31EUxByFBoOfDSC4It2aB/zALSspRBl79iYUTfib67S+k7XhstYW26d2fErOsemo3khJJ6McmkfIwnGqkzTKfPMt/ErVG52vussCJsYFP59rEUJpBctGo9MucgDrlvMt/8vfsRxL5GUFAudgOt8ux7dIDxU=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi6r_1797778017;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi6r_1797778017 cluster:ay36)
+	t=1797778027; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=PlRRr2vzGMkc4O/ieXfmmNxG68OeE0Rl/kP3vVYfdLQ=;
+	b=Al9sJ8x47FueFtkUqciKuNjkcRcTCpg4BKKpGY8BXmiUSx4o4foiX82Bkf2ZkC/ZxH0ec6oQv32eFMoCdiG9hARy4xX62qXglp2WOEnovZmj7tFq5ugfvb15KNpkOQLc6ueAteUFggR6GkXfj6HdCagRTN3fKDBWUsZRFZiyj78=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R571e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi8W_1797778023;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi8W_1797778023 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 22:46:58 +0800
+          Sun, 20 Dec 2026 22:47:05 +0800
 From: fangyu.yu@linux.alibaba.com
 To: anup@brainfault.org,
 	atish.patra@linux.dev,
@@ -59,17 +59,17 @@ Cc: corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-api@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/7] RISC-V: KVM: Separate PMU event allocation from installation
-Date: Sun, 20 Dec 2026 22:46:29 +0800
-Message-Id: <20261220144634.46306-3-fangyu.yu@linux.alibaba.com>
+Subject: [RFC PATCH 6/7] KVM: riscv: selftests: Add SBI PMU state to get-reg-list test
+Date: Sun, 20 Dec 2026 22:46:33 +0800
+Message-Id: <20261220144634.46306-7-fangyu.yu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
 References: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_064707_245666_DAB06986 
-X-CRM114-Status: GOOD (  14.33  )
+X-CRM114-CacheID: sfid-20261220_064710_359241_AC7FAE85 
+X-CRM114-Status: GOOD (  10.52  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,164 +93,79 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-The SBI configuration path releases the old perf event before
-creating its replacement. Reusing that path during vCPU restore
-would leave the PMU partially updated if an allocation failed.
-
-Factor out allocation of a disabled perf event so KVM can create all
-replacement events before changing any binding. Compute the sample
-period from the supplied counter value and retain the SBI event data
-and privilege filters needed to recreate each binding.
+The number of PMU hardware slots depends on the virtual PMU layout.
+Read the global state after enabling the extension and build the
+expected counter register list from the reported number of slots.
+Exclude the time CSR and print symbolic names for the PMU registers.
 
 Signed-off-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 ---
- arch/riscv/include/asm/kvm_vcpu_pmu.h |  2 +
- arch/riscv/kvm/vcpu_pmu.c             | 70 +++++++++++++--------------
- 2 files changed, 37 insertions(+), 35 deletions(-)
+ .../selftests/kvm/riscv/get-reg-list.c        | 31 ++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
 
-diff --git a/arch/riscv/include/asm/kvm_vcpu_pmu.h b/arch/riscv/include/asm/kvm_vcpu_pmu.h
-index 9a930afc8f57..cba02ced2e9f 100644
---- a/arch/riscv/include/asm/kvm_vcpu_pmu.h
-+++ b/arch/riscv/include/asm/kvm_vcpu_pmu.h
-@@ -37,6 +37,8 @@ struct kvm_pmc {
- 	bool started;
- 	/* Monitoring event ID */
- 	unsigned long event_idx;
-+	u64 event_data;
-+	unsigned long filters;
- 	struct kvm_vcpu *vcpu;
+diff --git a/tools/testing/selftests/kvm/riscv/get-reg-list.c b/tools/testing/selftests/kvm/riscv/get-reg-list.c
+index 71e5969142b3..8ff5e284134f 100644
+--- a/tools/testing/selftests/kvm/riscv/get-reg-list.c
++++ b/tools/testing/selftests/kvm/riscv/get-reg-list.c
+@@ -281,6 +281,19 @@ void finalize_vcpu(struct kvm_vcpu *vcpu, struct vcpu_reg_list *c)
+ 
+ 		/* Try to enable the desired extension */
+ 		__vcpu_set_reg(vcpu, feature, 1);
++		if (s->feature_type == VCPU_FEATURE_SBI_EXT &&
++		    s->feature == KVM_RISCV_SBI_EXT_PMU) {
++			struct kvm_riscv_sbi_pmu_state pmu;
++
++			rc = __vcpu_get_reg(vcpu, KVM_REG_RISCV_SBI_PMU_GLOBAL, &pmu);
++			__TEST_REQUIRE(!rc, "No SBI PMU migration state");
++			TEST_ASSERT(pmu.num_hw_ctrs <= KVM_RISCV_PMU_MAX_HW_CTRS,
++				    "Invalid PMU counter count");
++			s->regs_n = 2;
++			for (int j = 0; j < pmu.num_hw_ctrs; j++)
++				if (j != 1)
++					s->regs[s->regs_n++] = KVM_REG_RISCV_SBI_PMU_COUNTER(j);
++		}
+ 
+ skip:
+ 		/* Double check whether the desired extension was enabled */
+@@ -812,6 +825,16 @@ void print_reg(const char *prefix, __u64 id)
+ 	TEST_ASSERT((id & KVM_REG_ARCH_MASK) == KVM_REG_RISCV,
+ 		    "%s: KVM_REG_RISCV missing in reg id: 0x%llx", prefix, id);
+ 
++	if (id == KVM_REG_RISCV_SBI_PMU_GLOBAL) {
++		printf("\tKVM_REG_RISCV_SBI_PMU_GLOBAL,\n");
++		return;
++	}
++
++	if ((id & ~0xffffULL) == KVM_REG_RISCV_SBI_PMU_COUNTER(0)) {
++		printf("\tKVM_REG_RISCV_SBI_PMU_COUNTER(%llu),\n", id & 0xffffULL);
++		return;
++	}
++
+ 	switch (id & KVM_REG_SIZE_MASK) {
+ 	case KVM_REG_SIZE_U32:
+ 		reg_size = "KVM_REG_SIZE_U32";
+@@ -961,6 +984,12 @@ static __u64 sbi_base_regs[] = {
+ 	KVM_REG_RISCV | KVM_REG_SIZE_ULONG | KVM_REG_RISCV_SBI_EXT | KVM_REG_RISCV_SBI_SINGLE | KVM_RISCV_SBI_EXT_VENDOR,
  };
  
-diff --git a/arch/riscv/kvm/vcpu_pmu.c b/arch/riscv/kvm/vcpu_pmu.c
-index 704a67aa5875..174fd062c06b 100644
---- a/arch/riscv/kvm/vcpu_pmu.c
-+++ b/arch/riscv/kvm/vcpu_pmu.c
-@@ -38,15 +38,15 @@ static enum perf_hw_id hw_event_perf_map[SBI_PMU_HW_GENERAL_MAX] = {
- 	[SBI_PMU_HW_REF_CPU_CYCLES] = PERF_COUNT_HW_REF_CPU_CYCLES,
- };
- 
--static u64 kvm_pmu_get_sample_period(struct kvm_pmc *pmc)
-+static u64 kvm_pmu_get_sample_period(struct kvm_pmc *pmc, u64 value)
- {
- 	u64 counter_val_mask = GENMASK(pmc->cinfo.width, 0);
- 	u64 sample_period;
- 
--	if (!pmc->counter_val)
-+	if (!value)
- 		sample_period = counter_val_mask;
- 	else
--		sample_period = (-pmc->counter_val) & counter_val_mask;
-+		sample_period = (-value) & counter_val_mask;
- 
- 	return sample_period;
- }
-@@ -334,33 +334,48 @@ static void kvm_riscv_pmu_overflow(struct perf_event *perf_event,
- 	rpmu->pmu.start(perf_event, PERF_EF_RELOAD);
- }
- 
--static long kvm_pmu_create_perf_event(struct kvm_pmc *pmc, struct perf_event_attr *attr,
--				      unsigned long flags, unsigned long eidx,
--				      unsigned long evtdata)
-+#define PMU_FILTER_FLAGS (SBI_PMU_CFG_FLAG_SET_UINH | SBI_PMU_CFG_FLAG_SET_SINH)
++static __u64 sbi_pmu_regs[1 + KVM_RISCV_PMU_MAX_HW_CTRS] = {
++	KVM_REG_RISCV | KVM_REG_SIZE_ULONG | KVM_REG_RISCV_SBI_EXT |
++		KVM_REG_RISCV_SBI_SINGLE | KVM_RISCV_SBI_EXT_PMU,
++	KVM_REG_RISCV_SBI_PMU_GLOBAL,
++};
 +
-+static struct perf_event *kvm_pmu_alloc_event(struct kvm_pmc *pmc, unsigned long flags,
-+					      unsigned long eidx, u64 evtdata, u64 value)
-+{
-+	struct perf_event_attr attr = {
-+		.type = kvm_pmu_get_perf_event_type(eidx),
-+		.size = sizeof(attr),
-+		.config = kvm_pmu_get_perf_event_config(eidx, evtdata),
-+		.config1 = RISCV_PMU_CONFIG1_GUEST_EVENTS,
-+		.pinned = true,
-+		.disabled = true,
-+		.exclude_host = true,
-+		.exclude_hv = true,
-+		.exclude_user = !!(flags & SBI_PMU_CFG_FLAG_SET_UINH),
-+		.exclude_kernel = !!(flags & SBI_PMU_CFG_FLAG_SET_SINH),
-+		.sample_period = kvm_pmu_get_sample_period(pmc, value),
-+	};
-+
-+	return perf_event_create_kernel_counter(&attr, -1, current,
-+						kvm_riscv_pmu_overflow, pmc);
-+}
-+
-+static long kvm_pmu_create_perf_event(struct kvm_pmc *pmc, unsigned long flags,
-+				      unsigned long eidx, unsigned long evtdata)
- {
- 	struct perf_event *event;
+ static __u64 sbi_sta_regs[] = {
+ 	KVM_REG_RISCV | KVM_REG_SIZE_ULONG | KVM_REG_RISCV_SBI_EXT | KVM_REG_RISCV_SBI_SINGLE | KVM_RISCV_SBI_EXT_STA,
+ 	KVM_REG_RISCV | KVM_REG_SIZE_ULONG | KVM_REG_RISCV_SBI_STATE | KVM_REG_RISCV_SBI_STA | KVM_REG_RISCV_SBI_STA_REG(shmem_lo),
+@@ -1225,7 +1254,7 @@ static struct vcpu_reg_list config_sbi_##ext = {		\
  
- 	kvm_pmu_release_perf_event(pmc);
- 	pmc->started = false;
--	attr->config = kvm_pmu_get_perf_event_config(eidx, evtdata);
--	if (flags & SBI_PMU_CFG_FLAG_CLEAR_VALUE) {
--		//TODO: Do we really want to clear the value in hardware counter
-+	if (flags & SBI_PMU_CFG_FLAG_CLEAR_VALUE)
- 		pmc->counter_val = 0;
--	}
- 
--	/*
--	 * Set the default sample_period for now. The guest specified value
--	 * will be updated in the start call.
--	 */
--	attr->sample_period = kvm_pmu_get_sample_period(pmc);
--
--	event = perf_event_create_kernel_counter(attr, -1, current, kvm_riscv_pmu_overflow, pmc);
-+	event = kvm_pmu_alloc_event(pmc, flags, eidx, evtdata, pmc->counter_val);
- 	if (IS_ERR(event)) {
- 		pr_debug("kvm pmu event creation failed for eidx %lx: %ld\n", eidx, PTR_ERR(event));
- 		return PTR_ERR(event);
- 	}
- 
- 	pmc->perf_event = event;
-+	pmc->event_data = evtdata;
-+	pmc->filters = flags & PMU_FILTER_FLAGS;
- 	if (flags & SBI_PMU_CFG_FLAG_AUTO_START) {
- 		perf_event_enable(event);
- 		pmc->started = true;
-@@ -637,7 +652,8 @@ int kvm_riscv_vcpu_pmu_ctr_start(struct kvm_vcpu *vcpu, unsigned long ctr_base,
- 				sbiret = SBI_ERR_ALREADY_STARTED;
- 				continue;
- 			}
--			perf_event_period(pmc->perf_event, kvm_pmu_get_sample_period(pmc));
-+			perf_event_period(pmc->perf_event,
-+					  kvm_pmu_get_sample_period(pmc, pmc->counter_val));
- 			perf_event_enable(pmc->perf_event);
- 			pmc->started = true;
- 		} else {
-@@ -758,24 +774,8 @@ int kvm_riscv_vcpu_pmu_ctr_cfg_match(struct kvm_vcpu *vcpu, unsigned long ctr_ba
- 	long ret;
- 	bool is_fevent;
- 	unsigned long event_code;
--	u32 etype = kvm_pmu_get_perf_event_type(eidx);
- 	struct kvm_pmu *kvpmu = vcpu_to_pmu(vcpu);
- 	struct kvm_pmc *pmc = NULL;
--	struct perf_event_attr attr = {
--		.type = etype,
--		.size = sizeof(struct perf_event_attr),
--		.pinned = true,
--		.disabled = true,
--		/*
--		 * It should never reach here if the platform doesn't support the sscofpmf
--		 * extension as mode filtering won't work without it.
--		 */
--		.exclude_host = true,
--		.exclude_hv = true,
--		.exclude_user = !!(flags & SBI_PMU_CFG_FLAG_SET_UINH),
--		.exclude_kernel = !!(flags & SBI_PMU_CFG_FLAG_SET_SINH),
--		.config1 = RISCV_PMU_CONFIG1_GUEST_EVENTS,
--	};
- 
- 	if (kvm_pmu_validate_counter_mask(kvpmu, ctr_base, ctr_mask) < 0) {
- 		sbiret = SBI_ERR_INVALID_PARAM;
-@@ -815,7 +815,7 @@ int kvm_riscv_vcpu_pmu_ctr_cfg_match(struct kvm_vcpu *vcpu, unsigned long ctr_ba
- 		if (flags & SBI_PMU_CFG_FLAG_AUTO_START)
- 			kvpmu->fw_event[event_code].started = true;
- 	} else {
--		ret = kvm_pmu_create_perf_event(pmc, &attr, flags, eidx, evtdata);
-+		ret = kvm_pmu_create_perf_event(pmc, flags, eidx, evtdata);
- 		if (ret) {
- 			sbiret = SBI_ERR_NOT_SUPPORTED;
- 			goto out;
+ KVM_SBI_EXT_SUBLIST_CONFIG(base, V01);
+ KVM_SBI_EXT_SUBLIST_CONFIG(sta, STA);
+-KVM_SBI_EXT_SIMPLE_CONFIG(pmu, PMU);
++KVM_SBI_EXT_SUBLIST_CONFIG(pmu, PMU);
+ KVM_SBI_EXT_SIMPLE_CONFIG(dbcn, DBCN);
+ KVM_SBI_EXT_SIMPLE_CONFIG(susp, SUSP);
+ KVM_SBI_EXT_SIMPLE_CONFIG(mpxy, MPXY);
 -- 
 2.50.1
 
