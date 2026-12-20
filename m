@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BDF1606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9270A606A6A2
 	for <linux-riscv@archiver.kernel.org>; Sun, 20 Dec 2026 14:47:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yysKqcsd;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rhIcJvLu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HjwTT7nA;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=QgW4+5NQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,29 +14,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zPkj0ugsIrlEApYxhtzRZYKGKli0v8KPnv8wZnyn40s=; b=yysKqcsd9SOma2qWi2DHwoTvm+
-	nsspkbfLcq1pqIVFdAAFyg23OtuJr/arDQNMKb1bTlcFzOthlZ34kXbfNR9kworf1pcYgeNB9fzJW
-	V14T54YGaCaMYDuvYpLCerX/hcIwRZmcbIKF9PtCrtmeZ9cZowrdjVfBcuX/0OK+FzVi5CCsWgWAB
-	BxWMBHXaLIKg9bVlUIL9sQaduEX8sN1YIy7O8cJcgl+yH9EppSSnRyucjHSXeVgboPVHGi2vuWryw
-	4rkHvjsXANTYLSnLqQ+xHyvVXfzD9MGgBKZVrtHXfyAoQJEq0eO15trMOHNL7eSKf3LlvtliGjafi
-	stc/rTWw==;
+	bh=u10BwknWyFPLWWhj+n+0Sbl274mtLGfU9ulSnvCEsS8=; b=HjwTT7nAl7fuiJIWDUSbr2Oxzg
+	BboKkdpaJbHYEYvtk6jWO6fbx/nZMs5ImjdAEJSVsaUfFhw9GNPAXuVqTildurO9s9BNuaXr9gUY0
+	M2JAVSnKBTUgvmMNtBeYn2Kon/QRe6GHgQh1IYoTai34jEiCuvt07ojBZxMxyjmdOTX3CneY9OfRu
+	0pv7gewduPShoCpYLlm8oaNUqWoAPnsd4U4EOm3jDj1l4H3RCdB9/3pbR7nYI33/0FLyJN+uh1aRi
+	eC4QSUrR5zlij719UNXEVPW/I7YpWGrHPE/Z5FYwYXGMbQtkB9UmmtLw2f4h4oZyfPEiuic7En8Wk
+	odMu6/4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIBs-00000006Mf1-0Tft;
-	Sun, 20 Dec 2026 14:47:12 +0000
-Received: from out30-101.freemail.mail.aliyun.com ([115.124.30.101])
+	id 1xfIBu-00000006Mhn-2nfT;
+	Sun, 20 Dec 2026 14:47:14 +0000
+Received: from out30-112.freemail.mail.aliyun.com ([115.124.30.112])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIBm-00000006MaE-3GCC;
+	id 1xfIBn-00000006MZx-1l7z;
 	Sun, 20 Dec 2026 14:47:09 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797778024; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=peALDDhIQ+YvZ2pcT1p14Sir/CvNJ4W60w6YFn0tZ4g=;
-	b=rhIcJvLuWIh9WGanZM1H4fTMrY/t0C3icNkzOwxQ4JSEVihkitewk9G6XshVYHRXQ5BTuPJvM3f5A4EMXcpHldk+pcPuelFMhsTM0VSbnWDi/3gI6q8AmeSPyKDmBciZMz915RhcAKmf84+PT2IqV3kIGV++ab+17kQcio6OXZU=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R971e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi7z_1797778022;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi7z_1797778022 cluster:ay36)
+	t=1797778022; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=8GW1jBfNuzaeDfYeiRLveSJqeA1Tn3fkcb4GLihF1qM=;
+	b=QgW4+5NQDfrK309AMRnbBHqIaNP12sUNlgg4+aK7OJo+fBFXo4lrGPf/rbR8pJMRkoxMExeXkFygyxIuW6X9WWLSJhtl1eHTgyGfzulj720kBP1GLSe+DeeYjAmxS1v9w/mtmpyhPOCJLuILdUtFRetaVlnUBa8V6ytkANWtMB0=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi7F_1797778019;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi7F_1797778019 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 22:47:03 +0800
+          Sun, 20 Dec 2026 22:47:00 +0800
 From: fangyu.yu@linux.alibaba.com
 To: anup@brainfault.org,
 	atish.patra@linux.dev,
@@ -59,17 +59,17 @@ Cc: corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-api@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 5/7] RISC-V: KVM: Support migration of raw SBI PMU events
-Date: Sun, 20 Dec 2026 22:46:32 +0800
-Message-Id: <20261220144634.46306-6-fangyu.yu@linux.alibaba.com>
+Subject: [RFC PATCH 3/7] RISC-V: KVM: Support larger SBI state registers in ONE_REG
+Date: Sun, 20 Dec 2026 22:46:30 +0800
+Message-Id: <20261220144634.46306-4-fangyu.yu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
 References: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_064707_020668_062B6549 
-X-CRM114-Status: GOOD (  10.55  )
+X-CRM114-CacheID: sfid-20261220_064707_921561_8703DF41 
+X-CRM114-Status: GOOD (  10.89  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,100 +93,168 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-A guest can stop a raw counter and restart it after migration without
-configuring the event again. Rejecting all raw bindings prevents this
-even when the two hosts have compatible PMUs.
+The SBI ONE_REG helpers use temporary scalars of up to eight bytes,
+although the extension callbacks already accept a buffer and its
+length. SBI PMU migration needs 32 bytes per counter and 64 bytes
+for the global state of each vCPU.
 
-Use the existing counter record for both SBI raw event types. Export
-the selector passed to perf and reject nonzero event codes, reserved
-selector bits and fixed counter slots on import. Leave the decision
-about raw event compatibility to userspace, since identical counter
-layouts can have different event semantics.
+Let extensions opt in to larger registers with max_state_reg_size.
+Keep the eight-byte default and check both the extension limit and
+the 64-byte buffer size before accessing user memory. Each extension
+still checks the exact size of its registers.
 
 Signed-off-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 ---
- Documentation/virt/kvm/api.rst | 17 ++++++++++++++---
- arch/riscv/kvm/vcpu_pmu.c      | 18 +++++++++++++++++-
- 2 files changed, 31 insertions(+), 4 deletions(-)
+ arch/riscv/include/asm/kvm_vcpu_sbi.h |  2 +
+ arch/riscv/kvm/vcpu_sbi.c             | 73 ++++++++-------------------
+ 2 files changed, 24 insertions(+), 51 deletions(-)
 
-diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
-index 844757d761fb..e0efbb1a8e21 100644
---- a/Documentation/virt/kvm/api.rst
-+++ b/Documentation/virt/kvm/api.rst
-@@ -2964,9 +2964,20 @@ To save PMU state, keep the source vCPU stopped while reading GLOBAL and
- each COUNTER selected by ``counter_mask``. Save and restore the pending PMU
- interrupt through the ``sip`` CSR independently of ``counter_overflow``.
+diff --git a/arch/riscv/include/asm/kvm_vcpu_sbi.h b/arch/riscv/include/asm/kvm_vcpu_sbi.h
+index f01a2860c751..bbbf420b3025 100644
+--- a/arch/riscv/include/asm/kvm_vcpu_sbi.h
++++ b/arch/riscv/include/asm/kvm_vcpu_sbi.h
+@@ -64,6 +64,8 @@ struct kvm_vcpu_sbi_extension {
+ 	void (*validate)(struct kvm_vcpu *vcpu);
  
--Only standard hardware and cache events can be migrated. Reading GLOBAL
--fails with EOPNOTSUPP if a raw or firmware event remains bound, even
--when the counter is stopped. The guest must release the binding first.
-+Standard hardware, cache and raw events can be migrated. Reading GLOBAL
-+fails with EOPNOTSUPP if a firmware event remains bound, even when the
-+counter is stopped. The guest must release the binding first.
-+
-+Raw events require a programmable counter and a zero event code.
-+KVM_GET_ONE_REG returns the effective selector in bits 47:0 of
-+``event_data`` for SBI event type 2 and bits 55:0 for type 3.
-+KVM_SET_ONE_REG rejects selectors with bits set outside these ranges.
-+
-+Raw selectors are implementation-defined. For each raw binding, including
-+stopped counters, userspace must ensure that all harts on which the vCPU
-+may run interpret the selector and filters consistently and support the
-+required counting and overflow behaviour. Matching counter layouts alone
-+cannot guarantee compatibility.
- 
- Restore PMU state before the destination vCPU first runs. Subsequent
- KVM_SET_ONE_REG writes to these registers fail with EBUSY. If the guest
-diff --git a/arch/riscv/kvm/vcpu_pmu.c b/arch/riscv/kvm/vcpu_pmu.c
-index 7091493f8ba7..f0fe2c7cb85f 100644
---- a/arch/riscv/kvm/vcpu_pmu.c
-+++ b/arch/riscv/kvm/vcpu_pmu.c
-@@ -385,6 +385,18 @@ static long kvm_pmu_create_perf_event(struct kvm_pmc *pmc, unsigned long flags,
- 	return 0;
+ 	unsigned long state_reg_subtype;
++	/* Maximum state register size in bytes. Zero retains the u64 limit. */
++	unsigned long max_state_reg_size;
+ 	unsigned long (*get_state_reg_count)(struct kvm_vcpu *vcpu);
+ 	int (*get_state_reg_id)(struct kvm_vcpu *vcpu, int index, u64 *reg_id);
+ 	int (*get_state_reg)(struct kvm_vcpu *vcpu, unsigned long reg_num,
+diff --git a/arch/riscv/kvm/vcpu_sbi.c b/arch/riscv/kvm/vcpu_sbi.c
+index 1c4f874368fb..bd2e3d6a6d08 100644
+--- a/arch/riscv/kvm/vcpu_sbi.c
++++ b/arch/riscv/kvm/vcpu_sbi.c
+@@ -450,8 +450,9 @@ int kvm_riscv_vcpu_reg_indices_sbi(struct kvm_vcpu *vcpu, u64 __user *uindices)
+ 	return count;
  }
  
-+/* Export only the selector bits passed to perf for raw events. */
-+static u64 pmu_event_data(u64 event, u64 data)
-+{
-+	switch (get_event_type(event)) {
-+	case SBI_PMU_EVENT_TYPE_RAW:
-+	case SBI_PMU_EVENT_TYPE_RAW_V2:
-+		return kvm_pmu_get_perf_event_config(event, data);
-+	default:
-+		return data;
-+	}
-+}
-+
- static bool pmu_migratable_event(unsigned int idx, u64 event)
+-static const struct kvm_vcpu_sbi_extension *kvm_vcpu_sbi_find_ext_withstate(struct kvm_vcpu *vcpu,
+-									    unsigned long subtype)
++static const struct kvm_vcpu_sbi_extension *
++kvm_vcpu_sbi_find_ext_withstate(struct kvm_vcpu *vcpu, unsigned long subtype,
++				unsigned long size)
  {
- 	int fixed;
-@@ -402,6 +414,9 @@ static bool pmu_migratable_event(unsigned int idx, u64 event)
- 		    kvm_pmu_get_perf_event_config(event, 0) == U64_MAX)
- 			return false;
- 		break;
-+	case SBI_PMU_EVENT_TYPE_RAW:
-+	case SBI_PMU_EVENT_TYPE_RAW_V2:
-+		return idx >= 3 && !get_event_code(event);
- 	default:
- 		return false;
- 	}
-@@ -440,7 +455,7 @@ static int pmu_get_event(struct kvm_pmu *pmu, unsigned long idx,
- 		return -EOPNOTSUPP;
+ 	struct kvm_vcpu_sbi_context *scontext = &vcpu->arch.sbi_context;
+ 	const struct kvm_riscv_sbi_extension_entry *entry;
+@@ -464,6 +465,7 @@ static const struct kvm_vcpu_sbi_extension *kvm_vcpu_sbi_find_ext_withstate(stru
  
- 	event->event_idx = pmc->event_idx;
--	event->event_data = pmc->event_data;
-+	event->event_data = pmu_event_data(pmc->event_idx, pmc->event_data);
- 	event->flags = pmc->filters;
- 	event->value += perf_event_read_value(pmc->perf_event, &enabled, &running);
- 	return 0;
-@@ -505,6 +520,7 @@ static int pmu_stage_event(struct kvm_pmu *pmu, unsigned long idx,
- 		if (event->event_data || event->flags)
- 			return -EINVAL;
- 	} else if (!pmu_migratable_event(idx, event->event_idx) ||
-+		   pmu_event_data(event->event_idx, event->event_data) != event->event_data ||
- 		   (event->flags & ~PMU_FILTER_FLAGS)) {
- 		return -EINVAL;
+ 		if (ext->get_state_reg_count &&
+ 		    ext->state_reg_subtype == subtype &&
++		    size <= (ext->max_state_reg_size ?: sizeof(u64)) &&
+ 		    scontext->ext_status[entry->ext_idx] == KVM_RISCV_SBI_EXT_STATUS_ENABLED)
+ 			return ext;
  	}
+@@ -471,6 +473,9 @@ static const struct kvm_vcpu_sbi_extension *kvm_vcpu_sbi_find_ext_withstate(stru
+ 	return NULL;
+ }
+ 
++/* SBI state callbacks can access scalars or larger, naturally aligned records. */
++#define SBI_STATE_REG_MAX_SIZE	KVM_REG_SIZE(KVM_REG_SIZE_U512)
++
+ int kvm_riscv_vcpu_set_reg_sbi(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg)
+ {
+ 	unsigned long __user *uaddr =
+@@ -480,40 +485,23 @@ int kvm_riscv_vcpu_set_reg_sbi(struct kvm_vcpu *vcpu, const struct kvm_one_reg *
+ 					    KVM_REG_RISCV_SBI_STATE);
+ 	const struct kvm_vcpu_sbi_extension *ext;
+ 	unsigned long reg_subtype;
+-	void *reg_val;
+-	u64 data64;
+-	u32 data32;
+-	u16 data16;
+-	u8 data8;
+-
+-	switch (KVM_REG_SIZE(reg->id)) {
+-	case 1:
+-		reg_val = &data8;
+-		break;
+-	case 2:
+-		reg_val = &data16;
+-		break;
+-	case 4:
+-		reg_val = &data32;
+-		break;
+-	case 8:
+-		reg_val = &data64;
+-		break;
+-	default:
+-		return -EINVAL;
+-	}
++	unsigned long size = KVM_REG_SIZE(reg->id);
++	u64 reg_val[SBI_STATE_REG_MAX_SIZE / sizeof(u64)];
+ 
+-	if (copy_from_user(reg_val, uaddr, KVM_REG_SIZE(reg->id)))
+-		return -EFAULT;
++	if (size > sizeof(reg_val))
++		return -EINVAL;
+ 
+ 	reg_subtype = reg_num & KVM_REG_RISCV_SUBTYPE_MASK;
+ 	reg_num &= ~KVM_REG_RISCV_SUBTYPE_MASK;
+ 
+-	ext = kvm_vcpu_sbi_find_ext_withstate(vcpu, reg_subtype);
++	ext = kvm_vcpu_sbi_find_ext_withstate(vcpu, reg_subtype, size);
+ 	if (!ext || !ext->set_state_reg)
+ 		return -EINVAL;
+ 
+-	return ext->set_state_reg(vcpu, reg_num, KVM_REG_SIZE(reg->id), reg_val);
++	if (copy_from_user(reg_val, uaddr, size))
++		return -EFAULT;
++
++	return ext->set_state_reg(vcpu, reg_num, size, reg_val);
+ }
+ 
+ int kvm_riscv_vcpu_get_reg_sbi(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg)
+@@ -525,42 +513,25 @@ int kvm_riscv_vcpu_get_reg_sbi(struct kvm_vcpu *vcpu, const struct kvm_one_reg *
+ 					    KVM_REG_RISCV_SBI_STATE);
+ 	const struct kvm_vcpu_sbi_extension *ext;
+ 	unsigned long reg_subtype;
+-	void *reg_val;
+-	u64 data64;
+-	u32 data32;
+-	u16 data16;
+-	u8 data8;
++	unsigned long size = KVM_REG_SIZE(reg->id);
++	u64 reg_val[SBI_STATE_REG_MAX_SIZE / sizeof(u64)] = {};
+ 	int ret;
+ 
+-	switch (KVM_REG_SIZE(reg->id)) {
+-	case 1:
+-		reg_val = &data8;
+-		break;
+-	case 2:
+-		reg_val = &data16;
+-		break;
+-	case 4:
+-		reg_val = &data32;
+-		break;
+-	case 8:
+-		reg_val = &data64;
+-		break;
+-	default:
++	if (size > sizeof(reg_val))
+ 		return -EINVAL;
+-	}
+ 
+ 	reg_subtype = reg_num & KVM_REG_RISCV_SUBTYPE_MASK;
+ 	reg_num &= ~KVM_REG_RISCV_SUBTYPE_MASK;
+ 
+-	ext = kvm_vcpu_sbi_find_ext_withstate(vcpu, reg_subtype);
++	ext = kvm_vcpu_sbi_find_ext_withstate(vcpu, reg_subtype, size);
+ 	if (!ext || !ext->get_state_reg)
+ 		return -EINVAL;
+ 
+-	ret = ext->get_state_reg(vcpu, reg_num, KVM_REG_SIZE(reg->id), reg_val);
++	ret = ext->get_state_reg(vcpu, reg_num, size, reg_val);
+ 	if (ret)
+ 		return ret;
+ 
+-	if (copy_to_user(uaddr, reg_val, KVM_REG_SIZE(reg->id)))
++	if (copy_to_user(uaddr, reg_val, size))
+ 		return -EFAULT;
+ 
+ 	return 0;
 -- 
 2.50.1
 
