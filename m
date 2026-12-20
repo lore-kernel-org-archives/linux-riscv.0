@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C607B606A6B5
-	for <linux-riscv@archiver.kernel.org>; Sun, 20 Dec 2026 14:47:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00EA606A31A
+	for <linux-riscv@archiver.kernel.org>; Sun, 20 Dec 2026 14:47:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KxiCnI8D;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=po57uCjE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XzE8uwPT;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eqNJMZYL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YoAASZEfIQS39fqOB5ottiWZu6v1aY+9OHuf5hOHMFQ=; b=KxiCnI8D+aiRogGIat2RGoCHR7
-	LCYXHjzE3xhzACLRYF2X+XEZrPDGg8vSXohggC4CJFeN6WYwaNZJz9puuId/M66OZPEkSeBa2FLVR
-	YnB+j/LjQBMUY2fCz39KBor6+f3hufe85LBnztE+ibqDejTkfNzN6/jafW9aUkuydxh5oq4/6apiL
-	irRN5eN7iIKvT1PSiTJ/7ujAYzM4c+DiKShOAHnytwYuOEtEkbHFU4IQZY2SdKoIxd+AwRJieRJTq
-	dr+cDOoJA06vBfh6E9uwKk/hXaA52iSUs/heCdPLnh5eAsijEN3glS8nwDe2Jln7yuTUt8NCJi6aw
-	sDomtUSQ==;
+	bh=Iph0xr23VSAC0VHDCf1zorKlRa22GQv8S403WYf5HHo=; b=XzE8uwPTt7230PiWkd0Y020Fgw
+	pbbMwoNVnJVDAMgnXry7ESuPYQCBDcZWrXNKtnzCF7LtVu9X80V5Bs5nJZdDLsGJy7emX2ayjltpw
+	wEdPgo2Nutjm81KWQ3MPgibMqfVZjOqMMcKvE4vqVnZ/H1JCe1mE9reQIFx5BbumFdIMTPwb22o1B
+	dIXddBxWunWoe0pSftq3qR6XxwnH5GhG5BhnrqAQpfcXdJceGi8+RTa9/q2ZZtq09rczvj0s70MHd
+	l5aryeUG5+W5YP3VZrYpAdF122u9Shc1x7ZMYzoni4vtr4d0re0D6SILqdoKyG3LllQ0BvoQ2XWnF
+	FLQE4pdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIBu-00000006Mi1-3dx9;
-	Sun, 20 Dec 2026 14:47:14 +0000
-Received: from out30-112.freemail.mail.aliyun.com ([115.124.30.112])
+	id 1xfIBy-00000006MoR-21hF;
+	Sun, 20 Dec 2026 14:47:18 +0000
+Received: from out30-98.freemail.mail.aliyun.com ([115.124.30.98])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIBm-00000006MZn-3nrL;
-	Sun, 20 Dec 2026 14:47:09 +0000
+	id 1xfIBs-00000006McQ-2p6Q;
+	Sun, 20 Dec 2026 14:47:14 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797778017; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=afXCJDG6h8SMCXVZpBJBOoj1b2M5fnwp5Nc92djwIrE=;
-	b=po57uCjErwUz6lhJAGm4dClWJa57wf4Rb/8aLtQqmICifNlzdsliOe9G1JcL3tuuBU+SVUmt1e+iCAVIBPbb9NnMrBl3MqujlCY+U9vjAqhXlIsfuUqw8eUAKVjYWq1qjZUtp9zjjD+NZVsxZknghUzo2l9yw+QjEH7dir1/uhk=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi63_1797778014;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi63_1797778014 cluster:ay36)
+	t=1797778028; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=UKcJQlStpdOeKdhsC+3BkWnhu6tEH+WyN7zGf2W1Ohw=;
+	b=eqNJMZYLEvk/eILrCUl7d8jfcMnZiPuM8Xe9tJdM3vHxrh2FOll6dce3oY6jiym7T8uuqJOgbbRGOvZ0JLbLoYcbCNtYV+HKhXcNvuB7Qybond0Z0q0TsdW5bJjPfTqM9Du8PH9j9aqQxMh0DgFiqrP/HIqOs9J+2GHVbX5xD7w=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R951e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XHiyi9U_1797778025;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XHiyi9U_1797778025 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 22:46:55 +0800
+          Sun, 20 Dec 2026 22:47:06 +0800
 From: fangyu.yu@linux.alibaba.com
 To: anup@brainfault.org,
 	atish.patra@linux.dev,
@@ -59,16 +59,17 @@ Cc: corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-api@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/7] RISC-V: KVM: Migrate SBI PMU hardware counter state
-Date: Sun, 20 Dec 2026 22:46:27 +0800
-Message-Id: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
+Subject: [RFC PATCH 7/7] KVM: riscv: selftests: Test SBI PMU state save and restore
+Date: Sun, 20 Dec 2026 22:46:34 +0800
+Message-Id: <20261220144634.46306-8-fangyu.yu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
+References: <20261220144634.46306-1-fangyu.yu@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_064707_180019_B45F2604 
-X-CRM114-Status: UNSURE (   6.73  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261220_064712_983402_4E1B332B 
+X-CRM114-Status: GOOD (  14.86  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,7 +85,7 @@ Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
@@ -92,93 +93,182 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-A guest can migrate with perf events open. On arm64 and x86, KVM
-already lets userspace save and restore guest PMU counter values and
-event selectors during migration.
+Extend sbi_pmu_test with a state subtest. Save the PMU registers of
+a guest with cycle running and instret stopped, then restore them on
+a fresh vCPU. Check that an incomplete set of counters is rejected
+and that userspace can retry the restore.
 
-On RISC-V, KVM owns the counter bindings and the address of the SBI PMU
-snapshot page. The VMM currently has no way to transfer either to the
-destination.
+Verify that cycle keeps counting and instret retains its value until
+restarted. Take a snapshot without registering the shared page again
+to check that KVM restored the snapshot GPA.
 
-In a Linux guest running perf stat, migration completed but the next
-counter read trapped as an illegal instruction in
-riscv_pmu_ctr_read_csr(). A guest that had only registered a snapshot
-page also lost that registration. Registering the same page again on
-the destination made the next snapshot succeed.
-
-Design notes
-============
-
-* Expose one GLOBAL register per vCPU and one COUNTER(i) per hardware
-  counter through ONE_REG. With the source vCPU stopped, the VMM reads
-  GLOBAL to find counters with a binding or a nonzero value. Stopping
-  a counter with SBI_PMU_STOP_FLAG_RESET releases the binding but
-  preserves the count. A zero event index lets KVM restore that count
-  without allocating a perf event. GLOBAL also carries the snapshot
-  GPA and the started and overflow masks. SIP carries the pending PMU
-  interrupt.
-
-* On the destination, the VMM restores guest RAM and stages the counter
-  records on a vCPU that has never run. Writing GLOBAL from the thread
-  that will run the vCPU lets KVM validate the complete set and create
-  its perf events before installing them. If this fails, the previously
-  installed PMU state remains intact.
-
-* Both ends must expose the same virtual counter layout. The ABI covers
-  standard hardware and cache events. For raw events, the VMM must also
-  ensure that every eligible hart interprets the selectors and filters
-  consistently. A bound SBI firmware event makes saving GLOBAL return
-  -EOPNOTSUPP, even when the counter is stopped.
-
-The series is based on Linux 7.4-rc7 plus mainline changes through
-d74658b96e25.
-
-Testing
-=======
-
-I tested round-trip migration on an RV64 L1 host running under QEMU
-TCG. Both L2 QEMU processes used KVM and the modified QEMU branch [1]
-with -cpu host,debug=off,x-kvm-pmu-state-migration=on.
-
-The guest collected 72 consecutive samples in each configuration,
-with one vCPU (aia=none) and four vCPUs (aia=aplic-imsic). I also
-verified that stopped counters retained their values across migration
-and that RESET preserved the count until CLEAR_VALUE was requested.
-
-get-reg-list --config=sbi-pmu and sbi_pmu_test passed with both 18
-and 31 hardware counters.
-
-[1] https://github.com/fangyu0809/qemu/tree/riscv-kvm-vpmu-migration-rfc
-
+Signed-off-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 ---
-LLM-based coding assistants were used for code exploration,
-implementation, patch review, test execution, and drafting/editing
-commit messages and this cover letter. I reviewed and finalized all
-resulting code and text.
+ .../selftests/kvm/riscv/sbi_pmu_test.c        | 120 +++++++++++++++++-
+ 1 file changed, 117 insertions(+), 3 deletions(-)
 
-Fangyu Yu (7):
-  RISC-V: KVM: Track auto-started PMU counters
-  RISC-V: KVM: Separate PMU event allocation from installation
-  RISC-V: KVM: Support larger SBI state registers in ONE_REG
-  RISC-V: KVM: Implement ONE_REG for SBI PMU hardware state
-  RISC-V: KVM: Support migration of raw SBI PMU events
-  KVM: riscv: selftests: Add SBI PMU state to get-reg-list test
-  KVM: riscv: selftests: Test SBI PMU state save and restore
-
- Documentation/virt/kvm/api.rst                |  83 ++++
- arch/riscv/include/asm/kvm_vcpu_pmu.h         |   9 +-
- arch/riscv/include/asm/kvm_vcpu_sbi.h         |   2 +
- arch/riscv/include/uapi/asm/kvm.h             |  35 ++
- arch/riscv/kvm/vcpu.c                         |   7 +-
- arch/riscv/kvm/vcpu_pmu.c                     | 380 ++++++++++++++++--
- arch/riscv/kvm/vcpu_sbi.c                     |  73 +---
- arch/riscv/kvm/vcpu_sbi_pmu.c                 |  30 ++
- .../selftests/kvm/riscv/get-reg-list.c        |  31 +-
- .../selftests/kvm/riscv/sbi_pmu_test.c        | 120 +++++-
- 10 files changed, 674 insertions(+), 96 deletions(-)
-
-
-base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+diff --git a/tools/testing/selftests/kvm/riscv/sbi_pmu_test.c b/tools/testing/selftests/kvm/riscv/sbi_pmu_test.c
+index 20388f0b959d..aa4ae32296b3 100644
+--- a/tools/testing/selftests/kvm/riscv/sbi_pmu_test.c
++++ b/tools/testing/selftests/kvm/riscv/sbi_pmu_test.c
+@@ -38,6 +38,9 @@ static bool illegal_handler_invoked;
+ #define SBI_PMU_TEST_EVENTS	BIT(1)
+ #define SBI_PMU_TEST_SNAPSHOT	BIT(2)
+ #define SBI_PMU_TEST_OVERFLOW	BIT(3)
++#define SBI_PMU_TEST_STATE	BIT(4)
++#define SBI_PMU_TEST_ALL	(SBI_PMU_TEST_BASIC | SBI_PMU_TEST_EVENTS | \
++				 SBI_PMU_TEST_SNAPSHOT | SBI_PMU_TEST_OVERFLOW | SBI_PMU_TEST_STATE)
+ 
+ #define SBI_PMU_OVERFLOW_IRQNUM_DEFAULT 5
+ struct test_args {
+@@ -661,11 +664,118 @@ static void test_vm_events_overflow(void *guest_code)
+ 	test_vm_destroy(vm);
+ }
+ 
++static void guest_pmu_save(void)
++{
++	update_counter_info(get_num_counters());
++	snapshot_set_shmem(snapshot_gpa, 0);
++
++	/* Leave cycle running and instret stopped with a nonzero count. */
++	get_counter_index(0, BIT(0), SBI_PMU_CFG_FLAG_AUTO_START, SBI_PMU_HW_CPU_CYCLES);
++	get_counter_index(0, BIT(2), 0, SBI_PMU_HW_INSTRUCTIONS);
++	start_counter(2, SBI_PMU_START_FLAG_SET_INIT_VALUE, 100);
++	dummy_func_loop(10000);
++	stop_counter(2, 0);
++	GUEST_SYNC(0);
++}
++
++static void guest_pmu_restore(unsigned long cycles, unsigned long instret)
++{
++	struct riscv_pmu_snapshot_data *data = snapshot_gva;
++	unsigned long now = csr_read(CSR_CYCLE);
++
++	GUEST_ASSERT(now >= cycles);
++	dummy_func_loop(10000);
++	GUEST_ASSERT(csr_read(CSR_CYCLE) > now);
++	GUEST_ASSERT_EQ(csr_read(CSR_INSTRET), instret);
++
++	/* Use the restored binding and snapshot page without configuring either. */
++	start_counter(2, 0, 0);
++	dummy_func_loop(10000);
++	stop_counter(2, SBI_PMU_STOP_FLAG_TAKE_SNAPSHOT);
++	GUEST_ASSERT(READ_ONCE(data->ctr_values[0]) > instret);
++	GUEST_ASSERT_EQ(READ_ONCE(data->ctr_values[0]), csr_read(CSR_INSTRET));
++	GUEST_DONE();
++}
++
++static bool has_pmu_state(struct kvm_vcpu *vcpu)
++{
++	struct kvm_reg_list *list = vcpu_get_reg_list(vcpu);
++	bool found = false;
++	unsigned int i;
++
++	for (i = 0; i < list->n; i++) {
++		if (list->reg[i] == KVM_REG_RISCV_SBI_PMU_GLOBAL) {
++			found = true;
++			break;
++		}
++	}
++	free(list);
++	return found;
++}
++
++static void test_vm_pmu_state(void)
++{
++	struct kvm_riscv_sbi_pmu_state state;
++	struct kvm_riscv_pmu_event cycles, instret;
++	struct kvm_one_reg global = {
++		.id = KVM_REG_RISCV_SBI_PMU_GLOBAL, .addr = (u64)&state,
++	};
++	struct kvm_one_reg cycle_reg = {
++		.id = KVM_REG_RISCV_SBI_PMU_COUNTER(0), .addr = (u64)&cycles,
++	};
++	struct kvm_one_reg instret_reg = {
++		.id = KVM_REG_RISCV_SBI_PMU_COUNTER(2), .addr = (u64)&instret,
++	};
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	int ret;
++
++	vm = vm_create_with_one_vcpu(&vcpu, guest_pmu_save);
++	if (!has_pmu_state(vcpu)) {
++		test_vm_destroy(vm);
++		if ((SBI_PMU_TEST_ALL & ~targs.disabled_tests) == SBI_PMU_TEST_STATE)
++			ksft_exit_skip("SBI PMU state not available\n");
++		print_skip("SBI PMU state not available");
++		return;
++	}
++
++	test_vm_setup_snapshot_mem(vm, vcpu);
++	run_vcpu(vcpu);
++
++	vcpu_ioctl(vcpu, KVM_GET_ONE_REG, &global);
++	TEST_ASSERT_EQ(state.counter_mask, BIT(0) | BIT(2));
++	TEST_ASSERT_EQ(state.counter_started, BIT(0));
++	TEST_ASSERT_EQ(state.snapshot_addr, snapshot_gpa);
++	vcpu_ioctl(vcpu, KVM_GET_ONE_REG, &cycle_reg);
++	vcpu_ioctl(vcpu, KVM_GET_ONE_REG, &instret_reg);
++	TEST_ASSERT_EQ(cycles.event_idx, SBI_PMU_HW_CPU_CYCLES);
++	TEST_ASSERT_EQ(instret.event_idx, SBI_PMU_HW_INSTRUCTIONS);
++	TEST_ASSERT(cycles.value, "Auto-started counter did not advance");
++	TEST_ASSERT(instret.value >= 100, "Lost stopped counter value");
++	test_vm_destroy(vm);
++
++	vm = vm_create_with_one_vcpu(&vcpu, guest_pmu_restore);
++	test_vm_setup_snapshot_mem(vm, vcpu);
++	vcpu_args_set(vcpu, 2, cycles.value, instret.value);
++
++	/* GLOBAL must reject an incomplete restore and allow a full retry. */
++	vcpu_ioctl(vcpu, KVM_SET_ONE_REG, &cycle_reg);
++	ret = __vcpu_ioctl(vcpu, KVM_SET_ONE_REG, &global);
++	TEST_ASSERT(ret == -1 && errno == EINVAL, "Expected incomplete restore to fail");
++
++	vcpu_ioctl(vcpu, KVM_SET_ONE_REG, &cycle_reg);
++	vcpu_ioctl(vcpu, KVM_SET_ONE_REG, &instret_reg);
++	vcpu_ioctl(vcpu, KVM_SET_ONE_REG, &global);
++	run_vcpu(vcpu);
++	test_vm_destroy(vm);
++	pr_info("SBI PMU state restore test : PASS\n");
++}
++
+ static void test_print_help(char *name)
+ {
+ 	pr_info("Usage: %s [-h] [-t <test name>] [-n <number of LCOFI interrupt for overflow test>]\n",
+ 		name);
+-	pr_info("\t-t: Test to run (default all). Available tests are 'basic', 'events', 'snapshot', 'overflow'\n");
++	pr_info("\t-t: Test to run (default all): basic, events, snapshot, overflow, state\n");
+ 	pr_info("\t-n: Number of LCOFI interrupt to trigger for each event in overflow test (default: %d)\n",
+ 		SBI_PMU_OVERFLOW_IRQNUM_DEFAULT);
+ 	pr_info("\t-h: print this help screen\n");
+@@ -674,8 +784,7 @@ static void test_print_help(char *name)
+ static bool parse_args(int argc, char *argv[])
+ {
+ 	int opt;
+-	int temp_disabled_tests = SBI_PMU_TEST_BASIC | SBI_PMU_TEST_EVENTS | SBI_PMU_TEST_SNAPSHOT |
+-				  SBI_PMU_TEST_OVERFLOW;
++	int temp_disabled_tests = SBI_PMU_TEST_ALL;
+ 	int overflow_interrupts = 0;
+ 
+ 	while ((opt = getopt(argc, argv, "ht:n:")) != -1) {
+@@ -689,6 +798,8 @@ static bool parse_args(int argc, char *argv[])
+ 				temp_disabled_tests &= ~SBI_PMU_TEST_SNAPSHOT;
+ 			else if (!strncmp("overflow", optarg, 8))
+ 				temp_disabled_tests &= ~SBI_PMU_TEST_OVERFLOW;
++			else if (!strcmp("state", optarg))
++				temp_disabled_tests &= ~SBI_PMU_TEST_STATE;
+ 			else
+ 				goto done;
+ 			targs.disabled_tests = temp_disabled_tests;
+@@ -745,5 +856,8 @@ int main(int argc, char *argv[])
+ 		pr_info("SBI PMU event verification with overflow test : PASS\n");
+ 	}
+ 
++	if (!(targs.disabled_tests & SBI_PMU_TEST_STATE))
++		test_vm_pmu_state();
++
+ 	return 0;
+ }
 -- 
 2.50.1
 
