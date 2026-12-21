@@ -2,93 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C605E606A31A
-	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 13:59:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 849D1606A333
+	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 14:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G7AaEhfo;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=gPAvwYq/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bxrcuAQR;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xEA5357o
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5JCY6bbq0gPm+DsliAgliIWdOSM8NP4CeaBnuT9P5ZY=; b=G7AaEhfoHbxG3cX4SwlA/+ipwp
-	wNQ5cZY3RrkkFaZRI+6YIiRWtSQIzmkq6SNc8hOHmIfScrxbv8LtFBax4yQ+plI1BGc8fBFKB7Lpo
-	6O+CKHymZH6VN2qEI3WpiTevS+05mVELFD2x+GzEaEsjFaOC7hH85+u82xasAraerObVlj4VkS9RO
-	M3BJoHSIzES0LSzoeC24cI2Lxzoi/tz/hrMwv0svcbcOyAkyJQcSlP62HhSpkoO4VOc/cgGnYi+tF
-	guN2hye1S2yFBxwqIU36GD26A7lOKdvmhEfggMgwZHnLjTFs2ec2fXmO22wNEY3X4brgMQ5XSqPbq
-	fK7HfyKA==;
+	bh=rMRKV/1PALrD0bqKCksTS4z9+JFJ0uU4VtvlPQgoR+k=; b=bxrcuAQRWs6SB7wfZ4/HPnmOIB
+	TLQSItAGLVMPLI9gSlmbhPENx5m4yEJfZ26SkEmV7QjeyzmFFaqRgZmTHuhngje3l1FGDSjqQthWu
+	Pwr08L7muSiB7Xcy77Fr6xJz9wQNbiRWpezCO0W7BV9lhwid1BZicMpX5uqFyPiTtiDDt6KIgbp83
+	YXeq9IffnkaCidquMvbxQn3c/hNXtIwD6RiYoNovo7YKSmEimXAjNDO9B8pvigEimhfnfMHNI0Gsx
+	SLS1q0EEqPPOGSPMPm/td5w2Dyj+LcnBYSIS8DUnL9UJ41IC+0OF2Om1Xa4oXcdzxwHmTQ9w81jyW
+	UX/47/2A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdva-00000008Eqj-0kU7;
-	Mon, 21 Dec 2026 13:59:50 +0000
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+	id 1xfeLa-00000008HSD-3y2A;
+	Mon, 21 Dec 2026 14:26:42 +0000
+Received: from mail-ed1-x530.google.com ([2a00:1450:4864:20::530])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdvW-00000008EpT-3T3f
+	id 1xfeLY-00000008HRY-1KnP
 	for linux-riscv@lists.infradead.org;
-	Mon, 21 Dec 2026 13:59:48 +0000
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3A724201A3F;
-	Mon, 21 Dec 2026 14:59:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797861584;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XhDK4K+P/dOFrIBbw87ipw8UiDD/s5EA5WPsplfIihs=;
-	b=gPAvwYq/Q6sz/0VibOCC+hjCXCda0TUVTcdDjin+5jJ+KCQ/500dcGiICdOWJSQlpo/drT
-	gPZW5l85oKLPjcemRWZ/NfdqdUTK+nEoTqBh3pP/dK/r9mW7eTXePXKkzeVEGupwO+DcEq
-	q1bAW/vsgd7OcLWrxRYroZgdakoHnAdCgt2bzdDwNdAtkLDRGJxFpbQ66dWO9thTaFU9nu
-	NJUOG2oIBRiRbVan2L83RsRkqRxc3qZ+nM2LYMKPp5NcZnnBN0uxk6IJwsCb8TYd0Bl8/h
-	yAWBXw0YICljW7xMf6tqHetNeHWe0iG8l053QrteIXFLe3iBfHpK4eKj5xlZag==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797861584; a=rsa-sha256;
-	cv=none;
-	b=cCtMdrhAoGCIh1VkQfMkfGMzITOU8sterwktIVhkTSMsZ8T5JIqagOpBXt4RWZxGBZ7MKS
-	6Xupuj2iGPG4HHMWzy7J8YowaZbOYP/SAFP+ytLkZUTDmCeD+FoRt/iolbVsVOX2sTfQ4n
-	bD+TgCNMk47ALBvA4azFIYrJsLaC64xEeSKYQvjqzqiJIUjMMnXKfgrCNt863p0wUoSDB7
-	Rum6oKD1F/ZASBl9SFWrGb+gOpv5+lUe9TzZ18stleN4/vB614pOJoayqwixmrDe/NTIW8
-	7mu9g+93U/YskrcAf/RSyz49/GtzFAQHehbhMX7zryraI1ah3CQJ9JlPsXJfmg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797861584;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XhDK4K+P/dOFrIBbw87ipw8UiDD/s5EA5WPsplfIihs=;
-	b=AZhpeGBtp11cJpEeaG6o0i4fN0oscPIFXQhldTR24WeoKf9O+5nbfV7Rwir8Qw7H9YmAMF
-	C2kX0NtKauJ7Jhgak8GunXInRHVnmIdqFi0RPGuYgpkhIv73qSmGwNz3nj9cmxEWv0VpNw
-	W6GfwIrqnlzOvn712phBhmfCLFhbcXftq3pevjk9BSNLR5snfRAJNYdVf2vTTwFwKv4vSL
-	NFiBjiL6YqS0s9CO4U36Qg47njfuWEuYtjxzG4clAdtyCPhDExsmpJkd6xlPw73xwf8ugz
-	YY7FcclYagt7ZQGSo403tlmJRxxfAp0GphO0+6j/g+Btt9sUXPpmStJRAlhLXg==
-Date: Mon, 21 Dec 2026 14:59:43 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: shun peng <pengshun2007@gmail.com>
-Cc: Peng Shun via B4 Relay <devnull+pengshun2007.gmail.com@kernel.org>, 
-	Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>, 
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: Re: [PATCH v2 0/3] Add CAN support for SpacemiT K3
-Message-ID: <20261221-fantastic-discreet-alligator-58728a-mkl@pengutronix.de>
-References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
- <20261221-fluffy-lilac-mantis-12720e-mkl@pengutronix.de>
- <CAAYdFTd-u3nDQ6nTn7qD8T=NctZcJ0uSD7zHgDQYCWwua4XoDQ@mail.gmail.com>
+	Mon, 21 Dec 2026 14:26:41 +0000
+Received: by mail-ed1-x530.google.com with SMTP id 4fb4d7f45d1cf-6ceed510723so1760511a12.0
+        for <linux-riscv@lists.infradead.org>; Mon, 21 Dec 2026 06:26:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797863198; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EmiPOoprgXk5S+2r4nDDOUTZKcae7IDtKL2OoKG7ys6vk4cBc9SVL7mE8jtvQ7cG6U
+         XJM8IfD/bCO8l7n+kehzw5DjzdD6p4SDn4ZmM6DgZ0KmUjx3HFsd4qcdcg6QKJHlGFDu
+         5EyVfrQlj7asgoPpyCqfyOjbIq8AI1mFVeBeM1qUwCP0voBhYwii1WryJCl68JP+grjA
+         CufMX81Sm8qVIIUxrRHazdnkO57cmKMTdb0Y0Fte5ZjTezgffhYdKwgT6KL0Rqor6hZK
+         bwPRNrnA3P9t4mOFznV0MpbRz7ITTPpkuCGK3GBn8CRnfsBGd0lUQ8NK9FIIGGtlqrv/
+         JFRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=1Pig3XbEmJlXsAsYH5C81elehi4OspIK3IMpHv9HnPc=;
+        fh=VcPGggJlQ4R5dHPvSV0zvI0jU6xbWnwV7dBUglfpY+c=;
+        b=m/3o+VydYJ/ZdJn9SwfwLKJILBUtNwlqBF2qMRy6HiyYyq14jNm21I60uWKXROCIky
+         +9fn1T0tHLQg3z6F0+PtE3+virF806y9ntrco39Vehv5hzIcIQQaevjwv8rvhmTsb8JZ
+         Fpl8wGh2JDR00vQGkjgG6A8e/AaeVsLQcdoVKwBxyaOEhwL6OSRQaDkWlcKl/RVpEc/u
+         ZW5bJ1y3iAKon8AujNxMQNxp/ZB1ncHywnfwxXsmWEL4+vapAJPW3xEJgV4s+gtuQ7YL
+         SFbqZj4jqkxoLb7IJq47Y2V8gXfMWa8ZUSO63d35pyW5c7YE7EDPQzRbYGygtgY1SmKv
+         qsFw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797863198; x=1798467998; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1Pig3XbEmJlXsAsYH5C81elehi4OspIK3IMpHv9HnPc=;
+        b=xEA5357otSgEn9Yp8V/hPCKBp83Zvp5oNrXU979K/rL6p1qI4+tistp9LQcyWRiT72
+         rpuHFqQVf1RBl4kdTPTZOXlkhFCmE9smFYIDbo7o9TmokfCnj3JKPVOkqTVgl1Ig2QZ0
+         NZUg+Sn79fC0PqSO94nKEXq+cWykqX7Ru4xdCp8suzFs/dymQZ88LnrZwJIBzGmwTr48
+         wkTlXTtmNDSBqNHBHsQ7Xbiv5ZzXzJbSDRRl4X6P6AXKWoT0p0gUMI2e6R84lH6Pw3AE
+         soK1zl2eh3MUNuu1IjQiNoVzlVjKKfytem6t5HuK//Ul5XlR/NXyAcqplhTJHKa2INOG
+         Kp9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797863198; x=1798467998;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1Pig3XbEmJlXsAsYH5C81elehi4OspIK3IMpHv9HnPc=;
+        b=EaIIclNF6jzdqSvoO9FV7vOZapiU++0suAcuScRjqnTbtqSJR6e9jrzm2CJPGemo8z
+         Nt6DgXTZU9ONkpyE3lRTdLufJ8KPJFZaZwGW3nWe2WYLmWlrsEpSpB4aBCoDQw0/n0t3
+         8sy9qJdDU+XyqxPcGciv6BrWlcGsTOekasyZsWe7/iGY1oN2Z6GkI40PojQ/aeaEGHeq
+         a0ZQTUp5cqf5Rdg5sEMeqqm3RipbEne7Rq0Mvgbqq6OM6tyPVqMECiBrhcRBP43EQYI+
+         VVhg2vCNQAO6tNg7fxu/pdx4Tc2qZOLPCljEgjXE5sQYbFkFLCgVUwfSNehU84b72w81
+         6CSQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYSDYOGR5BuJ2SmNlNQ4YoXcmwcQNucm8GTKqT8fe5Gb/ZCvWU2U+0fHZgn6wcX6PmS8mKjf84FTzIBQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEIgnr+zezcy4cyMWpluL30biei5UUouUHdYDTVud6lBuTaUvXN
+	hcQ4MRcxft6+idfxnoo44l669Z4n8fmUMO5QHYg5Y/uNxC8OKjINlLm2X4kxZ8hXO86o99RERt6
+	92/jWen83XLlgI+T7Ef5hFEqm+Ww1e2o=
+X-Gm-Gg: AZFdTZeNV19j6i2KuYNZA7d7AzmSiIZ1RSEL1xJczJ9LeZ2Kb2wg44FtMB1A3FpuMM9
+	CRkecWxt03/dozG2EVzuo2CLQrNbx5Ogk5JbfSHepynm21QTGL7oNi0H65JjJ4O7VHX8ck16MbR
+	RLlBZy+bsBuPvuBjARbHrJT33TluCmwW+xqhxu5AS91pimxv+oeY9p/74uzV3v5hNMKPB/n9jm/
+	L47TLn3SnVGRgiqU+u14GYN/UdsDLdXkCJ4sxCYDHZB0IHqFPVKVNL5aeHxWihNe2aM/obYOw8A
+	nrLHLsFEAwncEP0NzJJLCnozLGKRO/S/tffNxpifjFd3/ZNQry4VuLSAathZ8P2yfpRfUESauws
+	50GBw/qi1i/p3F4Q352fNDOC0nEgmZF5rCpOQiM2ggSR//pZd3RmyI7Qg2w==
+X-Received: by 2002:a05:6402:1ecb:b0:6d0:e82f:de08 with SMTP id
+ 4fb4d7f45d1cf-6d0e82fe121mr1656087a12.20.1797863198324; Mon, 21 Dec 2026
+ 06:26:38 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <CAAYdFTd-u3nDQ6nTn7qD8T=NctZcJ0uSD7zHgDQYCWwua4XoDQ@mail.gmail.com>
+References: <20261221121140.36526-1-matjss3346@gmail.com> <20261221132715.34498-1-rabenda.cn@gmail.com>
+In-Reply-To: <20261221132715.34498-1-rabenda.cn@gmail.com>
+From: Mateusz <matjss3346@gmail.com>
+Date: Mon, 21 Dec 2026 15:26:25 +0100
+X-Gm-Features: Aa3M54oe4iJhehurSJM5cRGTKbvYUZ028yoo6fI8bLSmuLSSY7BFgirU6yCqYgA
+Message-ID: <CAHuHQG3qqjXc5UXfNTsSnQtqYFM+0jFdq52ecdodj8613cXmsg@mail.gmail.com>
+Subject: Re: [PATCH v3] riscv: errata: use the T-Head cache operations on the C908
+To: Han Gao <rabenda.cn@gmail.com>
+Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	guoren@kernel.org, qingfang.deng@linux.dev, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_055947_015826_AE0C9E02 
-X-CRM114-Status: GOOD (  21.75  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261221_062640_372896_12D8567E 
+X-CRM114-Status: UNSURE (   7.22  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,102 +116,41 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============1550084687101502383=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Han,
 
---===============1550084687101502383==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="qempoajzorn6syyj"
-Content-Disposition: inline
+Thanks for testing this. How did you test it, and was that with or
+without the patch?
 
+It is easy to miss here. Only about one of 140,000 packets is bad, and
+nothing reports an error, because the Ethernet checksum is computed over
+the wrong data too. It needs data written by the CPU right before the
+DMA starts, so forwarded packets do not show it. I found it with
+software IPsec, where the receiver counts the packets that fail the
+integrity check. I had 23 bad ones of 3.4 million.
 
---qempoajzorn6syyj
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2 0/3] Add CAN support for SpacemiT K3
-MIME-Version: 1.0
+Could you also send me the marchid and mimpid lines of /proc/cpuinfo
+from both boards? Mine has:
 
-On 21.12.2026 21:09:34, shun peng wrote:
-> Hi Marc,
->
-> > When the CAN controller is not in loopback mode and connected to a bus,
-> > you should get first an error warning and then a error passive IRQ. What
-> > show the error counters when you start sending CAN frames?
->
-> Both error counters stayed at zero, and INT1 never triggered in my
-> previous test. However, I noticed that I hadn't configured pinctrl
-> to mux the CAN pins to the controller, so I muxed GPIO45 to
-> CAN0_RXD while leaving CAN0_TXD unmuxed and tried again.
+marchid : 0x8000000009140d00
+mimpid  : 0x8a000
 
-:)
+If your cores have another mimpid and really do not need this, I can
+limit the patch to the one of the SF21H8898.
 
-> Without an external CAN bus, I was able to trigger bit errors.
-> The TX error counter increased and INT1 fired.
-
-Nice!
-
-> > Maybe the busoff and error interrupts are wired to INT1.
->
-> You're right! I tested BOFF_MSK, ERR_MSK and TWRN_MSK individually.
-> Each triggered INT1, while INT0 remained quiet.
->
-> I then registered flexcan_irq() for INT1 as well. At 50 kbit/s,
-> I saw the TEC reach 96 and then 128, followed by bus-off. The
-> driver correctly reported all three state transitions. I also
-> reproduced them at 500 kbit/s.
->
-> I'm planning to add support for this two-IRQ layout in v3. Would
-> a new quirk similar to FLEXCAN_QUIRK_NR_IRQ_3 make sense here,
-> or would you prefer a different approach?
-
-Can you re-base your patch to [1], which applied to current
-net-next/main. I think the K3 needs FLEXCAN_QUIRK_IRQ_BERR. However the
-series [1] still needs 1 or 2 tweaks.
-
-[1] https://lore.kernel.org/all/20261221-flexcan-s32-v8-0-8c9c843df9ea@peng=
-utronix.de/
-
-regards,
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---qempoajzorn6syyj
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaykwzQAKCRDMOmT6rpmt
-0lDAAP4kS8Kf+eWnkcD47CuaxcMLdUUgpmohx0S53k9fWZ0DjgEArl4FGNNFT20r
-L1anuXCnBRu5cqiZVhFnJf6AmxdrAgY=
-=A4nq
------END PGP SIGNATURE-----
-
---qempoajzorn6syyj--
-
-
---===============1550084687101502383==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Thanks,
+Mateusz
 
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
-
---===============1550084687101502383==--
-
