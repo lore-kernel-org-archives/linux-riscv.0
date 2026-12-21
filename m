@@ -2,99 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06128606A31A
-	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 16:00:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF60606A334
+	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 16:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hNVIgYaG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bx2HzUC6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xp7iQCAm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lOx94Eiq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
-	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RMczXjiDGIcSvoqHXXsHNuseup3NTRCWPh/StmZreNs=; b=hNVIgYaGqPBc+AYCUFTmj9JzDJ
-	9p9+jPTPC4jfuIlomdpRyPLc2hp0E3wPTpFfCMvBretBg2MubK3RNlYYy+NxIZtDXkkop2MtE6zMy
-	oFE2/HxDCgMAfzPMJLSFsrzJ6B93WNmTbs+yuM26uVidOQFXcxCMHOeflXm/qGW0Dqf+iNGmCyzJZ
-	PdnB0FL/fBNPkjhCtlby8HQuqY7kuzpaiyAuvEhvfnI6vWZke6oOCeHcn7/EHK77T/1WEw3jyGFWs
-	6YV+nsyHjGYlxyS0b3DuHCKt/Q7dAR2X1jqK2/JILK916gNE2VG+wsdv21y8CLCD+mMI09GU5SZl1
-	fl+2bQaQ==;
+	bh=+nZFLhIIakGpAgArH9RP+aN94xr7mBZwmzZh+eewzxo=; b=Xp7iQCAmLk/rHnA4bizQts9xYx
+	BwnRFkCB83/l5ft5KgxA4RpNca8VQwHL2SuEYX4q72k1AZ7HtpFFdu00QBWwQbFMUubF2nRWSTWuv
+	o3OtpzzRKeDDwDCeON7RWTnlmm4Kt+i5tU69ZqtZiLZECSPsPX/4hBMJErMka4hWWkLhaTa80xgWC
+	d5RUd1rmFWiya0krajorKaB1A+ZmX34t+ihS77gAgL9t0UCAI5o7Pfv7CrnpIst9pSyDevLkd1Joy
+	fTqexcqWFn/QlXQiBogWj9pR9r2pFnPFrQADGVZ1HjUIsOTuWxuxUayz0Z1M0qjrcpniSkDRd+ONQ
+	j32TIhug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xffoO-00000008WXt-0Tfn;
-	Mon, 21 Dec 2026 16:00:32 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xffpw-00000008Wu2-2khf;
+	Mon, 21 Dec 2026 16:02:08 +0000
+Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xffoJ-00000008WWH-1s6R;
-	Mon, 21 Dec 2026 16:00:30 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 604A31A1B86;
-	Mon, 21 Dec 2026 16:00:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 27BD560360;
-	Mon, 21 Dec 2026 16:00:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E7FBB103C10FE;
-	Mon, 21 Dec 2026 16:59:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797868817; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=/6fQ+ibrHnTmXbkqR8++KvBMsNkMnCztmrNW6msHah8=;
-	b=Bx2HzUC6P6cB0iW/YTueqKTqI9ELf1nDVC0Ftjq2tlCSveJylH7AesSw1zXgf5DYLPHSW8
-	5OulSigpVxv0PhDJtj0pNZJcqDTScjMenpMnlh8QF6D+tkGLrpcGUJO97eL8r/WygDA3bp
-	jmZhNivupM9pvW43wGfGw8inWVob7mSJ9Wib1dhJcKrlhCRAlgeuegMW5sYPxonuuDWIs0
-	Q7dywYI5a8zAaLTCJeFYYNVOhY3IRT58GkLFmD3uRYiQ2fudbivjW6FKAqP+t9R+GdqDnq
-	pEAD7H3xiHHVd4IeJxyCTLQrn2Rss9rDzbWOp89cI8LpaA2j4dou9EMwQZYEsA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
-  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
- Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
- <valentina.fernandezalanis@microchip.com>,  Daire McNamara
- <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
- Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
-  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
- <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
- <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
- Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
- <nicolas.ferre@microchip.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
-  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
-  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
-  linux-riscv@lists.infradead.org,
-  linux-stm32@st-md-mailman.stormreply.com,
-  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
-  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
-  openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk> (Mark
-	Brown's message of "Thu, 17 Dec 2026 18:22:50 +0000")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
-	<878q1nddxf.fsf@bootlin.com>
-	<2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Mon, 21 Dec 2026 16:59:56 +0100
-Message-ID: <878q1iaakj.fsf@bootlin.com>
+	id 1xffpu-00000008WtR-0gHY
+	for linux-riscv@lists.infradead.org;
+	Mon, 21 Dec 2026 16:02:07 +0000
+Received: by mail-ej1-x62a.google.com with SMTP id a640c23a62f3a-c55995a9ca3so585775366b.1
+        for <linux-riscv@lists.infradead.org>; Mon, 21 Dec 2026 08:02:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797868924; x=1798473724; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kn0Qu2d4cKN0L28LQTZFrRjvCPZwr0ZAfUPDouHbN+Q=;
+        b=lOx94EiqkwkCOSUqVtg3o/p/aaWP8upSFTPkrbvUjGkBGjK7W6CgcZPv6xgSZbzeKu
+         dEHM5IwUUzYUJUbI7/CXlBpwlRjL7a81Or8PJpITMVPrI5YnLxQnGRAMNvu1AEAyfQaI
+         J6edja0gWwTVKLzYEtk90Jh8PfIyn5Q8cAZ0d41tEIAAgi5M5/+xyVlFryvGLo/yWmQH
+         F7sPKPSt59pIfW5NFzsOkjRvAbIWh+oFIO7JM5sZbshP7CZhx72qVxc7jjqSoaPCcFrz
+         QsnllcqLH0Juy946S31MrWm13Ym7DJ1SJVCpibaNTDw72HeeaDAIoL5K38zNu29RRqkF
+         oRMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797868924; x=1798473724;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kn0Qu2d4cKN0L28LQTZFrRjvCPZwr0ZAfUPDouHbN+Q=;
+        b=dlUkTijLuBLcon5OgxFEMMKMc4Vbf72i04uJt576mvhlmLe/HdptQ+8/yB5M57uy7v
+         NekNKrp6M97aXE5Zyc3Kq3aWJK0ipiDFOYjnRd4hR4W2q5yNZyFnCzpNOS7YxJl35spG
+         2SeFFebkqILRq97XoyPumfpbIft+QDSPIGoLeHhtoip6TFtTyJB2draMk2axiA25fQB5
+         ayPG5L0vRWyoTu20kZLEnW/euv9ebDG/fveL/rgcJTYgQVHWuiKyGaxhgzbMXg2mSJTI
+         WkF6ZSZRViOO9MVVleT0CJ3I4kOoZW9iBChnkQFoFtODtE90apjBgFvV6LgyqRadluRV
+         VvBg==
+X-Forwarded-Encrypted: i=1; AL+hErGzhMcNHUGoBsBxJoeYqDhEeWSmrEOJxKMX3AneDXsOkS7dX+aBwMXJo6m3qdOa0k0nxZ+CyUFSct+SdA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGHUAgi8RWXeaLUczJVDGa04E1OYafzmJzDKJJJBTLo0vR9Fnjq
+	CxPXmZxk4VcVPIRv21zJ6IY/CyHuzu7HFSUIzV5Z+MqwyF1WKapf0VX6
+X-Gm-Gg: AZFdTZctOJd5nzVg0VnRC7iYA5m6nzmwjvMNm3EVtpEeyF2sh/gL52e3rIZvMb5Y69Q
+	PZtZmEuwQU1ZzQkucbVNwROXPv3RYUJybuCwE3QESYeVeALzWyWMWOJ08tyZTKsc5dYFPK5eEhN
+	vuD+T7mPqS1WqgGtbg6gu9GupPkjrpUj522tZBAjYti4cD+B4XWs7Uxk1Cu9111qrsC2bPVkbHy
+	9E8PieeVGMYi/nwkgFC53UmolSofdi4RJrVCLZxWVObRClIRt9eUCOVUYpB/nM5vSCdwrbvO2Gl
+	fkkQGv350bDTHxp3Xwp3D0AtAJjVvKeqLjeqVDUMZ7DuuR8HouwMPiu/ynMS5oQ8FnfesDJ+WNZ
+	1tNkQD/t3bMVRNxxilS0xScJTVcrwqGW59xjZ8KJ9Bw7xh3YbEKlGAdNvlh86DbQa8oa5gR1XW0
+	YeP0zj7MBX1nNANLU2kqKa9ZbVj9vvzUchHfDa1PzJruX3Ni9BkAdzpCzYJ1kIAws35XQOywqk2
+	3Tne6Pg3smQzxRCIo2c2G3xkyUHa98Dm7+pOyJwZ+wMIjPA4v7/IEc0UvCauN1y5Mvk9bBDjuKa
+	2Tij18R2ITmDXmZ3mSQPHmMEbXlBDaFlWeHBYBym4ELGzgTWgQioDZ3BuJJ5DlggPMmO9ARHsp8
+	DKLQ=
+X-Received: by 2002:a17:907:72c5:b0:c25:afb6:2d91 with SMTP id a640c23a62f3a-c599c20066bmr460042366b.2.1797868921273;
+        Mon, 21 Dec 2026 08:02:01 -0800 (PST)
+Received: from debian13.wyjok.lan ([185.12.23.156])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b54sm175479166b.23.2026.12.21.08.02.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:02:00 -0800 (PST)
+From: =?UTF-8?q?Mateusz=20Trzesi=C5=84ski?= <matjss3346@gmail.com>
+To: rabenda.cn@gmail.com
+Cc: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	guoren@kernel.org,
+	qingfang.deng@linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] riscv: errata: use the T-Head cache operations on the C908
+Date: Mon, 21 Dec 2026 17:00:58 +0100
+Message-ID: <20261221160058.4581-1-matjss3346@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261221150303.1428296-1-rabenda.cn@gmail.com>
+References: <20261221121140.36526-1-matjss3346@gmail.com> <20261221132715.34498-1-rabenda.cn@gmail.com> <CAHuHQG3qqjXc5UXfNTsSnQtqYFM+0jFdq52ecdodj8613cXmsg@mail.gmail.com> <20261221150303.1428296-1-rabenda.cn@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_080027_617812_9DBF643D 
-X-CRM114-Status: GOOD (  15.47  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261221_080206_231286_7A8E2263 
+X-CRM114-Status: GOOD (  17.67  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,39 +106,196 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gMTcvMTIvMjAyNiBhdCAxODoyMjo1MCBHTVQsIE1hcmsgQnJvd24gPGJyb29uaWVAa2VybmVs
-Lm9yZz4gd3JvdGU6Cgo+IE9uIFRodSwgRGVjIDE3LCAyMDI2IGF0IDA2OjE3OjQ4UE0gKzAxMDAs
-IE1pcXVlbCBSYXluYWwgd3JvdGU6Cj4KPj4gPiBQbGVhc2UgZG8gbm90IHN0YWNrIHNlcmllc2Vz
-IG9uIHRvcCBvZiBvZiBlYWNoIG90aGVyIGxpa2UgdGhpcywKPj4gPiBlc3BlY2lhbGx5IG5vdCBl
-bm9ybW91cyBvbmVzIGxpa2UgdGhpcy4gIEl0IG1ha2VzIGl0IGZhciB0b28gZGlmZmljdWx0Cj4+
-ID4gdG8gdHJhY2sgd2hhdCBpcyBnb2luZyBvbi4KPgo+PiBUaGVzZSB3ZXJlIG1hcmtlZCBSRkMs
-IEkgZGlkbid0IHRob3VnaHQgeW91IHdvdWxkIHRyeSB0byBhcHBseSB0aGVtLCBJCj4+IGluc3Rl
-YWQgd2FudGVkIHRvIHNob3cgb2ZmIHdoYXQgd2FzIGdvaW5nIG9uIHNpbmNlIGl0IGlzIGEgcHJl
-dHR5Cj4+IGltcGFjdGluZyBzZXJpZXMuCj4KPiBJIHRyYWNrIGV2ZXJ5dGhpbmcgd2l0aCBiNCBy
-ZXZpZXcgd2hpY2ggd29ya3Mgd2l0aCB0aGluZ3MgaW4gZ2l0LCBhbmQKPiBmcmFua2x5IHNvIG1h
-bnkgcGVvcGxlIGFyZSBzZW5kaW5nIHRoaW5ncyBpbiB2YXJpb3VzIHN0YXRlcyB3aGljaCBjYW4n
-dAo+IGJlIGFwcGxpZWQgdGhhdCBJJ20ganVzdCBnZXR0aW5nIGluY3JlZGlibHkgZnJ1c3RyYXRl
-ZCB3aXRoIHRoZSB3aG9sZQo+IGlkZWEgYW55d2F5IGluZGVwZW5kZW50bHkgb2YgYW55IGdpdmVu
-IHNlcmllcy4KCkkgaGF2ZW4ndCB0cmFuc2l0aW9uZWQgdG8gYjQtcmV2aWV3IHlldCwgbG9va3Mg
-bGlrZSBhIGdyZWF0IHRvb2wKdGhvdWdoLiBNYXliZSBpdCB3b3VsZCBiZSB3b3J0aCBhc2tpbmcg
-S29uc3RhbnRpbiBmb3Igc29tZSBtYWdpYyBmZWF0dXJlCnRoYXQgc2VuZHMgYSBtZXNzYWdlIHRv
-IHRoZSBhdXRob3Igb2YgYSBzZXJpZXMgeW91IGNhbm5vdCBhcHBseSBhbmQKdGhlcmVmb3JlIGJy
-ZWFrcyB5b3VyIHdvcmtmbG93PyBMV04gc2hvd3MgeW91J3ZlIGJlZW4gdmVyeSAqKnZlcnkqKiBi
-dXN5CmR1cmluZyB0aGUgNy40IGN5Y2xlIGJ5IHRoZSB3YXksIGNvbmdyYXR1bGF0aW9ucyEKClNv
-IEkgZ3Vlc3MgSSdsbCBhbnl3YXkgdHJ5IHNlbmRpbmcgdGhpcyBtYXNzaXZlIDcwLXBhdGNoIGNv
-bnZlcnNpb24Kc2VyaWVzIChzdGlsbCB3b3JraW5nIG9uIGl0KSwgeW91J2xsIHRlbGwgbWUgaWYg
-eW91IHdhbnQgaXQgdG8gYmUKaGFuZGxlZCBkaWZmZXJlbnRseS4KCkhhcHB5IGVuZCBvZiB5ZWFy
-IGNlbGVicmF0aW9ucywKTWlxdcOobAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX18KbGludXgtcmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3Rz
-LmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5m
-by9saW51eC1yaXNjdgo=
+On Mon, 21 Dec 2026 23:03:01 +0800 Han Gao <rabenda.cn@gmail.com> wrote:
+> It would be best to prepare a minimal test case so that I can re-test it.
+
+Here is one, without IPsec. The board sends UDP packets in which every
+word is the number of the packet, and another machine looks for packets
+with two different numbers in them. An AI assistant (Claude) wrote it.
+
+On the SF21H8898 (4 cores), 200-byte packets, 6.18.68:
+
+  processes  kernel               bad packets
+  4          without the patch    57 of 6.9 million
+  2          without the patch     5 of 6.9 million
+  1          without the patch     0 of 4.2 million
+  4          only th.sync.s added  0 of 7.0 million
+  4          with the patch        0 of 9.2 million
+
+It looks like this. The words of the older packet are the stale ones,
+and the border between old and new is always at a multiple of 16 bytes:
+
+  bad: words 0-36 of 50 are from packet 536945447, word 37 is from packet 536945480
+  bad: words 0-12 of 50 are from packet 25711, word 13 is from packet 25710
+
+So it needs several cores that send at once. On the A210 please keep it
+on the C908 cores:
+
+  other machine:  ./cmotest -r
+  A210:           taskset -c 0-3 ./cmotest <IPv4 of the other machine> 60 200 4
+
+The K230 has only one such core, so no bad packets there may not mean
+much. And if the network card snoops the caches (dma-coherent), the test
+can not show anything.
+
+> K230: mimpid 0x50000
+> A210: mimpid 0x100d000 (c908v)
+
+Thanks. So all three differ, and the patch could be limited to 0x8a000
+if Guo Ren can confirm that the other two do not need it.
+
+Thanks,
+Mateusz
+
+--- cmotest.c ---
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Does a network card send stale memory, because a cache clean was not
+ * finished when the DMA started?
+ *
+ * Every 32-bit word of a packet holds the number of the packet. A packet with
+ * different numbers in it was partly read from memory before the data of the
+ * CPU got there, the older number is the stale one. There is no UDP checksum,
+ * so that such packets are not lost on the way.
+ *
+ *   gcc -O2 -o cmotest cmotest.c
+ *   other machine:      ./cmotest -r
+ *   board under test:   ./cmotest <IPv4 of it> [seconds] [size] [processes]
+ */
+#define _GNU_SOURCE
+#include <arpa/inet.h>
+#include <stdio.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+#define PORT	5555
+#define BATCH	64
+#define MAXLEN	1472
+
+static uint32_t buf[BATCH][MAXLEN / 4];
+static struct iovec iov[BATCH];
+static struct mmsghdr msg[BATCH];
+
+static void die(const char *s)
+{
+	perror(s);
+	exit(1);
+}
+
+static void receive(int s)
+{
+	struct sockaddr_in a = { .sin_family = AF_INET, .sin_port = htons(PORT) };
+	unsigned long long good = 0, bad = 0;
+	int size = 64 << 20;
+	time_t last = time(NULL);
+
+	if (setsockopt(s, SOL_SOCKET, SO_RCVBUFFORCE, &size, sizeof(size)))
+		setsockopt(s, SOL_SOCKET, SO_RCVBUF, &size, sizeof(size));
+	if (bind(s, (void *)&a, sizeof(a)))
+		die("bind");
+	for (;;) {
+		int n = recvmmsg(s, msg, BATCH, MSG_WAITFORONE, NULL);
+
+		if (n < 0)
+			die("recvmmsg");
+		for (int i = 0; i < n; i++) {
+			int words = msg[i].msg_len / 4, first = 0;
+
+			for (int w = 1; w < words; w++)
+				if (buf[i][w] != buf[i][0]) {
+					first = w;
+					break;
+				}
+			if (!first) {
+				good++;
+				continue;
+			}
+			if (++bad <= 20)
+				printf("bad: words 0-%d of %d are from packet %u, word %d is from packet %u\n",
+				       first - 1, words, ntohl(buf[i][0]), first, ntohl(buf[i][first]));
+		}
+		if (time(NULL) >= last + 5) {
+			last = time(NULL);
+			printf("%llu packets, %llu bad\n", good + bad, bad);
+			fflush(stdout);
+		}
+	}
+}
+
+int main(int argc, char **argv)
+{
+	int secs = argc > 2 ? atoi(argv[2]) : 60, len = argc > 3 ? atoi(argv[3]) : 200;
+	int procs = argc > 4 ? atoi(argv[4]) : sysconf(_SC_NPROCESSORS_ONLN);
+	int s, on = 1, id = 0;
+	struct sockaddr_in to = { .sin_family = AF_INET, .sin_port = htons(PORT) };
+	unsigned long long sent = 0;
+	uint32_t seq;
+	time_t end;
+
+	if (argc < 2 || len < 8 || len > MAXLEN) {
+		fprintf(stderr, "usage: %s -r | <IPv4> [seconds] [size] [processes]\n", argv[0]);
+		return 1;
+	}
+	for (int i = 0; i < BATCH; i++) {
+		iov[i].iov_base = buf[i];
+		iov[i].iov_len = MAXLEN;
+		msg[i].msg_hdr.msg_iov = &iov[i];
+		msg[i].msg_hdr.msg_iovlen = 1;
+	}
+	if (!strcmp(argv[1], "-r")) {
+		s = socket(AF_INET, SOCK_DGRAM, 0);
+		if (s < 0)
+			die("socket");
+		receive(s);
+	}
+
+	while (id < procs - 1 && fork())
+		id++;
+	seq = (uint32_t)id << 28;
+	s = socket(AF_INET, SOCK_DGRAM, 0);
+	if (s < 0)
+		die("socket");
+	if (inet_pton(AF_INET, argv[1], &to.sin_addr) != 1 ||
+	    connect(s, (void *)&to, sizeof(to)))
+		die(argv[1]);
+	if (setsockopt(s, SOL_SOCKET, SO_NO_CHECK, &on, sizeof(on)))
+		die("SO_NO_CHECK");
+	for (end = time(NULL) + secs; time(NULL) < end;) {
+		int n;
+
+		for (int i = 0; i < BATCH; i++, seq++) {
+			iov[i].iov_len = len;
+			for (int w = 0; w < len / 4; w++)
+				buf[i][w] = htonl(seq);
+		}
+		n = sendmmsg(s, msg, BATCH, 0);
+		if (n > 0)
+			sent += n;
+	}
+	printf("%llu packets sent\n", sent);
+	fflush(stdout);
+	while (wait(NULL) > 0)
+		;
+	return 0;
+}
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
