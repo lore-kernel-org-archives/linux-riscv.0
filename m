@@ -2,129 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19000606A684
-	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 10:44:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D8E606A31A
+	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 10:53:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FaxT9nl6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcU6MP4H
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gucYtzyb;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxRikdW5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dABYWA1JfNiiuLPnWCiIZeo82vqUxrwYRsbVeIJKnoo=; b=FaxT9nl6/Ma0yNwVEpWqQOdh+E
-	NSsIWq7VGxPrplcWggoWgy1YJZrcgJHRSUbhzHNz0HSDBjvw0muZPlw4dkXvQd8o5hUsugVkivowO
-	3NAJFkRjWswxoUrpWHnPVcf9sOHqmWGZAwFAJbV2OgtQ72C/rMkeYwJj/O8RpaF4qrDNmeq/0Js5/
-	aW6dpz976DbV8HHp4DC70awC009Rq17oxp5AeHtCM2FuIHOrF2SfNFghMJw6/25TbNMdXbHm2wS9X
-	zC1Ntc0YPO90bMa8rHoagg1upoui+NgMLSWOOGLNPwe6MvbltbYiTWco4vjWdOIg7J4ulr82X4Uqd
-	bPzwFmqw==;
+	bh=56A1oJMaE0h72EKo4OmbP0BNv9FrgtnYUW/oiuyc1Dc=; b=gucYtzybPZXDYvK7PZKWDoPOYT
+	WZPBptkwsvh6yx0Ljw2tfef5gUE6++UhEIHXodajK087OqerBSj6MYND0VU89wEbbvA/4mfBNEHmf
+	hvI9FHF4WmzMmVxaYIy30/ufekDplipYIb0lmM2ytEsd1frfI/9mRfifYU5iM+YFlHfMFzR4NE1I5
+	c2PyUPchwqKspy23IK0N2k7WfKx4axnZ8s/PGmW95HuerMePu6jaeeEYmVSiwUkSNLNF3QmHoz1Qu
+	bganxQxit/0k2EtXEnPzI2LPZLImC1wOTKaG32Fkmfuftw5Mhi05a3xR2bwCFJv6oJUilfIhZLDp+
+	27xFk/6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfaru-00000007kOi-135M;
-	Mon, 21 Dec 2026 10:43:50 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfb18-00000007mWh-21AQ;
+	Mon, 21 Dec 2026 10:53:22 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfaro-00000007kKl-1lvO;
-	Mon, 21 Dec 2026 10:43:44 +0000
+	id 1xfb16-00000007mWR-13Ec
+	for linux-riscv@lists.infradead.org;
+	Mon, 21 Dec 2026 10:53:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 228FD40B61;
-	Mon, 21 Dec 2026 10:43:43 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797849823;
-	b=lQAwJw0OxzWM2gzWcrtG8hMgxAQbFt7xkRWPcWw4xBhoyY3D1Agav9YD1dpRcmHyj2HP
-	 jQkQML1GxGTACNdZd8dFRna4fUHfBaDwwSPWzhBwMc9fLgleSk7tRfiEisd41RoeIYfMq
-	 ILe1EGgvrSocC2Q4LPHIDFOvH0aLOFgokTNwJrKByf9KSfayL8NSkFL6iRcXnEUyY9SLu
-	 F28LQefPpvNxfCkHi+nXELT5V0T/n2bscPjZexeRJVKsc3YhYLQ+AjNz0JqUrxr8yhnhY
-	 usTRKYrGrQVtFVOl+RNEWvyqLAwEZA3gSzwn7xlEP3EX4LbwekHmxIeu8j6/avjhK+A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797849823;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SNs2TzEQsbvRl9rYggQChntu2dRxUVME33+zJlvqFiw=;
-	b=h19hbpV95j/EpOSfPLKc3BVmYTPnzlX5Xy1uLL0vrY5GotShfAoMsVcgtwnu1YbdHWrO
-	 Oq+dYAonfpMGE3BrI4v36+N0NCxtOUN+Devm9a9yVWsNWUM7HqTR5YXUebOTCkAidv1hB
-	 MWz3FFdYN878HhZzmpDD8lfQLTStSGnGSwaq+Zjjz520TxnIEUizHL66xhzcGqp/CxwoL
-	 fl/41oT5Pek4ypnzHfsek8HoyxqZlEAYHzn3yj9fxaezcYyFPE6WbhJSO7BphlPhl07EO
-	 MPBIRuQE166nMXxl+dySjyagJvH0K4hcaOD4mMntI3xfXOvvHu39zBHCIO8dTh2TJjg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A1781F00AC4;
-	Mon, 21 Dec 2026 10:43:42 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B158461C7E;
+	Mon, 21 Dec 2026 10:53:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8951F000D9;
+	Mon, 21 Dec 2026 10:53:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849823;
-	bh=SNs2TzEQsbvRl9rYggQChntu2dRxUVME33+zJlvqFiw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IcU6MP4HH67dc2vtGFOsk0mA0/yWS4AfSEs4XR7mgULaDG4yER5ECTXTwNds7AQCe
-	 Zu3mK44Gb6Ad/boTgOd9TkTyBSv5AuRhPr6SIi8Bw1fP2PwMECRGqcUjQ76anGgDi7
-	 /+lRZd88hq9DUZWq6spG96ztP7KSeh8fIBZ/sKMZ+Tuu6NFKGNgvQfC69ByltIy7+v
-	 tcx3EhqSsoM41YhaYw4b8l3IkJWHcx+tzjxL7gVmOsIQ69HZ2KmKyE11Xkcfv3LNDW
-	 HvkdrUZf7kdRwYRjD3PXtCoC3pouB20G2mor4jFeh7S5GiyuvdvwfL1mWev1aZh8S1
-	 0Vj6I1e5oC88w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A539561C2;
-	Mon, 21 Dec 2026 10:43:40 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 18:43:40 +0800
-Subject: [PATCH 5/5] mm/debug_vm_pgtable: add pud_protnone_tests()
+	s=k20260515; t=1797850399;
+	bh=FfCTqdksIeAGCS6BCulenOq3XLyN72Cu+5juniDONSQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LxRikdW5ZJxzeD1GKHR0Dg2Xc0CnxNmjHrGi5ntuv8WqWxxg7dsNp4GeTyh1ndtjO
+	 aOErsIobOWAlJGN8snUvTboshvFwCiJpfJ63DnuQketFjqNNuJX77zNC2jZo+EFm0E
+	 XxsJeTzoSIO49ftH2OoIbMkl1kC5B6VBoqy2NCkdcsWjVYX5bUEDdC46N1aYH9ZSHJ
+	 Mo9cltgvjs3LuaqK9tSIyZBBHc7QGV+4c5EhORfnUAmTE8vzgBZoX3keQtWGX2hkLV
+	 xrfpKiG03StPVtyUywujiSw4EQdWW4uoG4hnItMGUY5mpOcX4ADk6OZIjNO52B/HQH
+	 DzV1ldyldDnaA==
+Date: Mon, 21 Dec 2026 10:53:15 +0000
+From: Yixun Lan <dlan@kernel.org>
+To: pengshun2007@gmail.com
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	linux-can@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>
+Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP
+ CAN controllers
+Message-ID: <20261221105315-GKA342804@kernel.org>
+References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
+ <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-5-ad2d165c88a4@gmail.com>
-References: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
-In-Reply-To: <20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, 
- Dave Hansen <dave.hansen@linux.intel.com>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>, 
- Guillaume Morin <guillaume@morinfr.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>, 
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
- Christian Borntraeger <borntraeger@linux.ibm.com>, 
- Sven Schnelle <svens@linux.ibm.com>, 
- Martin Schwidefsky <schwidefsky@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-s390@vger.kernel.org, linux-arch@vger.kernel.org, 
- Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849817; l=2015;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=0U3T0iu5LLMZnNQeKAeHUBWbOYRppgESX8bZ+L5XZRE=;
- b=KmCnqu36/31VydkFMi4CWAVArLqE595dYXZtjU9thHHEeCTxt2qvA0vrYA915ekG8bPZM/YM+
- JfbYicm2tMRCzF9239DZO9x5oQKtiUDzKiNw4INqsvJce6ZTqvr0YiO
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Content-Disposition: inline
+In-Reply-To: <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -134,77 +75,125 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Reply-To: pavee.zheng@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+Hi Peng,
 
-Add a boot-time pgtable helper test matching pte_protnone_tests() and
-pmd_protnone_tests() to verify that a PROT_NONE huge PUD entry satisfies
-pud_protnone(), pud_present(), and pud_leaf() on architectures with
-CONFIG_ARCH_HAS_PTE_PROTNONE and CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD.
+On 16:35 Mon 21 Dec     , Peng Shun via B4 Relay wrote:
+> From: Peng Shun <pengshun2007@gmail.com>
+> 
+> Add the five FlexCAN controllers in the application processor
+> domain. Each has a 16 KiB register window, an APB bus clock, a
+> functional clock and an APBC reset.
+> 
+..
+> Select protocol clock source 0 as in the vendor device tree. The
+> driver defaults to source 1 if the property is absent. Leave the
+> functional clock rate unchanged and use the INT0 interrupt for
+> each controller, matching the vendor configuration.
+> 
+Could you clarify the actual reason behind to choose clock source 0,
+or what the register bit FLEXCAN_CTRL_CLK_SRC means for SpacemiT IP?
+Not we do like this but copy from vendor.
 
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
- mm/debug_vm_pgtable.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+> Keep the nodes disabled so boards can enable the controllers they
+> route to a transceiver.
+> 
+No need to repeat above, I think it's a default policy that to have
+device status set as disabled, then enable at board DT level.
 
-diff --git a/mm/debug_vm_pgtable.c b/mm/debug_vm_pgtable.c
-index 2875fd22d7bb..403894df1c28 100644
---- a/mm/debug_vm_pgtable.c
-+++ b/mm/debug_vm_pgtable.c
-@@ -696,8 +696,30 @@ static void __init pmd_protnone_tests(struct pgtable_debug_args *args)
- 	WARN_ON(!pmd_protnone(pmd));
- 	WARN_ON(!pmd_present(pmd));
- }
-+
-+#ifdef CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD
-+static void __init pud_protnone_tests(struct pgtable_debug_args *args)
-+{
-+	pud_t pud;
-+
-+	if (!IS_ENABLED(CONFIG_ARCH_HAS_PTE_PROTNONE))
-+		return;
-+
-+	if (!has_transparent_pud_hugepage())
-+		return;
-+
-+	pr_debug("Validating PUD protnone\n");
-+	pud = pud_mkhuge(pfn_pud(args->fixed_pud_pfn, args->page_prot_none));
-+	WARN_ON(!pud_protnone(pud));
-+	WARN_ON(!pud_present(pud));
-+	WARN_ON(!pud_leaf(pud));
-+}
-+#else  /* !CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD */
-+static void __init pud_protnone_tests(struct pgtable_debug_args *args) { }
-+#endif /* CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD */
- #else  /* !CONFIG_TRANSPARENT_HUGEPAGE */
- static void __init pmd_protnone_tests(struct pgtable_debug_args *args) { }
-+static void __init pud_protnone_tests(struct pgtable_debug_args *args) { }
- #endif /* CONFIG_TRANSPARENT_HUGEPAGE */
- 
- static void __init pte_soft_dirty_tests(struct pgtable_debug_args *args)
-@@ -1315,6 +1337,7 @@ static int __init debug_vm_pgtable(void)
- 	pte_special_tests(&args);
- 	pte_protnone_tests(&args);
- 	pmd_protnone_tests(&args);
-+	pud_protnone_tests(&args);
- 
- 	pte_soft_dirty_tests(&args);
- 	pmd_soft_dirty_tests(&args);
+> Signed-off-by: Peng Shun <pengshun2007@gmail.com>
+> ---
+>  arch/riscv/boot/dts/spacemit/k3.dtsi | 60 ++++++++++++++++++++++++++++++++++++
+>  1 file changed, 60 insertions(+)
+> 
+> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
+> index e89d2cc5ca8c..716c7515d777 100644
+> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
+> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
+> @@ -1276,6 +1276,66 @@
+>  			status = "disabled";
+>  		};
+>  
+> +		can0: can@d4028000 {
+> +			compatible = "spacemit,k3-flexcan", "spacemit,k1-flexcan";
+> +			reg = <0x0 0xd4028000 0x0 0x4000>;
+> +			clocks = <&syscon_apbc CLK_APBC_CAN0_BUS>,
+> +				 <&syscon_apbc CLK_APBC_CAN0>;
+> +			clock-names = "ipg", "per";
+> +			resets = <&syscon_apbc RESET_APBC_CAN0>;
+> +			interrupts = <161 IRQ_TYPE_LEVEL_HIGH>;
+> +			fsl,clk-source = /bits/ 8 <0>;
+> +			status = "disabled";
+> +		};
+> +
+> +		can1: can@d402c000 {
+> +			compatible = "spacemit,k3-flexcan", "spacemit,k1-flexcan";
+> +			reg = <0x0 0xd402c000 0x0 0x4000>;
+> +			clocks = <&syscon_apbc CLK_APBC_CAN1_BUS>,
+> +				 <&syscon_apbc CLK_APBC_CAN1>;
+> +			clock-names = "ipg", "per";
+> +			resets = <&syscon_apbc RESET_APBC_CAN1>;
+> +			interrupts = <163 IRQ_TYPE_LEVEL_HIGH>;
+> +			fsl,clk-source = /bits/ 8 <0>;
+> +			status = "disabled";
+> +		};
+> +
+> +		can2: can@d4034000 {
+> +			compatible = "spacemit,k3-flexcan", "spacemit,k1-flexcan";
+> +			reg = <0x0 0xd4034000 0x0 0x4000>;
+> +			clocks = <&syscon_apbc CLK_APBC_CAN2_BUS>,
+> +				 <&syscon_apbc CLK_APBC_CAN2>;
+> +			clock-names = "ipg", "per";
+> +			resets = <&syscon_apbc RESET_APBC_CAN2>;
+> +			interrupts = <165 IRQ_TYPE_LEVEL_HIGH>;
+> +			fsl,clk-source = /bits/ 8 <0>;
+> +			status = "disabled";
+> +		};
+> +
+> +		can3: can@d4038000 {
+> +			compatible = "spacemit,k3-flexcan", "spacemit,k1-flexcan";
+> +			reg = <0x0 0xd4038000 0x0 0x4000>;
+> +			clocks = <&syscon_apbc CLK_APBC_CAN3_BUS>,
+> +				 <&syscon_apbc CLK_APBC_CAN3>;
+> +			clock-names = "ipg", "per";
+> +			resets = <&syscon_apbc RESET_APBC_CAN3>;
+> +			interrupts = <167 IRQ_TYPE_LEVEL_HIGH>;
+> +			fsl,clk-source = /bits/ 8 <0>;
+> +			status = "disabled";
+> +		};
+> +
+> +		can4: can@d403c000 {
+> +			compatible = "spacemit,k3-flexcan", "spacemit,k1-flexcan";
+> +			reg = <0x0 0xd403c000 0x0 0x4000>;
+> +			clocks = <&syscon_apbc CLK_APBC_CAN4_BUS>,
+> +				 <&syscon_apbc CLK_APBC_CAN4>;
+> +			clock-names = "ipg", "per";
+> +			resets = <&syscon_apbc RESET_APBC_CAN4>;
+> +			interrupts = <169 IRQ_TYPE_LEVEL_HIGH>;
+> +			fsl,clk-source = /bits/ 8 <0>;
+> +			status = "disabled";
+> +		};
+> +
+>  		spi0: spi@d4040000 {
+>  			compatible = "spacemit,k3-spi", "spacemit,k1-spi";
+>  			reg = <0x0 0xd4040000 0x0 0x30>;
+> 
+> -- 
+> 2.56.1
+> 
+> 
 
 -- 
-Git-157)
-
-
+Yixun Lan (dlan)
 
 _______________________________________________
 linux-riscv mailing list
