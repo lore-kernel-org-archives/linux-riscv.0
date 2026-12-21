@@ -2,86 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C86606A31A
-	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 04:31:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA8F606A31A
+	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 05:04:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J9YGh9k4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aNH0xmdM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QHhdg0sX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=d+c6Y1mEUp7tRlffZgxRTykNQBT89ANiP71cRLbq3KQ=; b=J9YGh9k4M1pFFl+qumyKHclOie
-	eaKwHl0psKvpTkGbMyQ6LaMIiYsCWEFpFypP5GDG8DkrK+yEuRX2Ps7MtmPpDcrGJeQ2lwtmKfpow
-	8lKmN/CCJMgWoPAHBjo9G+UnQF9dffC7lojX5qV8Dm9y73QYhwXSsvrx9LfCXS3dBgi9LQZcy2nGD
-	TrLh2JPz0tJ16fK32FA/8wCfPp2Mm0jZzouM55Cr3jEO6DzfP8KqlxxoP1W9QqcAgXF7TXdLo3wAt
-	/NgNi5pKIk7wc8yPmDvd9sYVw87GUOqXnoKqWWsyWMCCXs5GeatkqEsTz/TBpkSbTQa6tVMdSOtEG
-	3QL/5Zhg==;
+	bh=U5Cu5g0ygrbNFfdo7g/zEei314s9SB/w1sQZ1LXqvw0=; b=QHhdg0sX4qw4Tm3YQ44nTRM667
+	k/3ydk3H9sxJNEBrkuqzhWLTpjIg1sABdrxGj+g1X6TbovgkNlHbKuwLsywcFZ3AYaeiDdOE/eiDR
+	avWcKeee2z5BHOdA7c0ji+HWMC5wKx+MzfwwITlMrfopJMNFvIrBX6aita4XTBZ0gf3yfSVQ2/oLQ
+	XlifjtyWSOJFfb1ywmWhJ0MgQwDrT13YO5FLrDaWW8wxNkZA+rxOOkJwEXgLODtuRo7YQIPc2zcAR
+	MFbeKeEYqUTcAdSvYFBVba2tg63PpxQo3cX3lBF4HMxHqtZQy85/+x/8ug88IH8/oZasP6VjEBRp+
+	B45KQfZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfV3F-00000007ALI-3otG;
-	Mon, 21 Dec 2026 04:31:09 +0000
-Received: from mgamail.intel.com ([192.198.163.9])
+	id 1xfVZh-00000007BV8-3WeJ;
+	Mon, 21 Dec 2026 05:04:41 +0000
+Received: from smtp25.cstnet.cn ([159.226.251.25] helo=cstnet.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfV37-00000007AKD-3dSH;
-	Mon, 21 Dec 2026 04:31:08 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797827462; x=1829363462;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=AJHW2LzSeVThTGNNOknDQ0HmSZTD3xZjhyqbovP4yH0=;
-  b=aNH0xmdMDp0AJQzL4UyKl9T5RrUAnWO3BCrkE+/Vo5stX/1O59DiXQjD
-   +GcWzNzFmzrD5SORrvfaom2Fg9oKyNbV2T+rbsPCl6imz1KJUIl6JfpKH
-   VnYn9571vZG+ay4mGa+GNLeoWK6YQxdMC1GdyEHRWG4+YT7aWT+L2PAHE
-   U9xMy85anXsGAxZq7FaWjRYNkxpDEqk7rf1lHaj+9XdCSCiGfT6gw4DER
-   TTRWYDNDXD6rl3QLspZrCL3YPIYqNcTy1H9uSxdLgVZlpY0fy+oe/aaw2
-   Fj0+TL/byxrjpxOL50GOjS2ajuPECHUqnQip5P6xJHZPY4JG3g7Ci3cP4
-   Q==;
-X-CSE-ConnectionGUID: jN/qdwOLSlWiLa9buv2YzA==
-X-CSE-MsgGUID: L6Z46haVR3aw9YzVySq2eg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6765474"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6765474"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 20:31:00 -0800
-X-CSE-ConnectionGUID: ByeW8wyST9Oevsykg0ZrMQ==
-X-CSE-MsgGUID: WW6BANsyQ0iqGDnq8TMyvQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18641165"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 20 Dec 2026 20:30:56 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfV2z-000000000Jn-3zwN;
-	Mon, 21 Dec 2026 04:30:53 +0000
-Date: Mon, 21 Dec 2026 05:30:37 +0100
-From: kernel test robot <lkp@intel.com>
-To: =?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
-	linux-riscv@lists.infradead.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Anup Patel <anup@brainfault.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	=?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Atish Patra <atish.patra@linux.dev>,
-	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-Subject: Re: [PATCH 6/7] RISCV: KVM: add SBI SSE extension support
-Message-ID: <20261221052721.8BQgEnNE-lkp@intel.com>
-References: <20261220140727.1258131-7-clement.leger@linux.dev>
+	id 1xfVZf-00000007BUD-1WJr
+	for linux-riscv@lists.infradead.org;
+	Mon, 21 Dec 2026 05:04:41 +0000
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-05 (Coremail) with SMTP id zQCowACnCkRdsyhrn4eBAA--.2269S3;
+	Mon, 21 Dec 2026 13:04:32 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org
+Subject: [PATCH] riscv: dma-noncoherent: add memory clobber to ALT_CMO_OP and
+ trailing mb()
+Date: Mon, 21 Dec 2026 05:04:29 -0000
+Message-ID: <179782946957.3834726.8384107764412586715@otcaix.iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261220140727.1258131-7-clement.leger@linux.dev>
+X-CM-TRANSID: zQCowACnCkRdsyhrn4eBAA--.2269S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7WFykuF4rAF4furWxJr48tFb_yoW8tr47pF
+	4v9F1rKrWruryxGry7Ka4q9w15Ja9Yga9xt347C3s7Aa98XayxurnYkw17Zry8JF1jg34r
+	ua9IkFy5uF4DG3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Jrv_JF4l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
+	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0E
+	x4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262
+	kKe7AKxVWUAVWUtwCY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
+	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
+	AF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1l
+	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCw
+	CI42IY6I8E87Iv67AKxVWxJVW8Jr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsG
+	vfC2KfnxnUUI43ZEXa7IU5lg4PUUUUU==
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_203104_123073_AD88176C 
-X-CRM114-Status: GOOD (  11.09  )
-X-Spam-Score: -5.7 (-----)
+X-CRM114-CacheID: sfid-20261220_210439_784759_C64F4A77 
+X-CRM114-Status: UNSURE (   4.37  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,103 +74,71 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Cl=E9ment,
+Add `"memory"` to the clobber list of `ALT_CMO_OP` in `arch/riscv/include/asm/errata_list.h` and insert `mb()` after `ALT_CMO_OP(FLUSH, ...)` in `arch_dma_prep_coherent()` (`arch/riscv/mm/dma-noncoherent.c`) to order prior CPU accesses and CMO completion before uncached/DMA use.
 
-kernel test robot noticed the following build errors:
+Affected Location:
+- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+- File: `arch/riscv/mm/dma-noncoherent.c:117`
 
-[auto build test ERROR on kvm/next]
-[also build test ERROR on linus/master v7.4 next-20261218]
-[cannot apply to kvm-riscv/riscv_kvm_next kvm/queue mst-vhost/linux-next kv=
-m/linux-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+```c
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Cl-ment-L-ger/RISCV-=
-KVM-run-vcpu-reset-in-sleepable-process-context/20261220-150719
-base:   https://git.kernel.org/pub/scm/virt/kvm/kvm.git next
-patch link:    https://lore.kernel.org/r/20261220140727.1258131-7-clement.l=
-eger%40linux.dev
-patch subject: [PATCH 6/7] RISCV: KVM: add SBI SSE extension support
-config: riscv-nommu_k210_defconfig (https://download.01.org/0day-ci/archive=
-/20261221/20261221052721.8BQgEnNE-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd7080=
-29e0b2869e80abe31ddb175f7c35361f90)
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261221/20261221052721.8BQgEnNE-lkp@intel.com/reproduce)
+	default:
+		break;
+	}
+}
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221052721.8BQgEnNE-lkp=
-@intel.com/
+void arch_dma_prep_coherent(struct page *page, size_t size)
+{
+	void *flush_addr = page_address(page);
 
-All errors (new ones prefixed by >>):
+#ifdef CONFIG_RISCV_NONSTANDARD_CACHE_OPS
+	if (unlikely(noncoherent_cache_ops.wback_inv)) {
+		noncoherent_cache_ops.wback_inv(page_to_phys(page), size);
+```
 
-   In file included from arch/riscv/kernel/asm-offsets.c:11:
-   In file included from include/linux/ftrace.h:10:
-   In file included from include/linux/trace_recursion.h:5:
-   In file included from include/linux/interrupt.h:11:
-   In file included from include/linux/hardirq.h:11:
-   In file included from ./arch/riscv/include/generated/asm/hardirq.h:1:
-   In file included from include/asm-generic/hardirq.h:17:
-   In file included from include/linux/irq.h:20:
-   In file included from include/linux/io.h:12:
-   In file included from arch/riscv/include/asm/io.h:148:
-   include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic=
- on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-    1209 |         return (port > MMIO_UPPER_LIMIT) ? NULL : PCI_IOBASE + p=
-ort;
-         |                                                   ~~~~~~~~~~ ^
-   In file included from arch/riscv/kernel/asm-offsets.c:13:
-   In file included from arch/riscv/include/asm/kvm_host.h:26:
->> arch/riscv/include/asm/kvm_vcpu_sbi_sse.h:55:9: error: use of undeclared=
- identifier 'SBI_ERR_NOT_SUPPORTED'; did you mean 'DEV_DMA_NOT_SUPPORTED'?
-      55 |         return SBI_ERR_NOT_SUPPORTED;
-         |                ^~~~~~~~~~~~~~~~~~~~~
-         |                DEV_DMA_NOT_SUPPORTED
-   include/linux/fwnode.h:24:2: note: 'DEV_DMA_NOT_SUPPORTED' declared here
-      24 |         DEV_DMA_NOT_SUPPORTED,
-         |         ^
-   1 warning and 1 error generated.
-   make[3]: *** [scripts/Makefile.build:185: arch/riscv/kernel/asm-offsets.=
-s] Error 1
-   make[3]: Target 'prepare' not remade because of errors.
-   make[2]: *** [Makefile:1417: prepare0] Error 2
-   make[2]: Target 'prepare' not remade because of errors.
-   make[1]: *** [Makefile:248: __sub-make] Error 2
-   make[1]: Target 'prepare' not remade because of errors.
-   make: *** [Makefile:248: __sub-make] Error 2
-   make: Target 'prepare' not remade because of errors.
+Analysis:
+RISC-V non-coherent DMA ordering omission in `arch/riscv/mm/dma-noncoherent.c` (`arch_dma_prep_coherent` at line 117 / `ALT_CMO_OP` at line 128 and `arch/riscv/include/asm/errata_list.h:101`).
 
+Verification:
+`riscv64-linux-gnu-gcc 13.3.0 -O2 -S` confirms the current `ALT_CMO_OP` expansion emits only the `a0` clobber without `"memory"` or a trailing `fence`, whereas adding `"memory"` and `fence iorw, iorw` orders prior zeroing/stores before subsequent non-coherent DMA access. Full RISC-V kernel build was not run.
 
-vim +55 arch/riscv/include/asm/kvm_vcpu_sbi_sse.h
+Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+---
+diff --git a/arch/riscv/include/asm/errata_list.h b/arch/riscv/include/asm/errata_list.h
+--- a/arch/riscv/include/asm/errata_list.h
++++ b/arch/riscv/include/asm/errata_list.h
+@@ -112,7 +112,7 @@
+ 	: : "r"(_cachesize),						\
+ 	    "r"((unsigned long)(_start) & ~((_cachesize) - 1UL)),	\
+ 	    "r"((unsigned long)(_start) + (_size))			\
+-	: "a0")
++	: "a0", "memory")
+ 
+ #define THEAD_C9XX_RV_IRQ_PMU			17
+ #define THEAD_C9XX_CSR_SCOUNTEROF		0x5c5
+diff --git a/arch/riscv/mm/dma-noncoherent.c b/arch/riscv/mm/dma-noncoherent.c
+--- a/arch/riscv/mm/dma-noncoherent.c
++++ b/arch/riscv/mm/dma-noncoherent.c
+@@ -126,6 +126,7 @@
+ #endif
+ 
+ 	ALT_CMO_OP(FLUSH, flush_addr, size, riscv_cbom_block_size);
++	mb();
+ }
+ 
+ void arch_setup_dma_ops(struct device *dev, bool coherent)
 
-    52	=
-
-    53	static inline int kvm_sbi_sse_inject_event(struct kvm_vcpu *vcpu, u3=
-2 event_id)
-    54	{
-  > 55		return SBI_ERR_NOT_SUPPORTED;
-    56	}
-    57	=
-
-
--- =
-
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
 
 _______________________________________________
 linux-riscv mailing list
