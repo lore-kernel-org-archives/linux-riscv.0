@@ -2,111 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4DE4606A333
-	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 13:58:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C605E606A31A
+	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 13:59:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fw9cBben;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=o1XCXYbP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G7AaEhfo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=gPAvwYq/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References:Message-ID
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/pnBudo2vgMn9jSfTq6XJ9bnRvAULWwTYFXkCiq+lWI=; b=Fw9cBbenQ5cYP7ulwa05bRawT5
-	dXJxISUujqaIbj0sf6Pbj/jJXwdEUHU5aD4gOLYav0mtDuyVkK57569dRFr9Uz7uFeGQ9vuu3RXpo
-	QekjlMdt/kfWksp8BeAC2iN79mikjDyMA16OAnF3YAAWZpnT4rdCj/GqykET1piEdd4bLc0Y/c5Iy
-	b0UDzqRN3IW6W6+VHQB76wlBdlcJrkTFlG/WonwadSMHxreArM7IxYGrOdo9L7YvRDaaQmk5qaaHT
-	z3z+kirM01CHWcCTlebe0tgMmkzu0pGqaJPPw3tR54lNeBpu/yj+aaSoCrxmh5dBI+0IeVliqTLoA
-	+GrxFmnA==;
+	bh=5JCY6bbq0gPm+DsliAgliIWdOSM8NP4CeaBnuT9P5ZY=; b=G7AaEhfoHbxG3cX4SwlA/+ipwp
+	wNQ5cZY3RrkkFaZRI+6YIiRWtSQIzmkq6SNc8hOHmIfScrxbv8LtFBax4yQ+plI1BGc8fBFKB7Lpo
+	6O+CKHymZH6VN2qEI3WpiTevS+05mVELFD2x+GzEaEsjFaOC7hH85+u82xasAraerObVlj4VkS9RO
+	M3BJoHSIzES0LSzoeC24cI2Lxzoi/tz/hrMwv0svcbcOyAkyJQcSlP62HhSpkoO4VOc/cgGnYi+tF
+	guN2hye1S2yFBxwqIU36GD26A7lOKdvmhEfggMgwZHnLjTFs2ec2fXmO22wNEY3X4brgMQ5XSqPbq
+	fK7HfyKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfduP-00000008E9J-49FQ;
-	Mon, 21 Dec 2026 13:58:37 +0000
-Received: from mx07-00376f01.pphosted.com ([185.132.180.163])
+	id 1xfdva-00000008Eqj-0kU7;
+	Mon, 21 Dec 2026 13:59:50 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfduL-00000008E4P-1RuB
+	id 1xfdvW-00000008EpT-3T3f
 	for linux-riscv@lists.infradead.org;
-	Mon, 21 Dec 2026 13:58:34 +0000
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
-	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BLCqqGp4117360;
-	Mon, 21 Dec 2026 13:58:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=r
-	yVyrgs46cRmEBSahxEusRpNEuxCxU3rUbHMFlTtitM=; b=o1XCXYbPb1sMHInXF
-	a/F3ggArhDHgoI3DSW40qTTVfxdeJWn/a2X2UWhDkmWovu+CfIU1WNX65SEK4A+4
-	zJTA/qQsnKZX5hIrSNcU/1q4nOAT4d1qQ5bgviRSuZecqVn1VPgEMel5AbW3K2n/
-	tFawupowVcLKBWccZhHh4Vi/UgVRb6gNoZX6wtZ5eH7LAs4p7aCSndWnffVkMxIs
-	Tn8fXDcrd4Uj90NWD3bY8zAcsN2ULmymiWnQG5YW8bHPiADRyU1AKThYmr+akihy
-	k6A/S6eBOfa6wRsgGujHQv+U3aRopZx6e+M656ingZcLSJsmqEEnVxkXAK4+7X5b
-	aoQdQ==
-Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jnjw11ha3-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Mon, 21 Dec 2026 13:58:15 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.5.26) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 21 Dec
- 2026 13:58:13 +0000
-From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Mon, 21 Dec 2026 15:57:52 +0200
-Subject: [PATCH v9 6/6] drm/imagination: Avoid loop in configure_seg_mmu()
+	Mon, 21 Dec 2026 13:59:48 +0000
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3A724201A3F;
+	Mon, 21 Dec 2026 14:59:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797861584;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XhDK4K+P/dOFrIBbw87ipw8UiDD/s5EA5WPsplfIihs=;
+	b=gPAvwYq/Q6sz/0VibOCC+hjCXCda0TUVTcdDjin+5jJ+KCQ/500dcGiICdOWJSQlpo/drT
+	gPZW5l85oKLPjcemRWZ/NfdqdUTK+nEoTqBh3pP/dK/r9mW7eTXePXKkzeVEGupwO+DcEq
+	q1bAW/vsgd7OcLWrxRYroZgdakoHnAdCgt2bzdDwNdAtkLDRGJxFpbQ66dWO9thTaFU9nu
+	NJUOG2oIBRiRbVan2L83RsRkqRxc3qZ+nM2LYMKPp5NcZnnBN0uxk6IJwsCb8TYd0Bl8/h
+	yAWBXw0YICljW7xMf6tqHetNeHWe0iG8l053QrteIXFLe3iBfHpK4eKj5xlZag==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797861584; a=rsa-sha256;
+	cv=none;
+	b=cCtMdrhAoGCIh1VkQfMkfGMzITOU8sterwktIVhkTSMsZ8T5JIqagOpBXt4RWZxGBZ7MKS
+	6Xupuj2iGPG4HHMWzy7J8YowaZbOYP/SAFP+ytLkZUTDmCeD+FoRt/iolbVsVOX2sTfQ4n
+	bD+TgCNMk47ALBvA4azFIYrJsLaC64xEeSKYQvjqzqiJIUjMMnXKfgrCNt863p0wUoSDB7
+	Rum6oKD1F/ZASBl9SFWrGb+gOpv5+lUe9TzZ18stleN4/vB614pOJoayqwixmrDe/NTIW8
+	7mu9g+93U/YskrcAf/RSyz49/GtzFAQHehbhMX7zryraI1ah3CQJ9JlPsXJfmg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797861584;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XhDK4K+P/dOFrIBbw87ipw8UiDD/s5EA5WPsplfIihs=;
+	b=AZhpeGBtp11cJpEeaG6o0i4fN0oscPIFXQhldTR24WeoKf9O+5nbfV7Rwir8Qw7H9YmAMF
+	C2kX0NtKauJ7Jhgak8GunXInRHVnmIdqFi0RPGuYgpkhIv73qSmGwNz3nj9cmxEWv0VpNw
+	W6GfwIrqnlzOvn712phBhmfCLFhbcXftq3pevjk9BSNLR5snfRAJNYdVf2vTTwFwKv4vSL
+	NFiBjiL6YqS0s9CO4U36Qg47njfuWEuYtjxzG4clAdtyCPhDExsmpJkd6xlPw73xwf8ugz
+	YY7FcclYagt7ZQGSo403tlmJRxxfAp0GphO0+6j/g+Btt9sUXPpmStJRAlhLXg==
+Date: Mon, 21 Dec 2026 14:59:43 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: shun peng <pengshun2007@gmail.com>
+Cc: Peng Shun via B4 Relay <devnull+pengshun2007.gmail.com@kernel.org>, 
+	Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>, 
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v2 0/3] Add CAN support for SpacemiT K3
+Message-ID: <20261221-fantastic-discreet-alligator-58728a-mkl@pengutronix.de>
+References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
+ <20261221-fluffy-lilac-mantis-12720e-mkl@pengutronix.de>
+ <CAAYdFTd-u3nDQ6nTn7qD8T=NctZcJ0uSD7zHgDQYCWwua4XoDQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID: <20261221-b4-commonize-fw-segment-loading-v9-6-814d2f42b8a7@imgtec.com>
-References: <20261221-b4-commonize-fw-segment-loading-v9-0-814d2f42b8a7@imgtec.com>
-In-Reply-To: <20261221-b4-commonize-fw-segment-loading-v9-0-814d2f42b8a7@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>,
-        Luigi Santivetti
-	<luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Paul Walmsley <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>,
-        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
- Ghiti" <alex@ghiti.fr>,
-        Kees Cook <kees@kernel.org>,
-        "Gustavo A. R. Silva"
-	<gustavoars@kernel.org>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
-        <linux-hardening@vger.kernel.org>,
-        Alexandru Dadu <alexandru.dadu@imgtec.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797861481; l=2609;
- i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=F5I7RqNs7wJl3cxjhBm2V/H63hiR40S+Q9GGGY4aKRY=;
- b=qfGPys2kVTVyw25TkJfyTzpxeDzoXfVybg5SmFqL90iyTaGwBvOeANs1LvW+w5lpwbrNjgahW
- mrRafEG+S72Ak8cRv2oqPhw+v85BAbCs8A44jOAMLc064EwHPHWPRix
-X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
- pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfXxzZYtk0lCiG2
- WN1k2ZO8MjC7MqVw6nlJxJ9ePAWh0W9Gv1jft3vsLtewl0SobRE1v75XwGW6l66pJlBB7EJXhRB
- 83Grbpxjduplrw0NRLQT7f6XOQsPPYMmWnzO9b/imSfsSdgzcPcUyKENLwCezdYxyymQEV7Tsxg
- eZbBuNksBFtmsHkGgnNgjlK1h+/KGtzQYDdXE0/9E3UZqOxLsX+p7+gfwfpz/uNdMpRCRwW7nt7
- BksS64FEP4sU4AFyJrlEj7CrFb2e8XursP2BQ34sEFz3RQyFVKytiY3V4EWAc7nxsj1mQD5uCn4
- DCwrSp4Gym04ZNE3PXPyRtmzQx0/DDqisH0Y8QYqw/FinInnX1+BbISgdUMtoWt6BXJ6ekBgdsw
- I6zyTbXDimwSowwjHLZDQF+E3D5yfb1y98RJN+CJ91ctK7jypPgKNI/jNi0L8pkzuz47lFfAnk5
- IiK2qpyoqg9UyLl5ziA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX0mF8Rpud2JxD
- c1T7khVd/Jv+yb1BjsfiNALkihLqbJstVtpYC79J1juFyNbxItKqgAuiU9UYuhRpawhUnGEMcpD
- tzS7l6+KjTLh9KZVkGDKBOocpDHGjw0=
-X-Proofpoint-GUID: poZUfsxWmumH3yI2EIn--uE3Ff7Y6XYV
-X-Authority-Analysis: v=2.4 cv=Uuv2pOwB c=1 sm=1 tr=0 ts=6b293077 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=h_3jC4m0AyQA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=QCQhwHkl_peZ8KiaWgYA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-ORIG-GUID: poZUfsxWmumH3yI2EIn--uE3Ff7Y6XYV
+In-Reply-To: <CAAYdFTd-u3nDQ6nTn7qD8T=NctZcJ0uSD7zHgDQYCWwua4XoDQ@mail.gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_055833_691800_31630372 
-X-CRM114-Status: GOOD (  13.93  )
+X-CRM114-CacheID: sfid-20261221_055947_015826_AE0C9E02 
+X-CRM114-Status: GOOD (  21.75  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,91 +98,102 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============1550084687101502383=="
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alessio Belle <alessio.belle@imgtec.com>
 
-Use recently added API to directly find the one section the code is
-looking for.
+--===============1550084687101502383==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qempoajzorn6syyj"
+Content-Disposition: inline
 
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
-Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
----
- drivers/gpu/drm/imagination/pvr_fw_meta.c | 44 +++++++++++++++----------------
- 1 file changed, 21 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 2987076d52ce..7955277c99fa 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -352,32 +352,30 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
- static void
- configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- {
--	u64 data_seg_gpu_addr =
--		pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.segments[PVR_FW_SEGMENT_DATA].obj);
--	u64 seg_out_addr_top =
--		PVR_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
--					      PVR_FW_SEGMMU_META_BIFDM_ID);
-+	const struct pvr_fw_section_desc *data =
-+		pvr_fw_get_section_desc(pvr_dev, PVR_FW_SECTION_PRIVATE_DATA);
-+	struct pvr_fw_object *data_obj =
-+		pvr_dev->fw_dev.mem.segments[PVR_FW_SEGMENT_DATA].obj;
-+	u64 data_gpu_addr = pvr_fw_obj_get_gpu_addr(data_obj);
-+	u64 seg_out_addr = data_gpu_addr + data->alloc_offset;
-+	u32 data_base_addr = data->base_addr;
-+	u32 data_size = data->size;
- 
--	pvr_for_each_fw_section_desc(pvr_dev->fw_dev.metadata, desc) {
--		/*
--		 * FW code is using the bootloader segment which is already
--		 * configured on boot. FW coremem code and data don't use the
--		 * segment MMU. Only the FW data segment needs to be configured.
--		 */
--		if (desc->segment == PVR_FW_SEGMENT_DATA) {
--			u32 seg_id = PVR_FW_SEGMMU_DATA_ID;
--			u64 seg_out_addr = data_seg_gpu_addr;
--
--			seg_out_addr += desc->alloc_offset;
--			seg_out_addr |= seg_out_addr_top;
-+	/*
-+	 * FW code is using the bootloader segment which is already configured on boot.
-+	 * FW coremem code and data don't use the segment MMU. Only the FW data segment
-+	 * needs to be configured.
-+	 */
- 
--			/* Write the sequence to the bootldr. */
--			configure_seg_id(seg_out_addr, desc->base_addr,
--					 desc->size, seg_id, boot_conf_ptr);
-+	seg_out_addr |= PVR_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
-+						      PVR_FW_SEGMMU_META_BIFDM_ID);
- 
--			break;
--		}
--	}
-+	/* Write the sequence to the bootloader. */
-+	configure_seg_id(seg_out_addr,
-+			 data_base_addr,
-+			 data_size,
-+			 PVR_FW_SEGMMU_DATA_ID,
-+			 boot_conf_ptr);
- }
- 
- static void
+--qempoajzorn6syyj
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 0/3] Add CAN support for SpacemiT K3
+MIME-Version: 1.0
 
--- 
-2.43.0
+On 21.12.2026 21:09:34, shun peng wrote:
+> Hi Marc,
+>
+> > When the CAN controller is not in loopback mode and connected to a bus,
+> > you should get first an error warning and then a error passive IRQ. What
+> > show the error counters when you start sending CAN frames?
+>
+> Both error counters stayed at zero, and INT1 never triggered in my
+> previous test. However, I noticed that I hadn't configured pinctrl
+> to mux the CAN pins to the controller, so I muxed GPIO45 to
+> CAN0_RXD while leaving CAN0_TXD unmuxed and tried again.
 
+:)
+
+> Without an external CAN bus, I was able to trigger bit errors.
+> The TX error counter increased and INT1 fired.
+
+Nice!
+
+> > Maybe the busoff and error interrupts are wired to INT1.
+>
+> You're right! I tested BOFF_MSK, ERR_MSK and TWRN_MSK individually.
+> Each triggered INT1, while INT0 remained quiet.
+>
+> I then registered flexcan_irq() for INT1 as well. At 50 kbit/s,
+> I saw the TEC reach 96 and then 128, followed by bus-off. The
+> driver correctly reported all three state transitions. I also
+> reproduced them at 500 kbit/s.
+>
+> I'm planning to add support for this two-IRQ layout in v3. Would
+> a new quirk similar to FLEXCAN_QUIRK_NR_IRQ_3 make sense here,
+> or would you prefer a different approach?
+
+Can you re-base your patch to [1], which applied to current
+net-next/main. I think the K3 needs FLEXCAN_QUIRK_IRQ_BERR. However the
+series [1] still needs 1 or 2 tweaks.
+
+[1] https://lore.kernel.org/all/20261221-flexcan-s32-v8-0-8c9c843df9ea@peng=
+utronix.de/
+
+regards,
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--qempoajzorn6syyj
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaykwzQAKCRDMOmT6rpmt
+0lDAAP4kS8Kf+eWnkcD47CuaxcMLdUUgpmohx0S53k9fWZ0DjgEArl4FGNNFT20r
+L1anuXCnBRu5cqiZVhFnJf6AmxdrAgY=
+=A4nq
+-----END PGP SIGNATURE-----
+
+--qempoajzorn6syyj--
+
+
+--===============1550084687101502383==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
+
+--===============1550084687101502383==--
+
