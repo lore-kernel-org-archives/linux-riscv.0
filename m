@@ -2,86 +2,130 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20EB2606A31A
-	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 02:19:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7F5606A31A
+	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 02:36:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2bKhKiLs;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gfSdmuE1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iru2UGb/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KlH1R3kX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Y7YqLhJu/vCBu9XB5UktmXLBwo9gO+n0ZMOaNbPIA8U=; b=2bKhKiLscstS/h0XV7kLtzkUKl
-	PfGE5xg8NFnSy+7yxeVc1zNFRdzX7iHJUeZXYhsLTii6LY1GPF6HCdsBybxTZckjMBp77jE9jhsl6
-	PMHeRaq154zRhpRHAZ+/0F1Ld5N/OcSCXMChxI+WmNC3YMzQEcz476Pl3+2m7raPU5ZuaiFMNRTRt
-	uG0IlUsmJEIYdw9TJ1qN/9yV5o70V89G4pxfyNS5FSnuzZ1rnBUoaqKCkIUGR2/IUg/k3ompLRg2d
-	oo3V6lWM653qf8g5D/F4oAb1u6VbSUYNfR/4DusK4h15R6EKEHjmy85PD1TfiJiwFMB2QO/ZZzUjA
-	td+fIkzA==;
+	bh=WSN5H3TuMJaYCiyoxnopVdmKshOtIuXRw9PyV0PCzfM=; b=iru2UGb/cito7Rozeerj/mXvxX
+	1Ha+/sZbC5FlxpsVTBsxjxgUdAch7xihf3wSJVRMGI/kd7/61blgSOlSLenckNY0D7ZE7RNBQ3C2T
+	nDmZFRolIyMyAg3aJc7oCRRxqXSCEgby92NUTpsQkVwlh/izvkH0dsxDj8PZLL1BOnlVb6ooQSGbU
+	2dK6LWwTO6UodQAp5tG2d7bpBin8eGcDq2Wjj63djba9WOQjAlH8BFYFrZ1ALMWihHSoOSu2VbmAn
+	h4cga4Uw/T57wQ58+rDcv5PpFiEKkQcGeDTJuqT3CEqfwIdanntbl3g5bkR8qwBgePuu6L9GejAl8
+	umF33CZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfSzQ-000000074VA-0D9E;
-	Mon, 21 Dec 2026 02:19:04 +0000
-Received: from mgamail.intel.com ([198.175.65.10])
+	id 1xfTFj-000000075pr-21hu;
+	Mon, 21 Dec 2026 02:35:55 +0000
+Received: from mail-ot1-x32d.google.com ([2607:f8b0:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfSzJ-000000074TA-1qDu;
-	Mon, 21 Dec 2026 02:19:02 +0000
+	id 1xfTFg-000000075pH-09Ec
+	for linux-riscv@lists.infradead.org;
+	Mon, 21 Dec 2026 02:35:53 +0000
+Received: by mail-ot1-x32d.google.com with SMTP id 46e09a7af769-866668b9765so222655a34.3
+        for <linux-riscv@lists.infradead.org>; Sun, 20 Dec 2026 18:35:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797820548; cv=none;
+        d=google.com; s=arc-20260327;
+        b=E/JLW1F6pineNHdh45DfAnAwuHzS3aXEvaRtuzzU44OI5tHA7iRWnd/KRGwUk6qKKv
+         y1uXbCb4EF0ug0L530G8BNCdMZKQG1zf/Ls+yMnDFkyW01+7JvL65aKGAKuNRvjR4pfp
+         DF1++Q+4aZSUbwkYNjvPG0BN/PWl4tJEOzmeI5XzPEdK6LyLaH+XZQjflfg66q7ewG4H
+         CVCwzfIQ62nVuRQ+0pHrfGcdfesc6qj2LD68T5j6I+JyeSo9cwS44PRUoUk5SDLHIcDd
+         Hvk2mLXaLk2gSRrhLn+0XwBkwstSnkKXUUfPF1rvR6GkFBR+gPR5AulNvyvrtvF72wa5
+         IJ/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Rc1JbGkHotFo1QYLVmTvf/6B9qJBCsQ0eQfuccjkfpk=;
+        fh=TP40xz9hnL96SFFS+Llepl0Ef07Hxm9R2T98ordVn6s=;
+        b=Wb3+BupyiAhxAv9tG1oGfr4PizlmA6qgDeg9iTsVRM6DO/ltI4mcA0fSMMRIqnBt8t
+         gQuR4GeCnEpXmdNLhaBpzF3qwOoYxgLZs5gpfUyBAYCaE54/+/CoR5Btz70ocTC7m+76
+         AGYe5oQNIbaedH1coZkCHk33s+f/ktILnLLGqtcAtwf8E+J71HETjAvZcxSUT4SCKr1k
+         tZyNQ4c3ptu4ausFsn3sjTnB3agON4OY6dtWflc7aQNq6F7TEyt6xVilHCvq8BYgrJRl
+         fHYAOWobT5jZULPajXsBdUeYyGhGiEX46Um99izw4h9Wyc9BZHX0R4Op+ftCZIbu+Las
+         GdUQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797819537; x=1829355537;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=jcJYW6ysS2GyzfEOjQr/PV9J5/i6R09Odcpb5ro5xNE=;
-  b=gfSdmuE1zJ4INGXNCrZ1rKojq12LBzfEcACAhyX/2kcL9uUi7gmQ2zdB
-   7CApRBjJlmFkM+EgJm2fWLEQz/t6OexbL8gHErM/F0UAUkz4C+W2C48nC
-   3uqhtus/1QCOPCuLU22tktJ4VYKuGAGknnPUgSBla270ml1PwnEhj+aGO
-   oUKFH/6QaTmadZPYQTGFf2iQBL1lBiBKIXZ+PHoK+U+YFuO4QiII3aKSb
-   dSfPcgV7p9csdxh6KS+Fyo0lGYt0dm1UB29vNM+80mrwy8KOEM9IOXoEO
-   EuxXMQrapO3LE7CikAfhSgXHW0oQUhFbh4a7HwJFDHZvHrFNZ0bFGrMhp
-   g==;
-X-CSE-ConnectionGUID: ifKKr8/bQBCuYiBuUh0UaQ==
-X-CSE-MsgGUID: wTGjhqddS5eIxpUmT/LHAA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6859802"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6859802"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:18:56 -0800
-X-CSE-ConnectionGUID: 4M9m3OIUSBKwSBTKb8ub7A==
-X-CSE-MsgGUID: UEIAPZ+4RNGMO9vIXguREQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18649221"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 20 Dec 2026 18:18:53 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfSzD-000000000IR-0BbL;
-	Mon, 21 Dec 2026 02:18:51 +0000
-Date: Mon, 21 Dec 2026 03:18:10 +0100
-From: kernel test robot <lkp@intel.com>
-To: =?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
-	linux-riscv@lists.infradead.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Anup Patel <anup@brainfault.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	=?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Atish Patra <atish.patra@linux.dev>,
-	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-Subject: Re: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
-Message-ID: <20261221030859.YsiqIVo5-lkp@intel.com>
-References: <20261220140727.1258131-8-clement.leger@linux.dev>
+        d=bytedance.com; s=google; t=1797820548; x=1798425348; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Rc1JbGkHotFo1QYLVmTvf/6B9qJBCsQ0eQfuccjkfpk=;
+        b=KlH1R3kXn9G96lMbsNsMeK1MCtdkui8hwml7Z6Os3KquLVofP8NzYzxaagxttXVRtA
+         0rcJopmU7Df9DUyPVqYgff7aIj/kDPBANZdcce955oET/ZgTi3PB5LDaAuD+fKMbuPO9
+         R8bu0CltMQw5X0lXqwQ+1AO4g2Hg4RHQfJOLkhcd0VZ/hjVzIKMyCestOU1cZqWfrr/b
+         0aDO50W7rD4ZdGmXK6DnxeGP92fkaNhLic+9c7Su4Duz0iOCH+1q2Tl6YxpmFCTBkhSv
+         GSKCMyT1wcR9MRemvEwfw5VflDzuJXgsohpNlD73vQWl5k4BYItWzDC9Tcwi1aJfNUcZ
+         /p6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797820548; x=1798425348;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rc1JbGkHotFo1QYLVmTvf/6B9qJBCsQ0eQfuccjkfpk=;
+        b=xT8+4p5o8TJgB79bes6vsM7QQZyKKDIqq3vptbhZqCnSE58+zdMRWkMix0HMzESK7J
+         weWj5Dc57udbepDUPZ328dHdHGZ9rcZFLiJ/7dQk8q/4BTkeLIcttIUxyQCJlUi+VWOC
+         jbBLTy8Yemwi1PmFvZ8+6vTk6xuvUjCWSRBoGY3OJjRkBHj+vACXnHSeP8qWSIK/KZw2
+         jKYnHnbnbAGtQpU+ExfZbAZFeLiz4dBckX6tER089irM8DCjB+xQQ1agV6s2CVJGPoJn
+         7EgGol516sxDvma6zXjdGOc2861zFxL98caLH9y4Oa1cNg7NBvwi1+O9/f+L7Kiqsx2o
+         gKTA==
+X-Forwarded-Encrypted: i=1; AL+hErG0+IQmsbuAqb8HVy8q650fLtrNftofuz+O2VKhKZLguaRdaJQIMZc24jVBUlh0eGUnvsrvtiERkOobAQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHwHGU9a+9AOfrdroJ5HfJgtHzsbWesAZHbuWsJdUg14fSBzz/f
+	UMnjAnePYXj4tAa0pZtuaSXzEPieZsguur5KRkvYWd801gvKpjzheo3nhIfy201C17FPbWRW2b8
+	u1y+EhjzSJCpL4nchd/QOjT+p/DwfSAnUtKCSgQS1zg==
+X-Gm-Gg: AZFdTZdj8JZOovbIRqXAt/xO9Sl6N+yG25uNp7SMSIF25sEM9X/NjFnV3Wi+G9S3Veu
+	ki7iwY+7Q+aUgwiWny842+76m+bzjtZPDPXVE8B6ictCHjZy9Wb4SVRIVsi2JcKU/8FF6159DjA
+	4YUWakMNRXhhjfknmQxYMv8RaGSqafs1gQJIMpAe7NRkMQ6ahYx13a7EWYQxR4Xuk2exP6VynB8
+	WY3/CWazZwAoVHJUVj5UW+bpPCC2m/1XG49CNLOFb5A0TIV0UjeUvg7JWrUgvcFrbFgUmcC7TPd
+	GWhjFnYeZuFRbkWvFNYb9zoXy/Vt8y1pFG6HgQ/E2hNIJSclaiQ4utAI0xr+hRvLGUVR8YhQSY5
+	RT9FVJfRpgv9Jw9tR6p957y1xhKve07ZeTjONXWOLKPkDhjdQ+MIBenDjR0YUbVql
+X-Received: by 2002:a05:6830:310a:b0:866:723e:356a with SMTP id
+ 46e09a7af769-866723e408emr15403a34.24.1797820547546; Sun, 20 Dec 2026
+ 18:35:47 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261220140727.1258131-8-clement.leger@linux.dev>
+References: <20261117-acpi-rqsc-v1-0-381ce645751e@kernel.org>
+ <20261117-acpi-rqsc-v1-2-381ce645751e@kernel.org> <CAEEQ3w=C=kY4k+m5GTGDYFw6u6H5cLM7t_-E4R9aYhbytD2SJg@mail.gmail.com>
+ <aybhoC6MfQpqwMP0@x1>
+In-Reply-To: <aybhoC6MfQpqwMP0@x1>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Mon, 21 Dec 2026 10:35:35 +0800
+X-Gm-Features: Aa3M54ogzHENENPbw35k-GWIKymJwDWmLcnAl8tRF7zBsRFSPzGBguFFCyepK1U
+Message-ID: <CAEEQ3wnvyObfg6qSOkXAeD5YEz8L31phxngfuKz8Cju175nt3w@mail.gmail.com>
+Subject: Re: [External] Re: [PATCH 2/3] ACPI: RISC-V: Enumerate CBQRI
+ controllers from the RQSC table
+To: Drew Fustini <fustini@kernel.org>
+Cc: Sunil V L <sunilvl@oss.qualcomm.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Len Brown <lenb@kernel.org>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Atish Patra <atish.patra@linux.dev>, Anup Patel <anup.patel@oss.qualcomm.com>, 
+	Chen Pei <cp0613@linux.alibaba.com>, Reinette Chatre <reinette.chatre@intel.com>, 
+	=?UTF-8?B?UmFkaW0gS3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>, 
+	Zeng Heng <zengheng@picoheart.com>, Conor Dooley <conor.dooley@microchip.com>, 
+	Ben Horgan <ben.horgan@arm.com>, James Morse <james.morse@arm.com>, 
+	Tony Luck <tony.luck@intel.com>, Adrien Ricciardi <aricciardi@baylibre.com>, 
+	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, 
+	Gong Shuai <gong.shuai@sanechips.com.cn>, Gong Shuai <gsh517@gmail.com>, 
+	Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+	=?UTF-8?Q?Kornel_Dul=C4=99ba?= <mindal@semihalf.com>, 
+	Samuel Holland <samuel.holland@sifive.com>, guo.wenjia23@zte.com.cn, 
+	liu.qingtao2@zte.com.cn, Dave Martin <Dave.Martin@arm.com>, 
+	Babu Moger <babu.moger@amd.com>, Fenghua Yu <fenghuay@nvidia.com>, 
+	Peter Newman <peternewman@google.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, 
+	Jonathan Cameron <jic23@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, linux-acpi@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_181859_662373_9C524519 
-X-CRM114-Status: GOOD (  14.41  )
-X-Spam-Score: -5.7 (-----)
+X-CRM114-CacheID: sfid-20261220_183552_093143_5919B5E7 
+X-CRM114-Status: GOOD (  28.82  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,129 +135,70 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Cl=E9ment,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on kvm/next]
-[also build test ERROR on linus/master v7.4 next-20261218]
-[cannot apply to kvm-riscv/riscv_kvm_next kvm/queue mst-vhost/linux-next kv=
-m/linux-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Cl-ment-L-ger/RISCV-=
-KVM-run-vcpu-reset-in-sleepable-process-context/20261220-150719
-base:   https://git.kernel.org/pub/scm/virt/kvm/kvm.git next
-patch link:    https://lore.kernel.org/r/20261220140727.1258131-8-clement.l=
-eger%40linux.dev
-patch subject: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event suppo=
-rt
-config: riscv-defconfig (https://download.01.org/0day-ci/archive/20261221/2=
-0261221030859.YsiqIVo5-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd7080=
-29e0b2869e80abe31ddb175f7c35361f90)
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261221/20261221030859.YsiqIVo5-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221030859.YsiqIVo5-lkp=
-@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> arch/riscv/kvm/vcpu_pmu.c:333:46: error: use of undeclared identifier 'S=
-BI_SSE_EVENT_LOCAL_PMU_OVERFLOW'
-     333 |         if (!kvm_sbi_sse_inject_event_hardirq(vcpu, SBI_SSE_EVEN=
-T_LOCAL_PMU_OVERFLOW))
-         |                                                     ^
-   arch/riscv/kvm/vcpu_pmu.c:954:31: error: use of undeclared identifier 'S=
-BI_SSE_EVENT_LOCAL_PMU_OVERFLOW'
-     954 |         return kvm_sbi_sse_add_event(SBI_SSE_EVENT_LOCAL_PMU_OVE=
-RFLOW,
-         |                                      ^
-   2 errors generated.
-
-
-vim +/SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW +333 arch/riscv/kvm/vcpu_pmu.c
-
-   296	=
-
-   297	static void kvm_riscv_pmu_overflow(struct perf_event *perf_event,
-   298					   struct perf_sample_data *data,
-   299					   struct pt_regs *regs)
-   300	{
-   301		struct kvm_pmc *pmc =3D perf_event->overflow_handler_context;
-   302		struct kvm_vcpu *vcpu =3D pmc->vcpu;
-   303		struct kvm_pmu *kvpmu =3D vcpu_to_pmu(vcpu);
-   304		struct riscv_pmu *rpmu =3D to_riscv_pmu(perf_event->pmu);
-   305		u64 period;
-   306	=
-
-   307		/*
-   308		 * Stop the event counting by directly accessing the perf_event.
-   309		 * Otherwise, this needs to deferred via a workqueue.
-   310		 * That will introduce skew in the counter value because the actual
-   311		 * physical counter would start after returning from this function.
-   312		 * It will be stopped again once the workqueue is scheduled
-   313		 */
-   314		rpmu->pmu.stop(perf_event, PERF_EF_UPDATE);
-   315	=
-
-   316		/*
-   317		 * The hw counter would start automatically when this function retu=
-rns.
-   318		 * Thus, the host may continue to interrupt and inject it to the gu=
-est
-   319		 * even without the guest configuring the next event. Depending on =
-the hardware
-   320		 * the host may have some sluggishness only if privilege mode filte=
-ring is not
-   321		 * available. In an ideal world, where qemu is not the only capable=
- hardware,
-   322		 * this can be removed.
-   323		 * FYI: ARM64 does this way while x86 doesn't do anything as such.
-   324		 * TODO: Should we keep it for RISC-V ?
-   325		 */
-   326		period =3D -(local64_read(&perf_event->count));
-   327	=
-
-   328		local64_set(&perf_event->hw.period_left, 0);
-   329		perf_event->attr.sample_period =3D period;
-   330		perf_event->hw.sample_period =3D period;
-   331	=
-
-   332		set_bit(pmc->idx, kvpmu->pmc_overflown);
- > 333		if (!kvm_sbi_sse_inject_event_hardirq(vcpu, SBI_SSE_EVENT_LOCAL_PMU=
-_OVERFLOW))
-   334			kvm_riscv_vcpu_set_interrupt(vcpu, IRQ_PMU_OVF);
-   335	=
-
-   336		rpmu->pmu.start(perf_event, PERF_EF_RELOAD);
-   337	}
-   338	=
-
-
--- =
-
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+SGkgRHJldywKCk9uIFN1biwgRGVjIDIwLCAyMDI2IGF0IDM6NTfigK9BTSBEcmV3IEZ1c3Rpbmkg
+PGZ1c3RpbmlAa2VybmVsLm9yZz4gd3JvdGU6Cj4KPiBPbiBUaHUsIERlYyAwMywgMjAyNiBhdCAx
+MTo1MToxMkFNICswODAwLCB5dW5odWkgY3VpIHdyb3RlOgo+ID4gSGkgRHJldywKPiA+Cj4gPiBP
+biBXZWQsIE5vdiAxOCwgMjAyNiBhdCA2OjEx4oCvQU0gRHJldyBGdXN0aW5pIChUZW5zdG9ycmVu
+dCkKPiA+IDxmdXN0aW5pQGtlcm5lbC5vcmc+IHdyb3RlOgo+ID4gPgo+ID4gPiBXYWxrIHRoZSBS
+UVNDIHRhYmxlIGF0IEFDUEkgaW5pdCBhbmQgY3JlYXRlIGEgcGxhdGZvcm0gZGV2aWNlIGZvciBl
+YWNoCj4gPiA+IENCUVJJIGNvbnRyb2xsZXIsIHNvIG9uZSBwbGF0Zm9ybSBkcml2ZXIgY2FuIHNl
+cnZlIGRldmljZSB0cmVlIGFuZCBBQ1BJCj4gPiA+IHN5c3RlbXMuIE5vdGhpbmcgc2VsZWN0cyBB
+Q1BJX1JRU0MgdW50aWwgdGhlIENCUVJJIGRyaXZlciBjYW4gYmluZCB0bwo+ID4gPiB0aGVzZSBk
+ZXZpY2VzLgo+IFsuLl0KPiA+ID4gK3N0YXRpYyBzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICogX19p
+bml0Cj4gPiA+ICtycXNjX2FkZF9kZXZpY2UodW5zaWduZWQgaW50IGlkeCwgY29uc3Qgc3RydWN0
+IGFjcGlfcnFzY19jb250cm9sbGVyICpjdHJsLAo+ID4gPiArICAgICAgICAgICAgICAgY29uc3Qg
+c3RydWN0IGFjcGlfcnFzY19yZXNvdXJjZSAqcmVzKQo+ID4gPiArewo+ID4gPiArICAgICAgIGJv
+b2wgaXNfY2MgPSBjdHJsLT50eXBlID09IEFDUElfUlFTQ19DT05UUk9MTEVSX1RZUEVfQ0FQQUNJ
+VFk7Cj4gPiA+ICsgICAgICAgc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldiBfX2ZyZWUocGxh
+dGZvcm1fZGV2aWNlX3B1dCkgPQo+ID4gPiArICAgICAgICAgICAgICAgcGxhdGZvcm1fZGV2aWNl
+X2FsbG9jKGlzX2NjID8gImNicXJpLWNhcGFjaXR5IiA6ICJjYnFyaS1iYW5kd2lkdGgiLAo+ID4g
+PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGlkeCk7Cj4gPiA+ICsgICAg
+ICAgcGh5c19hZGRyX3QgYWRkciA9IGN0cmwtPmFkZHJlc3MuYWRkcmVzczsKPiA+ID4gKyAgICAg
+ICAvKiBUaGUgR0FTIGNhcnJpZXMgbm8gbGVuZ3RoLCBzbyBjbGFpbSB1cCB0byB0aGUgZW5kIG9m
+IHRoZSBwYWdlLiAqLwo+ID4gPiArICAgICAgIHN0cnVjdCByZXNvdXJjZSBtZW0gPSBERUZJTkVf
+UkVTX01FTShhZGRyLCBQQUdFX1NJWkUgLSBvZmZzZXRfaW5fcGFnZShhZGRyKSk7Cj4gPgo+ID4g
+SW4gdGhlIFFFTVUgdGVzdCBzaG93biBpbiB0aGUgY292ZXIgbGV0dGVyLCB0aGUgY29udHJvbGxl
+ciBiYXNlCj4gPiBhZGRyZXNzZXMgYXJlIHBhZ2UtYWxpZ25lZCBhbmQgbGllIGluIHNlcGFyYXRl
+IHBhZ2VzLCBzbyB0aGUgcmVzb3VyY2VzCj4gPiBkbyBub3Qgb3ZlcmxhcC4gSG93ZXZlciwgaWYg
+dHdvIG5vbi1vdmVybGFwcGluZyA0OC1ieXRlIHJlZ2lzdGVyIGJsb2Nrcwo+ID4gYXJlIGxvY2F0
+ZWQgYXQgMHg0ODIwMDAwIGFuZCAweDQ4MjAwNDAsIHRoZWlyIHJlc291cmNlcyB3b3VsZCBib3Ro
+IGV4dGVuZAo+ID4gdG8gMHg0ODIwZmZmLCBjYXVzaW5nIG9uZSBjb250cm9sbGVyJ3MgcHJvYmUg
+dG8gZmFpbCB3aXRoIC1FQlVTWSB3aGVuCj4gPiByZXF1ZXN0aW5nIHRoZSBNTUlPIHJlZ2lvbi4K
+Pgo+IFRoYW5rcyBmb3IgcmV2aWV3aW5nIGFuZCBzb3JyeSBmb3IgdGhlIGRlbGF5IGluIG15IHJl
+cGx5LiBZb3UgbWFrZSBhCj4gZ29vZCBwb2ludCB0aGF0IGl0IGlzIHdyb25nIHRvIGNsYWltIHRo
+ZSByZW1haW5kZXIgb2YgdGhlIHBhZ2UuCj4KPiA+IFNpbmNlIFJRU0MgcHJvdmlkZXMgdGhlIGJh
+c2UgYWRkcmVzcyBidXQgZG9lcyBub3QgZGVmaW5lIHRoZSBNTUlPIHNpemUsCj4gPiBjb3VsZCB3
+ZSBmaXJzdCByZXF1ZXN0IGFuZCBtYXAgdGhlIGZpeGVkIDgtYnl0ZSBjY19jYXBhYmlsaXRpZXMg
+cmVnaXN0ZXIKPiA+IHRvIHJlYWQgTkNCTEtTLCB0aGVuIHJlbGVhc2UgdGhlIHRlbXBvcmFyeSBt
+YXBwaW5nIGFuZCByZXNlcnZhdGlvbiwKPiA+IHVwZGF0ZSB0aGUgcGxhdGZvcm0gcmVzb3VyY2Us
+IGFuZCByZXF1ZXN0L21hcCB0aGUgY2FsY3VsYXRlZCByZWdpc3Rlcgo+ID4gc3Bhbj8KPiA+Cj4g
+PiBGb3IgYSBjYXBhY2l0eSBjb250cm9sbGVyLCBjY19ibG9ja19tYXNrIHN0YXJ0cyBhdCBvZmZz
+ZXQgMHgyMCBhbmQgaXRzCj4gPiBzaXplIGlzIHJvdW5kdXAoTkNCTEtTLCA2NCkgLyA4IGJ5dGVz
+LiBXaXRoIGNjX2N1bml0cyBmb2xsb3dpbmcgaXQsIHRoZQo+ID4gc3BhbiBjYW4gYmUgY2FsY3Vs
+YXRlZCBhczoKPiA+Cj4gPiBzcGFuID0gMHgyMCArIHJvdW5kdXAoTkNCTEtTLCA2NCkgLyA4ICsg
+ODsKPiA+Cj4gPiBUaGlzIHdvdWxkIG1ha2UgdGhlIE1NSU8gcmVzb3VyY2UgZm9sbG93IHRoZSBD
+QlFSSSByZWdpc3RlciBsYXlvdXQKPiA+IHdpdGhvdXQgZGVwZW5kaW5nIG9uIHRoZSBrZXJuZWwg
+cGFnZSBib3VuZGFyeS4KPgo+IFlvdXIgY2FsY3VsYXRpb24gbG9va3MgY29ycmVjdCBidXQgSSB0
+aGluayBhIGZpeGVkIHNpemUgaXMgZW5vdWdoIGZvcgo+IG5vdy4KPgo+IGNicXJpX3Byb2JlX2Nj
+KCkgcmVqZWN0cyBhIGNhcGFjaXR5IGNvbnRyb2xsZXIgd2l0aCBOQ0JMS1MgPiAzMiBiZWNhdXNl
+Cj4gcmVzY3RybCB1c2VzIGEgdTMyIGZvciB0aGUgY2FjaGUgYml0bWFzay4gSSB0aGluayBjaGFu
+Z2luZyB0aGF0IHdvdWxkCj4gbmVlZCBhIHNlcGFyYXRlIGVmZm9ydCBhbmQgcHJvYmFibHkgcmVh
+bCBzaWxpY29uIHRvIGp1c3RpZnkgdGhlIGNoYW5nZXMuCj4KPiBXaXRoIE5DQkxLUyA8PSAzMiwg
+Y2NfYmxvY2tfbWFzayBpcyA4IGJ5dGVzLCBhbmQgeW91ciBmb3JtdWxhIGdpdmVzIDQ4Lgo+IEkg
+d2lsbCBjaGFuZ2UgcnFzY19hZGRfZGV2aWNlKCkgdG8gc2l6ZSB0aGUgcmVzb3VyY2UgdG8gNDgg
+Ynl0ZXMgZm9yIGEKPiBjYXBhY2l0eSBjb250cm9sbGVyIGFuZCA0MCBieXRlcyBmb3IgYSBiYW5k
+d2lkdGggY29udHJvbGxlci4KClNvdW5kcyBnb29kLiBGaXhlZCA0OC80MCBieXRlcyBpcyBmaW5l
+IGdpdmVuIE5DQkxLUyA8PSAzMi4KClRoYW5rcywKWXVuaHVpCgo+Cj4gVGhhbmtzLAo+IERyZXcK
+PgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgt
+cmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDov
+L2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yaXNjdgo=
