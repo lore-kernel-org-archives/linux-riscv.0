@@ -2,80 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9C7606A31A
-	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 06:04:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F342F606A31A
+	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 07:37:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZYaVWkJD;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ih7N16dk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VZV34Q6r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oSEkFBEhVrAciDbZDfUFlVxtU/JSTOMpb5cKxTiv2xQ=; b=ZYaVWkJDqBAf2kH455WakHeg4a
-	Y6qDKX1RFi4y1LuHMKngJKBgOgGUu827xBnMZDYyPGJZXjkSzRJcUvKQfYD89Zw0G33Ht7HNCXQ07
-	xirDREzW2C9MurYIWCMN2aH2GPsrFBdUuhxMxVcfo3wgItp7fdtBf4sNtWvKYiaWSRNV5YTFfVLAb
-	Cwy/oVn4nczGI7n+IEBeO93Zx7FuEAhDRTvToGSK/FIH0oXuO9RvsHvAp/Z+MNLrK9aVpRheDnSTH
-	3CfkM+LjatP7IvuDEvFobSav+VK47PEzEHETlAJrIaDsOqtzgIruuHq7KaYp6tBj3d9XFapjDfu7d
-	b8SGiK4g==;
+	bh=PRqDoY3PZapJeDy8WAaUU1bssJjwr6RGGvz0TlDDwn8=; b=VZV34Q6rrWIbqtUn0sYA0Kwm+n
+	zCsZAoC33VGWLpT2uKA6xlBSh8pUZSpNkPVMcRASdJk7ttPDhRH/Gu4IUjXBAFCpvRIuv3FxQmYjj
+	oVP3EFRSW9ny8dobL465Y42uYOnmIPfaw/YQGOVo6n/NWCa2+sdG08y4AOVzMq7ptFq/MTzdxSFD4
+	4VQNCpKpzKN9qPgqlMKJTztaoPemJXuLKPW+bzTFN+uYpw2zso+u8JLLXetIwILM0nKf1S+Ih4G6T
+	krtXVxWjkDtj68qEdUCvIv5OIomrxHZtV1S4HIePYwwN3h204wQYUGMu/QbOMVqmm9nX5m+dujuZB
+	svsOKPvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfWVZ-00000007Eyz-0P6m;
-	Mon, 21 Dec 2026 06:04:29 +0000
-Received: from esa.microchip.iphmx.com ([68.232.154.123])
+	id 1xfXxi-00000007LwK-33aZ;
+	Mon, 21 Dec 2026 07:37:38 +0000
+Received: from out28-52.mail.aliyun.com ([115.124.28.52])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfWVX-00000007Exh-1U0V
-	for linux-riscv@lists.infradead.org;
-	Mon, 21 Dec 2026 06:04:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797833067; x=1829369067;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=AzLpgl31Rp9FabF5gXHmOTfqL0pCy2a/ubN7R/fXjqg=;
-  b=ih7N16dkqoMMyu4PCtvKMnIdo1hLGRPtpnAMyi92YpIgVi/bN/N65/D6
-   XyvtrwkcBljOI6IdbPhcP2RwIe0Pys4RuqpGGa54s1LyZaJrRZJFH9q01
-   iBH0pyWaYXHB8S87W4W8CFwjjRv3jZQDnmqE8S/AD3RCFMPeREGRyBcVh
-   hpNbHWNRH7wIVSC753AM6F7569dfqUB/2tLfp7yUWloVD8bwV102T/9c7
-   pow68M6VmyUvn7uHRCjNgMvtOBlrDlvI5VS9oUGK9gDSPaNm8ls82apsv
-   EgKHv4YfZwKl4oirMOBopsrvt+nXw0gFNjYzOhLxSMMNF0xOZG+j+jQhS
-   Q==;
-X-CSE-ConnectionGUID: HQg2GA4MSJ62m6G36h5OMg==
-X-CSE-MsgGUID: Mp7pzqseSUOe388FM1edlA==
-X-IronPort-AV: E=Sophos;i="6.29,117,1794898800"; 
-   d="scan'208";a="68381601"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 20 Dec 2026 23:04:27 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Sun, 20 Dec 2026 23:04:26 -0700
-Received: from hyd-ld-i35088.microchip.com (10.10.85.11) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Sun, 20 Dec 2026 23:04:22 -0700
-From: Shravan Chippa <shravan.chippa@microchip.com>
-To: Conor Dooley <conor.dooley@microchip.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>
-CC: Valentina Fernandez <valentina.fernandezalanis@microchip.com>, "Daire
- McNamara" <daire.mcnamara@microchip.com>, Alexandre Ghiti <alex@ghiti.fr>,
-	<linux-riscv@lists.infradead.org>, <devicetree@vger.kernel.org>, "Shravan
- Chippa" <shravan.chippa@microchip.com>
-Subject: [PATCH v2 2/2] dts: riscv: microchip: add initial DT for Motor Control Kit
-Date: Mon, 21 Dec 2026 11:34:09 +0530
-Message-ID: <20261221060409.1448973-3-shravan.chippa@microchip.com>
+	id 1xfXxc-00000007LsK-0zdY;
+	Mon, 21 Dec 2026 07:37:37 +0000
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.08251986|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0837815-0.00042426-0.915794;FP=7584630052611514366|4|2|7|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSknxJg_1797838648;
+Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSknxJg_1797838648 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 21 Dec 2026 15:37:28 +0800
+From: Ruoqing He <ruoqing.he@lingcage.com>
+To: kvm-riscv@lists.infradead.org
+Cc: kvm@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	anup@brainfault.org,
+	atish.patra@linux.dev,
+	palmer@dabbelt.com,
+	andrew.jones@linux.dev,
+	Ruoqing He <ruoqing.he@lingcage.com>
+Subject: [RFC PATCH 0/10] KVM: riscv: Add PVM backend without H extension
+Date: Mon, 21 Dec 2026 07:36:35 +0000
+Message-ID: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221060409.1448973-1-shravan.chippa@microchip.com>
-References: <20261221060409.1448973-1-shravan.chippa@microchip.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_220427_439522_B139D453 
-X-CRM114-Status: GOOD (  13.33  )
-X-Spam-Score: -5.8 (-----)
+X-CRM114-CacheID: sfid-20261220_233732_615528_94B2B117 
+X-CRM114-Status: GOOD (  14.21  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,232 +62,180 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add Device Tree Source files for the Microchip PolarFire SoC Motor
-Control Kit development board based on the MPFS095 SoM. This includes:
+Hi all,
 
-- mpfs095-som.dtsi: SoM-level definitions covering memory layout,
-  reserved memory regions, eMMC/SD, USB, RTC, system controller,
-  and QSPI flash.
-- mpfs-motor-control-kit.dts: Top-level board DTS enabling UART,
-  CAN, I2C, GPIO LEDs, and selecting the SoM
+This series adds a Pagetable-based Virtual Machine (PVM) backend for
+RISC-V KVM. With PVM, hosts without the Hypervisor (H) extension can run
+Linux guests through /dev/kvm. The event model follows the x86 PVM
+specification and uses PVCS.
 
-Signed-off-by: Shravan Chippa <shravan.chippa@microchip.com>
----
- arch/riscv/boot/dts/microchip/Makefile        |   1 +
- .../dts/microchip/mpfs-motor-control-kit.dts  |  65 ++++++++++
- .../riscv/boot/dts/microchip/mpfs095-som.dtsi | 112 ++++++++++++++++++
- 3 files changed, 178 insertions(+)
- create mode 100644 arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
- create mode 100644 arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
+RISC-V KVM uses G-stage page tables on H-extension hardware and has no
+software shadow MMU, so this series adds an Sv39 shadow MMU for PVM.
+The backend implements the existing RISC-V KVM UAPI, so VMMs like QEMU
+do not need PVM-specific changes. The guest kernel is built with
+CONFIG_PVM_GUEST=y to run paravirtualized S-mode in U-mode.
 
-diff --git a/arch/riscv/boot/dts/microchip/Makefile b/arch/riscv/boot/dts/microchip/Makefile
-index 43f91cbf338b..a1f5d0d65113 100644
---- a/arch/riscv/boot/dts/microchip/Makefile
-+++ b/arch/riscv/boot/dts/microchip/Makefile
-@@ -4,6 +4,7 @@ dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-disco-kit.dtb
- dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-icicle-kit.dtb
- dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-icicle-kit-prod.dtb
- dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-m100pfsevp.dtb
-+dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-motor-control-kit.dtb
- dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-polarberry.dtb
- dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-sev-kit.dtb
- dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-tysom-m.dtb
-diff --git a/arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts b/arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
-new file mode 100644
-index 000000000000..239cf7b1d36e
---- /dev/null
-+++ b/arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
-@@ -0,0 +1,65 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/* Copyright (c) 2026 Microchip Technology Inc */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/leds/common.h>
-+#include "mpfs.dtsi"
-+#include "mpfs095-som.dtsi"
-+
-+/ {
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+	model = "Microchip PolarFire-SoC Motor Control Kit";
-+	compatible = "microchip,mpfs-motor-control-kit-base-rtl-v2601",
-+		     "microchip,mpfs-motor-control-kit",
-+		     "microchip,mpfs095-som",
-+		     "microchip,mpfs";
-+
-+	aliases {
-+		serial0 = &mmuart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led-1 {
-+			function = LED_FUNCTION_STATUS;
-+			gpios = <&gpio2 0 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_GREEN>;
-+		};
-+
-+		led-2 {
-+			function = LED_FUNCTION_HEARTBEAT;
-+			color = <LED_COLOR_ID_GREEN>;
-+			gpios = <&gpio2 1 GPIO_ACTIVE_LOW>;
-+			linux,default-trigger = "heartbeat";
-+			default-state = "off";
-+		};
-+	};
-+};
-+
-+&can1 {
-+	status = "okay";
-+};
-+
-+&gpio2 {
-+	status = "okay";
-+};
-+
-+&i2c1 {
-+	status = "okay";
-+};
-+
-+&mmuart0 {
-+	status = "okay";
-+};
-+
-+&mmuart1 {
-+	status = "okay";
-+};
-diff --git a/arch/riscv/boot/dts/microchip/mpfs095-som.dtsi b/arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
-new file mode 100644
-index 000000000000..25066561b540
---- /dev/null
-+++ b/arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
-@@ -0,0 +1,112 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/* Copyright (c) 2026 Microchip Technology Inc */
-+
-+/ {
-+	compatible = "microchip,mpfs095-som", "microchip,mpfs";
-+
-+	ddrc_cache_lo: memory@80000000 {
-+		device_type = "memory";
-+		reg = <0x0 0x80000000 0x0 0x40000000>;
-+	};
-+
-+	ddrc_cache_hi: memory@1040000000 {
-+		device_type = "memory";
-+		reg = <0x10 0x40000000 0x0 0x40000000>;
-+	};
-+
-+	reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		hss_payload: region@bfc00000 {
-+			reg = <0x0 0xbfc00000 0x0 0x400000>;
-+			no-map;
-+		};
-+	};
-+};
-+
-+&i2c0 {
-+	status = "okay";
-+	clock-frequency = <400000>;
-+	eeprom@51 {
-+		compatible = "atmel,24c64";
-+		reg = <0x51>;
-+		status = "okay";
-+	};
-+};
-+
-+&irqmux {
-+	interrupt-map = <0 &plic 13>, <1 &plic 14>, <2 &plic 15>,
-+			<3 &plic 16>, <4 &plic 17>, <5 &plic 18>,
-+			<6 &plic 19>, <7 &plic 20>, <8 &plic 21>,
-+			<9 &plic 22>, <10 &plic 23>, <11 &plic 24>,
-+			<12 &plic 25>, <13 &plic 26>,
-+
-+			<32 &plic 27>, <33 &plic 28>, <34 &plic 29>,
-+			<35 &plic 30>, <36 &plic 31>, <37 &plic 32>,
-+			<38 &plic 33>, <39 &plic 34>, <40 &plic 35>,
-+			<41 &plic 36>, <42 &plic 37>, <43 &plic 38>,
-+			<44 &plic 39>, <45 &plic 40>, <46 &plic 41>,
-+			<47 &plic 42>, <48 &plic 43>, <49 &plic 44>,
-+			<50 &plic 45>, <51 &plic 46>, <52 &plic 47>,
-+			<53 &plic 48>, <54 &plic 49>, <55 &plic 50>,
-+
-+			<64 &plic 53>, <65 &plic 53>, <66 &plic 53>,
-+			<67 &plic 53>, <68 &plic 53>, <69 &plic 53>,
-+			<70 &plic 53>, <71 &plic 53>, <72 &plic 53>,
-+			<73 &plic 53>, <74 &plic 53>, <75 &plic 53>,
-+			<76 &plic 53>, <77 &plic 53>, <78 &plic 53>,
-+			<79 &plic 53>, <80 &plic 53>, <81 &plic 53>,
-+			<82 &plic 53>, <83 &plic 53>, <84 &plic 53>,
-+			<85 &plic 53>, <86 &plic 53>, <87 &plic 53>,
-+			<88 &plic 53>, <89 &plic 53>, <90 &plic 53>,
-+			<91 &plic 53>, <92 &plic 53>, <93 &plic 53>,
-+			<94 &plic 53>, <95 &plic 53>;
-+};
-+
-+&mbox {
-+	status = "okay";
-+};
-+
-+&mmc {
-+	bus-width = <4>;
-+	disable-wp;
-+	cap-sd-highspeed;
-+	cap-mmc-highspeed;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	sd-uhs-sdr12;
-+	sd-uhs-sdr25;
-+	sd-uhs-sdr50;
-+	sd-uhs-sdr104;
-+	status = "okay";
-+};
-+
-+&refclk {
-+	clock-frequency = <125000000>;
-+};
-+
-+&usb {
-+	status = "okay";
-+	dr_mode = "otg";
-+};
-+
-+&rtc {
-+	status = "okay";
-+};
-+
-+&syscontroller {
-+	microchip,bitstream-flash = <&sys_ctrl_flash>;
-+};
-+
-+&syscontroller_qspi {
-+	status = "disabled";
-+
-+	sys_ctrl_flash: flash@0 { // W25Q64JWSSIQ
-+		compatible = "jedec,spi-nor";
-+		spi-max-frequency = <20000000>;
-+		spi-rx-bus-width = <1>;
-+		reg = <0>;
-+	};
-+};
+Patch 1 splits the H-extension code out of kvm.ko into kvm-riscv-h.ko
+and adds kvm_riscv_ops. kvm.ko no longer creates /dev/kvm by itself;
+load kvm-riscv-h.ko or kvm-pvm.ko to get /dev/kvm. Only one backend
+module can be loaded at a time. Patches 2 and 3 add the UAPI header
+and the specification.
+
+Patches 4 and 5 add the shadow MMU and kvm-pvm.ko. Both guest S-mode
+and guest U-mode run in hardware U-mode with two shadow page tables.
+Host kernel PGD slots are aliased with PTE_U=0. The shadow MMU pins
+host pages, uses rmap for mmu_notifier invalidation and dirty-log write
+protection, and supports 2 MiB shadow pages.
+
+Patch 6 enables the shared in-kernel AIA in emulated mode and emulates
+S-mode AIA CSRs. Patch 7 adds the host PVCS path. Patches 8 and 9 add
+the guest memory layout and guest PVCS support. Patch 10 adds KVM
+selftests.
+
+Current limits:
+- The host kernel must use Sv39 paging.
+- Guest RAM is limited to 4 GiB by the Sv39 guest layout.
+- CONFIG_PVM_GUEST disables KVM and KASAN in the guest kernel.
+
+The series is based on Linux 7.4 (87b69755cfd3) with kvm-riscv/next
+(113be58dcf98) applied on top.
+
+Testing
+=======
+
+Tested on QEMU virt with H disabled (h=false, sv48=false, sv57=false):
+- pvm_test, pvm_huge_test, and pvm_race_test pass.
+- Unmodified upstream QEMU 8.2 boots multi-vCPU Linux guests with
+  virtio-blk and virtio-net over the in-kernel AIA.
+- A CONFIG_PVM_GUEST kernel also boots natively without KVM.
+- On an h=true host, kvm-riscv-h.ko runs H-extension guests and handles
+  MMIO read/write exits properly.
+
+Comments and suggestions are welcome.
+
+Thanks,
+Ruoqing
+
+
+Ruoqing He (10):
+  KVM: riscv: Introduce backend operations
+  RISC-V: Add PVM UAPI definitions
+  Documentation: KVM: Add RISC-V PVM specification
+  KVM: riscv: Add PVM shadow MMU
+  KVM: riscv: Introduce PVM backend
+  KVM: riscv: Enable in-kernel AIA for PVM backend
+  KVM: riscv: Add PVCS fast path to PVM backend
+  RISC-V: Add PVM guest memory layout
+  RISC-V: Add PVM guest PVCS support
+  KVM: riscv: Add PVM selftests
+
+ Documentation/virt/kvm/index.rst              |    1 +
+ Documentation/virt/kvm/riscv/index.rst        |   10 +
+ Documentation/virt/kvm/riscv/pvm-spec.rst     |  220 ++
+ MAINTAINERS                                   |    4 +
+ arch/riscv/Kconfig                            |   12 +-
+ arch/riscv/include/asm/fixmap.h               |    7 +-
+ arch/riscv/include/asm/irqflags.h             |   43 +-
+ arch/riscv/include/asm/kvm_aia.h              |    5 +
+ arch/riscv/include/asm/kvm_host.h             |   30 +
+ arch/riscv/include/asm/kvm_riscv_ops.h        |  104 +
+ arch/riscv/include/asm/kvm_types.h            |   15 +
+ arch/riscv/include/asm/page.h                 |    4 +
+ arch/riscv/include/asm/pgtable.h              |   41 +-
+ arch/riscv/include/asm/pvm_pvcs.h             |  102 +
+ arch/riscv/include/asm/tlbflush.h             |   15 +
+ arch/riscv/include/uapi/asm/pvm_para.h        |   87 +
+ arch/riscv/kernel/Makefile                    |    2 +
+ arch/riscv/kernel/asm-offsets.c               |   16 +
+ arch/riscv/kernel/entry.S                     |   10 +
+ arch/riscv/kernel/entry_pvm.S                 |  180 ++
+ arch/riscv/kernel/pvm_guest.c                 |  182 ++
+ arch/riscv/kernel/setup.c                     |    3 +-
+ arch/riscv/kernel/smpboot.c                   |    2 +
+ arch/riscv/kvm/Kconfig                        |   16 +-
+ arch/riscv/kvm/Makefile                       |   77 +-
+ arch/riscv/kvm/aia.c                          |   49 +
+ arch/riscv/kvm/aia_device.c                   |   18 +-
+ arch/riscv/kvm/aia_imsic.c                    |    2 +
+ arch/riscv/kvm/backend.c                      |  630 +++++
+ arch/riscv/kvm/gstage.c                       |    2 +
+ arch/riscv/kvm/h_ops.c                        |   81 +
+ arch/riscv/kvm/h_ops.h                        |   84 +
+ arch/riscv/kvm/isa.c                          |    4 +
+ arch/riscv/kvm/main.c                         |   32 +-
+ arch/riscv/kvm/mmu.c                          |   34 +-
+ arch/riscv/kvm/nacl.c                         |   12 +
+ arch/riscv/kvm/pvm/Kconfig                    |   10 +
+ arch/riscv/kvm/pvm/aia_pvm.c                  |  125 +
+ arch/riscv/kvm/pvm/asm-offsets.c              |   27 +
+ arch/riscv/kvm/pvm/host_mmu.c                 | 2026 +++++++++++++++
+ arch/riscv/kvm/pvm/ops.c                      |  554 ++++
+ arch/riscv/kvm/pvm/pvcs.c                     |  603 +++++
+ arch/riscv/kvm/pvm/pvm.c                      | 2253 +++++++++++++++++
+ arch/riscv/kvm/pvm/pvm.h                      |  330 +++
+ arch/riscv/kvm/pvm/switcher.S                 |  313 +++
+ arch/riscv/kvm/tlb.c                          |    4 +-
+ arch/riscv/kvm/vcpu.c                         |   95 +-
+ arch/riscv/kvm/vcpu_config.c                  |    2 +
+ arch/riscv/kvm/vcpu_exit.c                    |    2 +
+ arch/riscv/kvm/vcpu_fp.c                      |    2 +
+ arch/riscv/kvm/vcpu_insn.c                    |    4 +-
+ arch/riscv/kvm/vcpu_onereg.c                  |    2 +
+ arch/riscv/kvm/vcpu_pmu.c                     |    4 +-
+ arch/riscv/kvm/vcpu_sbi.c                     |    2 +
+ arch/riscv/kvm/vcpu_sbi_base.c                |    2 +
+ arch/riscv/kvm/vcpu_sbi_forward.c             |    2 +
+ arch/riscv/kvm/vcpu_sbi_fwft.c                |    2 +
+ arch/riscv/kvm/vcpu_sbi_hsm.c                 |    2 +
+ arch/riscv/kvm/vcpu_sbi_pmu.c                 |    2 +
+ arch/riscv/kvm/vcpu_sbi_replace.c             |    4 +-
+ arch/riscv/kvm/vcpu_sbi_sta.c                 |    2 +
+ arch/riscv/kvm/vcpu_sbi_system.c              |    2 +
+ arch/riscv/kvm/vcpu_sbi_v01.c                 |    8 +-
+ arch/riscv/kvm/vcpu_timer.c                   |    6 +-
+ arch/riscv/kvm/vcpu_vector.c                  |    2 +
+ arch/riscv/kvm/vm.c                           |  182 +-
+ arch/riscv/kvm/vmid.c                         |    2 +
+ arch/riscv/mm/context.c                       |   14 +-
+ arch/riscv/mm/init.c                          |   30 +
+ tools/testing/selftests/kvm/Makefile.kvm      |    3 +
+ .../selftests/kvm/riscv/pvm_huge_test.c       |  316 +++
+ .../selftests/kvm/riscv/pvm_race_test.c       |  735 ++++++
+ tools/testing/selftests/kvm/riscv/pvm_test.c  |  495 ++++
+ virt/kvm/dirty_ring.c                         |    1 +
+ virt/kvm/kvm_main.c                           |   19 +-
+ 75 files changed, 10010 insertions(+), 315 deletions(-)
+ create mode 100644 Documentation/virt/kvm/riscv/index.rst
+ create mode 100644 Documentation/virt/kvm/riscv/pvm-spec.rst
+ create mode 100644 arch/riscv/include/asm/kvm_riscv_ops.h
+ create mode 100644 arch/riscv/include/asm/pvm_pvcs.h
+ create mode 100644 arch/riscv/include/uapi/asm/pvm_para.h
+ create mode 100644 arch/riscv/kernel/entry_pvm.S
+ create mode 100644 arch/riscv/kernel/pvm_guest.c
+ create mode 100644 arch/riscv/kvm/backend.c
+ create mode 100644 arch/riscv/kvm/h_ops.c
+ create mode 100644 arch/riscv/kvm/h_ops.h
+ create mode 100644 arch/riscv/kvm/pvm/Kconfig
+ create mode 100644 arch/riscv/kvm/pvm/aia_pvm.c
+ create mode 100644 arch/riscv/kvm/pvm/asm-offsets.c
+ create mode 100644 arch/riscv/kvm/pvm/host_mmu.c
+ create mode 100644 arch/riscv/kvm/pvm/ops.c
+ create mode 100644 arch/riscv/kvm/pvm/pvcs.c
+ create mode 100644 arch/riscv/kvm/pvm/pvm.c
+ create mode 100644 arch/riscv/kvm/pvm/pvm.h
+ create mode 100644 arch/riscv/kvm/pvm/switcher.S
+ create mode 100644 tools/testing/selftests/kvm/riscv/pvm_huge_test.c
+ create mode 100644 tools/testing/selftests/kvm/riscv/pvm_race_test.c
+ create mode 100644 tools/testing/selftests/kvm/riscv/pvm_test.c
+
 -- 
 2.43.0
 
