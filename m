@@ -2,54 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E4F4606B86E
-	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 18:24:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0B9A607EB10
+	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 18:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=afY4JxLJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhtYhwFL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mc80CfZz;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzsBiNIm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Cc:To:From:
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=G103m56tr6usiCc3ujPpe5wrL2h99kb6x9+GVF9k1xk=; b=afY4JxLJ3t7wdNEy/ilV2OMsq7
-	RjeFUgGTCxY+HX1z1sXpNg0nU2//tIWevaH7/5kArMGCpg5sd3hl3ImRIQOkA7PcqgR7Y87ogj8M8
-	RwonVc2X29H0jPbuVYOcfEZRATEBzFeYH+Q46hqtNNWKccedzkrSGZWeTkQ5iOEzBsxKce7TXa9Wn
-	oiF4wior7/VEibvZkj6qrU3aDHbpByY9bYDnh06ooBNnFvVeSmWIvGqOgaiISbxqgiNEeQB9AkBeC
-	FkH6bm3M2QuUHHPIRciXLYIPEKhwgv5aMhPweaPpyHqPpXiNoKbwMqmjhIF9wE9ClqRQPUd+pfbfV
-	TBtzh05g==;
+	bh=zrRjHEZhFl8dnw96Dw7+7T4r8K2gc+Qg943lfI7cFjc=; b=Mc80CfZzXno3EreRI1tFPZJ7g5
+	fYsfJ+EoyOtnXWhDqbM/J9KPgSb5uV/s6nctdmhnTKco8iwFgyFwSKCI68HxFekdJGDY+rQ7lBNg8
+	uZujrkHVkdGC5ZhZamTohrlizqNdio3I1ul8b2cYbd2g9WujPV73OxU66I31gL1Jvj8McPiKwr7PB
+	gnSqJKvz+f9HQKtnUKjqzXlqaRuiDs0P331qxnP1qhv/vhR7yOXWm7Dh+7yBTD4bG5q0oGmEjSiuA
+	/Rc7zPfD4pc59jyTnfAeE6yCJgXejOBu/XXpfKSfR2ZX29/DVlzl9sQ5r8+TMk44RB4n4Lt9QHoPV
+	DiC4/5lA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfi3S-00000008xFr-2qVI;
-	Mon, 21 Dec 2026 18:24:14 +0000
+	id 1xfi59-00000008y60-1DOQ;
+	Mon, 21 Dec 2026 18:25:59 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfi3P-00000008xD1-2BTt;
-	Mon, 21 Dec 2026 18:24:11 +0000
+	id 1xfi57-00000008y55-1OOg;
+	Mon, 21 Dec 2026 18:25:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8A1E361913;
-	Mon, 21 Dec 2026 18:24:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C1AF1F000D9;
-	Mon, 21 Dec 2026 18:23:54 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BD8D3612AB;
+	Mon, 21 Dec 2026 18:25:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F36D1F008B4;
+	Mon, 21 Dec 2026 18:25:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797877450;
-	bh=U2M1grJzpbuwpQUwmRwreHK/4UaCWiKiuiidncdz4Hs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LhtYhwFLj8VRmeAmSClS0jDuLerfkWsSLzNo7zwPGT8s4BKRQK1W7OSbqhC82eMxv
-	 2iA9POO0o7L+Dky1dJuDOAay2SdNqdWIzTIYDlYBRNZNIbSuS4GeijyS3/MwWuBez0
-	 j+oz/geDfNVT0gZNlbG1n1ihKlefMzoS9Wx2vcS231RJneVRDDoCknZqniAI6u6rGu
-	 G8N57uMPm6UWuI5t1OUS8wxqJdvyeDqgcaJFWvTmHu4F1yOvToW8tRw5s11siPxTi8
-	 Sh80tM2f+pL50PHoYEkPPxHJ7oWvq1bUwTjfU706HYv9/8qH4OyhZmQ4DIQCfJUTPI
-	 TEGXw45vtIrHA==
-Message-ID: <804bdf23-8156-4d31-a32a-7ef1ef641ed8@kernel.org>
-Date: Mon, 21 Dec 2026 19:23:51 +0100
+	s=k20260515; t=1797877556;
+	bh=I42nUXqW0P8bexVUH1o00j2Ma0H+TsQpd0FQT6Vg4Ao=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=fzsBiNImIN0wyVNkDgZ5G7B09jWnGwgsn2en8q5BIhRSSSAEgNQZ5EHhn7lQ8qyBV
+	 K5dNQVSBjE8MMwdNyewuhnw6XlIgbPKTmUleCPC7xzky7HIOWJFzh4hzf2G2zJPKvE
+	 7c1luqHw999vQiKVwkRJhgdFOsHwqb9FGsyBco+2EWsIhwG0HDh/TwguFJvu9BThIE
+	 /TUwwiFngu+yDKE6IxUns8ujQAPWF2zINdwKH8ayWaJTDTMie4ESCIDPIBGBsUyAxa
+	 L3zGCStv0Fp+Pji7N1x/d2yvX0TDQ2wErxNqDMnjKUhdi3byg+sEliaIBT2yuIbayf
+	 nFD6IHSAKaeIA==
+Message-ID: <e320f2c3-ae45-4b65-95c5-f2d44f5e82e6@kernel.org>
+Date: Mon, 21 Dec 2026 19:25:37 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v5 0/5] mseal sysmap: Choose system mapping sealing at
  boot
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 To: Chris Down <chris@chrisdown.name>,
  Andrew Morton <akpm@linux-foundation.org>,
  "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>
@@ -86,7 +87,7 @@ Cc: Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>,
  Jiri Olsa <olsajiri@gmail.com>, Steven Rostedt <rostedt@goodmis.org>,
  Mark Brown <broonie@kernel.org>
 References: <cover.1797787473.git.chris@chrisdown.name>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+ <804bdf23-8156-4d31-a32a-7ef1ef641ed8@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
  xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
@@ -132,7 +133,7 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <cover.1797787473.git.chris@chrisdown.name>
+In-Reply-To: <804bdf23-8156-4d31-a32a-7ef1ef641ed8@kernel.org>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -152,15 +153,19 @@ X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/20/26 18:27, Chris Down wrote:
-> System mapping sealing is currently a build time choice. Hosts which
-> want it and hosts which need to move or unmap these mappings therefore
-> need separate kernels, which is not ideal. Let's allow the administrator
-> to choose at boot time.
+On 12/21/26 19:23, David Hildenbrand (Arm) wrote:
+> On 12/20/26 18:27, Chris Down wrote:
+>> System mapping sealing is currently a build time choice. Hosts which
+>> want it and hosts which need to move or unmap these mappings therefore
+>> need separate kernels, which is not ideal. Let's allow the administrator
+>> to choose at boot time.
+> 
+> Let's continue this after the holiday season. Please resend then.
+> 
+> https://lore.kernel.org/linux-mm/20261220110132.7237-1-david@kernel.org/T/#u
+> 
 
-Let's continue this after the holiday season. Please resend then.
-
-https://lore.kernel.org/linux-mm/20261220110132.7237-1-david@kernel.org/T/#u
+Ehm: https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
 
 -- 
 Cheers,
