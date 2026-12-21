@@ -2,35 +2,35 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F342F606A31A
-	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 07:37:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C2F606A31A
+	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 07:37:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VZV34Q6r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4IDSNtew
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PRqDoY3PZapJeDy8WAaUU1bssJjwr6RGGvz0TlDDwn8=; b=VZV34Q6rrWIbqtUn0sYA0Kwm+n
-	zCsZAoC33VGWLpT2uKA6xlBSh8pUZSpNkPVMcRASdJk7ttPDhRH/Gu4IUjXBAFCpvRIuv3FxQmYjj
-	oVP3EFRSW9ny8dobL465Y42uYOnmIPfaw/YQGOVo6n/NWCa2+sdG08y4AOVzMq7ptFq/MTzdxSFD4
-	4VQNCpKpzKN9qPgqlMKJTztaoPemJXuLKPW+bzTFN+uYpw2zso+u8JLLXetIwILM0nKf1S+Ih4G6T
-	krtXVxWjkDtj68qEdUCvIv5OIomrxHZtV1S4HIePYwwN3h204wQYUGMu/QbOMVqmm9nX5m+dujuZB
-	svsOKPvA==;
+	bh=KlaRjP04GF7Vr2FkBR5RQEGVW+4bJ0Ndp2zNjxAzXfY=; b=4IDSNtew2Je+JdrL3Q8ixjgjrl
+	GgEBArYUp6SpFfYDtutmUesoiNUjLDw0piAM7jc3gmbyDwKKn42Gk2xzXkPpmE6fgibmKGV3/yYpF
+	ILpYs/Jj4FmlUuw4JmnuFz7whzqlBvuimeCafsCPRSKXfVIWb1bZeOFbyW5vY6o1P/FwRwdlEbnDP
+	r5QzBP7pJ08MTp0bHKsNdZi+NEyCkfsvPfzJZwZRoQrtyO32+sLtZBqRmnyGiiWPcxHqZtMbxEE+e
+	W8djhD3/Gy4XswDPi9V2hGNPOMBkxP0SqQ0P2AeM+8RCMFpJVCmHZMSVk7d3y1Wc1Dixivc/WzMs+
+	K2obVRjA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXxi-00000007LwK-33aZ;
-	Mon, 21 Dec 2026 07:37:38 +0000
-Received: from out28-52.mail.aliyun.com ([115.124.28.52])
+	id 1xfXxj-00000007Lwp-0RJz;
+	Mon, 21 Dec 2026 07:37:39 +0000
+Received: from out28-124.mail.aliyun.com ([115.124.28.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXxc-00000007LsK-0zdY;
+	id 1xfXxd-00000007Lsu-1pQA;
 	Mon, 21 Dec 2026 07:37:37 +0000
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.08251986|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0837815-0.00042426-0.915794;FP=7584630052611514366|4|2|7|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSknxJg_1797838648;
-Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSknxJg_1797838648 cluster:ay29)
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.06893431|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.228605-0.00178816-0.769606;FP=11946494767816859388|4|2|7|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSknxM2_1797838650;
+Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSknxM2_1797838650 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 15:37:28 +0800
+          Mon, 21 Dec 2026 15:37:30 +0800
 From: Ruoqing He <ruoqing.he@lingcage.com>
 To: kvm-riscv@lists.infradead.org
 Cc: kvm@vger.kernel.org,
@@ -40,15 +40,17 @@ Cc: kvm@vger.kernel.org,
 	palmer@dabbelt.com,
 	andrew.jones@linux.dev,
 	Ruoqing He <ruoqing.he@lingcage.com>
-Subject: [RFC PATCH 0/10] KVM: riscv: Add PVM backend without H extension
-Date: Mon, 21 Dec 2026 07:36:35 +0000
-Message-ID: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
+Subject: [RFC PATCH 03/10] Documentation: KVM: Add RISC-V PVM specification
+Date: Mon, 21 Dec 2026 07:36:38 +0000
+Message-ID: <20261221073645.3768556-4-ruoqing.he@lingcage.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
+References: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_233732_615528_94B2B117 
-X-CRM114-Status: GOOD (  14.21  )
+X-CRM114-CacheID: sfid-20261220_233733_796069_56DEC128 
+X-CRM114-Status: GOOD (  23.56  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -62,180 +64,295 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+Add Documentation/virt/kvm/riscv/pvm-spec.rst to describe the RISC-V PVM
+design: guest memory layout, dual Sv39 shadow page tables, in-kernel AIA
+and SBI mediation, the per-CPU PVCS structure, and the hypercalls
+between host and guest.
 
-This series adds a Pagetable-based Virtual Machine (PVM) backend for
-RISC-V KVM. With PVM, hosts without the Hypervisor (H) extension can run
-Linux guests through /dev/kvm. The event model follows the x86 PVM
-specification and uses PVCS.
-
-RISC-V KVM uses G-stage page tables on H-extension hardware and has no
-software shadow MMU, so this series adds an Sv39 shadow MMU for PVM.
-The backend implements the existing RISC-V KVM UAPI, so VMMs like QEMU
-do not need PVM-specific changes. The guest kernel is built with
-CONFIG_PVM_GUEST=y to run paravirtualized S-mode in U-mode.
-
-Patch 1 splits the H-extension code out of kvm.ko into kvm-riscv-h.ko
-and adds kvm_riscv_ops. kvm.ko no longer creates /dev/kvm by itself;
-load kvm-riscv-h.ko or kvm-pvm.ko to get /dev/kvm. Only one backend
-module can be loaded at a time. Patches 2 and 3 add the UAPI header
-and the specification.
-
-Patches 4 and 5 add the shadow MMU and kvm-pvm.ko. Both guest S-mode
-and guest U-mode run in hardware U-mode with two shadow page tables.
-Host kernel PGD slots are aliased with PTE_U=0. The shadow MMU pins
-host pages, uses rmap for mmu_notifier invalidation and dirty-log write
-protection, and supports 2 MiB shadow pages.
-
-Patch 6 enables the shared in-kernel AIA in emulated mode and emulates
-S-mode AIA CSRs. Patch 7 adds the host PVCS path. Patches 8 and 9 add
-the guest memory layout and guest PVCS support. Patch 10 adds KVM
-selftests.
-
-Current limits:
-- The host kernel must use Sv39 paging.
-- Guest RAM is limited to 4 GiB by the Sv39 guest layout.
-- CONFIG_PVM_GUEST disables KVM and KASAN in the guest kernel.
-
-The series is based on Linux 7.4 (87b69755cfd3) with kvm-riscv/next
-(113be58dcf98) applied on top.
-
-Testing
-=======
-
-Tested on QEMU virt with H disabled (h=false, sv48=false, sv57=false):
-- pvm_test, pvm_huge_test, and pvm_race_test pass.
-- Unmodified upstream QEMU 8.2 boots multi-vCPU Linux guests with
-  virtio-blk and virtio-net over the in-kernel AIA.
-- A CONFIG_PVM_GUEST kernel also boots natively without KVM.
-- On an h=true host, kvm-riscv-h.ko runs H-extension guests and handles
-  MMIO read/write exits properly.
-
-Comments and suggestions are welcome.
-
-Thanks,
-Ruoqing
-
-
-Ruoqing He (10):
-  KVM: riscv: Introduce backend operations
-  RISC-V: Add PVM UAPI definitions
-  Documentation: KVM: Add RISC-V PVM specification
-  KVM: riscv: Add PVM shadow MMU
-  KVM: riscv: Introduce PVM backend
-  KVM: riscv: Enable in-kernel AIA for PVM backend
-  KVM: riscv: Add PVCS fast path to PVM backend
-  RISC-V: Add PVM guest memory layout
-  RISC-V: Add PVM guest PVCS support
-  KVM: riscv: Add PVM selftests
-
- Documentation/virt/kvm/index.rst              |    1 +
- Documentation/virt/kvm/riscv/index.rst        |   10 +
- Documentation/virt/kvm/riscv/pvm-spec.rst     |  220 ++
- MAINTAINERS                                   |    4 +
- arch/riscv/Kconfig                            |   12 +-
- arch/riscv/include/asm/fixmap.h               |    7 +-
- arch/riscv/include/asm/irqflags.h             |   43 +-
- arch/riscv/include/asm/kvm_aia.h              |    5 +
- arch/riscv/include/asm/kvm_host.h             |   30 +
- arch/riscv/include/asm/kvm_riscv_ops.h        |  104 +
- arch/riscv/include/asm/kvm_types.h            |   15 +
- arch/riscv/include/asm/page.h                 |    4 +
- arch/riscv/include/asm/pgtable.h              |   41 +-
- arch/riscv/include/asm/pvm_pvcs.h             |  102 +
- arch/riscv/include/asm/tlbflush.h             |   15 +
- arch/riscv/include/uapi/asm/pvm_para.h        |   87 +
- arch/riscv/kernel/Makefile                    |    2 +
- arch/riscv/kernel/asm-offsets.c               |   16 +
- arch/riscv/kernel/entry.S                     |   10 +
- arch/riscv/kernel/entry_pvm.S                 |  180 ++
- arch/riscv/kernel/pvm_guest.c                 |  182 ++
- arch/riscv/kernel/setup.c                     |    3 +-
- arch/riscv/kernel/smpboot.c                   |    2 +
- arch/riscv/kvm/Kconfig                        |   16 +-
- arch/riscv/kvm/Makefile                       |   77 +-
- arch/riscv/kvm/aia.c                          |   49 +
- arch/riscv/kvm/aia_device.c                   |   18 +-
- arch/riscv/kvm/aia_imsic.c                    |    2 +
- arch/riscv/kvm/backend.c                      |  630 +++++
- arch/riscv/kvm/gstage.c                       |    2 +
- arch/riscv/kvm/h_ops.c                        |   81 +
- arch/riscv/kvm/h_ops.h                        |   84 +
- arch/riscv/kvm/isa.c                          |    4 +
- arch/riscv/kvm/main.c                         |   32 +-
- arch/riscv/kvm/mmu.c                          |   34 +-
- arch/riscv/kvm/nacl.c                         |   12 +
- arch/riscv/kvm/pvm/Kconfig                    |   10 +
- arch/riscv/kvm/pvm/aia_pvm.c                  |  125 +
- arch/riscv/kvm/pvm/asm-offsets.c              |   27 +
- arch/riscv/kvm/pvm/host_mmu.c                 | 2026 +++++++++++++++
- arch/riscv/kvm/pvm/ops.c                      |  554 ++++
- arch/riscv/kvm/pvm/pvcs.c                     |  603 +++++
- arch/riscv/kvm/pvm/pvm.c                      | 2253 +++++++++++++++++
- arch/riscv/kvm/pvm/pvm.h                      |  330 +++
- arch/riscv/kvm/pvm/switcher.S                 |  313 +++
- arch/riscv/kvm/tlb.c                          |    4 +-
- arch/riscv/kvm/vcpu.c                         |   95 +-
- arch/riscv/kvm/vcpu_config.c                  |    2 +
- arch/riscv/kvm/vcpu_exit.c                    |    2 +
- arch/riscv/kvm/vcpu_fp.c                      |    2 +
- arch/riscv/kvm/vcpu_insn.c                    |    4 +-
- arch/riscv/kvm/vcpu_onereg.c                  |    2 +
- arch/riscv/kvm/vcpu_pmu.c                     |    4 +-
- arch/riscv/kvm/vcpu_sbi.c                     |    2 +
- arch/riscv/kvm/vcpu_sbi_base.c                |    2 +
- arch/riscv/kvm/vcpu_sbi_forward.c             |    2 +
- arch/riscv/kvm/vcpu_sbi_fwft.c                |    2 +
- arch/riscv/kvm/vcpu_sbi_hsm.c                 |    2 +
- arch/riscv/kvm/vcpu_sbi_pmu.c                 |    2 +
- arch/riscv/kvm/vcpu_sbi_replace.c             |    4 +-
- arch/riscv/kvm/vcpu_sbi_sta.c                 |    2 +
- arch/riscv/kvm/vcpu_sbi_system.c              |    2 +
- arch/riscv/kvm/vcpu_sbi_v01.c                 |    8 +-
- arch/riscv/kvm/vcpu_timer.c                   |    6 +-
- arch/riscv/kvm/vcpu_vector.c                  |    2 +
- arch/riscv/kvm/vm.c                           |  182 +-
- arch/riscv/kvm/vmid.c                         |    2 +
- arch/riscv/mm/context.c                       |   14 +-
- arch/riscv/mm/init.c                          |   30 +
- tools/testing/selftests/kvm/Makefile.kvm      |    3 +
- .../selftests/kvm/riscv/pvm_huge_test.c       |  316 +++
- .../selftests/kvm/riscv/pvm_race_test.c       |  735 ++++++
- tools/testing/selftests/kvm/riscv/pvm_test.c  |  495 ++++
- virt/kvm/dirty_ring.c                         |    1 +
- virt/kvm/kvm_main.c                           |   19 +-
- 75 files changed, 10010 insertions(+), 315 deletions(-)
+Signed-off-by: Ruoqing He <ruoqing.he@lingcage.com>
+---
+ Documentation/virt/kvm/index.rst          |   1 +
+ Documentation/virt/kvm/riscv/index.rst    |  10 +
+ Documentation/virt/kvm/riscv/pvm-spec.rst | 220 ++++++++++++++++++++++
+ MAINTAINERS                               |   1 +
+ 4 files changed, 232 insertions(+)
  create mode 100644 Documentation/virt/kvm/riscv/index.rst
  create mode 100644 Documentation/virt/kvm/riscv/pvm-spec.rst
- create mode 100644 arch/riscv/include/asm/kvm_riscv_ops.h
- create mode 100644 arch/riscv/include/asm/pvm_pvcs.h
- create mode 100644 arch/riscv/include/uapi/asm/pvm_para.h
- create mode 100644 arch/riscv/kernel/entry_pvm.S
- create mode 100644 arch/riscv/kernel/pvm_guest.c
- create mode 100644 arch/riscv/kvm/backend.c
- create mode 100644 arch/riscv/kvm/h_ops.c
- create mode 100644 arch/riscv/kvm/h_ops.h
- create mode 100644 arch/riscv/kvm/pvm/Kconfig
- create mode 100644 arch/riscv/kvm/pvm/aia_pvm.c
- create mode 100644 arch/riscv/kvm/pvm/asm-offsets.c
- create mode 100644 arch/riscv/kvm/pvm/host_mmu.c
- create mode 100644 arch/riscv/kvm/pvm/ops.c
- create mode 100644 arch/riscv/kvm/pvm/pvcs.c
- create mode 100644 arch/riscv/kvm/pvm/pvm.c
- create mode 100644 arch/riscv/kvm/pvm/pvm.h
- create mode 100644 arch/riscv/kvm/pvm/switcher.S
- create mode 100644 tools/testing/selftests/kvm/riscv/pvm_huge_test.c
- create mode 100644 tools/testing/selftests/kvm/riscv/pvm_race_test.c
- create mode 100644 tools/testing/selftests/kvm/riscv/pvm_test.c
 
+diff --git a/Documentation/virt/kvm/index.rst b/Documentation/virt/kvm/index.rst
+index 9ca5a45c21..8b4dc322ea 100644
+--- a/Documentation/virt/kvm/index.rst
++++ b/Documentation/virt/kvm/index.rst
+@@ -11,6 +11,7 @@ KVM
+    devices/index
+ 
+    arm/index
++   riscv/index
+    s390/index
+    ppc-pv
+    x86/index
+diff --git a/Documentation/virt/kvm/riscv/index.rst b/Documentation/virt/kvm/riscv/index.rst
+new file mode 100644
+index 0000000000..d5e5b341bb
+--- /dev/null
++++ b/Documentation/virt/kvm/riscv/index.rst
+@@ -0,0 +1,10 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++===========
++RISC-V KVM
++===========
++
++.. toctree::
++   :maxdepth: 2
++
++   pvm-spec
+diff --git a/Documentation/virt/kvm/riscv/pvm-spec.rst b/Documentation/virt/kvm/riscv/pvm-spec.rst
+new file mode 100644
+index 0000000000..70b6baefdb
+--- /dev/null
++++ b/Documentation/virt/kvm/riscv/pvm-spec.rst
+@@ -0,0 +1,220 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++========================
++RISC-V PVM Specification
++========================
++
++Overview
++--------
++
++PVM (Pagetable-based Virtual Machine) on RISC-V runs guests without the
++Hypervisor (H) extension. Both the guest supervisor (paravirtualized guest
++kernel) and guest user processes execute on the CPU in U-mode
++(``sstatus.SPP == 0`` on trap), while the host hypervisor runs in S-mode on
++top of M-mode firmware such as OpenSBI.
++
++Underlying states
++-----------------
++
++While the vCPU runs in U-mode, the underlying hardware state is:
++
++- Privilege mode: U-mode. The switcher enters U-mode with
++  ``sstatus.SIE = 0`` and ``sstatus.SPIE = 1`` so ``sret`` sets
++  ``sstatus.SIE = 1`` in U-mode; hardware interrupts are always enabled in
++  U-mode regardless of ``SIE``. Guest interrupt masking is virtualized via
++  PVCS ``IF`` (and ``v_sstatus.SR_SIE`` before PVCS is enabled).
++- ``satp``: points to one of two per-vCPU shadow page tables,
++  ``sup_root`` (guest supervisor mode) or ``user_root`` (guest user mode).
++- ``sscratch``: holds the top of the per-vCPU switcher stack in U-mode and
++  0 in host S-mode.
++- Host ``gp`` and ``tp`` are saved in the per-vCPU switcher context on U-mode
++  entry and restored on trap entry before running host C code.
++- ``sstatus.FS`` isolates host, guest supervisor, and guest user FPU state.
++
++Virtual address layout (Sv39)
++-----------------------------
++
++The guest and the host share the upper half of the Sv39 address space, so
++each vCPU uses a fixed PGD slot partition:
++
++- Slots 0..255: guest user mappings. ``user_root`` maps user pages with
++  ``PTE_U = 1``. ``sup_root`` maps user pages with ``PTE_X = 0`` (SMEP)
++  only while ``sstatus.SUM = 1``; clearing ``SUM`` drops user mappings
++  from ``sup_root`` to enforce SMAP. Loads from execute-only pages require
++  ``sstatus.MXR``.
++- Slots 256..267: guest supervisor mappings. ``sup_root`` mirrors
++  supervisor leaf PTEs with ``PTE_U = 1`` so U-mode can access them.
++  ``user_root`` leaves these slots empty. Under ``CONFIG_PVM_GUEST``, the
++  linear map occupies slots 256..259 (up to 4 GiB of RAM), ``VMALLOC`` is
++  in slots 260..261, the kernel image is linked in slot 262
++  (``KERNEL_LINK_ADDR = 0xffffffc180000000``), modules and BPF JIT occupy
++  slot 263, and PCI IO, fixmap (including a dedicated PVCS PMD), and
++  vmemmap occupy slots 264..265.
++- Slots 268..274: reserved gap.
++- Slots 275..511: host kernel PGD entries aliased from ``active_mm->pgd``
++  with ``PTE_U = 0``, inaccessible from U-mode.
++
++The host translates guest GPAs through KVM memslots and pins mapped host
++pages before installing shadow PTEs. GPAs not backed by a RAM memslot are
++left unmapped and exit to the VMM as MMIO on access; read-only RAM memslots
++are mapped without write permission, and guest stores to them exit to the
++VMM as MMIO writes. Read and instruction-fetch faults install writable
++guest pages read-only first so the first guest store pins the host page
++with ``FOLL_WRITE``, resolving host COW or KSM sharing before writing.
++
++Paging and dirty tracking
++-------------------------
++
++The host kernel must run with Sv39 paging so its upper-half PGD entries can
++be aliased directly into the shadow roots; ``kvm-pvm`` refuses to load on
++hosts running with Sv48 or Sv57. Only one RISC-V KVM backend module
++(``kvm-riscv-h`` or ``kvm-pvm``) can be registered at a time, and
++``KVM_PVM`` cannot be built into a ``CONFIG_PVM_GUEST`` kernel.
++
++The PVM shadow MMU supports Sv39 guests (virtual ``satp`` mode 8, plus bare
++mode 0 for early bootstrap):
++
++- Host pages mapped by shadow leaves are pinned and indexed by reverse
++  mappings (rmap) for page-granular ``mmu_notifier`` invalidation.
++- Clean pages in a dirty-logged memslot and guest page-table pages are
++  write-protected in the shadow. The first guest store faults to the host,
++  which marks the GFN dirty in the KVM dirty bitmap and upgrades the PTE.
++- Detached shadow pages and host-page pins are reclaimed after all running
++  vCPUs acknowledge a TLB shootdown or leave ``KVM_RUN``.
++- 2 MiB guest mappings backed by contiguous 2 MiB host memory are mapped as
++  2 MiB shadow leaves and split on demand for 4 KiB invalidations or
++  write-protection.
++
++PVCS (PVM VCPU Structure)
++-------------------------
++
++The guest registers one page per CPU via ``PVM_HC_SET_PVCS``. The host
++validates that the page lies in the guest supervisor slots and pins it for
++the lifetime of the registration. The page is mapped read/write in
++``sup_root`` and unmapped in ``user_root``.
++
++- ``event_flags``: bit 9 is ``IF`` (virtual interrupt enable in supervisor
++  mode) and bit 8 is ``IP`` (host-maintained mirror of ``sip & sie``, so
++  the guest can check for pending interrupts without trapping when
++  enabling ``IF``).
++- ``scause``, ``stval``, ``event_vector``, ``event_origin``: cause, trap
++  value, ``PVM_PVCS_EVENT_VECTOR_STD``, and origin of the latest event.
++- User-return state (``sepc``, ``sstatus``, ``sp``, ``tp``, ``ra``, ``gp``,
++  ``t0-t6``, ``a0-a7``, ``s0-s11``): written by the host when an event
++  originates in guest user mode, and restored by ``PVM_HC_ERETU``.
++- ``kernel_sp`` and ``kernel_tp``: supervisor stack pointer and thread
++  pointer written by the guest before ``PVM_HC_ERETU``, used to enter the
++  guest kernel on events from user mode.
++
++Events and hypercalls
++---------------------
++
++Boot detection
++~~~~~~~~~~~~~~
++
++The guest probes for PVM by issuing ``ecall`` with
++``a7 = PVM_HC_FEATURES`` (``0x1708827f``), outside the allocated SBI EID
++ranges. A PVM host returns ``PVM_RISCV_MAGIC`` in ``a0`` and
++``PVM_RISCV_ABI_VERSION`` (currently ``1``) in ``a1``.
++
++Traps from U-mode
++~~~~~~~~~~~~~~~~~
++
++- ``ecall`` from U-mode (``scause = 8``) traps directly to S-mode ``stvec``
++  when delegated by M-mode firmware.
++- Privileged S-mode instructions executed in U-mode (S-CSR accesses,
++  ``sret``, ``sfence.vma``, ``wfi``) raise an illegal instruction exception
++  (``scause = 2``) and are emulated by the host.
++- Page faults (``scause = 12/13/15``) and interrupts trap to S-mode. Traps
++  originating in host S-mode (``sstatus.SPP == 1``) are forwarded to the
++  host kernel ``stvec`` and are not delivered to the guest.
++
++Hypercalls
++~~~~~~~~~~
++
++The guest issues ``ecall`` with ``a7`` in
++``[PVM_HC_SPECIAL_BASE, PVM_HC_SPECIAL_MAX)``. Hypercalls return ``0`` in
++``a0`` on success or a negative Linux errno on failure (with ``a1 = 0``),
++except ``PVM_HC_FEATURES``, ``PVM_HC_ERETU``, and ``PVM_HC_SRET``:
++
++.. list-table::
++   :header-rows: 1
++
++   * - Hypercall
++     - Inputs
++     - Returns / effect
++   * - ``PVM_HC_FEATURES``
++     - none
++     - ``a0 = PVM_RISCV_MAGIC``, ``a1 = PVM_RISCV_ABI_VERSION``
++   * - ``PVM_HC_SET_PVCS``
++     - ``a0``: PVCS page VA
++     - Pin and map the PVCS page in ``sup_root``
++   * - ``PVM_HC_SET_EVENT_ENTRY``
++     - ``a0``: user event entry VA
++     - Register user (+0) and supervisor (+512) entries
++   * - ``PVM_HC_SET_SYSCALL_ENTRY``
++     - ``a0``: syscall entry VA
++     - Register the ``ecall`` entry from user mode
++   * - ``PVM_HC_LOAD_PGTBL``
++     - ``a0``: flags (``PVM_LOAD_PGTBL_FLAGS_TLB``), ``a1``: new ``satp``
++     - Validate ``satp`` and rebuild shadow roots on next entry
++   * - ``PVM_HC_TLB_FLUSH``
++     - none
++     - Invalidate shadow mappings and rebuild on next entry
++   * - ``PVM_HC_TLB_INVLPG``
++     - ``a0``: guest VA
++     - Zap shadow entries for the guest VA (host slots ignored)
++   * - ``PVM_HC_IRQ_WIN``
++     - none
++     - Clear ``IP`` and deliver a pending interrupt if ``IF == 1``
++   * - ``PVM_HC_ERETU``
++     - user state in PVCS
++     - Restore user GPRs, switch to ``user_root``, set ``IF = 1``
++   * - ``PVM_HC_SRET``
++     - ``a0``: supervisor ``pt_regs`` VA
++     - Restore supervisor GPRs and ``IF`` from ``pt_regs``
++
++Guest ``ecall``s outside the PVM hypercall range are SBI calls and are
++virtualized by the host (BASE, TIME, IPI, RFENCE, HSM, SRST). HSM and SRST
++operate on virtual harts and exit to the VMM without affecting physical
++harts or resetting the host.
++
++Event delivery
++~~~~~~~~~~~~~~
++
++1. From guest user mode: the host writes a standard Linux ``struct pt_regs``
++   frame at ``kernel_sp - sizeof(struct pt_regs)``, saves the user return
++   state into PVCS, switches to ``sup_root``, clears ``IF``, and enters
++   ``syscall_entry`` (for ``ecall``) or ``event_entry``.
++2. From guest supervisor mode (when ``IF == 1``): the host writes a
++   ``struct pt_regs`` frame onto the interrupted supervisor stack, clears
++   ``IF``, and enters ``event_entry + PVM_EVENT_ENTRY_SUP_OFFSET`` (512)
++   while staying on ``sup_root``. When ``IF == 0``, the host sets ``IP``.
++
++Return paths
++~~~~~~~~~~~~
++
++- ``PVM_HC_ERETU`` (supervisor to user): restore user GPRs and
++  ``sepc``/``sstatus`` from PVCS, switch to ``user_root``, set ``IF = 1``,
++  and deliver any pending virtual interrupt as a user-origin event before
++  entering U-mode. The guest keeps ``IF == 0`` until ``PVM_HC_ERETU`` so an
++  interrupt cannot preempt or migrate the task while its user registers
++  reside in the per-CPU PVCS page.
++- ``PVM_HC_SRET`` (supervisor to supervisor): restore supervisor GPRs,
++  ``sepc``, ``sp``, and ``IF`` from ``pt_regs`` on the guest stack, and
++  resume on ``sup_root``.
++
++Interrupt controller and SBI mediation
++--------------------------------------
++
++The shared in-kernel AIA (APLIC + IMSIC) runs in emulated mode
++(``nr_hgei = 0``). The PVM backend emulates the S-mode AIA CSRs
++``siselect``, ``sireg``, ``stopei``, and ``stopi`` against the per-vCPU
++software IMSIC file and mirrors external interrupts into virtual
++``sip.SEIP`` (cause 9). ``SSAIA`` is advertised when the in-kernel AIA is
++initialized.
++
++SBI TIME, IPI, RFENCE, HSM, and BASE calls from guest supervisor mode are
++mediated by the host kernel. HSM ``hart_start`` / ``hart_stop`` are handled
++in the kernel; SRST and legacy shutdown exit to the VMM with
++``KVM_EXIT_SYSTEM_EVENT``.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 630d052083..06176e966d 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14731,6 +14731,7 @@ L:	kvm-riscv@lists.infradead.org
+ L:	linux-riscv@lists.infradead.org
+ S:	Maintained
+ T:	git https://github.com/kvm-riscv/linux.git riscv_kvm_next
++F:	Documentation/virt/kvm/riscv/
+ F:	arch/riscv/include/asm/kvm*
+ F:	arch/riscv/include/uapi/asm/kvm*
+ F:	arch/riscv/include/uapi/asm/pvm*.h
 -- 
 2.43.0
 
