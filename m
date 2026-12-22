@@ -2,206 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD7446071B72
-	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 16:10:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE126606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 17:13:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V6nk2rcn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Z14SnJ+R;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=IMGTecCRM.onmicrosoft.com header.i=@IMGTecCRM.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-IMGTecCRM-onmicrosoft-com header.b=DKeAhEtW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GN3/wZQI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUrSjm9m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-ID:In-Reply-To:
-	References:Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Subject:cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kYOR1RiCP22eyNBvOXQn9Clm3JRpo+KMVvLdR3Iy8UM=; b=V6nk2rcnD4dOOg9vZo3T+5pEeh
-	B2HaedRg6/Zt8TF88M3GqndbaOurF11KPGrLKjU4bAh/Cwf86RqAh6Nfwa0ulmqVkeG1KVf2tC9gp
-	lrbbOn7JC9MS0fWtYwyELVwkmjhfNApzbeBdHblm3qha553SBMZuh1M4eykw15RXJoDIh9vMBk3Jc
-	/7FSJWYmL/d1LSSEgGSRZwhJmU/ydx/f8ILW+xQquWu/SKjrVlE+5QdA25b59oiUyyQUyCIBMbzp+
-	2bciRfhO+gJaB+kYZsS36a5eg2zAeSa1w4u3Bf3ryRNQp2EFxbu12pjxJA+FE1bq6Aj8Bg+DBatxi
-	Ub2MKHjw==;
+	bh=lNS8riKTtg0ib5PKkUz5qf1E6lk0qE/ta0I6fFeFl3o=; b=GN3/wZQImZTePGQTykTwun7pHz
+	E23aYcNGaHpPmeftJXoQ6rcBWAl2NAbtjWMlS+R0RNDMBM48ZTu2cEKsE+J5FDIheKX8D7b6xIihW
+	VY9xPaF3SCB5pItXxRXUoOiFttNmZUp7myEjYShZxyXHjQnhL5iKoZ/D2CV2bcn+VpLqiXr0V5El3
+	bsHaZhUdkC/m/+XYaYn2DGHABqbBnZnwd/RTvVsdBnwWN910ilPb/iG8Z50BT1pyCVKzlBxXgzetg
+	mWD3KQRvBb/7ZDCnOB0z4F/8xrPzozuvRX5Tceuf7d9IW3Ujl1V2M0lEST9sj8cZzuoVvDSutVxZv
+	oeiOR+Ig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg2Rh-0000000B0dM-1WW7;
-	Tue, 22 Dec 2026 16:10:37 +0000
-Received: from mx08-00376f01.pphosted.com ([91.207.212.86])
+	id 1xg3Px-0000000BAnv-0RCp;
+	Tue, 22 Dec 2026 17:12:53 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg2Rd-0000000B0Zi-2KiZ
+	id 1xg3Pw-0000000BAnc-0m13
 	for linux-riscv@lists.infradead.org;
-	Tue, 22 Dec 2026 16:10:35 +0000
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BMG22GZ2756105;
-	Tue, 22 Dec 2026 16:10:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-id:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	dk201812; bh=dL5K8vK3gKNoPW0PxA6bGUg1xZrzaP6MX2eXtPMGxvk=; b=Z14
-	SnJ+RPdN0oHzpwNd+ofJ4sFTAjRzq4UINWpzBMHs4DHwijZxpESjXZj3LUysbEUA
-	b8BUbgAjLxDuadJxX8QAnmLZWx7+YpvHe9cmMuUdbVei/3ly3BiKGSvDSrLI3253
-	AvgKShNKgxi/6AIVb9jfCQOqIJCi/vvYJkPAVm+BK4TuwVJEqXSB00T2DpIjDttz
-	KNMPBVO+PjVHCEjrvfdf4qgnzqh+DS6irsZtzxzLj1t1yhkOWASIomRzBb6ATmog
-	KrIWMRtMdasTafjY5Zv6DTlkle+Q74GceV9g8FytDYmwQn/I8nTvtdJ5oydECzyp
-	yD+/NTROCrZNLPs+KZg==
-Received: from lo3p265cu004.outbound.protection.outlook.com (mail-uksouthazon11020141.outbound.protection.outlook.com [52.101.196.141])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jnh2wj51p-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT key_exchange=secp256r1);
-	Tue, 22 Dec 2026 16:10:05 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hc3Khx/3uZeMb70T7Zdhunscai88iQOWV+dQ0Mk7NVjbIT7LCl7hVEyfM9zN2ll1bLaPHYxGmnBLd0lqgRHUMed2f7oYaA9mZdNsq0gXxDMvZdzFvMaU3xPHRWFGwb+MNhiD7h+aFnDAO3GOF3cuK7Wr4ImjkAkq3a8vmZSGUiSg1z2ELNJO0YxhBWixyGoSAhRPAphSUWQN5FaX0ETwKB+vBbQAYW1gqA0SDZTl2bKEHEQdKwDIHFoldMjKSyqd4PePp9uIvZge7T3ETGHQwyr3TxcO5OJhBnmQZG+VEBJdzd3TuQUJ9ViqGeFdUZyvY/9qu6LsfwL9/DfcIYE9GQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dL5K8vK3gKNoPW0PxA6bGUg1xZrzaP6MX2eXtPMGxvk=;
- b=mmEMFfJCo9jf0OKg4m/kqgXG2bzZ5HkGU/pGSyPUDZtcZpkCkDiWY5gHi1HgQpL+fzqRfGAjPqs5PK0ljTTfKKeZ6cSEutsLrptjbYGNC9ZOoHKdJfo8/L1oamkYGrcaUKcr4njDKxCDppQUwCUv4U3vpU5RoMv0DkvZfveOKDmpME6mHTxiokJeLcXE7+UcAjHwrgon5kIcWE7KTf1sa3ntgSBb1lrDzhuDJNIPoJVBn74aTUc3e84NhfBowFEdp2rO81o0YHbuPHmv8PaXPiUSQ//YaS0o1OwshzVgwBRDQQMJzqSSnE3TrzH0vXjGuUsuG35nZ7chZbuaGHK5RA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=imgtec.com; dmarc=pass action=none header.from=imgtec.com;
- dkim=pass header.d=imgtec.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=IMGTecCRM.onmicrosoft.com; s=selector2-IMGTecCRM-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dL5K8vK3gKNoPW0PxA6bGUg1xZrzaP6MX2eXtPMGxvk=;
- b=DKeAhEtWQmkk/LFyS/JvkjcwjamQC+5XwxYW9/4lR5dVrbHzq0QaEi32f2gUsqZo+8oUQNK/lGpwhd6DvrbQLDnkqbWgPVOgek5yEUDLMLVbKgEEGUci629ZxSy9DT6zrEW4icO8AhJqxCRvroE8nH0Mw0XRRerq3ntxUvvXbkw=
-Received: from LOCP265MB8661.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:4b5::14)
- by LO6P265MB6062.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:2a8::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
- 2026 16:10:02 +0000
-Received: from LOCP265MB8661.GBRP265.PROD.OUTLOOK.COM
- ([fe80::6b99:94f7:a14f:a722]) by LOCP265MB8661.GBRP265.PROD.OUTLOOK.COM
- ([fe80::6b99:94f7:a14f:a722%4]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
- 16:10:02 +0000
-From: Brajesh Gupta <Brajesh.Gupta@imgtec.com>
-To: Luigi Santivetti <Luigi.Santivetti@imgtec.com>,
-        "aou@eecs.berkeley.edu"
-	<aou@eecs.berkeley.edu>,
-        "tzimmermann@suse.de" <tzimmermann@suse.de>,
-        "simona@ffwll.ch" <simona@ffwll.ch>,
-        "gustavoars@kernel.org"
-	<gustavoars@kernel.org>,
-        "pjw@kernel.org" <pjw@kernel.org>, "alex@ghiti.fr"
-	<alex@ghiti.fr>,
-        "airlied@gmail.com" <airlied@gmail.com>,
-        Alessio Belle
-	<Alessio.Belle@imgtec.com>,
-        "maarten.lankhorst@linux.intel.com"
-	<maarten.lankhorst@linux.intel.com>,
-        Alexandru Dadu
-	<Alexandru.Dadu@imgtec.com>,
-        "mripard@kernel.org" <mripard@kernel.org>,
-        "palmer@dabbelt.com" <palmer@dabbelt.com>,
-        "kees@kernel.org"
-	<kees@kernel.org>
-CC: "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-        "linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>,
-        "opensource@mtcoster.net" <opensource@mtcoster.net>,
-        "imagination@lists.freedesktop.org" <imagination@lists.freedesktop.org>,
-        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-        "linux-hardening@vger.kernel.org" <linux-hardening@vger.kernel.org>
-Subject: Re: [PATCH v10 0/6] drm/imagination: Commonize firmware segment
- loading
-Thread-Topic: [PATCH v10 0/6] drm/imagination: Commonize firmware segment
- loading
-Thread-Index: AQHdki7lafEjsr7SwEmRyxsFW1amIg==
-Date: Tue, 22 Dec 2026 16:10:02 +0000
-Message-ID: <d97af6ca7d0abe0a43579b440a351e178871fb98.camel@imgtec.com>
-References: <20261222-b4-commonize-fw-segment-loading-v10-0-75e4b50c48e6@imgtec.com>
-In-Reply-To: <20261222-b4-commonize-fw-segment-loading-v10-0-75e4b50c48e6@imgtec.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=imgtec.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LOCP265MB8661:EE_|LO6P265MB6062:EE_
-x-ms-office365-filtering-correlation-id: 25008bed-b08d-4a42-8f1b-08df604608e5
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|10070799003|366016|23010399003|376014|7416014|22082099003|18002099003|921020|38070700021|10067099003|261021121427099003|261022115727099003|261021123027099003|261022075727099003|261102123227099003|261009223027099003|56012099006;
-x-microsoft-antispam-message-info: Nmvn/+Zf6xjQBWxjZMh1oofocTDhzoX72g1HFzZ0kgp8FZLpYKYJRS1o4XPwqYgimNyZIwRtx5NFssB9d06GRt1y6oawoDev5z/iORdy9bjVbpaz/ahnaRlWEMZE/weqgx8jZHoQQqt26qu1kpIcYL9oJ4N8BajVcDzhDzGAEULw9DdoQhoHtyjGA51MBOE5qqFmstzCyKW2ojsKEkUUYnEJKuGsCYSFSNWx723P+HN6AWn8WrodVOQ94EhtKJK82qszCsmsK6sTraO9SXZA0h+9z+qagVM+vPQf8TX/NgvjNe68UKOr7PN7nHTVtECeGP65lCBumRu5WYCovhTqPdnmoISCJVggVrvIEFoFbyjoJFmgSD/IdCeOxEz7jmJ01hINd5UBXLl19fym9eFD3TFKB+Zggu4WF1LTLO0jpU/QHeZqCNlCalCpI5hUQneIeFUIhp02N4XCdWVGXMc9mevt17tVuTtCBUYuADRel6el8GltZrUPIBdIbqwN/uiw4pm6AaEKYLzmi4eElDRx2vI/XVIJNadHZrEan7kITMrTnGMp7pTguWrqJ6/xoAl9yLnc6sY6mD3Yu9jW4eSxuay+P7Tnyl9Urjoek5LHLBbq5G2ykm7LxLMJgPti8G9Zk5JiRc7b+tE9nx7HtnrxvdmgsM/s7dONRPWiBh915bhqvGwBE20sgj1sV7W4LGxi
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LOCP265MB8661.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(921020)(38070700021)(10067099003)(261021121427099003)(261022115727099003)(261021123027099003)(261022075727099003)(261102123227099003)(261009223027099003)(56012099006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?R1I1ZjJWMERqK0JXbmF6Um5MeFdldVM5OHB6a291Ri9NSkN2OUk1L3JNRm9X?=
- =?utf-8?B?cnNqWGMxbzRrdktmM3g3bnNnbkFqQW91V3Rtb3VsOG5ZM3QrRHZlcUxDc3FN?=
- =?utf-8?B?RWUvQWhsT3drQ1VtMDZVUjN4NUFwMzZlQjFCNUNuVU50UFd6SnVXVGljYlZL?=
- =?utf-8?B?aDNKUDUwRjk3QVJzeFhQQ2JxSC9zSnJLMitEOUcxQzlveURCcmNpUFBFb25R?=
- =?utf-8?B?Z2pGTVlQajhRTVJYOGFBeUJVbGIwSXNnT1c5L0ord2FSY3BNZEVqZDN5d1Mv?=
- =?utf-8?B?Q1pqaFhkajBONjBRbFRDUkYrVWZnMU1zVE81NWx3VklUdEcxeHFzNWwrU3pm?=
- =?utf-8?B?U0JiaWFvZm9IV1ZWUEpxVDVrWFZUL1VETUZaZTRTRVoxRXdsSzJxaVU5VkN0?=
- =?utf-8?B?K2h5WHhoaEVvTGJiNCs4NTRRM1FNd0VRRU1QNCs1MWFLbmdJUXdpWmVDVUVV?=
- =?utf-8?B?cFZRNVpqNHRTV3VNVjdJVUw2c1o1QmRXYnFzVVpjSHFpSC9Qb3V6elRBOUFC?=
- =?utf-8?B?ZytXMm9sTHJ0aU9WQnJzdTJNQzF0SmNIcExPeE02L2ZwZkM2UXB5NGdJeUtZ?=
- =?utf-8?B?ZGVZamxycWVkWS84THpiN2VvOW90Mm44Q2JDMmFzam1JT2x4ZEFYeG0vWXBR?=
- =?utf-8?B?V2x3Z2FJblVNay9md1RBM3poL2s1TkUwYkZsRjlRN2NBQ2J6bkxIS1VMTEVz?=
- =?utf-8?B?dkJRaEFxZzZRcE9Icy8vSlhIYit1TTFBN2xXd1kwZGtiM1ZSOWpQZkI5ZG4x?=
- =?utf-8?B?V1l1Y2x4eGZlNWR0Y2RRbXIySEtCMEd0eG12NG1EY2NBU043cXM0VW9DbEZ4?=
- =?utf-8?B?ek13aTM1ZUYyY1YyVFY3a0FvZWFuSjFGZ3BBSEZiaElBbjlVRkxyN1JIcGFP?=
- =?utf-8?B?SndoRDl4UGlPOFRRR09MMVVLVVRNZ2k4OWc0cmMvUFZUbHdPUm5KMHdmeUpB?=
- =?utf-8?B?WDlrVG16WGdIVzF1WS80NitIWnFmb0pGV0I1WVpwSkVOdDZST0FESjczVm5n?=
- =?utf-8?B?aVE3c3FYb3I0NUNaN3kzNFhpUVpVd0k2dGJsbnJadUNGTmFxQlZpeDFGazBw?=
- =?utf-8?B?amRVZlh6a3JhS1RSaXpuUjlER3NJdmxDMUhFdVh3aDUreHo4UEVYVGF2d2dT?=
- =?utf-8?B?RjRoZjRndGtzSUxwaFhpRDU2VVRyL29CS1IxSDNUWkt6ZUp3UUlaMTROeE5h?=
- =?utf-8?B?S3ZxbklOT2VOOHduOUdGRUM2V0xMT05GRTQrVTV6eTBhYW5oMmZib1E0cmdt?=
- =?utf-8?B?N1pKYzVEOThPQ2sveUEyVURscys3L0M4cFFrSWROWHUwU3VTTEVMbjF0T0hK?=
- =?utf-8?B?MFNyQWpxZnkveURQUDk4OUdkdVFHcDRBcFpyVUR4dHF2a1BDbjFqb2lvWGRU?=
- =?utf-8?B?d3psV1BvNHk1WERTaXRJSERZTmdYT1psUk9Tdjg2WlUzNTh4RU4vbzNlMThR?=
- =?utf-8?B?Tm82QmJyUjVhSlV3Q1ZWYkhrU3YwTzFwUW9SQkl2U2dIVWh4b2tXZXlqamJ5?=
- =?utf-8?B?cjdRUnBPRkUrZFhTUHQ0NzhxR2VyRkFSalMrcFkrY24wOTVhNUpUL1lPOWNV?=
- =?utf-8?B?UjB2dnZUdXRNTFJMYnNGNmF5L21mQXVuNE4xNEtzRkNQbURMSXFTMTZGcHpJ?=
- =?utf-8?B?Qm9wdm01OThCUXp3M2hHNTh1OUFpdGpkVC9zUkwzaGVIMnN4aEdub29aZnhi?=
- =?utf-8?B?RVZOdHh2TnBFbzVhcnc1SHFJQTNlMy9ZQ1JQUjJUa1JOcjRyRWpMeUNTNC9u?=
- =?utf-8?B?WU5UZkhEZkZ2WmdoT3ZPK1pLN00zcGdBZ1VGVjFhWFVsdW5EdTA4SEd1b0N4?=
- =?utf-8?B?NjhQNTJQNitKRU1BbjR4K21QWEpGVU5jaTlwT0tZR2JOV1EyTTErRkVtQk5E?=
- =?utf-8?B?VzIvR2FackFCZk5zYzFNYmQzc3IxKzNmdW5MSTduSk9WRi9PWDR1TWgwL1Vs?=
- =?utf-8?B?dXNySitOZUdyOS9oUU5YRkp3bm5CZTdrbTgxejBqZmdkUjNPcHFHenFEbW9U?=
- =?utf-8?B?c1lYaDhUaFdSdVpPV2lmWlNlQ1QvM0Vaa3dzY3c2TzFvWngxUS92M05VTXRo?=
- =?utf-8?B?dlNacnVocVVHQ09uc3Q3RFdEbmJTNk1lakR1RnZPTm5hMnBxY2Z2cjNzV1Jx?=
- =?utf-8?B?SHh6bkREeXBFTThrRkRNRFVjU3dyNXRSeFRwaWd2bkhLTWQ4SlJWaWc5SGlo?=
- =?utf-8?B?cVpvdUZiVHhFWnhZRVpPa0hSalkwV2dici8rV1k4VklSZ2VEUE9SWjFIcVdW?=
- =?utf-8?B?SEk3cW1MRDIwUkExbTJXSUhzQ0V6ZTJVMitYVFZ3QkhSWVgvQ0lwOFFFdVN6?=
- =?utf-8?B?WmM2MDdIYUpLcElaeGozR29lMGc4R1dNdXdDeVFYaXpzUCtJTkh0cjk2bVZh?=
- =?utf-8?Q?+BZcDHTGgSu4d91NE9Hl+l9wIRs76AbV6K194X7xbaBhy?=
-x-ms-exchange-antispam-messagedata-1: upmSAEFJXmOE1U4HiCjZmdTOISZQ95ZDuj4=
-Content-ID: <59CB25D400249E4E94B4201C20DFF72A@GBRP265.PROD.OUTLOOK.COM>
+	Tue, 22 Dec 2026 17:12:52 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B2E0D407E3;
+	Tue, 22 Dec 2026 17:12:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3061A1F000DA;
+	Tue, 22 Dec 2026 17:12:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797959571;
+	bh=M9oN8MFIgrJv1SUMn0uWA0f1MrLyXU5fFcZA5D03qFg=;
+	h=Date:From:To:cc:Subject;
+	b=LUrSjm9mjre90XGXpjgrKpnuUXSq/te7Pepg/SWo57ooeDMI8Ygf/fidRyYZ8U7kk
+	 5UC631WNVF/zKhysZcQ9ymtQtJYQgvKGqYzCrOY5E7aMjeyTss7EIEypFeiZtMw+Fa
+	 wO9QSr3Wl4qQCgT8ZI5/iK1/RLzbUuLYrM4m991E42p70osOwIMECL6ObsaGq4Dxwx
+	 htGm5RFnZH/daaVq9L6PgIDKop127iS6DF65R5HHMVWI03TLnc5/77KOk3jRDRkcO0
+	 YEHbJ9ng+s0bu6/B8JcskSX5wh/+cdA5H7UjAh66UO4dpup/Zf+oWMvQqdzwQVRi5V
+	 lN4TTTfT7B3Kg==
+Date: Tue, 22 Dec 2026 10:12:45 -0700 (MST)
+From: Paul Walmsley <pjw@kernel.org>
+To: torvalds@linux-foundation.org
+cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] RISC-V updates for v7.5-rc1
+Message-ID: <9fc5b163-4f15-3c9d-f5ab-140655899fb6@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: Cil78SM6Si6qEZBqm26WiyCijitIjags42GifSGkG/nqKNihLlodw9N4dZ2cpAV0KAzeNkb3azccnPvmTZxjLFbtjYgp0WXsDDAG78EOHnbzY1e+9Lf/1VXEpUD3N7/HvYCYEaL0MmN0b49v+TNvcrGabAVk5FP/wHhlcggp86w4QJuhL8B0O19IgkGNc44cUXLZ6sFbEZBiU6TYc1K44zqF9eHbjcnDzJdaZ3nMAMVW7B3Yh/NwiB+Jxqc8kDcvAGADnu+pY2l3zp973+T8YvHLXnTnAyaVwNc1rKyTqF96VTTRozQKjAsdNnsu89t2hu0DKnK6zJ1mzTH9xnwC7g==
-X-OriginatorOrg: imgtec.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: LOCP265MB8661.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 25008bed-b08d-4a42-8f1b-08df604608e5
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 16:10:02.2921
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 0d5fd8bb-e8c2-4e0a-8dd5-2c264f7140fe
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: JwbAGYnOVBroAp0EtLxrH5P8oVzS5+1pDVkjj8Jp5BxWuUdvedn43RW7f/WlKseRNwIFtErELlPsfMFUB2+YdpZyf5XdS8EVdWi3Xej+OJQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO6P265MB6062
-X-Proofpoint-ORIG-GUID: hwFFk4Kgiu71-en5bVFiaz-GFstXHQLj
-X-Authority-Analysis: v=2.4 cv=KdNHIgYD c=1 sm=1 tr=0 ts=6b2aa0df cx=c_pps
- a=24TVNYqU5DZ3pqMZOJjwaw==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=NgoYpvdbvlAA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22 a=bC-a23v3AAAA:8
- a=r_1tXGB3AAAA:8 a=Xm-aJeLt4EJOVUroGTMA:9 a=QEXdDO2ut3YA:10
- a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0OCBTYWx0ZWRfXyjgBzT8t/uXU
- qhbixY9U6edSR5snugi4Onim9VwnoL8QF0F89HpDSKKcumNlydkaKnnnjbzKNzKqz4B7VZDkTMa
- zTM9XKIICoxu0ZZSRBknxtdRaHH1Lao3mVqySbnup+luN0n1cdEI50UNpPd5/M/xr1CKN/2oMA1
- vQGGihzqkuewyF6uOEYg9Y9lUSLn/+zgx+Qu38E0N7JAya1Q8LXy3yC8yyiaceceg2Gg0ChmH6G
- Yl+Uw7dR3FNNo4SO0GZYDxxOKSLWLyOxda7Wtwv9xFoJ6/UEODodLUZJcChgbj23TTHwdNLNcRS
- uAGf8+fDqorWWtpCIAwVntH6mndw/dwpMSlXw1wbn1kbRK2tbjIeSWntn0PwHyyPhawQRZDwIWW
- Wo7fsDTmfT4T4zi5P47wn54GpF0yJ0T/Ak3DXFprieJm63QUEnqvVsG4F/Jn+XKyV1060JOAb+t
- XTIxHARME2ZsVTaQkRg==
-X-Proofpoint-GUID: hwFFk4Kgiu71-en5bVFiaz-GFstXHQLj
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0OCBTYWx0ZWRfX2hinEqoWmiVP
- vVoNPa1D6h3dpNMZCtDQJqOxa5O/D4IT/BEuf5n3fHEp7ECyZogrRq8vIdfRjEN9JDPzUmfkVOc
- PGENrKdUIG+gfX5O27t/+qP3xgd8m6M=
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_081033_913074_DDA86263 
-X-CRM114-Status: GOOD (  13.77  )
-X-Spam-Score: -2.8 (--)
+Content-Type: multipart/mixed; boundary="8323329-1366516174-1797959571=:322507"
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -211,111 +62,251 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 2026-12-22 at 14:55 +0200, Alexandru Dadu wrote:
-Hi Alexandru,
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-For the series,
+--8323329-1366516174-1797959571=:322507
+Content-Type: text/plain; charset=ISO-8859-2
+Content-Transfer-Encoding: 8BIT
 
-Reviewed-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Linus,
 
-Thanks,
-Brajesh
-> - Clean up and refactor the PowerVR firmware-loading path.
-> - Remove duplications in segment-loading logic and removes the firmware 
->   blob after processing.
-> - Save firmware metadata at runtime in a kernel-internal format.
-> - Fix the sizes of firmware header fields.
-> - Remove duplicate GPU-address helper function.
-> - Implement a direct lookup when configureing the segment MMU.
-> 
-> Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
-> ---
-> Changes in v10:
-> - Rebase on latest drm-misc-next
-> - Link to v9: https://patch.msgid.link/20261221-b4-commonize-fw-segment-loading-v9-0-814d2f42b8a7@imgtec.com
-> 
-> Changes in v9:
-> - Update the cast mentioned by Sashiko in pvr_fw_info.c.
-> - Remove #include "pvr_fw_info.h" from pvr_fw_meta.c (Suggested by Sashiko).
-> - Link to v8: https://patch.msgid.link/20261218-b4-commonize-fw-segment-loading-v8-0-bbb8791b2dfb@imgtec.com
-> 
-> Changes in v8:
-> - Update the description for pvr_fw_load_metadata_and_device_info().
-> - Link to v7: https://patch.msgid.link/20261217-b4-commonize-fw-segment-loading-v7-0-c114f4b61724@imgtec.com
-> 
-> Changes in v7:
-> - Remove the partial implementation around pvr_exp_fw_support.
-> - Link to v6: https://patch.msgid.link/20261210-b4-commonize-fw-segment-loading-v6-0-0fa295634bfc@imgtec.com
-> 
-> Changes in v6:
-> - Rebase on a more recent drm-misc-next.
-> - Link to v5: https://patch.msgid.link/20261209-b4-commonize-fw-segment-loading-v5-0-baa12b04ed20@imgtec.com
-> 
-> Changes in v5:
-> - Use an already existing function to decode firmware bvnc instead of PVR_GPU_ID_ macros.
-> - Fix stray closing parenthesis in some pvr_fw_info.c drm_err() messages.
-> - Make pvr_fw_segment_descs static and move the struct pvr_fw_segment_desc definition in the .c file.
-> 
-> - Link to v4: https://patch.msgid.link/20261207-b4-commonize-fw-segment-loading-v4-0-54f2b4e114f2@imgtec.com
-> 
-> Changes in v4:
-> - Remove ID field from pvr_fw_segment until it's actually needed.
-> - Restore the original order of the function calls in pvr_remove().
-> - Link to v3: https://patch.msgid.link/20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com
-> 
-> Changes in v3:
-> - Unplug the DRM device before freeing firmware metadata (issue pointed by Sashiko).
-> - Link to v2: https://patch.msgid.link/20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com
-> 
-> Changes in v2:
-> - Added small updates to target some Sashiko remarks.
-> - Link to v1: https://patch.msgid.link/20261125-b4-commonize-fw-segment-loading-v1-0-69657fa52ac3@imgtec.com
-> 
-> ---
-> Alessio Belle (1):
->       drm/imagination: Avoid loop in configure_seg_mmu()
-> 
-> Alexandru Dadu (2):
->       drm/imagination: Fix size of FW header members
->       drm/imagination: Save metadata from firmware
-> 
-> Matt Coster (3):
->       drm/imagination: Remove get_fw_obj_gpu_addr()
->       drm/imagination: Release firmware after init
->       drm/imagination: Generalize FW segment loading
-> 
->  drivers/gpu/drm/imagination/Makefile       |   1 +
->  drivers/gpu/drm/imagination/pvr_device.c   |  64 ++--
->  drivers/gpu/drm/imagination/pvr_device.h   |  15 -
->  drivers/gpu/drm/imagination/pvr_fw.c       | 542 +++++++++--------------------
->  drivers/gpu/drm/imagination/pvr_fw.h       | 182 ++++++----
->  drivers/gpu/drm/imagination/pvr_fw_info.c  | 349 +++++++++++++++++++
->  drivers/gpu/drm/imagination/pvr_fw_info.h  |  16 +-
->  drivers/gpu/drm/imagination/pvr_fw_meta.c  | 118 +++----
->  drivers/gpu/drm/imagination/pvr_fw_mips.c  |  44 +--
->  drivers/gpu/drm/imagination/pvr_fw_riscv.c |  43 ++-
->  drivers/gpu/drm/imagination/pvr_fw_util.c  |  17 +-
->  11 files changed, 762 insertions(+), 629 deletions(-)
-> ---
-> base-commit: a5986f1885c3c30d2b923ed20bc0def730b0c4e4
-> change-id: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
-> 
-> Best regards,
-> --  
-> Alexandru Dadu <alexandru.dadu@imgtec.com>
-> 
+Please pull these RISC-V updates for v7.5-rc1.  Nothing too unusual
+here from a maintenance point of view, aside from modifying the DMA
+drivers' Kconfig file to build one of those drivers as a module by
+default when a RISC-V SoC architecture that uses it is selected. 
+
+Happy holidays,
+
+
+- Paul
+
+
+The following changes since commit fc91dacd0c2b4f9ca7e0ce30016f5aee6256cba5:
+
+  riscv: mm: reserve the DTB before scanning reserved memory (2026-11-21 12:27:09 -0700)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux tags/riscv-for-linus-7.5-mw1
+
+for you to fetch changes up to 5789f030ad976beaa78f5231fca6a6c0409853ea:
+
+  riscv: hwprobe: Document that keys describe the user-mode environment (2026-12-14 21:07:38 -0700)
+
+----------------------------------------------------------------
+RISC-V updates for v7.5-rc1
+
+- Add support for performance monitoring counter delegation from
+  monitor-mode firmware to Linux
+
+- Support write-combining mmap() on prefetchable PCIe BARs when
+  the Svpbmt or THeadMae vendor extensions are present
+
+- Improve the way that ISA extensions are reported via hwprobe such
+  that only extensions that are available for use by user-mode code
+  are reported
+
+- Remove CONFIG_RISCV_ISA_V_DEFAULT_ENABLE, in preparation for a
+  larger cleanup of vector extension reporting and handling
+
+- Improve RVA23 reporting in /proc/cpuinfo and hwprobe
+
+- Reduce unnecessary register-based CSR writes of the sstatus.SIE bit
+  in arch_local_irq_restore(), increasing performance of some
+  workloads on some cores by 4%
+
+- Force on_thread_stack() to be always inlined (similar to x86)
+
+- Several fixes for various bugs, including, fixes in the SiFive
+  ccache driver; interactions between KASAN and errata handling on
+  MIPS P8700 boards; and a fix for a memory leak in an error path in
+  apply_relocate_add()
+
+- Improve diagnostic console messages when a core is not usable for boot
+
+- Reconcile the RISC-V defconfig with the output of "make savedefconfig"
+
+- Remove the concept of "ISA extension bundles," relying on superset
+  extensions instead
+
+- Enable the MMP PDMA driver to be built as a module by default when
+  ARCH_SPACEMIT is set
+
+----------------------------------------------------------------
+Andrew Jones (1):
+      riscv: cpu: Output isa bases lines in cpuinfo
+
+Anton Blanchard (1):
+      riscv: irqflags: Conditionally enable interrupts in arch_local_irq_restore()
+
+Atish Patra (9):
+      RISC-V: perf: Restructure the SBI PMU code
+      RISC-V: perf: Modify the counter discovery mechanism
+      RISC-V: perf: Add a mechanism to define legacy event encoding
+      RISC-V: perf: Implement supervisor counter delegation support
+      RISC-V: perf: Use config2/vendor table for event to counter mapping
+      RISC-V: perf: Add legacy event encodings via sysfs
+      RISC-V: perf: Add Qemu virt machine events
+      tools/perf: Support event code for arch standard events
+      tools/perf: Add RISC-V CounterIDMask event field
+
+Avi Weiss (1):
+      cache: sifive_ccache: skip disabled device tree nodes
+
+Charlie Jenkins (1):
+      RISC-V: perf: Skip PMU SBI extension when not implemented
+
+Conor Dooley (1):
+      riscv: remove RISCV_ISA_EXT_BUNDLE[_VALIDATE]
+
+Guodong Xu (11):
+      riscv: defconfig: drop unused legacy netfilter options
+      riscv: defconfig: drop the removed NFS_V4_1 option
+      dmaengine: mmp_pdma: enable by default for ARCH_SPACEMIT
+      riscv: defconfig: drop the MMP_PDMA entry
+      riscv: defconfig: drop IP_NF_TARGET_REDIRECT
+      riscv: defconfig: drop default or selected options
+      riscv: defconfig: list two crypto options as modules
+      riscv: defconfig: move entries to match savedefconfig
+      riscv: cpufeature: Introduce ISA bases bitmap and rva23u64 detection
+      riscv: hwprobe: Introduce rva23u64 base behavior
+      riscv: hwprobe: Document that keys describe the user-mode environment
+
+Karl Mehltretter (2):
+      riscv: errata: mips: Skip vendor extension lookup during early alternatives
+      riscv: Always inline on_thread_stack()
+
+Pengpeng Hou (1):
+      cache: sifive_ccache: create debugfs after driver registration
+
+Radim Krèmáø (6):
+      riscv: hwprobe: Report FP extensions only when available
+      riscv: hwprobe: Report Zicbom and Zicboz only when available
+      riscv: hwprobe: Report Zicfilp and Zicfiss only when available
+      riscv: hwprobe: Report Supm only when available
+      riscv: hwprobe: Report XTheadVector only when available
+      riscv: hwprobe: Report SiFive vector extensions only when available
+
+Samuel Holland (1):
+      riscv: Drop CONFIG_RISCV_ISA_V_DEFAULT_ENABLE
+
+Troy Mitchell (1):
+      riscv: pci: allow write-combining mmap of PCI BARs
+
+Zishun Yi (1):
+      riscv: Fix memory leak in apply_relocate_add
+
+zhaogongyi (1):
+      riscv: smp: Report an unusable boot CPU node
+
+ Documentation/arch/riscv/hwprobe.rst               |   29 +
+ arch/riscv/Kconfig                                 |   11 -
+ arch/riscv/configs/defconfig                       |   21 +-
+ arch/riscv/errata/mips/errata.c                    |    8 +-
+ arch/riscv/include/asm/cpufeature.h                |   21 +-
+ arch/riscv/include/asm/csr.h                       |    1 +
+ arch/riscv/include/asm/hwcap.h                     |   13 +-
+ arch/riscv/include/asm/irqflags.h                  |    3 +-
+ arch/riscv/include/asm/pci.h                       |    9 +
+ arch/riscv/include/asm/stacktrace.h                |    2 +-
+ arch/riscv/include/asm/usercfi.h                   |    9 +-
+ arch/riscv/include/asm/vendorid_list.h             |    6 +
+ arch/riscv/include/uapi/asm/hwprobe.h              |    3 +-
+ arch/riscv/kernel/cpu.c                            |   26 +
+ arch/riscv/kernel/cpufeature.c                     |  203 +++-
+ arch/riscv/kernel/module.c                         |   44 +-
+ arch/riscv/kernel/smpboot.c                        |    4 +-
+ arch/riscv/kernel/sys_hwprobe.c                    |  108 +-
+ arch/riscv/kernel/vector.c                         |    2 +-
+ .../kernel/vendor_extensions/sifive_hwprobe.c      |   14 +-
+ .../riscv/kernel/vendor_extensions/thead_hwprobe.c |    5 +-
+ drivers/cache/sifive_ccache.c                      |   13 +-
+ drivers/dma/Kconfig                                |    1 +
+ drivers/perf/Kconfig                               |   14 +-
+ drivers/perf/riscv_pmu_sbi.c                       | 1141 ++++++++++++++++----
+ include/linux/perf/riscv_pmu.h                     |    9 +-
+ .../perf/pmu-events/arch/riscv/arch-standard.json  |   10 +
+ tools/perf/pmu-events/jevents.py                   |   10 +-
+ tools/testing/selftests/riscv/hwprobe/which-cpus.c |    2 +-
+ 29 files changed, 1399 insertions(+), 343 deletions(-)
+ create mode 100644 tools/perf/pmu-events/arch/riscv/arch-standard.json
+
+vmlinux size differences in bytes (from fc91dacd0c2b):
+   text    data    bss      dec     hex  filename                             
+ -37115  -13172  +5472   -44815   -af0f  vmlinux.defconfig.gcc-16             
+ +23184   +2992    +96   +26272   +66a0  vmlinux.nosmp_defconfig.gcc-16       
+ -35491   -9876  +2112   -43255   -a8f7  vmlinux.rv32_defconfig.gcc-16        
+ +22428   +2652    +40   +25120   +6220  vmlinux.rv32_nosmp_defconfig.gcc-16  
+  +1225    +124  +6216    +7565   +1d8d  vmlinux.nommu_virt_defconfig.gcc-16  
+ -38011  -13012  +5472   -45551   -b1ef  vmlinux.defconfig.gcc-15             
+ +23100   +2960   +160   +26220   +666c  vmlinux.nosmp_defconfig.gcc-15       
+ -35851   -9704  +2112   -43443   -a9b3  vmlinux.rv32_defconfig.gcc-15        
+ +22560   +2624    +40   +25224   +6288  vmlinux.rv32_nosmp_defconfig.gcc-15  
+  +1273   -3972  +6216    +3517    +dbd  vmlinux.nommu_virt_defconfig.gcc-15  
+ -34323  -13016  +5408   -41931   -a3cb  vmlinux.defconfig.gcc-14             
+ +25248   +2956    +96   +28300   +6e8c  vmlinux.nosmp_defconfig.gcc-14       
+ -32331   -9584  +2112   -39803   -9b7b  vmlinux.rv32_defconfig.gcc-14        
+ +25552   +2596    +40   +28188   +6e1c  vmlinux.rv32_nosmp_defconfig.gcc-14  
+  +1201     +60  +6216    +7477   +1d35  vmlinux.nommu_virt_defconfig.gcc-14  
+ -42527  -12752  +5440   -49839   -c2af  vmlinux.defconfig.clang-20           
+ +20876   +2232   +128   +23236   +5ac4  vmlinux.nosmp_defconfig.clang-20     
+ -44955  -10132  +2048   -53039   -cf2f  vmlinux.rv32_defconfig.clang-20      
+ +16060   +2128   +128   +18316   +478c  vmlinux.rv32_nosmp_defconfig.clang-20
+  +1217    +124  +6144    +7485   +1d3d  vmlinux.nommu_virt_defconfig.clang-20
+ -39831  -12688  +5416   -47103   -b7ff  vmlinux.defconfig.clang-19           
+ +24324   +2696    +40   +27060   +69b4  vmlinux.nosmp_defconfig.clang-19     
+ -42663   -9556  +2168   -50051   -c383  vmlinux.rv32_defconfig.clang-19      
+ +19044   +2168   +112   +21324   +534c  vmlinux.rv32_nosmp_defconfig.clang-19
+  +1357     +60  +6152    +7569   +1d91  vmlinux.nommu_virt_defconfig.clang-19
+ -34943  -13088  +5408   -42623   -a67f  vmlinux.defconfig.gcc-13             
+ +24996   +2928    +96   +28020   +6d74  vmlinux.nosmp_defconfig.gcc-13       
+ -32515   -9768  +2112   -40171   -9ceb  vmlinux.rv32_defconfig.gcc-13        
+ +24504   +2608    +40   +27152   +6a10  vmlinux.rv32_nosmp_defconfig.gcc-13  
+  +1473   -3972  +6216    +3717    +e85  vmlinux.nommu_virt_defconfig.gcc-13  
+ -39563  -12736  +5416   -46883   -b723  vmlinux.defconfig.clang-18           
+ +20836   +2648    +40   +23524   +5be4  vmlinux.nosmp_defconfig.clang-18     
+ -42507  -10148  +2168   -50487   -c537  vmlinux.rv32_defconfig.clang-18      
+ +20236   +2112   +112   +22460   +57bc  vmlinux.rv32_nosmp_defconfig.clang-18
+  +1365     +84  +6152    +7601   +1db1  vmlinux.nommu_virt_defconfig.clang-18
+ -35611  -13072  +5408   -43275   -a90b  vmlinux.defconfig.gcc-12             
+ +21440   +3028    +96   +24564   +5ff4  vmlinux.nosmp_defconfig.gcc-12       
+ -33787   -9836  +2112   -41511   -a227  vmlinux.rv32_defconfig.gcc-12        
+ +20408   +2792    +40   +23240   +5ac8  vmlinux.rv32_nosmp_defconfig.gcc-12  
+  +1497  +12412  +6216   +20125   +4e9d  vmlinux.nommu_virt_defconfig.gcc-12  
+ -39247  -12816  +5416   -46647   -b637  vmlinux.defconfig.clang-17           
+ +20076   +2632    +40   +22748   +58dc  vmlinux.nosmp_defconfig.clang-17     
+ -42951  -10284  +2168   -51067   -c77b  vmlinux.rv32_defconfig.clang-17      
+ +19584   +2616   +112   +22312   +5728  vmlinux.rv32_nosmp_defconfig.clang-17
+  +1273    +148  +6152    +7573   +1d95  vmlinux.nommu_virt_defconfig.clang-17
+ -31227  -13264  +5408   -39083   -98ab  vmlinux.defconfig.gcc-11             
+ +20396   +2452    +96   +22944   +59a0  vmlinux.nosmp_defconfig.gcc-11       
+ -33319   -9876  +2112   -41083   -a07b  vmlinux.rv32_defconfig.gcc-11        
+ +18660   +2272    +40   +20972   +51ec  vmlinux.rv32_nosmp_defconfig.gcc-11  
+  +1441   -3972  +6152    +3621    +e25  vmlinux.nommu_virt_defconfig.gcc-11  
+  -1230    +232     +8     -990    -3de  vmlinux.allnoconfig.gcc-15           
++281901   +7176  +3784  +292861  +477fd  vmlinux.allmodconfig.gcc-15          
+  +1962    +104     +8    +2074    +81a  vmlinux.allnoconfig.clang-19         
++123109  +12820  +2144  +138073  +21b59  vmlinux.allmodconfig.clang-19        
+--8323329-1366516174-1797959571=:322507
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
+
+--8323329-1366516174-1797959571=:322507--
+
