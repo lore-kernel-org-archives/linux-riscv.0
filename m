@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAD9606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 09:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED78606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 09:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xp2cEHSY;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wikD6umD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s9bmMLFV;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MnYsh9u7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,41 +14,41 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UrIwvaF2jWt9AS3pTNUekYqIGLUXF+Z9Daal2naQ7vQ=; b=Xp2cEHSYYjJMaTF9AC7k2hlGt5
-	gQHB3F1iUyfFh3wvdOiImvEjeLVleYmrQJLFP0PSIxsb/6ugUshOZAziUKSL+nzv0NH+Pn11Vhf9m
-	gC2kt8XLJORMT1lpbLALtLpYpmqHM2ArPeQnZjgZcnAHXrdr+pdXd+cJFvYYPvJqhxzy4CVFtSVLL
-	cotnC2S8VMuEtme6VdqqdraRXx7Sc7f9r+cJzYCbJeDPD51XP4nlUuYNT51blSLmsVwuhbywRGKQ0
-	pc+2jT4EArtzKfWCE9otjL9GZ+v5XCV04X+Ntq5mD9xzYdj23Uxbcd9vSLAku9OtogbXa0IpVMVRx
-	dpHfUHDg==;
+	bh=fXceQJ+dmVpJ08ETBUsDHJUAM6Y1TMH/GRAYHRL17Mk=; b=s9bmMLFVvvrwyToNSAGyHLn/xp
+	RvBJWADVfHZYJHrlRn3YGZUzUEdlN9uYk3a9gM3ed5sGdZxnASLD+Zg5fJV3GTi1AscXIeBQvTkSF
+	ptiga/tcLBY7cLXQR8uDAUx2TAejwui71USu3JCFGa+dLQUNFcioJG3KpHMZmeKG1UONPdjPJ5R/2
+	U8apyrIolhsh0z7U9w20oNFBGh2yebKbQfPb1OxZrysTH//uEUAzC2SVnOd1yxx6KTyJPZ9f7ksZi
+	237Oi+DVmXzIDXy3p/Kj+GAUYDyW/5cPVvZcds1jqkKg5nNiWNsSaYaDkmC0IegCYxaHw/q5LRY5e
+	erw8mBTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfwFA-0000000AGLy-3ajY;
+	id 1xfwFA-0000000AGM2-44ma;
 	Tue, 22 Dec 2026 09:33:16 +0000
-Received: from out-228.mta1.migadu.com ([2001:41d0:203:375::e4] helo=mta1.migadu.com)
+Received: from out-42.mta0.migadu.com ([2001:41d0:1004:224b::2a] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfwF2-0000000AGHW-3V66
+	id 1xfwF7-0000000AGJZ-2dku
 	for linux-riscv@lists.infradead.org;
-	Tue, 22 Dec 2026 09:33:10 +0000
+	Tue, 22 Dec 2026 09:33:15 +0000
 X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=Wk+zKXxLcbxxTa3SjtZYe2LBvlhxSsT5Rbe5rdbp3vw=;
+DKIM-Signature: a=rsa-sha256; bh=cy7jYCEKtsUn1MvdnNcDlXsZd5FJ5dHeGYKGXGlvyUI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797931987; v=1; x=1798536787;
- b=wikD6umDe68Xb0koH0HmIuG5pSUlgWU0AtVL6U50BlLbm6VtTs1twYKVKZX8ntpnY1cxfOEP
- XkJQkNb2CHM1Lm4gtg7CSk7HhdbdaxCEqnvMXxDVF350odUpIcV4rQcHAudGhC09Wo9uBihy1Gn
- bUaV8FlDrzm0mK9dU14ZVOoc=
+ t=1797931991; v=1; x=1798536791;
+ b=MnYsh9u7z6Hdgx49dTm0EARH5R1HrwyRFrjIHfOExdPpccNZugY3j9E+7w55QjRxUDADtCq+
+ zsnCXBd7TM2vVvOj4nJZwy5kLey3QbJcEhZ0dBo3hE9lgNOUXaA7eizvpGp0oTAuBnHgyKmurhr
+ N42P6vbfOsIEJ7oTN+xodEbA=
 X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by mta10.migadu.com with ESMTPS id d7f1f7718438b172;
-	Tue, 22 Dec 2026 09:33:06 +0000
-X-Mizu-Trace-ID: d7f1f7718438b172
+Received: by mta12.migadu.com with ESMTPS id 914b7cdd06ef1733;
+	Tue, 22 Dec 2026 09:33:11 +0000
+X-Mizu-Trace-ID: 914b7cdd06ef1733
 X-Migadu-Flow: FLOW_OUT
 From: Atish Patra <atish.patra@linux.dev>
-Date: Tue, 22 Dec 2026 01:32:58 -0800
-Subject: [PATCH 2/7] drivers/perf: riscv: Fix legacy user access with
- counter delegation
+Date: Tue, 22 Dec 2026 01:32:59 -0800
+Subject: [PATCH 3/7] drivers/perf: riscv: Reject raw event codes wider than
+ hpmevent
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-riscv-pmu-cdeleg-fixes-v1-2-180055bed085@meta.com>
+Message-Id: <20261222-riscv-pmu-cdeleg-fixes-v1-3-180055bed085@meta.com>
 References: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
 In-Reply-To: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
 To: Atish Patra <atish.patra@linux.dev>, Anup Patel <anup@brainfault.org>, 
@@ -61,8 +61,9 @@ Cc: linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_013309_028324_A8DEFA4D 
-X-CRM114-Status: GOOD (  14.94  )
+X-CRM114-CacheID: sfid-20261222_013313_840284_02621530 
+X-CRM114-Status: UNSURE (   9.85  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,126 +84,45 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With perf_user_access=2, scounteren permits user reads of CY, TM, and IR
-only. However, hpmcounters are allocated for counter delegation usecase.
-Reading the counter advertised in the perf mmap user page
-traps with SIGILL.
-
-Pin counting legacy PERF_TYPE_HARDWARE cycles and instructions to CY and
-IR matching the SBI path. While at it, simplify the logic and only
-allow legacy for non-sampling events.
+With counter delegation, raw event code bits 56-62, and bits above 31 on
+RV32 without Sscofpmf, never reach hpmevent, so the counter counts a
+different event. Reject such codes with -EINVAL.
 
 Fixes: 5d0ace07b6ab ("RISC-V: perf: Implement supervisor counter delegation support")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
 Link: https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
-Link: https://lore.kernel.org/r/sashiko-outbox-263325@kernel.org
 Signed-off-by: Atish Patra <atish.patra@linux.dev>
 ---
- drivers/perf/riscv_pmu_sbi.c | 68 +++++++++++++++++++++++++-------------------
- 1 file changed, 39 insertions(+), 29 deletions(-)
+ drivers/perf/riscv_pmu_sbi.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
-index a04420677e1f7..ff332a6394410 100644
+index ff332a6394410..4bc8329954f31 100644
 --- a/drivers/perf/riscv_pmu_sbi.c
 +++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -1740,40 +1740,46 @@ static void write_deleg_hpmevent(int counter_idx, uint64_t event_value, uint64_t
- 
- static int rvpmu_deleg_ctr_get_idx(struct perf_event *event)
+@@ -943,6 +943,7 @@ static int rvpmu_cdeleg_event_map(struct perf_event *event, u64 *econfig)
  {
--	struct hw_perf_event *hwc = &event->hw;
- 	struct riscv_pmu *rvpmu = to_riscv_pmu(event->pmu);
- 	struct cpu_hw_events *cpuc = this_cpu_ptr(rvpmu->hw_events);
--	unsigned long hw_ctr_max_id;
--	u64 priv_filter;
--	int idx;
-+	u64 priv_filter = get_deleg_priv_filter_bits(event);
-+	u32 avail = cmask[0] & ~cpuc->used_hw_ctrs[0];
-+	int idx = -1;
+ 	u32 type = event->attr.type;
+ 	u64 config = event->attr.config;
++	u64 raw_mask;
+ 	int ret = 0;
  
- 	if (!is_sampling_event(event)) {
--		idx = get_deleg_fixed_hw_idx(cpuc, event);
--		if (idx == 0 || idx == 2) {
--			/*
--			 * Without smcntrpmf, the fixed counters can't honour exclude_*;
--			 * use a programmable counter if any filtering was requested.
--			 */
--			if (riscv_isa_extension_available(NULL, SMCNTRPMF) ||
--			    !get_deleg_priv_filter_bits(event))
--				goto found_idx;
-+		/*
-+		 * In legacy mode, user space may read CY, TM and IR only
-+		 * (scounteren is 0x7), so counting cycles and instructions
-+		 * must use the fixed counters for rdpmc to work.
-+		 */
-+		if ((event->hw.flags & PERF_EVENT_FLAG_LEGACY) &&
-+		    event->attr.type == PERF_TYPE_HARDWARE) {
-+			if (event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
-+				idx = 0; /* CY counter */
-+			else if (event->attr.config == PERF_COUNT_HW_INSTRUCTIONS)
-+				idx = 2; /* IR counter */
-+			if (idx >= 0) {
-+				if (!(avail & BIT(idx)))
-+					return -ENOENT;
-+				goto found;
-+			}
-+		}
-+
-+		if (!priv_filter || riscv_isa_extension_available(NULL, SMCNTRPMF)) {
-+			idx = get_deleg_fixed_hw_idx(cpuc, event);
-+			if (idx == 0 || idx == 2)
-+				goto found;
- 		}
- 	}
- 
--	if (!cmask[0])
--		goto out_err;
--	hw_ctr_max_id = __fls(cmask[0]);
- 	idx = get_deleg_next_hpm_hw_idx(cpuc, event);
--	if (idx <= MAX_FIXED_HW_CTR_ID || idx > hw_ctr_max_id)
--		goto out_err;
--found_idx:
--	priv_filter = get_deleg_priv_filter_bits(event);
--	if (test_and_set_bit(idx, cpuc->used_hw_ctrs))
--		goto out_err;
--	write_deleg_hpmevent(idx, hwc->config, priv_filter);
-+	if (idx <= MAX_FIXED_HW_CTR_ID)
-+		return -ENOENT;
-+
-+found:
-+	set_bit(idx, cpuc->used_hw_ctrs);
-+	write_deleg_hpmevent(idx, event->hw.config, priv_filter);
- 	return idx;
--out_err:
--	return -ENOENT;
- }
- 
- static void rvpmu_ctr_start(struct perf_event *event, u64 ival)
-@@ -2080,8 +2086,10 @@ static void rvpmu_event_mapped(struct perf_event *event, struct mm_struct *mm)
- 		return;
- 
- 	if (event->hw.flags & PERF_EVENT_FLAG_LEGACY) {
--		if (event->attr.config != PERF_COUNT_HW_CPU_CYCLES &&
--		    event->attr.config != PERF_COUNT_HW_INSTRUCTIONS) {
-+		if (is_sampling_event(event) ||
-+		    event->attr.type != PERF_TYPE_HARDWARE ||
-+		    (event->attr.config != PERF_COUNT_HW_CPU_CYCLES &&
-+		     event->attr.config != PERF_COUNT_HW_INSTRUCTIONS)) {
- 			return;
- 		}
- 	}
-@@ -2115,8 +2123,10 @@ static void rvpmu_event_unmapped(struct perf_event *event, struct mm_struct *mm)
- 		return;
- 
- 	if (event->hw.flags & PERF_EVENT_FLAG_LEGACY) {
--		if (event->attr.config != PERF_COUNT_HW_CPU_CYCLES &&
--		    event->attr.config != PERF_COUNT_HW_INSTRUCTIONS) {
-+		if (is_sampling_event(event) ||
-+		    event->attr.type != PERF_TYPE_HARDWARE ||
-+		    (event->attr.config != PERF_COUNT_HW_CPU_CYCLES &&
-+		     event->attr.config != PERF_COUNT_HW_INSTRUCTIONS)) {
- 			return;
- 		}
- 	}
+ 	/*
+@@ -985,7 +986,13 @@ static int rvpmu_cdeleg_event_map(struct perf_event *event, u64 *econfig)
+ 		 */
+ 		if (event->attr.config2 & ~GENMASK_ULL(31, 0))
+ 			return -EINVAL;
+-		*econfig = config & RISCV_PMU_DELEG_RAW_EVENT_MASK;
++		raw_mask = RISCV_PMU_DELEG_RAW_EVENT_MASK;
++		/* RV32 has no hpmeventh without Sscofpmf */
++		if (IS_ENABLED(CONFIG_32BIT) && !riscv_isa_extension_available(NULL, SSCOFPMF))
++			raw_mask = GENMASK_ULL(31, 0);
++		if (config & ~raw_mask)
++			return -EINVAL;
++		*econfig = config;
+ 		break;
+ 	default:
+ 		ret = -ENOENT;
 
 -- 
 2.53.1-Meta
