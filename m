@@ -2,68 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F4A606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 01:35:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20AC9606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 02:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f2557wGc;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LvBuFz8x
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X7TPhu+m;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=VNhFN9a2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=b3+ClFxI+XoRX480wtieNtPyJ2862dzrVRlkYc+vkbU=; b=f2557wGc2Cf8Jqm5+J5B9xqHqO
-	XtzuW2cjfJTqahk3gtEviFObqjB86HHi+S8P0NCINw9jJkkad0f23T0bF9Y6mnDhSl9V0wcXZ431g
-	T8rBrIIfo6D3TDvlF0v8l1CcVI9BBdB0bSkAxnY1aJUHwFe12E84B+v/cjgG5mdBoYIAZu6H27VZF
-	cpB+kuiu52rCpbkme/oYRQG1+f8LTrMY7QcWceZaPirZWTGyxLTIQSjWLb5DS+1ghVnHTMHUUujox
-	dPFyGSTTEOeL7fBpskJX8GQVlRyt/2qhjyvTDkWy3ZgeGjQJJ1Fq9kVhJRpNHIE67MSCXAxsvUu2G
-	htdWROlA==;
+	bh=U1TaXdGSfVibAcfTQMEgP/407hapKG5YlKeHi+uxATc=; b=X7TPhu+mjf72zOnqW/8znuOKPN
+	7F0XETlc3/raDgl3g63zJEaUnMBeoAxrKMq/XzVspg6LcbJH/aDCZECTzbm+D9XpbndBWIUZewHX9
+	9VCJcTvD5U4za22aFwfq6WFMJ2DZz3ZzsUMYQmLml+MAfWBS1vxIUezbrennGbt1MYZD4+MByGkOU
+	p+FlMFepfVLUNSP0mwMsZsdEDNpBFKP4SrwJSlh3cBciwrTKZHQuOJZ705ZquFuJCU7HrLKZ93K/h
+	8gJz1IOc6bSTOrh0SzuxayAsrbf+gD0vNOOxERkaWlrPyjE6NTKqJXRk9/7O5tHa9Qxgubxiq56yV
+	qEavqIHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfomV-00000009RGV-3TE2;
-	Tue, 22 Dec 2026 01:35:11 +0000
-Received: from out-233.mta1.migadu.com ([2001:41d0:203:375::e9] helo=mta1.migadu.com)
+	id 1xfpDL-00000009SMo-37Ne;
+	Tue, 22 Dec 2026 02:02:55 +0000
+Received: from mail-dl1-x122e.google.com ([2607:f8b0:4864:20::122e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfomP-00000009RFq-3yWR
+	id 1xfpDI-00000009SMC-1wEH
 	for linux-riscv@lists.infradead.org;
-	Tue, 22 Dec 2026 01:35:10 +0000
-X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=QATC9mk/253pWtqW+q/HH5M0bO2pllOi9+fuEGDgVv0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797903300; v=1; x=1798508100;
- b=LvBuFz8xKvmle7Gx5p22iYr8PdQhqjrg5qRdbpWy4ldfLWGEEkynrTT5pwnZC4rbgcLWcH3V
- qFrXihvUqF8ba/RPYIRQ6HEVmuQYjAls4jTTnA2YxSUvagPacptFq1g70n1U1wvkMCq0XTRWLSs
- GnlpvsAgZcb6M1bnp4ap0eDU=
-X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id f6d5c8536a3ca840;
-	Tue, 22 Dec 2026 01:34:59 +0000
-X-Mizu-Trace-ID: f6d5c8536a3ca840
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e9d24579-c02b-4996-a378-60bd166d5567@linux.dev>
-Date: Tue, 22 Dec 2026 09:34:52 +0800
+	Tue, 22 Dec 2026 02:02:53 +0000
+Received: by mail-dl1-x122e.google.com with SMTP id a92af1059eb24-1aefd1bf74aso312090c88.1
+        for <linux-riscv@lists.infradead.org>; Mon, 21 Dec 2026 18:02:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1797904971; x=1798509771; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GAgNuo8ny3s/3WgZ08v0U/mZxzvlPwt3wMdmlRbckkQ=;
+        b=VNhFN9a2F5X6mRy4rGuKA1hkCeOp2ik5I8yrx4j85lCFqtO+ItB5m6pGmxsYoFfCg4
+         BGZfuwnJIRRGsePb+5Rcp1Pub2nivAh1qHOAI5w6rfvcpDGVkhzYUDr/owacfCZxpRGo
+         6tQkd4w4RlOWRcMxUQl/UE1lt2O8X8GbEe5csjjHzDI7XTlL0NtaBowTX9qjlJcMHRxb
+         SvJQ9KAT+PLW7DlYwl2Kp+V6F0astFSq7NMvfSHKoXlNKIRA8nGvklNOdPQAwJpar9mS
+         tNZadkfZe5spD7BK+vI93gR85pdjzv1+sGThvFPAhy+r0/EzD+DD2fMuf1k3+RSuiujK
+         d1zQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797904971; x=1798509771;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GAgNuo8ny3s/3WgZ08v0U/mZxzvlPwt3wMdmlRbckkQ=;
+        b=NiPxo/SGzKPpNWfcuTHqOUWQAfHfPgAoh33YXwhs1bkb8xk7jzeeoNZIddZXDNwYKn
+         GKCjPuROkmxFXdkB6bMXoe/tmjdh/4RhQ1sgejZ8ZdL9KRVIzJNht1FIcp0PbJrWKY8H
+         KVonaXznsSBxW177G4whLdZxGiQQQRfNAWl+E1TLCd/0oQJlOen1qO5XdCtFmhHAWpGM
+         JMluLHTeBb0H2w5QQcAReMjP1r4p+vuGMh4sslwtJWjxjl+AlVUBFShF5519df1D3ar7
+         rBsW6JI06EEejyZHLh9VN0vE8IhGxZdAOZQY9lAA61KC8uTq6doISCoXltnS3aWpHOk1
+         sUCA==
+X-Forwarded-Encrypted: i=1; AL+hErHsfXcxZCAO93O7o0qmj3BnBmIyi15meqXAmbNXQMplDeGDuOcMJfwoSE72wY5UTgZ3b4Acc0wWobkucQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFqylQzLVlTxvSsF3uStG2lkyyhbuot9+uqqIdyWO839x8ikDW2
+	d6c8xCfGqdYLoFK75aoFhOgD/0cuTgFO2y2T+HcueeYAK97oYstuaB7sxLEB6EABUxk=
+X-Gm-Gg: AZFdTZd/gNVpP9lyE0WkB0YNsrvv+j7Ci11x4CAlcSHrHydR404jipaSFvhElYWslfk
+	FLEaNkZVIBPn4eiMHmm9c6QByQ7eGn3o5PCz1+6g572vooD2YAeW5kJ/975FszWRnfUnUJMBxKL
+	KGOhjG2c3SilopHFadxgEk8a2laYlap7Jf/Q0iiPYF9ozvEUcmMaukRTdleS0WGFbanW/vGB8K8
+	9FeQEj/8/Z0Z2Lu3rIFcvEFVqvNnUrpSFIxM9zeuWroRJ1tl93cFTtrEcWd+KwbN4mz3mIv6LOt
+	JRcuAL4cWWDbx5BF+pmtu7lAPUYcDLEmHGqy8Rq9Pm7359SMj172G6CRFkJDNvjtwyYGWR/S04Y
+	Yvgr/GHd2Qmzh3u0Y/0uP2afWRAqWPBVuvNEqEwKwerusrhd9d4qPI40ZI3jfuA36BD2I55dsUx
+	q1kzsACvhBO9LqvWOPfFt3IL5pYR4oU42NIDSiaAPJL0ofAkAKVjTjHY4S0KaFarnUFuAxR4T6A
+	ysqT6GQfyOirCshXtW/l/MEVj6cTuB9lYUg9WxuVlUsrSPhJ76ZGJX4ex2/EIRuRqGm1DJuBzYz
+	bjqNLswRCDT0U4xMZQ8sDa49jZsH72uEF8zAzIuFhEGVqwHLwJZ+TYKCr3d/ffc=
+X-Received: by 2002:a05:7022:28b:10b0:1b2:6b17:28e6 with SMTP id a92af1059eb24-1c9bb0c06d6mr541739c88.9.1797904970737;
+        Mon, 21 Dec 2026 18:02:50 -0800 (PST)
+Received: from sw04.internal.sifive.com ([4.53.31.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm28502979c88.6.2026.12.21.18.02.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 18:02:50 -0800 (PST)
+From: Zong Li <zong.li@sifive.com>
+To: tomasz.jeznach@linux.dev,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	mark.rutland@arm.com,
+	andrew.jones@oss.qualcomm.com,
+	guoren@kernel.org,
+	david.laight.linux@gmail.com,
+	zhangzhanpeng.jasper@bytedance.com,
+	yang.yicong@picoheart.com,
+	nutty.liu@hotmail.com,
+	iommu@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org
+Cc: Zong Li <zong.li@sifive.com>
+Subject: [PATCH v18 0/2] RISC-V IOMMU HPM support
+Date: Mon, 21 Dec 2026 18:02:45 -0800
+Message-ID: <20261222020248.80240-1-zong.li@sifive.com>
+X-Mailer: git-send-email @GIT_VERSION@
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] riscv: errata: use the T-Head cache operations on the
- C908
-To: =?UTF-8?Q?Mateusz_Trzesi=C5=84ski?= <matjss3346@gmail.com>,
- guoren@kernel.org
-Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
- rabenda.cn@gmail.com, gch981213@gmail.com
-References: <20261221121140.36526-1-matjss3346@gmail.com>
- <20261221132715.34498-1-rabenda.cn@gmail.com>
- <CAHuHQG3qqjXc5UXfNTsSnQtqYFM+0jFdq52ecdodj8613cXmsg@mail.gmail.com>
- <20261221150303.1428296-1-rabenda.cn@gmail.com>
- <20261221160058.4581-1-matjss3346@gmail.com>
-From: Qingfang Deng <qingfang.deng@linux.dev>
-In-Reply-To: <20261221160058.4581-1-matjss3346@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_173508_069041_BD51C8FF 
-X-CRM114-Status: GOOD (  14.71  )
+X-CRM114-CacheID: sfid-20261221_180252_530391_4C409BA9 
+X-CRM114-Status: GOOD (  19.29  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -74,53 +112,176 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgYWxsLAoKT24gMjAyNi8xMi8yMiAwOjAwLCBNYXRldXN6IFRyemVzacWEc2tpIHdyb3RlOgo+
-IE9uIE1vbiwgMjEgRGVjIDIwMjYgMjM6MDM6MDEgKzA4MDAgSGFuIEdhbyA8cmFiZW5kYS5jbkBn
-bWFpbC5jb20+IHdyb3RlOgo+PiBJdCB3b3VsZCBiZSBiZXN0IHRvIHByZXBhcmUgYSBtaW5pbWFs
-IHRlc3QgY2FzZSBzbyB0aGF0IEkgY2FuIHJlLXRlc3QgaXQuCj4gSGVyZSBpcyBvbmUsIHdpdGhv
-dXQgSVBzZWMuIFRoZSBib2FyZCBzZW5kcyBVRFAgcGFja2V0cyBpbiB3aGljaCBldmVyeQo+IHdv
-cmQgaXMgdGhlIG51bWJlciBvZiB0aGUgcGFja2V0LCBhbmQgYW5vdGhlciBtYWNoaW5lIGxvb2tz
-IGZvciBwYWNrZXRzCj4gd2l0aCB0d28gZGlmZmVyZW50IG51bWJlcnMgaW4gdGhlbS4gQW4gQUkg
-YXNzaXN0YW50IChDbGF1ZGUpIHdyb3RlIGl0Lgo+Cj4gT24gdGhlIFNGMjFIODg5OCAoNCBjb3Jl
-cyksIDIwMC1ieXRlIHBhY2tldHMsIDYuMTguNjg6Cj4KPiAgICBwcm9jZXNzZXMgIGtlcm5lbCAg
-ICAgICAgICAgICAgIGJhZCBwYWNrZXRzCj4gICAgNCAgICAgICAgICB3aXRob3V0IHRoZSBwYXRj
-aCAgICA1NyBvZiA2LjkgbWlsbGlvbgo+ICAgIDIgICAgICAgICAgd2l0aG91dCB0aGUgcGF0Y2gg
-ICAgIDUgb2YgNi45IG1pbGxpb24KPiAgICAxICAgICAgICAgIHdpdGhvdXQgdGhlIHBhdGNoICAg
-ICAwIG9mIDQuMiBtaWxsaW9uCj4gICAgNCAgICAgICAgICBvbmx5IHRoLnN5bmMucyBhZGRlZCAg
-MCBvZiA3LjAgbWlsbGlvbgo+ICAgIDQgICAgICAgICAgd2l0aCB0aGUgcGF0Y2ggICAgICAgIDAg
-b2YgOS4yIG1pbGxpb24KPgo+IEl0IGxvb2tzIGxpa2UgdGhpcy4gVGhlIHdvcmRzIG9mIHRoZSBv
-bGRlciBwYWNrZXQgYXJlIHRoZSBzdGFsZSBvbmVzLAo+IGFuZCB0aGUgYm9yZGVyIGJldHdlZW4g
-b2xkIGFuZCBuZXcgaXMgYWx3YXlzIGF0IGEgbXVsdGlwbGUgb2YgMTYgYnl0ZXM6Cj4KPiAgICBi
-YWQ6IHdvcmRzIDAtMzYgb2YgNTAgYXJlIGZyb20gcGFja2V0IDUzNjk0NTQ0Nywgd29yZCAzNyBp
-cyBmcm9tIHBhY2tldCA1MzY5NDU0ODAKPiAgICBiYWQ6IHdvcmRzIDAtMTIgb2YgNTAgYXJlIGZy
-b20gcGFja2V0IDI1NzExLCB3b3JkIDEzIGlzIGZyb20gcGFja2V0IDI1NzEwCj4KPiBTbyBpdCBu
-ZWVkcyBzZXZlcmFsIGNvcmVzIHRoYXQgc2VuZCBhdCBvbmNlLiBPbiB0aGUgQTIxMCBwbGVhc2Ug
-a2VlcCBpdAo+IG9uIHRoZSBDOTA4IGNvcmVzOgo+Cj4gICAgb3RoZXIgbWFjaGluZTogIC4vY21v
-dGVzdCAtcgo+ICAgIEEyMTA6ICAgICAgICAgICB0YXNrc2V0IC1jIDAtMyAuL2Ntb3Rlc3QgPElQ
-djQgb2YgdGhlIG90aGVyIG1hY2hpbmU+IDYwIDIwMCA0Cj4KPiBUaGUgSzIzMCBoYXMgb25seSBv
-bmUgc3VjaCBjb3JlLCBzbyBubyBiYWQgcGFja2V0cyB0aGVyZSBtYXkgbm90IG1lYW4KPiBtdWNo
-LiBBbmQgaWYgdGhlIG5ldHdvcmsgY2FyZCBzbm9vcHMgdGhlIGNhY2hlcyAoZG1hLWNvaGVyZW50
-KSwgdGhlIHRlc3QKPiBjYW4gbm90IHNob3cgYW55dGhpbmcuCj4KPj4gSzIzMDogbWltcGlkIDB4
-NTAwMDAKPj4gQTIxMDogbWltcGlkIDB4MTAwZDAwMCAoYzkwOHYpCj4gVGhhbmtzLiBTbyBhbGwg
-dGhyZWUgZGlmZmVyLCBhbmQgdGhlIHBhdGNoIGNvdWxkIGJlIGxpbWl0ZWQgdG8gMHg4YTAwMAo+
-IGlmIEd1byBSZW4gY2FuIGNvbmZpcm0gdGhhdCB0aGUgb3RoZXIgdHdvIGRvIG5vdCBuZWVkIGl0
-LgoKRllJLCBTRjIxIHVzZXMgYW4gZWFybGllciByZXZpc2lvbiBvZiBDOTA4IChDOTA4UjBTMiks
-IHdoaWNoIG1heSBjb250YWluIApidWdzIHRoYXQgdGhlIGxhdGVzdCByZXZpc2lvbiBmaXhlcy4g
-SXQgYWxzbyBkb2VzIG5vdCBoYXZlIHRoZSBzdGFuZGFyZCAKU3Njb2ZwbWYgZXh0ZW5zaW9uIGZv
-ciBQTVUgSVJRLCBhbmQgcmVxdWlyZXMgRVJSQVRBX1RIRUFEX1BNVS4KClh1YW5UaWXCoEM5MDhS
-MFMywqB1c2VyIG1hbnVhbCBkb2VzIG5vdCBkb2N1bWVudCB0aGUgZXhhY3QgdmFsdWUgb2YgCm1p
-bXBpZCwgaW5zdGVhZCBpdCBvbmx5IG1lbnRpb25zIGEgbm9uLXplcm8gdmFsdWUuCgpLaW5kIHJl
-Z2FyZHMsCgpRaW5nZmFuZwoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdApsaW51eC1yaXNjdkBsaXN0cy5pbmZy
-YWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGlu
-dXgtcmlzY3YK
+This series implements support for the RISC-V IOMMU hardware performance
+monitor.
+
+The RISC-V IOMMU PMU driver is implemented as an auxiliary device driver
+created by the parent RISC-V IOMMU driver. Therefore, the child driver
+can obtain resources and information from the parent device, such as
+the MMIO base address and IRQ number.
+
+Changed in v17:
+- Rebased onto v7.4
+- Request the PMU interrupt with IRQF_NO_THREAD
+- Select AUXILIARY_BUS from RISCV_IOMMU_PMU
+- Defer the overflow update to the CPU the event was added on rather than
+  on_cpu
+- Fall back to the closest online CPU when irq_set_affinity() fails
+  (e.g. !CONFIG_SMP), and avoid rescanning CPUs on every online callback
+- Inhibit the counter while reprogramming it on overflow
+- Fix counts lost by ->stop() without PERF_EF_UPDATE
+- Skip ->read() when no counter is assigned or the count is up to date
+- Clear stale overflow pending bits in ->start() and ->del()
+- Reset counters, OF bits and ipsr.pmip on probe and on teardown
+- Reject config bit 63, and hardware without IOCOUNTINH.CY
+- Initialise on_cpu before requesting the irq and read it with READ_ONCE()
+- Fix IDA id leak when the HPM auxiliary device cannot be created
+- Quiesce the HPM counters and clear ipsr.pmip in riscv_iommu_disable()
+All of the above reported by sashiko-bot unless stated otherwise.
+
+Changed in v16:
+- Rebased onto v7.4-rc7
+- Add irq_work mechanism for IRQCHIP_MOVE_DEFERRED
+
+Changed in v15:
+- Rebasd onto v7.3-rc6
+- Use devm_add_action() instead of devm_add_action_or_reset() for pmu
+  unregister. Reported by sashiko-bot
+- Move local64_set() before riscv_iommu_pmu_set_counter() in
+  set_period(). Reported by sashiko-bot
+
+Changed in v14:
+- Rebased onto v7.3-rc5
+- Support sparse counters and the different width of each counter
+- Accecpt custom event ranges
+- Verify IDT supported in event
+- Add warning message if riscv_iommu_hpm_enable is failure
+- Remove raw_spin_lock for ->read() flow
+
+Changed in v13:
+- Reorder the registration of cpuhp action
+
+Changed in v12:
+- Rebased onto v7.3-rc4
+- Add raw_spin_trylock_irqsave for ->read() flow
+
+Changed in v11:
+- Rebased onto v7.3-rc3
+- Add riscv_iommu_hpm_disaable to destroy aux dev before MSI is freed
+- Fix CPU hotplug race risks reported by sashiko-bot as follows
+- Re-validate pre_count after reading hw counter
+- Move hwc-state into atomic critical section (pmu->lock)
+
+Changed in v10:
+- Optimize hi-lo-hi by do while for hypervisor case
+- Add raw spinlock for cpu hotplug race and IRQCHIP_MOVE_DEFERRED
+- Remove irq work mechanism for IRQCHIP_MOVE_DEFERRED
+
+Changed in v9:
+- Clear PMIP in irq handler on wrong CPU for re-triggering IRQ
+- Add a lock in offline_cpu to avoid cpu hotplug race condition
+
+Changed in v8:
+- Rebased onto v7.3-rc2
+- Add irq work mechanism for IRQCHIP_MOVE_DEFERRED case
+- Filter multiple cycle event case
+
+Changed in v7:
+- Rebased onto the v7.3-rc1
+- Remove raw spinlock
+- Check CPU matching at the beginning of irq handler
+- Add PERF_HES_STOPPED check before overflow handling
+
+Changed in v6:
+- Rebased onto the latest v7.3-rc
+- Use sysfs_emit instead of cpumap_print_to_pagebuf
+- Set up on_cpu and irq affinity by cpuhp callbacks
+- Change type of on_cpu from unsigned int to int
+- Reject filter operands of cycle event in event_init
+- Check return value of counter number and  masks in probe
+- Add raw spinlock for race condition (third commit)
+
+Changed in v5:
+- Pick up suggestions from sashiko-bot as follows
+- Fix event group validation for sw event
+- Bind IRQ to aux PMU dev instead of parent IOMMU dev
+- Clear OF bit when event is NULL
+- Improve hi-lo-hi patten
+- Add back IRQF_SHARED flag due to mismatch
+- Manage cpuhp and pmu register by devre
+
+Changed in v4:
+- Rebased onto v7.3-rc
+- Use is_sampling_event() instead of accessing vairable directly
+- Rename the matching name from "iommu.pmu" to "riscv-iommu.pmu"
+- Change the naming of PMU device for avoid ":" in PCIe case
+- Add suppress_bind_attrs attribute
+- Remove IRQF_SHARED flag
+- Set irq affinity to local CPU of IOMMU
+- Allocate ID by IDA for auxiliary device
+- Pick up suggestions from sashiko-bot
+
+Changed in v3:
+- Rebased onto v7.2-rc3
+- Use hi_lo_writeq/readq to access register
+- Pick comments from sashiko-bot as follows
+- Set IRQ CPU affinity
+- Remove IRQF_ONESHOT flag when request irq
+- Adjust cycle event check by checking event_id field only
+- Fix bug for group events verificaiton
+- Fix KASAN issue about casting 32-bit variable to unsigned long pointer
+- Clear IPSR pending bit before starting counter
+- Clear OF bit in event selector register in irq handler
+- Release irq by devm instead of explicit free_irq
+
+Changed in v2:
+- Rebased onto v7.2-rc1
+- Use hi-lo-hi mechanism to read counter.
+  Suggested by Guo Ren and David Laight
+
+Changed in v1:
+- Rebased onto v6.19-rc8
+- Pick all suggestions and feedbacks from v1 series
+- Add cpu hotplug implementation to avoid race enablement
+- Move PMU-related definition from header to c file
+- Change PMU driver to auxiliary device driver
+
+Changed in RFC:
+- Rebase onto v6.13-rc7
+- Clear interrupt pending before handling interrupt
+- Fix the counter value issue caused by OF bit in the cycle counter.
+- Invoke riscv_iommu_hpm_disable() instead of riscv_iommu_pmu_uninit()
+  in riscv_iommu_remove()
+
+Zong Li (2):
+  drivers/perf: riscv-iommu: add risc-v iommu pmu driver
+  iommu/riscv: create a auxiliary device for HPM
+
+ drivers/iommu/riscv/Kconfig      |    1 +
+ drivers/iommu/riscv/iommu-bits.h |   63 +-
+ drivers/iommu/riscv/iommu.c      |   67 ++
+ drivers/iommu/riscv/iommu.h      |    4 +
+ drivers/perf/Kconfig             |   13 +
+ drivers/perf/Makefile            |    1 +
+ drivers/perf/riscv_iommu_pmu.c   | 1296 ++++++++++++++++++++++++++++++
+ 7 files changed, 1387 insertions(+), 58 deletions(-)
+ create mode 100644 drivers/perf/riscv_iommu_pmu.c
+
+-- 
+2.43.7
+
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
