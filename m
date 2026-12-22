@@ -2,61 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9645E606A31A
-	for <linux-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 23:00:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F4A606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 01:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2SFmBq21;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfUUwXLX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f2557wGc;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LvBuFz8x
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9yRyoC/D1kvMeP3MVyLd6OjcUOGFSExS+WUP+nA2oPY=; b=2SFmBq211+wtqPgCnGLf0wR41j
-	qm66J3lGESIbhSOYvrmKNzTpOIFEs2QZvYbBxzETLglQ/brea5OAMdfbJJBmahtrpQQtuLNJu6gmD
-	CWsh89vzEEg3X/ltsk0nBSEBm+JdPdx0lmbtJGbhqt9LuqteMFWOVOsLf+ad/2qdk5BAe94Nbb34s
-	hEsoUPOA7SQW2SauO2icAhsv4c5v4lFORg88tRqpKvyREHY5SeyA/W+NvPAjQ1tFgjJqupBPKBsTj
-	cFlZtK8YZq3ZQFOIPsOoshErVGfqrCpvi7uwNsbgNoseWkdg49F1Mqs7AHMFzo3p4xLsrxgonVSCC
-	Lo19100g==;
+	bh=b3+ClFxI+XoRX480wtieNtPyJ2862dzrVRlkYc+vkbU=; b=f2557wGc2Cf8Jqm5+J5B9xqHqO
+	XtzuW2cjfJTqahk3gtEviFObqjB86HHi+S8P0NCINw9jJkkad0f23T0bF9Y6mnDhSl9V0wcXZ431g
+	T8rBrIIfo6D3TDvlF0v8l1CcVI9BBdB0bSkAxnY1aJUHwFe12E84B+v/cjgG5mdBoYIAZu6H27VZF
+	cpB+kuiu52rCpbkme/oYRQG1+f8LTrMY7QcWceZaPirZWTGyxLTIQSjWLb5DS+1ghVnHTMHUUujox
+	dPFyGSTTEOeL7fBpskJX8GQVlRyt/2qhjyvTDkWy3ZgeGjQJJ1Fq9kVhJRpNHIE67MSCXAxsvUu2G
+	htdWROlA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfmMR-00000009KHO-3n2X;
-	Mon, 21 Dec 2026 23:00:07 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfomV-00000009RGV-3TE2;
+	Tue, 22 Dec 2026 01:35:11 +0000
+Received: from out-233.mta1.migadu.com ([2001:41d0:203:375::e9] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfmMQ-00000009KHF-2vwQ
+	id 1xfomP-00000009RFq-3yWR
 	for linux-riscv@lists.infradead.org;
-	Mon, 21 Dec 2026 23:00:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D2D8E6023A;
-	Mon, 21 Dec 2026 23:00:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D6F1F000D9;
-	Mon, 21 Dec 2026 23:00:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797894005;
-	bh=X4cgfI7tNHx08FWNTEelmK0R+6u+Wqw9xtklf/Ud5rI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WfUUwXLXydTRn4f6P9QX4W9rYgi9seQYIjfFFpu6NUJbOyJB80Povt7gVr79AlMUg
-	 BovfC75w6C9grsZAGELXe1taSodgc5KvBpJdttgJj5aIpZVoUTFyqGSbMX2y+M402N
-	 WLAPDEQHBn4Jcl+REduTy19u2z4pxp7oMMWRzP4f1hs3uGHbAljm1oZfAhZcmvKDjN
-	 SMocb1CNopJAgS0Svg6tAQuDvl/yzrT76xtx5lFJbewZh6vSnkxtfZ1hC2d9gTxwbL
-	 eLf7EU7uxSo2A+7MYG4OdY+mXPysgOqqged6vQfsYB08DpZ84Hsh1RJ+InhtXctkt6
-	 7S6AML8S25TjQ==
-Date: Mon, 21 Dec 2026 23:00:01 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Mateusz =?utf-8?Q?Trzesi=C5=84ski?= <matjss3346@gmail.com>
-Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
-	alex@ghiti.fr, guoren@kernel.org, qingfang.deng@linux.dev,
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] riscv: errata: use the T-Head cache operations on the
- C908
-Message-ID: <20261221-imprint-pasty-8ac577d2c6a0@spud>
-References: <20261221121140.36526-1-matjss3346@gmail.com>
+	Tue, 22 Dec 2026 01:35:10 +0000
+X-Envelope-To: linux-riscv@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=QATC9mk/253pWtqW+q/HH5M0bO2pllOi9+fuEGDgVv0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797903300; v=1; x=1798508100;
+ b=LvBuFz8xKvmle7Gx5p22iYr8PdQhqjrg5qRdbpWy4ldfLWGEEkynrTT5pwnZC4rbgcLWcH3V
+ qFrXihvUqF8ba/RPYIRQ6HEVmuQYjAls4jTTnA2YxSUvagPacptFq1g70n1U1wvkMCq0XTRWLSs
+ GnlpvsAgZcb6M1bnp4ap0eDU=
+X-Envelope-To: linux-riscv@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id f6d5c8536a3ca840;
+	Tue, 22 Dec 2026 01:34:59 +0000
+X-Mizu-Trace-ID: f6d5c8536a3ca840
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e9d24579-c02b-4996-a378-60bd166d5567@linux.dev>
+Date: Tue, 22 Dec 2026 09:34:52 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261221121140.36526-1-matjss3346@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] riscv: errata: use the T-Head cache operations on the
+ C908
+To: =?UTF-8?Q?Mateusz_Trzesi=C5=84ski?= <matjss3346@gmail.com>,
+ guoren@kernel.org
+Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+ rabenda.cn@gmail.com, gch981213@gmail.com
+References: <20261221121140.36526-1-matjss3346@gmail.com>
+ <20261221132715.34498-1-rabenda.cn@gmail.com>
+ <CAHuHQG3qqjXc5UXfNTsSnQtqYFM+0jFdq52ecdodj8613cXmsg@mail.gmail.com>
+ <20261221150303.1428296-1-rabenda.cn@gmail.com>
+ <20261221160058.4581-1-matjss3346@gmail.com>
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <20261221160058.4581-1-matjss3346@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_173508_069041_BD51C8FF 
+X-CRM114-Status: GOOD (  14.71  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,144 +74,53 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============4937833000078743946=="
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4937833000078743946==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="LKxiSziWpmImVm/j"
-Content-Disposition: inline
-
---LKxiSziWpmImVm/j
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Mon, Dec 21, 2026 at 01:11:40PM +0100, Mateusz Trzesi=C5=84ski wrote:
-> The C908 implements Zicbom, so the kernel uses cbo.clean and friends for
-> devices that do not snoop the caches. But on this core the data of a
-> clean can still be on its way to the memory after a fence, and even
-> after the write to a device register that follows it. The device then
-> reads what was in the memory before.
->=20
-> On a Siflower SF21H8898 about one of 140,000 packets sent by the CPU
-> left the Ethernet port with 16 to 200 bytes of old memory contents.
->=20
-> In floods of 200-byte packets, with this between dma_map_single() and
-> the write of the descriptor:
->=20
->   nothing     23 bad packets of 3.4 million
->   dma_wmb()   13 of 1.4 million
->   mb()         8 of 1.4 million
->   th.sync.s    0 of 2.0 million
->=20
-> The cache operations for the older T-Head cores end with th.sync.s. The
-> C908 has the same instructions, so use these operations there too. They
-> take precedence over the Zicbom ones. With this patch there was no bad
-> packet in 3.5 million.
->=20
-> An AI assistant (Claude) helped to find the bug, write the patch and
-> test it.
-
-No adverts in commit messages.
-
-
->=20
-> Suggested-by: Qingfang Deng <qingfang.deng@linux.dev>
-> Signed-off-by: Mateusz Trzesi=C5=84ski <matjss3346@gmail.com>
-> ---
-> v3:
-> - write the id of the C908 so that it fits into unsigned long on 32-bit
->   kernels too, no other change (warning from the kernel test robot).
-> - v2: https://lore.kernel.org/linux-riscv/20261219133601.1600094-1-matjss=
-3346@gmail.com/
->=20
-> v2:
-> - use the existing T-Head cache operations instead of a new erratum that
->   adds th.sync.s after the Zicbom ones, as suggested by Qingfang Deng.
-> - v1: https://lore.kernel.org/linux-riscv/20261218194613.2895424-1-matjss=
-3346@gmail.com/
->=20
-> I found this with IPsec: the bad packets failed the integrity check, and
-> a capture showed old plaintext, or parts of older packets, where the
-> ciphertext should be.
->=20
-> Tested on 6.18.68 on a Banana Pi BPI-RV2, with CONFIG_RISCV_ISA_ZICBOM
-> enabled too. The speed of NAT and IPsec did not change. On for-next I
-> only built it, because the SoC is not supported in mainline. I have no
-> other board with a C908 (such as the K230) and no errata document from
-> T-Head, so the description is based on the tests.
->=20
->  arch/riscv/errata/thead/errata.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
->=20
-> diff --git a/arch/riscv/errata/thead/errata.c b/arch/riscv/errata/thead/e=
-rrata.c
-> index 6f1c683f0ec0..5e5984b8225b 100644
-> --- a/arch/riscv/errata/thead/errata.c
-> +++ b/arch/riscv/errata/thead/errata.c
-> @@ -24,6 +24,8 @@
->  #define CSR_TH_SXSTATUS		0x5c0
->  #define SXSTATUS_MAEE		_AC(0x200000, UL)
-> =20
-> +#define THEAD_C908_ARCH_ID	(BIT(BITS_PER_LONG - 1) | 0x09140d00)
-> +
->  static bool errata_probe_mae(unsigned int stage,
->  			     unsigned long arch_id, unsigned long impid)
->  {
-> @@ -112,7 +114,11 @@ static bool errata_probe_cmo(unsigned int stage,
->  	if (!IS_ENABLED(CONFIG_ERRATA_THEAD_CMO))
->  		return false;
-> =20
-> -	if (arch_id !=3D 0 || impid !=3D 0)
-> +	/*
-> +	 * The C908 also has Zicbom, but a fence does not wait until the data
-> +	 * of a cache clean has reached the memory. th.sync.s does.
-
-If Zicbom isn't usable here, do we need to force disable it so that
-checks for it return false?
-
-> +	 */
-> +	if (arch_id !=3D THEAD_C908_ARCH_ID && (arch_id !=3D 0 || impid !=3D 0))
->  		return false;
-> =20
->  	if (stage =3D=3D RISCV_ALTERNATIVES_EARLY_BOOT)
->=20
-> base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
-> --=20
-> 2.47.3
->=20
-
---LKxiSziWpmImVm/j
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymvcQAKCRB4tDGHoIJi
-0hbrAQCSQdBst5PsujiY2GhOBRwJzPEYMSqTf1RKgrmIoP2y4gD9EeTlavaIv+MM
-Cqq2c+dEMx4oZDz6LZTxwaw2lJM9iQA=
-=IkPa
------END PGP SIGNATURE-----
-
---LKxiSziWpmImVm/j--
-
-
---===============4937833000078743946==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
-
---===============4937833000078743946==--
-
+SGkgYWxsLAoKT24gMjAyNi8xMi8yMiAwOjAwLCBNYXRldXN6IFRyemVzacWEc2tpIHdyb3RlOgo+
+IE9uIE1vbiwgMjEgRGVjIDIwMjYgMjM6MDM6MDEgKzA4MDAgSGFuIEdhbyA8cmFiZW5kYS5jbkBn
+bWFpbC5jb20+IHdyb3RlOgo+PiBJdCB3b3VsZCBiZSBiZXN0IHRvIHByZXBhcmUgYSBtaW5pbWFs
+IHRlc3QgY2FzZSBzbyB0aGF0IEkgY2FuIHJlLXRlc3QgaXQuCj4gSGVyZSBpcyBvbmUsIHdpdGhv
+dXQgSVBzZWMuIFRoZSBib2FyZCBzZW5kcyBVRFAgcGFja2V0cyBpbiB3aGljaCBldmVyeQo+IHdv
+cmQgaXMgdGhlIG51bWJlciBvZiB0aGUgcGFja2V0LCBhbmQgYW5vdGhlciBtYWNoaW5lIGxvb2tz
+IGZvciBwYWNrZXRzCj4gd2l0aCB0d28gZGlmZmVyZW50IG51bWJlcnMgaW4gdGhlbS4gQW4gQUkg
+YXNzaXN0YW50IChDbGF1ZGUpIHdyb3RlIGl0Lgo+Cj4gT24gdGhlIFNGMjFIODg5OCAoNCBjb3Jl
+cyksIDIwMC1ieXRlIHBhY2tldHMsIDYuMTguNjg6Cj4KPiAgICBwcm9jZXNzZXMgIGtlcm5lbCAg
+ICAgICAgICAgICAgIGJhZCBwYWNrZXRzCj4gICAgNCAgICAgICAgICB3aXRob3V0IHRoZSBwYXRj
+aCAgICA1NyBvZiA2LjkgbWlsbGlvbgo+ICAgIDIgICAgICAgICAgd2l0aG91dCB0aGUgcGF0Y2gg
+ICAgIDUgb2YgNi45IG1pbGxpb24KPiAgICAxICAgICAgICAgIHdpdGhvdXQgdGhlIHBhdGNoICAg
+ICAwIG9mIDQuMiBtaWxsaW9uCj4gICAgNCAgICAgICAgICBvbmx5IHRoLnN5bmMucyBhZGRlZCAg
+MCBvZiA3LjAgbWlsbGlvbgo+ICAgIDQgICAgICAgICAgd2l0aCB0aGUgcGF0Y2ggICAgICAgIDAg
+b2YgOS4yIG1pbGxpb24KPgo+IEl0IGxvb2tzIGxpa2UgdGhpcy4gVGhlIHdvcmRzIG9mIHRoZSBv
+bGRlciBwYWNrZXQgYXJlIHRoZSBzdGFsZSBvbmVzLAo+IGFuZCB0aGUgYm9yZGVyIGJldHdlZW4g
+b2xkIGFuZCBuZXcgaXMgYWx3YXlzIGF0IGEgbXVsdGlwbGUgb2YgMTYgYnl0ZXM6Cj4KPiAgICBi
+YWQ6IHdvcmRzIDAtMzYgb2YgNTAgYXJlIGZyb20gcGFja2V0IDUzNjk0NTQ0Nywgd29yZCAzNyBp
+cyBmcm9tIHBhY2tldCA1MzY5NDU0ODAKPiAgICBiYWQ6IHdvcmRzIDAtMTIgb2YgNTAgYXJlIGZy
+b20gcGFja2V0IDI1NzExLCB3b3JkIDEzIGlzIGZyb20gcGFja2V0IDI1NzEwCj4KPiBTbyBpdCBu
+ZWVkcyBzZXZlcmFsIGNvcmVzIHRoYXQgc2VuZCBhdCBvbmNlLiBPbiB0aGUgQTIxMCBwbGVhc2Ug
+a2VlcCBpdAo+IG9uIHRoZSBDOTA4IGNvcmVzOgo+Cj4gICAgb3RoZXIgbWFjaGluZTogIC4vY21v
+dGVzdCAtcgo+ICAgIEEyMTA6ICAgICAgICAgICB0YXNrc2V0IC1jIDAtMyAuL2Ntb3Rlc3QgPElQ
+djQgb2YgdGhlIG90aGVyIG1hY2hpbmU+IDYwIDIwMCA0Cj4KPiBUaGUgSzIzMCBoYXMgb25seSBv
+bmUgc3VjaCBjb3JlLCBzbyBubyBiYWQgcGFja2V0cyB0aGVyZSBtYXkgbm90IG1lYW4KPiBtdWNo
+LiBBbmQgaWYgdGhlIG5ldHdvcmsgY2FyZCBzbm9vcHMgdGhlIGNhY2hlcyAoZG1hLWNvaGVyZW50
+KSwgdGhlIHRlc3QKPiBjYW4gbm90IHNob3cgYW55dGhpbmcuCj4KPj4gSzIzMDogbWltcGlkIDB4
+NTAwMDAKPj4gQTIxMDogbWltcGlkIDB4MTAwZDAwMCAoYzkwOHYpCj4gVGhhbmtzLiBTbyBhbGwg
+dGhyZWUgZGlmZmVyLCBhbmQgdGhlIHBhdGNoIGNvdWxkIGJlIGxpbWl0ZWQgdG8gMHg4YTAwMAo+
+IGlmIEd1byBSZW4gY2FuIGNvbmZpcm0gdGhhdCB0aGUgb3RoZXIgdHdvIGRvIG5vdCBuZWVkIGl0
+LgoKRllJLCBTRjIxIHVzZXMgYW4gZWFybGllciByZXZpc2lvbiBvZiBDOTA4IChDOTA4UjBTMiks
+IHdoaWNoIG1heSBjb250YWluIApidWdzIHRoYXQgdGhlIGxhdGVzdCByZXZpc2lvbiBmaXhlcy4g
+SXQgYWxzbyBkb2VzIG5vdCBoYXZlIHRoZSBzdGFuZGFyZCAKU3Njb2ZwbWYgZXh0ZW5zaW9uIGZv
+ciBQTVUgSVJRLCBhbmQgcmVxdWlyZXMgRVJSQVRBX1RIRUFEX1BNVS4KClh1YW5UaWXCoEM5MDhS
+MFMywqB1c2VyIG1hbnVhbCBkb2VzIG5vdCBkb2N1bWVudCB0aGUgZXhhY3QgdmFsdWUgb2YgCm1p
+bXBpZCwgaW5zdGVhZCBpdCBvbmx5IG1lbnRpb25zIGEgbm9uLXplcm8gdmFsdWUuCgpLaW5kIHJl
+Z2FyZHMsCgpRaW5nZmFuZwoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlzdApsaW51eC1yaXNjdkBsaXN0cy5pbmZy
+YWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGlu
+dXgtcmlzY3YK
