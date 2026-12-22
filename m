@@ -2,146 +2,130 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40BAA606A31A
-	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 11:54:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E91606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 12:25:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g8kRTiwY;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Upg8b4JK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ath0WJpc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
-	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2KtQi95fdJlln/ptaU+/0eRMWrseadS4l9N8izazIYo=; b=g8kRTiwYnUtv64sOGQkIlagjix
-	0jDe2N5y985kybtz7yRkfhIaoxhz5q94wOExKOMslJbvipi3vwMEY8uTB8kRRJ3yctukQ6krQGLw1
-	SoMyf/maIxITuKbWALKRpA/E+oNN9aO/po1iUZEWjOn92LV5elpW/nf7CRyGyoVwsThpuRL8fMa/J
-	9fgBr5r/SIB3IaRa56K3d8jGJrRvE3tyt+KaG5Xy7bgF9XmuTldkTCWImL/MWwIbA4Ncy3J2TKHw5
-	3JmCzoCNtJtu+8WUj+yjxZcgez/LYjEV6fyytommwD7bg6i7Ty2z77Tio2ow6uGmG1L0hsIQSuf5/
-	vle3bjyA==;
+	bh=xzKTHg/DLdfX/FnOCiAl63SxumubridZe4CQxsy65v4=; b=Ath0WJpcbbmGm4B47KUouuWnF4
+	EGf+ay9XRQXlM+ZbwOqtA4pER1zbNVhDX9zOmqo00nx8CQgoMhVg9T2cCW2oA5YbMQxC+jXqlJ7CJ
+	CEhrXaf9bxWZx6UgcHEwK8juVD2w6AeLoFvP5tDuMZyvHfF0+3Wbm+LRhMIpBMJ3AzHARL0f1tO9B
+	Z0iUSqOyZY0hti6vpm8+jrTLB6dm6chTex0BEXEjfEVjQd87TpZq9UmA8l8fVO0WFrKVtANQ6xGx6
+	IuAYxx7+tjHZZIhgf7zStJ79H80JPPEdAw7JD59V1T8c7sczE/kbcvP8cvX3wy0cjprFiLvbePjJk
+	4vV4dcyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfyS3-0000000AaUd-2sy1;
-	Tue, 22 Dec 2026 11:54:43 +0000
-Received: from mail-westus3azolkn190100002.outbound.protection.outlook.com ([2a01:111:f403:d116::2] helo=PH7PR06CU001.outbound.protection.outlook.com)
+	id 1xfyw3-0000000Ac2N-2eaY;
+	Tue, 22 Dec 2026 12:25:43 +0000
+Received: from [2406:e500:4420:2::726] (helo=CHN02-SH0-obe.outbound.protection.partner.outlook.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfyS1-0000000AaTw-0SZR
+	id 1xfyw0-0000000AbyT-1ZlX
 	for linux-riscv@lists.infradead.org;
-	Tue, 22 Dec 2026 11:54:42 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Jcma7Kt7O6k6JsnD2Q7DKoRiURE6v6VmqXTG5NtV+Okkp7yjj/Y587y4l21AIXrjH16g17c5X2eRbTZ3vSWmW3qpDxdc24xFQCAUO8qI7WAYP+D5zKLLbfNPuf24+VleG6lagwllZ8G+JrVi3zdH+2irA9zOwsi4RbuzJFgLvxl4iq+twI5TVc11Oyl8fEV/FQljWBAwzToP58GcdUlZH5RZcnlyrslpjAiYrxaLsZX9YAREJk2Io6ijEI9/ReELbLREzbX2M8gtnFJKjVp/8H23S3BpONsZhcS8iyRaBDKIxCB/X7VpvQ1FASjcFOnaAxsLwPRHFg/PSAMNiwI5ig==
+	Tue, 22 Dec 2026 12:25:42 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=eEi7aQnJtYY0muJT6t9+viX+/qR4gG2uDoSg3NkmFvP1pcziid1oakA1uwgTZl0TEMSs1crVIDACJ5eu99HEncQFDEkettJStQ2eRu8PkchtHkuV61pKAOVJQF3kUNOXnQx8KmsmMGRkTh/qI23CRmxdv+S0IMNngc4CqaAP8qc1MDq1NRQhRr0OH+dsEFmlYAn970Dd0qr3S+MGVoA2ZMY9GGIafuCoMgNm5tuplWyR3rkNpdJmGUD4oGqnFJcKr1d4ZbLtH/aDoqD7zcjeKV5HxHAi7RbwahrxJHTzKb7eEsmkD4ZjY7ADvOddwqpTvBG//5n2ANkw2RhCMzmVgw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
+ s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LyjYJldrFPByG+Yn2HftBu/glOtLiAxVN91M+ycIT5Q=;
- b=O2NbjN/NpwQDNkIvnKgNmSCVc4gIE3Az5mRU8zWvq/Recz0i9GPxlDS7CuU3DL4RmgyQvFlmaQydKr83vkFMP0bzkQnzSosetHlp4htT8Ge8RAylG2oOXlFChglWx2LXXEqNzGMY9BA1cohVcu9cTiPpb1X+XzTkUh0Qjmcd6gdYne/9YstVvPYKCK8C7POJiAQJPd/ddSFz7xRe8vdyaquvRZfHlXaR+drhAybXqAKxuLExMteCcd9oWiDGSotApEATcpTvhQAabZO59bTBWWnkg3OgGgaM6vYAWEOtcGrfXBh7RsbMscpxiqRkZRKyyTY44z9MJYzCp/mUlMmukQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LyjYJldrFPByG+Yn2HftBu/glOtLiAxVN91M+ycIT5Q=;
- b=Upg8b4JKqRxnPYQCssXUPAC/h2SvBBd7qYt2AKXVD/Gm1cLURwTKBJDu5mmAfQ6xKkm/crZUCbsCfxkWbGd96rBZUN9lu6kXeWpdtm/SjoDHiohedFUvCEyTYCW734of6EAozZfRhctfYorHABXNc+5BVa/0CfRZ5V+RcN0YVW0MtKoYDsi2X2w37aO13lMujcfBuRAfxHBFoYgDh8PqrQjDP+/04eB5MjFHry7F5b36Ux9cc9SmSVhW65zh+Yyc28dTu127ndWjptDC9/bceO0W9o8AlOvjKAj8o+qe8YuHtYqtliuwjlIFyD9gUIA1g+/W3yozy8SupaMGvrWoQA==
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23) by CH8PR19MB877734.namprd19.prod.outlook.com
- (2603:10b6:610:31c::23) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 11:54:36 +0000
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17]) by CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17%6]) with mapi id 15.21.0709.014; Tue, 22 Dec 2026
- 11:54:36 +0000
-From: Liu Changjie <liucj1228@outlook.com>
-To: shun peng <pengshun2007@gmail.com>, Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- linux-can@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev
-Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP CAN
- controllers
-In-Reply-To: <CAAYdFTeMwBXj0Fz23qZNv8kDfGKMGR-tZLa03og=_2WzsVe-KQ@mail.gmail.com>
-References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
- <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com>
- <20261221105315-GKA342804@kernel.org>
- <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
- <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
- <CAAYdFTeMwBXj0Fz23qZNv8kDfGKMGR-tZLa03og=_2WzsVe-KQ@mail.gmail.com>
-Date: Tue, 22 Dec 2026 19:54:02 +0800
-Message-ID: <CH5PR19MB997156F10BCC7DE10DF2E818CEAC58A@CH5PR19MB997156.namprd19.prod.outlook.com>
-X-ClientProxiedBy: TY6PR01CA0023.jpnprd01.prod.outlook.com
- (2603:1096:405:3bb::6) To CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23)
-X-Microsoft-Original-Message-ID: <179794016375.696322.12021933797483918317@outlook.com>
+ bh=bebk8HhxbPuBjIyKaYC7M0hu4ASKEo8cZ2xehAAuAtY=;
+ b=H/0iD7kFdT3dQPzssDhaH8mdc2FuUKcaooHgPYAFL7CfP5AzShI1VlWDZq89UwYgHThmcWLYy+P/9lD1yqj5ciRBzHkhBqXvyGo/OfRKDTXQpxNw+85lBfUv+6MV5qNOhtuEI7JkoJb0/HxFhGJUUVkC4sZicIMMUE64gidQwGyMaotxL2+W7MrURAN8yIp/LRWG48Ai7pIzRtzUIHhmABWVQovJNSVKXTzHxOMSceuEHE1UmDxEBqUOt6ESlX4qP1+NwvpuouwjEREMEw2mBMcbHPO3f234vJ01lQnWqZdxiuUQj08nrLxK1lo5wTkbI+0BsCz6R0osXIhiTC8aeQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11) by BJSPR01MB0482.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:f::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Tue, 22 Dec
+ 2026 12:25:15 +0000
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ ([fe80::d75f:eae6:f1d7:efe9]) by
+ BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%4])
+ with mapi id 15.21.0688.018; Tue, 22 Dec 2026 12:25:15 +0000
+From: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Tony Luck <tony.luck@intel.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-edac@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+Subject: [PATCH v3 0/2] EDAC: Add RISC-V RERI error bank driver
+Date: Tue, 22 Dec 2026 20:25:05 +0800
+Message-Id: <20261222122507.3572-1-lianfeng.ouyang@starfivetech.com>
+X-Mailer: git-send-email 2.34.1
+X-ClientProxiedBy: NT0PR01CA0026.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c510:c::21) To BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH5PR19MB997156:EE_|CH8PR19MB877734:EE_
-X-MS-Office365-Filtering-Correlation-Id: eaad8a0c-2110-4ccd-50a0-08df602259fd
-X-Microsoft-Antispam: BCL:0;ARA:14566002|24021099003|5072599009|51005399006|23021999003|19110799012|25010399006|15080799012|37011999003|6090799003|8060799015|40105399003|440099028|3412199025|26104999009;
-X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?lMlxJDB+MCey1VNZcSzT9USr4JohK8J9TLKB4YIqcmMU+vfv8zvVFmY8k1w/?=
- =?us-ascii?Q?01t+OB49ExCnYltF8H+3a1wpTZx3UijpwKWgeRhSTtZ+5OI+D1qqTionUKD+?=
- =?us-ascii?Q?pAJ4HkBcl+V64Tn3bfZquM1apcYoIiycjEwszQDObEc94UpHxDMjYoDBTVGl?=
- =?us-ascii?Q?6gTdhJ3tRP5yobvn7ItOj5fMSq1qwytK8FajDFUwmefsTE/FpxO8ARxFWcSq?=
- =?us-ascii?Q?Qaxw8a4zGu0nMrzUrMQHoARBvv0HyUaDaMhhKNNMjYsvpKyxasaSZajY3Oax?=
- =?us-ascii?Q?M7iM1DW8PtT4zazYmjC8oFkuXpzpfLIG8w1oBkbbBPLkb4UDoWZQXJw5PBIM?=
- =?us-ascii?Q?HRPdRAR+q9GkxaUdi5phWnuRsmqTFaO4jfCzwQzF8lrxxm9gw5ffkaECfXcj?=
- =?us-ascii?Q?OdERWV7gwNGh3Ufl8dxBtWNyxVA+s5TezWNPLXJK5d5Wm4NvohQxtbbhWgk1?=
- =?us-ascii?Q?1IHmvrOU+A6m8Ja0Z7M6Cr+Q+tLCqP6y8KpnzV63EkQ9yBsZMNpsmx3u7ATc?=
- =?us-ascii?Q?iTFzwNCPWquehTuxokBnCAyH/p/zsebI4Zrz7HSwNBZSzZ+mytycVqghskyB?=
- =?us-ascii?Q?bmn7177aHeGUOO5UQribFleVGjyR5UtnG+p04IXxiiSs83M2KHFjoUuZpdt+?=
- =?us-ascii?Q?gl+3BpItP48Q+W+h4WquiuD7fcyHmXuFTtmD+jxiVJR6kITAHqWYbUEhXdyb?=
- =?us-ascii?Q?wyyREXhGcjQQN23HYSdCqTZDssZTH6sR1xMEbopLTTeDkEupIrYgEF9OC/on?=
- =?us-ascii?Q?2mEXwjaG0Gzp8yKwSBAJzRMqDjN4WsJdVtXxDZJmP4C8dI+2e348VdKuH2hv?=
- =?us-ascii?Q?rztS//oWql5hglkk+DhTZ2VqRfkJaYvUbklbWGB07RsrzSVOGAbJvdTjBtLK?=
- =?us-ascii?Q?NQWn1AhbX7BriwtpORw42jHdQEWYRGNTkn+6+pFCHcJhpE1FEj4JVEAd48Qn?=
- =?us-ascii?Q?YdTXX3qMOFviRsjfgc+R5YUkuCEq1T2hxWHKPDJwTsvPutlL8LhPWggG4eHp?=
- =?us-ascii?Q?Jf3J?=
+X-MS-TrafficTypeDiagnostic: BJSPR01MB0756:EE_|BJSPR01MB0482:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0a3f5af0-388d-49fa-fa3f-08df6026a1b9
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|52116014|376014|7416014|18002099003|38350700014|10067099003|261026121527099003|261028144727099003|261102123227099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261026140227099003|261022075727099003|56012099006|5023799004;
+X-Microsoft-Antispam-Message-Info: hojg+9JbElSTINKNjLm3xRtwaw6RsiEYuPc7qcezLmdhTvxm/FK0DXljWZTj4pNdiAJNpi3OWiCUf6nFoINEjbcvK20WEVUgMhnyl1Em+o5QHidiJn2ye7t4hBhh3O1uxIfzvHMEU9ybPdtPVcagoXo+v29KreK7RWHifpUeq9x0mCKNLgjhAyMr1t4y3DSBwUqEIc/OChLKrHII++SHJjaylriWuH+xRwIzgRLlr0GTn88w5QutjIIJ/yBU+fl85iObi02Eq434MzsIBijq4zKk2FxV/aO/sYU3jscMYTPebBRKYuelsinBpLWTguYlRAEW92y5EHmJVP91lNYPYNBfFIDXssD3wglu/fq3a/xGqU87anOjXyF49kG5WKx9UIeTBMqXn0qXnpFNepOgAZ8pfynjBi0VTs0ZxxPT57hnkZ8mzssN6TYgYPQI39ZXaDaufEIImN/C49zB+T5Fq4VQEJChEX9YXuIe7Fp8pcRGr6B0rPDYG9zIyNAbMTxvp1VE/hraLhOR3cR0i/xEOZhb2wx1V+GMJCt/04k95i55n5C68jX1Q5F7S2abwt0V
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(52116014)(376014)(7416014)(18002099003)(38350700014)(10067099003)(261026121527099003)(261028144727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261026140227099003)(261022075727099003)(56012099006)(5023799004);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?xc0TwQAx4ylO78GJi+0MkdvliLBKliWhZy04RrnIEkrKeajbcotPD/vCX32J?=
- =?us-ascii?Q?914iDljOtEmBe0w4dRkeLjjk3buF1fKik0rUMQU3OnZr34FBdjGXEXPN2mTb?=
- =?us-ascii?Q?a/CtfJ1kNb7Htu1sLhcEiyyytOhGQxookkY04kIUW8qcHt3e6zWHfLL6Woiw?=
- =?us-ascii?Q?p9TeA4tuxpBeZcmZa20Sisto4m+vP/yjmYbLrkbyZQYCiEal1tUjCTy294Fv?=
- =?us-ascii?Q?oOrthoQ+q6OXld/YjT3cXfrubFjtfS+9GtP5Y8kELNNA4eikApyVoMO39mgU?=
- =?us-ascii?Q?X8kr0XixqeViaNnpJPWCqaS403aJmmhJr9pPsWHB4jvyuHbNJS0pR3yblgtc?=
- =?us-ascii?Q?rz8I8B0pbZfLV1nxLN4t8ngABTirb8+lwIseXnlE4sePisb2/E3qgMY7j/m+?=
- =?us-ascii?Q?8+1ts4Vov90Fmt/VpVHb1AmehxBYoeNQqC6n0yVSc98IiHP7b5Q26yfej+HF?=
- =?us-ascii?Q?xJL5ghWmJRPwoyy4IM14JI0ZcwfnaHJ7AR43G4DKhge3xQTW2BmURAw8iYQ6?=
- =?us-ascii?Q?YIJq6XvBBZeeHny2JUp6ZgsmvFOJe+GIrhkWxxmfhNN2M30vKT3flPqZMAQB?=
- =?us-ascii?Q?TcKOZR6otY5uuUs9tc34QuCz41gSgeeSiK6EHHO2o3JIJJdkWytlJVHIHcnt?=
- =?us-ascii?Q?/fck9Ksr7TegK1oxOj8YiuzTVAxRkQLsF79BmpEWFyEdGP5ta2rR9IxR/bd0?=
- =?us-ascii?Q?F84lyxs0aUB7zrR+Jd1uPhZwSHDyGcS1rljpx8oBRdREpkJKh6EV8karcUrf?=
- =?us-ascii?Q?EjQ8NaskNbQ2y5f2zKKeQf1XhiOkTFvvCoqZY0gTHjihUx2g2j3pwumowX+g?=
- =?us-ascii?Q?0dmGoirQyzUlpRfWkbfvoqASDt/Aj8EeC4+Cdsg1efqA5qMBYINsNAwsAaF2?=
- =?us-ascii?Q?0LhGS3VqBuAiwxzUV+26Ko/sMSO7oKHuwKkekJ/cqeunotEMiQ8mmfzrqhf5?=
- =?us-ascii?Q?VriNnQ/O2LTNKjRESjTyi1sEIbdj2ZyvT6m3rFbJZloyRWsxtYli6m8RIeuo?=
- =?us-ascii?Q?vno7hBuMytpAufAt4RgWpkeNHxsbAAx+jUwjiOeej/m230CZYTD+gouXu5iN?=
- =?us-ascii?Q?Sw9YhjfuSdy1gsSyimQ+Q/KzRdpvCNUq4sXBXeFUubF8n5RjxdbH1EfQLkf3?=
- =?us-ascii?Q?H+kp7fb6vwbu0Arq8qzURGiH50eJKrEBIWN+AuXwCGPkEdUMYn/VWncyp9e3?=
- =?us-ascii?Q?NByiCYQtFUS96HsICE2q31FwVL9g4jQ4yxPpyhBWwSb05cUzSJ04zFaTm6Qr?=
- =?us-ascii?Q?5KCZHZomB7saflJLaLz82Iv+ejsf7/UKv4ByK+Nggc2noZENdWHpavZoKPYp?=
- =?us-ascii?Q?EH4/0cfG7XAIi5FfouJfpnmOMAVOvIX8rVBnCrpC2guzh2sqnifZDKdGwSkP?=
- =?us-ascii?Q?jhPA9pp0iKPrjz/+CrKpYH2Qr00Zqm2cPE0PLoP+gctDeJV2IA=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: eaad8a0c-2110-4ccd-50a0-08df602259fd
-X-MS-Exchange-CrossTenant-AuthSource: CH5PR19MB997156.namprd19.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?m50L99gr6Fx/ULvW8+F2huVLpVdv+aV64Zt7YZCuXrg1rvRBxpoWAIkfEQ47?=
+ =?us-ascii?Q?tLGCJiHjhflDb2L+BmOmanQxYQ9pveYTjCRt/jmTFOqfqPn2ynNuZh1Lg2TZ?=
+ =?us-ascii?Q?Yz4o0OMpMwzsFy5hvHhgBRGg3h3Qn5RJiPSvRX8RRXNVNOB1KGYuzwRuohY9?=
+ =?us-ascii?Q?WsOnZGTRIDSxxC4+czkIO5TQm3T9JYsL5peFHHR0UWV3kDF6mVBz/6F0Afdz?=
+ =?us-ascii?Q?mWqEm0F6Gpgci5G6qtRd/1wbQDG/gFh8mUYQt4EvuebHDZ3y6AncCIhhGKS/?=
+ =?us-ascii?Q?gsa9cX+k/ZbgnkOlRMpDFEIZqSxCD8UZbBLCGFY56EaCgK+tS2rVjyHTz4/V?=
+ =?us-ascii?Q?PAurtC9/x4/dE/gGdbgVQXMqx98X5tzlKxR7O05Zo0FQYPYFqiiGsHIk/6Pf?=
+ =?us-ascii?Q?r5VqbBKfil0JrdK1xfYa6J82wn5JZuIk15u0UQ4csPwRRPvCOJ4WgPn5Sh5H?=
+ =?us-ascii?Q?21wnjFwB4u4qx5eIkBF+bWWribQnYSJbA2WFu0NnJ0bcd7SRiG5/TC1n+I9e?=
+ =?us-ascii?Q?e66n62/3iNKDBZRr+nMvhhZukSkGbN35cpAxOaIIAGZyucZ71ask20aARVik?=
+ =?us-ascii?Q?Q2hniMiY3hDoEOm/yDLXtRldwrodba6pFG7QtbknXe2MuRGvd6Qkl8LxreY/?=
+ =?us-ascii?Q?WYwkYgXCTxlpWU3Tp1h1V0SJZgWHJgeyQHJYYFX0g1rM1D8ZCFJrSImdp2QK?=
+ =?us-ascii?Q?A8T5JMU5IsL/440t2+tIdGM+N2selC5lu977c2fVLePOXHXgFalUfQ1e4Bom?=
+ =?us-ascii?Q?RcIMX9HGvchBxPdTc7vuWK2igwRV7LV6GHTFlCSjntAbx/XAvlexhqOeQbsq?=
+ =?us-ascii?Q?v2kQF/RHkr9BHFN1WaTAERxJpjYNNXpHB6IA4lGhO1RwoRBwkGQE8YGxo4xv?=
+ =?us-ascii?Q?SWl9Tv1XMBgd+nm1YRdVzzibbX8pyUFHjrlMlbRRV8uOPKFy+tkiHdHoMYo5?=
+ =?us-ascii?Q?nQAKW3fleqdZu2Jp0shto5+DnKqA0gNE+vnHar2cJj+XIyNwCYR7jfaJR4zb?=
+ =?us-ascii?Q?+MiYhSS3Atj4ufJRhctCAXPyVG+n7TNHSKOdiHo+JouX3ov+EiToY0tj1U6g?=
+ =?us-ascii?Q?4kyuET9Q4sOFpwoVQ1evcf4WJYw5ZkeO6cy/W+xVSvY8zJLCVwt2ZuJy6r/u?=
+ =?us-ascii?Q?LVHqvUJV/hBXiMxhVANxBvjqd4WP6w9gr2I3ujb3fofYxdrZxqM3yRwAB8ir?=
+ =?us-ascii?Q?aYw7LE5KqLkMUshLRrFnHJle0BjcF4unus36glDVhpltRie6UIaJ//vjAt8n?=
+ =?us-ascii?Q?P19HDmxhGIm0h+M6eKtr7AY4LAPVf5YKKAj5zyE1srJZyNKE2QLQt1SMIKCp?=
+ =?us-ascii?Q?X/D1NEQGioZKHbl1rLeAOoTkaXxNez7aNhhrzQgfv/uS/yZhG643RYB3XeYt?=
+ =?us-ascii?Q?GhJjXgmQsn5YqNZsVsCmYPAvTOukRlf9t5LB+3bBNUUUDOQSqbAyXhMdfbUI?=
+ =?us-ascii?Q?7tQ4C6RFGz3+7Z3F8BKqnGZxMfYUlGfxBzvo2ddC7Zx+rvhaRpSyBiSI6eoQ?=
+ =?us-ascii?Q?c9Cfe2n3Wq5mRTfeslLwsiq69BeHp1LdHSz0TAIuJhIIbN7vl77mPFx+u4QQ?=
+ =?us-ascii?Q?E1RDC0nRsD3pXQmqAf0fwnP5lpZzPuiPPnGZP5Qs54UHlxdsv0bS4mncxB57?=
+ =?us-ascii?Q?dcQn6REQNO9sjUSTsUI6FdIk0Yld1/2cP9a3yK0YxKLzDVRXJIauoDFll+13?=
+ =?us-ascii?Q?uY6KC1s9yMU7vhY6/BoFYOjoprPD8CrOTI2uJT20IBXwxhpzvwkIq8NRWcrA?=
+ =?us-ascii?Q?C7IOEiEzx5SNwiMAWC+PznAQ/sDvnNJ17lO121FqO2dl4UCV2rg6?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0a3f5af0-388d-49fa-fa3f-08df6026a1b9
+X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 11:54:36.7030
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 12:25:14.9540
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR19MB877734
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5vjyUw6tPj2pUk9OafoSxs/fIjIGoDm0QXJ3QwXDKuHH236ADptHQNd6aT/a2HFqP1Bq4qdBLNHsWdIEZK5CUYYz9XdcppIzS/zLPlfxWqWwho4vlCuTmSFGlo/P7pPy
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0482
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_035441_188105_76F9C358 
-X-CRM114-Status: GOOD (  14.31  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261222_042540_428906_B571E10C 
+X-CRM114-Status: GOOD (  27.41  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -154,59 +138,143 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Peng Shun, hi Marc,
+From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
 
-On Tue, Dec 22, 2026 at 01:11:20PM +0800, shun peng wrote:
-> Changjie, your K1 DTS patch sets fsl,clk-source to 0, while the driver
-> defaults to 1. Was there a particular reason for choosing 0?
+Error banks that implement the RISC-V RAS Error-record Register
+Interface (RERI) [1] log the errors detected by a hardware component in
+error records. This series adds a common DT binding for them and an EDAC
+driver that reports the errors logged in them. The first user is the
+StarFive JHB100 SoC, which collects the SRAM ECC and datapath parity
+errors of its partitions in five RERI error banks.
 
-I followed the K1 vendor DTS, which selects 0. I don't know of any
-hardware requirement to use 0 on K1.
+Patch 1 adds the DT binding, patch 2 adds the driver.
 
-> I saw that you tested K1 against a USBCANFD-200U on a real bus. Was
-> that with fsl,clk-source = 0, and did you also try 1?
+RERI error records can also be handled by firmware, which then reports
+the errors to the kernel through SSE and APEI/GHES, as proposed in [2].
+That depends on ACPI. This driver is for systems that boot with a
+devicetree and leave the error banks to the kernel.
 
-Yes, the previous test used 0. I've now repeated it on the Orange Pi
-RV2 with and without fsl,clk-source, using the same kernel, transceiver
-and ZLG USBCANFD-200U channel on an external bus.
+The JHB100 devicetree is not upstream yet, so this series does not add
+the nodes for the error banks. Neither is the JHB100 clock driver. The
+driver leaves the clock and the reset of an error bank alone: the error
+banks do not record errors while the clock is gated or the reset is
+asserted, and have to record them also while the driver is not bound.
+The clock driver has to keep the clock running, e.g. with
+CLK_IS_CRITICAL.
 
-I checked the live device trees. The only difference was the presence
-of fsl,clk-source = /bits/ 8 <0>. With can0 up, I read back
-CTRL1.CLKSRC as 0 with the property and 1 without it. The per clock
-was 80 MHz in both cases.
+The driver was developed with the help of an AI coding assistant. It
+proposed most of the code as diffs over several review rounds and
+drafted the changelogs. I reviewed, applied and built every change, and
+tested the result as described below.
 
-With the ZLG bit rates fixed, I got the same results for both clock
-settings. The counts below are matched/sent frames per direction for
-each clock setting.
+v3 was tested on a JHB100 EVB1 board, with a kernel based on v7.4-rc6
+(7.4.0-rc6-gf8425944f914) and CONFIG_EDAC_DEBUG=y. All five error banks
+report version 1 and layout 0 in bank_info. The devicetree used for the
+test still names the error bank nodes reri@, hence 130e0000.reri below.
 
-    Classical CAN, 500 kbit/s                54/54
-    CAN FD, 1 Mbit/s, BRS off                96/96
-    CAN FD, 1 Mbit/s nominal, 5 Mbit/s BRS   96/96
+With ce_count and ue_count at 0 for both the instance reri-DDRSS0 and
+the block DDRSS0, a corrected and an uncorrected error were injected
+through debugfs into each of the records 0 and 3 of the DDRSS error
+bank:
 
-All received frames matched. TX and RX error counters on both ends
-were zero before and after each run. Linux reported no bus errors,
-overruns or drops.
+  # echo 0 > /sys/kernel/debug/edac/reri-DDRSS/inject_ce
+  EDAC DEVICE0: CE: riscv-reri instance: reri-DDRSS0 block: DDRSS0 count: 1 'Manual Error Inject CE'
+  # echo 3 > /sys/kernel/debug/edac/reri-DDRSS/inject_ce
+  EDAC DEVICE0: CE: riscv-reri instance: reri-DDRSS0 block: DDRSS3 count: 1 'Manual Error Inject CE'
+  # echo 0 > /sys/kernel/debug/edac/reri-DDRSS/inject_ue
+  EDAC DEVICE0: UE: riscv-reri instance: reri-DDRSS0 block: DDRSS0 count: 1 'Manual Error Inject UEC'
+  # echo 3 > /sys/kernel/debug/edac/reri-DDRSS/inject_ue
+  EDAC DEVICE0: UE: riscv-reri instance: reri-DDRSS0 block: DDRSS3 count: 1 'Manual Error Inject UEC'
 
-I see no reason to override the driver default on K1 at 80 MHz.
-I can't tell from this test how the two clock inputs are wired.
+Afterwards ce_count and ue_count were 2 for the instance and 1 for
+DDRSS0, and the name attribute of DDRSS0 read "Port 0 Read SRAM ECC".
 
-> Do you know what IRQ 17 is used for, or have you had a chance to
-> test error handling on K1?
+Then the driver was unbound from the DDRSS error bank and bound again,
+and it did not report any of the errors above again:
 
-I used only PLIC source 16 for CAN0. I haven't verified whether
-source 17 is wired to CAN0_INT1. My earlier bus-off tests were on
-the RCPU CAN controller, so they don't answer that question for
-the AP controller.
+  # echo 130e0000.reri > /sys/bus/platform/drivers/riscv-reri/unbind
+  EDAC MC: Removed device 0 for riscv-reri riscv-reri: DEV 130e0000.reri
+  # echo 130e0000.reri > /sys/bus/platform/drivers/riscv-reri/bind
+  EDAC DEVICE5: Giving out device to module riscv-reri controller riscv-reri: DEV 130e0000.reri (POLLED)
 
-Best regards,
-Liu Changjie
+Each injected uncorrected error raised the high-priority interrupt once,
+the injected corrected errors were reported by the poll without an
+interrupt.
+
+Changes in v3:
+- dt-bindings: only require interrupts and interrupt-names for the
+  JHB100, RERI does not specify how the RAS signals are wired, and use
+  edac as the node name in the example (Drew)
+- Do not require the interrupts, and only route errors to a RAS signal
+  that is wired to an interrupt, the poll reports the others (Drew)
+- Fix the issues found by the Sashiko AI review of v2 [4]:
+  - Read the status register as two 4-byte accesses and read its upper
+    half again until it is stable, an 8-byte access may be split and
+    tear the CE counter from its overflow flag
+  - Do not count the overflow of a CE counter that wrapped around again
+    while its overflow flag was cleared as already accounted for
+  - Do not count a CE again that was counted while hardware kept
+    updating the record
+  - Forget an error injection that is stopped before the record became
+    valid
+  - Handle the low-priority interrupt when only the CE counter overflow
+    flag is set
+  - Drop the unused bank_name member
+- Still leave the clock and the reset of an error bank alone, as
+  explained above, rather than enabling them as Sashiko [4] suggested
+
+Changes in v2:
+- Make the binding and the driver generic for RERI error banks, as
+  Drew suggested: the binding is riscv,reri.yaml, with the "riscv,reri"
+  fallback compatible and the "riscv,record-names" property, and the
+  driver, now riscv_reri_edac, binds to "riscv,reri". The driver does
+  not bind to an error bank with an unsupported register layout, and
+  only decodes the custom error codes of the errors it injected.
+- Fix the issues found by the Sashiko AI review of v1 [3]: the EDAC core
+  freed the devres allocated private data on unbind, a CE counter
+  overflow and a record that logged both a deferred and an uncorrected
+  error were undercounted, corrected errors were reported again after
+  the driver was bound again, a record could be invalidated before
+  checking whether it was updated while it was read, and the error
+  injection delay was written back to the control register.
+- dt-bindings: add the clocks and resets properties, the JHB100 error
+  banks are clocked and reset by the Peripheral-1 clock and reset
+  generator. The driver leaves both alone.
+
+[1] https://github.com/riscv-non-isa/riscv-ras-eri
+[2] https://lwn.net/Articles/1096717/
+[3] https://sashiko.dev/#/patchset/20261208083558.2658-1-lianfeng.ouyang@starfivetech.com
+[4] https://sashiko.dev/#/patchset/20261214073629.3042-1-lianfeng.ouyang@starfivetech.com
+
+---
+v1: https://lore.kernel.org/r/20261208083558.2658-1-lianfeng.ouyang@starfivetech.com
+v2: https://lore.kernel.org/r/20261214073629.3042-1-lianfeng.ouyang@starfivetech.com
+
+Lianfeng Ouyang (2):
+  dt-bindings: edac: Add RISC-V RERI error bank
+  EDAC/riscv-reri: Add RISC-V RERI error bank driver
+
+ .../ABI/testing/sysfs-devices-edac-riscv-reri |   8 +
+ .../devicetree/bindings/edac/riscv,reri.yaml  |  97 +++
+ MAINTAINERS                                   |   9 +
+ drivers/edac/Kconfig                          |  16 +
+ drivers/edac/Makefile                         |   1 +
+ drivers/edac/riscv_reri_edac.c                | 787 ++++++++++++++++++
+ 6 files changed, 918 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-devices-edac-riscv-reri
+ create mode 100644 Documentation/devicetree/bindings/edac/riscv,reri.yaml
+ create mode 100644 drivers/edac/riscv_reri_edac.c
+
+-- 
+2.43.0
+
 
 _______________________________________________
 linux-riscv mailing list
