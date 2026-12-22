@@ -2,104 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864CF606A33F
-	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 07:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA156606A334
+	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 08:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rSfDLXtl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wfp4qt5r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oyjx64yA;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=i2pE3gvj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
+	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Z2c0uPHQoBDfIgxO+2pw/545YH5AKLCNbxDLzOCsyUA=; b=rSfDLXtl3yPWL0FSDC3jWU8gRx
-	DtIWxgTa3SJ3m5ewdeQDR2WALATq55LSQL9JLyXTZ3Pz7PidWTeNaJq/Iq9tKjR2WvpmxiKwPSGyI
-	TP2ElyCRmeFsRUhayv5ORaIeGkFrofp863o6M72vbZc+CW+vyA3vffzOxkyhCK3SIgYS8oLSE4fvi
-	KHF5KwDxn+dZhuAhT+mh/F6CkkQdz/tEpokZGNdM7KXcXoLZgDZW7sNudul13HRd8Y0Y/a2XCY5ZQ
-	1cqc+6wlBf1KTYqT/QF/fSJJBrtHk3LkgQt40zQTvdO4FAYrNlhjjQPXp0H3Jp5x4mBb2/FKy1tvT
-	YAumDlzA==;
+	bh=EN9pJyvSavqtFezGVtcbg77rpjcJJ6t7B2uqouWvlck=; b=oyjx64yA/jV4mfV7bsqALzK2H9
+	lBWq6s7EU3Cfu5WswI82XCkoMDgaxgUJ02neysdF8S3QJNBiLQGMUixhLcMDla66GDKgbVj35duCm
+	NeV02Rtmb843lFUjYNA5o+MMqwYSHQUzH7KppkS5dCWW4geD0GZNqWD3jREoqgQnDR3K8PY9FLmPJ
+	fsxXPACJycp93nyPZtedFPuRwxaMmFvI5j9p3HXfgIDgWWAwUU1hr4ie/FssEJXipn6xJ1W7wvANr
+	1RyGiqgwBEKchiKpxHu5dBWkImXsve6JjLj0L9UpyF6gatxrFKKZg6JmO8iFqRLQxBuy4RVeSbvTp
+	iCq28ntQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfu1l-00000009s7B-2xes;
-	Tue, 22 Dec 2026 07:11:17 +0000
-Received: from mail-dl1-x122d.google.com ([2607:f8b0:4864:20::122d])
+	id 1xfvJz-0000000A6j7-1Gnv;
+	Tue, 22 Dec 2026 08:34:11 +0000
+Received: from sender6-op-o15.zoho.com ([165.173.180.15])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfu1i-00000009s6X-1Cw1
+	id 1xfvJv-0000000A6hQ-1FQR
 	for linux-riscv@lists.infradead.org;
-	Tue, 22 Dec 2026 07:11:15 +0000
-Received: by mail-dl1-x122d.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so703367c88.1
-        for <linux-riscv@lists.infradead.org>; Mon, 21 Dec 2026 23:11:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797923473; x=1798528273; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
-        b=Wfp4qt5rxa7Lwt7mvIlw/kJlXITmF9aObB2x2O/Yf635zW2DRBsEvo4BWxfl+4+SB2
-         3ltaqAxB7sh/eiEIvOHy2Aukug67WM5Bc14xjZPbVoMjm713ocJqkUSiObvNfYGUtCfW
-         +Btu8D2Ms9zL+1R64ol37fbAsIUJ6I/ErOmbVYBU3M0ScBZLU4bw8IaPNMrCkHiDtIm0
-         y4uaVSxa7VrgeYhH5D2hRnaGXNqL9Bx+7Mh7I4p0Nb4imeEmwhEEhZDla/3HP8tJQtMa
-         zeQHA6B3aSB4lK2dbA4EOsamrLf33I6esKAcJsLv3hUJ+2EDl7B8BJoi5rWaAyd8xdEQ
-         UD3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797923473; x=1798528273;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
-        b=AC5HBhhu7mcDLQEQrej3bWhRto6b3JNwxWlQvzTSbKSrosjJqbNox+VONLmrQp65A4
-         pknzH9L5YGfCC1QoOVgoJLnj14v0CVi0ULvjNpU8R0VMIUMhwMZQotNzQA5efwyyI11C
-         O/Isz4u4Sld2+XKkq5Gsq/UvsbErP0DBeSdURF/y0CGi7tVMCGqIErfmFeO/LBARgFy1
-         2vmZojc9/Z02MWpYnp4HM4U1UCQ4zBbfh9oex/CR7StLkeHMZQkZIJBxf01Yy6JEzuDx
-         ERyUQZulgJQ+1suhLZ0XScfnpQSQVmuEm84X5AoPdeevO4v46dva/sB//0PFEi80UdkZ
-         9HbQ==
-X-Forwarded-Encrypted: i=1; AL+hErEkIxYW0Mi93TiGCX3mCWN1P4BXOKlnX6b0VKJav1xgk9fxm66zi61tf6Ea+5NTeGO6tghFc3pziYn9lg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGKtM29Y1nD6fDb6L7dSsJSJhA/42T6Ev2vJ2Nz8k1/4Q5Pb4v0
-	vf24bGukUGCkKiJ13LobxlPrRzd4Z3Bgs4ciNFYjb4b9+FwkhAoQQmpQ
-X-Gm-Gg: AZFdTZddyCptTSg93hcPfTlRz4Wg2HOvuAW7MmWt1BSOXIFaWhNQloHQUjlhuydr2j+
-	IOo3fRI736up1YHPbeca1YUg6RsuajnOST4RDC033ge2G3bhuFK25xLn+0Saw26hiNULAk8Q+ZB
-	vymNRG6fLEjCLBL9pVoNsE2q5KHAiDvxwMQRfi9beGuRpc3biDDQq0RIb2RS4drkTPSC4y0r8GM
-	/7QpMv503I/A9oEaBoRcoCxuyrwj/XUx5hZW/V3cE3bZpUK2AHPQANKCdkM+eSo4reWBgLhq/Yx
-	v9dINGtYNvWoJVEIJwqKCEixdbnNf+MbpZZyogcilsE0nF4SNlRERjVfTHqPbbzneF1FUDmUVeB
-	Gj6aEU3CVLqhjQiDeZ3kQV8jcijcCGaX5cHiZAGpsro7chzx70nVPVicUQCTf9RwgbEu1k9OuSc
-	QVOvZR4sfuU9I523HswX0OZ8CjEfleuJT0Tne9laYmrf+OpwPDMfZDtgjoFa+SkSjvQ7XSDZ+jR
-	e8giXqi7d8lzj0eHxonASEDH8lG4TdtNsaiwNCRNEqfwZMc/xhNxXMS46jMxHOwYWJxmh/sVQ/8
-	UTJZ4dAJ5rdTCAPZWEQVS0+UJt/7kLhsSsx9PLqPMb1iJa58uLycxHTvyHSbgnqeeCrpJhTYFQW
-	lzTakxRmUEiuTxYh0tnptxaohqh44/Tbc0cXR/sGBcgztSfADzRsp9X3Q46tCKg/YWX3+7fg7
-X-Received: by 2002:a05:7300:504:b0:379:f7aa:1013 with SMTP id 5a478bee46e88-38b182a901cmr1628175eec.15.1797923472985;
-        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
-Received: from Developer ([102.70.111.57])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm36000863c88.11.2026.12.21.23.11.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
-From: Seke Kazuru <kazuruuni@gmail.com>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	kexec@lists.infradead.org,
-	linux-mm@kvack.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property name
-Date: Tue, 22 Dec 2026 09:10:54 +0200
-Message-ID: <20261222071055.597-1-kazuruuni@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.1
-In-Reply-To: <ayesLWYsZz_OB3H1@kernel.org>
-References: <20261216102159.1434-1-kazuruuni@gmail.com> <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com> <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com> <ayesLWYsZz_OB3H1@kernel.org>
+	Tue, 22 Dec 2026 08:34:09 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797928436; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=gipsuux21T8BYcx9gjp6KiWI6TGywp9Ta/SNheU1QK9tqv2S5Ioas5d0DCjob13D3tK0CtQDVIQHbARo9tFM6YWrqh+VURt1YD8d6EfbHOuJpesVk8ZtFrGLa2sP1jIyA/mXGIuYBCMENyALF1GpEz6GVNK3aiRrCvc3G1OpWIY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797928436; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=lGIbXbJe1pg4xm3QtAGGVbuAp9I2vCd4fB6QPxxoGd8=; 
+	b=i5aoNoi/cY2RLDGjSH1j3hNew0INsYJ15LXExEkeayaE55P+RAsCPOUH4OZOULsccQD3hugbuL47LPAx5JvoeGxCimLA5R2Sv9db2YkxCiABXgbOlo1Q+RRQinq6PoK5+Q3PDC01/g/MmiXcH/E8QZD4eid5MZbIQJwKa0teo+I=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=pigmoral.tech;
+	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
+	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
+DKIM-Signature: a=rsa-sha256; b=i2pE3gvjjcx11U23AdGGdKg6wLK02OJYhQu8TWCkv+h+VKbk9nv9+GQMPfnBdw293GE074gVQ9mnL+qsIQgo302qiO0MFr7iFCwF5Qc4l/DLEPP3eY+4VrPyQVPFv/qKrJUImFGC50SNT4/xquOiODO0/zSCTAcFdAepIdcZTKk=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=lGIbXbJe1pg4xm3QtAGGVbuAp9I2vCd4fB6QPxxoGd8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797928434375893.4120337769833;
+	Tue, 22 Dec 2026 00:33:54 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+Date: Tue, 22 Dec 2026 16:33:46 +0800
+Message-Id: <DNR4FOVSINRC.29R7J004SAWKG@pigmoral.tech>
+Cc: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Alexandre Ghiti"
+ <alex@ghiti.fr>, "Anup Patel" <anup@brainfault.org>, "Inochi Amaoto"
+ <inochiama@gmail.com>, <devicetree@vger.kernel.org>,
+ <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, "Guodong Xu" <guodong.xu@linux.dev>
+Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and
+ MSWI nodes as reserved
+From: "Junhui Liu" <junhui.liu@pigmoral.tech>
+To: "Guodong Xu" <guodong.xu@oss.qualcomm.com>, "Yixun Lan"
+ <dlan@kernel.org>, "Junhui Liu" <junhui.liu@pigmoral.tech>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>
+X-Mailer: aerc 0.22.0
+References: <20261220-k3-dts-sswi-disable-v2-1-cbae055bbde6@oss.qualcomm.com>
+In-Reply-To: <20261220-k3-dts-sswi-disable-v2-1-cbae055bbde6@oss.qualcomm.com>
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_231114_353218_5F3E793A 
-X-CRM114-Status: UNSURE (   9.27  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261222_003407_701409_4DFAF826 
+X-CRM114-Status: GOOD (  22.50  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,41 +80,125 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mike,
+Hi Guodong,
 
-On Sun, Dec 20, 2026 at 12:21:33PM +0200, Mike Rapoport wrote:
-> Please don't top-post on the Linux kernel mailing lists.
+On Sun Dec 20, 2026 at 8:22 PM CST, Guodong Xu wrote:
+> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC, and
+> the ACLINT SSWI or MSWI [1].
+>
+> In S-mode the kernel uses the one whose node comes first in k3.dtsi.
+> Today that is the IMSIC, and with the SSWI driver built in
+> (CONFIG_ACLINT_SSWI=y) the SSWI probe fails on each boot:
+>
+> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs using interrupt 1
+> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
+> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@f181c000 ((____ptrval____)), parent (____ptrval____)
+>
+> With the two nodes swapped the IMSIC fails to initialize instead, and
+> the devices behind it get no interrupt.
+>
+> The IMSIC is the IPI device of the ratified AIA specification; the
+> ACLINT SSWI specification was never ratified [2].
+>
+> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
+> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and the
+> MSWI enabled OpenSBI reports [4]:
+>
+>   Platform IPI Device         : aia-imsic
+>
+> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the IPI
+> device in both modes. The MTIMER node is not changed.
+>
+> Suggested-by: Yixun Lan <dlan@kernel.org>
+> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmoral.tech [1]
+> Link: https://lore.kernel.org/r/CAAhSdy3Rmhhv5uzOzCT_B3EzQiXgV1FejZQbc5sLpwwFOXd5cg@mail.gmail.com [2]
+> Link: https://patch.msgid.link/20261116102653.36927-2-e@freeshell.de [3]
+> Link: https://lore.kernel.org/r/DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech [4]
+> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
 
-Sorry about that.
+Tested on the SpacemiT K3 Pico-ITX with mainline U-Boot and OpenSBI.
 
-> https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/
+OpenSBI uses the M-mode IMSIC as its IPI device:
 
-Thanks.
+  Platform IPI Device         : aia-imsic
 
-> The renaming series should have bumped compatibility string, that's the
-> only fix required.
+Without irqchip.riscv_imsic_noipi on the kernel command line, Linux
+uses the S-mode IMSIC for IPIs:
 
-Agreed that the string should change. One thing on arm64: the
-compatible check is in kho_populate(), and early_init_dt_check_kho()
-returns before calling it when linux,kho-bootmem is missing. So with
-"kho-v5", an update from v7.3 on arm64 would still drop the handover
-with no message. On x86 the receiver would print "incompatible with
-'kho-v5'".
+  [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs using interrupt 1
 
-Would a two-patch v2 be acceptable: bump KHO_FDT_COMPATIBLE to "kho-v5",
-and add a pr_warn() in early_init_dt_check_kho() when linux,kho-fdt is
-present without linux,kho-bootmem?
+With irqchip.riscv_imsic_noipi, Linux sends IPIs through OpenSBI,
+which uses the M-mode IMSIC:
 
-Thanks,
-Seke
+  [    0.000000] riscv: providing IPIs using SBI IPI extension
+
+Tested-by: Junhui Liu <junhui.liu@pigmoral.tech>
+Reviewed-by: Junhui Liu <junhui.liu@pigmoral.tech>
+
+> ---
+> Anup gave the same advice on Inochi's RFC for a priority among the IPI
+> devices [5]: for IMSIC based IPIs, disable the ACLINT SSWI node.
+>
+> The MSWI part is not tested on my boards: they run the vendor firmware,
+> which has its own device tree. It relies on Junhui's test [4].
+>
+> [5] https://lore.kernel.org/r/CAAhSdy3LxD2-yuvRfbuRxyZdYLQe74PjDi5yDqLpLMdFFq2-KA@mail.gmail.com
+> ---
+> Changes in v2:
+> - Drop the RFC tag.
+> - Use status = "reserved" and add a comment (Yixun).
+> - Mark aclint_mswi as reserved too (Yixun, Junhui).
+> - Commit message: updated to state that the node order decides which
+>   device provides the IPIs. In v1 I mentioned an access fault with
+>   irqchip.riscv_imsic_noipi, but it came from the vendor firmware and
+>   is gone since v4.0.7 (Junhui).
+> - Link to v1: https://patch.msgid.link/20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com
+> ---
+>  arch/riscv/boot/dts/spacemit/k3.dtsi | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
+> index e89d2cc5ca8cc..93e10c15a6cba 100644
+> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
+> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
+> @@ -1474,6 +1474,8 @@ aclint_mswi: interrupt-controller@f1810000 {
+>  					      <&cpu2_intc 3>, <&cpu3_intc 3>,
+>  					      <&cpu4_intc 3>, <&cpu5_intc 3>,
+>  					      <&cpu6_intc 3>, <&cpu7_intc 3>;
+> +			/* Not used: the M-mode IMSIC provides the IPIs */
+> +			status = "reserved";
+>  		};
+>  
+>  		aclint_mtimer: timer@f1814000 {
+> @@ -1495,6 +1497,8 @@ aclint_sswi: interrupt-controller@f181c000 {
+>  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
+>  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
+>  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
+> +			/* Not used: the IMSIC provides the IPIs */
+> +			status = "reserved";
+>  		};
+>  	};
+>  };
+>
+> ---
+> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
+> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
+>
+> Best regards,
+> --  
+> Guodong Xu <guodong.xu@oss.qualcomm.com>
+
+-- 
+Best regards,
+Junhui Liu
+
 
 _______________________________________________
 linux-riscv mailing list
