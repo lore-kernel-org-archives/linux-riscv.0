@@ -2,85 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C0F606A333
-	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 13:16:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E3D606A31A
+	for <linux-riscv@archiver.kernel.org>; Tue, 22 Dec 2026 13:54:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OKUYesOP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoxLdd2n
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g0ttdQ89;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NkRq8LnP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ul6gTMhq9IifSOoRR3diPsRrBahoenqz+cGwOAp2o3Q=; b=OKUYesOPwC6P1iCVImTGeqxEbZ
-	vScHkiyI5n733bTnxLTRBJK9M5jcJpZc0aiDNzyn6jXSRnIBPhX9y5q1hMApTEug4SLYS/hT+qBcb
-	0BhLDdu0W5gODJHExFRvP2LyMksiIoPRNEMMT+tbEbVPyl32dFwCiRtRuvI9CwuO0PMhgXSnrKVyl
-	7Y364JvIdd4PQiZe8FJIcbMTSEsbwZA1uAoUIevPkEHwaiY9o3bhdjIzNgTvFx4ztybfmiVJy2Dn9
-	9LBpgodgoqpg/+5TMoNpOOHOG702pXiiHQ1MDQnzbWYMrEH89DATgFsg9JEzyDUTaWzEFKtofz39i
-	tj/HQSkQ==;
+	bh=WdJOF7htKccXfQPQp/IE9roYOtsRd0sQGmAOcD0m5FI=; b=g0ttdQ89t/ivCFQ6ErZw0wVs2m
+	iKFq6XWA+p3N7UEKaW3BgazfmGbD7FzL0OR18tL/bpjPJmCMalShZsisu74a+h2cl3WyCxdDRdzEz
+	SYUvtdS2E8qwVBEp/jYdBZWF12hXEDagM+ivNDOG+jlV5SjTUc17SypkHEZZUHPnBO05kNSk3YV+d
+	3T85qCQooqxm6uTHijFUqWgYnwCArEuQFu9gqIBLkQQhm3REy3dtnUr0rsyaqrmUFPJ1+2+8yn39g
+	rhI8W5QrRZrMP05eSF0IxzOVu478f6O/HMI3WZ4OvKqK++xIxFFoTcGj619DpnPlAa8DcjGdErBYy
+	hQNQAwLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfzjP-0000000AjV4-1k88;
-	Tue, 22 Dec 2026 13:16:43 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xg0K8-0000000Ap8L-2vdB;
+	Tue, 22 Dec 2026 13:54:40 +0000
+Received: from mail-lj1-x236.google.com ([2a00:1450:4864:20::236])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfzjO-0000000AjUo-1YFc;
-	Tue, 22 Dec 2026 13:16:42 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D361A4039A;
-	Tue, 22 Dec 2026 13:16:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C15F71F000D9;
-	Tue, 22 Dec 2026 13:16:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797945401;
-	bh=nvmSBNDGOv6dzXaZX/SkqAnY9Ty+yzmc1MOmPB0iw7U=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=KoxLdd2nGVEZXln6XHm+O9ZOqtsukhM4YToUVkMa6dM5F9oD0mKdeIUsgmP5IBy96
-	 z3fhrFG42xWaI1i8Wxsh7ULliO5RWGqliFhGwimuzLEbdGYayfWOsHkDQ4M3wZItV9
-	 XKiRn1zbBsy6/Z8DfoWZtzKRRjR2tIUF1xYhr//Jb2VoKxc+B9TbkpIDmIijpDRnkq
-	 Ayw16Drse8nDB2rk7+pbmvKEBajHOVfCCX4KAwP9GllF9+a5e74JSPRt3YDj4oXf2q
-	 OAIb/mh4nuuJ+l3Jcrovnz7U0zhuZofdT+kDLry/O/dXRcac1/fbFFC6y1zeMaSl+e
-	 kxuPAG2vuIMPg==
+	id 1xg0K5-0000000Ap75-1iXp
+	for linux-riscv@lists.infradead.org;
+	Tue, 22 Dec 2026 13:54:39 +0000
+Received: by mail-lj1-x236.google.com with SMTP id 38308e7fff4ca-3bec6810a57so8101641fa.0
+        for <linux-riscv@lists.infradead.org>; Tue, 22 Dec 2026 05:54:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797947675; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bVI/R6k5fJdkIl3O5SpNVN8ZHwQalmQFqAnGMAnGUHMkdj1EndqlUnUoKZiz47CalF
+         5JRFPLJLjpw3+liDNz/on+SkZoTR6E6RYy9bmEGHnS8QW4gidw4wfxI67D2OfHl4AelH
+         BA7HLGXTaHjox4XFgIe8KxWFb3QLV/qvUumAlsKa8BWbqldCG4NA+euk9lpl+0BFdtFs
+         IScXd8kbpwvQSK2e/q6Qq1HvVwCpxsIH5ezwe50UKB/Z2uj45efoQjBDuln69/5MUEvB
+         HbHRJ0Y1QAr5r5uL3HkF8+8V8607ZN/ufv7sYExA9XW/FSYU1kiqEEHpxJtOhPoWU+U0
+         QKbA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EU09sa/8W3/2JbAujTJdnT4+fO6+BtNJkf2fKKtKWw4=;
+        fh=trE4AsS1eJw0Oxjskzcn28gVgabhiKQdo6eeUJdMzKU=;
+        b=Uu7votMXfZ+SUQewXcVu9TVohgch5aZzMYXjsSeT4xDooQyHLyF9PjUNiGH6ZMK8pW
+         WG+/AQnYyJXeiWhWuFQ+AqDN2PCQyJMaHojlwvNJqNCTResJyqvKS5mioJ8NHT9rnvD0
+         N1HA0LG0bVL/QfsCyIMjPbPN+Ghkl7AU81qSC9wRX5xUUSayF5sXrQxgk7zaTrRMNS5M
+         MX5OkThT4N/90Es4Z42EYuPk/bPtg+dZAebza9WU8EtS7caVZ10z+P948B8l2d2wtHXA
+         NR4/R93dP+mAUXeYsvnCNssg6W3gXtBhz8ISw9zn3KIcRH6weQd8bRtdMc3hKu5jSxqJ
+         WDNQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797947675; x=1798552475; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EU09sa/8W3/2JbAujTJdnT4+fO6+BtNJkf2fKKtKWw4=;
+        b=NkRq8LnPO5hZ3Aq5TwsEWAJ/DjuxC6n4DrQtRjC7KzbvTkQEMlqZBkbzHlvkz78lQc
+         qKR6tlvlq6o8cgohMm/1c1wTcTjnNYLzLeuvULcagwBKWJGnjcbql4REBCJzPcGY5rF+
+         iFSXEMP69LWWkXVVFtnnABzitDeYyK2XMWl9zgeYJSML0yQ9A4lGq1939hCePAqkcuWL
+         kSohGco3X08GsGNm/lWV3T1HUTB2GSCvlxiNe7pTxKKvl27pkEtXJl3X1aAFYYaKOIYE
+         9uhNmrSMzMxvFK6susiFsqaW6mK+NfCWqAyw6DxhXznAzsaJ4rmgqt/kGXq0ligv2BYS
+         L0gA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797947675; x=1798552475;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EU09sa/8W3/2JbAujTJdnT4+fO6+BtNJkf2fKKtKWw4=;
+        b=alZRDkCnehwTuvj5TlA8Yy4LyKSv5R1/7qn4K11oHuFQCXBMY5K2uUcizmcAVLVF0Y
+         M9NPsYGqK91qzX9+I+3FloOM8R8JIHOH94ksMMCTq6NMvud2luQRVEtvUPi/pkHrgqsU
+         2adAf6DuTdFQiLZFWj8TD7tzQPbFrCU3EZHdT/qiYEfWdDyOtsRIZC35DXkiEJJf0Sx6
+         uvgS6Q/kpHU8Fuq/etSqqhpT4pUBtXXfJMw5UVJiUSd1pJCPryE6mtM7aFwhdOt1PmIT
+         ngYuRXA0+xlwlEPIeh7pgbSYC2bclasfMQGjdQN6eOFI4PoH4GMQu91DwIUZ6KpR6LJ8
+         dPhg==
+X-Forwarded-Encrypted: i=1; AL+hErHcM242dGjSTnDehHIQkOc+Fe4XLZANA+OnYRU9z9J5R+c7f6Lk4o50ARS9kMHSlNNahtR6gCnLvqOnyg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEiHLcrWmxCETcz/mVp3aW9XBgEnlUPkgYs4Ddu2aNNmtUKmOyH
+	OVWlTv4LV2rVD61oAFtmmxl/D0el1MB6I9ssjVzVpXOCk4kfCVVFdgK1aHxpP6vhrUZmJXCPF+N
+	LXeXkStJa0ccSFUKCcEjPg5TIDGPLEGg=
+X-Gm-Gg: AZFdTZfE4V4I/0ltZhd+l+dkOBJZkMyRTqDkxQNajdALSpJ//gFgIbqr+44iwNkBaAO
+	NE7BigF4vqLUyBY/+YSszJGIdCTWOyVIYFAfARlZniGm1ZyguhoRk+05iDwWkVtzlhlIzM5FxQt
+	iiGhOIVLOBjlXIU2doAgkymNRi32QcMUde94wmvG3gmBJEAeJgB/OXWgkl3jtHcoAP3O/ObdbRW
+	VwQhKCMS4AlgQgMdgIJ/CQLMK68IjbcI550OHSpRPj7BSx/uP6qrR8+d6NDlRu3px389TFXRdfz
+	Dh4B5QwkxmYlGYQeybH/jBbMRPiKOBDjLcPkcLXhDlF3QsfxMmc8MNBtWKcGkZki5iA3QFIpsXN
+	T0awEiDXyzILg2EwW59PbHnrO+2ATXCoEFeJfacbHKQU+W+gY+7U5WjKneCoGqype6ekSpB3wpO
+	JAXgcd+UHG8FEBfOCy
+X-Received: by 2002:a05:6512:10c8:b0:5c5:51ef:2872 with SMTP id
+ 2adb3069b0e04-5c5a3d2c3b7mr580101e87.55.1797947674343; Tue, 22 Dec 2026
+ 05:54:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree
- property name
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Seke Kazuru <kazuruuni@gmail.com>
-Cc: Mike Rapoport <rppt@kernel.org>, Rob Herring <robh@kernel.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pratyush Yadav <pratyush@kernel.org>, 
- Saravana Kannan <saravanak@kernel.org>, Alexander Graf <graf@amazon.com>, 
- Chen Pei <cp0613@linux.alibaba.com>, kexec@lists.infradead.org, 
- linux-mm@kvack.org, devicetree@vger.kernel.org, 
- linux-riscv@lists.infradead.org, regressions@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261222071055.597-1-kazuruuni@gmail.com>
-References: <20261216102159.1434-1-kazuruuni@gmail.com>
- <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
- <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com>
- <ayesLWYsZz_OB3H1@kernel.org> <20261222071055.597-1-kazuruuni@gmail.com>
-Date: Tue, 22 Dec 2026 08:16:39 -0500
-Message-Id: <179794539956.2593083.11726110912018451516.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1031; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=t2jqlMaw+YRWjFOJDjcrs37hZbcLTHeoMwSNnXOokb8=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKng3WggxJrkXroIQZX1nf131QLFEeLudkbP9m
- Qmr64Lk+reJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayp4NwAKCRC7dyhM23N6
- 3rKpD/wJare7Cru2jr0L5siJmvX6iZJPOpJjtLNPj/GyVRpgheYSDYpAqoLNfythjEVaaN58shQ
- 6ycLO6nwKHnIgl0PIGvzgX1DCw/E78RYlJtN3Q2BT/wMvL4S9DtS2JSCS+j8KulGtPcMBq5P2DT
- Fk8fD+2vXPjNXATPsnEEhQmq+6wvkH66BgdY7WhbRgYinP9YvXuuG7l8MmYQ4CKZ1JqvQ8+SKJt
- qLAxgh32otygun87ZUYoRrbpOlnt7xouMIwljOPP6LcdOKNZXnVTMMFE7eFfd4oD+s6g1ohTq5G
- 4IAXY0GBZABCXXOxZvZLujXVZ135XIQneUeoi6sC6rrMQC4rVSvnVMc0jIf+WEG9qY6suc0qtmb
- Fe5lI66VkSq5S6zF1ivVF/hFiy2OvHnLA05Wq0uT4zubVbjcaxVXKmz0ShDCkAtSlXNztCzIVq9
- 7ORX0vLzxvM+Z68jMw+ar4EFPFYjD/9pBNfrp8F5WF2y6szjEZ97qhdo6ALI+TGY+PzEloZYAkz
- LL3gl4UTbE5IA53vjZi11XVMJSHkcuSt1su2rLxi4K7ksMw/P3Yf86xtyd3Bg3kRugLGQcFJ08V
- JnxS3KtmHhs/nWS3y/YopLEyU0yZ7OGFDIk5gBysO1Hf4wadL6FbdnAsuDCKR5mVIUDJhslhsGE
- c9pcDBIqrHg2Jug==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
+ <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com> <20261221105315-GKA342804@kernel.org>
+ <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
+ <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
+ <CAAYdFTeMwBXj0Fz23qZNv8kDfGKMGR-tZLa03og=_2WzsVe-KQ@mail.gmail.com> <CH5PR19MB997156F10BCC7DE10DF2E818CEAC58A@CH5PR19MB997156.namprd19.prod.outlook.com>
+In-Reply-To: <CH5PR19MB997156F10BCC7DE10DF2E818CEAC58A@CH5PR19MB997156.namprd19.prod.outlook.com>
+From: shun peng <pengshun2007@gmail.com>
+Date: Tue, 22 Dec 2026 21:53:57 +0800
+X-Gm-Features: Aa3M54qwfBuKAjhhk7KTdQVk8Bo_bFjgBYnv1LYePaAG7os35KY59w0M3pdfop4
+Message-ID: <CAAYdFTfyueOpeY5weYVDn+EMztAr5Gio4NO3jRkQjZbcaFfSLA@mail.gmail.com>
+Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP CAN controllers
+To: Liu Changjie <liucj1228@outlook.com>
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>, Yixun Lan <dlan@kernel.org>, 
+	Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261222_055437_465980_FCF400D0 
+X-CRM114-Status: UNSURE (   6.94  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,45 +129,26 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-22 09:10:54+02:00, Seke Kazuru wrote:
-> Hi Mike,
-> 
-> On Sun, Dec 20, 2026 at 12:21:33PM +0200, Mike Rapoport wrote:
-> 
-> > Please don't top-post on the Linux kernel mailing lists.
-> 
-> Sorry about that.
-> 
-> > https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/
-> 
-> Thanks.
-> 
-> > The renaming series should have bumped compatibility string, that's the
-> > only fix required.
-> 
-> Agreed that the string should change. One thing on arm64: the
-> compatible check is in kho_populate(), and early_init_dt_check_kho()
-> returns before calling it when linux,kho-bootmem is missing. So with
-> "kho-v5", an update from v7.3 on arm64 would still drop the handover
-> with no message. On x86 the receiver would print "incompatible with
-> 'kho-v5'".
-> 
-> Would a two-patch v2 be acceptable: bump KHO_FDT_COMPATIBLE to "kho-v5",
-> and add a pr_warn() in early_init_dt_check_kho() when linux,kho-fdt is
-> present without linux,kho-bootmem?
+Hi Changjie,
 
-It sounds good, thanks!
+Thanks a lot for repeating the tests on a real bus!
 
--- 
-Pasha
+This matches what I observed on K3 with the FlexCAN TIMER.
+It's really helpful, especially since I only have remote access
+to the board. I'll drop fsl,clk-source from the K3 DTS in v3.
 
+Thanks also for clarifying the IRQ situation on K1. I'd be happy
+to share my test code if you ever look into IRQ 17.
+
+Best regards,
+Peng Shun
 
 _______________________________________________
 linux-riscv mailing list
