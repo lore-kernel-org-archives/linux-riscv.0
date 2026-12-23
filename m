@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E757606A337
-	for <linux-riscv@archiver.kernel.org>; Wed, 23 Dec 2026 17:06:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9797606A31A
+	for <linux-riscv@archiver.kernel.org>; Wed, 23 Dec 2026 22:53:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=trMVLbbY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Ezf7voQo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uw4PJ4cr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh0UXSJC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,78 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
 	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FC7eEgb6+C+lZUAFa8B1neW0lJQTvZ87oNvlZS9OfqA=; b=trMVLbbYyxaiUSxg79s9wiBjK8
-	bvq/YGBzGmtkD4ZXaQx9GgraOHKlHy76aysee+X9/pVjb8j1OHJGk4+CIldrE1PxsaqoaVOxZuarw
-	HOZWduROcBhHinMdY7qtjp63fr42Sk2HjtmX2lF6ZVMt4HW9pS+cuDbWj1KYzSS2T83n+t9NVfmKY
-	K/uikMsB4/iYAE7Ljjm1MXHvhDFrcyQBXFWkIr+UtkKWjhT7MPxO3DbjmDNr8kT4uDIL+lGQoBPv5
-	HhI3KhsHpeY1VV8WFu0rZrN+ZHtEpZq/3z2/RwWYmdV76iNmp6mEDSvMMYvy9+GC67pVeNG/8TsUy
-	Ifn8LyfA==;
+	bh=qEkQ/vXtrFoAWvtpQKBHXIGXgM6eW4ei114cxa20S0g=; b=uw4PJ4crvNzx8yesf64xXqINxx
+	g8Ydenk30gHSee1iyOpMdnZv6MssdQsgsQqDp8ZzMS4eNj+8BV4lPee4B9oCGM2P8JetNhOKMmJTd
+	P21Emr/CwOzCxDqq3bJqyyORShthQ17L3lJkM8ghyHcBBDJCRVL/wI/9NLDuxuTwz8GSFy4NKt1rj
+	TawYrjjozUOoqc8b7etAjguJK+VajfQcVsglUvwk6dESWBblwQ/S7TMpMfy8WGCeUgJu+qEihIMgd
+	cDzYQPDfdIJ4YjHWbU4Ggjn6GFgO0lamX2cMWlE2YuU9mtExCiwygn5sU2tOpYRHTmluPJLpnokht
+	aCU/r6oA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgPmy-0000000DsLE-1RKy;
-	Wed, 23 Dec 2026 17:06:08 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xgVCU-0000000EAYL-1CxY;
+	Wed, 23 Dec 2026 22:52:50 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgPmv-0000000DsJo-1QoP
+	id 1xgVCS-0000000EAY0-1W21
 	for linux-riscv@lists.infradead.org;
-	Wed, 23 Dec 2026 17:06:08 +0000
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 24EB42003A3;
-	Wed, 23 Dec 2026 18:06:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798045560;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gQGKXdk0N8HQq+K1tgoTuBWysmUbR+uhVYIrqWi/df0=;
-	b=Ezf7voQoIrGWAnX2ulbYNjUVJQadH4G/4wu6BApo7l990eB8WMl5+cNWQW1GFGveumBLV/
-	dCS1t6cV+SnMl+aUn2XJis43gL4lsogtCQU9GbDZTtyiKzlNg6hIhC5mVf5h7CWwShMKjx
-	cofzZyJg+QwamFDtKejunQgeURSibJ9ewNuKJeGb7mmGTRlxcKeGGKaqUndRxU3TSvgIwe
-	PnVlSy5+YX+CQsUvIH5oWm/h1G+f+gnEaFWlZ+mByz5evH++6oHz6ohlslIrjeoOXMY+oE
-	iR8bXN2BOMz7QZAC8f2OF8te5X7vgSoImd0iXP5KxmBOg+/gwuLHuud+Lo7fwQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798045560; a=rsa-sha256;
-	cv=none;
-	b=OCUWqYvUCaSdEBd2v8s+VWIlS9/gbvFpUy1zIQhUCrZj0O7wNuYTjOf/B4KV8CtYzGi1po
-	Gu9xz6rotT/CxjtKLpIAQ27imjwSCHkIQI7dux/aoK0DqcrZ2GfcXPFsmBgfCtvRvra6Md
-	v/qeV7lMxl0SmNOkmn7GuVzzPNoNhqAxNPDx/gAgNw6iKVfOMlap71yQ/peJHTWqtymzoc
-	OnZXpShmHAzO2i6x3QaIxCnWpb77g58/qrVmXG1g+4BwsNdsuWeEQA0RpXxwAFQUVi0p95
-	WQ4CHbrgb/WOVrSVqiHHlc9EMy6tPcJPrAKLplqPI7h+3osLjxhiDBwI5TjyAw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798045560;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gQGKXdk0N8HQq+K1tgoTuBWysmUbR+uhVYIrqWi/df0=;
-	b=Pqyw9rNT3jNB09lIJ+2l8gOKswyR7TcMpJjj2emiI9dI7+RyUVQopxJb4uuzR5QJT+vTq4
-	9xEYGKQb2nt/7uJ3qKWYreuBGsM3dfUYP7tbzks9aNEch8D/gg/3I26S/t8/jobJPezkRk
-	/sxuyRvvC4z7Aq+Y/I69GXJb/5tRmakcL8vnmrn2Q33y2OsAsrno9o8g6XQxAw9RTed18w
-	R2GTXzq7qWL7lWXYI/s6C2ZcQtwyux71TLzHeOExJtopEEqojV7PyWVVR1t59cpyJZ1Jcf
-	DOoaNj+4z9wsdV8F6z9bh2GPU6Ng9YwyBuwr6xgXdZLiozyvCcannFEeU3Pl9Q==
-Date: Wed, 23 Dec 2026 18:05:59 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Liu Changjie <liuchangjie1228@gmail.com>
-Cc: hal.feng@starfivetech.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, mailhol.vincent@wanadoo.fr, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, p.zabel@pengutronix.de, 
-	palmer@dabbelt.com, paul.walmsley@sifive.com, aou@eecs.berkeley.edu, 
-	emil.renner.berthing@canonical.com, william.qiu@starfivetech.com, devicetree@vger.kernel.org, 
-	linux-can@vger.kernel.org, netdev@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/4] CAST Controller Area Network driver support
-Message-ID: <20261223-admirable-sloth-of-courage-bff103-mkl@pengutronix.de>
-References: <20240922145151.130999-1-hal.feng@starfivetech.com>
- <20261223153550.192528-1-liuchangjie1228@gmail.com>
+	Wed, 23 Dec 2026 22:52:48 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C4665412AD;
+	Wed, 23 Dec 2026 22:52:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3DC1F000D9;
+	Wed, 23 Dec 2026 22:52:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798066367;
+	bh=rzc27wDK8cdxv/Bwm/8MBUfJmCbUu62sO88Qa/vPGf0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kh0UXSJCt1CNP+9/jtIn66kD5LuREzDTUOO1FMQnQTuRUcRsmL7AjNXTRP102Hb7u
+	 onKtQTPaMsLnLQDCHsDhX4LDMSet5qWtFW4qjh4OwDUgstBC6txRT0sdU+RnHesAtm
+	 t2di8oFKxNqVqFWxv/DEXDMntK1UtR8MpFGoy2b9cr+qHgWAEBQ5+fny8Dpb2EyyrF
+	 wC3OryV3LEF6S0unCPIEqKQzc2kNu8j6ZtRMTmo8bakn0OaJxJON7JVHr8QumitMP7
+	 f028+SAbAxofRGDni6F+HOp2cZg4YIyQ3dxtx8En1TRiGMQ5DVcNoTkXayXSDAJ2+M
+	 lehp94XMPdbJA==
+Date: Wed, 23 Dec 2026 22:52:43 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Shravan Chippa <shravan.chippa@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Rob Herring <robh@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Alexandre Ghiti <alex@ghiti.fr>, devicetree@vger.kernel.org,
+	Albert Ou <aou@eecs.berkeley.edu>, linux-riscv@lists.infradead.org,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Daire McNamara <daire.mcnamara@microchip.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: riscv: microchip: document Motor
+ Control Kit
+Message-ID: <20261223-translate-dreadlock-a6a43ecc6154@spud>
+References: <20261221060409.1448973-1-shravan.chippa@microchip.com>
+ <20261221060409.1448973-2-shravan.chippa@microchip.com>
+ <20261223-skinny-golden-leopard-dcfb12@quoll>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261223153550.192528-1-liuchangjie1228@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_090605_972053_D08C1FBF 
-X-CRM114-Status: GOOD (  23.63  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <20261223-skinny-golden-leopard-dcfb12@quoll>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,98 +74,59 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============0875824302114656747=="
+Content-Type: multipart/mixed; boundary="===============1300128589257740387=="
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
---===============0875824302114656747==
+--===============1300128589257740387==
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="x6vba3ih2x73dqcy"
+	protocol="application/pgp-signature"; boundary="FPPbULttv8pffghH"
 Content-Disposition: inline
 
-
---x6vba3ih2x73dqcy
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
+--FPPbULttv8pffghH
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2 0/4] CAST Controller Area Network driver support
-MIME-Version: 1.0
 
-On 23.12.2026 23:35:50, Liu Changjie wrote:
-> Hi Hal,
->
-> On Sun, 22 Sep 2024 at 22:51:46 +0800, Hal Feng wrote:
-> > Note that the CAN FD license for JH7110 has expired, so JH7110 only
-> > supports CAN CC now.
->
-> Which license expired, and when? Does that affect the use of CAN FD on
-> JH7110 chips already shipped? Can we enable CAN FD for the JH7110 in the
-> upstream driver?
+On Wed, Dec 23, 2026 at 09:47:57AM +0100, Krzysztof Kozlowski wrote:
+>=20
+> On Mon, 21 Dec 2026 11:34:08 +0530, Shravan Chippa wrote:
+> > Document the PolarFire SoC Motor Control Kit base board (RTL v2601)
+> > with the "microchip,mpfs-motor-control-kit-base-rtl-v2601" compatible,
+> > built on the MPFS095 SoM ("microchip,mpfs095-som").
+> >=20
+> > Signed-off-by: Shravan Chippa <shravan.chippa@microchip.com>
+> > ---
+> >  Documentation/devicetree/bindings/riscv/microchip.yaml | 6 ++++++
+> >  1 file changed, 6 insertions(+)
+> >=20
+>=20
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-IANAL, but if CAN-FD is working, I don't see any problem enabling it in
-the driver.
+FWIW, you can just ignore anything for this file, since I am the
+applicator. I just don't provide acks cos then b4 picks them up and it
+looks wrong to have me ack and apply something.
 
-> The JH7110 datasheet revision history [1] mentions partial CAN FD
-> support. Are there any hardware limitations or errata affecting CAN FD
-> or bit rate switching (BRS)?
->
-> I tested a modified version of the v2 driver on a VisionFive 2 using a
-> test DTB with 100 MHz CAN clocks. I connected CAN0 and CAN1 to separate
-> channels of a ZLG USBCANFD-200U.
-
-The CAN clock is usually a multiple of 40 MHz, so that you get best
-results in CAN-FD data bitiming.
-
-> Both controllers sent and received CAN FD frames at a nominal bit rate
-> of 500 kbit/s and data bit rates of 1, 2 and 4 Mbit/s. When I alternated
-> BRS on and off, the receiver reported the correct flag in both
-> directions. I didn't measure bit widths on the wire.
->
-> All 200,000 frames matched across five concurrent tests, including one
-> with both data bit rates set to 4 Mbit/s.
->
-> Separately, CAN1 stalled when sending back-to-back Classical CAN frames.
-> Writing TSNEXT and TSONE separately fixed the stall in my driver.
->
-> Are you or William working on v3? If so, I can test it. If not, may I
-> pick up the series, address the review comments and post v3 to
-> linux-can? I'd retain William's authorship and limit JH7110 support to
-> Classical CAN until these questions are resolved.
-
-There was no progress since 2 years, so IMHO feel free to rebase against
-net-next/main and post a v3. This way you'll get LLM based review
-feedback before you put a lot of work into the driver.
-
-regards,
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---x6vba3ih2x73dqcy
-Content-Type: application/pgp-signature; name="signature.asc"
+--FPPbULttv8pffghH
+Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayv/dQAKCRDMOmT6rpmt
-0nttAP9qU6FvZqzhPZeVTAWADp6aA48EUrZIF13wFr7jF5D+7QD/dHCOct41fHzD
-LJSNLSrZLjDqcTzxDbB+WpXw8BLImg8=
-=vkh1
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayxQuwAKCRB4tDGHoIJi
+0jJQAQCIUJtmnWzJRD6SxhMjoD9mbyQMZa+MmwOM9UG/aju/lQD8CJZ+6yTxTUNm
+hYPxuA8nzUHffoTb/rTckHBlQH+6RgA=
+=rE3S
 -----END PGP SIGNATURE-----
 
---x6vba3ih2x73dqcy--
+--FPPbULttv8pffghH--
 
 
---===============0875824302114656747==
+--===============1300128589257740387==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -197,5 +137,5 @@ linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
 
---===============0875824302114656747==--
+--===============1300128589257740387==--
 
