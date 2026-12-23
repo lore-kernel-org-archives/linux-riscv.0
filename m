@@ -2,93 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20F97606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EB0606A333
 	for <linux-riscv@archiver.kernel.org>; Wed, 23 Dec 2026 03:41:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oRDcljFU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=nanlJ8cQ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=VLMWbcW8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zo9gQ5j2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=RHnr5Dde;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=dxjJWDxB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZA0Hzpn4pQMxA80zokg9fAV/rTmgWdjT4rB+Bz1buJk=; b=oRDcljFUumP+Qgq/SuQVmzn06j
-	NP/uE97Ufprn+M74K9s37vSKwhBAC96lU39HSs3sGPqvwIs9LZarQa8p1IS5cwjukLNPlO0HIfu11
-	FrNtpUk/t9LN0UeHmNY03uPz/bHI9BWAKBvHYiVqjXVda50Z5y5yIo0BsEB4ltXadS1uYjuW/0h4X
-	w+593L1SYt+it+Cmgdqd+0AwOB/aU5bJxRuVimaAzz4eJFIpWUTI7RyNI15Oy+QknaVmKuypbdCnM
-	u63aSVKkifvyes5vA26KoN87cwGs3t8c/9c6BGA5gxLs47ajoMMXKFESXPgdkFaL73ZKgBB3yxl4d
-	bdH50glg==;
+	bh=vV2icA/C6Hphvu8aYpb4LVxYTUeqLTrL7FTH9eu4mk0=; b=zo9gQ5j2YhFa0za9KWFIWUqqLe
+	jvpZwwusn/vdybUCS8lj1Y2mJi5WRuZELACkegkCeZaCzk5OfK5MW4vmytu650VO7YpgWe2EoW4Qh
+	iA0RXAKCKSHZCGfU2U244UvhvOqfF0wKj03wUhj6TyBmgZCL1Ijb32wVDgG+p4xH2cqXhwqVE61cn
+	halqnhimMVIGGnNqvH4yPIzSM/PFERieqF54EGLnxc6Nwdpc+P8Xqq5dOnZ5yCHiu4IbkHrcDO21O
+	NYib4CzXcsWrly3EiaeQ2TgSfje2108E6VvlHUK5H60d3b4541Sqm+lV1VeW/V8AKKGC5nUmfBOc2
+	A8MBCHKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDE5-0000000CCex-3YkI;
-	Wed, 23 Dec 2026 03:41:17 +0000
+	id 1xgDE6-0000000CCgq-2nuE;
+	Wed, 23 Dec 2026 03:41:18 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDCk-0000000CASJ-0HOk
+	id 1xgDD4-0000000CB0v-1InC
 	for linux-riscv@bombadil.infradead.org;
-	Wed, 23 Dec 2026 03:39:55 +0000
+	Wed, 23 Dec 2026 03:40:14 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=u2/qTk97+5LNIPUKP694nuQ3ASYxn5LSeEV6HtFTi7g=; b=nanlJ8cQ2XSiz8e3J3muMTW9fl
-	sPY6RV1ONGNtXQaVTOC9NmGEjcLu8UHVpQqvNzpAudqwFlmYZ35IiaJ/obgvqTfKiOUx/DXSR3HS8
-	tdfZvy6pjsmZSFOKCnIRyjMOwoYbyFyvsHJlJfPSThtjB+SNnt/x3stcKTp++NTEEYYOprzj5WM3I
-	xQJsZT/8AH8UnUC9LJMiQcIkL/LYmyidOs7BLjwdQ4FpJ1s0pq5qptEbYUafv9Lb/bSZeFg66Icia
-	j8FTKgXAP5RKC8vYthmzdxVKsCV/lXIXvvOdS0CGFkXMrBSKBJb8OrLTT+FlMntXbhpGOWvtanDbu
-	e8XEWghQ==;
-Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d])
+	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=9rI/wdEimpTgmd7Hy7GVZjjoIc3ThDTgrrWWadIyaC4=; b=RHnr5DdebAC2C4ratpHAJB+sD4
+	lSOTZaRnL23bYaLDVf5rvnkAQoYWkdIGAtKxpThPe1JGSTcy33nJ4eX+kyJEhY8UkUhJQFjQls6VH
+	BvoUsSOQWpZD1vl4infnvHKoz7EOSFqyu1YxGnhE1GUQHO8vYnxXtip4Qdjfti7w1IAqdVQL7d5Zm
+	HXYe2yyG7dmFuPl3ystY0TecVqjhofyFsuIo0bwFBM9LxUIRRbL3YFSTJ1hI3oFYk/Q/mAbT8xgAl
+	sQQnYfFVCoLCz6rJAyob3Q2QvofPr2PJQmTe8d1qbGeJbED/VcQxefugQLm7wofTijVhLwDNfU0o+
+	L9b+Zk1g==;
+Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDCd-0000000BsIT-1aud
+	id 1xgDCw-0000000BsOA-0WzD
 	for linux-riscv@lists.infradead.org;
-	Wed, 23 Dec 2026 03:39:50 +0000
-Received: by mail-pf1-x42d.google.com with SMTP id d2e1a72fcca58-8f23caebb97so929831b3a.3
-        for <linux-riscv@lists.infradead.org>; Tue, 22 Dec 2026 19:39:39 -0800 (PST)
+	Wed, 23 Dec 2026 03:40:08 +0000
+Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so984205b3a.3
+        for <linux-riscv@lists.infradead.org>; Tue, 22 Dec 2026 19:40:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797997178; x=1798601978; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u2/qTk97+5LNIPUKP694nuQ3ASYxn5LSeEV6HtFTi7g=;
-        b=VLMWbcW82KY7WDhNkPsqif/2y8A8/ED8IFtLqPeQ9ndsqRdNU/JUTYpeHXGas4vG9u
-         Zy6ZP0tUE8If9VJ5Fzl5wMBCOa5r1hW6BWPQwT88t6Qb2xic4elv1xBfyB4NHSwWWP0q
-         W3cnSOyxxvrlRIe6inRHshZbbjAS46xR9Znuq7LsAr+szu12+btM66sXxJ1Jl7sI9W17
-         ww7kHBHG7cg6zn3hK7BhK/DyesnUgpLUWaSOKZiL6RKE5oCsdY8L6M4rBww8cDVPT0UZ
-         xDLuxA/AKdEpIY8llO5dPzzCWpiE94cd5d3pTzqeX9XSvb3OSP53jmpqT7cFDkwyHLfc
-         tU5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997178; x=1798601978;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bytedance.com; s=google; t=1797997204; x=1798602004; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=u2/qTk97+5LNIPUKP694nuQ3ASYxn5LSeEV6HtFTi7g=;
-        b=G6Y6lCbNv2S+S8wWRTXHA5kXLXOzqKs99MOY7nEhG9IIHbRlOAq/lv/QdjghSPMTdl
-         oI6VFF9V0SZ3YdTCxMtr82twTjvLpVNQrXWP5e7u/54hrFDlKh25gWy9DHLnMOylvBCy
-         bM+W9WuFjER/OHAaQZ8tCjeOWVAG1EmlTQjS0dAR9BQjU1us7H9+vaK0P8NCaP2lKxxW
-         3ZJDWPxmb6pn+qgA95z2MLOnCO2nUsYLXR+KVDy8RFK8qMzZh3/eXDjKEsOfXENkRO29
-         nY6Jv1GQ9u5i5ibkFZPp/Zk4sd9jpn4prbFbrjPYqIHaGshBpORT/oh7CZr0ihV4ezcl
-         fWaA==
-X-Forwarded-Encrypted: i=1; AL+hErE+LeyfXicu5b9P8vB8MWulvtDsyantTvBBRTSHNzEgjTYLPvRKOuaCcSr2WcUSZ1IEA1gWhYCDXpD/Tw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEE6JzpGsLsKOaI1YJcEdBNLz8obcTDEV3Ou0Kmz1yRlgZRbyM/
-	7PCqiOswg99xfpeIfFFICOSze7J45JDTz8shr8mDxoWx+gTy+UhTBmVdY4oku1Mdva8=
-X-Gm-Gg: AZFdTZcYWgu6SEoYHtO8/9tACYs++G6mZcv7s6XJBA9zmdakff7L3PPJq1s+Z6FFtOl
-	fojUjL10zdVp7kQRaR+BwOurOCJ/UQkhYgZPy7/m3HazjUf1LsF39eN74NR9m33PkqqkgpuqPZx
-	tuktfmhzpIrFyR/DIJv7nGJPcor0M5NvpI42k94lr/NAzKr98XEkeKD7CCRHH2n1fxeJ+uvJfGY
-	Jn7096z8hMlzCVMSSwumNTuP1I7DRgEXeh2KsyVhaeAUu7JURpeYh1wynHgLUSlHrvrvU66K6nI
-	F/D73dTuve1pbpKZcjEnaJT/LW4JjJdKzq8iNTjuLsVJTBc4ENwjOGkYX4Xw68Mwbx/DxUxOWxn
-	e+tOjXzdRp7QbF0dRxBICP/NnmsD0XADI3KGaqixxNV4NCRKZhM+yuzpDIFPVUt+HzWY09Gzl2P
-	ir3ElChI3osWdLXkovgKlDt0y947zWNQYv6W5iWso94xwx+JK3uwokzwuEUmLSFFKbWWSkTB5Dv
-	TBjC1r8GBMXP6d8X+4Au0zTRGLSzmlH3pybftvx+KVoT2vyyzYd+jERWNkZglGqfwzhoO6Dy414
-	Jl3byXmf0qm6QldDQzgf9zvfxBIVmz3WQghic5PqqQXmmu+zrBmzgga6GjFuvZsogv3nkgQMG/C
-	MPMe3L5hEPpiuCi5TXP/zZ9GfO4AWrPDhPA==
-X-Received: by 2002:a05:6a00:2190:b0:89e:37b0:d1bc with SMTP id d2e1a72fcca58-8f274e02541mr3651300b3a.28.1797997177668;
-        Tue, 22 Dec 2026 19:39:37 -0800 (PST)
+        bh=9rI/wdEimpTgmd7Hy7GVZjjoIc3ThDTgrrWWadIyaC4=;
+        b=dxjJWDxBewALefYcDVMYwlOoOYNreDZ1PPqEUbHnm08OihbQaU6NDkVeMBPwE5cUlk
+         h/zIcHdo+bA9p7/uu2d+RIcJ0YbDuazptNn7LuWB6U+KvEToxoS0qS9aM+OURJzmQzCz
+         In1q8RQvEPjOWGoHza7PyyeLGwvk0H3GfMhp28G6ladXSgwe2N67yjYWdNoQr8XIErMi
+         YGP7cBdeFfim32kxIVcLW64t2tjeHuGT4YJhOAmLT/ssdAhk4wkyPlMqHwIUYRAm42JS
+         qbtDX4ADuX2MtXtJx7n+KpVrFKM39iqWFCrPR++zPuWIDVb/6pwOysjuXb51GIMlOPEj
+         oq7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797997204; x=1798602004;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9rI/wdEimpTgmd7Hy7GVZjjoIc3ThDTgrrWWadIyaC4=;
+        b=odYZvHtEs95SybclsuTr/rIRyXlG/BXpJZLqPYDIOMg9kR+HiqdSYPKEr6q5t/KZoD
+         xSQ8GL+i4W4y7ZCQEanwhGmRJYdLzRpgmuC4c0U7wBvyx2umcC9XsyCHm7hgyX+4wAXY
+         n2ondmolEGuZ+KXI8aGSJza5FB7oqQ00x9VuenQvRHWRsUtQO6OVuIp8KqucT+mYEkrP
+         ICGnEGGkBFlcxntvxjnmh55FcqM//ch2fJTfeG27pU2LIlPj1z+VfHmGn7YngWAQfgel
+         vRLaD2EunwCOWGUVZJLPab8UpU6v6gEVfB7ApKwI2Del2iNhFKWvtYeDL5tntRvxbs32
+         fnEg==
+X-Forwarded-Encrypted: i=1; AL+hErFXjthPwZkxEF0CurQmtbaOg5CAX/NDFjsoWvTILtx/cU3qVBR2fVCb6NkW19CcvoJwIuMBrEQaeBg6cA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGOr8CJgo28nPRb4LbcXJ5S7O7ddDNx8C+HEZzs5WVzTubXsA9s
+	VIWCl47Bckn7jR2zVN/LGohf4M7TZZb6isM4ZMLXUh2OIA5QpTWOyQ/mxjayz/1giHY=
+X-Gm-Gg: AZFdTZc0fr7mKq7gdQ7/lM5ia568Xznj+dMoRgZyDl1ukdAj/d39a3poMrP39MjUJwo
+	mHCuct5sv9FZXD9B1vPL6WeWBq1HuySrDUh5KhN8tyBI9f+AyO3XZ8YwNQcYXIuCVsbq4TtRx/h
+	RMoe5ElpQ09twOCiJefYOD6xWa0TxxmxHfN1mZxgilaa8MmDj9GYxWcFC+oKC5lpZ5hDo1Jqtpa
+	FSZmeAp38sVAnybQcNla7fp8UQrssYkPQj1uNKA5//SC1G4/eQrzxQR0O0ks1wv3sIQOPO/0oo0
+	67/u6iaAcdGp57TQmk51FQwez/vTrUYlLLMVNogdDGeSQLQeOSi1wMzKolQRGJ6vO8I5CHZ1paq
+	mdq8WWE3RPKZhu46+GJujVUIB2IV+YUVqovTavqSFOseNmwqne7TlZaSeLJweI1Q0NHABL7/HWU
+	SYuvJIlsPKFdw1kO5AUwnqRssyojtUm8FFE4bGQqnyI9PckZBgirv/S0l5fgo+2lg1nxlY7p6aj
+	gCw6HnmxTrH4GGOS+mY4HPGSMz30p7mF6bp4M9X7jv0zNQzRuI8PUDMiHEkQMsz/PTYSWEZKgNL
+	B8LpOGGQ2f3jGNI7mgTypl3/0VrmY2gX0fXxn8LOqD9Rdaocukd2/OOgaKELma0sJNX3ZR+3feD
+	w0CctrObTdVNpDjRHFJ8SMPB/susKkxlg8CY=
+X-Received: by 2002:a05:6a00:844:b0:8f2:3d03:83e5 with SMTP id d2e1a72fcca58-8f274df6e7dmr3790759b3a.58.1797997204072;
+        Tue, 22 Dec 2026 19:40:04 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.39.29
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.39.55
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 19:39:37 -0800 (PST)
+        Tue, 22 Dec 2026 19:40:03 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -117,15 +118,17 @@ Cc: Dave.Martin@arm.com,
 	linux-kselftest@vger.kernel.org,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
-Subject: [RFC PATCH v2 00/25] resctrl: Introduce named allocation policies
-Date: Wed, 23 Dec 2026 11:38:55 +0800
-Message-Id: <20261223033920.69380-1-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH v2 03/25] resctrl: Extend the CLOSID range for policy groups
+Date: Wed, 23 Dec 2026 11:38:58 +0800
+Message-Id: <20261223033920.69380-4-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
+References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_033947_938416_7F55180B 
-X-CRM114-Status: GOOD (  16.35  )
+X-CRM114-CacheID: sfid-20261223_034006_720261_811623FD 
+X-CRM114-Status: GOOD (  13.99  )
 X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -139,166 +142,118 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series lets resctrl control groups select named allocation policies.
-Multiple groups can use the same resource settings while retaining
-independent task and CPU assignments and monitoring.
+Hardware with ID mapping can distinguish more requests than it has
+allocation entries. Let policy groups prefer those extra IDs so ordinary
+groups have more room in the range they can use.
 
-Motivation
-----------
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+---
+ fs/resctrl/rdtgroup.c | 31 ++++++++++++++++++++-----------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-Resctrl normally uses the same ID to identify a control group and index
-its hardware allocation settings. Consider an MPAM controller that
-accepts 256 request PARTIDs and has 32 internal entries. Giving each
-group its own entry limits the number of groups to 32, even when several
-groups need identical settings. PARTID narrowing lets those groups
-retain distinct request IDs and share an internal entry.
-
-From RFC v1 to v2
------------------
-
-RFC v1 separated group IDs from hardware entries. A group could use a
-private entry on a controller it configured and the default entry on
-another controller. Each explicit allocation still used a private
-entry on the affected controller. [1]
-
-Ben Horgan pointed out that allocating an entry on a write to the
-existing schemata file could make that write fail when entries ran out.
-He proposed exposing the settings separately and letting users choose
-which groups share them. V2 introduces an opt-in interface for that
-choice. [2]
-
-[1] https://lore.kernel.org/all/20261130022929.71748-1-cuiyunhui@bytedance.com/
-[2] https://lore.kernel.org/all/e07e9a89-318a-4d16-9d73-6f2e29c37e54@arm.com/
-
-Named allocation policies
--------------------------
-
-The -o policy mount option exposes named policies under policies/ and
-groups that select them under policy_groups/. A policy uses the
-existing schemata format. A group can select several policies, with each
-resource and domain pair specified by at most one selected policy.
-
-    /sys/fs/resctrl (-o policy)
-    |
-    +-- policies/
-    |   +-- cache/schemata           L3:1=f;2=f
-    |   `-- bandwidth/schemata       MB:0=60
-    |
-    +-- policy_groups/
-    |   +-- g1/policy                cache bandwidth
-    |   `-- g2/policy                cache
-    |
-    `-- ordinary/schemata            per-group settings
-
-Editing cache updates both groups. Editing bandwidth updates only g1.
-Omitted settings use the defaults. A group can clear its selection by
-writing "default" to its policy file.
-
-Ordinary groups continue to configure their own allocations through
-schemata. Selecting policies or editing a policy in use can return
-ENOSPC if the operation requires a free hardware entry.
-
-Architecture support
---------------------
-
-On hardware with direct indexing, each group gets its effective
-settings at its own CLOSID.
-
-On Arm MPAM, an MSC shares its request-to-internal PARTID mapping table
-across its narrowing RISs. A resource component can span multiple
-MSCs, which must use the same internal index for that component. The
-driver groups the linked components and MSCs into a policy scope.
-Each scope selects its internal index independently.
-
-The diagram follows g1's request PARTID across the two L3 domains in
-the example. MSC A and MSC B use entry 7 in scope A. MSC C uses entry 5
-in scope B.
-
-                       g1 (request PARTID 32)
-                                    |
-                   +----------------+----------------+
-                   v                                 v
-    + - - - - - - - - - - - - - - +   + - - - - - - - - - - - - - - +
-    : Scope A (L3 domain 1)       :   : Scope B (L3 domain 2)       :
-    : MSC A   32 -> 7             :   : MSC C   32 -> 5             :
-    :   +-- RIS 0                 :   :   `-- RIS 0                 :
-    :   `-- RIS 1                 :   :                             :
-    : MSC B   32 -> 7             :   :                             :
-    :   `-- RIS 0                 :   :                             :
-    + - - - - - - - - - - - - - - +   + - - - - - - - - - - - - - - +
-
-Where g1 and g2 have identical effective settings within a scope,
-their request PARTIDs can select the same entry. Editing their shared
-cache policy can update both groups' mappings. The driver prepares
-the entries and saves the affected mappings before changing them.
-It verifies the writes before publishing the new bindings and attempts
-to restore the previous mappings if a write fails.
-
-RISC-V CBQRI controllers with RCID mapping could use the same resctrl
-interface in a follow-up.
-
-Reviews and feedback are welcome.
-
-Yunhui Cui (25):
-  resctrl: Prepare CLOSID selection for policy groups
-  resctrl: Introduce named allocation policies
-  resctrl: Extend the CLOSID range for policy groups
-  resctrl: Allow groups to select multiple named policies
-  resctrl: Support named policies on direct-indexed hardware
-  resctrl: Enable named policies with -o policy
-  resctrl: Report errors when group allocation reads fail
-  arm_mpam: Record MSC request PARTID limits and RIS entry counts
-  arm_mpam: Build policy scopes for shared PARTID mapping tables
-  arm_mpam: Use the smallest internal PARTID count in each scope
-  arm_mpam: Set the request PARTID limit for policy groups
-  arm_mpam: Add a per-scope allocator for policy entries
-  arm_mpam: Bind a request PARTID to a policy entry
-  arm_mpam: Write policy settings to internal PARTID entries
-  arm_mpam: Unbind a request PARTID from a policy entry
-  arm_mpam: Reset and restore policy state on MSC hotplug
-  arm_mpam: Map one request PARTID across multiple policy scopes
-  arm_mpam: Read and write allocation settings using the mapped PARTID
-  arm_mpam: Reuse entries with matching policy settings
-  arm_mpam: Map multiple request PARTIDs in one update
-  arm_mpam: Wire up named resctrl allocation policies
-  Documentation: resctrl: Document named allocation policies
-  selftests: resctrl: Add a test for combining named policies
-  resctrl: Add KUnit tests for named policies
-  arm_mpam: Add KUnit tests for policy entries and PARTID mappings
-
- Documentation/filesystems/resctrl.rst         |   58 +
- drivers/resctrl/mpam_devices.c                | 1422 +++++++++++++++--
- drivers/resctrl/mpam_internal.h               |   65 +
- drivers/resctrl/mpam_resctrl.c                |  478 +++++-
- drivers/resctrl/test_mpam_devices.c           |  898 +++++++++++
- fs/resctrl/.kunitconfig                       |    7 +
- fs/resctrl/Kconfig                            |   12 +
- fs/resctrl/Makefile                           |    2 +-
- fs/resctrl/ctrlmondata.c                      |   45 +-
- fs/resctrl/internal.h                         |   32 +-
- fs/resctrl/monitor.c                          |   28 +-
- fs/resctrl/policy.c                           |  976 +++++++++++
- fs/resctrl/policy_test.c                      |  865 ++++++++++
- fs/resctrl/rdtgroup.c                         |  172 +-
- include/linux/resctrl.h                       |   42 +
- tools/testing/selftests/resctrl/policy_test.c |  301 ++++
- tools/testing/selftests/resctrl/resctrl.h     |    6 +-
- .../testing/selftests/resctrl/resctrl_tests.c |   16 +-
- tools/testing/selftests/resctrl/resctrlfs.c   |   49 +-
- 19 files changed, 5171 insertions(+), 303 deletions(-)
- create mode 100644 fs/resctrl/.kunitconfig
- create mode 100644 fs/resctrl/policy.c
- create mode 100644 fs/resctrl/policy_test.c
- create mode 100644 tools/testing/selftests/resctrl/policy_test.c
-
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+index d7653e70e..7d515443e 100644
+--- a/fs/resctrl/rdtgroup.c
++++ b/fs/resctrl/rdtgroup.c
+@@ -146,16 +146,18 @@ static bool resctrl_is_mbm_enabled(void)
+ static unsigned long *closid_free_map;
+ 
+ static int closid_free_map_len;
++static u32 closid_legacy_limit;
+ 
+ int closids_supported(void)
+ {
+ 	return closid_free_map_len;
+ }
+ 
+-static int closid_init(void)
++static int closid_init(u32 policy_count)
+ {
+ 	struct resctrl_schema *s;
+ 	u32 rdt_min_closid = ~0;
++	u32 request_count;
+ 
+ 	/* Monitor only platforms still call closid_init() */
+ 	if (list_empty(&resctrl_schema_all))
+@@ -165,14 +167,16 @@ static int closid_init(void)
+ 	list_for_each_entry(s, &resctrl_schema_all, list)
+ 		rdt_min_closid = min(rdt_min_closid, s->num_closid);
+ 
+-	closid_free_map = bitmap_alloc(rdt_min_closid, GFP_KERNEL);
++	request_count = max(rdt_min_closid, policy_count);
++	closid_free_map = bitmap_alloc(request_count, GFP_KERNEL);
+ 	if (!closid_free_map)
+ 		return -ENOMEM;
+-	bitmap_fill(closid_free_map, rdt_min_closid);
++	bitmap_fill(closid_free_map, request_count);
+ 
+ 	/* RESCTRL_RESERVED_CLOSID is always reserved for the default group */
+ 	__clear_bit(RESCTRL_RESERVED_CLOSID, closid_free_map);
+-	closid_free_map_len = rdt_min_closid;
++	closid_legacy_limit = rdt_min_closid;
++	closid_free_map_len = request_count;
+ 
+ 	return 0;
+ }
+@@ -183,8 +187,10 @@ static void closid_exit(void)
+ 	closid_free_map = NULL;
+ }
+ 
+-static int closid_alloc(void)
++static int closid_alloc(bool managed)
+ {
++	u32 first = managed ? closid_legacy_limit : 0;
++	u32 limit = managed ? closid_free_map_len : closid_legacy_limit;
+ 	int cleanest_closid;
+ 	u32 closid;
+ 
+@@ -192,14 +198,17 @@ static int closid_alloc(void)
+ 
+ 	if (IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID) &&
+ 	    resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID)) {
+-		cleanest_closid = resctrl_find_cleanest_closid(0, closid_free_map_len);
++		cleanest_closid = resctrl_find_cleanest_closid(first, limit);
+ 		if (cleanest_closid < 0)
+ 			return cleanest_closid;
+ 		closid = cleanest_closid;
+ 	} else {
+-		closid = find_first_bit(closid_free_map, closid_free_map_len);
+-		if (closid == closid_free_map_len)
+-			return -ENOSPC;
++		closid = find_next_bit(closid_free_map, limit, first);
++		if (closid == limit) {
++			closid = find_first_bit(closid_free_map, first);
++			if (closid == first)
++				return -ENOSPC;
++		}
+ 	}
+ 	__clear_bit(closid, closid_free_map);
+ 
+@@ -3202,7 +3211,7 @@ static int rdt_get_tree(struct fs_context *fc)
+ 	if (ret)
+ 		goto out_schemata_free;
+ 
+-	ret = closid_init();
++	ret = closid_init(0);
+ 	if (ret)
+ 		goto out_schemata_free;
+ 
+@@ -4082,7 +4091,7 @@ static int rdtgroup_mkdir_ctrl_mon(struct kernfs_node *parent_kn,
+ 		return ret;
+ 
+ 	kn = rdtgrp->kn;
+-	ret = closid_alloc();
++	ret = closid_alloc(false);
+ 	if (ret < 0) {
+ 		rdt_last_cmd_puts("Out of CLOSIDs\n");
+ 		goto out_common_fail;
 -- 
 2.39.2 (Apple Git-143)
 
