@@ -2,98 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772FB606A333
-	for <linux-riscv@archiver.kernel.org>; Wed, 23 Dec 2026 05:12:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5AE606A31A
+	for <linux-riscv@archiver.kernel.org>; Wed, 23 Dec 2026 05:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wn77c/u5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CpS7FQAY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cYxvHN1C;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b30d52y7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6Ljrno/iGMqYBCW/AYOZ9Ek9JUfJ8u6E60mFqDDFFWs=; b=Wn77c/u5RHe8AcGOpZRJwQGlCh
-	nvRXcKYpgjYsxrcYC6zXFoaCr/+5amFfqU+1icA7Uj/CaZQ4qzxa4dkgN52mfAtzGAsknK/FtWm5w
-	t173xSyDvXyb8s9Oe93J70rsVB9mGDzPeGHxf6dJdiCSJpAGJbPXODpgEA03OFL/+cWflu8Kd4muj
-	BvvTtQE32wGrJZ5QvL/wiAiE0WnL3JPxypkbnWrL/LLqXT6Hbpcx3jRWPx8xpv9hqJn91K1vbG0tb
-	WSKic4QA92FdXvFV+vF2wgA81M0H035/TzDW2vc1EozgiuY+RSAMLNwgPOGbJR3AhKK5w3vsnV0hp
-	AXXmXkCg==;
+	bh=wvtNLXyM9rDoq3q+BgKjFyYa3cTUGmk9Cuf395IaFlo=; b=cYxvHN1CnmrYl2e+lSVfIHKtox
+	+Wj+1LcAvnPTp/E/qpUwjoZJalLb4Du15sgHQEgXdfsCs1wXKIC2GEA0JnAzBLztW73ozi6b52CXf
+	Zzq8S18r0gfrIdyfiJ6svt6CdSrT6uzjzX2XQuhBTgaLRQ4b8tQcjSw7Po/pjKEcz9HwnFHmUU/X6
+	zh0VmLjUbQBYMRikAdCSU29gPxVCKZEMm2H/dxfY1DVkKEU0McJlGdAGbO8sAnnnMWTRrIhpXGqkD
+	nAy74ibZbfGSspFlbhqca037YuiJwPKcc4mW7HaD6UtlB4WiIqkoYVTk5+eTLr2GRfxDzV6A985qO
+	H+TEfXdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgEdy-0000000CQ57-31Ve;
-	Wed, 23 Dec 2026 05:12:06 +0000
-Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
+	id 1xgFCN-0000000CUe6-3qfK;
+	Wed, 23 Dec 2026 05:47:40 +0000
+Received: from mail-dl2-x0b.google.com ([2607:f8b0:4864:38::b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgEdu-0000000CQ3L-1P4Y
+	id 1xgFCK-0000000CUdW-45A4
 	for linux-riscv@lists.infradead.org;
-	Wed, 23 Dec 2026 05:12:04 +0000
-Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso1017032f8f.1
-        for <linux-riscv@lists.infradead.org>; Tue, 22 Dec 2026 21:12:01 -0800 (PST)
+	Wed, 23 Dec 2026 05:47:38 +0000
+Received: by mail-dl2-x0b.google.com with SMTP id a92af1059eb24-1c06e85a231so27610c88.1
+        for <linux-riscv@lists.infradead.org>; Tue, 22 Dec 2026 21:47:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798002720; x=1798607520; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7zerwG8VRmhUyblDOET/vkeNWKe9iz8gsitKmjXYtLs=;
-        b=CpS7FQAYnP/TfCjsHNb37/5YY9edH4w6SlsnHi4oQUoH/OPXkX9d+5QQHeoKsi2sJO
-         acSxNLmS9KqGNHL3SO4UYiwN1bZzdI5tN4k6YrY8vpcD8DvWC37oPyNRZIVxPB96Ttci
-         INGpaSNsG/Tw/FYOsBKV+IzujtHNWuqceWYdRxBqcYsTHI+tUBF0mdOXF9qsIr5C3h33
-         gMpbnywQk05FJJOl5h53Zk51ZAXIuHH5NtsPHTuXppGAeOkwpqPuKpmJUoUrMQD8YbgP
-         gDfprM8i7ES16inCWFBx83rNRc6AbNx5+AZIGCbO+Ps4ma5ztnP0ajyvOWTFDEhRanf5
-         1kcg==
+        d=gmail.com; s=20260707; t=1798004855; x=1798609655; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EjkOVQdAFY4WnVx5x/gcFupr9leBTuQCPmMK3EdVtN8=;
+        b=b30d52y7B4HGV5hBnDBoa99yKWYeOBZ/Bpw8pkMcajAA+5mIjW0IntttixAP0kJu37
+         tiLvtpmdo4dVC0kxAoVUzRsb3evrfZRsIj9fUxq3w5l8ySXWG7TjzczJKK433iZVROMx
+         gLez+3TGVZJ1+ICPQTc4BnBaeuN538h74ORUgeczK2H9XPvQBe/kbE/viauiusbtI7kc
+         O1mP9Hnkhtpezez+mF5t7g3SyPtHbmRy9m20Ok7HbIIKuc5RCv9JSa4/qqCeY2X/tbSp
+         nmCVrc+qo9SlxL40r1O66IFw1JvybKt2JEFPc2WwXGb+Lf6102vaagD5EgOY8B9CoDlP
+         9PWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798002720; x=1798607520;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7zerwG8VRmhUyblDOET/vkeNWKe9iz8gsitKmjXYtLs=;
-        b=RSG6xBscvv6LnbHqAhMC2WE+BZr24OIJPLQPIujteGPxVSsZjkQVbIL2NLdefkxkxf
-         HoZOV9v52of4k78e7eQl4MMUr0vkAcCTiZXF8OQHwOqhDzzBL6SsUVzGsiwaLCLQ8rCE
-         FcgQZhsij+0AAGH9Wvkt+ocXOlq+bGNwltqp4e6MUsERiz9l3Z51/XyJRREdTTUi+i+H
-         njkQlMMPTVeH7eI0xvILoTvXnUgewPVWBe5M4c9LOHSj2CaRIKeJ20GfXjFVQk0uNIIA
-         s6lWbyFKQB8XiEemx1xp+59WD3JWBEeXKYxEH/PaCeDDK1458sCEEncWrWJ0cw9jjHGA
-         DNtw==
-X-Gm-Message-State: AB4q+uH/iWrcVaXslQWZZzAk7ooEKqabo/vbyJx/HJDl/3YPI5InAdJU
-	QIj+70LvJtlrF0oynRTz+w3T/bltL5PRyTvP4ml0XFH6bKraMA1qWoNyhPc8JJh/XUY=
-X-Gm-Gg: AZFdTZfZ/a1NiFcq0CEJl2RIQKn3Q7LoHpbDtspGerpzJOf5SP9D3CrBovzHRUjRlCZ
-	hLzWJ4fHqsQrtwQ4fQaHgkDcqHOh88KchzNzJXk1g+x69dYaVBgcQHh9UgoX7yWCjmLt+rjUobr
-	KeCAyByUaSe2qDi7eRetehnKW/pbK+fAB446tfrRpdHiygtdzDIV+HiS3T4zAyEp9aPQAo0g39b
-	4ViYzJqsJqjacrdPdfSF6VudcNW6CW2RgZCUX9Pfyz1pD4CgUB2p9be1ft8KJ7RTUmztGBUm/7e
-	Da3q1x9W9FMmVzHavM1AcYooDRKcKf+RltD2CAKvyx1i5cT8ympy4Uf0UhHWgPnyQr3nGCO578j
-	yTAE788Lhi3mgWfFpl5CdSlt9CLJiEHXcyQc1eiIxUB6PaRc1tnrsUmqMnrxcScTnfsa1Re1gkA
-	eK7/Ots8aeTCFSBAuXzpkjqnz0P1I3mQQ3/jkuHbIHTTbSGvH2k4ckWz5Hj8u+T4pdS6cAZKB7d
-	fk2f3n4AnO6CnGIZJ8CXvGjq2NyfF1s2WPwTjLm9C2dtLSvh9pE6c3obfPAI5bCJmK3pX4piXSt
-	OWPRdGupwfi+P44SIBEim+6uZ44AnWFipdd5X3J6GewJfsybqmHc1n8R7CnO5KUZfVWrtQ0ceEW
-	1TYI5xp32yMNbW9l944CAdD2D7sc8ulPnfDrowpwdUcvTh7/0wsnqnN4B033o5EUoBenRz3Mr5h
-	uDnU+dYlPtabD2G/RimrOI3HIx8UDAzrCXwMRlodVGeG/0R5cEZmBY39dAenr4F3+lt3e5zkN4s
-	UJb9BLPpFm/cfns8w9AaK43HerGBfemger6h2H4HBtpUuanm+Il62Vz5cIYd6aJw5OLEc//ag2d
-	pSUpgaRWjA==
-X-Received: by 2002:a5d:5f83:0:b0:4eb:b329:ea72 with SMTP id ffacd0b85a97d-4f00ddf4d7fmr7972438f8f.21.1798002720194;
-        Tue, 22 Dec 2026 21:12:00 -0800 (PST)
-Received: from DESKTOP-CFF38A7 (ppp-94-67-74-170.home.otenet.gr. [94.67.74.170])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm10587120f8f.33.2026.12.22.21.11.58
+        d=1e100.net; s=20260707; t=1798004855; x=1798609655;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EjkOVQdAFY4WnVx5x/gcFupr9leBTuQCPmMK3EdVtN8=;
+        b=ZFGy/1sP6cceHFguSLKI5GNCqyMEEoevUxvKmriKpR1c7GbM8Ma/zE2jl/tvF8nLQu
+         17oZ8dwBZRlHwvKzXMG526VZoFZsFwDcCH26g3vDFduwts5OrqV7o+FD4g6N0zAKdlJM
+         Q7tzsX7UWbEjWUgKU6adbRV4yCGDFc7CGPWEYnZD4Nq8GeLIejSV9zy4LQp8r/hs2p0d
+         30S7UixCPib0vNlF237VkvslNfZ95ivbEQhlOqvRp+DRN3EfglQn3Qm/KDnP4DA2KKNQ
+         0tz7yMzVp8eynzm0dvHMFvLRBgbpsY2hBPvqAURrSMwT9qA42/MeruRCjao4LvGZrbny
+         0+3Q==
+X-Forwarded-Encrypted: i=1; AL+hErHIqPsZ6dm2eIh8Bkx/EfCHDozwtM5OfA2EQdxuppq0AlOGL5RfEY3XsACPPottlNXFp2Ijmfx0JkK68w==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFOTSgxx6swhAX4XGRhVrNLAL/ztSnDAYv7pJ1hjzeMroZQi87q
+	b8e4nymyV6pKkGi2a+bgQAywYqHIaAOtZctdshH64JvwJaUERBQEdv8M
+X-Gm-Gg: AZFdTZcWk6l8xUdphUVGTpsgxAHGlmVIdIo1yOaDJRTTzdXcgUhoyUhoOEl+uoCJVDW
+	/ljVsjBWro/rfusoizwnRka5DaaqoStaBoWTJzj6jlmWmzRQ/AYtQeWDa2vHx1PxxBeyJFxpqlQ
+	sNMcYEgKMe51BYjBB/PfT6FZn1cNDZkBrA/NMlKBevpDscY0agRnnTcdPkMxCZ87BZ5eQdQp0H3
+	7cr4hqDnfxcW4mEnvPa02r3ru65jDwvq8nlPGeywBjmn+552Om+wuz24la39q4AZDBpF2KlyGJZ
+	ZnCqLgwyKurM9efl8DBjdYZLNJCMbbCXuKu+CclINA32M0mPrf5GBkRAwE+VWfJadthmcCdbbnG
+	aJLL/0h10FXaI6OgSF8ilDUMyxFHIZJ9YhufMuOpyrmueRlmQgJQ3+XPFCYU9eP1MIzKuegZgwG
+	T1i1zuF9P5BE/QFf90yGNnqQVSJJiPOw0JHvs0C3ve16KGSvQlxyMSBqP07qeSnQgJRHzTzDQ/H
+	DMJMflecskhnAaLbjZi5lmx3+EvgP22F6KTNU84wlNmBCjodqkJOOX25q4GbLwaRvJcKkOB9E9k
+	CmZFyQQnEXcnLM+Ar2Hc6o2qlbeMVsQgzTJNfVAdU56lLrUOjLY=
+X-Received: by 2002:a05:701b:4582:20b0:1b5:aa3f:5eda with SMTP id a92af1059eb24-1c9bbc5bb1emr4017465c88.13.1798004855407;
+        Tue, 22 Dec 2026 21:47:35 -0800 (PST)
+Received: from [127.0.1.1] ([38.71.27.225])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm38065383c88.14.2026.12.22.21.47.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 21:11:59 -0800 (PST)
-From: nullKratos <jorgeekratos@gmail.com>
-To: bpf@vger.kernel.org
-Cc: linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	shuah@kernel.org
-Subject: [RFC PATCH bpf-next v2 3/6] bpf: Finish instruction fixups before queuing edits
-Date: Wed, 23 Dec 2026 07:10:28 +0200
-Message-ID: <62ae0aa42ae478d4bfa0eda5c60ba012092c746e.1798001241.git.jorgeekratos@gmail.com>
-In-Reply-To: <cover.1798001241.git.jorgeekratos@gmail.com>
-References: <cover.1798001241.git.jorgeekratos@gmail.com>
+        Tue, 22 Dec 2026 21:47:35 -0800 (PST)
+From: Li Ruijian <li.richking@gmail.com>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	=?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
+	Pu Lehui <pulehui@huawei.com>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Huacai Chen <chenhuacai@kernel.org>
+Cc: Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Hengqi Chen <hengqi.chen@gmail.com>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Shuah Khan <shuah@kernel.org>,
+	bpf@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	loongarch@lists.linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v2 0/3] bpf: Fix bpf_strrchr() char handling and RV64/LoongArch64 narrow unsigned kfunc args
+Date: Wed, 23 Dec 2026 13:47:12 +0800
+Message-ID: <20261223054712.3047320-1-li.richking@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_211202_767122_16397BA5 
-X-CRM114-Status: GOOD (  21.38  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261222_214737_010709_28B7DC9B 
+X-CRM114-Status: UNSURE (   8.08  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,1335 +124,63 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Return a const pointer from the patch list for jump bookkeeping. Resolve
-each helper call on a local instruction before queuing its prefix and
-call. Preserve liveness and stack metadata when only the memory access
-mode changes. A speculation barrier requires replacing the queued tail.
+v1 of "bpf: Take a char in bpf_strrchr()" changed bpf_strrchr()'s second
+parameter from int to char to match bpf_strchr(), bpf_strnchr() and
+bpf_strchrnul(), and added a selftest with a byte >= 0x80 ('\xe9').
 
-Coalesce forward edits, including map and BTF references, CO-RE
-relocations, helper calls and dead code. Flush before reading a repeated
-or out-of-order relocation. Propagate copy failures to the loader.
+As Sashiko pointed out on v1, changing c to char fixes x86_64 and arm64,
+but the new high-bit selftest (as well as existing bpf_strchr(),
+bpf_strnchr() and bpf_strchrnul() calls with bytes >= 0x80) still fails
+on RV64 and LoongArch64:
 
-Signed-off-by: nullKratos <jorgeekratos@gmail.com>
----
- include/linux/bpf_verifier.h |  18 +-
- kernel/bpf/check_btf.c       |  23 +-
- kernel/bpf/const_fold.c      |  12 +-
- kernel/bpf/core.c            |   6 +-
- kernel/bpf/fixups.c          | 414 ++++++++++++++++++-----------------
- kernel/bpf/verifier.c        |  76 ++++---
- 6 files changed, 300 insertions(+), 249 deletions(-)
+- The kernel builds with -funsigned-char, so BTF encodes char as an
+  unsigned 1-byte scalar (BTF_FMODEL_SIGNED_ARG unset).
+- Both the RISC-V LP64 and LoongArch LP64D ABIs require callers to
+  zero-extend unsigned 8-bit and 16-bit arguments to 64 bits, so C
+  callees compare the register without masking upper bits.
+- Both BPF JITs skipped unsigned 1-byte and 2-byte kfunc arguments,
+  leaving sign-extended upper bits in the argument register when a BPF
+  program passes a signed char >= 0x80.
 
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 1f0016f84670e3bac664404cd1349c0d6ea63bb9..58dbd22ff70ad72f52ef0582474a96adde05c609 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -1896,9 +1896,9 @@ static inline bool bpf_patch_image_deleted(const struct bpf_patch_image *img, u3
- 	return off < img->cnt && img->new_off[off] == img->new_off[off + 1];
- }
- 
--struct bpf_insn *__bpf_patch_list_add(struct bpf_patch_list *pl,
--				      const struct bpf_prog *prog, u32 off,
--				      const struct bpf_insn *patch, u32 len);
-+const struct bpf_insn *__bpf_patch_list_add(struct bpf_patch_list *pl,
-+					    const struct bpf_prog *prog, u32 off,
-+					    const struct bpf_insn *patch, u32 len);
- int __bpf_patch_list_del(struct bpf_patch_list *pl, const struct bpf_prog *prog,
- 			 u32 off);
- int __bpf_patch_list_insert(struct bpf_patch_list *pl, const struct bpf_prog *prog,
-@@ -3265,10 +3265,10 @@ int bpf_check_attach_btf_id_multi(struct bpf_verifier_log *log, struct btf *btf,
- void bpf_clear_insn_aux_data(struct bpf_verifier_env *env, int start, int len);
- int bpf_remove_fastcall_spills_fills(struct bpf_verifier_env *env);
- int bpf_optimize_bpf_loop(struct bpf_verifier_env *env);
--void bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env);
-+int bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env);
- int bpf_opt_remove_dead_code(struct bpf_verifier_env *env);
- int bpf_opt_remove_nops(struct bpf_verifier_env *env);
--void bpf_lower_cast_mov(struct bpf_verifier_env *env);
-+int bpf_lower_cast_mov(struct bpf_verifier_env *env);
- int bpf_insert_arena_stack(struct bpf_verifier_env *env);
- int bpf_opt_subreg_zext_lo32_rnd_hi32(struct bpf_verifier_env *env, const union bpf_attr *attr);
- int bpf_convert_ctx_accesses(struct bpf_verifier_env *env);
-@@ -3278,13 +3278,13 @@ int bpf_fixup_call_args(struct bpf_verifier_env *env);
- int bpf_do_misc_fixups(struct bpf_verifier_env *env);
- int bpf_insn_def32(struct bpf_prog *prog, struct bpf_insn *insn);
- #ifdef CONFIG_BPF_SYSCALL
--struct bpf_insn *bpf_patch_list_add(struct bpf_verifier_env *env, u32 off,
--				    const struct bpf_insn *patch, u32 len);
-+const struct bpf_insn *bpf_patch_list_add(struct bpf_verifier_env *env, u32 off,
-+					  const struct bpf_insn *patch, u32 len);
- int bpf_patch_list_commit(struct bpf_verifier_env *env);
- void bpf_patch_list_free(struct bpf_verifier_env *env);
- #else
--static inline struct bpf_insn *bpf_patch_list_add(struct bpf_verifier_env *env, u32 off,
--						  const struct bpf_insn *patch, u32 len)
-+static inline const struct bpf_insn *bpf_patch_list_add(struct bpf_verifier_env *env, u32 off,
-+							const struct bpf_insn *patch, u32 len)
- {
- 	return ERR_PTR(-EOPNOTSUPP);
- }
-diff --git a/kernel/bpf/check_btf.c b/kernel/bpf/check_btf.c
-index 79e079e907c9dae71bf705c60ca0376ddf360a79..3ccedc5752c2020c7e60793bdc3c342759385ebc 100644
---- a/kernel/bpf/check_btf.c
-+++ b/kernel/bpf/check_btf.c
-@@ -346,6 +346,7 @@ int bpf_check_core_relo(struct bpf_verifier_env *env,
- 			bpfptr_t uattr)
- {
- 	u32 i, nr_core_relo, ncopy, expected_size, rec_size;
-+	struct bpf_insn_batch batch __free(bpf_insn_batch) = {};
- 	struct bpf_core_relo core_relo = {};
- 	struct bpf_prog *prog = env->prog;
- 	const struct btf *btf = prog->aux->btf;
-@@ -376,6 +377,9 @@ int bpf_check_core_relo(struct bpf_verifier_env *env,
- 	 * relocation record one at a time.
- 	 */
- 	for (i = 0; i < nr_core_relo; i++) {
-+		struct bpf_insn patch[2];
-+		u32 off, cnt;
-+
- 		/* future proofing when sizeof(bpf_core_relo) changes */
- 		err = bpf_check_uarg_tail_zero(u_core_relo, expected_size, rec_size);
- 		if (err) {
-@@ -401,13 +405,26 @@ int bpf_check_core_relo(struct bpf_verifier_env *env,
- 			break;
- 		}
- 
--		err = bpf_must_abort() ? -EINTR :
--		      bpf_core_apply(&ctx, &core_relo, i, &prog->insnsi[core_relo.insn_off / 8]);
-+		/* A relocation can update both halves of a 64-bit load. */
-+		off = core_relo.insn_off / sizeof(*patch);
-+		/* Relocations can repeat or arrive out of order. Read the latest pair. */
-+		if (off < batch.start + batch.cnt) {
-+			err = bpf_prog_flush_insns(prog, &batch);
-+			if (err)
-+				return err;
-+		}
-+		cnt = prog->insnsi[off].code == (BPF_LD | BPF_IMM | BPF_DW) ? 2 : 1;
-+		if (cnt > prog->len - off)
-+			return -EINVAL;
-+		memcpy(patch, prog->insnsi + off, cnt * sizeof(*patch));
-+		err = bpf_must_abort() ? -EINTR : bpf_core_apply(&ctx, &core_relo, i, patch);
-+		if (!err)
-+			err = bpf_prog_queue_insns(prog, &batch, off, patch, cnt);
- 		if (err)
- 			break;
- 		bpfptr_add(&u_core_relo, rec_size);
- 	}
--	return err;
-+	return err ?: bpf_prog_flush_insns(prog, &batch);
- }
- 
- int bpf_prepare_btf_info(struct bpf_verifier_env *env,
-diff --git a/kernel/bpf/const_fold.c b/kernel/bpf/const_fold.c
-index 2a5f15d22474bd5027f2aa5ecb347d3abf0b49bf..9000e4b7da777ae5f39eafd9e908b540b4af410b 100644
---- a/kernel/bpf/const_fold.c
-+++ b/kernel/bpf/const_fold.c
-@@ -365,17 +365,19 @@ static int eval_const_branch(u8 opcode, u64 dst_val, u64 src_val)
-  */
- int bpf_prune_dead_branches(struct bpf_verifier_env *env)
- {
-+	struct bpf_insn_batch batch __free(bpf_insn_batch) = {};
- 	struct bpf_insn_aux_data *insn_aux = env->insn_aux_data;
- 	struct bpf_insn *insns = env->prog->insnsi;
- 	int insn_cnt = env->prog->len;
- 	bool changed = false;
--	int i;
-+	int i, err;
- 
- 	for (i = 0; i < insn_cnt; i++) {
- 		struct bpf_insn_aux_data *aux = &insn_aux[i];
- 		struct bpf_insn *insn = &insns[i];
- 		u8 class = BPF_CLASS(insn->code);
- 		u64 dst_val, src_val;
-+		struct bpf_insn jump;
- 		int taken;
- 
- 		if (!bpf_insn_is_cond_jump(insn->code))
-@@ -412,12 +414,18 @@ int bpf_prune_dead_branches(struct bpf_verifier_env *env)
- 			bpf_log(&env->log, "Unknown conditional jump %x\n", insn->code);
- 			return -EFAULT;
- 		}
--		*insn = BPF_JMP_A(taken ? insn->off : 0);
-+		jump = BPF_JMP_A(taken ? insn->off : 0);
-+		err = bpf_prog_queue_insns(env->prog, &batch, i, &jump, 1);
-+		if (err)
-+			return err;
- 		changed = true;
- 	}
- 
- 	if (!changed)
- 		return 0;
-+	err = bpf_prog_flush_insns(env->prog, &batch);
-+	if (err)
-+		return err;
- 	/* recompute postorder, since CFG has changed */
- 	kvfree(env->cfg.insn_postorder);
- 	env->cfg.insn_postorder = NULL;
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 1f3a9f503f3275e2424779ced6eca07ebc7d601a..0150156061d3dbb420ce21d92ad3d771cd729257 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -698,9 +698,9 @@ static int patch_insn_target(const struct bpf_patch_image *img, const struct bpf
-  *
-  * The caller sees to the order, to off < prog->len and to len > 0.
-  */
--struct bpf_insn *__bpf_patch_list_add(struct bpf_patch_list *pl,
--				      const struct bpf_prog *prog, u32 off,
--				      const struct bpf_insn *patch, u32 len)
-+const struct bpf_insn *__bpf_patch_list_add(struct bpf_patch_list *pl,
-+					    const struct bpf_prog *prog, u32 off,
-+					    const struct bpf_insn *patch, u32 len)
- {
- 	struct bpf_insn_patch *p = pl->cnt ? &pl->patches[pl->cnt - 1] : NULL;
- 	int err;
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index 58c8cd02eb5049af39fe121a575519de6618cb56..9d914929dd12f12e42162c60b6878fa6316a0a3d 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -170,8 +170,8 @@ static int get_callee_stack_depth(struct bpf_verifier_env *env,
-  * one moves nothing and is done right away in the program, unless 'off' has a
-  * queued patch: the commit takes the insn from there.
-  */
--struct bpf_insn *bpf_patch_list_add(struct bpf_verifier_env *env, u32 off,
--				    const struct bpf_insn *patch, u32 len)
-+const struct bpf_insn *bpf_patch_list_add(struct bpf_verifier_env *env, u32 off,
-+					  const struct bpf_insn *patch, u32 len)
- {
- 	struct bpf_patch_list *pl = &env->patch_list;
- 	struct bpf_insn_patch *p = pl->cnt ? &pl->patches[pl->cnt - 1] : NULL;
-@@ -186,8 +186,11 @@ struct bpf_insn *bpf_patch_list_add(struct bpf_verifier_env *env, u32 off,
- 
- 	if (len == 1 && (!p || off != p->off)) {
- 		struct bpf_insn *insn = &env->prog->insnsi[off];
-+		int err;
- 
--		*insn = *patch;
-+		err = bpf_prog_replace_insn(env->prog, off, *patch);
-+		if (err)
-+			return ERR_PTR(err);
- 		env->insn_aux_data[off].zext_dst = bpf_insn_def32(env->prog, insn) >= 0;
- 		/*
- 		 * A non-memory accessing insn could have been replaced by a
-@@ -849,7 +852,7 @@ static int insert_unwind_gotos(struct bpf_verifier_env *env, const int *added)
- 	const struct bpf_pad_plan *plan, *cancel_plan;
- 	const struct bpf_subprog_info *sub;
- 	const struct bpf_insn_patch *p;
--	struct bpf_insn *insn;
-+	const struct bpf_insn *insn;
- 	int i, s, pads, err;
- 
- 	for (s = 0; s < env->subprog_cnt; s++) {
-@@ -918,7 +921,7 @@ static int retarget_may_gotos(struct bpf_verifier_env *env, const int *added)
- 	struct bpf_patch_list *pl = &env->patch_list;
- 	const struct bpf_subprog_info *sub;
- 	const struct bpf_pad_plan *plan;
--	struct bpf_insn *insn;
-+	const struct bpf_insn *insn;
- 	int i, s;
- 
- 	for (s = 0; s < env->subprog_cnt; s++) {
-@@ -1018,7 +1021,8 @@ int bpf_insert_sites(struct bpf_verifier_env *env)
- {
- 	struct bpf_insn patch[2] = { BPF_RAW_INSN(BPF_JMP | BPF_JCOND, 0, 0, 0, 0) };
- 	struct bpf_insn_aux_data *aux = env->insn_aux_data;
--	struct bpf_insn *pads = NULL, *new, *insn;
-+	struct bpf_insn *pads = NULL, *new;
-+	const struct bpf_insn *insn;
- 	const struct bpf_pad_plan *plan;
- 	struct bpf_subprog_info *sub;
- 	int i, s, cnt, err = 0;
-@@ -1085,16 +1089,26 @@ int bpf_insert_sites(struct bpf_verifier_env *env)
- 				if (plan->kind == BPF_SITE_FAULT && aux[i].fault_unwinds)
- 					sub->fault_pad = cnt;
- 				/* no call is made, see check_kfunc_call() */
--				if (plan->kind == BPF_SITE_THROW)
--					env->prog->insnsi[i] = BPF_RAW_INSN(BPF_JMP32 | BPF_JA, 0, 0, 0,
--									    cnt - i - 1);
-+				if (plan->kind == BPF_SITE_THROW) {
-+					err = bpf_prog_replace_insn(env->prog, i,
-+								    BPF_JMP32_A(cnt - i - 1));
-+					if (err)
-+						goto out;
-+				}
- 			}
- 		}
- 		/* a pad calls no subprog but the exception callback, see emit_pad() */
--		for (insn = &env->prog->insnsi[i]; added[s] && i < sub[1].start; i++, insn++)
--			if (bpf_pseudo_call(insn))
--				insn->imm = env->subprog_info[env->exception_callback_subprog].start -
--					    i - 1;
-+		for (insn = &env->prog->insnsi[i]; added[s] && i < sub[1].start; i++, insn++) {
-+			struct bpf_insn call;
-+
-+			if (!bpf_pseudo_call(insn))
-+				continue;
-+			call = *insn;
-+			call.imm = env->subprog_info[env->exception_callback_subprog].start - i - 1;
-+			err = bpf_prog_replace_insn(env->prog, i, call);
-+			if (err)
-+				goto out;
-+		}
- 	}
- 	err = insert_slot_stores(env, new, added);
- 	err = err ?: insert_unwind_gotos(env, added);
-@@ -1168,7 +1182,8 @@ static int emit_stack_check(struct bpf_insn *buf, int off)
- int bpf_insert_recursion_checks(struct bpf_verifier_env *env)
- {
- 	struct bpf_subprog_info *si = env->subprog_info;
--	struct bpf_insn buf[24], nop = BPF_JMP_A(0), *insn;
-+	struct bpf_insn buf[24], nop = BPF_JMP_A(0);
-+	const struct bpf_insn *insn;
- 	int s, n, jmp, bail, err;
- 	bool found = false;
- 
-@@ -1257,7 +1272,7 @@ bool bpf_insn_is_cond_jump(u8 code)
- 	return op != BPF_JA && op != BPF_EXIT && op != BPF_CALL;
- }
- 
--void bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env)
-+int bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env)
- {
- 	struct bpf_insn_aux_data *aux_data = env->insn_aux_data;
- 	struct bpf_insn ja = BPF_JMP_IMM(BPF_JA, 0, 0, 0);
-@@ -1265,7 +1280,7 @@ void bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env)
- 	struct bpf_insn *insn = env->prog->insnsi;
- 	const int insn_cnt = env->prog->len;
- 	bool unwinds, calls;
--	int i;
-+	int i, err;
- 
- 	for (i = 0; i < insn_cnt; i++, insn++) {
- 		unwinds = bpf_is_pad_goto(insn) && aux_data[i + 1 + bpf_jmp_offset(insn)].seen;
-@@ -1277,7 +1292,9 @@ void bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env)
- 		 * Don't let the removal of dead code put something else there.
- 		 */
- 		if ((unwinds || (calls && !env->bypass_spec_v1)) && !aux_data[i + 1].seen) {
--			memcpy(insn + 1, &trap, sizeof(trap));
-+			err = bpf_prog_replace_insn(env->prog, i + 1, trap);
-+			if (err)
-+				return err;
- 			aux_data[i + 1].zext_dst = false;
- 			aux_data[i + 1].seen = env->check_cnt;
- 		}
-@@ -1298,8 +1315,11 @@ void bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env)
- 		/* If both edges are dead, no run gets here. The driver keeps the old target. */
- 		if (!aux_data[i + 1 + ja.off].seen)
- 			ja.off = -1;
--		memcpy(insn, &ja, sizeof(ja));
-+		err = bpf_prog_replace_insn(env->prog, i, ja);
-+		if (err)
-+			return err;
- 	}
-+	return 0;
- }
- 
- /*
-@@ -1309,13 +1329,13 @@ void bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env)
-  * from the addresses of other functions. Make it a trap like
-  * sanitize_dead_code() does.
-  */
--static void keep_funcs_with_addr_taken(struct bpf_verifier_env *env)
-+static int keep_funcs_with_addr_taken(struct bpf_verifier_env *env)
- {
- 	struct bpf_insn_aux_data *aux_data = env->insn_aux_data;
- 	struct bpf_insn trap = BPF_JMP_IMM(BPF_JA, 0, 0, -1);
- 	struct bpf_insn *insn = env->prog->insnsi;
- 	int insn_cnt = env->prog->len;
--	int i, t;
-+	int i, t, err;
- 
- 	for (i = 0; i < insn_cnt; i++) {
- 		if (!aux_data[i].seen || !bpf_pseudo_func(insn + i))
-@@ -1323,10 +1343,13 @@ static void keep_funcs_with_addr_taken(struct bpf_verifier_env *env)
- 		t = i + insn[i].imm + 1;
- 		if (aux_data[t].seen)
- 			continue;
--		memcpy(insn + t, &trap, sizeof(trap));
-+		err = bpf_prog_replace_insn(env->prog, t, trap);
-+		if (err)
-+			return err;
- 		aux_data[t].zext_dst = false;
- 		aux_data[t].seen = env->check_cnt;
- 	}
-+	return 0;
- }
- 
- int bpf_opt_remove_dead_code(struct bpf_verifier_env *env)
-@@ -1335,7 +1358,9 @@ int bpf_opt_remove_dead_code(struct bpf_verifier_env *env)
- 	int insn_cnt = env->prog->len;
- 	int i, err;
- 
--	keep_funcs_with_addr_taken(env);
-+	err = keep_funcs_with_addr_taken(env);
-+	if (err)
-+		return err;
- 
- 	for (i = 0; i < insn_cnt; i++) {
- 		if (aux_data[i].seen)
-@@ -1401,23 +1426,30 @@ void bpf_mark_may_goto_nops(struct bpf_verifier_env *env)
- }
- 
- /* addr_space_cast of a pointer that is not in arena is a move, see is_cast_mov() */
--void bpf_lower_cast_mov(struct bpf_verifier_env *env)
-+int bpf_lower_cast_mov(struct bpf_verifier_env *env)
- {
-+	struct bpf_insn_batch batch __free(bpf_insn_batch) = {};
- 	struct bpf_insn_aux_data *aux = env->insn_aux_data;
- 	struct bpf_insn *insn = env->prog->insnsi;
--	int i;
-+	int i, err;
- 
- 	for (i = 0; i < env->prog->len; i++, insn++) {
-+		struct bpf_insn mov;
-+
- 		if (!aux[i].cast_mov)
- 			continue;
- 		/* an address in arena has 32 bits, this pointer has 64 */
- 		aux[i].zext_dst = false;
- 		if (insn->dst_reg == insn->src_reg)
- 			/* bpf_opt_remove_nops() removes it */
--			*insn = NOP;
-+			mov = NOP;
- 		else
--			*insn = BPF_MOV64_REG(insn->dst_reg, insn->src_reg);
-+			mov = BPF_MOV64_REG(insn->dst_reg, insn->src_reg);
-+		err = bpf_prog_queue_insns(env->prog, &batch, i, &mov, 1);
-+		if (err)
-+			return err;
- 	}
-+	return bpf_prog_flush_insns(env->prog, &batch);
- }
- 
- /*
-@@ -1550,13 +1582,23 @@ int bpf_insert_arena_stack(struct bpf_verifier_env *env)
- 		patch = insn_buf;
- 
- 		if (is_arena_sp_adj(insn)) {
--			insn->code = BPF_ALU | BPF_ADD | BPF_K;
-+			struct bpf_insn add = *insn;
-+
-+			add.code = BPF_ALU | BPF_ADD | BPF_K;
-+			err = bpf_prog_replace_insn(env->prog, i, add);
-+			if (err)
-+				return err;
- 			env->insn_aux_data[i].zext_dst = true;
- 		} else if (is_arena_sp_mov(insn)) {
- 			/* rX = addr_space_cast(r12, 1, 0) */
- 			if (!(arena->map_flags & BPF_F_NO_USER_CONV)) {
--				insn->off = BPF_ADDR_SPACE_CAST;
--				insn->imm = 1 << 16;
-+				struct bpf_insn cast = *insn;
-+
-+				cast.off = BPF_ADDR_SPACE_CAST;
-+				cast.imm = 1 << 16;
-+				err = bpf_prog_replace_insn(env->prog, i, cast);
-+				if (err)
-+					return err;
- 			}
- 		} else if (insn->code == (BPF_JMP | BPF_EXIT)) {
- 			if (subprogs[cur].arena_stack_depth)
-@@ -1587,9 +1629,11 @@ int bpf_insert_arena_stack(struct bpf_verifier_env *env)
- 		}
- 
- 		if (patch != insn_buf) {
--			insn = bpf_patch_list_add(env, i, insn_buf, patch - insn_buf);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
-+			u32 len = patch - insn_buf;
-+
-+			err = PTR_ERR_OR_ZERO(bpf_patch_list_add(env, i, insn_buf, len));
-+			if (err)
-+				return err;
- 		}
- 		/* Not before the insn is rewritten: the list takes a copy of it. */
- 		if (subprogs[cur].start == i && subprogs[cur].arena_stack_entry) {
-@@ -1731,9 +1775,9 @@ int bpf_opt_subreg_zext_lo32_rnd_hi32(struct bpf_verifier_env *env,
- 				return err;
- 			continue;
- 		}
--		patch = bpf_patch_list_add(env, i, patch, patch_len);
--		if (IS_ERR(patch))
--			return PTR_ERR(patch);
-+		err = PTR_ERR_OR_ZERO(bpf_patch_list_add(env, i, patch, patch_len));
-+		if (err)
-+			return err;
- 	}
- 
- 	return bpf_patch_list_commit(env);
-@@ -1811,7 +1855,11 @@ static int insert_prologue(struct bpf_verifier_env *env, int s)
- 	struct bpf_insn *insn_buf = env->insn_buf;
- 	int i, cnt, ret, epilogue_cnt;
- 
--	prog->insnsi[0] = env->prog->insnsi[sub->start];
-+	if (prog != env->prog) {
-+		ret = bpf_prog_replace_insn(prog, 0, env->prog->insnsi[sub->start]);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	if (ops->gen_epilogue) {
- 		epilogue_cnt = ops->gen_epilogue(epilogue_buf, prog, -(sub->stack_depth + 8));
-@@ -1876,13 +1924,13 @@ static int insert_prologue(struct bpf_verifier_env *env, int s)
- 
- int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- {
-+	struct bpf_insn_batch batch __free(bpf_insn_batch) = {};
- 	struct bpf_subprog_info *subprogs = env->subprog_info;
- 	const struct bpf_verifier_ops *ops = env->ops;
- 	int i, s, cnt, size, ctx_field_size, ret, epilogue_cnt = 0;
- 	struct bpf_insn *epilogue_buf = env->epilogue_buf;
- 	struct bpf_insn *insn_buf = env->insn_buf;
- 	bool nospec, nospec_next = false;
--	struct bpf_insn *insn;
- 	u32 target_size, size_default, off;
- 	enum bpf_access_type type;
- 	struct bpf_prog *main = NULL;
-@@ -1908,6 +1956,7 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- 
- 	for (i = 0, s = 0; i < env->prog->len; i++) {
- 		bpf_convert_ctx_access_t convert_ctx_access;
-+		struct bpf_insn edited, *insn = &edited;
- 		enum bpf_reg_type ptr_type;
- 		u8 mode;
- 
-@@ -1929,7 +1978,7 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- 			s++;
- 		}
- 
--		insn = &env->prog->insnsi[i];
-+		edited = env->prog->insnsi[i];
- 
- 		/* A call or an atomic gets its nospec in front of the next insn */
- 		nospec = env->insn_aux_data[i].nospec;
-@@ -1943,15 +1992,9 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- 			*patch++ = BPF_ST_NOSPEC();
- 			*patch++ = *insn;
- 			cnt = patch - insn_buf;
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			/* This can not be easily merged with the
--			 * nospec_result-case, because an insn may require a
--			 * nospec before and after itself. Therefore also do not
--			 * 'continue' here but potentially apply further
--			 * patching to insn. *insn should equal patch[1] now.
--			 */
-+			ret = PTR_ERR_OR_ZERO(bpf_patch_list_add(env, i, insn_buf, cnt));
-+			if (ret)
-+				return ret;
- 		}
- 
- 		if (insn->code == (BPF_LDX | BPF_MEM | BPF_B) ||
-@@ -1978,7 +2021,7 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- 			   env->insn_aux_data[i].ptr_type == PTR_TO_ARENA) {
- 			insn->code = BPF_STX | BPF_PROBE_ATOMIC | BPF_SIZE(insn->code);
- 			env->prog->aux->num_exentries++;
--			continue;
-+			goto store_access;
- 		} else if (bpf_is_pad_goto(insn)) {
- 			/* jit_subprogs() counts them too, but only for a prog with subprogs */
- 			env->prog->aux->num_exentries++;
-@@ -1988,9 +2031,9 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- 			   env->insn_aux_data[i].arena_member) {
- 			/* an acquire load of an __arena member is rewritten like a plain load */
- 			cnt = arena_member_fixup(env, i, insn, insn_buf);
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
-+			ret = PTR_ERR_OR_ZERO(bpf_patch_list_add(env, i, insn_buf, cnt));
-+			if (ret)
-+				return ret;
- 			continue;
- 		} else if (insn->code == (BPF_JMP | BPF_EXIT) &&
- 			   epilogue_cnt) {
-@@ -2019,9 +2062,10 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- 			cnt = fix_main_arg(main, MAX_BPF_FUNC_REG_ARGS + insn->off / BPF_REG_SIZE - 1,
- 					   insn->dst_reg, &insn_buf[1]);
- 			if (cnt) {
--				insn = bpf_patch_list_add(env, i, insn_buf, cnt + 1);
--				if (IS_ERR(insn))
--					return PTR_ERR(insn);
-+				cnt++;
-+				ret = PTR_ERR_OR_ZERO(bpf_patch_list_add(env, i, insn_buf, cnt));
-+				if (ret)
-+					return ret;
- 			}
- 			continue;
- 		}
-@@ -2036,9 +2080,9 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- 			*patch++ = *insn;
- 			*patch++ = BPF_ST_NOSPEC();
- 			cnt = patch - insn_buf;
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
-+			ret = PTR_ERR_OR_ZERO(bpf_patch_list_add(env, i, insn_buf, cnt));
-+			if (ret)
-+				return ret;
- 			nospec_next = false;
- 			continue;
- 		}
-@@ -2071,7 +2115,7 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- 				insn->code = BPF_CLASS(insn->code) | BPF_PROBE_MEM32 | BPF_SIZE(insn->code);
- 			}
- 			env->prog->aux->num_exentries++;
--			continue;
-+			goto store_access;
- 		default:
- 			/*
- 			 * A pointer which may fault on a dereference must not
-@@ -2098,10 +2142,10 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- 
- 			cnt = arena_member_fixup(env, i, insn, insn_buf);
- 			if (!cnt)
--				continue;
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
-+				goto store_access;
-+			ret = PTR_ERR_OR_ZERO(bpf_patch_list_add(env, i, insn_buf, cnt));
-+			if (ret)
-+				return ret;
- 			continue;
- 		}
- 
-@@ -2173,12 +2217,23 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
- 						       size * 8, 0);
- 
- patch_insn_buf:
--		insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--		if (IS_ERR(insn))
--			return PTR_ERR(insn);
-+		ret = PTR_ERR_OR_ZERO(bpf_patch_list_add(env, i, insn_buf, cnt));
-+		if (ret)
-+			return ret;
-+		continue;
-+store_access:
-+		if (!memcmp(&edited, &env->prog->insnsi[i], sizeof(edited)))
-+			continue;
-+		/* An in-place mode change preserves the liveness and stack analysis. */
-+		if (nospec)
-+			ret = PTR_ERR_OR_ZERO(bpf_patch_list_add(env, i, &edited, 1));
-+		else
-+			ret = bpf_prog_queue_insns(env->prog, &batch, i, &edited, 1);
-+		if (ret)
-+			return ret;
- 	}
--
--	return bpf_patch_list_commit(env);
-+	ret = bpf_prog_flush_insns(env->prog, &batch);
-+	return ret ?: bpf_patch_list_commit(env);
- }
- 
- static u32 *bpf_dup_subprog_starts(struct bpf_verifier_env *env)
-@@ -2683,8 +2738,9 @@ int bpf_check_unwind_gotos(struct bpf_verifier_env *env)
- int bpf_fixup_call_args(struct bpf_verifier_env *env)
- {
- #ifndef CONFIG_BPF_JIT_ALWAYS_ON
-+	struct bpf_insn_batch batch __free(bpf_insn_batch) = {};
- 	struct bpf_prog *prog = env->prog;
--	struct bpf_insn *insn = prog->insnsi;
-+	const struct bpf_insn *insn = prog->insnsi;
- 	int i, depth;
- #endif
- 	int err = 0;
-@@ -2716,6 +2772,8 @@ int bpf_fixup_call_args(struct bpf_verifier_env *env)
- 		return -EINVAL;
- 	}
- 	for (i = 0; i < prog->len; i++, insn++) {
-+		struct bpf_insn call;
-+
- 		if (bpf_pseudo_func(insn)) {
- 			/* When JIT fails the progs with callback calls
- 			 * have to be rejected, since interpreter doesn't support them yet.
-@@ -2729,14 +2787,18 @@ int bpf_fixup_call_args(struct bpf_verifier_env *env)
- 		depth = get_callee_stack_depth(env, insn, i);
- 		if (depth < 0)
- 			return depth;
--		err = bpf_patch_call_args(insn, depth);
-+		call = *insn;
-+		err = bpf_patch_call_args(&call, depth);
- 		if (err) {
- 			verbose(env, "stack depth %d exceeds interpreter stack depth limit\n",
- 				depth);
- 			return err;
- 		}
-+		err = bpf_prog_queue_insns(prog, &batch, i, &call, 1);
-+		if (err)
-+			return err;
- 	}
--	err = 0;
-+	err = bpf_prog_flush_insns(prog, &batch);
- #endif
- 	return err;
- }
-@@ -3189,7 +3251,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 	struct bpf_prog *prog = env->prog;
- 	enum bpf_attach_type eatype = prog->expected_attach_type;
- 	enum bpf_prog_type prog_type = resolve_prog_type(prog);
--	struct bpf_insn *insn = prog->insnsi;
-+	struct bpf_insn_batch batch __free(bpf_insn_batch) = {};
- 	const struct bpf_func_proto *fn;
- 	const int insn_cnt = prog->len;
- 	const struct bpf_map_ops *ops;
-@@ -3205,6 +3267,11 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 	bool may_goto_insn = timed_may_goto && bpf_jit_supports_may_goto_insn();
- 
- 	for (i = 0; i < insn_cnt;) {
-+		struct bpf_insn edited = prog->insnsi[i];
-+		struct bpf_insn *insn = &edited;
-+		const struct bpf_insn *last = NULL;
-+		u32 prefix = 0;
-+
- 		env->insn_aux_data[i].calls_sync_cb = bpf_is_sync_callback_calling_insn(insn);
- 		env->insn_aux_data[i].may_dump_stack = bpf_kfunc_may_dump_stack(insn);
- 
-@@ -3239,11 +3306,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 				*patch++ = BPF_MOV32_IMM(insn->dst_reg, 0);
- 
- 			cnt = patch - insn_buf;
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		/* Divide by a constant via uhmul or shmul, LLVM does the 32-bit ones */
-@@ -3252,12 +3315,8 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 		    prog->jit_requested && !prog->blinding_requested &&
- 		    !bpf_prog_is_offloaded(prog->aux) && bpf_jit_supports_hmul()) {
- 			cnt = div_by_const(insn, insn_buf);
--			if (cnt) {
--				insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--				if (IS_ERR(insn))
--					return PTR_ERR(insn);
--				goto next_insn;
--			}
-+			if (cnt)
-+				goto patch_insn;
- 		}
- 
- 		/* Make divide-by-zero and divide-by-minus-one exceptions impossible. */
-@@ -3340,11 +3399,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 				}
- 				cnt = patch - insn_buf;
- 			}
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		/* Make it impossible to de-reference a userspace address */
-@@ -3367,10 +3422,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			*patch++ = BPF_MOV64_IMM(insn->dst_reg, 0);
- 
- 			cnt = patch - insn_buf;
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		/* Implement LD_ABS and LD_IND with a rewrite, if supported by the program type. */
-@@ -3382,11 +3434,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 				verifier_bug(env, "%d insns generated for ld_abs", cnt);
- 				return -EFAULT;
- 			}
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		/* Rewrite pointer arithmetic to mitigate speculation attacks. */
-@@ -3431,11 +3479,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			if (issrc && isneg && !isimm)
- 				*patch++ = BPF_ALU64_IMM(BPF_MUL, off_reg, -1);
- 			cnt = patch - insn_buf;
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		if (bpf_is_may_goto_insn(insn) && may_goto_insn) {
-@@ -3466,10 +3510,10 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			prog->jit_required = 1;
- 			prog->aux->has_may_goto = true;
- 
--			insn = bpf_patch_list_add(env, i, insn_buf, 11);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			bpf_patch_list_jump(&env->patch_list, insn, to, 0);
-+			last = bpf_patch_list_add(env, i, insn_buf, 11);
-+			if (IS_ERR(last))
-+				return PTR_ERR(last);
-+			bpf_patch_list_jump(&env->patch_list, last, to, 0);
- 			goto next_insn;
- 		} else if (bpf_is_may_goto_insn(insn)) {
- 			int stack_off = -stack_depth - 8, to = i + insn->off + 1;
-@@ -3480,10 +3524,10 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			insn_buf[2] = BPF_ALU64_IMM(BPF_SUB, BPF_REG_AX, 1);
- 			insn_buf[3] = BPF_STX_MEM(BPF_DW, BPF_REG_10, BPF_REG_AX, stack_off);
- 
--			insn = bpf_patch_list_add(env, i, insn_buf, 4);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			bpf_patch_list_jump(&env->patch_list, insn - 2, to, 0);
-+			last = bpf_patch_list_add(env, i, insn_buf, 4);
-+			if (IS_ERR(last))
-+				return PTR_ERR(last);
-+			bpf_patch_list_jump(&env->patch_list, last - 2, to, 0);
- 			goto next_insn;
- 		}
- 
-@@ -3509,15 +3553,12 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			 * well for ld_imm64 insn.
- 			 */
- 
--			insn_buf[0] = insn[1];
-+			insn_buf[0] = prog->insnsi[i + 1];
- 			insn_buf[1] = BPF_MOV64_PERCPU_REG(insn->dst_reg, insn->dst_reg);
- 			cnt = 2;
- 
- 			i++;
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		if (insn->code != (BPF_JMP | BPF_CALL))
-@@ -3538,11 +3579,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 				return ret;
- 			if (cnt == 0)
- 				goto next_insn;
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		/* Skip inlining the helper call if the JIT does it. */
-@@ -3617,10 +3654,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 								 map)->index_mask);
- 			insn_buf[2] = *insn;
- 			cnt = 3;
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		aux = &env->insn_aux_data[i];
-@@ -3644,12 +3678,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 
- 			insn_buf[0] = ld_addrs[0];
- 			insn_buf[1] = ld_addrs[1];
--			insn_buf[2] = *insn;
--			cnt = 3;
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
-+			prefix = 2;
- 			goto patch_call_imm;
- 		}
- 
-@@ -3659,12 +3688,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			 * bpf_mem_alloc() returns a ptr to the percpu data ptr.
- 			 */
- 			insn_buf[0] = BPF_LDX_MEM(BPF_DW, BPF_REG_1, BPF_REG_1, 0);
--			insn_buf[1] = *insn;
--			cnt = 2;
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
-+			prefix = 1;
- 			goto patch_call_imm;
- 		}
- 
-@@ -3701,10 +3725,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 				if (bpf_map_is_percpu_map(map_ptr->map_type))
- 					prog->jit_required = true;
- 
--				insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--				if (IS_ERR(insn))
--					return PTR_ERR(insn);
--				goto next_insn;
-+				goto patch_insn;
- 			}
- 
- 			BUILD_BUG_ON(!__same_type(ops->map_lookup_elem,
-@@ -3778,11 +3799,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			insn_buf[2] = BPF_LDX_MEM(BPF_DW, BPF_REG_0,
- 						  BPF_REG_0, 0);
- 			cnt = 3;
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- #if defined(CONFIG_X86_64) && !defined(CONFIG_UML)
-@@ -3804,10 +3821,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			insn_buf[0] = BPF_ALU32_REG(BPF_XOR, BPF_REG_0, BPF_REG_0);
- 			cnt = 1;
- #endif
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		/* Implement bpf_get_current_task() and bpf_get_current_task_btf() inline. */
-@@ -3818,11 +3832,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			insn_buf[1] = BPF_MOV64_PERCPU_REG(BPF_REG_0, BPF_REG_0);
- 			insn_buf[2] = BPF_LDX_MEM(BPF_DW, BPF_REG_0, BPF_REG_0, 0);
- 			cnt = 3;
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- #endif
- 		/* Implement bpf_get_func_arg inline. */
-@@ -3848,11 +3858,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			insn_buf[cnt++] = BPF_MOV64_IMM(BPF_REG_0, 0);
- 			insn_buf[cnt++] = BPF_JMP_A(1);
- 			insn_buf[cnt++] = BPF_MOV64_IMM(BPF_REG_0, -EINVAL);
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		/* Implement bpf_get_func_ret inline. */
-@@ -3876,11 +3882,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 				insn_buf[0] = BPF_MOV64_IMM(BPF_REG_0, -EOPNOTSUPP);
- 				cnt = 1;
- 			}
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		/* Implement get_func_arg_cnt inline. */
-@@ -3898,11 +3900,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 				insn_buf[1] = BPF_ALU64_IMM(BPF_AND, BPF_REG_0, 0xFF);
- 				cnt = 2;
- 			}
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		/* Implement bpf_get_func_ip inline. */
-@@ -3911,10 +3909,8 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			/* Load IP address from ctx - 16 */
- 			insn_buf[0] = BPF_LDX_MEM(BPF_DW, BPF_REG_0, BPF_REG_1, -16);
- 
--			insn = bpf_patch_list_add(env, i, insn_buf, 1);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			cnt = 1;
-+			goto patch_insn;
- 		}
- 
- 		/* Implement bpf_get_branch_snapshot inline. */
-@@ -3962,11 +3958,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			/* return -ENOENT; */
- 			insn_buf[10] = BPF_MOV64_IMM(BPF_REG_0, -ENOENT);
- 			cnt = 11;
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- 
- 		/* Implement bpf_kptr_xchg inline */
-@@ -3976,11 +3968,7 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			insn_buf[0] = BPF_MOV64_REG(BPF_REG_0, BPF_REG_2);
- 			insn_buf[1] = BPF_ATOMIC_OP(BPF_DW, BPF_XCHG, BPF_REG_1, BPF_REG_0, 0);
- 			cnt = 2;
--
--			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
--			if (IS_ERR(insn))
--				return PTR_ERR(insn);
--			goto next_insn;
-+			goto patch_insn;
- 		}
- patch_call_imm:
- 		fn = env->ops->get_func_proto(insn->imm, env->prog);
-@@ -3993,8 +3981,22 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 				     func_id_name(insn->imm), insn->imm);
- 			return -EFAULT;
- 		}
--		insn->imm = BPF_CALL_IMM(fn->func);
-+		/* Resolve the call while the instruction is still private. */
-+		edited.imm = BPF_CALL_IMM(fn->func);
-+		if (!prefix)
-+			goto next_insn;
-+		insn_buf[prefix] = edited;
-+		cnt = prefix + 1;
-+patch_insn:
-+		last = bpf_patch_list_add(env, i, insn_buf, cnt);
-+		if (IS_ERR(last))
-+			return PTR_ERR(last);
- next_insn:
-+		if (!last && memcmp(&edited, &prog->insnsi[i], sizeof(edited))) {
-+			ret = bpf_prog_queue_insns(prog, &batch, i, &edited, 1);
-+			if (ret)
-+				return ret;
-+		}
- 		if (subprogs[cur_subprog + 1].start == i + 1) {
- 			subprogs[cur_subprog].stack_depth += stack_depth_extra;
- 			subprogs[cur_subprog].stack_extra = stack_depth_extra;
-@@ -4010,8 +4012,10 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			stack_depth_extra = 0;
- 		}
- 		i++;
--		insn = &prog->insnsi[i];
- 	}
-+	ret = bpf_prog_flush_insns(prog, &batch);
-+	if (ret)
-+		return ret;
- 
- 	ret = bpf_patch_list_commit(env);
- 	if (ret)
-@@ -4129,7 +4133,7 @@ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
- 	int reg_loop_max = BPF_REG_6;
- 	int reg_loop_cnt = BPF_REG_7;
- 	int reg_loop_ctx = BPF_REG_8;
--	struct bpf_insn *unwind_goto = &env->prog->insnsi[position + 1], *cancel_goto;
-+	const struct bpf_insn *unwind_goto = &env->prog->insnsi[position + 1], *cancel_goto;
- 	bool has_unwind_goto = bpf_is_unwind_goto(unwind_goto);
- 	int pad_off = bpf_jmp_offset(unwind_goto);
- 	bool pad = has_unwind_goto && cb->can_unwind &&
-@@ -4139,7 +4143,7 @@ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
- 	int to[2], npads = 0, i, off;
- 
- 	struct bpf_insn *insn_buf = env->insn_buf;
--	struct bpf_insn *last;
-+	const struct bpf_insn *last;
- 	u32 cnt = 0, call;
- 
- 	cancel_goto = unwind_goto + has_unwind_goto;
-@@ -4220,10 +4224,12 @@ static int inline_bpf_loop(struct bpf_verifier_env *env, int position,
- 	for (i = 0; i < npads; i++)
- 		bpf_patch_list_jump(&env->patch_list, last - (cnt - 1 - (6 + 4 * i)), to[i], 0);
- 	/* The unwind_goto and the cancel_goto after the call of bpf_loop follow no call anymore. */
--	if (has_unwind_goto)
--		*unwind_goto = BPF_JMP_A(0);
--	if (has_cancel_goto)
--		*cancel_goto = BPF_JMP_A(0);
-+	if (has_unwind_goto || has_cancel_goto) {
-+		const struct bpf_insn nops[] = { BPF_JMP_A(0), BPF_JMP_A(0) };
-+
-+		return bpf_prog_replace_insns(env->prog, position + 1, nops,
-+					      has_unwind_goto + has_cancel_goto);
-+	}
- 	return 0;
- }
- 
-@@ -4295,22 +4301,22 @@ int bpf_optimize_bpf_loop(struct bpf_verifier_env *env)
-  */
- int bpf_remove_fastcall_spills_fills(struct bpf_verifier_env *env)
- {
-+	struct bpf_insn_batch batch __free(bpf_insn_batch) = {};
- 	struct bpf_insn_aux_data *aux = env->insn_aux_data;
--	struct bpf_insn *insn = env->prog->insnsi;
--	int insn_cnt = env->prog->len;
--	u32 spills_num;
--	int i, j;
-+	const struct bpf_insn nop = NOP;
-+	int i, j, err;
- 
--	for (i = 0; i < insn_cnt; i++, insn++) {
--		if (aux[i].fastcall_spills_num > 0) {
--			spills_num = aux[i].fastcall_spills_num;
--			/* NOPs would be removed by opt_remove_nops() */
--			for (j = 1; j <= spills_num; ++j) {
--				*(insn - j) = NOP;
--				*(insn + j) = NOP;
--			}
-+	for (i = 0; i < env->prog->len; i++) {
-+		int spills = aux[i].fastcall_spills_num;
-+
-+		/* Visit both sides in order, preserving the call in the gap. */
-+		for (j = -spills; j <= spills; j++) {
-+			if (!j)
-+				continue;
-+			err = bpf_prog_queue_insns(env->prog, &batch, i + j, &nop, 1);
-+			if (err)
-+				return err;
- 		}
- 	}
--
--	return 0;
-+	return bpf_prog_flush_insns(env->prog, &batch);
- }
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 03817f2f7ab4cc85f5828c98c76e7889a865e349..9dfaeb60fc98a0f8c9be3a1a96142a7581caf8a8 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -23516,11 +23516,11 @@ static int __add_used_btf(struct bpf_verifier_env *env, struct btf *btf)
- 	return ret;
- }
- 
--/* replace pseudo btf_id with kernel symbol address */
-+/* Resolve a pseudo BTF ID for the caller to apply with other relocations. */
- static int __check_pseudo_btf_id(struct bpf_verifier_env *env,
--				 struct bpf_insn *insn,
-+				 const struct bpf_insn *insn,
- 				 struct bpf_insn_aux_data *aux,
--				 struct btf *btf)
-+				 struct btf *btf, u64 *addr)
- {
- 	const struct btf_var_secinfo *vsi;
- 	const struct btf_type *datasec;
-@@ -23529,7 +23529,6 @@ static int __check_pseudo_btf_id(struct bpf_verifier_env *env,
- 	bool percpu = false;
- 	u32 type, id = insn->imm;
- 	s32 datasec_id;
--	u64 addr;
- 	int i;
- 
- 	t = btf_type_by_id(btf, id);
-@@ -23544,14 +23543,12 @@ static int __check_pseudo_btf_id(struct bpf_verifier_env *env,
- 	}
- 
- 	sym_name = btf_name_by_offset(btf, t->name_off);
--	addr = kallsyms_lookup_name(sym_name);
--	if (!addr) {
-+	*addr = kallsyms_lookup_name(sym_name);
-+	if (!*addr) {
- 		verbose(env, "ldimm64 failed to find the address for kernel symbol '%s'.\n",
- 			sym_name);
- 		return -ENOENT;
- 	}
--	insn[0].imm = (u32)addr;
--	insn[1].imm = addr >> 32;
- 
- 	if (btf_type_is_func(t)) {
- 		aux->btf_var.reg_type = PTR_TO_MEM | MEM_RDONLY;
-@@ -23607,8 +23604,8 @@ static int __check_pseudo_btf_id(struct bpf_verifier_env *env,
- }
- 
- static int check_pseudo_btf_id(struct bpf_verifier_env *env,
--			       struct bpf_insn *insn,
--			       struct bpf_insn_aux_data *aux)
-+			       const struct bpf_insn *insn,
-+			       struct bpf_insn_aux_data *aux, u64 *addr)
- {
- 	struct btf *btf;
- 	int btf_fd;
-@@ -23635,7 +23632,7 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 		btf = btf_vmlinux;
- 	}
- 
--	err = __check_pseudo_btf_id(env, insn, aux, btf);
-+	err = __check_pseudo_btf_id(env, insn, aux, btf, addr);
- 	if (err) {
- 		btf_put(btf);
- 		return err;
-@@ -24249,6 +24246,7 @@ static int check_arena_stack(struct bpf_verifier_env *env)
-  */
- static int check_and_resolve_insns(struct bpf_verifier_env *env)
- {
-+	struct bpf_insn_batch batch __free(bpf_insn_batch) = {};
- 	struct bpf_insn *insn = env->prog->insnsi;
- 	int insn_cnt = env->prog->len;
- 	int i, err;
-@@ -24293,10 +24291,10 @@ static int check_and_resolve_insns(struct bpf_verifier_env *env)
- 
- 			if (insn[0].src_reg == BPF_PSEUDO_BTF_ID) {
- 				aux = &env->insn_aux_data[i];
--				err = check_pseudo_btf_id(env, insn, aux);
-+				err = check_pseudo_btf_id(env, insn, aux, &addr);
- 				if (err)
- 					return err;
--				goto next_insn;
-+				goto store_addr;
- 			}
- 
- 			if (insn[0].src_reg == BPF_PSEUDO_FUNC) {
-@@ -24365,8 +24363,10 @@ static int check_and_resolve_insns(struct bpf_verifier_env *env)
- 				addr += off;
- 			}
- 
--			insn[0].imm = (u32)addr;
--			insn[1].imm = addr >> 32;
-+store_addr:
-+			err = bpf_prog_queue_imm64(env->prog, &batch, i, addr);
-+			if (err)
-+				return err;
- 
- next_insn:
- 			insn++;
-@@ -24385,6 +24385,10 @@ static int check_and_resolve_insns(struct bpf_verifier_env *env)
- 			return err;
- 	}
- 
-+	err = bpf_prog_flush_insns(env->prog, &batch);
-+	if (err)
-+		return err;
-+
- 	/* now all pseudo BPF_LD_IMM64 instructions load valid
- 	 * 'struct bpf_map *' into a register instead of user map_fd.
- 	 * These pointers will be used later by verifier to validate map access.
-@@ -24502,19 +24506,27 @@ static void release_btfs(struct bpf_verifier_env *env)
- }
- 
- /* convert pseudo BPF_LD_IMM64 into generic BPF_LD_IMM64 */
--static void convert_pseudo_ld_imm64(struct bpf_verifier_env *env)
-+static int convert_pseudo_ld_imm64(struct bpf_verifier_env *env)
- {
-+	struct bpf_insn_batch batch __free(bpf_insn_batch) = {};
- 	struct bpf_insn *insn = env->prog->insnsi;
- 	int insn_cnt = env->prog->len;
--	int i;
-+	int i, err;
- 
- 	for (i = 0; i < insn_cnt; i++, insn++) {
-+		struct bpf_insn load;
-+
- 		if (insn->code != (BPF_LD | BPF_IMM | BPF_DW))
- 			continue;
--		if (insn->src_reg == BPF_PSEUDO_FUNC)
-+		if (!insn->src_reg || insn->src_reg == BPF_PSEUDO_FUNC)
- 			continue;
--		insn->src_reg = 0;
-+		load = *insn;
-+		load.src_reg = 0;
-+		err = bpf_prog_queue_insns(env->prog, &batch, i, &load, 1);
-+		if (err)
-+			return err;
- 	}
-+	return bpf_prog_flush_insns(env->prog, &batch);
- }
- 
- static void release_insn_arrays(struct bpf_verifier_env *env)
-@@ -24536,20 +24548,23 @@ static void release_insn_arrays(struct bpf_verifier_env *env)
-  * code also wouldn't work since we can have subprogs where the dead
-  * code could be located.
-  */
--static void sanitize_dead_code(struct bpf_verifier_env *env)
-+static int sanitize_dead_code(struct bpf_verifier_env *env)
- {
-+	struct bpf_insn_batch batch __free(bpf_insn_batch) = {};
- 	struct bpf_insn_aux_data *aux_data = env->insn_aux_data;
- 	struct bpf_insn trap = BPF_JMP_IMM(BPF_JA, 0, 0, -1);
--	struct bpf_insn *insn = env->prog->insnsi;
- 	const int insn_cnt = env->prog->len;
--	int i;
-+	int i, err;
- 
- 	for (i = 0; i < insn_cnt; i++) {
- 		if (aux_data[i].seen)
- 			continue;
--		memcpy(insn + i, &trap, sizeof(trap));
-+		err = bpf_prog_queue_insns(env->prog, &batch, i, &trap, 1);
-+		if (err)
-+			return err;
- 		aux_data[i].zext_dst = false;
- 	}
-+	return bpf_prog_flush_insns(env->prog, &batch);
- }
- 
- static void free_states(struct bpf_verifier_env *env)
-@@ -26958,6 +26973,7 @@ static int finish_entry(struct bpf_verifier_env *env, int s)
- 	struct bpf_prog *prog = env->prog, *entry, *func = prog->aux->func[s];
- 	struct bpf_prog_aux *aux, *from = prog->aux;
- 	u32 i, start = func->aux->subprog_start;
-+	int err;
- 
- 	if (bpf_must_abort())
- 		return -EINTR;
-@@ -26970,7 +26986,9 @@ static int finish_entry(struct bpf_verifier_env *env, int s)
- 	aux = entry->aux;
- 
- 	entry->len = func->len;
--	memcpy(entry->insnsi, prog->insnsi + start, bpf_prog_insn_size(entry));
-+	err = bpf_prog_replace_insns(entry, 0, prog->insnsi + start, entry->len);
-+	if (err)
-+		return err;
- 	entry->jited = entry->jit_requested = entry->jit_required = 1;
- 	entry->blinded = prog->blinded;
- 	entry->bpf_func = func->bpf_func;
-@@ -28019,18 +28037,18 @@ int bpf_check(struct bpf_prog **prog, union bpf_attr *attr, bpfptr_t uattr,
- 		ret = bpf_insert_recursion_checks(env);
- 
- 	if (ret == 0)
--		bpf_lower_cast_mov(env);
-+		ret = bpf_lower_cast_mov(env);
- 
- 	if (is_priv) {
- 		if (ret == 0)
--			bpf_opt_hard_wire_dead_code_branches(env);
-+			ret = bpf_opt_hard_wire_dead_code_branches(env);
- 		if (ret == 0)
- 			ret = bpf_opt_remove_dead_code(env);
- 		if (ret == 0)
- 			ret = bpf_opt_remove_nops(env);
- 	} else {
- 		if (ret == 0)
--			sanitize_dead_code(env);
-+			ret = sanitize_dead_code(env);
- 	}
- 
- 	if (ret == 0)
-@@ -28074,7 +28092,9 @@ int bpf_check(struct bpf_prog **prog, union bpf_attr *attr, bpfptr_t uattr,
- 		/* program is valid. Convert pseudo bpf_ld_imm64 into generic
- 		 * bpf_ld_imm64 instructions
- 		 */
--		convert_pseudo_ld_imm64(env);
-+		ret = convert_pseudo_ld_imm64(env);
-+		if (ret)
-+			goto err_release_maps;
- 	}
- 
- 	adjust_btf_func(env);
+Fix the RV64 and LoongArch64 BPF JITs first (patches 1 and 2) so narrow
+unsigned kfunc arguments are properly zero-extended, then switch
+bpf_strrchr() to char and enable the high-bit selftest (patch 3).
+
+Verified under QEMU across x86_64, arm64, riscv64 (both Zbb and non-Zbb)
+and loongarch64. AI tooling assisted with the cross-architecture JIT
+audit, patch preparation and QEMU test automation.
+
+Changes in v2:
+- Prepend patch 1/3 (RV64 BPF JIT narrow unsigned kfunc zero-extension)
+  and patch 2/3 (LoongArch64 BPF JIT narrow unsigned kfunc
+  zero-extension) as reported by Sashiko on v1.
+- Shorten test_strrchr_hi() within 80 columns in patch 3/3.
+
+Link to v1: https://lore.kernel.org/r/20261221065554.10647-1-li.richking@gmail.com
+
+Li Ruijian (3):
+  riscv, bpf: Zero-extend narrow unsigned kfunc arguments on RV64
+  LoongArch: BPF: Zero-extend narrow unsigned kfunc arguments
+  bpf: Take a char in bpf_strrchr()
+
+ arch/loongarch/net/bpf_jit.h                              | 14 +++++---
+ arch/riscv/net/bpf_jit_comp64.c                           | 45 ++++++++++++---------
+ kernel/bpf/helpers.c                                      |  2 +-
+ tools/testing/selftests/bpf/progs/string_kfuncs_success.c |  2 ++
+ 4 files changed, 38 insertions(+), 25 deletions(-)
+
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.43.0
 
 _______________________________________________
 linux-riscv mailing list
