@@ -2,99 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A506C606A31A
-	for <linux-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 10:10:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9E9606A33C
+	for <linux-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 10:10:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eYkzFpzH;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Zadf/vEW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i2zj8gx+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Hd21qI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pxOhokELvc8XyY7p0QhHXMfqiDDKlisc/G+O9qg3Gg0=; b=eYkzFpzHXZ5tX+nixPePtYHViu
-	02gpNokappEseoABfyU50fdMOaQUYCA9OD9twCUuMk7yXKIsKWK2qOaOAgL8bJyIw7bDyIuQ28vLc
-	A6esBudblSgN1cGdytOy7u1W9FqDZvCSomy5m4QZRS3WvNH0l8quFklCOe06P1Tbr95mNSssX/FS+
-	B0SvCcYFc03Qp63Uz/27Jg09DqyFBTizw9SdiJ0dQVeRkCeGK9466XnVYr+br2L1R9pyE5nw7vHkp
-	j/eHOFqdubr+zJlG988tIlYpVOMwMkerqHsBAkSVkBj6/6R9u8eX78itBpTa9yfwCSJosylsUF6NQ
-	DeF3+Sew==;
+	bh=Kf2OYrAdFkjW9txGixt4uYmhxpVXzwhyHO6xD+nTowU=; b=i2zj8gx+FivXH9L2W0PpKIWEtT
+	XnsQBdfVMABOLwz/cIaTV5YsZbUdxDhlCnKrDIoiIRX4EWI35X+oHQ3SF4m5jNV5Mj6tYuUgShI3x
+	z3nQDL9hZgmPTY586+8uKkVZDPkborXkjvdnSawTheBLYjDhcDnCncFKqqBxdIKEg6+Wr8WqI7dmR
+	VdXRvIPzq6nyy7/AqHfyeAqDY7bLBKgKjG7CWP0J0rLuGTRhsDyeVzyCmuVU3Y2Vkh5rAJvCJYMVM
+	1O9zTPqQZFwckyYdmI16O1g3oVm+9WrQxtWUr4qHcwYQlDLBTlik9R4wpPaPz2BLIhyoFfAC5UOo6
+	Xpwb7Utg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfmF-0000000ErJj-1Z1a;
-	Thu, 24 Dec 2026 10:10:27 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xgfmR-0000000ErPE-24Of;
+	Thu, 24 Dec 2026 10:10:39 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfmC-0000000ErIl-06gH
+	id 1xgfmP-0000000ErOJ-1tjI
 	for linux-riscv@lists.infradead.org;
-	Thu, 24 Dec 2026 10:10:26 +0000
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93O211000209;
-	Thu, 24 Dec 2026 10:10:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=fy1rLwPItt4
-	9NlIH3tD+MgybHeIPIUVjubgMyV8RnVk=; b=Zadf/vEWJev+bX32cJqPPCaKmxe
-	5xaJMzsM0VtGDegLFnCebuVs++hSu1LH1JaRATeuA5B2gYIsdIyyJd2OME8DDGco
-	lCw/zcyqRAlN4J0goxk1oRMRxk1KK1wQPybTLe+1bEPUBLNNfvbMAfGPyxll2kWY
-	7+Qn1a1K3noekd7d0D+LUDRe1dQ6eK/00PGZ4iWAGPm85hLcBsHBw1/DKaMLfULf
-	wQj6/ZV+tgnEEgvwkwpL+3lUNcvpJVfMwKJ2AAuNptfK1AdNAh7I80Z0V4mRHOrq
-	niLdFgAzNx43Eml0yoIJm1LOPLiseXK/zVArEd5NBwGptBFagBXWHlBxv/w==
-Received: from aptaippmta01.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmamtcdm-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 10:10:16 +0000 (GMT)
-Received: from le-cd01-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOAACvk045280;
-	Thu, 24 Dec 2026 10:10:12 GMT
-From: Jianguo Tang <jianguo.tang@oss.qualcomm.com>
-To: ivanrwcm25@gmail.com
-Cc: alex@ghiti.fr, aou@eecs.berkeley.edu, debug@rivosinc.com,
-        jszhang@kernel.org, linux-kernel@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org,
-        palmer@dabbelt.com, pjw@kernel.org, shuah@kernel.org,
-        stable@vger.kernel.org, zong.li@sifive.com
-Subject: Re: [PATCH v4 0/2] riscv: release shadow stack on failed fork
-Date: Thu, 24 Dec 2026 18:10:08 +0800
-Message-ID: <20261224101008.708090-1-jianguo.tang@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214170250.341275-1-ivanrwcm25@gmail.com>
-References: <20261214170250.341275-1-ivanrwcm25@gmail.com>
+	Thu, 24 Dec 2026 10:10:38 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 93FBE612A7;
+	Thu, 24 Dec 2026 10:10:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AF9F1F000DA;
+	Thu, 24 Dec 2026 10:10:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798107036;
+	bh=ALUJPSU58HzYhcmJJq866ZFb6rmZ3we+02h3WOxPBcg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f3Hd21qIXTo+RZzHkGym/WVEVUCdyUBibqMNpyxcnvipUj92SkOFw3Vc9aSa0ZKDU
+	 X8AOCCG1GOB1hur2ae3Pmrg+Z7deX8D5BjiCWCabMc2UuOhjPjIjV/DeVrU7mVQY8h
+	 TK0hKCX1jRMup8PK0iQ121rFIH6YPnZLdm9LMkIw2EawF5BPKqxkRTLzjwvEtDPk2p
+	 PJa7Ev7aiL96ATf2ruaTqtLGGQGfikAGQvXj3mAh9eMxBdg0mBE7+ce7q3ku4aXfeb
+	 UKh891+HIV7KK6kkfcD9UnuvUeB5Xs5NxzOhchEtN7iB/Ef5eFEzcCGXxB6nCv8TTx
+	 oy7CcxZvfokHA==
+Date: Thu, 24 Dec 2026 11:10:33 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Han Gao <gaohan@iscas.ac.cn>
+Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
+Message-ID: <20261224-sloppy-stoat-of-joy-8d669b@quoll>
+References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
+ <20261216-sg2042-pisces-v1-9-f0466c2bda53@iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MCBTYWx0ZWRfX6N7OjQpZdA8d
- P2hepaP2/84qCnyy6o3T325dFVVnI6Uqh3/0LFtEp4ZX5oPc6eb93/Sttj5z/hQoKDO7wXlkDtZ
- H9jZY3xRQACNImQLo2WXQ4p01qGm5hE=
-X-Authority-Analysis: v=2.4 cv=ULBIjyfy c=1 sm=1 tr=0 ts=6b2cef89 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8 a=pFyQfRViAAAA:8 a=EUspDBNiAAAA:8
- a=I6MierFSJMZcz7sdQjAA:9 a=oJz5jJLG1JtSoe7EL652:22
-X-Proofpoint-GUID: u-THcTBCX-89w39IvZQYQ006PVgaWURE
-X-Proofpoint-ORIG-GUID: u-THcTBCX-89w39IvZQYQ006PVgaWURE
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MCBTYWx0ZWRfXx6e5U5g2Plnl
- hwk/ggTur/tBVw79e75m0xpyRX7dc8xrMj7oDqg5u3K63ogQPY+oZjjSuyHsNdwupSu6a5GxeRz
- cp8/R+e/eGTqujX0rBM/ubaNclTIMJDCCK+ukuQdETxk8XbXJpElfKYqZX2Ja0Wi3jZkh+BYZYO
- Rs7/TFFNoqkqxKu/UxTr6ZzgbF1kedrYLabc47AHOSOZoqRvPMbVG8/yVXZ7c9wWvAIL6H3/G/5
- gbHnjQAtjl7c+TNHulliBbSeALzOH5L3IZzLOXT4rGqHccF7hmy3fVmbtUzxswd207GDTnOtT1R
- wmaGUIpmkWSmmm+iQc6Y/XwG9SNl5dl0THfC5W+FYtAG+ju8enmdqd5/+U2XTtW/0gDxxp9cLS8
- 5epEwxUjQSDZ2DH0xvAoKRsQRonZLrSXqqMMd8Tt6e0lua9LnLvVg5PmOtjteE0cSs0azE992n4
- g4AJigR4l3AE/gn/Rrw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1011 adultscore=0 lowpriorityscore=0
- bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240040
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_021024_178785_C8BA9256 
-X-CRM114-Status: UNSURE (   5.92  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.6 (--)
+Content-Disposition: inline
+In-Reply-To: <20261216-sg2042-pisces-v1-9-f0466c2bda53@iscas.ac.cn>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,47 +64,42 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Cc: linux-pci@vger.kernel.org, Lorenzo Pieralisi <lpieralisi@kernel.org>, netdev@vger.kernel.org, linux-riscv@lists.infradead.org, linux-clk@vger.kernel.org, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Rob Herring <robh@kernel.org>, Jerome Brunet <jbrunet+clk@baylibre.com>, Alexandre Ghiti <alex@ghiti.fr>, Chen Wang <unicorn_wang@outlook.com>, Yao Zi <me@ziyao.cc>, Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Albert Ou <aou@eecs.berkeley.edu>, Manivannan Sadhasivam <mani@kernel.org>, Richard Cochran <richardcochran@gmail.com>, sophgo@lists.linux.dev, Daniel Lezcano <daniel.lezcano@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Brian Masney <bmasney+clk@redhat.com>, Paul Walmsley <pjw@kernel.org>, Stephen Boyd <sboyd@kernel.org>, Inochi Amaoto <inochiama@gmail.com>, Chao Wei <chao.wei@sophgo.com>, linux-kernel@vger.kernel.org, Palmer Dabbelt <palmer@dabbelt.com>, Chen Wang <chen.wang@linux.dev>, Han Gao <rabenda.cn@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Tested on QEMU 11.1.3 with -cpu rva23s64,zicfiss=true,zicfilp=true,
-v7.4-rc6, defconfig with CONFIG_RISCV_USER_CFI=y, gcc 16.
+On Wed, Dec 16, 2026 at 08:45:42PM +0800, Han Gao wrote:
+> Allow each SG2042 PCIe host controller to specify its local NUMA node.
+> 
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> ---
+>  Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+> index ab482488b0475368cd85b86698d6f82d94eea8c0..8259d46e836ebb30227ed02e98b38d08200c9655 100644
+> --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+> +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+> @@ -34,6 +34,10 @@ properties:
+>  
+>    msi-parent: true
+>  
+> +  numa-node-id:
 
-Two tests, each run on kernels with and without 1/2.
+: true
 
-Test 1: failed clone3, the exit_thread part of 1/2.
-Uses the selftest from 2/2.
-  without 1/2: fails, shadow stack VMAs 1 -> 17
-  with 1/2:    passes, shadow stack VMAs 1 -> 1
+You do not need to redefine standard properties.
 
-Test 2: io-wq worker exit, the args->fn part of 1/2.
-2/2 does not cover this. Uses a local io_uring reproducer:
-  1. Fork a child, enable shadow stack, record its shadow stack VMA.
-  2. Submit one IOSQE_ASYNC IORING_OP_NOP to create one io-wq worker.
-  3. Unmap the rings, close the ring fd, wait for the worker to exit.
-  4. Check the recorded VMA, then make protected calls.
-Results:
-  without 1/2: SIGSEGV on sspush right after the worker exits,
-               the shadow stack VMA is gone
-  with 1/2:    the VMA stays mapped, calls return normally
+Best regards,
+Krzysztof
 
-Each test run 20 times per kernel, same results every time.
-No oops/WARN.
-
-Minor nit on 2/2: the build rule for the new test sits before
-"include ../../lib.mk", like the cfitests rule that Zong Li's pending
-patch [1] moves below the include.
-
-[1] https://lore.kernel.org/all/20261204090228.3304832-1-zong.li@sifive.com/
-
-Tested-by: Jianguo Tang <jianguo.tang@oss.qualcomm.com>
 
 _______________________________________________
 linux-riscv mailing list
