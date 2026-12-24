@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10189606A320
-	for <linux-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 13:04:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DA3606A31F
+	for <linux-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 13:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mrsgxB4z;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=JSpzfVZ4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2VXztlDw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=ngEuMcqP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Qkt+NCQR7CUUOGZcx5ZNAxdAsich1sBps8PuuI4Awmg=; b=mrsgxB4zAUN+2ODGVIlLJMAO82
-	FD5SgqpUQsp2D0Rxf3dKbv6iYOUiI6nxtDiSh+sQE8jY6tlwAnPjJZe7pcitt0024Cv5WNQVbzXE6
-	GySOJ+l8DOQFFnqqMQnFa/QVu2pBW+we4KaPaTdvh+KtJp7ryj9oXFeu5B31kHnGBcW4gZCjm8jIQ
-	3GY9Pfd5hkfgfctzYge7MOOqf4yywZMEiIFBKxjkOioCBkVl42yuwNcPcKXjR2e49VwtCJGHBMJN7
-	wZEpVvYiY//xCVy7zZ8347U6+KwXjvDrAbk3ZTQuYldzgPRJwBHZp5uKwa0WKI4p6/suXYeRR02Tl
-	Y//d+4Tw==;
+	bh=8vnoS5PJl72fwgmQogVgFmEvBfBaOxqsMnNb20OAgvY=; b=2VXztlDwu7lDgWT7CCgfIXTuBc
+	XZTghD1W4m0frZjPLwFfBNDZb7aSybAL8Sah9f48hABLxjdZ/OukxzoRG4UjMJE9C0wAFa8uuOeOP
+	clPv7oGng35L5NfrBG2V+rfR9c90aKa+Q/cN67IQm7sXF5cnO8CrPedH6lPQ1Ig4jXEezqYYDLQpr
+	gw8DeRLMRb6yz/sGgyRpTrOdD81OB65k+Xs4IG66a/Ic1GeEoP7tkwqYqTgKjphSqjq8Q/494V29S
+	Bx2WscfCK629W5ffkrQHunlQkdh7bjha+O4fmMFWdUlTeFUt+x82369cW2Y/svSUCOD9w1uOCYsxO
+	089wZOWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiUr-0000000F9Hg-03XT;
-	Thu, 24 Dec 2026 13:04:41 +0000
-Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
+	id 1xgiUu-0000000F9Iy-1x8x;
+	Thu, 24 Dec 2026 13:04:44 +0000
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiUo-0000000F9Gf-2Tga
+	id 1xgiUs-0000000F9Hj-27Yh
 	for linux-riscv@lists.infradead.org;
-	Thu, 24 Dec 2026 13:04:40 +0000
-Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so946005f8f.3
-        for <linux-riscv@lists.infradead.org>; Thu, 24 Dec 2026 05:04:37 -0800 (PST)
+	Thu, 24 Dec 2026 13:04:43 +0000
+Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso1651078f8f.2
+        for <linux-riscv@lists.infradead.org>; Thu, 24 Dec 2026 05:04:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tuxon.dev; s=google; t=1798117477; x=1798722277; darn=lists.infradead.org;
+        d=tuxon.dev; s=google; t=1798117481; x=1798722281; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hhLOpRvdTqxA1rL4k5T3i4e98Xl5kQT23sc5TScOGLY=;
-        b=JSpzfVZ4ooPR6m80o3qONMKbJfIgQpcA2/16XaoZVWEbsb6gk9krjwuWZfvOv5nO8c
-         FlTI0z4lAwkWDKli//qgP81rn4G+N11lozg2Yb7+u5vtPkGZ4eu7rznrMxnMHLQ8uov8
-         N2T1gDRGsbRFMf8a82t0zh3qYTHHrlWF1DHcll5+n1unnSKpzsHTkSD8yl1byxau+I6L
-         pggCkem9jYJG0LTE+Lt7uHeOOwj1PGwyGZjmQ6Gf1AB8vhQh8paRFSodorWBx5w+Bqpz
-         XnK7qxFgZ6FCpnmQlReEsra0saJWm1WRB4kkd/KB9vr9LxH8Njjmq2zFN+xRTMSlqmiZ
-         xZNQ==
+        bh=p4QrhBUqUb3LYLN09NdEWucTaE2UVqcbDBpcxJV+j2o=;
+        b=ngEuMcqPRM06dm15t9OpgkPnvoI/nch/oJfhbezfCqGsBYapDGjTTS1CgrIUxszIkx
+         8rEglrSdc29k7TESgCSpJVF2geoBPLI6LRm+BO+zPfsN4G8umhlyWurFbKapPnpyKYmo
+         f6NH0oJez7A23VNCsiBQ0yH72XxGSYDYWkDi4qOQARBwaJIeRssE+DqBhFhsAuHG+2aT
+         j35eiiVw9R68vcivsEcWbGh/grc7r1KzzWG0AH6nhuIZ0zxeqY9vx+ObxIZGQhwmrwo6
+         ogHJK8pTNZkedP8+S85qrMcU/VkPl8ZU/mSD58OW76dEbS8/S7+KxFWFBuOf8B5rkn7B
+         +Wcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117477; x=1798722277;
+        d=1e100.net; s=20260707; t=1798117481; x=1798722281;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hhLOpRvdTqxA1rL4k5T3i4e98Xl5kQT23sc5TScOGLY=;
-        b=fQpU1KcmZOvFYnv/05J1NagZOCQtm5h0WpX8GSD4FebiQIZHKJMhARhgOo7mT5TvQB
-         zmM5RsXq1+IlHxnnBYfxrgKPDlmyvZbCytl781Uo9GUsmIoFG9sdW5pR36pMOCgBG6+6
-         aek3PzP5zfksdeR1d5+pocsyeB3Sgb+PIvll53jDX9P/H9rfgyeR2ZnHasg/D5yjKqyd
-         xlq9vYke0sOWQKeZZfR1z6gIdW6xtz2aURMDK8B6Txub/8S0B5R2txjnsiwWpG/55N/3
-         KepK95hQbkaj9ZRQ26Sw148u1dlzSJg7bdWFh2fIMNCB1DbtX9Vu6FqGxYi96biwV80D
-         Getw==
-X-Forwarded-Encrypted: i=1; AL+hErFs/+EXFwu2gAQXT7QCB4blQgnmGPSPK3qnG2uMlcwDubSCtkgkP8Z4cKk5+kPQWhAs1Q+SRwS0IIKB6A==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHXtNXCgJBYEQ5sITlUJ2A1LF1YZg14kOsZWdzYOFPOPDp+v/9P
-	3UwwFxXLPKRm/7qxySY5Ac/X/s9Bq98JTM31Yt3fKyl8HmMooMWPpNEUNhsvUY62dVM=
-X-Gm-Gg: AZFdTZf1SYVD9sdXJD2MsClMcB2NoQ982i+oIQ/a/WpH+pWn69GD5ht60OoZ8B79yP7
-	nIxCeH4AzZANiD5oonykPy7nuq+Kqb0RksT4Hj1QVnmAqQRDKBq2lFkQC/tXd+Z6hsD3wQYsxd+
-	/R24VFDMFmIGWuhxiXLkdaqRX3j4v0b0G7Ty5AB28dULdwCNgrvDk/RlJ0q7bkfj6SdOy5JENYO
-	KgE6vEkTsp1n7iTWF8I+Bm5FSaL0sZ7810A+N/ro5iZcshSsbOYCcUcUzVzSYI9yjnpPyreLifn
-	PQW6A0SKcc6TLMv7wa0v80r82q6jiLDwVD5ZB+1WXMMlsaogJiTb9W67DNtN2nHYso/kOYqMQ52
-	sV3cwBXuusefZdVVaBysbIM0v5C/9tNl4+fH1PghwOurVetnxm5WvUc5iiciTyoWADs8HFVBNr4
-	mKu+f0YuuyFI8SUPiMF8eqnvPTRCvWGTZbwDMqCjC7ggtCuQAxdSEj5rgfIWACkNTlNopt3wfYt
-	DC9LteKAk+YTGdyylwLf+5xha73k22nPvZvTpa3YzagK9541+2S0AKltbll/yRxI3oewSh92AS9
-	iUhgFirZF6MrNocfw6GiOg7vNz8+lQUUkzGeTLRSMzgPr0T15JEiyD6p8Y3b0FfMNJChDIgpjpP
-	95cSpS3++ZfndgU6b4knlukWTKsPzIn8FEa7ntPsf2tUa71x1
-X-Received: by 2002:a5d:5f47:0:b0:4ef:f30f:28ed with SMTP id ffacd0b85a97d-4f00e1e60femr15560613f8f.53.1798117476581;
-        Thu, 24 Dec 2026 05:04:36 -0800 (PST)
+        bh=p4QrhBUqUb3LYLN09NdEWucTaE2UVqcbDBpcxJV+j2o=;
+        b=JjAV1OWYApOjcBEOzhLjV8XuN3mAprUW10FaFNKvOGwYYKaKxe6Eb50yjSsQlIp8zH
+         J7EJqT5TcmJ7sL+QxOwFm9g+o6PQiNANo+9guM6qawjLUKwY69O48gK5Qd93u584gorP
+         xby4WU4Vm4MySL3dv0s8G8DL287kpvYmB4h6y2W/5nvl1sOBbVWws5owT8Wuz98f74EM
+         K+tC8DGvbs3UUS1x87PaQfdnxIXROQdJ613tWb17deZcY1chUywoiwnQgPlnrBeJVN5S
+         jXb7GtzALvgMoQbw+tb/YjwWtKjltdDrdwd/rVyhFeP67rYca2zJSthHDlWT+U0pZmc2
+         e4Hw==
+X-Forwarded-Encrypted: i=1; AL+hErGCR2lYlboNQVoX6C5sGkHTW/1u1vS0ryeq98saLUBfEfn0r4CD59V1BSdwh1cJNc/fSG6b5BBBhI5GNg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFA+rYdNEziOe+jqPUFLVWqO3d9ruJtgxvlXwYTkkonxax3KJPD
+	sEoTX9J4AOz8bf9Xq5rn3L5dp9E1qvhfAao36SX93CtHPSN1nQSuEqao+XEfPTxbIQk=
+X-Gm-Gg: AZFdTZcnLXBs8M7t1ge3BjU4gD/P82rvyeaR+akC+jFHQTjUHggHXp1jm71kJ6C4jXk
+	EN/ogFPi5HHfbqMBPRxIxNPswKTa10zjBR7X809ybvEt3TvNNclXOJ6TKzB0oz/s/t0vWLFKXJC
+	PS3gA+uG4ZxfTa2dLM4btyiqRWyDx9yl2ygz25tn0jSkroYHiAE2cotHGK5gY0V4MhCAtH0ZiAr
+	ARD2YgKQOI49h+vs5Fz81+0w4SSs2srySb9E93Iu2rJ0W/HvRbLlxtNvc913X1y+zONm1gzIf+P
+	Vo1IiPN6vVEnfJ2dTf4Emz7BPAb1RF5vTnc0mdIA3Y9mp+y4GffBKLpNf53NUyie808ctenV8fB
+	lPxOuD/wKJMKDSfCMRhZaZ8BEd39TSm0TZtbkfXTSs5vJKof7rXykCjAhVR4/GaZIqDXFGwVen5
+	zu4coQhOO7G3fylsVqY1RNC6+aoGw8qrlUz0qDwIyPKs25XrQta/ebyD3oN37fg6SZuY1W97W9p
+	nnyojT1GsB9AqVIX0AmN8cNltffovfhw1lZolSyXlZJ61iq/J0YNgXYYYOyoJijwERdhnZbb+0X
+	hqQttkJJJALxM1wRMMLgFU+qlxbPHdfcxieL8C6zlV5OFfpwFDtFWJT7Cn+aoiGaCUIL88RvzxL
+	Uuo6JpY5+ZNxyNtuNGgW2CxD7R/6m
+X-Received: by 2002:a05:6000:2997:10b0:4b7:760c:70db with SMTP id ffacd0b85a97d-4effb7a700cmr12168811f8f.4.1798117480611;
+        Thu, 24 Dec 2026 05:04:40 -0800 (PST)
 Received: from claudiu-TUXEDO-InfinityBook-Pro-AMD-Gen9.. ([2a02:2f04:6106:d400:dc87:53ff:bc66:8841])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm39817442f8f.53.2026.12.24.05.04.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm39817442f8f.53.2026.12.24.05.04.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:04:36 -0800 (PST)
+        Thu, 24 Dec 2026 05:04:40 -0800 (PST)
 From: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 X-Google-Original-From: Claudiu Beznea <claudiu.beznea@kernel.org>
 To: geert+renesas@glider.be,
@@ -90,17 +90,18 @@ Cc: claudiu.beznea@tuxon.dev,
 	devicetree@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
 	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Subject: [PATCH 1/6] arm64: dts: renesas: rz-smarc: Add CAN transceiver node
-Date: Thu, 24 Dec 2026 15:04:17 +0200
-Message-ID: <20261224130422.481754-2-claudiu.beznea@kernel.org>
+Subject: [PATCH 3/6] arm64: dts: renesas: r9a07g044c2-smarc: Document CAN transceiver standby control
+Date: Thu, 24 Dec 2026 15:04:19 +0200
+Message-ID: <20261224130422.481754-4-claudiu.beznea@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261224130422.481754-1-claudiu.beznea@kernel.org>
 References: <20261224130422.481754-1-claudiu.beznea@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_050438_689380_B1CF662E 
-X-CRM114-Status: GOOD (  11.30  )
+X-CRM114-CacheID: sfid-20261224_050442_593008_950F23B2 
+X-CRM114-Status: UNSURE (   8.46  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,224 +124,38 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-The RZ SMARC carrier board has a TCAN1046V-Q1 dual CAN transceiver whose
-standby inputs are controlled by the GPIO8_CAN0_STB and GPIO9_CAN1_STB
-signals.
+Add GPIO8_CAN0_STB and GPIO9_CAN1_STB defines to document how to enable
+standby state control of the CAN transceivers on the RZ/G2LC SMARC EVK. The
+control is available only when the SW7 (CAN0) or SW8 (CAN1) DIP-switch is
+set to the OFF position, which routes the transceiver standby pin to the
+SoC GPIO.
 
-Add a device tree node for the CAN transceiver using the "ti,tcan1046"
-compatible with "nxp,tja1048" as fallback. This allows putting the
-transceiver into standby mode when the CAN interfaces are down, to save
-power.
+No functional change intended. The defines are added only for documentation
+purposes.
 
 Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 ---
- .../boot/dts/renesas/rz-smarc-common.dtsi     | 19 +++++++++++++++++++
- .../dts/renesas/rzg2l-smarc-pinfunction.dtsi  | 16 ----------------
- .../dts/renesas/rzg2lc-smarc-pinfunction.dtsi |  9 ---------
- arch/arm64/boot/dts/renesas/rzg2lc-smarc.dtsi | 13 +++++++++++++
- .../dts/renesas/rzg2ul-smarc-pinfunction.dtsi | 18 ------------------
- arch/arm64/boot/dts/renesas/rzg2ul-smarc.dtsi | 18 ++++++++++++++++++
- 6 files changed, 50 insertions(+), 43 deletions(-)
+ arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/renesas/rz-smarc-common.dtsi b/arch/arm64/boot/dts/renesas/rz-smarc-common.dtsi
-index 63fa5cf1061b..0fa4ddbb1b10 100644
---- a/arch/arm64/boot/dts/renesas/rz-smarc-common.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rz-smarc-common.dtsi
-@@ -32,6 +32,23 @@ chosen {
- 		stdout-path = "serial0:115200n8";
- 	};
+diff --git a/arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts b/arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts
+index ee5bf2c58051..7fca19232308 100644
+--- a/arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts
++++ b/arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts
+@@ -50,6 +50,13 @@
+ /* Please set SW_I2S0_I2S1. Default value is 0 */
+ #define SW_I2S0_I2S1   0
  
-+	can_transceiver: can-phy {
-+		compatible = "ti,tcan1046", "nxp,tja1048";
-+		#phy-cells = <1>;
-+		max-bitrate = <8000000>;
-+		standby-gpios =
-+#if GPIO8_CAN0_STB == 0
-+				<&pinctrl RZG2L_GPIO(42, 2) GPIO_ACTIVE_HIGH>,
-+#else
-+				<0>,
-+#endif
-+#if GPIO9_CAN1_STB == 0
-+				<&pinctrl RZG2L_GPIO(42, 3) GPIO_ACTIVE_HIGH>;
-+#else
-+				<0>;
-+#endif
-+	};
++/*
++ * To enable CAN transceiver standby state control for CAN channel 1:
++ *  - Set DIP-Switch SW8 to OFF position
++ *  - Set GPIO9_CAN1_STB to 0
++ */
++#define GPIO9_CAN1_STB	0
 +
- 	snd_rzg2l: sound {
- 		compatible = "simple-audio-card";
- 		simple-audio-card,format = "i2s";
-@@ -84,10 +101,12 @@ &canfd {
- 	status = "okay";
- 
- 	channel0 {
-+		phys = <&can_transceiver 0>;
- 		status = "okay";
- 	};
- 
- 	channel1 {
-+		phys = <&can_transceiver 1>;
- 		status = "okay";
- 	};
- };
-diff --git a/arch/arm64/boot/dts/renesas/rzg2l-smarc-pinfunction.dtsi b/arch/arm64/boot/dts/renesas/rzg2l-smarc-pinfunction.dtsi
-index ee141993d93a..4b843dcd9186 100644
---- a/arch/arm64/boot/dts/renesas/rzg2l-smarc-pinfunction.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzg2l-smarc-pinfunction.dtsi
-@@ -17,27 +17,11 @@ can0_pins: can0 {
- 			 <RZG2L_PORT_PINMUX(11, 0, 2)>; /* RX */
- 	};
- 
--	/* SW7 should be at position 2->3 so that GPIO8_CAN0_STB line is activated */
--	can0-stb-hog {
--		gpio-hog;
--		gpios = <RZG2L_GPIO(42, 2) GPIO_ACTIVE_HIGH>;
--		output-low;
--		line-name = "can0_stb";
--	};
--
- 	can1_pins: can1 {
- 		pinmux = <RZG2L_PORT_PINMUX(12, 1, 2)>, /* TX */
- 			 <RZG2L_PORT_PINMUX(13, 0, 2)>; /* RX */
- 	};
- 
--	/* SW8 should be at position 2->3 so that GPIO9_CAN1_STB line is activated */
--	can1-stb-hog {
--		gpio-hog;
--		gpios = <RZG2L_GPIO(42, 3) GPIO_ACTIVE_HIGH>;
--		output-low;
--		line-name = "can1_stb";
--	};
--
- 	gpt_pins: gpt {
- 		pinmux = <RZG2L_PORT_PINMUX(43, 0, 2)>, /* GTIOC4A */
- 			 <RZG2L_PORT_PINMUX(43, 1, 2)>; /* GTIOC4B */
-diff --git a/arch/arm64/boot/dts/renesas/rzg2lc-smarc-pinfunction.dtsi b/arch/arm64/boot/dts/renesas/rzg2lc-smarc-pinfunction.dtsi
-index 92ec7935025c..285b73f030d4 100644
---- a/arch/arm64/boot/dts/renesas/rzg2lc-smarc-pinfunction.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzg2lc-smarc-pinfunction.dtsi
-@@ -13,7 +13,6 @@ &pinctrl {
- 	pinctrl-names = "default";
- 
- #if SW_SCIF_CAN
--	/* SW8 should be at position 2->1 */
- 	can1_pins: can1 {
- 		pinmux = <RZG2L_PORT_PINMUX(40, 0, 3)>, /* TxD */
- 			 <RZG2L_PORT_PINMUX(40, 1, 3)>; /* RxD */
-@@ -21,14 +20,6 @@ can1_pins: can1 {
- #endif
- 
- #if SW_RSPI_CAN
--	/* SW8 should be at position 2->3 so that GPIO9_CAN1_STB line is activated */
--	can1-stb-hog {
--		gpio-hog;
--		gpios = <RZG2L_GPIO(44, 3) GPIO_ACTIVE_HIGH>;
--		output-low;
--		line-name = "can1_stb";
--	};
--
- 	can1_pins: can1 {
- 		pinmux = <RZG2L_PORT_PINMUX(44, 0, 3)>, /* TxD */
- 			 <RZG2L_PORT_PINMUX(44, 1, 3)>; /* RxD */
-diff --git a/arch/arm64/boot/dts/renesas/rzg2lc-smarc.dtsi b/arch/arm64/boot/dts/renesas/rzg2lc-smarc.dtsi
-index 0d4c6b37d7a7..5413d74ef35e 100644
---- a/arch/arm64/boot/dts/renesas/rzg2lc-smarc.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzg2lc-smarc.dtsi
-@@ -46,6 +46,15 @@ sound-card {
- };
- 
- #if (SW_SCIF_CAN || SW_RSPI_CAN)
-+&can_transceiver {
-+	standby-gpios = <0>,
-+#if SW_RSPI_CAN && GPIO9_CAN1_STB == 0
-+			<&pinctrl RZG2L_GPIO(44, 3) GPIO_ACTIVE_HIGH>;
-+#else
-+			<0>;
-+#endif
-+};
-+
- &canfd {
- 	pinctrl-0 = <&can1_pins>;
- 
-@@ -54,6 +63,10 @@ channel0 {
- 	};
- };
- #else
-+&can_transceiver {
-+	status = "disabled";
-+};
-+
- &canfd {
- 	/delete-property/ pinctrl-0;
- 	/delete-property/ pinctrl-names;
-diff --git a/arch/arm64/boot/dts/renesas/rzg2ul-smarc-pinfunction.dtsi b/arch/arm64/boot/dts/renesas/rzg2ul-smarc-pinfunction.dtsi
-index 0be666c9049f..1ca96dbbfdf3 100644
---- a/arch/arm64/boot/dts/renesas/rzg2ul-smarc-pinfunction.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzg2ul-smarc-pinfunction.dtsi
-@@ -17,29 +17,11 @@ can0_pins: can0 {
- 			 <RZG2L_PORT_PINMUX(1, 2, 3)>; /* RX */
- 	};
- 
--#if (SW_ET0_EN_N)
--	can0-stb-hog {
--		gpio-hog;
--		gpios = <RZG2L_GPIO(2, 2) GPIO_ACTIVE_HIGH>;
--		output-low;
--		line-name = "can0_stb";
--	};
--#endif
--
- 	can1_pins: can1 {
- 		pinmux = <RZG2L_PORT_PINMUX(2, 0, 3)>, /* TX */
- 			 <RZG2L_PORT_PINMUX(2, 1, 3)>; /* RX */
- 	};
- 
--#if (SW_ET0_EN_N)
--	can1-stb-hog {
--		gpio-hog;
--		gpios = <RZG2L_GPIO(2, 3) GPIO_ACTIVE_HIGH>;
--		output-low;
--		line-name = "can1_stb";
--	};
--#endif
--
- 	i2c0_pins: i2c0 {
- 		pins = "RIIC0_SDA", "RIIC0_SCL";
- 		input-enable;
-diff --git a/arch/arm64/boot/dts/renesas/rzg2ul-smarc.dtsi b/arch/arm64/boot/dts/renesas/rzg2ul-smarc.dtsi
-index 433860987f73..68cff1181bb2 100644
---- a/arch/arm64/boot/dts/renesas/rzg2ul-smarc.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzg2ul-smarc.dtsi
-@@ -10,11 +10,29 @@
- #include "rz-smarc-common.dtsi"
- 
- #if (!SW_ET0_EN_N)
-+&can_transceiver {
-+	status = "disabled";
-+};
-+
- &canfd {
- 	/delete-property/ pinctrl-0;
- 	/delete-property/ pinctrl-names;
- 	status = "disabled";
- };
-+#else
-+&can_transceiver {
-+	standby-gpios =
-+#if GPIO8_CAN0_STB == 0
-+			<&pinctrl RZG2L_GPIO(2, 2) GPIO_ACTIVE_HIGH>,
-+#else
-+			<0>,
-+#endif
-+#if GPIO9_CAN1_STB == 0
-+			<&pinctrl RZG2L_GPIO(2, 3) GPIO_ACTIVE_HIGH>;
-+#else
-+			<0>;
-+#endif
-+};
- #endif
- 
- &cpu_dai {
+ #include "r9a07g044c2.dtsi"
+ #include "rzg2lc-smarc-som.dtsi"
+ #include "rzg2lc-smarc.dtsi"
 -- 
 2.43.0
 
