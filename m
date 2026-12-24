@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EBB0606A31A
-	for <linux-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 12:24:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2637E606A69B
+	for <linux-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 12:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bSnW99wU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxCmG3kj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bfDzYW7w;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnHSTUQI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=52W3ZHkjGXNy129qmHPDUb6yG5UVfRPu2+qCXogqQyA=; b=bSnW99wUJ28lwNbwhlmYF03mW2
-	6jj+GHDBlI1vkxsHnygYsLhPdD3sIJBYCmq5CEdoSEuIzFQgt5aUnZjdZBDW1KA8xadXCFP9+Ehd1
-	GVs1F63t9SHQrrs3tm9JINBX6gxTeXusQTi1B+6paLi857nUjvDllx6tM62Da9BT6r2uxiXnuPuv4
-	M1NPIm43cWICsawmY46khOdAuXUqcyFfFmprbKvE6xT2ItacxWLXUdxgRVTtRSeyK7LGcdbE2Z2zp
-	yc3R+IZR0JKgzLnx/pJrxUt1oFXZdkFe2qIJtKtK4zUG3wI9DKUxpEUxRx0RqssWFCsBJYoSnsfWo
-	zQGVXKIA==;
+	bh=52W3ZHkjGXNy129qmHPDUb6yG5UVfRPu2+qCXogqQyA=; b=bfDzYW7w8qXlbmyc0xl1mwQj4V
+	SBoi/Q2WsR1JOllLpOmhytMubwbr7uXTnAoiAqOmWxE/d6uKdpAULFbcnTXV7dMFyagCrftpT9y+f
+	5LmJAoNLYNL6iQGdCSDkAWV7MoxLlOLwMBWOVWWHNZfExC/woW/G3RcBcu/bbxOr0+TT7V2jvWa7v
+	PGNAqMbt4XFZvfpcE+oAvCN4Ac5Pv8ui9VojyYvetEDWk+AZvW8Z+XKHOtz19ZvlentxntGx99+o+
+	DavNPU/X7rMwlUjnrkTOJQRvQfM3F3SAqF42KR4NT9EZJspH2QM5NWyPkFPNAI1jNvWGIffvQJdTa
+	/FNKppAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xghrQ-0000000F2MI-3XE8;
-	Thu, 24 Dec 2026 12:23:56 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xghsD-0000000F2Vo-0OZT;
+	Thu, 24 Dec 2026 12:24:45 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xghrP-0000000F2MC-1CoD
+	id 1xghsC-0000000F2VW-1OrX
 	for linux-riscv@lists.infradead.org;
-	Thu, 24 Dec 2026 12:23:55 +0000
+	Thu, 24 Dec 2026 12:24:44 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id A8BF540581;
-	Thu, 24 Dec 2026 12:23:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0992B1F000DA;
-	Thu, 24 Dec 2026 12:23:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id C08AD40B2A;
+	Thu, 24 Dec 2026 12:24:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1991C1F000D9;
+	Thu, 24 Dec 2026 12:24:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115034;
+	s=k20260515; t=1798115083;
 	bh=6O8rdKJf3LCvSAbJTYAt9lfc7HvT3fvlI020awCrSAM=;
 	h=From:To:Cc:Subject:Date;
-	b=cxCmG3kjttE1IvHDiJBMcVu1dRWs+ecA3nN7tv75AxDWXZWvUbIY+hc4yisKOX2DM
-	 7pmssRvNA5YFs1lmY16kgOaD7zfaB3rU2e2mV2EDQNXqolKQrqS2kA9btVXy67bIk5
-	 QD+TnGKZTtN7tOuC7Q/eD2IfX/BdgwdrC+2q2dvTfGZal4VKWWnlW5ZC6qnyvtESzh
-	 buXxvwo+u/IOuf+4ihMQetk+qlUVDtPBks/B5ctdE5yQ5bhueOeohjsLZL2dUIKp+d
-	 In5i6moZm5w64uDdmaZZ/kV+ALhlZXevm565qe5Gcf4ASTuOUKsZmMrIDPYm0Stwab
-	 xgChhuHwIejIg==
+	b=OnHSTUQI/Ml6o78prTS5oxHhHBif6of6V8j5CvOSBYIq+FpxSzWMwHc8qozsOrDbZ
+	 g9POrEExS6AhLHwfAGsyfCCTFs4pJ3skt+u4CUH6iThg6NaSlCjDjSL4+pHqG5Y8k4
+	 7sB71BAXSTCtLyUZq7hd3itn5RYuC0mINE+5sHry1fjCqD8ByegDzi7FnOhLZlTZdx
+	 bGFFiq+AM3qlT9q38gg7J1e5nVSKZ7CwkXUZcO22O3Y+7bDnaNx2P18XhvBJwtNUqb
+	 2fgiReEjJj98FxhQCZctSgVBqki3605wfeINn/iMc22LS192lA2FWBoaOJm4USPgMw
+	 uU7UyACmUrevg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -62,9 +62,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
 	x86@kernel.org
-Subject: [PATCH v4 00/10] tpm: vtpm_proxy: Wait for responses on proxy_dev->wq
-Date: Thu, 24 Dec 2026 14:23:29 +0200
-Message-ID: <20261224122339.2024392-1-jarkko@kernel.org>
+Subject: [PATCH v4 00/10] tpm: vtpm_proxy: vTPM proxy driver refurbishment
+Date: Thu, 24 Dec 2026 14:24:24 +0200
+Message-ID: <20261224122434.2024757-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -185,7 +185,7 @@ Jarkko Sakkinen (10):
 
 
 base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
--- 
+--
 2.47.3
 
 
