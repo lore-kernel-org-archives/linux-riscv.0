@@ -2,122 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3062606A31A
-	for <linux-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 10:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73193606A321
+	for <linux-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 10:28:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u36ay9Y4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XVW7+VE9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MHA7VqH5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxPZriui
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iiXXq33BrCU8QH/aew5Q8rCqa8vHYVXUFKHq6XQVrnA=; b=u36ay9Y47HG7MtprWDShUjGeuF
-	LjXVon5YlU4tmdwGpJ54QU9aU2WGzOZzxdY9kD3FOa0px83jokktvwVkCVFZjPHj89/RCwkMFUGzZ
-	7eO8uU34MUoT/xwW3hlclGOjSKHTKYPcZuDGvqDxTnAuCLe/3BeTF3KN3E1Qg1hzcdiCzpieNoWDN
-	rDH4osm3WJIXm1Sk5PNo1t0QR1w7YADqggJvhdiPq8UTXYhNuxikr9PoeQjhtfvNXRDTtH5cb847T
-	/Uxs4iBd7b7FZXaee57INGaI2TSJZ4ExEtMLN1tCU5MlM60/jh3dsAw3sjNQY5jZenhZrDXOvA5I/
-	7t0b7IsA==;
+	bh=3fMtW3PR5gl4vBbiO60NEwOmKCOf8w2DnTZeo3cg/+I=; b=MHA7VqH51Ko7qr6UZNXlzjoY9T
+	K43ZAhAJQoOVePW1JicMx6NhTnOJW5KoAh30SBLVEpKxf8Ov5dY9AusaID+nm3iL9kgOyo8732GpY
+	aXLePGFfWj2ygLrJ+/zED/LsDmHDaQzq5F7YMijwI3HzFrOot46fxcSF27LmBDQZNGMW3b0Oa/PzB
+	6SdDEFZQ/wLQ9kKLrR/Yjo2wwRayBghZD0qtVumNCUW/l59x+n79f1FpS7iA/C3opn43MLAdPDD9I
+	fCH8yzUK2bqYwZRZKaM8hQ8dLwZqwJ8JxzvQEEIAQFLL3BNtfh6qz6AaqCvtWcldT1Fud7loIX6kj
+	k7yH6fwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgg0z-0000000EtH1-1j0T;
-	Thu, 24 Dec 2026 10:25:42 +0000
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
+	id 1xgg3s-0000000EtZt-3I0s;
+	Thu, 24 Dec 2026 10:28:40 +0000
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgg0w-0000000EtGJ-40ag
+	id 1xgg3p-0000000EtZ4-2KAr
 	for linux-riscv@lists.infradead.org;
-	Thu, 24 Dec 2026 10:25:40 +0000
-Received: by mail-pl1-x634.google.com with SMTP id d9443c01a7336-2f59f770a06so15962285ad.1
-        for <linux-riscv@lists.infradead.org>; Thu, 24 Dec 2026 02:25:38 -0800 (PST)
+	Thu, 24 Dec 2026 10:28:39 +0000
+Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-38a3a7cb097so5282583eec.0
+        for <linux-riscv@lists.infradead.org>; Thu, 24 Dec 2026 02:28:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798107938; x=1798712738; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5Kk+qoJRym1k2VQyhSG3akUHDs4BTZMmcsUDdtVvR+I=;
-        b=XVW7+VE9ZAb34DIIXVn/O4yJt7DLp7HdyEi5aTRsqoSE1grcObTvAIzE6cAszcvtmI
-         E+x2geGQjL7k/lR7kHVdjoVSisSlr4SPFDtGmXWkQD4p9eOkZz045MqsxXFd7ZSft3Lp
-         nunTcfiE1vqKXYPTQwayyuRu5MwbjX2eyTDfKiOUUvg8KsV6q5Ep1sfiFcRWlU9/nRJ2
-         peQnHPjhyvvVDhi9z47Qe5rubUGluuG7r01YmYYrE+Q0zUPFVIINKf8v8gIeh/E7Nn1+
-         ChvoacQKbo4NT/iUhqc7irCFqM2qMmjAqSZAXs6XfdyVjzI+mO7tbVSprFYTKSW9PbVm
-         zWaA==
+        d=gmail.com; s=20260707; t=1798108117; x=1798712917; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hUQnbGLOJ+/vX96+0CaXPq6qw7vqVe0c5BK8FHyKWto=;
+        b=lxPZriuirqI/zVJoHbaGGOz6to1fev42ECDc4hauCkPb5hAqLRj5nukOGGooABVPmT
+         jWEzVDAlv90ilsfgIUHyoqbWrDC27ApR5B99htNqLzWvkq/NGnnYbfwXDkRYm6Ujl6s7
+         +ltPJmKOGblm8cLXZBCpAPctWc3+KL+9I+QyKN0vMJNo3XFROjHtpU1LUWDK0tsvglPQ
+         bIWDodcQdx7mXGxjxl2sgqS0f0kSxiamhYIllWiEmoFrxqVr9CYu9jooUV65zADCRP21
+         Qt94x6+PlsmAw4HGLI9ddIKiJPmm9iEBhZbye6eqCyLMs2BnWtkXp20T7sDL7jpU4hbl
+         keQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798107938; x=1798712738;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5Kk+qoJRym1k2VQyhSG3akUHDs4BTZMmcsUDdtVvR+I=;
-        b=G8GlubwNYKuxX3AVXtUTT6ZIB7+tVKCgb5GUaV591yqyyxWzdW9yJ3NOGDHn4aygu8
-         uTeQr5BrJY7IZYVaMgTkzfQr2zAYXft2AMGlNR3u1uoUVTvZoQyFLxk9MUp+1a/G4JJY
-         jBVhwFi20JpGy1w/xxTukQB3V2PemCcL7rxPRRAUmWehj3Ncfwb+p3EU/Jwyav350O1i
-         T7E5rdmez/ntEhMwYUqIzlUEsXIeux43gWoIClZkyZweFycIrVnck2O4VfyDeFAL8tcX
-         5c8eEi+CHHMsnKGP1KhdXlpBgqepdS05e1Jw6e+3JuVBsLdayPM5r7+vVF87Io2cC3aR
-         Acsg==
-X-Forwarded-Encrypted: i=1; AL+hErGevkFPGKwemCr33mIZo/NQOPiuDbT611jrUOhCoYu4VenhqK3mwOXcfIl3119jGtdiEFThpCiXahsooA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEPX6ARdgWNK1hIjec/YsH8u/s4MHxd686kmWeLuOqk1Nn3RH3J
-	5Ag7yIFNrrKCiwq+7XRqjymlciCe7mZ6FWCxVzbwaHfRzR0HGX/OGmtV
-X-Gm-Gg: AZFdTZf0QKPdXm6G7p99ELs6LEu0VQwodbpPpZ18FsD/HF95+RJ6cMJ7gI0dsDzby3M
-	Nvm+IN+2EaQr/Pf54r3SxlvYDQihGKR/FPZgdfugKUPItFVqLQb95BYDfvdDF5f1hkT2spigIWJ
-	5Q42EDrIe4OX7MX26uAG2efVPveJJ8jJ0Q1+8FyOCia/j1FOiZnvsMCnSrhtnyZAPm3Cp32jRt7
-	Q9UXOncQfjEPaV20ZBNbCE84KbyZYOBVnLo7AovH9853GhwC9CVy7/Rq8FxU0lLYq5fd4pD4xOO
-	qFRF4T6D4bPi6Tw+n+ILUKuhFcqeguvFe3oM4Zz+DErqR4QIVXGxtFJC+BrC1fVT2wOre9KwB/i
-	c6EEsvCsGRu5SSuDJ1u8Z/XoF6qsBL/KLWd6Oesg7xGpQD5H0QyymiEGHgRtg6vv4FHzdYRN8Hv
-	+zfhyx27v5wlI1qW64oNRrGWcQJmqttZ9C9+MqmJ0i3aFF6Wr2IPi+vfftHweXxfQ0phvy43QWn
-	Pp1F838ehfb4rfEvvzDbyp9fmHf4zL8Rcz/7Y4J/ACoSTPnTsofTbqefi09AH58gPcHNZawlKvj
-	uYWHpeFdToHDTXx2z4jNwn+qIrXLDkMrBa3E6uFL0yqEj3cWGv622Z36WIOF3FJLam5bQ3hlvjf
-	6adM=
-X-Received: by 2002:a17:903:94b:b0:2f7:6f9a:34ea with SMTP id d9443c01a7336-2f77210e8ecmr64413175ad.14.1798107937280;
-        Thu, 24 Dec 2026 02:25:37 -0800 (PST)
-Received: from localhost ([2.27.148.108])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm113540055ad.52.2026.12.24.02.25.36
+        d=1e100.net; s=20260707; t=1798108117; x=1798712917;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hUQnbGLOJ+/vX96+0CaXPq6qw7vqVe0c5BK8FHyKWto=;
+        b=SCFmHOWQsGtCZn8T/0AyQfB5+k+W7Kvz8iwASB4Zv+L6MKHiSPe8g2m3JSpzVePySe
+         xlvSdbZhRcwhU8LFaDOh10ovGi6kggVVvE0hGQWp3HJupzY2fXamrGCOp0FIeVUgyra0
+         TN818i+jYH1mXdNBbJdabzVRaCLtdIhzqHIOMhrU+taT7a1QpwIWXvmkovEakgC3Pfh+
+         aV5JWhvaqwluZ3gsrxIgOhIFNorXrpA0Wt6mEfqjjlOkGbKWZykzVSEB1CDj0xvHtds0
+         1eRQkfo4TsZYz8t5Ac1J6XAfbfCBlRtGxltv2UtG5UK3ko/Jl9F7TlxlHbGa0lvXyKbG
+         ZH+w==
+X-Forwarded-Encrypted: i=1; AL+hErGKhjBBPRu0llFV+3eFiuBgbmJd0eQy7DWbQSN1WzrAaSgxSwI/AhkuDjUZIDirGBs/scAijwYdnXQT6w==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGEeNj9PTrbJjTuXTSqUZoyhJ0zanos4yoJf7bNda/5Qqv58YL4
+	N9l0lOT0aCui9K/DMMpJetPIDYpsG9CnduATxaT0XGroeIzNY1mfuv6R
+X-Gm-Gg: AZFdTZcAMW19K+NP2GuGipNoWcMIleYwIQTFoy7k9+GlWJt+1LuH0ch30e/iWKjxlII
+	OwALeIU9Dp4U57Af0j4SrOB0caI0bu0brIHB8ADKqfsQqaAzYyD2Hbk+R6beywtHoD7Si6x3V6C
+	MvTkLTKxT1VQSf1/fYuXFEGsQkFfmeFUwlFoGyb3DGGgOWz6/HgJCnf+yJbgzFkHmaQSzJnW0BA
+	lugAVb7jFrOdrulWgH7rZKc0xkWPayW5AX2fpBeiMZrRL22AQdXpOGlOL9uuCUkkvfQqy31kaKf
+	pwiKkeLFcAHQNHO7Q6DrtVMFlVY5UmCRZWBTbGenqrr9US0qEmC9D1rhjHMLLlwoP8Q/UV4+gUc
+	xjdW0xWzfo6J6G/c73kv+JOwwl2AppBczEVyYLsUFkedbeGk3DVKdMxV2cL36rnOUYfjszki7vE
+	EcTVz/u9OUNMrpxKg9lzgiG/xAAFhGBH/DjmbSPm8cVhS6ku7DUv1oXISBreIZYiF3bedufu6dK
+	Ye1XVApBRRo3bfpIigjhCnMImtb00pOJTvFiLCDN7wDC3ifLYj7O6dQr/xbiaH9qmar23hjWgbo
+	UtbvZvL6TZ7zSwhpOOMb/L2xV9LSKj1uFZWxk7Y6EX3nrO1hsAUFvSJrB7UgsK73anWIljtHV5v
+	8h+xXXYzBatOQUrxOtw7mJ6fWmp5huEXZ96lpfcc0KzgB99sdCRgENpZMOPqlTw==
+X-Received: by 2002:a05:7300:1158:10b0:38d:2282:5d9b with SMTP id 5a478bee46e88-38d22825e5bmr1047344eec.20.1798108116673;
+        Thu, 24 Dec 2026 02:28:36 -0800 (PST)
+Received: from Soun.skbroadband ([211.176.214.155])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm16305497eec.16.2026.12.24.02.28.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:25:36 -0800 (PST)
-From: Han Gao <rabenda.cn@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Han Gao <rabenda.cn@gmail.com>,
-	Han Gao <gaohan@iscas.ac.cn>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	netdev@vger.kernel.org,
+        Thu, 24 Dec 2026 02:28:36 -0800 (PST)
+From: Kyungjae Lee <holyting07@gmail.com>
+To: anup@brainfault.org,
+	atish.patra@linux.dev
+Cc: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
 	linux-riscv@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Chen Wang <unicorn_wang@outlook.com>,
-	Yao Zi <me@ziyao.cc>,
-	Thomas Gleixner <tglx@kernel.org>,
-	devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	sophgo@lists.linux.dev,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Chao Wei <chao.wei@sophgo.com>,
-	linux-kernel@vger.kernel.org,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Chen Wang <chen.wang@linux.dev>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
-Date: Thu, 24 Dec 2026 18:25:30 +0800
-Message-ID: <20261224102531.2999727-1-rabenda.cn@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261224-sloppy-stoat-of-joy-8d669b@quoll>
-References: 
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] RISC-V: KVM: Disable vector instructions when userspace disables V
+Date: Thu, 24 Dec 2026 19:28:19 +0900
+Message-ID: <20261224102819.4149585-1-holyting07@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_022539_002041_1DF79BF8 
-X-CRM114-Status: GOOD (  15.62  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261224_022837_599962_125E1B8F 
+X-CRM114-Status: GOOD (  13.27  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -130,73 +106,130 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+KVM resets the FP state of the vCPU when userspace changes its ISA, but
+not the vector state.  If userspace disables V, sstatus.VS stays enabled
+and the guest can still use vector instructions.  But KVM doesn't load the
+vector registers of a vCPU without V, so the guest sees what the host left
+in them.
 
-On Thu, 24 Dec 2026 11:10:33 +0100 Krzysztof Kozlowski <krzk@kernel.org> wrote:
+Set sstatus.VS according to the new ISA too.  Do it in a new function that
+kvm_riscv_vcpu_vector_reset() also uses, because the vector registers must
+keep the values that userspace may have set before.
 
-> On Wed, Dec 16, 2026 at 08:45:42PM +0800, Han Gao wrote:
-> > Allow each SG2042 PCIe host controller to specify its local NUMA node.
-> > 
-> > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> > ---
-> >  Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml | 4 ++++
-> >  1 file changed, 4 insertions(+)
-> > 
-> > diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> > index ab482488b0475368cd85b86698d6f82d94eea8c0..8259d46e836ebb30227ed02e98b38d08200c9655 100644
-> > --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> > +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> > @@ -34,6 +34,10 @@ properties:
-> >  
-> >    msi-parent: true
-> >  
-> > +  numa-node-id:
-> 
-> : true
-> 
-> You do not need to redefine standard properties.
+An AI assistant was used to find the bug and to write the fix.
 
-It seems this was previously described in numa.txt,
-but that file appears to be completely gone now.
+Fixes: 0f4b82579716 ("riscv: KVM: Add vector lazy save/restore support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
+---
+Tested under QEMU: vector instructions now trap in a guest without V, and
+vector registers set by userspace survive the change of another extension.
+The get-reg-list selftest passes.  Stable kernels need a small backport.
 
-However, of_numa.c still uses these attributes.
+I'll send a reproducer to the maintainers privately.
 
-$ rg numa-node-id | grep -v dts
-drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-drivers/of/of_numa.c:    * "numa-node-id" property
-drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-drivers/of/of_numa.c:   *  "numa-node-id".  Any other type of error indicates
-drivers/of/of_numa.c:  pr_warn("Invalid \"numa-node-id\" property in node %pOFn\n",
+ arch/riscv/include/asm/kvm_vcpu_vector.h |  5 +++++
+ arch/riscv/kvm/vcpu_onereg.c             |  2 ++
+ arch/riscv/kvm/vcpu_vector.c             | 19 ++++++++++++++-----
+ 3 files changed, 21 insertions(+), 5 deletions(-)
 
-$ rg numa-node-id | grep binding
+diff --git a/arch/riscv/include/asm/kvm_vcpu_vector.h b/arch/riscv/include/asm/kvm_vcpu_vector.h
+index 50d4789b9c..ca165a9c3d 100644
+--- a/arch/riscv/include/asm/kvm_vcpu_vector.h
++++ b/arch/riscv/include/asm/kvm_vcpu_vector.h
+@@ -26,6 +26,7 @@ static __always_inline void __kvm_riscv_vector_restore(struct kvm_cpu_context *c
+ 	__riscv_v_vstate_restore(&context->vector, context->vector.datap);
+ }
+ 
++void kvm_riscv_vcpu_vector_update_vs(struct kvm_vcpu *vcpu);
+ void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu);
+ void kvm_riscv_vcpu_guest_vector_save(struct kvm_cpu_context *cntx,
+ 				      unsigned long *isa);
+@@ -59,6 +60,10 @@ static __always_inline void __kvm_riscv_vector_restore(struct kvm_cpu_context *c
+ {
+ }
+ 
++static inline void kvm_riscv_vcpu_vector_update_vs(struct kvm_vcpu *vcpu)
++{
++}
++
+ static inline void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu)
+ {
+ }
+diff --git a/arch/riscv/kvm/vcpu_onereg.c b/arch/riscv/kvm/vcpu_onereg.c
+index f16e25098a..d159d17dcd 100644
+--- a/arch/riscv/kvm/vcpu_onereg.c
++++ b/arch/riscv/kvm/vcpu_onereg.c
+@@ -133,6 +133,7 @@ static int kvm_riscv_vcpu_set_reg_config(struct kvm_vcpu *vcpu,
+ 				  (reg_val & KVM_RISCV_BASE_ISA_MASK);
+ 			vcpu->arch.isa[0] = reg_val;
+ 			kvm_riscv_vcpu_fp_reset(vcpu);
++			kvm_riscv_vcpu_vector_update_vs(vcpu);
+ 		} else {
+ 			return -EBUSY;
+ 		}
+@@ -515,6 +516,7 @@ static int riscv_vcpu_set_isa_ext_single(struct kvm_vcpu *vcpu,
+ 		else
+ 			return -EINVAL;
+ 		kvm_riscv_vcpu_fp_reset(vcpu);
++		kvm_riscv_vcpu_vector_update_vs(vcpu);
+ 	} else {
+ 		return -EBUSY;
+ 	}
+diff --git a/arch/riscv/kvm/vcpu_vector.c b/arch/riscv/kvm/vcpu_vector.c
+index fefc2857f7..dba19c94df 100644
+--- a/arch/riscv/kvm/vcpu_vector.c
++++ b/arch/riscv/kvm/vcpu_vector.c
+@@ -18,22 +18,31 @@
+ #include <asm/vector.h>
+ 
+ #ifdef CONFIG_RISCV_ISA_V
+-void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu)
++/* Enable or disable the vector unit of the guest according to its ISA */
++void kvm_riscv_vcpu_vector_update_vs(struct kvm_vcpu *vcpu)
+ {
+-	unsigned long *isa = vcpu->arch.isa;
+ 	struct kvm_cpu_context *cntx = &vcpu->arch.guest_context;
+ 
+ 	cntx->sstatus &= ~SR_VS;
++	if (riscv_isa_extension_available(vcpu->arch.isa, V))
++		cntx->sstatus |= SR_VS_INITIAL;
++	else
++		cntx->sstatus |= SR_VS_OFF;
++}
++
++void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu)
++{
++	unsigned long *isa = vcpu->arch.isa;
++	struct kvm_cpu_context *cntx = &vcpu->arch.guest_context;
+ 
+ 	cntx->vector.vlenb = riscv_v_vsize / 32;
+ 
+ 	if (riscv_isa_extension_available(isa, V)) {
+-		cntx->sstatus |= SR_VS_INITIAL;
+ 		WARN_ON(!cntx->vector.datap);
+ 		memset(cntx->vector.datap, 0, riscv_v_vsize);
+-	} else {
+-		cntx->sstatus |= SR_VS_OFF;
+ 	}
++
++	kvm_riscv_vcpu_vector_update_vs(vcpu);
+ }
+ 
+ static void kvm_riscv_vcpu_vector_clean(struct kvm_cpu_context *cntx)
 
-Nothing
+base-commit: 113be58dcf981c1f50232eb808b242d2bd96bc50
+-- 
+2.43.0
 
-Thanks,
-Han
-
-> 
-> Best regards,
-> Krzysztof
-> 
-> 
-> _______________________________________________
-> linux-riscv mailing list
-> linux-riscv@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-riscv
-> 
-
-Sent using hkml (https://github.com/sjp38/hackermail)
 
 _______________________________________________
 linux-riscv mailing list
