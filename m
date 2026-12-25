@@ -2,66 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8A8A606A31A
-	for <linux-riscv@archiver.kernel.org>; Fri, 25 Dec 2026 12:11:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C64606A31A
+	for <linux-riscv@archiver.kernel.org>; Fri, 25 Dec 2026 12:40:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ipN+NNiN;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=EXbTxAq4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ccb3UMjq;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Lfro0LDD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:References:Date:From:Cc:In-Reply-To:
-	Message-Id:Mime-Version:Subject:To:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SGBex3wJOMGMEHCcJpkYnOxm+3L4TSwGiNznegCKGF0=; b=ipN+NNiNrFUlJ9/C1Pa6ph0Cex
-	ex8wfvK5VHeRhMgY4JOC3Dnwh2Vih0lQiMioarnIyy6V5jheU4UW4W0GmwgIKznReRXevw9WoF6co
-	k/NcoG2CWGErF8NZgl9kvXrdfvV72TJmFibe/rmW0wtgC4/2Dg5+fR/3xSrxGBh1F1XlYMf9lQzEo
-	MJEGvTQGmq3olz9DJDVe3ZZ2GIEDyz/wZcGaAJlCeL1mpWiIJ17120mgIPWhoe8LGYPS+HP0Lt7Jg
-	/gre8UbiPr7QFjvy/IKj7lPAzgB/Wtc12s62V0ue554U8u3pQqw+jufsohtVagVGZSReAJ4hv3LTG
-	+DAOdPDw==;
+	bh=+wdFisqRKPpcgqiheBIOCNDDZ6XvTOzDCB7ixxeDo0M=; b=Ccb3UMjq3J319+hFsWGaXm56ef
+	5AI29CyF58dGRmr+jQnYuKjdmZs6CQ5gQPCCR6U21HGz166TE6/pTQHsDoU3sMsxGK1ojW9Uxcy0m
+	87+417DPik1ewJwMf7x8g3g8RgOX5zddWLWocq77xpZCGUGbm4GEZwuEeviLa7GfBrdFBPekAH4d5
+	nybPQXx0TFN8TQVOB8JZI2TdISxZm+h0QVyg475+5vpJ8BnkbfRyKso9QoJn3HEMocyq+VTP1opV/
+	9qZq8/x2JWpuHLsO9lEyd5Yhlsxk2IBthPhQwMXOpl+y/8DCGGYYVow3M8Rru+EdNEUYYxBJHp2oE
+	0RzKtE8Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh48v-0000000GLLK-1ClS;
-	Fri, 25 Dec 2026 12:11:29 +0000
-Received: from va-2-35.ptr.blmpb.com ([209.127.231.35])
+	id 1xh4ar-0000000GNLB-3SyY;
+	Fri, 25 Dec 2026 12:40:21 +0000
+Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh48r-0000000GLKo-3fwU
+	id 1xh4ap-0000000GNKT-1lDf
 	for linux-riscv@lists.infradead.org;
-	Fri, 25 Dec 2026 12:11:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2604151535; d=picoheart.com; t=1798200679; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=aMfiCbFleXImObe8LdKISjGS/Vfr6Np+Ni/S/ATEgng=;
- b=EXbTxAq4eGhL8ox/tUPQ1mapgivlOOUnU/vqwx6efl2omLeDlmmPsecBM2FqxNUpDkc1+C
- CuGNpjjvujik3m6e9mluGjra5lD38U8drqgvwWuu2/f6ZdMatS36ELmbMjV86uVwapdnS6
- YoAIavway8Q9NyuFuQXHlev1dSjlpnn4VN46PoJrrSACS/6DavE/z5r4johl9BGqSxAkpj
- FPaWz4fpjmziZGIdKp3xAb7FOumqqpSNnl9ZVdtFkXnzkN+tcH2W4lrzju3vGj9S0c3cx+
- hkv7mMBwoZymSY+YUiDEkxxv1PyxbUqKgLB0RgB/XFd77/AreL5Yo7U3uOx0oQ==
-To: "yunhui cui" <cuiyunhui@bytedance.com>
-Subject: Re: [External] [PATCH v8 1/4] riscv: Make get_insn public for instruction fault handling
+	Fri, 25 Dec 2026 12:40:20 +0000
+Received: by mail-pf1-x433.google.com with SMTP id d2e1a72fcca58-8b2f59de176so2538305b3a.2
+        for <linux-riscv@lists.infradead.org>; Fri, 25 Dec 2026 04:40:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1798202416; x=1798807216; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=unMk09uC8Utg8NT5LjZhzchFKz0aua/u9yUvT/JXWBU=;
+        b=Lfro0LDD6G5THAljcYL42SrIYGsLKCXJWrKpEwtTAJtDHTKrkrwXFEG/zDUAsWaD57
+         sF+pwKFCrsVIuUtSD0RtJxqqiehOd/5p/HMt7lERqj+NdzBHaIa04kO/72HamvQlLAZR
+         pN6EmpcN1kztqXhr+3flZKY50msfzje/znyPrMfZ2JpAVMnyutg6NzYqyx5bp/d1tk2w
+         VbZ9sidaX272i77IhoxNyVjHoCHqF8A2GV7TPbwpdD2w+hV4Y/CCFWP7LWHjufWYu3hd
+         xswuo2jGfUDiJjiP3hWbJy80W/CwylLYVVZXDwJ3b1Ws6khv7XTfDFd0ISfo0GY3whT+
+         4TuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798202416; x=1798807216;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=unMk09uC8Utg8NT5LjZhzchFKz0aua/u9yUvT/JXWBU=;
+        b=Lhjj5qP+bODZnm8azHIwze77oZ/M4fwQLgXnIOdg/9VguSgG1Vbl+saZMwBgjvFmk3
+         83SLA55b+rfHfS5+0zKzutr/NBnuWrlz/lUKfBCfG/5SWwyOawC/zYNy5xdW0050Fm7v
+         ryePDISNp9V/n6AmJW4bAlIMHpnVKSPko3NJQKVrcg+ZPQZip/3R7C74nkz71pHCFPPb
+         3i2ONasWNK9XaahF7v6nRqG8D30xRL8XF5NMO3lsRYNvJqjv5Q3ExqXkFXX1cBIvqP/e
+         4w+pqMPJu4qg5atOlE73uxPJ4qBI1t4C5IXjs7wvVAGry381iVxbHgvjfT2O8jfPSkoy
+         AMqA==
+X-Gm-Message-State: AB4q+uGvvh79eqx9cedFF/9aC/UHE2/JNCQWYBdFSCbYbxLBdckPWDZF
+	UlVIAKH3gETnkbn/VE2H+PCWiVKKLOxKM45j64W5VQD9J/NDLW+TOkDR3ETq2+2Ib0o=
+X-Gm-Gg: AZFdTZfk2r5lQF/g4wX1d+y9eC+YDMuIJKXzl5WnD2rUor3mMGKuv8zKv+gGOTAcN3t
+	UBQWo1hJ5AOoLRlwslaXMxkv8y6aNCR/231IWwLddoYtjtYVBLNDFfASu8RT7gzGrIXSh123OkS
+	8ZrPqC2oNbbVyM6uEQ5kNjpVXvs7AJTFHTjOaPz/CfVF0fNkReirjVr7qGRlFJAFzWJ0ZdLEmfi
+	6iCyFzHKCPn/lQNFcJt/dRYDLO8lMUhT0eGJciyroiE2zdqUSGQ9d1RnSHzvQajgxgD/RK8DKji
+	fWfPSVVWSg87gHmHhHvkYz6u/A4LdBkSdPs89AKdIsuDiMJ+kUuTmdzcHzVHrTZ53xQQBUDj6PV
+	qkysRkyLkHody5CGAKZPEEMnQKS4W3N1WAKU4eCi3KP1iLwFovTHDxjrv94DTOtVocMJlB0MZGw
+	/lDX61bZ8ZFog621tStbFfclrpXp4fdya3c5vD+BDgal2xy7d7obp+6a4olf7Qk0GR/rbaQSK3d
+	U+Q+tpXQszKG2f9vXOIdaoNHdTYT7rDzkvdm7THgbshOnOvv3bpD3R3opDAZWGy2rQt5BqS1iV2
+	JW2ApRqUi+tP5dRNr9HlceeQnTzL8jKTOz+hr+2JruwCffSpnNnGcYtFEvwhyZQzA2pk/fl2qtP
+	hGXW7Qxqs
+X-Received: by 2002:a05:6a00:800b:b0:89e:9084:b02c with SMTP id d2e1a72fcca58-8f274e38ea8mr9134049b3a.48.1798202415530;
+        Fri, 25 Dec 2026 04:40:15 -0800 (PST)
+Received: from localhost.localdomain ([139.177.225.254])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462529bbsm14863399b3a.23.2026.12.25.04.40.12
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 04:40:15 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: yang.yicong@picoheart.com
+Cc: linux-riscv@lists.infradead.org,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	geshijian@picoheart.com
+Subject: Re: [PATCH] riscv: mm: Add a cmdline option for tlb_flush_all_threshold
+Date: Fri, 25 Dec 2026 20:39:38 +0800
+Message-Id: <20261225123938.63497-1-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+In-Reply-To: <20261202134110.33259-1-yang.yicong@picoheart.com>
+References: <20261202134110.33259-1-yang.yicong@picoheart.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b2e5d65+090107+lists.infradead.org+yang.yicong@picoheart.com>
-X-Original-From: Yicong Yang <yang.yicong@picoheart.com>
-Message-Id: <af705779-766f-44f8-8e01-5fd9083cd0d2@picoheart.com>
-In-Reply-To: <CAEEQ3w=HSrZMT9Cwo7fqctHnAErsBLA3dKNEY59f=4L8JMJB5g@mail.gmail.com>
-Received: from [172.16.155.39] ([120.234.49.250]) by smtp.feishu.cn with ESMTPS; Fri, 25 Dec 2026 20:11:16 +0800
-Content-Language: en-US
-Cc: <yang.yicong@picoheart.com>, <pjw@kernel.org>, <palmer@dabbelt.com>, 
-	<aou@eecs.berkeley.edu>, <linux-riscv@lists.infradead.org>, 
-	<conor@kernel.org>, <wangruikang@iscas.ac.cn>, <ganboing@gmail.com>, 
-	<alex@ghiti.fr>, <cleger@meta.com>, <geshijian@picoheart.com>, 
-	<niehaitao@picoheart.com>, <gaohan@iscas.ac.cn>, <jszhang@kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-From: "Yicong Yang" <yang.yicong@picoheart.com>
-Date: Fri, 25 Dec 2026 20:11:15 +0800
-References: <20261207150604.44872-1-yang.yicong@picoheart.com> <20261207150604.44872-2-yang.yicong@picoheart.com> <CAEEQ3w=HSrZMT9Cwo7fqctHnAErsBLA3dKNEY59f=4L8JMJB5g@mail.gmail.com>
-User-Agent: Mozilla Thunderbird
+MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_041126_132561_8AED2AE6 
-X-CRM114-Status: UNSURE (   9.11  )
+X-CRM114-CacheID: sfid-20261225_044019_481025_BBFB0D43 
+X-CRM114-Status: UNSURE (   7.16  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -73,40 +103,34 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MSGID_FROM_MTA_HEADER,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gMjAyNi8xMi8yNSAxNjo0NywgeXVuaHVpIGN1aSB3cm90ZToKPiBIaSBZaWNvbmcsCj4gCj4g
-T24gTW9uLCBEZWMgNywgMjAyNiBhdCAxMTowNuKAr1BNIFlpY29uZyBZYW5nIDx5YW5nLnlpY29u
-Z0BwaWNvaGVhcnQuY29tPiB3cm90ZToKPj4KPj4gQ3VycmVudGx5IHR3byBwbGFjZXMgKHZlY3Rv
-ciBhbmQgbWlzYWxpZ25lZCBsb2FkL3N0b3JlKSBuZWVkCj4+IHRvIGdldCBmYXVsdCBpbnN0cnVj
-dGlvbnMgZm9yIGhhbmRsaW5nIGFuZCB0aGV5IGltcGxlbWVudCB0aGUKPj4gZnVuY3Rpb24gc2Vw
-YXJhdGVseS4gVGhpcyBpcyBhIGNvbW1vbiBmdW5jdGlvbiBzbyBtYWtlCj4+IGdldF9pbnNuKCkg
-cHVibGljIGluIGFzbS9pbnNuLmggZm9yIGRvaW5nIHRoaXMgam9iIHRvIG1ha2UgaXQKPj4gbGVz
-cyBmcmFnaWxlIGFuZCBpbXByb3ZlIHRoZSBtYWludGFpbmFiaWxpdHkuCj4+Cj4+IEFsc28gZml4
-IGEgYnVnIHRoYXQgQm8gR2FuIG5vdGljZWQ6IGdldF91c2VyKCkgaXMgaW5zdWZmaWNpZW50Cj4+
-IGluIHRoaXMgY2FzZSBzaW5jZSBpdCdzIHBvc3NpYmxlIGZvciB0aGUgaW5zdHJ1Y3Rpb24gc2Vn
-bWVudAo+PiBtYXBwZWQgYXMgZXhlY3V0ZS1vbmx5IGFuZCBnZXRfdXNlcigpIGRvZXNuJ3QgaGF2
-ZSBwZXJtaXNzaW9ucwo+PiB0byBsb2FkIGl0LiBUaGUgYXJjaGl0ZWN0dXJlIHByb3ZpZGVzIHNz
-dGF0dXMuTVhSIGZvciBoYW5kbGluZwo+PiB0aGlzIHNvIHNldCBNWFIgd2hlbiByZWFkaW5nIHVz
-ZXJzcGFjZSBpbnN0cnVjdGlvbi4gQWxsb3cgdGhlCj4+IHBhZ2UgZmF1bHQgZnJvbSBnZXRfaW5z
-bigpIG9uIGV4ZWN1dGUtb25seSBwYWdlIGFzIHdlbGwuCj4+Cj4gCj4gQ291bGQgeW91IGFkZCBh
-IHByZXAgcGF0Y2ggaW4gdGhlIG5leHQgcmV2aXNpb24gdG8gY2xlYXIgcC0+dGhyZWFkLnN1bQo+
-IGluIGNvcHlfdGhyZWFkKCk/IEEgY2hpbGQgY2FuIGluaGVyaXQgYSBzdGFsZSBTUl9TVU0gYml0
-IGZyb20gaXRzIHBhcmVudAo+IGFuZCByZXN0b3JlIGl0IG9uIGl0cyBmaXJzdCBzd2l0Y2gtaW4u
-IFRoaXMgcHJlZGF0ZXMgdGhlIHNlcmllcyBhbmQKPiBnb2VzIGJhY2sgdG8gNzg4YWE2NGMwMWYx
-ICgicmlzY3Y6IHNhdmUgdGhlIFNSX1NVTSBzdGF0dXMgb3ZlciBzd2l0Y2hlcyIpLgo+IAoKSXQg
-bG9va3MgbGlrZSB0aGlzIGNhbiBoYXBwZW4gaW4gdGhlIHZlY3Rvcml6ZWQgdW5zYWZlX2NvcHlf
-e2Zyb20sIHRvfV91c2VyKCkKcGF0aCwgd2hlcmUgYSB0YXNrIG1heSBiZSBzY2hlZHVsZWQgb3V0
-IHdpdGggU1JfU1VNIHNldC4gSSdsbCBpbmNsdWRlIHlvdXIgZml4CmluIHRoZSBzZXJpZXMgYW5k
-IHJlYmFzZSBteSBwYXRjaGVzIG9uIHRvcCBvZiBpdC4KCnRoYW5rcy4KCl9fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmxpbnV4LXJpc2N2IG1haWxpbmcgbGlz
-dApsaW51eC1yaXNjdkBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQu
-b3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcmlzY3YK
+Hi Yicong,
+
+On Wed, Dec 2, 2026 at 9:41:10 PM +0800, Yicong Yang wrote:
+> Add a cmdline option for setting the tlb_flush_all_threshold
+> suitable for the platform.
+
+The threshold should be tunable at runtime through a writable debugfs
+entry under /sys/kernel/debug/. The best value depends on the workload,
+and this would let users compare different values without rebooting.
+
+I think this would be useful on other architectures as well. I suggest
+factoring out a common interface in the next revision, with each
+architecture choosing its own default.
+
+Thanks,
+Yunhui
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
