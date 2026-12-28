@@ -2,57 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7058B606A682
-	for <linux-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 20:34:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F1D606A686
+	for <linux-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 20:34:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AZz+ZOXx;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rK2PUzkC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e2W6ObPT;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YO1lpr2G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZFANxnlkbcx+J5toS/OCdrrSRIvWll1LXS9yCeAbvt8=; b=AZz+ZOXxyTNKm7yT6b4VPHfstT
-	5A/QQLUPkEt5bAsus+hYGOfvjjr00csWTFaFOP+yikQVgay1zUoYguzwfB+b1ay31MSutj1N8wVEO
-	sw0PdOyDhLeFR+/X31gabETjDUHkmQhbyCp+6L6Bl9iAmeqOvBuCi1RVyC1Q4yRSplVckupVHx2wT
-	7qx4s1XDEUvw1KFFDxNgqZZcd8jXyNogBIdpSYJEBBBSbPmvCAc8agrGMjjFfSKUGB2x9un5ycB0N
-	edLlIUwEhM0ZT4KjwqTY8EhearDvSKuTIBbiUOjCSiRnApFPv0jCR6OG3F5HVlL2h3CQ2TvIcjjh1
-	IGMgE38Q==;
+	bh=QIHOkx0jpuY5B/n5tdFRB5eUqcKdQC53jz5MIE2CfRE=; b=e2W6ObPTBtelwtEM8/MjXpXSYd
+	hy6GI1Y9IybI0hS+rTkoeJz5BjIQp+IGEAgISN6c2ApQSOXrvLnkJ88QJ49PxsUX6EHn79664hQTq
+	WVdqw70wJsKx77la2dumT3e21B/wWFsfMVeYZf3YJusjRv1MXfo34yTzKbQBY+pYuHqLv17L/fENu
+	+jF82IbuBL2M7/8Da4KYhPGf8iKL0lC9n+Pl2s1xNipC9WlBy99zKbBmKN9pB31FseSfp022GJppH
+	+CIjdGW15Sv5AKtVes1CcEDDoit2tR4YLct1u3T5VzjTWKMfDqr6qhJeRsGO9fqt94hzMZcFduZ6q
+	QMaxmRHQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiHQK-00000002p6T-0dZq;
-	Mon, 28 Dec 2026 20:34:28 +0000
-Received: from out-96.mta1.migadu.com ([2001:41d0:203:375::60])
+	id 1xiHQN-00000002p8O-0zw8;
+	Mon, 28 Dec 2026 20:34:31 +0000
+Received: from out-225.mta0.migadu.com ([2001:41d0:1004:224b::e1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiHQH-00000002p5d-3NPd
+	id 1xiHQK-00000002p6B-1OmK
 	for linux-riscv@lists.infradead.org;
-	Mon, 28 Dec 2026 20:34:27 +0000
+	Mon, 28 Dec 2026 20:34:29 +0000
 X-Envelope-To: linux-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=QQZnAat8Ei4cfuF5sPwxezC0gQhfOwV35R55ujgIgik=;
+DKIM-Signature: a=rsa-sha256; bh=+aPCe69oZsK6K0IEaTvynx5l/tzDzsLSLp4z/Zv/l9s=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798490061; v=1; x=1799094861;
- b=rK2PUzkCJbaflrWJ++byCfqS/jZIUDgZEZ3b1a1OOh2+CCrd1s2EzMXCrxkdwKWh03oSt1e6
- 1jRAsqK00TW5zp8kpHzZQ+qZta3Z6kIoSDckfujEBI4dHRT+Sz7Pl7lJOSSC8PrHI+i5WdNpopq
- blB663MNXtgE3Ot7ha1BYMrE=
+ t=1798490066; v=1; x=1799094866;
+ b=YO1lpr2GL87bWqbqNxqelntTbkvCHciudkRZ9rFZsBE5r+AR59zwKRcYs8ulxvKzRD6ErWlg
+ MlPPznGXj/PkuDV6jqaIQvBwVV4v+pN6VCtJB3gumipVEzcGjEUku1dICxViNE0/Vr4TSGcjinA
+ P+Zlg3OygZgSwtgYnbPRAH2I=
 X-Envelope-To: linux-riscv@lists.infradead.org
-Received: by mta12.migadu.com with ESMTPS id ecb2f04eaf8c77f6;
-	Mon, 28 Dec 2026 20:34:21 +0000
-X-Mizu-Trace-ID: ecb2f04eaf8c77f6
+Received: by mta10.migadu.com with ESMTPS id c7c6a9662cc862f7;
+	Mon, 28 Dec 2026 20:34:26 +0000
+X-Mizu-Trace-ID: c7c6a9662cc862f7
 X-Migadu-Flow: FLOW_OUT
 From: Atish Patra <atish.patra@linux.dev>
-Subject: [PATCH v2 0/8] drivers/perf: riscv: Fix various issues reported by
- sashiko in counter delegation
-Date: Mon, 28 Dec 2026 12:34:15 -0800
-Message-Id: <20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com>
+Date: Mon, 28 Dec 2026 12:34:16 -0800
+Subject: [PATCH v2 1/8] drivers/perf: riscv: Restore SBI PMU fixes lost in
+ a rebase
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAMfHMmsC/3WNzQrCMBCEX6Xs2ZVka0rx5HtIDzFZ2wX7Q1KDU
- vLuxuLV4zfDN7NB5CAc4VxtEDhJlHkqQIcK3GCnnlF8YSBFjSbdYJDoEi7jE53nB/d4lxdHNGR
- PvvWqtjVBkZfAe1Hca1d4kLjO4b3/JP1Nf5NE/yaTRoW6VcqYG3vVmsvIqz26eYQu5/wBDnxgw
- rsAAAA=
+Message-Id: <20261228-riscv-pmu-cdeleg-fixes-v2-1-b89216655b07@meta.com>
+References: <20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com>
+In-Reply-To: <20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com>
 To: Atish Patra <atish.patra@linux.dev>, Anup Patel <anup@brainfault.org>, 
  Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
  Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -63,9 +61,8 @@ Cc: linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_123425_987231_75E5BFD2 
-X-CRM114-Status: UNSURE (   5.01  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261228_123428_538545_701E437C 
+X-CRM114-Status: GOOD (  11.07  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,67 +76,110 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Address the issues reported by Sashiko's AI review [2-5] against the v10
-counter delegation series [1] merged for v7.5-rc1 (riscv-for-linus-7.5-mw1),
-as noted in [6]. Most of the issues do not affect normal operation, but
-are needed for correctness/spec compliance/avoiding unintended side effects
-from misconfiguration.
+Restore three SBI PMU fixes that were lost during the counter delegation
+rebase:
 
-This v2 includes the previously posted rebase-regression fix [7] as
-patch 1 as v10 was already pulled into Linus's tree. Pre-existing
-SBI PMU fixes are left out intentionally and will be part of a follow-up
-series.
+1. Restore the widened event config format from config:0-47 to
+   config:0-55 across SBI and counter delegation modes.
+2. Skip the SBI_EXT_PMU_COUNTER_START ecall when ctr_start_mask is empty.
+3. Remove the duplicate riscv_pmu_sbi_available() macro definition.
 
-Tested in QEMU with OpenSBI across SBI and counter delegation modes
-(non-retentive idle, kdump, KVM with/without SBI PMU, SBI v2.0, and
-legacy perf_user_access with/without Smcntrpmf).
-RV32 changes are compile-tested only.
-
-[1] https://lore.kernel.org/r/20261211-counter_delegation-v10-0-f1cf3eba83ab@meta.com
-[2] https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
-[3] https://lore.kernel.org/r/sashiko-outbox-263247@kernel.org
-[4] https://lore.kernel.org/r/sashiko-outbox-263282@kernel.org
-[5] https://lore.kernel.org/r/sashiko-outbox-263325@kernel.org
-[6] https://lore.kernel.org/r/4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev
-[7] https://lore.kernel.org/r/20261215-riscv-pmu-restore-sbi-fixes-v1-1-c4fb790358e7@meta.com
-
+Fixes: 5d0ace07b6ab ("RISC-V: perf: Implement supervisor counter delegation support")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
+Signed-off-by: Atish Patra <atish.patra@linux.dev>
 ---
-Changes in v2:
-- Included "drivers/perf: riscv: Restore SBI PMU fixes lost in a rebase" [7]
-  as patch 1, since v10 was merged into v7.5-rc1 (riscv-for-linus-7.5-mw1)
-  without it.
-- Addressed couple of more sashiko comments around legacy mode filtering.
-- Patch 7: gate firmware events and format/firmware on SBI firmware
-  counters rather than SBI PMU presence (Sashiko).
-- Link to v1: https://lore.kernel.org/r/20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com
+ drivers/perf/riscv_pmu_sbi.c | 32 +++++---------------------------
+ 1 file changed, 5 insertions(+), 27 deletions(-)
 
----
-Atish Patra (8):
-      drivers/perf: riscv: Restore SBI PMU fixes lost in a rebase
-      drivers/perf: riscv: Fix cyclecfg and instretcfg writes for counter delegation
-      drivers/perf: riscv: Fix legacy user access with counter delegation
-      drivers/perf: riscv: Reject raw event codes wider than hpmevent
-      drivers/perf: riscv: Fix counter state inherited across kexec/kdump
-      drivers/perf: riscv: Reprogram delegated counters after suspend
-      drivers/perf: riscv: Handle missing or pre-v3.0 SBI PMU with delegation
-      drivers/perf: riscv: Unify counter mask lookup and fixed-counter selection
+diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
+index 546f0912412af..d0973adfddf2c 100644
+--- a/drivers/perf/riscv_pmu_sbi.c
++++ b/drivers/perf/riscv_pmu_sbi.c
+@@ -68,20 +68,7 @@ asm volatile(ALTERNATIVE(						\
+ #define PERF_EVENT_FLAG_USER_ACCESS	BIT(SYSCTL_USER_ACCESS)
+ #define PERF_EVENT_FLAG_LEGACY		BIT(SYSCTL_LEGACY)
+ 
+-#define RVPMU_SBI_PMU_FORMAT_ATTR	"config:0-47"
+-#define RVPMU_CDELEG_PMU_FORMAT_ATTR	"config:0-55"
+-
+-static ssize_t __maybe_unused rvpmu_format_show(struct device *dev, struct device_attribute *attr,
+-						char *buf);
+-
+-#define RVPMU_ATTR_ENTRY(_name, _func, _config)	(			\
+-	&((struct dev_ext_attribute[]) {				\
+-		{ __ATTR(_name, 0444, _func, NULL), (void *)_config }	\
+-	})[0].attr.attr)
+-
+-#define RVPMU_FORMAT_ATTR_ENTRY(_name, _config) \
+-	RVPMU_ATTR_ENTRY(_name, rvpmu_format_show, (char *)_config)
+-
++PMU_FORMAT_ATTR(event, "config:0-55");
+ PMU_FORMAT_ATTR(firmware, "config:62-63");
+ PMU_FORMAT_ATTR(counterid_mask, "config2:0-31");
+ 
+@@ -92,9 +79,6 @@ static DEFINE_STATIC_KEY_FALSE(sbi_pmu_snapshot_available);
+ 	static_branch_unlikely(&sbi_pmu_snapshot_available)
+ 
+ static DEFINE_STATIC_KEY_FALSE(riscv_pmu_sbi_available);
+-#define riscv_pmu_sbi_available() \
+-		static_branch_likely(&riscv_pmu_sbi_available)
+-
+ static DEFINE_STATIC_KEY_FALSE(riscv_pmu_cdeleg_available);
+ 
+ /* Avoid unnecessary code patching in the one time booting path*/
+@@ -110,7 +94,7 @@ static DEFINE_STATIC_KEY_FALSE(riscv_pmu_cdeleg_available);
+ 		static_branch_likely(&riscv_pmu_sbi_available)
+ 
+ static struct attribute *riscv_sbi_pmu_formats_attr[] = {
+-	RVPMU_FORMAT_ATTR_ENTRY(event, RVPMU_SBI_PMU_FORMAT_ATTR),
++	&format_attr_event.attr,
+ 	&format_attr_firmware.attr,
+ 	NULL,
+ };
+@@ -126,7 +110,7 @@ static const struct attribute_group *riscv_sbi_pmu_attr_groups[] = {
+ };
+ 
+ static struct attribute *riscv_cdeleg_pmu_formats_attr[] = {
+-	RVPMU_FORMAT_ATTR_ENTRY(event, RVPMU_CDELEG_PMU_FORMAT_ATTR),
++	&format_attr_event.attr,
+ 	&format_attr_firmware.attr,
+ 	&format_attr_counterid_mask.attr,
+ 	NULL,
+@@ -606,14 +590,6 @@ static void rvpmu_check_std_events(struct work_struct *work)
+ 
+ static DECLARE_WORK(check_std_events_work, rvpmu_check_std_events);
+ 
+-static ssize_t rvpmu_format_show(struct device *dev,
+-				 struct device_attribute *attr, char *buf)
+-{
+-	struct dev_ext_attribute *eattr = container_of(attr,
+-				struct dev_ext_attribute, attr);
+-	return sysfs_emit(buf, "%s\n", (char *)eattr->var);
+-}
+-
+ static int rvpmu_ctr_get_width(int idx)
+ {
+ 	return pmu_ctr_list[idx].width;
+@@ -1427,6 +1403,8 @@ static void rvpmu_start_overflow_mask(struct riscv_pmu *pmu, u64 ctr_ovf_mask)
+ 	} else {
+ 		for (i = 0; i < BITS_TO_LONGS(RISCV_MAX_COUNTERS); i++) {
+ 			ctr_start_mask = cpu_hw_evt->used_hw_ctrs[i] & ~ctr_ovf_mask;
++			if (!ctr_start_mask)
++				continue;
+ 			/* Start all the counters that did not overflow in a single shot */
+ 			sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_START, i * BITS_PER_LONG,
+ 				  ctr_start_mask, 0, 0, 0, 0);
 
- drivers/perf/riscv_pmu_sbi.c | 343 ++++++++++++++++++++++---------------------
- 1 file changed, 174 insertions(+), 169 deletions(-)
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261216-riscv-pmu-cdeleg-fixes-52a4d8d03a32
-
-Best regards,
 -- 
-Atish Patra <atishp@meta.com>
+2.53.1-Meta
 
 
 _______________________________________________
