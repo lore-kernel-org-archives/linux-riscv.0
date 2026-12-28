@@ -2,93 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B51606A335
-	for <linux-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 20:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D11D606A31F
+	for <linux-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 21:18:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0WrXQMoL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L9Kgx+6k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g4ViH3E0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vfrII2jS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Subject:Cc:To:From:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UE/XXa9ImugxwXWVblwk5vmNFWYrcRS7f3z3JUC6T+E=; b=0WrXQMoLfS1EAs1Jm7UnSsJkSu
-	QAB3DEIw0qtgeuxGUg8D4g/7oPu5N8f121FpjvnvGiQbTH3TsxfvF5xFcv3/8K1H3PSqCXagBhK1o
-	tk8Gwz8ZCtV9SkIFpEWa5KGmMCUYIZQvCgkp6XzpqjLI5MC2pXWZcYrw2HjOBEe7C8pLXniwJhR6r
-	JnsAv9SBpa1VBme4yeNOlScFMolKtLH5JrC6v23qT/4JObdZhJm9tUsj6SHSqdy1J077yph+J9FtE
-	n7ZbIIEa+3GstCqNu8ihT5DR4fhMYTWseXbVdzqm1NebbX+1BDbNg0mEeGxtc058xZ32Cj23K08Rp
-	0FsdXLQQ==;
+	bh=08ARDch4agVbymk2dFDWyNFwLBdLv9w4+HcnZ8rg60A=; b=g4ViH3E05yq8W3S8B3O7VJk7Jb
+	GrnFO4lXp8z0QTB5KOJW7TFJPGJFuDTsNoNgo85aYtMW/PIme0MrFqY7Uuce41/QsRj6JC4hyYiQC
+	ul0xrXa/nGoQSea6hl/B0qgvgC1YrURiSMDCUV2EVTkpKitaiySRAH6OJOahYSZMH5vzZg95APz9r
+	2Ea9WG60NqaJhgZkI6bxov9JqyB4BOKXfj0gzk/qOlq/BZMxie+Dv/NH5mAfNdtwV/ZDx8YQdc11D
+	UtuIvaJnP3H33p7iGhc+P2JJnCZ5XlY1heY+vyiE/V5hHOPCTME/0cNlUpVBtbKl5k35hlmodTKu2
+	8v9lpNlg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiHfm-00000002rOT-2RGO;
-	Mon, 28 Dec 2026 20:50:26 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xiI6c-00000002tQM-0tX9;
+	Mon, 28 Dec 2026 21:18:10 +0000
+Received: from mail-wm2-x07.google.com ([2a00:1450:4864:31::7])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiHfk-00000002rNy-0hXd
+	id 1xiI6X-00000002tOh-0Pmr
 	for linux-riscv@lists.infradead.org;
-	Mon, 28 Dec 2026 20:50:25 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso50625455e9.3
-        for <linux-riscv@lists.infradead.org>; Mon, 28 Dec 2026 12:50:23 -0800 (PST)
+	Mon, 28 Dec 2026 21:18:08 +0000
+Received: by mail-wm2-x07.google.com with SMTP id 5b1f17b1804b1-4bdd39802fbso13472755e9.1
+        for <linux-riscv@lists.infradead.org>; Mon, 28 Dec 2026 13:18:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798491022; x=1799095822; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:subject:cc:to:from
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=S9djNh1dTmGnbMkCo4OlTIq0GONPF5rF1n1ETu8fJMs=;
-        b=L9Kgx+6kTzPpV8QSdwdJ1Pdl3swJ4bqE1qnWyEg+kOhwvdVmpFT6Nz7C7UqRqfkbhO
-         ZuWk/dQqC7UGCxXnWJLTWZtanqQZY8N5zc2DJuNiFmNhVhdw6bJnHrGIQP9SXQLbcBXk
-         v5U2YFOaiPE4xN3Oz4+vaE29g42/SglNiy6zNh7i+KEr7UsYaUrn0KZd/q21yU3wqAqV
-         Ln+eOIxHn4Smf+cnFhUfVrANL7IGHsFbkaIQa6NFuk69cJuQkJ+O0miK3VOSLzlrqknT
-         1NP5wSw+BfW5zVywqmZk/qp8vMu/qykkMo6wlaFruC39OHdlCg3WVSzYic4a6o+lysb4
-         jBYg==
+        d=gmail.com; s=20260707; t=1798492683; x=1799097483; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VRMrkDAp+z4/R81cFHQJ3IXlltfQLlgvlnokBGsHQJM=;
+        b=vfrII2jSgWkFr2boINb0KPCjDFCssiCxLh33PracYs14wf8jOgPDgE7r6Zi26TAo+J
+         MD10hd+3DZ7F8kjuA7fiW+o2mqvzLuYUQzlvDLInR5vjo4A5b9/fevceE1wh2xWAStMB
+         jcnztCd/CiiDIQWtnlVHpKmulUkobGZkXHq5pRfC5t7x99R+bq7hjUwm8p31Z03VasdV
+         WlZ//gVZkNpnDx8xMFQrCKXlLNr5BhgjSMYdYeRH37EIzubSm8r8yYn9+MN9Cezhi2rq
+         JtvH+EiIEM/rqSyd4gv/uc3rh0/3j2uI/+Ird1a7kAdvZRzZ10NUOvS24YWzhnOiC5JN
+         OXLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798491022; x=1799095822;
-        h=content-transfer-encoding:content-type:subject:cc:to:from
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=S9djNh1dTmGnbMkCo4OlTIq0GONPF5rF1n1ETu8fJMs=;
-        b=18aPPa6l4aay+Bq5FPj7EQKyWdDPaqg9G6fOg9Z4QvDQ9VDZIb5VW16YCj94KdWfLv
-         PQgODpdlo451VPO9ZVs4z3kjY44ggecVMo0HHPl7UqWaOLSavJqiaPKRwQKp53xBax2G
-         vXyjMC+BzTWS5gklCkOt6yWX0ZEjb+/E2+1gxQW5C8NH/u2WGjW3un7l0VWsNcty8rYD
-         u8/LdOjkV6IMPp45c9obMqjfvC0kIihdMKUk4A7K2Yzw1SJdF7udi9TwakP81hP+orj1
-         4HIFHjlSZwasTA08pBLkbRepLhVnXRdQXJfn1M8cKcHZXL9IgnRN8LErOB49WZDjDZul
-         2D8Q==
-X-Forwarded-Encrypted: i=1; AL+hErG3dqwN4VFJC1uib2SCLmSjDVlhv8TDHSM+9WXs2dYTSHj8Fc1hBpx4Mx8a5aJ95csGfZVy6HvodPcR/g==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEJX0WfQTnd3nIJS8vDEH7S+s2wwzntlIJHc65F2Sn6RZQjzrt5
-	VJVpV2aFvt3WforhIpax/ILOVQtq2dPaHfI/6TD2BabPkqecCb4EYmPF
-X-Gm-Gg: AZFdTZc+kw0DlOlud84eenBQjxYPNhVXXY/OgxyaA7xIFjedp7xE8g6bz8cs25Kd9Mr
-	QyF+fp44Jvkq/o1yGNI7ZGOp0muNthe/jF1uMiWZVFODC/ZUGu+i3T/UN2K9NCX6eOc6DOG8CbV
-	pyA3ftyDFC816p9PoJDd2e0A3d5kZ/NtgHrjuEtUrsmsNTtaGcULSIK3w2Ec+ckBj/II4INnwFK
-	RHuWNac70PVTsgSoxdpfRPwvzXBPUVk6BgYhg0DD2o0xUHLcr7TAscu79rWWhy91WHBbbMomwQe
-	zzqX+/35qEDet8lDa+JJEorpIu2Veah49NA8Dohrl5a+yujslzZNg7b+Di1K5bJdKzVbRR+v95z
-	e9KHrFG8ipp8dy2TGFv10XFKGh2hzohruS+pjky6p2BnVts8CCZMnDaXKjybqvel41yW02rZQiQ
-	FkB5oWhp4gZ5fE+L1l6JS0CodttQHmZG9uWkBK1TRP4WncuIj3Xt//iZ0n7tnf4olNxhg4S6LIb
-	AJ2dy9SzzRdOFYd+Gf3rlL9vRMdBWSkH8LdVoQtI08GP9CpWqGIic9CTrZN07+jDJj24kT+kTP8
-	17sehTA4Bu33unC5/fcP47Z+swyfyrMTVi7DkPf5Jiu/DZOd/Lq0QmIwktMzgbxu8CfPCBnjv8v
-	NKuP2tP4eWNR9ev6AzA==
-X-Received: by 2002:a05:600d:1a:b0:4bd:c6db:18a5 with SMTP id 5b1f17b1804b1-4bdcf80d1a5mr275968255e9.0.1798491021988;
-        Mon, 28 Dec 2026 12:50:21 -0800 (PST)
-Received: from DESKTOP-KDM0M95 ([2a02:8109:9e24:6300:208e:43:539d:4fcc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm39024421f8f.55.2026.12.28.12.50.21
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 28 Dec 2026 12:50:21 -0800 (PST)
-Message-ID: <6b32cb8d.877f6ce7.27b06c.6c17@mx.google.com>
-Date: Mon, 28 Dec 2026 12:50:21 -0800 (PST)
-X-Google-Original-Date: 28 Dec 2026 21:44:40 +0100
+        d=1e100.net; s=20260707; t=1798492683; x=1799097483;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VRMrkDAp+z4/R81cFHQJ3IXlltfQLlgvlnokBGsHQJM=;
+        b=rwJd1jPOY4HJJt4OqWAQ+uarybI6CrkuqmuzH/JDiVyv0zWr3kxkJNhySZpwWQo16j
+         BPsmHkPM9ysodB6Pg8CT952cmqj5YwximRwxXYW6fus+0Wa6UzYk4UxQhEI6cWk2y39f
+         Jth1Ff2PCiHCi37j5q4fTF9lMKkYrg9qB1bJVYsaM92XmMtSmyNQ3D/+tD0VxfATm/3C
+         KPpGwiweAjhpQJhCbgZ973GwwWlCVam36TCo8ZLk2kNIvrEsx+R1kH6Fg22OfMb8fnZo
+         6I3/kll/7Wz9bubIMB2WRsUPJ4HQC38nmx/cOb597nyUw1B/gO8ypCwY/+ezATKmlN4T
+         33PQ==
+X-Forwarded-Encrypted: i=1; AL+hErH3ChL4MPvLd5A24HjxOCOuinTyTxt8Vjhurj24xa4hpCp+sLNyh6l/GhpYfA920BrdnnulRYct9Jd+bA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFo3ffdQsV6S0g8kZyHPOFpyu+SvoQcXUtUXsTaK87tkxzOGgmH
+	Z5M/Oey/k4sU9jsJ5fMa5qlh0NovnjRBy79DNAP9kFyKln3SbdIkbuK5
+X-Gm-Gg: AZFdTZd25DXZRndxh5veQrctHGS68l5nOygIbJAcQVd/Y2EIQ8zeYsYew9Io90zgM3y
+	Y72PgPYOGc1OikVguwQbcx4hM6HcP/97I2ha/78KFaTOO/f8GRCAMCvYtjAR6n1cJlGVzypjuhG
+	rYRDedU7ld1vNQeoH3MEA3ESCHc62fw1P685HXvuqLXH7Scdjoijv/ZcMy0o7xHk6lr+fNckVWY
+	xAe7PeFh6Hx63ptU4RwQRtoxsIu38RzW0A3E89iJsBqwx802gTMwtGtm5pZetaPiyuxCXoQnmat
+	pa44D5xbPaiXz11ai27nYl4Hf0HMlhTfzOhk0FWpSPjTmKgmtMAa/aRwuFQhThRdZOJWFQ3TYyp
+	vQYaoqwcc1yhsxTrJebb6H+OLcWXuEWGJOvaUZ5UQm/bzjF4YFJGuOKeN+nW9Vo6wOi6nYdD+Ck
+	ewBbf55JtF0iHqoFUpwrdTUQTYc8yhWmo25M2szA8F5cvny4m0mY7VXnYkdxCiclASm4cDuKevY
+	SLKblW+r9LQpVtxBs6KklfMuio29YEFdEq/ZhXgXeXkZ9hnmqw6y1/yfCdRXEO/w1WDvAwJUeBJ
+	KxyJgpNJHqAKHrQGTm6Dowu5gZlduoQrZNCeard0W6dq0EpPRuAT9R44o1PE6p8pzQx8l8BFLOF
+	SiPJFM3IhE6ndwm0GhZUTve0CFJvRhUqU6PaBpW8j8SXZUjqvYdAIDA==
+X-Received: by 2002:a05:600c:6610:b0:4bd:c1d2:ef1c with SMTP id 5b1f17b1804b1-4bdcf8c0573mr310945735e9.32.1798492683080;
+        Mon, 28 Dec 2026 13:18:03 -0800 (PST)
+Received: from lenovo-5-pro ([188.25.171.11])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm394346515e9.4.2026.12.28.13.18.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 13:18:02 -0800 (PST)
+From: Alexander Grec <alex092lap@gmail.com>
+To: tien.nguyenminh@embeddedlinux.blog
+Cc: wilken.gottwalt@posteo.net,
+	andersson@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	p.zabel@pengutronix.de,
+	andre.przywara@arm.com,
+	bage@debian.org,
+	linux-remoteproc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] hwspinlock: sun6i: Get the clock and the reset without names
+Date: Mon, 28 Dec 2026 23:17:59 +0200
+Message-ID: <20261228211759.467573-1-alex092lap@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20260927025626.69614-2-tien.nguyenminh@embeddedlinux.blog>
+References: <20260927025626.69614-2-tien.nguyenminh@embeddedlinux.blog>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: "Arash Razban" <arash.razban68@gmail.com>
-To: "Eric Biggers" <ebiggers@kernel.org>
-Cc: Jason@zx2c4.com, ardb@kernel.org, linux-crypto@vger.kernel.org,
- linux-riscv@lists.infradead.org
-Subject: [PATCH v2] lib/crypto: curve25519: Hide remaining secret masks from
- compilers
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_125024_235392_47FCCDBB 
-X-CRM114-Status: GOOD (  10.00  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261228_131807_047201_09062F27 
+X-CRM114-Status: UNSURE (   8.30  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,140 +123,33 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two more places in the generic X25519 code can get conditional branches
-that depend on the result of the scalar multiplication.  This happens
-when the compiler sees that a mask is either 0 or all ones, and has no
-conditional move instruction to use.
+Hi,
 
-cmovznz32() in curve25519-fiat32.c turns the borrow of the last
-subtraction in fe_freeze() into a mask.  GCC 16.2.0 compiles it to
-branches on riscv32, 32-bit powerpc, big-endian ppc64 and s390x with
--march=z10.  On riscv32 there are 2 branches at -O2 and 3 at -Os.  This
-is one of them at -O2, with one unrelated instruction left out:
+this is needed and works on the Allwinner A733 too (Orange Pi 4 Pro). I had
+made the same two-line change there, the patch id is identical to yours. The
+node is in my local device tree, the A733 isn't described in mainline yet.
 
-	srli	t2,a6,0x1f
-	li	t4,0
-	beqz	t2,1f
-	lui	t4,0x2000
-	addi	t4,t4,-1
-1:
+The driver probes and finds 32 locks. On each of them a lock taken through the
+hwspinlock API reads back as taken and shows up in the status register, and one
+taken directly in the register is refused by hwspin_trylock().
 
-format_fcontract_trim() in curve25519-hacl64.c combines five masks from
-u64_gte_mask() and u64_eq_mask().  Clang 21.1.8 and 23.1.8 compile them
-to 3 branches on s390x with -march=z10.
+The API also takes a software lock, so for contention I used the lock register
+directly: all eight cores (A55 and A76) added 1 to a shared counter 200000
+times each. With the lock the total was exact, without it over 80% of the
+updates were lost. I didn't test against the other processors on the chip.
 
-Both places belong to the last reduction modulo p = 2^255 - 19.  For a
-random result, the chance that one of these branches changes direction
-is below 2^-46, so they go the same way for practically every key.
+Tested-by: Alexander Grec <alex092lap@gmail.com> # Orange Pi 4 Pro
 
-Use OPTIMIZER_HIDE_VAR() on the masks in cmovznz32(), u64_eq_mask() and
-u64_gte_mask().  Hiding only the combined mask in
-format_fcontract_trim() is not enough.  The compiler then still knows
-that each of the five masks is either 0 or all ones, and compiles the
-ANDs between them to the same 3 branches.
-
-lib/crypto/x86/curve25519.h has copies of the two functions, eq_mask()
-and gte_mask(), which store_felem() uses in the same way.  None of the
-compilers tested creates branches there, but nothing prevents it.  Hide
-their return values as well.
-
-With this change, no conditional branch in the three files depends on
-the scalar or the point in any build tested: riscv32, riscv64, arm64,
-x86_64 and s390x (z10), with GCC 13.4.0, 14.2.0, 15.2.0 and 16.2.0 and
-Clang 21.1.8 and 23.1.8.  An emulator tracked all values derived from
-them.  On powerpc only the machine code was inspected, and the branches
-are gone there too.  The curve25519 KUnit tests pass in QEMU on riscv32,
-riscv64, x86_64 (generic and BMI2/ADX code) and s390x.
-
-Suggested-by: Eric Biggers <ebiggers@kernel.org>
-Signed-off-by: Arash Razban <arash.razban68@gmail.com>
----
-Changes since v1:
-- Hide the return values of u64_eq_mask() and u64_gte_mask() instead of
-  the combined mask in format_fcontract_trim().  With v1, the branches
-  with Clang on s390x (-march=z10) were still there.
-- Make the same change in the copies in lib/crypto/x86/curve25519.h.
-- Describe the branches on s390x in the commit message, and no longer
-  call the change for format_fcontract_trim() a precaution.
-
- lib/crypto/curve25519-fiat32.c |  1 +
- lib/crypto/curve25519-hacl64.c |  4 ++++
- lib/crypto/x86/curve25519.h    | 10 ++++++++--
- 3 files changed, 13 insertions(+), 2 deletions(-)
-
-diff --git a/lib/crypto/curve25519-fiat32.c b/lib/crypto/curve25519-fiat32.c
-index e503d8b..4a12544 100644
---- a/lib/crypto/curve25519-fiat32.c
-+++ b/lib/crypto/curve25519-fiat32.c
-@@ -102,6 +102,7 @@ subborrow_u26(u8 /*bool*/ c, u32 a, u32 b, u32 *low)
- static __always_inline u32 cmovznz32(u32 t, u32 z, u32 nz)
- {
- 	t = -!!t; /* all set if nonzero, 0 if 0 */
-+	OPTIMIZER_HIDE_VAR(t);
- 	return (t&nz) | ((~t)&z);
- }
- 
-diff --git a/lib/crypto/curve25519-hacl64.c b/lib/crypto/curve25519-hacl64.c
-index de820a5..801fe20 100644
---- a/lib/crypto/curve25519-hacl64.c
-+++ b/lib/crypto/curve25519-hacl64.c
-@@ -21,6 +21,8 @@ static __always_inline u64 u64_eq_mask(u64 a, u64 b)
- 	u64 x_or_minus_x = x | minus_x;
- 	u64 xnx = x_or_minus_x >> (u32)63U;
- 	u64 c = xnx - (u64)1U;
-+
-+	OPTIMIZER_HIDE_VAR(c);
- 	return c;
- }
- 
-@@ -35,6 +37,8 @@ static __always_inline u64 u64_gte_mask(u64 a, u64 b)
- 	u64 x_xor_q = x ^ q;
- 	u64 x_xor_q_ = x_xor_q >> (u32)63U;
- 	u64 c = x_xor_q_ - (u64)1U;
-+
-+	OPTIMIZER_HIDE_VAR(c);
- 	return c;
- }
- 
-diff --git a/lib/crypto/x86/curve25519.h b/lib/crypto/x86/curve25519.h
-index 5c0b840..9ab8125 100644
---- a/lib/crypto/x86/curve25519.h
-+++ b/lib/crypto/x86/curve25519.h
-@@ -17,7 +17,10 @@ static __always_inline u64 eq_mask(u64 a, u64 b)
- 	u64 minus_x = ~x + (u64)1U;
- 	u64 x_or_minus_x = x | minus_x;
- 	u64 xnx = x_or_minus_x >> (u32)63U;
--	return xnx - (u64)1U;
-+	u64 c = xnx - (u64)1U;
-+
-+	OPTIMIZER_HIDE_VAR(c);
-+	return c;
- }
- 
- static __always_inline u64 gte_mask(u64 a, u64 b)
-@@ -30,7 +33,10 @@ static __always_inline u64 gte_mask(u64 a, u64 b)
- 	u64 q = x_xor_y | x_sub_y_xor_y;
- 	u64 x_xor_q = x ^ q;
- 	u64 x_xor_q_ = x_xor_q >> (u32)63U;
--	return x_xor_q_ - (u64)1U;
-+	u64 c = x_xor_q_ - (u64)1U;
-+
-+	OPTIMIZER_HIDE_VAR(c);
-+	return c;
- }
- 
- /* Computes the addition of four-element f1 with value in f2
--- 
-2.43.0
-
+Thanks,
+Alexander
 
 _______________________________________________
 linux-riscv mailing list
