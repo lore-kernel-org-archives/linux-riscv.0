@@ -2,67 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02CB4606A684
-	for <linux-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 13:01:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12851606A31F
+	for <linux-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 13:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b2pu08zj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsMzmJoh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GZoW1qiM;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=eHeXnIv+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:From:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KRzmBrs3zVi/ohgWzi+TtIgTVKWp+lfeo6dhxBBXxAo=; b=b2pu08zjCXvWrbOaurVKasc8JY
-	l78uP1SJvPSDmYhbLxN51feFQUUn3DdiX2LQFFTgNOFGoNxYqRE3wXWGacbOU3KbQBiCYLPpUYKYi
-	lwRvKS2hf3PQxLwhPV4GIP3iCJkiqqie3oCLqLO19pOUfOouTW5iRFnIXIpBY7WEVmtvPGOYOPEZy
-	+HBJRYQ5BKg/xgCbAwKh/RjbLRYqBQV1z9lP5/yfKuqh1+3HGFubBr69CEz8SDt9YpH6oY0h3bfz+
-	pOB5vwT9ynaJScUyqvkkupTjqXmYUqqEMM49gg8F4kShdOsg+DJu1CpvAR5jenXjojQoWGo2Uw8D7
-	jOyDYy2A==;
+	bh=t/QZv4aKPqgBAHbCQnY89x3Azh8MJNkOiJV40+VNnbY=; b=GZoW1qiMZbrenrxIvp6Gxiutgo
+	jzW9RFORJeccJapq/0ejO4oaM3VaTiy4bRCqjLn7PQQY2mD8450IxwdKYZx6FnUMAZckgPEkSt8vI
+	Qosl//SHcydeRTsJ+gjnSsjKwgMDb43OA45L0nHTpyxYFfE8iqTCxBhWgjm2flxi0in6HXXGWRD/V
+	BdDSEDE/S1sL1xtzIGR6t4si2rBKLvUDiw3Jhtf4POOV/8Z3QGd2pOLV9HrzYJCpxIgRxJLJjJCCu
+	CPGHJCF9p3CHHBc601WvpHpXecOqpEzcRCbkenpZvJHYM9CPfCGzyqo+MUsfyL3t4fwJGmKCnCJbK
+	CQRJbyqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiALP-00000002GnV-39F3;
-	Mon, 28 Dec 2026 13:00:55 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xiAdm-00000002LOt-44J8;
+	Mon, 28 Dec 2026 13:19:54 +0000
+Received: from mailout1.w1.samsung.com ([210.118.77.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiALO-00000002GnN-2P1A
+	id 1xiAdj-00000002LO5-2PPm
 	for linux-riscv@lists.infradead.org;
-	Mon, 28 Dec 2026 13:00:54 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ECCC341A3A;
-	Mon, 28 Dec 2026 13:00:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52AA81F000DB;
-	Mon, 28 Dec 2026 13:00:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798462853;
-	bh=WMlo/1DHYxaVdt2ZCM79IiT7YGFh4CUF+sTGRJ7/a8I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SsMzmJoh7lb+fHmlRWsAAElv7bN63C2/Q/mUV6ncdvwgndg3URmXlaAWM2jPoOsRL
-	 hdu+H0h8ApvqssR0etAP5x81zavB+DQlRXfCaYmvxJqJqBZGiLeZgdatXmEEWhfE1F
-	 wnO47HTXcjXBfp+oIUOMPcP125wvuCHhIVPQOx6VyJchlvn0kRSTEZKoi4wtfW/J0A
-	 MR6mVe+c4XpdrM+6mowtpQoFJb1EZd4wPuEwLWybw9Ht7SCvY4STzxS50SF4SEvm2G
-	 RsYOJIY9LLtP7MzuY1g7Rhlqk4GI31Q87c719ekiOFcYzMbQ+phT7R5brf1f44PlgW
-	 CIw26NFnT6xNg==
-Date: Mon, 28 Dec 2026 13:00:48 +0000
-From: Daniel Thompson <danielt@kernel.org>
-To: Xionggui Chen <evers_chen@163.com>
-Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Jason Wessel <jason.wessel@windriver.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Douglas Anderson <dianders@chromium.org>,
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kgdb-bugreport@lists.sourceforge.net,
-	Xionggui Chen <chenxionggui@lanxincomputing.com>
-Subject: Re: [RFC PATCH 0/2] riscv: kgdb: Coordinate I-cache synchronization
- on parked CPUs
-Message-ID: <azJdgAZ2z_tkXRKE@aspen.lan>
-References: <20261215120829.744277-1-evers_chen@163.com>
+	Mon, 28 Dec 2026 13:19:54 +0000
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261228131947euoutp0127d12d7d769699584497961fa6f24b19~1bXfedI3J0864208642euoutp01a
+	for <linux-riscv@lists.infradead.org>; Mon, 28 Dec 2026 13:19:47 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261228131947euoutp0127d12d7d769699584497961fa6f24b19~1bXfedI3J0864208642euoutp01a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798463987;
+	bh=mMbUzIHrZnBV1RC1K1pZGPNXyB4UD2oEEiMR50DCUeE=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=eHeXnIv+/1bWDjWuDePdNEDReTriu23PLi2AzHlU/6PLYKloWyiec73eYySJTvoq9
+	 i8Fq7Hsxm5KToOeXuQ21X6shTehQH2ZlY23jUsjqQ9qWW8aDBQI2K8bSbK4C7lpJNT
+	 hZDFraA0NSZuOndCdzgOpASBKax1ulUZcY1YyJZM=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261228131947eucas1p2b2b45a070649ebb1d52b2869925ffa7d~1bXe5mnxB0771307713eucas1p2m;
+	Mon, 28 Dec 2026 13:19:47 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228131946eusmtip13d71d92f93247da687d355d20d5d7d83~1bXeY_jIz0933809338eusmtip1C;
+	Mon, 28 Dec 2026 13:19:46 +0000 (GMT)
+Message-ID: <b6f08304-95ad-4e96-8953-ac280223e812@samsung.com>
+Date: Mon, 28 Dec 2026 14:19:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261215120829.744277-1-evers_chen@163.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] phy: starfive: jh7110-inno-hdmi: Fractional pixel
+ clock fixes
+To: "Michiel W. Beijen" <mb@x14.nl>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+	<neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Heiko
+	Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, Hal Feng
+	<hal.feng@starfivetech.com>, Owen O'Hehir <oo.hehir@gmail.com>,
+	linux-phy@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <20261228070406.3306097-1-mb@x14.nl>
+X-CMS-MailID: 20261228131947eucas1p2b2b45a070649ebb1d52b2869925ffa7d
+X-Msg-Generator: CA
+X-RootMTR: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
+X-EPHeader: CA
+X-CMS-RootMailID: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
+References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+	<CGME20261228070420eucas1p28e29007d89e84a820721b486fcea25ac@eucas1p2.samsung.com>
+	<20261228070406.3306097-1-mb@x14.nl>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261228_051952_278202_A0B7E725 
+X-CRM114-Status: GOOD (  19.91  )
+X-Spam-Score: -5.7 (-----)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,52 +89,82 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 08:08:27PM +0800, Xionggui Chen wrote:
-> From: Xionggui Chen <chenxionggui@lanxincomputing.com>
->
-> Hi all,
->
-> Can KGDB use the debugger wait loop to synchronize instruction caches
-> when a synchronous IPI cannot reach a CPU parked with interrupts off?
->
-> On RISC-V, the CPU writing a software breakpoint may wait for an IPI
-> to complete while the target waits for the debugger to release it.
-> This is a possible circular wait. I have not established that it
-> caused the original hang.
->
-> Patch 1 gives KGDB its own flush interface and preserves the default
-> behavior. Patch 2 lets parked CPUs execute a local fence.i and
-> acknowledge a request. It synchronizes the next KDB CPU before a
-> handover and the parked CPUs before release. An incomplete roundup
-> restricts debugger operations that could modify instructions.
->
-> Two questions for reviewers:
->
->   - Is the restricted GDB command set appropriate when some CPUs
->     have not entered the debugger?
->   - How should KGDB handle a CPU that stops acknowledging requests
->     after parking? The wait is currently unbounded. Simply timing
->     out and resuming could expose stale instructions.
-
-kgdb/kdb are "stop the world" debuggers so I wonder if this problem can
-be solved purely in the RISC-V code. We could avoid the IPI entirely if
-in_dbg_master() providing there is an unconditional fence.i on the
-debug resume path (which is also arch code). This approach is safe since
-kgdb/kdb shouldn't be modifying it's own code.
-
-Breakpoints are cleared and resumed on each debug enter/exit already so
-it should be fine to make the fence.i unconditional (since it will be
-needed).
 
 
-Daniel.
+On 12/28/26 08:04, Michiel W. Beijen wrote:
+> Hi Michal,
+> 
+> I own a VisionFive 2 Lite board, tested your PHY v8 patch set and ran
+> into two things, here are patches:
+> 
+> The first is a bug in the series. A pixel clock that runs the pre-PLL in
+> fractional mode makes my monitor drop the link every five seconds or so.
+> That includes 1920x1080@59.94 which you included. Integer rates such as
+> 148.5 and 241.5 MHz are fine. The StarFive vendor driver always sets bit
+> 7 of register 0x1a2, setting this fixes it for me. Unfortunately I don't
+> know what that bit really does, since bit 6 already keeps spread
+> spectrum disabled. Do you or Hal have documentation for it?
+
+I can confirm v8 leaves bit 7 of 0x1a2 clear: reading the register back
+at 1080p59.94 gives 0x40. My capture device doesn't drop the link either
+way, which is probably why I never saw it. I'll fold your fix into v9 of
+the PHY driver with:
+
+    Co-developed-by: Michiel W. Beijen <mb@x14.nl>
+    Signed-off-by: Michiel W. Beijen <mb@x14.nl>
+
+if that's OK with you.
+
+
+
+> 
+> The second lets the PHY compute the pre-PLL settings for rates that
+> aren't in the table, from 87.5 to 297 MHz. That brings back
+> 3440x1440@50 at 266.58 MHz, the resolution I need for my display, which
+> the monolithic driver could do.
+
+I'd rather not go this way. The table only lists rates that are known to
+work, and computing settings for everything in that range would let
+through modes that nobody has verified on this PHY. If you need
+3440x1440@50, please send a patch that adds a 266.58 MHz entry to the
+table, tested on your monitor, once the PHY driver is merged.
+
+I'll send v9 in early January. A Tested-by on your monitor would be very
+welcome then.
+
+> 
+> Feel free to squash either of them into your next version, whatever is
+> easiest for you.
+> 
+> I wrote these with Claude Code support. It compared your PHY
+> code with the vendor driver, proposed both changes and wrote the
+> commit messages, and I tested every step on the board: first the
+> fallback, which failed to lock with the dividers of the fractional
+> table entries (24x VCO), then the 8x/16x dividers, then the flicker
+> fix after narrowing it down to fractional mode with the modes above.
+> 
+> Thanks!
+> Michiel
+> 
+> Michiel W. Beijen (2):
+>   phy: starfive: jh7110-inno-hdmi: Fix fractional pixel clocks
+>   phy: starfive: jh7110-inno-hdmi: Compute rates missing from the table
+> 
+>  drivers/phy/starfive/phy-jh7110-inno-hdmi.c | 105 +++++++++++++++++---
+>  1 file changed, 91 insertions(+), 14 deletions(-)
+> 
+
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
 
 _______________________________________________
 linux-riscv mailing list
