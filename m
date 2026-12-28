@@ -2,81 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12851606A31F
-	for <linux-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 13:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7332606A682
+	for <linux-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 14:23:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GZoW1qiM;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=eHeXnIv+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WDKXmBNm;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GCftOctD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:From:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=t/QZv4aKPqgBAHbCQnY89x3Azh8MJNkOiJV40+VNnbY=; b=GZoW1qiMZbrenrxIvp6Gxiutgo
-	jzW9RFORJeccJapq/0ejO4oaM3VaTiy4bRCqjLn7PQQY2mD8450IxwdKYZx6FnUMAZckgPEkSt8vI
-	Qosl//SHcydeRTsJ+gjnSsjKwgMDb43OA45L0nHTpyxYFfE8iqTCxBhWgjm2flxi0in6HXXGWRD/V
-	BdDSEDE/S1sL1xtzIGR6t4si2rBKLvUDiw3Jhtf4POOV/8Z3QGd2pOLV9HrzYJCpxIgRxJLJjJCCu
-	CPGHJCF9p3CHHBc601WvpHpXecOqpEzcRCbkenpZvJHYM9CPfCGzyqo+MUsfyL3t4fwJGmKCnCJbK
-	CQRJbyqw==;
+	bh=tfTdZMu4V2U23BZ8YZpeLoIu8uLxdKJPB4jbOA9bHYs=; b=WDKXmBNmeyzMpfjkTK4SmDAU3K
+	tSUyvZ8myaXI19A3VR8tpIIfmt0oNa32+KlYNDkD6YpnRuT3Dr6g0IZx7i4srxVdpEJM+V0MY9eK5
+	xBWQUC0WKQNJJmQy2ATYrIM2RkuLILbnbLd5RdQD4eR7egKT3oaqePL70G9N1qXVjrhRQLX2OWS98
+	HZ0IwdyulyRsCEN7JdVuq4hyhO3GugSZ1MV00D0Xkp+7rhX8Q81sl1MJlIKC6s61eQ/xggQ7mTDnz
+	7x7UaFaNR9zB3aP+pKyVqQakJ7qWmXu+4lcdhR0wQnA+31mXp0TPkLg3I6msFMkJBFp55GhBgEbQl
+	wmQXsyjg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAdm-00000002LOt-44J8;
-	Mon, 28 Dec 2026 13:19:54 +0000
-Received: from mailout1.w1.samsung.com ([210.118.77.11])
+	id 1xiBdZ-00000002Qhi-3fnt;
+	Mon, 28 Dec 2026 14:23:45 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAdj-00000002LO5-2PPm
+	id 1xiBdX-00000002QgN-2gKF
 	for linux-riscv@lists.infradead.org;
-	Mon, 28 Dec 2026 13:19:54 +0000
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261228131947euoutp0127d12d7d769699584497961fa6f24b19~1bXfedI3J0864208642euoutp01a
-	for <linux-riscv@lists.infradead.org>; Mon, 28 Dec 2026 13:19:47 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261228131947euoutp0127d12d7d769699584497961fa6f24b19~1bXfedI3J0864208642euoutp01a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798463987;
-	bh=mMbUzIHrZnBV1RC1K1pZGPNXyB4UD2oEEiMR50DCUeE=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=eHeXnIv+/1bWDjWuDePdNEDReTriu23PLi2AzHlU/6PLYKloWyiec73eYySJTvoq9
-	 i8Fq7Hsxm5KToOeXuQ21X6shTehQH2ZlY23jUsjqQ9qWW8aDBQI2K8bSbK4C7lpJNT
-	 hZDFraA0NSZuOndCdzgOpASBKax1ulUZcY1YyJZM=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261228131947eucas1p2b2b45a070649ebb1d52b2869925ffa7d~1bXe5mnxB0771307713eucas1p2m;
-	Mon, 28 Dec 2026 13:19:47 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261228131946eusmtip13d71d92f93247da687d355d20d5d7d83~1bXeY_jIz0933809338eusmtip1C;
-	Mon, 28 Dec 2026 13:19:46 +0000 (GMT)
-Message-ID: <b6f08304-95ad-4e96-8953-ac280223e812@samsung.com>
-Date: Mon, 28 Dec 2026 14:19:46 +0100
+	Mon, 28 Dec 2026 14:23:45 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798467822;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sGKifR3Yu+dH5GICSM110Rot0b0MYW2FYWz5ZbOemTo=;
+	b=GCftOctDgwM0LOnG19EelHUey9UpRvLMSg0rVnAgV4eYOhcSK2KkIwPRyIyXQilN7gfTxi
+	2IUeUpvJPl3T35RIT6jOvIWZlUiAc7jVvmqAK6tvut7eoEvXwdZFh92s280/hU2Y/whB/D
+	Ab6P27y/mfnrBqoxo4UKf05l1J1DnNE=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-333-5Jkxk0gwNNiKgDQ6r9lioA-1; Mon,
+ 28 Dec 2026 14:23:39 +0000
+X-MC-Unique: 5Jkxk0gwNNiKgDQ6r9lioA-1
+X-Mimecast-MFC-AGG-ID: 5Jkxk0gwNNiKgDQ6r9lioA_1798467816
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 73D8A195608D;
+	Mon, 28 Dec 2026 14:23:35 +0000 (UTC)
+Received: from ipedrosa-thinkpadx1carbongen12.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1B5AC195608B;
+	Mon, 28 Dec 2026 14:23:29 +0000 (UTC)
+From: Iker Pedrosa <ipedrosa@redhat.com>
+Date: Mon, 28 Dec 2026 15:23:12 +0100
+Subject: [PATCH 1/5] dt-bindings: phy: add spacemit,k3-usb3-phy binding
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] phy: starfive: jh7110-inno-hdmi: Fractional pixel
- clock fixes
-To: "Michiel W. Beijen" <mb@x14.nl>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
-	<neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Heiko
-	Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, Hal Feng
-	<hal.feng@starfivetech.com>, Owen O'Hehir <oo.hehir@gmail.com>,
-	linux-phy@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <20261228070406.3306097-1-mb@x14.nl>
-X-CMS-MailID: 20261228131947eucas1p2b2b45a070649ebb1d52b2869925ffa7d
-X-Msg-Generator: CA
-X-RootMTR: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
-X-EPHeader: CA
-X-CMS-RootMailID: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
-References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
-	<CGME20261228070420eucas1p28e29007d89e84a820721b486fcea25ac@eucas1p2.samsung.com>
-	<20261228070406.3306097-1-mb@x14.nl>
+Message-Id: <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+In-Reply-To: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
+Cc: Inochi Amaoto <inochiama@gmail.com>, 
+ Junzhong Pan <junzhong.pan@spacemit.com>, 
+ Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Iker Pedrosa <ipedrosa@redhat.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mimecast-MFC-PROC-ID: SVJbdIlj_8vqcglaDjxUFFgHBiDVoX665nNQSUniTLU_1798467816
+X-Mimecast-Originator: redhat.com
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_051952_278202_A0B7E725 
-X-CRM114-Status: GOOD (  19.91  )
-X-Spam-Score: -5.7 (-----)
+X-CRM114-CacheID: sfid-20261228_062343_877489_5842BDC5 
+X-CRM114-Status: GOOD (  12.30  )
+X-Spam-Score: 0.5 (/)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,82 +96,158 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The K3 SoC embeds a dedicated USB 3.0 PHY for USB Port A, the dual-role
+port, separate from the PCIe/USB3 combo-matrix PHYs that serve ports B,
+C and D.
 
+The PHY has two identical register copies. A Type-C orientation mux in
+the APMU selects which copy drives the SuperSpeed lanes, either
+autonomously from the DIR pin of the CC controller or by software
+through the Type-C switch class.
 
-On 12/28/26 08:04, Michiel W. Beijen wrote:
-> Hi Michal,
-> 
-> I own a VisionFive 2 Lite board, tested your PHY v8 patch set and ran
-> into two things, here are patches:
-> 
-> The first is a bug in the series. A pixel clock that runs the pre-PLL in
-> fractional mode makes my monitor drop the link every five seconds or so.
-> That includes 1920x1080@59.94 which you included. Integer rates such as
-> 148.5 and 241.5 MHz are fine. The StarFive vendor driver always sets bit
-> 7 of register 0x1a2, setting this fixes it for me. Unfortunately I don't
-> know what that bit really does, since bit 6 already keeps spread
-> spectrum disabled. Do you or Hal have documentation for it?
+Document the two register regions, the APMU and APB SPARE syscon
+phandles, and the orientation-switch property with its graph, after the
+pattern of the qcom QMP USB3 PHY bindings.
 
-I can confirm v8 leaves bit 7 of 0x1a2 clear: reading the register back
-at 1080p59.94 gives 0x40. My capture device doesn't drop the link either
-way, which is probably why I never saw it. I'll fold your fix into v9 of
-the PHY driver with:
+Signed-off-by: Iker Pedrosa <ipedrosa@redhat.com>
+---
+ .../bindings/phy/spacemit,k3-usb3-phy.yaml         | 117 +++++++++++++++++++++
+ 1 file changed, 117 insertions(+)
 
-    Co-developed-by: Michiel W. Beijen <mb@x14.nl>
-    Signed-off-by: Michiel W. Beijen <mb@x14.nl>
+diff --git a/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.yaml b/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.yaml
+new file mode 100644
+index 000000000000..13fe7c95bf70
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.yaml
+@@ -0,0 +1,117 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/spacemit,k3-usb3-phy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SpacemiT K3 USB3 Port A PHY
++
++maintainers:
++  - Iker Pedrosa <ipedrosa@redhat.com>
++
++description:
++  The SpacemiT K3 SoC embeds a dedicated USB 3.0 PHY for USB Port A
++  (the dual-role port), separate from the PCIe/USB3 combo-matrix PHYs
++  that serve ports B, C and D (spacemit,k3-combo-phy).
++
++  The PHY has two identical register copies. A Type-C orientation mux
++  in the APMU selects which copy drives the SuperSpeed lanes, either
++  autonomously from the DIR pin of the CC controller or by software
++  through the Type-C switch class.
++
++properties:
++  compatible:
++    const: spacemit,k3-usb3-phy
++
++  reg:
++    items:
++      - description: first PHY register copy
++      - description: second PHY register copy, identical to the first,
++          used for reversed cable orientation
++
++  "#phy-cells":
++    const: 0
++
++  spacemit,apb-spare:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Phandle to the APB SPARE system controller interface, used for
++      PHY calibration.
++
++  spacemit,apmu:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Phandle to the APMU system controller, used to control the
++      Type-C orientation mux.
++
++  orientation-switch:
++    type: boolean
++    description:
++      Flag the PHY as handler of USB Type-C orientation switching for
++      a Type-C connector described by a graph. When set, the driver
++      registers with the Type-C switch class.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++    maxItems: 1
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Output endpoint to the USB Type-C connector
++
++  pinctrl-0: true
++
++  pinctrl-names: true
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++  - spacemit,apb-spare
++  - spacemit,apmu
++
++allOf:
++  - if:
++      required: [orientation-switch]
++    then:
++      required:
++        - ports
++
++additionalProperties: false
++
++examples:
++  # Orientation handled in hardware: the DIR pin of the CC controller
++  # selects the PHY copy.
++  - |
++    phy@cad30000 {
++      compatible = "spacemit,k3-usb3-phy";
++      reg = <0xcad30000 0x200>, <0xcad40000 0x200>;
++      spacemit,apmu = <&apmu>;
++      spacemit,apb-spare = <&apb_spare>;
++      pinctrl-names = "default";
++      pinctrl-0 = <&usb_drd_dir_cfg>;
++      #phy-cells = <0>;
++    };
++
++  # Orientation handled in software through the Type-C switch class.
++  - |
++    phy@cad30000 {
++      compatible = "spacemit,k3-usb3-phy";
++      reg = <0xcad30000 0x200>, <0xcad40000 0x200>;
++      spacemit,apmu = <&apmu>;
++      spacemit,apb-spare = <&apb_spare>;
++      orientation-switch;
++      #phy-cells = <0>;
++
++      ports {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        port@0 {
++          reg = <0>;
++          endpoint {
++            remote-endpoint = <&typec_connector>;
++          };
++        };
++      };
++    };
 
-if that's OK with you.
-
-
-
-> 
-> The second lets the PHY compute the pre-PLL settings for rates that
-> aren't in the table, from 87.5 to 297 MHz. That brings back
-> 3440x1440@50 at 266.58 MHz, the resolution I need for my display, which
-> the monolithic driver could do.
-
-I'd rather not go this way. The table only lists rates that are known to
-work, and computing settings for everything in that range would let
-through modes that nobody has verified on this PHY. If you need
-3440x1440@50, please send a patch that adds a 266.58 MHz entry to the
-table, tested on your monitor, once the PHY driver is merged.
-
-I'll send v9 in early January. A Tested-by on your monitor would be very
-welcome then.
-
-> 
-> Feel free to squash either of them into your next version, whatever is
-> easiest for you.
-> 
-> I wrote these with Claude Code support. It compared your PHY
-> code with the vendor driver, proposed both changes and wrote the
-> commit messages, and I tested every step on the board: first the
-> fallback, which failed to lock with the dividers of the fractional
-> table entries (24x VCO), then the 8x/16x dividers, then the flicker
-> fix after narrowing it down to fractional mode with the modes above.
-> 
-> Thanks!
-> Michiel
-> 
-> Michiel W. Beijen (2):
->   phy: starfive: jh7110-inno-hdmi: Fix fractional pixel clocks
->   phy: starfive: jh7110-inno-hdmi: Compute rates missing from the table
-> 
->  drivers/phy/starfive/phy-jh7110-inno-hdmi.c | 105 +++++++++++++++++---
->  1 file changed, 91 insertions(+), 14 deletions(-)
-> 
-
-Best regards,
 -- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+2.56.1
+
 
 _______________________________________________
 linux-riscv mailing list
