@@ -2,94 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCA0606A31F
-	for <linux-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 14:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99332606A6B1
+	for <linux-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 14:55:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cvfI09qd;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ItO7OuJw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qGmC0Q7a;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fImuVALR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:To
+	:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Bo69AnH0Rn/BcrN8pUcBLrAphOo+YqR0q4pu73R2ZY0=; b=cvfI09qd0YMKJNnIDD0UbLVF0L
-	JYI9MtKL1eP04fsO+alYdaf9LhdN1CVh0EvHq+KgvdF6bd/nyk2xSJtGJhCf2aaV895QmwuahtAi8
-	BqF7JUZRZDlIPEu0He61vQwqDwDHs+Gr6kDcxG13XsmvIakNjh5jSXyesToJlwQjQG3HX+SYHVG03
-	elpycBWdwPMXDpCn8LEZUcuFwyITxccIIHZSKuHj49DkkT/5KdUCvwGO9V0m5I1xGUUTsOdedFRqD
-	GgC81T8u115t+WsTPzlQk9NT9cd/zCW33FsEHX0a4/pE4oCWIkoMzRLoSHBvdm3YUeeDGRPxJl3zO
-	MNcJ90gw==;
+	bh=tQdldgbtNY35aFHoR/jRnPqSrtkflMjXTn+xeJiITGs=; b=qGmC0Q7aW814Y1/cb4tWZGInM1
+	gTv6DyYsnqEgrxmFYBKQu3M2HrUNcOt1jK0Wmjm22bV2Q8uG93tdo4TaSJ9kY3o2vzhikIpKVFODw
+	Az4lmdeMp7XPvnkhAXqDmgxhSBBVWYXs6QvZkvUbBUGViIwqw3vceVpmlzyrdfIYiacmzly+eZoa9
+	LrGxZ81Op0m0bME7jOVDKqYe7t2EVq9uhmEbRL6iVVAF+O7lwUBuYWb0fyJnzei98PRaY/i1UtZlK
+	sGA1vD5TD51h9YRSoQQjixvfeTANz4VBb5LvBAPVbqKWIcUtiLNyRfqvOjsBjVIHnEV9IYBh+NmDQ
+	c8wbNQOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiBqU-00000002Sj9-3rge;
-	Mon, 28 Dec 2026 14:37:06 +0000
-Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
+	id 1xiC7i-00000002TtY-2qSc;
+	Mon, 28 Dec 2026 14:54:54 +0000
+Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiBqS-00000002SiW-04AY
+	id 1xiC7g-00000002Tt8-00Kp
 	for linux-riscv@lists.infradead.org;
-	Mon, 28 Dec 2026 14:37:05 +0000
-Received: by mail-ej1-x629.google.com with SMTP id a640c23a62f3a-c599178442fso786954566b.2
-        for <linux-riscv@lists.infradead.org>; Mon, 28 Dec 2026 06:37:03 -0800 (PST)
+	Mon, 28 Dec 2026 14:54:53 +0000
+Received: by mail-pj1-x102e.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso2506100a91.1
+        for <linux-riscv@lists.infradead.org>; Mon, 28 Dec 2026 06:54:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798468622; x=1799073422; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798469691; x=1799074491; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fGBLj93pLBnq/Z2IiewQ7QPUfg+3Krwe6rxJvS40H9U=;
-        b=ItO7OuJwylrEjZEg/An2lcuNO+1POYiCTmPqgRrQJAGf+j61NNof9CEmNNIraywdgb
-         VA388+BqNU1g5pn/xyOZ+0PQkDMvg+IIe3vGL9ywWy2FWIkPYLaNLMkM88gpQgkQeQ/W
-         GubeqEIIDs2Kg8jC9jheWZjMouvr9e+gd8xyxGiQTmxS48hw7vPEXscJvKGq8izWThLX
-         /g1uQJnBhqHfv6IQ/kGhuuJ1alFu1lm31bztrEGTtNDrGobjb3KW1Fl2OFlttYUm24jA
-         PIlHXUlzvlcnLan1MjZtInfJbvhz+phijkXX6ibeqFTBOO58sB57mcyxRGnTPjJ135Qk
-         PxhA==
+        bh=P8E/v+GVc9evwaIn94OH17j1arV4vMVr1mnCiX5RsQ4=;
+        b=fImuVALRlNLSyqZwu1dV9ecfYWYGkKPh2SzUcRW25Dsz52ZM3Wcsm0+w7t85wvMg+B
+         Y/DKYwkeqH7zg5eM27q2ffZZNG5mR0KZmjTmTFM/ObxxSrFTT9AN69V390L6vxkXRvNf
+         +xY7x5Rs/3xvc1OqwEJ4YX0r5MDPphb5D4k3OKcVn3L83JG+J+yZyQhuNjXMFZVE3A0N
+         eBikKZrry0x0HI2R3nx39WI/wh/olAv+LLzrAVNW75PfzQ4qNswozBMDi80RPXs5WGnG
+         teqLeB4jTm8Mipll4sfxMQR/jDsUxJk8MekM0G8RoMy6nOm6n2GFukOA83771T/l3OJY
+         WjXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798468622; x=1799073422;
+        d=1e100.net; s=20260707; t=1798469691; x=1799074491;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fGBLj93pLBnq/Z2IiewQ7QPUfg+3Krwe6rxJvS40H9U=;
-        b=KgloU+D32m0NGQ78pFWAlaKuVbZiKtUCEcWkhqpfmWuu8/icC0ebXApyOjB6Ahc3dj
-         QsVBdVVVTQ7q3910kpJqoStFfr7csQHN8sq0tnIbllzahyDDWf7uYU1lzSU7Z8gn7qp0
-         lXPuk4uL7OOVyYKNTpVqfXL0ajzict5aWmhbf9cgML8vv1v3CtMKTVJu9hsO3wXtN5eE
-         TpONcPRBG0zIYXj6mk5x7x9JYbben5GW10xA6mRoSHQkykoha16cq5i17Mt7XtuzfNtA
-         /JebKkSl+qZBRSpZw/ptsOQK1+lIgZLbqm/Lrhtpr9v9heA2wMoVDVnqSzz33HeugT0t
-         3Kxg==
-X-Forwarded-Encrypted: i=1; AL+hErExMco8xzwXf3MzqaGelvMqN86hWtF4n4GAGOgUeE0NX0Iemv0f6TVoMYxZkM44r5A/ZKzuHm1pN6t+lQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uH/50ckN77Gax16GTPb7gok/QCS6oSoEwmWZo48CniZEYs7ce9a
-	ZDmf6g6lChaWKvsLlN7rtT2VS9bhppLxaNNSgwUEup60kOggKfn6od8x
-X-Gm-Gg: AZFdTZehrXA3X83dsGQM4eV02Y/BKWHtB+rTYuVj0XXaaYwrJ1mDbrSfFvIOuKY0Gjw
-	B1RXYCcJVaN3nYh4ly8z+CNyn1WoD3GZpGXrGRohjYcBJTwXSPc/u8ajakWkVuVV3r6gL32GznS
-	Ew79I4eSyPZ8OADdteOmDGLw3K7tm0JMUHnE40A36Y4HQP66uXdxXqXvt371P/o0xk2xT6X7VFo
-	eUYzv3/R0F+ZB6HO1xL18tTC1Ogm2yMxtQIIivWmm61mhw2HiJAFkgcnf4NfnXTQXea9CokX1Cs
-	x5JPhEK+/Sf9UCGwYAt4OWsgbfIdBP5nCN2gOxHuNokWFDhTVQGVzPWTZp+9vDqGjmP3qEgBZdj
-	msq/l/45WnqglCnODdEeDg/K+vT/jOOTVFb9GPa7OsQRcxWz2tSAfVA4Ds428rMoeMYK5xalw1t
-	jWfm+5yUIYVdU0JT8AxRSSwu+MMuq+vhyFElaZl7CWHF+63Rdh2f9SkxtREzWfztct/nNabi71a
-	LgMYCBepSfh/ZkBSEK3vthz3AsoFTGCv+hqv/xoN40yUS9pVmBriYF7Vv+7yC4e5s2kVNAlSqiO
-	+lOtxGwxYaEWlx0hRQmI226go8+CbCESZtJA5MeVQdI9jDmJifDnOE2p+ynUYFucp9rRqizlZCX
-	GoRpbPUPhVT8Oa2Vt3xw0ofRb
-X-Received: by 2002:a17:907:3f0a:b0:c54:db09:c7c6 with SMTP id a640c23a62f3a-c59ea804358mr1166754266b.9.1798468621825;
-        Mon, 28 Dec 2026 06:37:01 -0800 (PST)
-Received: from DESKTOP-KDM0M95 ([2a02:8109:9e24:6300:208e:43:539d:4fcc])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440385sm785990566b.11.2026.12.28.06.37.01
+        bh=P8E/v+GVc9evwaIn94OH17j1arV4vMVr1mnCiX5RsQ4=;
+        b=tWEbk7h5wGXjrhNu7NqmaTCL4Q6DzPBZFIMJdpYBuCHA8PMoc7s7CNOfR54QD2q2H6
+         tfH+H0Kc3yi18v3c7aXqneoa21PfidM93QqU9Ff+ySUgAqcxOy6JpCgK9VwgmvKzpE1s
+         t+5/TnXbCZ5JhlbtQUya8TZQOi9+0DLwIzWdOqDqnaF/uAkdArLBO3kLaDrdYpvrxvgc
+         zgnj2MlKhQptuLGbz5ifRQduT/o2E7xztIi9FCyIz4Ay3J50h9y+leLcPmV3jkwUJ+OA
+         GKncbJhPPoSWA5/hSGA3P2TUWB6770YPx+JIQ/sdI2lQhkUt2oWRq4kbkz331a2BI9pl
+         69eA==
+X-Forwarded-Encrypted: i=1; AL+hErGp5PZ2bRAA4vBeogOrUU0o4R3mxOw00H4x6c3AIoY/yCon0GH38bJ2C2nU3eFsPtzRj22ZIs/vhe1nmg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uH0z7rBmgnucf07QF1P2kO5PQJpEE09b/h/egwDfs0anvZGh0VX
+	+71On30oFDFWbX6zNsDQ2y9e+1ADjofm6Cyf+OjGTBuaoevhZNaPo3OGsPKOTINH
+X-Gm-Gg: AZFdTZdeV8GE7UdFcorxVt62q23EAEuiebLpPJrvSnC0TNE+1lpYqwI4SSDq3kTI+Jq
+	qMNUVDNvZtffZtKk8o4bYYWLyYkNkFl2Oh2KYOF059MXVH+QnwR0DKpXbWf1WLTxh92cLQo6lkz
+	2UcCpXzl+sUndEG2Uhshr0NmimfQtAa/sXgf/rFEDGqF1l33+tAKsEO9wEkXNVMl3SURkQs7roD
+	8mG6O9KY/nXRISHMOq3I/6G/c01WazeFE8bDnun3l5bGXfPYlPtSweZn14XYDWq6d2Cg76I4h5Y
+	OZM9WGP/R1YOBqWUYJLp6RQlm3qJ6R36KZ29uOx8NgHZ2Q72OHot6HKkj7cj7sOQDou3EHoQsn+
+	VAk66WyX/I3zTMv22M0sL1/Ypr9wFm00J7K3n/hqoy/OpI1drOiRhRuhes8FNCPoO1Hb2jboI9B
+	GtFaet8ePAvfOIR2HtVGjvvIcQao3HyFl2nTLhqvVQMngyT2dnzp9ELBhOQzt4Dsiht/Ur2NN6d
+	QLiSv9xgiuRMhAl/HVbd0zbpz8vd+3Rsf7Cp0YBuShHQMn03aUCSH0x+jC4xY1YVtLUQMN15q0K
+	gT6HDH6csYfvA3SxTVsQCkb/2qIOG5kATtrXYarDHiorYK4UKGAor0+3sAXkV9zjte0WeaM=
+X-Received: by 2002:a17:90b:3b87:b0:3bb:cdfa:169d with SMTP id 98e67ed59e1d1-3bbcdfa16d1mr15003933a91.43.1798469690575;
+        Mon, 28 Dec 2026 06:54:50 -0800 (PST)
+Received: from duge-G3-3500.taila331c7.ts.net ([138.199.21.229])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcad1da1bfsm259912a91.3.2026.12.28.06.54.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:37:01 -0800 (PST)
-From: Arash Razban <arash.razban68@gmail.com>
-To: ebiggers@kernel.org,
-	Jason@zx2c4.com,
-	ardb@kernel.org
-Cc: linux-crypto@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	Arash Razban <arash.razban68@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH RESEND] lib/crypto: curve25519: Hide the swap mask from compilers
-Date: Mon, 28 Dec 2026 15:27:07 +0100
-Message-ID: <20261228142707.1709-1-arash.razban68@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.2
+        Mon, 28 Dec 2026 06:54:50 -0800 (PST)
+From: Jiayu Du <duge1256@gmail.com>
+To: daniel.lezcano@kernel.org,
+	rafael@kernel.org
+Subject: [PATCH 0/3] Add polling temperature monitoring for SpacemiT K3
+Date: Mon, 28 Dec 2026 22:54:31 +0800
+Message-ID: <20261228145434.47765-1-duge1256@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_063704_068054_1A662475 
-X-CRM114-Status: GOOD (  13.95  )
+X-CRM114-CacheID: sfid-20261228_065452_045259_5C9EF162 
+X-CRM114-Status: GOOD (  10.22  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,91 +94,64 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Cc: ipedrosa@redhat.com, me@ziyao.cc, linux-riscv@lists.infradead.org, robh@kernel.org, Jiayu Du <duge1256@gmail.com>, alex@ghiti.fr, dlan@kernel.org, rui.zhang@intel.com, devicetree@vger.kernel.org, conor+dt@kernel.org, aou@eecs.berkeley.edu, linux-pm@vger.kernel.org, spacemit@lists.linux.dev, krzk+dt@kernel.org, linux-kernel@vger.kernel.org, shuwei.wu@mailbox.org, palmer@dabbelt.com, troy.mitchell@linux.spacemit.com, p.zabel@pengutronix.de, pjw@kernel.org, lukasz.luba@arm.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When GCC 14 or later has no conditional move instruction to use, it
-compiles the conditional swap in the generic X25519 code to branches
-that depend on the private key, so the run time depends on the key too.
-WireGuard uses this code on riscv64 when a private key is set and in
-every handshake.
+This series adds polling temperature monitoring for the SpacemiT K3 SoC.
+The thermal and hwmon interfaces report temperatures for the SoC, VPU,
+GPU and four CPU clusters.
 
-point_swap_conditional() in curve25519-hacl64.c and fe_cswap() in
-curve25519-fiat32.c compute a mask from one bit of the scalar,
-mask = 0 - bit, and swap with a ^= (a ^ b) & mask.  GCC 14 extended the
-simplification "X & -Y -> X * Y", for Y in {0, 1}, to unsigned types
-(GCC r14-1654-g7ceed7e3e29c).  An older rule then turns
-A ^ ((A ^ B) * Y) into Y ? B : A.
+The series depends on the K3 eFuse v4 series [1] for the primary and
+backup voltage reference calibration cells.
 
-On riscv64 (v7.4 defconfig with WireGuard), ladder_cmult() has 29
-conditional branches with GCC 14.2.0 and 15.2.0, and 26 of them depend
-on the scalar.  With GCC 13.4.0 it has 3, and none depends on the
-scalar.  This was found by comparing builds with different compilers and
-the number of instructions that they execute in QEMU for different
-scalars.
+I tested this series on a K3 COM260 Kit with the SoC information
+patches applied. Both trim cells read as zero, so the driver used the
+default calibration. All seven channels reported temperatures through
+thermal and hwmon. Temperatures rose under CPU load and fell after
+the load stopped.
 
-The effect on time was measured on a 64-bit Rocket core in an FPGA,
-without an operating system.  Built with GCC 15.2.0,
-curve25519_generic() takes between 7394702 and 7396781 cycles, depending
-on the scalar.  Built with GCC 13.4.0, it always takes 7494797 cycles.
-No key recovery was attempted.
+Changes since the RFC [2]:
+- Enable auto-zero and select temperature output before enabling TSEN.
+- Explain the interrupt mask polarity, how to clear pending interrupts
+  and why the driver waits after switching channels.
+- Specify the interrupt trigger type in the binding example.
+- Match the binding property order to k3.dtsi.
+- Inherit the interrupt parent from the SoC node in k3.dtsi.
+- Carry over the RFC Tested-by tags for the DTS patch only, as the
+  driver initialization sequence has changed.
 
-With GCC 14.2.0, fe_cswap() has the same problem on riscv32, 32-bit
-powerpc and big-endian ppc64.  This was only checked in the machine
-code.
+[1] https://lore.kernel.org/all/20261129144250.3212056-1-duge1256@gmail.com/
+[2] https://lore.kernel.org/all/20261204142313.137015-1-duge1256@gmail.com/
 
-Use OPTIMIZER_HIDE_VAR(), so that the compiler cannot see that the mask
-is either 0 or all ones.  Commit d1c7fb53ac6d ("lib/crypto: poly1305:
-Hide the mask value from compilers") did the same for Poly1305 as a
-precaution.  With this change no conditional branch depends on the
-scalar any more, and the measurement with GCC 15.2.0 gives 7362729
-cycles for every scalar.  The curve25519 KUnit tests pass on riscv64 and
-riscv32 in QEMU (GCC 14.2.0).
+Jiayu Du (3):
+  dt-bindings: thermal: Add SpacemiT K3 temperature sensor
+  thermal/drivers/spacemit/k3: Add temperature sensor support
+  riscv: dts: spacemit: Describe K3 temperature monitoring
 
-An AI assistant (Claude) helped to find and analyze this problem, and
-with the test programs and this patch.
+ .../bindings/thermal/spacemit,k3-tsensor.yaml |  83 +++++++
+ MAINTAINERS                                   |   6 +
+ arch/riscv/boot/dts/spacemit/k3.dtsi          |  50 ++++
+ drivers/thermal/spacemit/Kconfig              |  11 +
+ drivers/thermal/spacemit/Makefile             |   1 +
+ drivers/thermal/spacemit/k3_tsensor.c         | 234 ++++++++++++++++++
+ 6 files changed, 385 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
+ create mode 100644 drivers/thermal/spacemit/k3_tsensor.c
 
-Fixes: 0ed42a6f431e ("crypto: curve25519 - generic C library implementations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arash Razban <arash.razban68@gmail.com>
----
- lib/crypto/curve25519-fiat32.c | 1 +
- lib/crypto/curve25519-hacl64.c | 2 ++
- 2 files changed, 3 insertions(+)
 
-diff --git a/lib/crypto/curve25519-fiat32.c b/lib/crypto/curve25519-fiat32.c
-index 2e0ba63..e503d8b 100644
---- a/lib/crypto/curve25519-fiat32.c
-+++ b/lib/crypto/curve25519-fiat32.c
-@@ -623,6 +623,7 @@ static noinline void fe_cswap(fe *f, fe *g, unsigned int b)
- {
- 	unsigned i;
- 	b = 0 - b;
-+	OPTIMIZER_HIDE_VAR(b);
- 	for (i = 0; i < 10; i++) {
- 		u32 x = f->v[i] ^ g->v[i];
- 		x &= b;
-diff --git a/lib/crypto/curve25519-hacl64.c b/lib/crypto/curve25519-hacl64.c
-index c420413..de820a5 100644
---- a/lib/crypto/curve25519-hacl64.c
-+++ b/lib/crypto/curve25519-hacl64.c
-@@ -464,6 +464,8 @@ static __always_inline void point_swap_conditional5(u64 *a, u64 *b, u64 swap1)
- static __always_inline void point_swap_conditional(u64 *a, u64 *b, u64 iswap)
- {
- 	u64 swap1 = 0 - iswap;
-+
-+	OPTIMIZER_HIDE_VAR(swap1);
- 	point_swap_conditional5(a, b, swap1);
- 	point_swap_conditional5(a + 5, b + 5, swap1);
- }
+base-commit: d6bcfc94eb4da6e089c5473970cd96727292fd97
+prerequisite-patch-id: 46efc135593cf02c0fe0e4ecee64414c6a0bf4ae
+prerequisite-patch-id: 90781adce6b9f5e27c5460e3e49b0fa28455fcd9
+prerequisite-patch-id: 54588ceef7a5671170d430e464d41ea2cb1cca01
 -- 
 2.43.0
 
