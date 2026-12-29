@@ -2,86 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F7C606A31F
-	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 11:12:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31835606A31F
+	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 11:14:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g/SF9EuF;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=lsGta6AK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q0NqDUhc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0rKd13P
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=y/XSWyMtzeOk1/GWKRdrjYPtWf8SENd5w459vXGBfno=; b=g/SF9EuFmSerw+RuOqzv3HVBC8
-	lW+0UQSwuhRfS+gCyXz3xEGmbnetbKm/QaFkfgYRrnB2mx0wVunFs4qzHQRP7SgmG0vQKjUUGpUVp
-	sBMLuezRdnVeyJv0tHe+OhAEcoj3J1gvgKD7CZEPDT3mUcLF/rZom4/av83BFvWHiWJdxFhSVRYox
-	EduOSNk1EqvMPyoUOH181CK60/IYeMScQ7bIEsQvbbB+mMVB/79rlmUZ5uXUF7R3orY2i8gKnZspJ
-	psMDRAFKbxasx4Mc+goMFjc7fw0pvNqjafeaJqJhh6F74HiOAz7X+YfP7a4QA5cVmXFFEt7J25vAF
-	fugQl9nw==;
+	bh=ZoxV6Z5nZWG5r/KuD1ki+BTvGdK59LOWCivLL9QUJ4w=; b=q0NqDUhcZs5ZGI3VJnffmUwhj1
+	oOvqHJSUz+EyYLjC3wKHFLiSWBOlL9DEawVKaWhHYbekBy51JuhhGB8XxotUatT3i+A9FNx/6kM5r
+	59XG6KceexwFXhpz08veS7PKn2s1iiZbBM3ns+Br5JWO5uTkQMyuP+ZQD2gxkZO8qkXrIWW9cUUEL
+	wm0JbxDpRiMcdCogHbNIB5xhKL8bz2haEquf9EE/ja1Pah3MFYxUyXUrZZPgQR94wsy0zT0jzDKs4
+	uUuWDdOpvlPXjz+OtT8k8HP1aZx+i8pxnIlxq624NyQJ6SsioCX6IYg2PbMDLDhKEFK48A5OwLFkK
+	dfaQZP2A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiV7p-00000003olV-3MgD;
-	Tue, 29 Dec 2026 11:12:17 +0000
-Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com ([44.246.1.125])
+	id 1xiVAG-00000003p03-0xMC;
+	Tue, 29 Dec 2026 11:14:48 +0000
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiV7m-00000003ol2-20Jo;
-	Tue, 29 Dec 2026 11:12:15 +0000
+	id 1xiVAD-00000003ozT-49ln
+	for linux-riscv@lists.infradead.org;
+	Tue, 29 Dec 2026 11:14:47 +0000
+Received: by mail-pl1-x635.google.com with SMTP id d9443c01a7336-2f76bb5e893so51417565ad.2
+        for <linux-riscv@lists.infradead.org>; Tue, 29 Dec 2026 03:14:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1798542734; x=1830078734;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=IZKRufYu4OFNDMXq5KWuNhaaeTrcNtt+rSQdQX+TJ+s=;
-  b=lsGta6AKxKpE54CZIf3yQQKw3Tg3ioSY6AHoTdwpidysNKSho3UwgYPm
-   YRMevETiO0RtBNpfkvJmBg9Jrqgp3Oo5FxNlieGQP6TbIBkFtA+PLxcC7
-   mvlXJJghtxZd6wQpdvHTh6V67FXO6pVfWY+PUn0XUY1LgpPwIWMyy9K+h
-   +DzglGnc8XJWfq2sAo+e+VcTJlOV/8XpqzNylFRdR5bykbka/qFHJ+Hso
-   VNjJNggDyHJO74OI137O/NMbdKVFiKlQXXaqMalFZkZlac7/SjtsEYqwa
-   KLWJW287drcx97aA6wa/ZWkuW9HrNRdogXQu/NfKEjzrGF5/zFznnYOnG
-   A==;
-X-CSE-ConnectionGUID: H1LadofbT8Ctk1dw+x0YBg==
-X-CSE-MsgGUID: sxsLvqPdS9OU7wkAhTWnUw==
-X-IronPort-AV: E=Sophos;i="6.29,133,1794873600"; 
-   d="scan'208";a="38351634"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 11:12:08 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:18577]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.45.7:2525] with esmtp (Farcaster)
- id 073cdb7c-5b31-44df-8aaa-3613ab1e7d42; Tue, 29 Dec 2026 11:12:08 +0000 (UTC)
-X-Farcaster-Flow-ID: 073cdb7c-5b31-44df-8aaa-3613ab1e7d42
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Tue, 29 Dec 2026 11:12:08 +0000
-Received: from dev-dsk-fparola-1b-85ea2014.eu-west-1.amazon.com
- (10.13.236.104) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Tue, 29 Dec 2026
- 11:12:05 +0000
-From: Federico Parola <fparola@amazon.de>
-To: <rppt@kernel.org>
-CC: <akpm@linux-foundation.org>, <alex@ghiti.fr>, <aou@eecs.berkeley.edu>,
-	<baoquan.he@linux.dev>, <bradley.morgan@linux.dev>, <fparola@amazon.de>,
-	<kexec@lists.infradead.org>, <linux-riscv@lists.infradead.org>,
-	<nh-open-source@amazon.com>, <palmer@dabbelt.com>,
-	<pasha.tatashin@soleen.com>, <pjw@kernel.org>, <pratyush@kernel.org>,
-	<stable@vger.kernel.org>, <thunder.leizhen@huawei.com>
-Subject: Re: [PATCH] crash: Fix crash memory reserve dead loop when low and high limits match
-Date: Tue, 29 Dec 2026 11:11:53 +0000
-Message-ID: <20261229111153.56105-1-fparola@amazon.de>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <awMYl7QyfPtbM-PC@kernel.org>
-References: <awMYl7QyfPtbM-PC@kernel.org>
+        d=gmail.com; s=20260707; t=1798542885; x=1799147685; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=h9SiJjYwpEHTxJKGyIg8GR/IYkZm8BBdbQyZ9i/QUys=;
+        b=v0rKd13PnaTALOI1wIOJjOcDD/fiI03HhT6qc6RTOzZK7KdhoUwR/+Diwd+tynWTis
+         RwAHMvsU4h0lp4fqOdPtCNxOWybpsNn4TMtFhjtnyvtuMLvtcgml5A7DAWbtXcjXYNk5
+         giMrEsy/TO60wjKkmi8nmPCNu3rD0M2mhS7u7SyoWKHyHh4dQrXZEkThxeXqCYyAPnd1
+         UjuLHkmRXyMZLRv+yC5VYf6Xt3dwU/fYE92rc4PKb+PMXG/lu3HNubZ3IPxRaTtiNWgC
+         RGpYfhhxRxNejEZA79nPYVgvQGAumgEwQAzaCpMZRoHJEjt+3rG9iCHS04ccyTIMKtvX
+         mD2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798542885; x=1799147685;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=h9SiJjYwpEHTxJKGyIg8GR/IYkZm8BBdbQyZ9i/QUys=;
+        b=IMyfQEQB+YZpV2ml0o442Yxd3uOdKZPSr4r3mNLbBQFKK4+4XY7vk2//ftKjXm5OF8
+         tToZeIfKf5JmhSbanewhaWSzo/LOgSrrQvkCNVNJiKOEAed5nKEQ1fe0fXGQ/XIxDwTc
+         mlbJYNmMTZUMRLtH3556UOBopgbfEK+KS8ilsi84/6y9vMhsr1iuVmqBmHl4IaJe+OH0
+         QQNMCUuk/ib0jtlbZM2qinjAqjmRN09aWeUg2rTQ596rEsZOJwuF3KjoxChmwaeFOTmC
+         6YKyQ0+64/PagWYi7EOfXmEiPMzHsfXlI9Sdr9VPi9RGyJy5ue+UBKU5WDHM/5ffwZuY
+         pQkA==
+X-Forwarded-Encrypted: i=1; AL+hErEWgyZn+0AR/x/sloWJbkfbbaR886O/vP2+Xsba9X2Hm/JK9Eb/+shc8/wuY0g7RW12XmCOglod3YQqOw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHyBfNCFPS5u0qY1THLFoxd3s9KJI5GO/zCyE/PdVbBk6MEd/44
+	HiwEYfwrytdeW3QXGGkDfLvQJlk2nJ/m4ncWN4CdA0Y4YuyRLiba9bC5
+X-Gm-Gg: AZFdTZdctV8Y7Hx6pJH08hNAKL4ubYRBqMFVOTtc5i4UB+1G7kBqYd1HvgWC1n1lI9g
+	V+CMuW7aKgWBqmyCQSkHQSYXF3EjA5heE3fS79ndBNhsNzFRS1nPZldiQyrlEKVxTISSkwg+W+d
+	SCvlB/AaIJAisdRp5UXwKV3UitUc6XDf2s9ImxUVoCyoJrmJCRc7sL0uI0iaxXuIk+VPO4HG/UA
+	NZDQNKK8Th9ZTY4l7RZxLeq15JMUQD0nDQhB+zKZnsKPa6FxaF1XGV43DAe672K/v+4WpZFzZiN
+	oR36SdqRB2k7unTEt1zVnP0nScaxwIDXyeD1ydRYGI22FKinuqpaadiEEUG+D8xQisrg0YPhCZ4
+	Zy9ajy/1fh1d/iMGlUFRTlWRTgm9ex6vH7q/iTi5d3w8Ok3WQnH9K6HMcgynA1sfSFLdgEa82c2
+	1yhtvca3pjfQTovLZU/xvH2exKd26vT4xHpGtssxnB5q62ZUv/Dzkupi0P8N9PFdWmbM0qb6ddC
+	8ZpgqI8YEyy6ByZ8r84Dfvnulkka70DQHCtdpD2I9knO+4jqD0GmtazU+MFxbahQ+phyeRkEgpU
+	KghcfyNlXl42XeT1etzqlwvj3f7EBFq/QekF8arEoVbQLBWz9XaX6mkRbsAy0RmG
+X-Received: by 2002:a17:902:d987:b0:2f5:4aae:126e with SMTP id d9443c01a7336-2f7e33c77efmr89570005ad.32.1798542885018;
+        Tue, 29 Dec 2026 03:14:45 -0800 (PST)
+Received: from Lty-Desktop.localdomain ([114.245.32.185])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7c6e22920sm86716675ad.22.2026.12.29.03.14.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 03:14:44 -0800 (PST)
+From: Tianyu Li <lty2wxm@gmail.com>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>,
+	Naveen N Rao <naveen@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	davem@davemloft.net,
+	Mike Rapoport <rppt@kernel.org>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	linux-riscv@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] riscv: kprobes: call set_memory_rox() for kprobe insn page
+Date: Tue, 29 Dec 2026 19:14:41 +0800
+Message-ID: <20261229111441.7479-1-lty2wxm@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_031214_604618_8D00743B 
-X-CRM114-Status: GOOD (  21.24  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261229_031446_032368_1CBAB13B 
+X-CRM114-Status: GOOD (  12.68  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,78 +108,88 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_ADSP_ALL,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello, apologies for the late reply,
+On RISC-V, commit 4d7b321a9ce0 ("riscv: extend execmem_params for
+generated code allocations") dropped the arch-specific alloc_insn_page()
+and relies on the generic execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE).
 
-On Sun, 22 Nov 2026 18:30:15 +0200 Mike Rapoport <rppt@kernel.org> wrote:
-> On Thu, Nov 19, 2026 at 04:07:41PM +0000, Bradley Morgan wrote:
-> > On 19 November 2026 09:37:27 GMT, Federico Parola <fparola@amazon.de>
-> > wrote:
-> > >On arm64 with neither CONFIG_ZONE_DMA nor CONFIG_ZONE_DMA32,
-> > >arm64_dma_phys_limit is PHYS_MASK + 1, so CRASH_ADDR_LOW_MAX equals
-> > >CRASH_ADDR_HIGH_MAX. If the first crashkernel=size[KMG] attempt fails,
-> > >reserve_crashkernel_generic() falls back to [CRASH_ADDR_LOW_MAX,
-> > >CRASH_ADDR_HIGH_MAX), which is empty. That attempt fails too, and since
-> > >search_end still equals CRASH_ADDR_LOW_MAX the fallback is taken again,
-> > >forever. Boot stalls after the "Initmem setup" messages.
->
-> This is really hard to read :/
+When CONFIG_STRICT_MODULE_RWX is enabled, EXECMEM_KPROBES allocates a
+vmalloc page with PAGE_KERNEL_READ_EXEC, but __vmalloc_node_range() only
+sets permissions on the vmalloc mapping and does not update the linear
+mapping alias of the underlying physical page. On riscv64 (7.4-rc6),
+registering a kprobe using an XOL slot (e.g. vfs_read+0x10) adds a 4K
+RX vmalloc PTE in /sys/kernel/debug/kernel_page_tables while leaving the
+corresponding linear mapping entry untouched and writable (RW).
 
-I agree, here's an alternative version that should be easier to read. If
-you like it I'll use it in rev 2:
+This leaves a writable direct-map alias to an executable kprobe
+instruction page, breaking W^X enforcement. arm64 fixed the same issue
+in commit 195a1b7d8388 ("arm64: kprobes: call set_memory_rox() for
+kprobe page") and commit 0ec364c0c95f ("arm64: kprobes: check the return
+value of set_memory_rox()").
 
-  When booting with crashkernel=size[KMG], the kernel first tries to
-  reserve the memory below CRASH_ADDR_LOW_MAX. If that fails, it retries
-  between CRASH_ADDR_LOW_MAX and CRASH_ADDR_HIGH_MAX.
+Override alloc_insn_page() on CONFIG_MMU to call set_memory_rox() when
+CONFIG_STRICT_MODULE_RWX is enabled, preserving the behavior of
+commit bdc46e507b59 ("riscv: mm: make EXECMEM_KPROBES writable without
+CONFIG_STRICT_MODULE_RWX") when CONFIG_STRICT_MODULE_RWX is disabled, so
+that __set_memory() splits and updates the linear mapping alias
+accordingly. Check the return value of set_memory_rox() and free the
+page on failure.
 
-  On arm64 without CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32, both limits
-  have the same value, so the retry searches an empty range and fails.
-  The code detects a failed low memory attempt by checking
-  search_end == CRASH_ADDR_LOW_MAX. This is still true after the retry,
-  so it falls back to high memory again. The kernel retries forever and
-  boot hangs.
+Fixes: 4d7b321a9ce0 ("riscv: extend execmem_params for generated code allocations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tianyu Li <lty2wxm@gmail.com>
+---
+ arch/riscv/kernel/probes/kprobes.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-  I hit this on a kexec handover (KHO) boot, where early allocations are
-  limited to the KHO scratch areas and the first attempt can fail.
+diff --git a/arch/riscv/kernel/probes/kprobes.c b/arch/riscv/kernel/probes/kprobes.c
+index 9e2afabf94e8..27d448d46409 100644
+--- a/arch/riscv/kernel/probes/kprobes.c
++++ b/arch/riscv/kernel/probes/kprobes.c
+@@ -2,7 +2,9 @@
+ 
+ #define pr_fmt(fmt) "kprobes: " fmt
+ 
++#include <linux/execmem.h>
+ #include <linux/kprobes.h>
++#include <linux/set_memory.h>
+ #include <linux/extable.h>
+ #include <linux/slab.h>
+ #include <linux/stop_machine.h>
+@@ -19,6 +21,23 @@
+ DEFINE_PER_CPU(struct kprobe *, current_kprobe) = NULL;
+ DEFINE_PER_CPU(struct kprobe_ctlblk, kprobe_ctlblk);
+ 
++#ifdef CONFIG_MMU
++void *alloc_insn_page(void)
++{
++	void *addr;
++
++	addr = execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE);
++	if (!addr)
++		return NULL;
++	if (IS_ENABLED(CONFIG_STRICT_MODULE_RWX) &&
++	    set_memory_rox((unsigned long)addr, 1)) {
++		execmem_free(addr);
++		return NULL;
++	}
++	return addr;
++}
++#endif
++
+ static void __kprobes
+ post_kprobe_handler(struct kprobe *, struct kprobe_ctlblk *, struct pt_regs *);
+ 
+-- 
+2.53.0
 
-  Only retry in high memory when CRASH_ADDR_HIGH_MAX is above
-  CRASH_ADDR_LOW_MAX. Otherwise print "cannot allocate crashkernel" and
-  continue booting without a crash kernel reservation.
-
-> > >The first attempt can fail on a kexec handover (KHO) boot, where early
-> > >allocations are confined to the KHO scratch areas.
-> > >
-> > >Commit edb907a61333 ("crash: fix riscv64 crash memory reserve dead
-> > >loop") fixed the same loop for crashkernel=size[KMG],high. Skip the
->
-> How is this related?
-
-It fixed the same endless retry in the opposite direction:
-crashkernel=size,high falling back from high to low memory when
-CRASH_ADDR_LOW_MAX == CRASH_ADDR_HIGH_MAX. The low to high fallback was
-left as is. I'll drop it from the message if it doesn't help
-understanding the fix.
-
-> > >fallback to high memory when there is none, so the reservation fails
-> > >with "cannot allocate crashkernel" and boot continues.
-> > >
-> > >Fixes: 0ab97169aa05 ("crash_core: add generic function to do reservation")
-> > >CC: stable@vger.kernel.org
->
-> Do you see this in field or it's what some sort of analysis shows?
-
-Yes, I hit this hang booting an arm64 kernel without the two config
-options above, using KHO with limited scratch memory.
-
-Thanks,
-Federico
 
 _______________________________________________
 linux-riscv mailing list
