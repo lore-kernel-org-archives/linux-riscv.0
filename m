@@ -2,103 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FC8606A31F
-	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 11:56:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD596606A31F
+	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 12:58:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U2SiAuuO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0rfX5bF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3tO5Wm6e;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VebXFQHZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ym1KPfG6H2P3lnS6EO2zNe3q+Qjk1d9uZeQlJkaNJ68=; b=U2SiAuuO1vnVR2jjRkC+zTUQmU
-	XB4AuAYJdjOQHF5Bi882IzyI5Mgv1P91s2fRuYenX0Qf+OElDNl2h8kijDb+mlFNP7NNmNNFadINK
-	3e1P8XWfAZ/q0wnPAYPLMiiBpM6GqNOnCWPPDPb/kguqGQwNqnYXBn2WPmqCfkRoS+1ey2CKFtIhw
-	Z9TS7td3dpbjKSMa6Ptbj6B/+AcJCQLFP9auF3k9xFAHfBRw+sRrq/6vFk+TiQ+1nM3RaSRCzeARV
-	AJ/hVDejapO2BODYvs6xwYyERHTK58Y0/40Y2slgBqkiOoyHkipEbLkZM4WOvSpFbFlEaHzv1bTNT
-	e7u5xbOQ==;
+	bh=mD7AKcfOJKHxjUS4Bknsr/WXTbstFQvbP5nWLbFMUEs=; b=3tO5Wm6eW6yLD6fcxedjr4MJlc
+	kZGgY8KRpidinlIXeijKhRInFQyDUzkWYUj3+labUpKLkXd9Aa7r2eFeO3Ev2JdGusJy9ZsCKuUnv
+	6+Hn6EDkRFBsKetAPrhAXsGtORdby0M2e+RzYnfkQ80ZRX3uDAdbmx0Kra2ZZk4I54B1MREzQM4SZ
+	qU9uNMjZOuKPWgN2vv/L2nJwwqkHc4onot83hZZXrAVy5s3LnvWBWFzAIO2psXbF3OpvfMCM4CQxw
+	eUHG0Ke+NfYSbRKBXt3/vSY5+BG2OVpXs+OSPNaRR304ztWj/QJMC57CsFASjJZAXL9jAykID5tg2
+	mEce+Rkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiVoC-00000003ueG-27qt;
-	Tue, 29 Dec 2026 11:56:04 +0000
-Received: from mail-pj2-x07.google.com ([2607:f8b0:4864:39::7])
+	id 1xiWma-00000003yUd-1axR;
+	Tue, 29 Dec 2026 12:58:28 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiVo8-00000003udQ-2Xan
+	id 1xiWmZ-00000003yUU-3dHZ
 	for linux-riscv@lists.infradead.org;
-	Tue, 29 Dec 2026 11:56:03 +0000
-Received: by mail-pj2-x07.google.com with SMTP id 98e67ed59e1d1-3bc6cb28a75so889315a91.0
-        for <linux-riscv@lists.infradead.org>; Tue, 29 Dec 2026 03:56:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798545359; x=1799150159; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rnp4qG6AzXgYmCXstgKXraRJoPorN3QGELQE1vcaxlY=;
-        b=c0rfX5bFZDLFfJ4peyn+9wkNwcF6ScQidrmbeurr9l4+IETXDW4RKYv1JAlIG2t5+0
-         672XXRjcLgZkCvdj150yKkg7G5N+46qG8pA9Y0jmjezWVB2lwKRV4+Dh7yvTESrL5e90
-         sblP/VI6/B6M4VxNAyWxTFjS9+jspNsFaQ39jwVKB0dC9IXMBzOjrrlcQVuLf3bxvK0F
-         /qwBc2dsoYRuKtLVUr3MS5ys7wiicOh/uk7J7h7SbwGe1GiCL3rlCUObrIVMGsUa9ylh
-         CjL7vT6gd4UwiAHs0WZRD3IOAZkgyjbLAFbaSVLfCQNqHu3riBK3yt+kzVCBNKT2A5K9
-         rnNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798545359; x=1799150159;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rnp4qG6AzXgYmCXstgKXraRJoPorN3QGELQE1vcaxlY=;
-        b=y6uGVkCeMIT++xcIDXcdoLVr1hzx6KLSO+zf0Hg1j1YUS/P/Zwx37RLY6l5OIBlO4H
-         ef3wK4SodJaA7mkwPN2zT3Tw9GEVs5KScVs2Y7SIo7wK/23FWXsOlWOnMY7Y4wibHWYQ
-         ICsWmGCreoaAXThjwZdP14vRJsgQ9CYIIUgcjq8W30ya/IshXhcOGTRTWHxtSsGI5Xoj
-         pTwuLp2pfJZci8foFunAtE4BiYTj7PvsJsSz1rOr5JYOuP5FPkorOiabSSbnl72IHB7g
-         u5z914wj/YgSdA7d//NlDNXCwTA4CcWsFsDQaftFvgBMJv9ME1IHYq3L5u8Bvd4UKl51
-         J4cQ==
-X-Forwarded-Encrypted: i=1; AL+hErFep9exxkVardMf7jGqcHI0A36LiUtz8TZ9QZpyh7Yhi2SNezPSQwTJpj4VhCXQ2YpeAQpSHKgDWnpETw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGmHHCw4I5IcMiXRR7TwiGOV6L/QkMoh6eLqB7xaeyynfaLoIBN
-	PFIMCa+LF4M7oKyzj9hEdng5CYxMcKZr244kkl8mivt/cBwSjkCzXKbt
-X-Gm-Gg: AZFdTZdmnDaIn421zq2l6qa3dy6hKRMr0zHc7bHbu+Z3PC6J0Lqs+2GPmFITRCTJ+tV
-	QW6UCeCcqugsI5wmEICeYfaNp6jvSD5g9UCnQDbIZ8hlNT7f9W8lwGxsb0abrYp5p1to/gCBE1F
-	VFgr7mFL55HnfFoNA0gV/XMAipljLJcY93TrJLNkjIGp6lioKxYOMmQRFdhJXGi+nufpZDYxsVf
-	QbfkXIBxaTo+vNs0eZCx4pyL5UIe/4YSXKhtm5qMBvD4rYr+Qa5kuuwo84BBuPBNBtGrR9P9I14
-	s29I3j2ZbOamxke/aGUJj5HczdhtW9zi48r3R4LZBt1MsFsnw0sg2oKlfXw3BFhR/vnkIRA5Xvq
-	x8+kng9ALAqMT3HCpNUhrZPoX0VPzTJZoicHOXtsBCrp5nbWj76OnWX3cQVEGEZ0vdhXDHAXk+d
-	bvGuycuWx/oiaTW2EwMkrrA19EblKzkVjgMmNdU4IQBTx7jztY7qsqrP9Hcn2C3YavFADUNAxtw
-	DtIprr3aydKfIZ0kMwntAivtroZsFN2SHBu57owJLcfdOgJHzSybxv1TbcHO3TzyFO0dPNWpu5H
-	nNlW0jqiWWCrsLkXjAqMHwxjL+W0NQfFn+2lyppM1lHSSIJrq+KNZA==
-X-Received: by 2002:a17:90b:48c1:b0:3b9:60b7:c27d with SMTP id 98e67ed59e1d1-3bbbb46ef5cmr13746460a91.31.1798545359355;
-        Tue, 29 Dec 2026 03:55:59 -0800 (PST)
-Received: from [127.0.1.1] ([2401:c080:1400:67e1:5400:6ff:fef9:5e78])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb719a2b06sm27037237a91.2.2026.12.29.03.55.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:55:59 -0800 (PST)
-From: "Bingyu.Xian" <shanbeeyoo@gmail.com>
-To: Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>
-Cc: Andrew Jones <andrew.jones@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Quan Zhou <zhouquan@iscas.ac.cn>,
-	"Bingyu . Xian" <shanbeeyoo@gmail.com>,
-	kvm-riscv@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] RISC-V: KVM: Free G-stage split page cache when dirty logging ends
-Date: Tue, 29 Dec 2026 19:55:44 +0800
-Message-Id: <20261229115544.53313-1-shanbeeyoo@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	Tue, 29 Dec 2026 12:58:27 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 53C0341687;
+	Tue, 29 Dec 2026 12:58:27 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798549107;
+	b=YpXiY5QGpkW9WXLbJdtLotNyVjYRFcFjhQI/Bj/LoZjI5rnicAPkQrhx/Ed8+IKFqYZS
+	 58I9kSPRtQX4lr1d+xar62OOcPZxa2ONHm/8l4yPuzsyQPU+IVrAWuf/142h32UgjdgSm
+	 bo2gU1njop06wpkwje/PDS/mt/BHuzW7hELbIT/GWQRzG68HJ3+nESn6ibyoJaUlZILHk
+	 8oVnjN5Qc9p34kpHXWwLWwgjtktJ99BmHbdV9urIsuf8HoK3Wn7Sb8fs9CU9v2cCGRzmi
+	 YTnZ368hgtxJT/zmX/YGkzyM7aT+2AHAdq38VREeFVkrxu7o3GUY1SYWhyozmz5mJoQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798549107;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pmGJWGVV1lsjztUQ61kRFraRURWuF8EBQSgzZKPa/3k=;
+	b=E8d9wwxYs3Xw80ypuh2qJS/orLZZu63UsuFcWdESETxGPccnImpjFsAb7e1iKFsAKXeA
+	 X7gkDY2vx3R1bVsdjJTQYCm8ffhMfixI3Y8mG0lzVyHqPRui46KMGG5eW3NTvBLVtn3t2
+	 OXtmobzQ63Cbwu7FJi830Ea2dsJ1xEm4CT+QUvw+l738zuEx/jd54yAQhVxZzJOrDxRWm
+	 5cDk3+QGgg6o+WollAuEDw05QcM0QNKG2ybOP6VT4ZmFFkyEAuZK3YVmDdESAH7/Pe/CL
+	 wza9n3MXLNDN8FWD3ZlDFvE8GFGPHqslD8y9u8QXyh2bOWNp73IqRK9k0lAk6iQJM8w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A10691F000DB;
+	Tue, 29 Dec 2026 12:58:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798549107;
+	bh=pmGJWGVV1lsjztUQ61kRFraRURWuF8EBQSgzZKPa/3k=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=VebXFQHZgac4xgtWpsi8fan01dYMWqnpFk3L10Qok4Hkm+qRYQMhMR23g4pj905t1
+	 vbbdEnyUqeR5i2dka324aKyd5vyUMNU4b41HjkKz3nyGxLR+6EnNiiF/VzEiqeOXkg
+	 nHWs3k3Kghv7QJCn/4+cF1Ev5teG8TP4OdecFOzSP7NTVvW3OaiTYjUdLyaVhcYmds
+	 M2AFa7+l0P9B4c2Xuis02G/vBuybeTEoY8QAIeh+X+C8epsmwVo+XreWvFWl+KZ24u
+	 o2IUGyoe6GyiTdRgcjzC0+HMBjtj1UJqhLULuaYKjcDTwgtn53TjQ+gKKrwP77FqKU
+	 OWD3poagIoN6Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 30F795865C;
+	Tue, 29 Dec 2026 12:58:26 +0000 (UTC)
+From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
+Date: Tue, 29 Dec 2026 14:58:26 +0200
+Subject: [PATCH] riscv: uaccess: untag the user pointer in the unsafe
+ accessors
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_035600_641587_63D0B918 
-X-CRM114-Status: UNSURE (   9.32  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.5 (/)
+Message-Id: <20261229-p-20-v1-1-8a6df3a67728@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAHGuM2sC/yXM0QpAQBCF4VfRXNuaHYW8ilzYNRgXaAcpeXeLy
+ 6/+cy5QDsIKVXJB4ENUljnCpgn4sZ0HNtJFAyHllqg0qyE0WWYRXVG0hB3EdA3cy/nd1M1v3d3
+ Efnu3cN8PaytBRmgAAAA=
+X-Change-ID: 20261228-p-20-33100b77a20d
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Jisheng Zhang <jszhang@kernel.org>, Cyril Bur <cyrilbur@tenstorrent.com>
+Cc: Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
+ Shahak Morag <smorag@akamai.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549105; l=3518;
+ i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
+ bh=oJIFejjtlP9VKk4ljksawEkNCRZiye095av20gzEmxY=;
+ b=JXr3Z8c5W/zyE/aADmkHOZN0x++EsaVD3NiQxz0UMvI1qHjyhY4IzduhjXHike6PqILyfRp6f
+ QcflHMe181KBmRtmz1YkxCCzsoR2lEMQep8S4HK+uaC5oZRorN4cuVJ
+X-Developer-Key: i=smorag@akamai.com; a=ed25519;
+ pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
+X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
+ auth_id=2027
+X-Original-From: Shahak Morag <smorag@akamai.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,77 +110,99 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Reply-To: smorag@akamai.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	HK_RANDOM_FROM,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently kvm->arch.pgd_split_page_cache (up to
-KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE = 32 pre-allocated 4K pages plus its
-object pointer array per VM) is topped up during eager huge-page
-splitting under dirty logging, but is only released in
-kvm_arch_destroy_vm(). After dirty logging is disabled (for example,
-following a cancelled or completed snapshot/migration pass), those
-cached pages remain pinned for the rest of the VM's lifetime.
+From: Shahak Morag <smorag@akamai.com>
 
-Release kvm->arch.pgd_split_page_cache in
-kvm_arch_commit_memory_region() once kvm->nr_memslots_dirty_logging
-reaches zero (matching arm64's split_page_cache cleanup while keeping
-the cache warm if other memslots still have dirty logging enabled).
+user_access_begin() checks the pointer with access_ok(), which looks at
+untagged_addr(ptr), but arch_unsafe_get_user(), arch_unsafe_put_user(),
+unsafe_copy_to_user() and unsafe_copy_from_user() then access the raw
+pointer. When the tagged address ABI is enabled, the checked and the
+accessed address differ, and as described in commit 405290be962b
+("riscv: futex: untag the user pointer before the atomic access"),
+supervisor accesses are not pointer-masked, so with Sv57 and PMLEN=16
+the tagged pointer can name a kernel address.
 
-Concurrency is guaranteed by kvm->slots_lock: kvm_commit_memory_region()
-updates nr_memslots_dirty_logging and invokes
-kvm_arch_commit_memory_region() under slots_lock, and every caller of
-mmu_split_huge_pages() (mmu_split_memory_region() and
-kvm_arch_mmu_enable_log_dirty_pt_masked() via GET/CLEAR_DIRTY_LOG or
-dirty-ring reset) holds slots_lock across the entire split and top-up
-loop. kvm_mmu_free_memory_cache() preserves gfp_zero (__GFP_ZERO) and
-resets objects/capacity so subsequent dirty-logging passes top up
-cleanly, and remains idempotent at VM teardown.
+That commit fixed the futex helpers, but not these accessors, which are
+used by generic code such as strncpy_from_user() and filldir64() on
+pointers passed in by user space. Before commit 19500c6dbc5c ("riscv:
+implement user_access_begin() and families"), the generic fallbacks used
+__get_user() and __put_user(), which untag the pointer.
 
-Assisted-by: YuanSheng: deepseek-v4-pro
-Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Bingyu.Xian <shanbeeyoo@gmail.com>
+Untag the pointer in the unsafe accessors as well, like __get_user(),
+__put_user() and raw_copy_{to,from}_user() do. In the get/put helpers
+the pointer is untagged once into a local variable, so the argument is
+also evaluated only once.
+
+Found with an AI-assisted code review (Claude Code).
+Compile-tested only: riscv64 defconfig with CONFIG_RISCV_ISA_SUPM=y
+and rv32_defconfig build with W=1 and no new warnings. Not run, as no
+hardware or emulator with pointer masking was available.
+
+Fixes: 19500c6dbc5c ("riscv: implement user_access_begin() and families")
+Cc: stable@vger.kernel.org
+Co-developed-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Shahak Morag <smorag@akamai.com>
 ---
-Tested on RV64 QEMU virt (-cpu rv64,h=true,sstc=true) with repeated
-2M THP dirty-logging enable/split/disable/re-enable cycles and multi-slot
-KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2 (KVM_CLEAR_DIRTY_LOG) toggling and
-memslot deletion; verified RV64 and RV32 W=1 builds.
+ arch/riscv/include/asm/uaccess.h | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
- arch/riscv/kvm/mmu.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-index 6b7fd567d..bbe1d30f4 100644
---- a/arch/riscv/kvm/mmu.c
-+++ b/arch/riscv/kvm/mmu.c
-@@ -253,6 +253,14 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
+diff --git a/arch/riscv/include/asm/uaccess.h b/arch/riscv/include/asm/uaccess.h
+index 5d4ec15584cf..1f77cabd4d04 100644
+--- a/arch/riscv/include/asm/uaccess.h
++++ b/arch/riscv/include/asm/uaccess.h
+@@ -469,22 +469,28 @@ static inline void user_access_restore(unsigned long enabled) { }
+ /*
+  * We want the unsafe accessors to always be inlined and use
+  * the error labels - thus the macro games.
++ *
++ * user_access_begin() only checks the untagged pointer, so untag it
++ * here as well, like __get_user() and __put_user() do.
+  */
+-#define arch_unsafe_put_user(x, ptr, label)				\
+-	__put_user_nocheck(x, (ptr), label)
++#define arch_unsafe_put_user(x, ptr, label)	do {			\
++	__typeof__(*(ptr)) __user *__pu_uptr = untagged_addr(ptr);	\
++	__put_user_nocheck(x, __pu_uptr, label);			\
++} while (0)
  
- 		if (READ_ONCE(eager_page_split))
- 			mmu_split_memory_region(kvm, new->id);
-+	} else if (!atomic_read(&kvm->nr_memslots_dirty_logging)) {
-+		/*
-+		 * Release any leftover pages in the eager split cache once no
-+		 * memslot has dirty logging enabled, rather than keeping them
-+		 * allocated until VM teardown. All users of
-+		 * pgd_split_page_cache are serialized by kvm->slots_lock.
-+		 */
-+		kvm_mmu_free_memory_cache(&kvm->arch.pgd_split_page_cache);
- 	}
- }
+ #define arch_unsafe_get_user(x, ptr, label)	do {			\
++	const __typeof__(*(ptr)) __user *__gu_uptr = untagged_addr(ptr); \
+ 	__inttype(*(ptr)) __gu_val;					\
+-	__get_user_nocheck(__gu_val, (ptr), label);			\
++	__get_user_nocheck(__gu_val, __gu_uptr, label);			\
+ 	(x) = (__force __typeof__(*(ptr)))__gu_val;			\
+ } while (0)
  
+ #define unsafe_copy_to_user(_dst, _src, _len, label)			\
+-	if (__asm_copy_to_user_sum_enabled(_dst, _src, _len))		\
++	if (__asm_copy_to_user_sum_enabled(untagged_addr(_dst), _src, _len)) \
+ 		goto label;
+ 
+ #define unsafe_copy_from_user(_dst, _src, _len, label)			\
+-	if (__asm_copy_from_user_sum_enabled(_dst, _src, _len))		\
++	if (__asm_copy_from_user_sum_enabled(_dst, untagged_addr(_src), _len)) \
+ 		goto label;
+ 
+ #else /* CONFIG_MMU */
 
-base-commit: 113be58dcf981c1f50232eb808b242d2bd96bc50
--- 
-2.34.1
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-20-33100b77a20d
+
+Best regards,
+--  
+Shahak Morag <smorag@akamai.com>
 
 
 
