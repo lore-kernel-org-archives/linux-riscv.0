@@ -2,75 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87286606A31F
-	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 18:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BBC2606A31F
+	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 19:33:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yqU8vDYy;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3VTbnXE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OQSJHtjr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gHkezyjc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hUH/AKo3RMLi8iq2n6TBcXEEc/9hQkBFY8uxFDhI1O8=; b=yqU8vDYyDfkRcWvqhE4wDwYkRY
-	WLZlpVraBKtyAoeqxS457KngG+ej39ATOMtkajrZQO5wYV7UK24Orj7SRVNMrj1tYsWhbQVxTIXmb
-	58TDx8+vzWQ4P0x7paPPs++wT5jgBbJKG7DxATa+ZFKUE83UdBsUnOtqV5o+Lip9Ngo7DtGJH9Wwk
-	0jObF7acZHKslAXMjvrzeQ8V3YS9DIHUD6CQr6gGLaG2PhKIX+fUnnDah4+eC3E/sGqkI2r1F7Oow
-	XOMOMwebkY7Pzcrccb2NXlfUkFrTa2Q1eKWmz+5Z3FAgpwIgz5uwBQlx7+YFa+dtwIkAvzIYpe2Lc
-	bJa4U2Gg==;
+	bh=m/RtbEOpkfdctPziXITTftAfDrZU2cUKtiq8upUWM9A=; b=OQSJHtjrREXHe34EdvDPweriQe
+	e9EjGudHQksHF6Kl5fLwKMNWmKzvHEVkKV6dt8AcoSymIt++y5xaEpIkZRbZEHC7KHpt47ZrA02BM
+	gxWzA4noNmR6T5ZNytiMLkOl89CRYeBcJtr0cQtv0pQts/iZVn0mOKs7No+3UTcTUlGBTUPGJvUvy
+	WVa5qXN3s2hGiLYknL8z0SmyDW7D2rOIpIC0Bw4YqfXUoDmE8FnEEmZyXsZgMiBQ1HweNZQ/ptf56
+	RSxG0maz9894ZUC1VsuCFPLuOz6o+eFAwTI3COkAjcRR78eAA8HF8yW6J+Lo7sygXanIh0+h1NG8h
+	2OvQHCDA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xic3n-00000004QpM-0Y1c;
-	Tue, 29 Dec 2026 18:36:35 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xicwe-00000004US7-0tBP;
+	Tue, 29 Dec 2026 19:33:16 +0000
+Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xic3l-00000004Qp2-3mbf
+	id 1xicwb-00000004URj-2Dky
 	for linux-riscv@lists.infradead.org;
-	Tue, 29 Dec 2026 18:36:33 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3F98741479;
-	Tue, 29 Dec 2026 18:36:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525671F000DA;
-	Tue, 29 Dec 2026 18:36:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798569393;
-	bh=9GqYjP+//lU/5tUV9JnJs1aaA6wQvLvDo+64QygKaJk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K3VTbnXEMPjzZLJaRnsvsS+/ANBegr1imldqrm8+3PtVGtJYzlnEKlICsaSTwUZRm
-	 HRQM9I7hSFH9Hy/D0wj/SS5o4HP6HqIh9pIhhO4U6CdTltz5uRYysiPyqBdQ7oSqTM
-	 eixYgG/iVXAfjxOmyuEXbn180WBeJlwn7gUo+C316m/yEqIOWcL71D/PiMab/RSMpK
-	 T/n00y0Dau1V01cOeUTQ2c3+do6glsRUH9yqWJ7L/yZ6CRO/t3z5zqxXAnkoKRg0Kz
-	 qFYDndLG7k8ezZhaEmtg1CMW/NDg2HJuyY7XwCQ2aimF5cqWjY1AZgiAN67H42/KVn
-	 9Ri7wFMfxxuuw==
-Date: Tue, 29 Dec 2026 18:36:26 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Mervyn Pretorius <mervynpretorius.oss@gmail.com>,
-	"linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>,
-	Min Lin <linmin@eswincomputing.com>, Arnd Bergmann <arnd@arndb.de>,
-	Yulin Lu <luyulin@eswincomputing.com>,
-	"samuel.holland" <samuel.holland@sifive.com>,
-	Darshan Prajapati <darshan.prajapati@einfochips.com>,
-	Pritesh Patel <pritesh.patel@einfochips.com>
-Subject: Re: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks,
- resets, pinctrl, HSP bus, I2C and watchdog
-Message-ID: <20261229-versus-eligible-eed8aedd65c4@spud>
-References: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
- <BY5PR04MB70257E7C60C64FA0D2A77F598321A@BY5PR04MB7025.namprd04.prod.outlook.com>
+	Tue, 29 Dec 2026 19:33:14 +0000
+Received: by mail-ed1-x52f.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so10396209a12.0
+        for <linux-riscv@lists.infradead.org>; Tue, 29 Dec 2026 11:33:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798572791; x=1799177591; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XNoeLc0KL97B2oMUn+4/MPPhzO+m7PIOQSAe7c07an8=;
+        b=gHkezyjcyAUVDscX2uEh/Dxv/mhwkuxwjxSTbOqVN0uXcAcZMu5tzUAS4XNB70mhJN
+         YryfBHEbORPh5pUSVIBpCAcIwn/vV3TGWaVub0R7qJOV75pI5Yi2cy4xjmA2EwNig75b
+         XobYe46/8PnTwVWmXAAY0TZTWvHNYWkfPbZwZ9n8SiHrHBTgJxh5WYWxUI08RGyDKb50
+         F5DgnVnt6U1cG82Ih6Idhw7raued2SSxCidkDk1ZNgSLurIo7PrpEtYkIu+C2zH4hCzM
+         /V/HkGlksOEbZ9HHzz01oT07gnaN+5x+bN+8vVPeDm7vLF+J/F3PFxlncstLiw3dE2+B
+         ZL6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798572791; x=1799177591;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XNoeLc0KL97B2oMUn+4/MPPhzO+m7PIOQSAe7c07an8=;
+        b=Oda0EwXiFBIe7OI18K+eLEbFYxbk2F4xdLuqNjeAAG7crovVm2UGXMQ6PN+ENTqF9+
+         D9ywB8ij+mhRoaOK3fQ/aqGKQoffd4YB+tGj8dhaHtEERsnAVyIEgTxyzM8oQvD+424F
+         IoGCxVGTVxtx1Xp27KnSPL3OHVrayneS0964zn+4XLKxYfYOKUe46sCPdjb0ee/t5hbC
+         BNTmR56Bapy1GeQj9h0Eol7ijG8xdJW+RP2xn0VPsVR5ZXnCQDr8hpSgYAvyvq4XruKG
+         mlyRj816rcW6aJSzGV8bOFtBPml4p5YRsTBRKaY5J86mx6TAr9QigFRSRlj6gGhAa6aF
+         LYCA==
+X-Forwarded-Encrypted: i=1; AL+hErGaVQJqyP3v4MAQlIWNxvexEbilOBVmt2DOfZ/wveZPFyo6mnEy5X35aP5WH6xs6SakUtOfnjaKcPAy8w==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFiW/dCctoRm59/49u/xRp1ckhhS4OobQ1jr5pQAp/zCAbZ3P3a
+	xXB3HrUlj5NmHkLkxQ2Wrzx8P3hA34P/nYlomHn2Jsa8wyUu9R2HSqrw
+X-Gm-Gg: AZFdTZceQn07wgT4sestV1OcyrQw+NjbhO1hFL0l14Me+WyI7hZ5NzqAHWrfniNF9P6
+	5i13QXCjMh3AlF6GV9qGNkb0s3HNfLV1tpK8bUQwCoBBIBgARXHlIZrICRfRNureN3kW9+zy96T
+	2k7owqXBXSVbSCRXEmoP5Z9m9c3wmWoejIosfD74QKnBKj4p6UGrb64IKR6yq2sqYq8SHDJVEZS
+	/mKHMaexD/ef/GQ2XSohWAZiOSyxmLp+N1HaWjFkn8MREdHddtmgkQLTkA6vKbBUemhTxIoKVfB
+	XTRlVPpq8zRiTwKqpZ82Xjr4hsgk9rsb+UYschGmZgjTly00sJhNnkFi3GnR1wRt3AIPAU1WOIl
+	jg29FM2Q3HB7kjJhlrARNo5Hog9mG4hUFwdme2/QeZKuwJSKgjsb29nfwagm4JLYu31fnbWKo38
+	KyqDw3KiOGxPB55vUi5YLYM4OhROlyTtw8zhgWUV5ewwc66rPrQFF1YwnAj1JOCVWYusulv9h37
+	JyTK+vl93i7F0DwtxwSci8ks9iyK9lhOvCq6QXaf8E7zdhMHvhQszubNJ42S3BrrSp5bFoM9/iX
+	Dwb1zvaC4813xGMk5i8dK8n2GRXUalOgusxemEGfgSgPTrkmg66BoUcxFyVgDnLicb+ZkAYqqr5
+	YLfDwOlMrlYrZCNi86CZx5CPHWdqJgp4j4bzabWV43b6hJvuupc29WviYTdBypPy1+kbJFsZIje
+	1QqFhvbCAb5VJ/Qxp6gmpE60MwndU+luMIxihDb96PHGDyZUTRLnyd4NxI+lN1+A==
+X-Received: by 2002:a05:6402:c4db:20b0:6d4:e9d2:31f1 with SMTP id 4fb4d7f45d1cf-6d4e9d2389dmr6054887a12.0.1798572791221;
+        Tue, 29 Dec 2026 11:33:11 -0800 (PST)
+Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d02e5279d1sm7966090a12.25.2026.12.29.11.33.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 11:33:10 -0800 (PST)
+From: Utku Erol <utkuerol71@gmail.com>
+To: luke.r.nels@gmail.com,
+	xi.wang@gmail.com,
+	pulehui@huawei.com
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	bjorn@kernel.org,
+	bpf@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	Utku Erol <utkuerol71@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH bpf v3] riscv, bpf: Do not count a NULL-slot tail call in the RV32 JIT
+Date: Tue, 29 Dec 2026 22:33:03 +0300
+Message-Id: <20261229193303.1130041-1-utkuerol71@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261229170450.1029249-1-utkuerol71@gmail.com>
+References: <20261229170450.1029249-1-utkuerol71@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <BY5PR04MB70257E7C60C64FA0D2A77F598321A@BY5PR04MB7025.namprd04.prod.outlook.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261229_113313_612179_86E41612 
+X-CRM114-Status: GOOD (  18.02  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,169 +108,103 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============2185722942723840644=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2185722942723840644==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rEpb+5jd0xqQdyMU"
-Content-Disposition: inline
+emit_bpf_tail_call() decrements the tail call counter before it checks
+whether the target slot is populated, so a tail call to an empty slot
+still consumes one of MAX_TAIL_CALL_CNT.  The interpreter checks the
+limit first but only counts a tail call once the target program is known
+to be non-NULL (see commit 3733f4be2870 ("bpf: Do not increment
+tailcall count when prog is NULL")).
 
---rEpb+5jd0xqQdyMU
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+As a result, after MAX_TAIL_CALL_CNT tail calls to empty slots the JIT
+refuses a subsequent valid tail call that the interpreter still runs.
 
-On Tue, Dec 29, 2026 at 10:46:00AM +0000, Pinkesh Vaghela wrote:
-> Hi Arnd, Conor,
->=20
-> We have not received any further review comments on v6.
-> The only cross-subsystem patch (5/7, I2C binding) carries Acks from
-> Conor, Mika and Andi; the remaining patches touch only
-> arch/riscv/boot/dts/eswin/, which we maintain per MAINTAINERS.
->=20
-> Since this would be our first pull request, could you please clarify:
-> 1. Is anything else required from our side before sending it?
+Check the counter without consuming it before the NULL-slot test, and
+decrement it only once the target program is known to be non-NULL, so
+the counter matches the interpreter.  The same fix was applied to the
+s390 JIT in commit e4094d56c559 ("s390/bpf: Do not increment tailcall
+count when prog is NULL") and to the powerpc64 JIT in
+commit 521bd39d9d28 ("powerpc64/bpf: do not increment tailcall count
+when prog is NULL").
 
-Not that I can think of.
-I think we are still in the merge window (xmas has me addled) so you
-can send a PR, but it won't be dealt with until after the window has
-closed.
+The buggy in-place decrement before the NULL check was introduced when
+the counter was changed to use RV_REG_TCC directly; the original RV32
+JIT committed the decrement only after the NULL check.
 
-> 2. Should our tree be added to linux-next first?
+Fixes: ebf7f6f0a6cd ("bpf: Change value of MAX_TAIL_CALL_CNT from 32 to 33")
+Cc: stable@vger.kernel.org
+Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+---
+Changes in v3:
+ - Drop the stale "tcc = temp_tcc;" line from the comment above the
+   epilogue jump; there is no temp_tcc any more and the new comment on
+   the decrement already describes the counter update.  Comment only;
+   the generated code is unchanged.  Spotted by the CI review.
 
-Please!
+Changes in v2:
+ - Correct the Fixes tag.  The in-place decrement before the NULL check
+   was introduced by ebf7f6f0a6cd, not by the original RV32 JIT commit
+   5f316b65e99f (which committed the counter only after the NULL check),
+   so citing the latter could misdirect stable backports.  Add Cc
+   stable.  Spotted by the CI review.
 
-> 3. Any requirements for the signing key (kernel.org keyring / web of
->     trust) we should sort out beforehand?
+ arch/riscv/net/bpf_jit_comp32.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-I don't think so, but Arnd would know more.
+diff --git a/arch/riscv/net/bpf_jit_comp32.c b/arch/riscv/net/bpf_jit_comp32.c
+index 46a06ade30ea..3931adf5f78f 100644
+--- a/arch/riscv/net/bpf_jit_comp32.c
++++ b/arch/riscv/net/bpf_jit_comp32.c
+@@ -811,12 +811,16 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
+ 	emit_bcc(BPF_JGE, lo(idx_reg), RV_REG_T1, off, ctx);
+ 
+ 	/*
+-	 * if (--tcc < 0)
++	 * if (tcc == 0)
+ 	 *   goto out;
++	 *
++	 * Only check the counter here; it is decremented below once the
++	 * target program is known to be non-NULL, so that a tail call to
++	 * an empty slot does not consume the counter (matching the
++	 * interpreter).
+ 	 */
+-	emit(rv_addi(RV_REG_TCC, RV_REG_TCC, -1), ctx);
+ 	off = ninsns_rvoff(tc_ninsn - (ctx->ninsns - start_insn));
+-	emit_bcc(BPF_JSLT, RV_REG_TCC, RV_REG_ZERO, off, ctx);
++	emit_bcc(BPF_JEQ, RV_REG_TCC, RV_REG_ZERO, off, ctx);
+ 
+ 	/*
+ 	 * prog = array->ptrs[index];
+@@ -831,10 +835,10 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
+ 	off = ninsns_rvoff(tc_ninsn - (ctx->ninsns - start_insn));
+ 	emit_bcc(BPF_JEQ, RV_REG_T0, RV_REG_ZERO, off, ctx);
+ 
+-	/*
+-	 * tcc = temp_tcc;
+-	 * goto *(prog->bpf_func + 4);
+-	 */
++	/* The tail call will be taken, so consume one from the counter. */
++	emit(rv_addi(RV_REG_TCC, RV_REG_TCC, -1), ctx);
++
++	/* goto *(prog->bpf_func + 4); */
+ 	off = offsetof(struct bpf_prog, bpf_func);
+ 	if (is_12b_check(off, insn))
+ 		return -1;
+-- 
+2.34.1
 
-> 4. Whom should we submit the pull request?
-
-It says ARM and ARM64, but also covers RISC-V and some other stuff too:
-
-ARM AND ARM64 SoC SUB-ARCHITECTURES (COMMON PARTS)
-M:	Arnd Bergmann <arnd@arndb.de>
-M:	Krzysztof Kozlowski <krzk@kernel.org>
-M:	Alexandre Belloni <alexandre.belloni@bootlin.com>
-M:	Linus Walleij <linus.walleij@linaro.org>
-R:	Drew Fustini <fustini@kernel.org>
-
-L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-
-But I never CC linux-arm-kernel, just the soc list.
-
-L:	soc@lists.linux.dev
-S:	Maintained
-P:	Documentation/process/maintainer-soc.rst
-C:	irc://irc.libera.chat/armlinux
-T:	git git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git
-F:	Documentation/process/maintainer-soc*.rst
-F:	arch/arm/boot/dts/Makefile
-F:	arch/arm64/boot/dts/Makefile
-
-Hope that helps,
-Conor.
-
->=20
-> Regards,
-> Pinkesh
->=20
-> > -----Original Message-----
-> > From: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
-> > Sent: Tuesday, December 1, 2026 4:57 PM
-> > To: Rob Herring <robh@kernel.org>; Krzysztof Kozlowski
-> > <krzk+dt@kernel.org>; Conor Dooley <conor+dt@kernel.org>; Paul Walmsley
-> > <pjw@kernel.org>; Palmer Dabbelt <palmer@dabbelt.com>; Albert Ou
-> > <aou@eecs.berkeley.edu>; Alexandre Ghiti <alex@ghiti.fr>; Andi Shyti
-> > <andi.shyti@kernel.org>; Mika Westerberg
-> > <mika.westerberg@linux.intel.com>; Mervyn Pretorius
-> > <mervynpretorius.oss@gmail.com>; linux-i2c@vger.kernel.org;
-> > devicetree@vger.kernel.org; linux-kernel@vger.kernel.org; linux-
-> > riscv@lists.infradead.org; Min Lin <linmin@eswincomputing.com>
-> > Cc: Yulin Lu <luyulin@eswincomputing.com>; samuel.holland
-> > <samuel.holland@sifive.com>; Darshan Prajapati
-> > <darshan.prajapati@einfochips.com>; Pinkesh Vaghela
-> > <pinkesh.vaghela@einfochips.com>; Pritesh Patel
-> > <pritesh.patel@einfochips.com>
-> > Subject: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks, =
-resets,
-> > pinctrl, HSP bus, I2C and watchdog
-> >
-> > Changes in v6:
-> > - Rebased the patches to master branch of linux-next tree having
-> >   latest tag: next-20261130.
-> > - Patch 3/7: include eic7700-pinctrl.dtsi from eic7700.dtsi (instead of
-> >   from the board dts) so the SoC dtsi is self-contained, since the I2C
-> >   nodes reference pin states defined there. Also remove
-> >   eic7700-pinctrl.dtsi from board dts file.
-> > - Removed stray new line after aon_i2c1 node in SoC dtsi file.
-> > - Added "Tested-by" tag of "Mervyn Pretorius" for Patch 1, 2, 4 and 7.
-> > - Link to v5:
-> > https://lore.k/
-> > ernel.org%2Fall%2F20261015125454.1381941-1-
-> > pinkesh.vaghela%40einfochips.com%2F&data=3D05%7C02%7Cpinkesh.vaghela%
-> > 40einfochips.com%7Cc926a153cebf42482a7608df4f9dfaab%7C0beb0c359cbb
-> > 4feb99e5589e415c7944%7C1%7C0%7C639317212095797036%7CUnknown%7
-> > CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJ
-> > XaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=3DQF
-> > RR3H0Sk2M2iogvmW6Pz5Tr%2BdctbhJBcQMM3oYHlbw%3D&reserved=3D0
-> >
-> > Pinkesh Vaghela (1):
-> >   riscv: dts: eswin: add hsp bus node
-> >
-> > Pritesh Patel (5):
-> >   riscv: dts: eswin: add reset generator for EIC7700 SoC
-> >   riscv: dts: eswin: add clock generator for EIC7700 SoC
-> >   dt-bindings: i2c: dw: add ESWIN EIC7700 SoC I2C controller
-> >   riscv: dts: eswin: add I2C controller support
-> >   riscv: dts: eswin: add watchdog support
-> >
-> > Yulin Lu (1):
-> >   riscv: dts: eswin: eic7700: add pinctrl support
-> >
-> >  .../bindings/i2c/snps,designware-i2c.yaml     |    1 +
-> >  .../dts/eswin/eic7700-hifive-premier-p550.dts |   90 ++
-> >  .../riscv/boot/dts/eswin/eic7700-pinctrl.dtsi | 1065 +++++++++++++++++
-> >  arch/riscv/boot/dts/eswin/eic7700.dtsi        |  256 ++++
-> >  4 files changed, 1412 insertions(+)
-> >  create mode 100644 arch/riscv/boot/dts/eswin/eic7700-pinctrl.dtsi
-> >
-> > --
-> > 2.34.1
->=20
-
---rEpb+5jd0xqQdyMU
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCazP9pwAKCRB4tDGHoIJi
-0hIvAQDWcFAx+1umH+Fif2DOqqal7RMZ1YUzYDLaJgcyeYbowAEAs2YMH8gZvMFV
-VxaOy9l5wUVgp4XIuLJ00YimlIE2WQg=
-=fk1P
------END PGP SIGNATURE-----
-
---rEpb+5jd0xqQdyMU--
-
-
---===============2185722942723840644==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 linux-riscv mailing list
 linux-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-riscv
-
---===============2185722942723840644==--
-
