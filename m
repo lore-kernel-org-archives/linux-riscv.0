@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B492606A31F
-	for <linux-riscv@archiver.kernel.org>; Mon, 28 Dec 2026 22:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D3E5606A31F
+	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 00:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EQKD0QaX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kOS1hJek
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GdKklT/l;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sqi318f6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,92 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/AIZBRi0tZaWewzsLtCqc4trLirygZeQHvY9zzT4OiI=; b=EQKD0QaXmQNVO/kyafu8ZwTdvt
-	HtSQ+oEMMi0h4q2cTPXeAO4WLlXSonUCgDkvmTxQ2S+TkLQeKvxm/5bNOr7S+ITEJsCg8OUtDOhKo
-	MiXY4LI9Lj8SO+OcP+jW4/d/gG/hjt1Gpgw6z8pbHCxWrztRt9mt2zALWlUwXJ9rfKBRM/sHYabGn
-	wpky2s/Lh5PYvqFEP0fc3GcEOPmBheqsF+yS3kN6hPTNwemcGNK74/rNDtcKFxi76389X8JtLFJEx
-	y0BiFH48djZ0jDivxVLT5m+CLTNYjiECWLyFFmfwP/Gt8WrOG+dIOQs+a3BI5H1bmCNiHVZ2ZWMMa
-	mcGjgqVg==;
+	bh=9uK1WbBr2f1NIklxSBVyUywX4ySdYeshXTr9ulgm7sY=; b=GdKklT/lFzbqlGlDo72Cmwn3dj
+	4D0zE81KmKKlhzqgFfeXG//Ij5MmFolU3Bq8ySJAEOdupnw+fRaXrtjSIGzrSn/VPFBG1msIMrgUx
+	3BOQarB5XjQz4xW7Kovv+YzbmDSbipbW6eJlJgfVJTIh1YOhpIaRatvt30RiRXPiYlvB8aC4bTdQT
+	IVkpLqvpmLu/tWNlPNAoUnThjETPAsveWBqyccdFH8MmefzVA9XYu8dsbz2xaDJD2iDWQ7EReAol7
+	r6w4+OEQaLzfpVwggYRsMB9VlR9H1gO7tc8W0NXOvKns3/FCPbSFsVdoW5NeCGzDiAWHtE3TKSv6U
+	EI/X9bIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJFr-000000034gc-3Sxj;
-	Mon, 28 Dec 2026 22:31:47 +0000
-Received: from mail-pg1-x52a.google.com ([2607:f8b0:4864:20::52a])
+	id 1xiKpV-00000003BwU-3AfF;
+	Tue, 29 Dec 2026 00:12:41 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJFn-000000034fJ-3A40
+	id 1xiKpU-00000003BwN-1ZKf
 	for linux-riscv@lists.infradead.org;
-	Mon, 28 Dec 2026 22:31:46 +0000
-Received: by mail-pg1-x52a.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso2233030a12.3
-        for <linux-riscv@lists.infradead.org>; Mon, 28 Dec 2026 14:31:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798497103; x=1799101903; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=s/hrn7kfwZS2foG47Tfs9yZT0oE5PLJyhZF6rdsCdv8=;
-        b=kOS1hJekw2mIcb5Lqh8CP60rBbLCnIMgFYUfLeqT8LJp8FqMzI0YbTaREyT9Zg4hZr
-         2ZjvbC02csO8FM5D/H3sgvtiWJSOo41hca7nKBuRxLxz7wyOQx9MxvYYVx+0FylHft3z
-         519Z2RvwU8HTp0e5VIjz0FdblwkELQbRZ5hD1Ei0WTE/OJp4GgBlrlVzknML8uf80NT9
-         JfqCDGIHC/uyh8GUI6NkQH8b313SGT9MnUJnXn4nuoJERBW12jhDCVTea0oRjvbqAvUE
-         JrN9J+NgO+ldvhXVJnmGlE5DdA6ftyCfFlyYAwjduwFpw15QyxA+GKpqHcJuhv2c4Ugk
-         amug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798497103; x=1799101903;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s/hrn7kfwZS2foG47Tfs9yZT0oE5PLJyhZF6rdsCdv8=;
-        b=0Lxp9WNS1L4Aze1y8IZlBAWO3vXVKI8Awl0M0LinBdXQZJlQUuOIH5qIdOcWpqFlvr
-         5hF3QSwGVMprB2y9jpXWyCYMQecl4HxaDU2DUCGOmLiKN4DDVxmXlMdj19vTOtJr5695
-         kmxV2oy5WLAMtrG98quNkr1IsAgdvsYlW0N0YZYAO4uJ3GGPA8/4JAA+9YsEJfm/AMd7
-         Zm9Fa68jxbQDl2HJ5qtnbvMnx0e8TFSzSTEXW7y76lk9ioUC9z4bIkB0+Jcmv6qbG58P
-         ElUIqE2ELlZl1j2RQ3XE8M2G1djLAZetNF/9r67/5CIgoIWcRBgotq8YN1eDJk6b84Ni
-         9HMw==
-X-Forwarded-Encrypted: i=1; AL+hErEq6Hf5cBcrAfTu5B+lTiWLaWvK782e2m4rIoCPdEr6lXoC+8EZha0HzeeOS1I5bK+f/m73PFoLTtqVig==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFW4obHnN7ZHUzCDD+sqhycWhqcAbhNL/YSwmhZDG0MjxXM8d/5
-	1hrrI6teWnpai/1BNfjQON6gmG77sx6in5Hja6E+nQ7yjgWItaXRljYu
-X-Gm-Gg: AZFdTZeCM/aWCSjDOIpZOtWl8W+Fj14zdewonw4AF4A93z9kANuxWX1Q04EZozv63Zo
-	pVquxCycK8rhMJMjDSjqevSpz+wbEXoxAH2lskEp7SPfjrokaAH2mJ4abWjvgdK6Ihp0hVUse3r
-	lMThoAtR721xugKq1LL0g2bpGkXSf5L2i5YehhcJdyYo7QfE2Fs4e+vFyyUNRTFcnXo4aH7uaku
-	bsjoKkVAAWe/6aPncb8i3iBYt0X0FSnaVPL+PuIHud7IAFvuxc8H0+tdXFzANKpGDwUDnQQP+wY
-	2sanmBmVCYnk2F8kgqzIEjC/dfWiHXHywB0oI7S4VUqE/JNieBBeBEk3MlvCLDO1Lj6JTyhEWy0
-	Ij8L61R5zIvURPRXCh+Pgmg7NdfyCNpGC7MFLJpWiMyFySze8Rw7k5SDqm1Xw8I+79JlD8EYKBI
-	Yzx3MGZhJk0IlugGtCnHc6oeMZlP+0HAmM+CMa6/pgP9c8QDFELvFptTZNs4q5nG/nhbqo1lWzS
-	zDIgNaiO/357c+xLAd1LGXno6W8Lc5ELNvnCR/47IXXOWT5ifwEuejqzYPmPeIwTp/xdlVN7JvF
-	lA60zcn1wGTxDlzjLmsYEBQxR6UyZVC3xR4BNXPkzU7CcCQsKv7wF53O4esQ2ywqTLHN6A==
-X-Received: by 2002:a17:90b:3b91:b0:3bb:f479:e25f with SMTP id 98e67ed59e1d1-3bbf479e3d6mr17919830a91.8.1798497102757;
-        Mon, 28 Dec 2026 14:31:42 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm25475073a91.4.2026.12.28.14.31.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:31:41 -0800 (PST)
-Date: Tue, 29 Dec 2026 06:31:07 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Iker Pedrosa <ipedrosa@redhat.com>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>
-Cc: Inochi Amaoto <inochiama@gmail.com>, 
-	Junzhong Pan <junzhong.pan@spacemit.com>, Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/5] riscv: dts: spacemit: k3-pico-itx: enable USB-C
-Message-ID: <azLjDS0yWjJaNpmL@inochi.infowork>
-References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
- <20261228-usb3-phy-driver-v1-5-afedf9d632da@redhat.com>
- <azLgK88XQBQBtgh1@inochi.infowork>
+	Tue, 29 Dec 2026 00:12:40 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 98EA542E54;
+	Tue, 29 Dec 2026 00:12:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565141F000D9;
+	Tue, 29 Dec 2026 00:12:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798503159;
+	bh=qZTAFh3fPNlN+Lj/Pka2kFjeWdsturaaj7YEzCvHuY0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Sqi318f6ljq480I039mQHsdc4JsnPRvKVGFAZ+/peIVscfEArFoeS9XapnApbXsia
+	 qt7r6vGorgjVCDj1rxIbFGphjKyJZIaTaYEV1Mm7SasqLMwF7c+oZDfVRjFo7JeU70
+	 q5yZzIB0iPqg0Vm8dEQJs7XnjS2D/vPl5K9R9KqSDnwqZh1ip49Km5BfaT/q6fEl1y
+	 MhXaNma6sqYV4qIwclJ0/ca2l3Z4Oq7sDBGUC4kiFODj0b2q5DGpSzGswJue8IWwUP
+	 rTA8cBrctCkUeN0UUABf0UWby5egsnm55AaUzFdXLCz15fRv2nYx44bNs2fYexMii5
+	 xoSiSE2MQoV+A==
+Date: Mon, 28 Dec 2026 16:12:37 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Arash Razban <arash.razban68@gmail.com>
+Cc: Jason@zx2c4.com, ardb@kernel.org, linux-crypto@vger.kernel.org,
+	linux-riscv@lists.infradead.org
+Subject: Re: [PATCH v2] lib/crypto: curve25519: Hide remaining secret masks
+ from compilers
+Message-ID: <20261229001237.GN2550@sol>
+References: <6b32cb8d.877f6ce7.27b06c.6c17@mx.google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <azLgK88XQBQBtgh1@inochi.infowork>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_143143_810977_D3773902 
-X-CRM114-Status: GOOD (  24.40  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <6b32cb8d.877f6ce7.27b06c.6c17@mx.google.com>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,104 +69,65 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 29, 2026 at 06:21:44AM +0800, Inochi Amaoto wrote:
-> On Mon, Dec 28, 2026 at 03:23:16PM +0100, Iker Pedrosa wrote:
-> > Enable USB Port A, the board's USB-C data connector. The FUSB301 CC
-> > controller drives the orientation mux autonomously through its DIR pin
-> > on GPIO86, so no orientation graph is needed. Until the CC controller
-> > gets a driver the port is limited to peripheral mode at high speed.
-> > 
-> > Mux GPIO86 to its usb30 drd dir function. The group sets no
-> > drive-strength on purpose: the pad is an input, and setting
-> > drive-strength makes the pinctrl driver rewrite the bank-wide IO power
-> > domain register (pins 76-98), which the pcie0 perst and clkreq pads in
-> > the same bank require at 1.8 V.
-> > 
-> > Tested on the board: the port enumerates on a host PC as a high-speed
-> > mass storage gadget (0525:a4a5).
-> > 
-> > Signed-off-by: Iker Pedrosa <ipedrosa@redhat.com>
-> > ---
-> >  arch/riscv/boot/dts/spacemit/k3-pico-itx.dts | 19 +++++++++++++++++++
-> >  arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi | 13 +++++++++++++
-> >  2 files changed, 32 insertions(+)
-> > 
-> > diff --git a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-> > index 18d299b0f7fb..3a072090ae88 100644
-> > --- a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-> > +++ b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-> > @@ -375,6 +375,25 @@ &usb2_phy {
-> >  	status = "okay";
-> >  };
-> >  
-> > +&usb3a {
-> > +	phys = <&usb3a_u2phy>, <&usb3a_u3phy>;
-> > +	phy-names = "usb2-phy", "usb3-phy";
-> > +	maximum-speed = "high-speed";
-> > +	dr_mode = "peripheral";
-> > +	status = "okay";
-> > +};
-> > +
-> > +&usb3a_u2phy {
-> > +	status = "okay";
-> > +};
-> > +
-> > +&usb3a_u3phy {
-> > +	/* PHY copy selected by the FUSB301 DIR output on GPIO86 */
-> > +	pinctrl-names = "default";
-> > +	pinctrl-0 = <&usb30_drd_dir_0_cfg>;
-> > +	status = "okay";
-> > +};
-> > +
-> >  &usb3b {
-> >  	phys = <&usb3b_u2phy>;
-> >  	phy-names = "usb2-phy";
-> > diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-> > index 94b9d6698265..81dd3702bed1 100644
-> > --- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-> > +++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-> > @@ -821,4 +821,17 @@ mmc1-uhs-clk-pins {
-> >  			power-source = <1800>;
-> >  		};
-> >  	};
-> > +
-> > +	usb30_drd_dir_0_cfg: usb30-drd-dir-0-cfg {
-> > +		usb30-drd-dir-0-pins {
-> > +			/*
-> > +			 * Input pad: no drive-strength on purpose, setting
-> > +			 * it would rewrite the bank-wide IO power domain
-> > +			 * (pins 76-98) that pcie0 keeps at 1.8 V.
-> > +			 */
-> > +			pinmux = <K3_PADCONF(86, 6)>;	/* usb30 drd dir */
-> > +
-> > +			bias-pull-down;
-> > +		};
-> > +	};
-> >  };
-> > 
-> > -- 
-> > 2.56.1
-> > 
+On Mon, Dec 28, 2026 at 12:50:21PM -0800, Arash Razban wrote:
+> Two more places in the generic X25519 code can get conditional branches
+> that depend on the result of the scalar multiplication.  This happens
+> when the compiler sees that a mask is either 0 or all ones, and has no
+> conditional move instruction to use.
 > 
-> I have a doubt on this DT file. IIRC the PICO-ITX uses the fusb301
-> as mux controller, and the type C port will has stay idle if no
-> driver for this mux. so I think there is a node missed
+> cmovznz32() in curve25519-fiat32.c turns the borrow of the last
+> subtraction in fe_freeze() into a mask.  GCC 16.2.0 compiles it to
+> branches on riscv32, 32-bit powerpc, big-endian ppc64 and s390x with
+> -march=z10.  On riscv32 there are 2 branches at -O2 and 3 at -Os.  This
+> is one of them at -O2, with one unrelated instruction left out:
 > 
-> Regards,
-> Inochi
+> 	srli	t2,a6,0x1f
+> 	li	t4,0
+> 	beqz	t2,1f
+> 	lui	t4,0x2000
+> 	addi	t4,t4,-1
+> 1:
+> 
+> format_fcontract_trim() in curve25519-hacl64.c combines five masks from
+> u64_gte_mask() and u64_eq_mask().  Clang 21.1.8 and 23.1.8 compile them
+> to 3 branches on s390x with -march=z10.
+> 
+> Both places belong to the last reduction modulo p = 2^255 - 19.  For a
+> random result, the chance that one of these branches changes direction
+> is below 2^-46, so they go the same way for practically every key.
+> 
+> Use OPTIMIZER_HIDE_VAR() on the masks in cmovznz32(), u64_eq_mask() and
+> u64_gte_mask().  Hiding only the combined mask in
+> format_fcontract_trim() is not enough.  The compiler then still knows
+> that each of the five masks is either 0 or all ones, and compiles the
+> ANDs between them to the same 3 branches.
+> 
+> lib/crypto/x86/curve25519.h has copies of the two functions, eq_mask()
+> and gte_mask(), which store_felem() uses in the same way.  None of the
+> compilers tested creates branches there, but nothing prevents it.  Hide
+> their return values as well.
+> 
+> With this change, no conditional branch in the three files depends on
+> the scalar or the point in any build tested: riscv32, riscv64, arm64,
+> x86_64 and s390x (z10), with GCC 13.4.0, 14.2.0, 15.2.0 and 16.2.0 and
+> Clang 21.1.8 and 23.1.8.  An emulator tracked all values derived from
+> them.  On powerpc only the machine code was inspected, and the branches
+> are gone there too.  The curve25519 KUnit tests pass in QEMU on riscv32,
+> riscv64, x86_64 (generic and BMI2/ADX code) and s390x.
+> 
+> Suggested-by: Eric Biggers <ebiggers@kernel.org>
+> Signed-off-by: Arash Razban <arash.razban68@gmail.com>
 
-Sorry, I forgot you commit message. Please this noise.
+Applied to libcrypto-fixes
 
-Regards,
-Inochi
+- Eric
 
 _______________________________________________
 linux-riscv mailing list
