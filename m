@@ -2,149 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C69606A31F
-	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 10:46:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F7C606A31F
+	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 11:12:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4vehXqOP;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=selector1 header.b=qMOkPesm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g/SF9EuF;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=lsGta6AK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
 	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mORNTeM1tmNsJtmL14LyyzM4ALsV5OCbzGmt9g438WA=; b=4vehXqOP5V7tgb5yn6pgC2DuAY
-	Km0MEhzh7sTG7dPGKAl4cOeJD6puGQS8wTRYMSZqF8G0z9Ej5EI/BCNc1ktavd+/XPii/I5aiAkVG
-	hHkmrK5zMToCs8Gd0kEGscKTHWcqewLO/KPlSd6r+3Jj5a1UhuCFVOfZZyS2IEai3r2FtInsYjp5m
-	ehoOjG2wfBsK74n+LwEjyTuTO3qVZncVYZQ9hDY79eeEJ7LWgu0TvkSDDXde95UEHbLPRiVsIvFYr
-	eSyHRK5XLnJbFOVM4XjZXO9otuq+/GJRef4Xsps2pt1YbZGzkmAUcWhuBObE3SGWFn/ME+RpG7YmY
-	msknzVvw==;
+	bh=y/XSWyMtzeOk1/GWKRdrjYPtWf8SENd5w459vXGBfno=; b=g/SF9EuFmSerw+RuOqzv3HVBC8
+	lW+0UQSwuhRfS+gCyXz3xEGmbnetbKm/QaFkfgYRrnB2mx0wVunFs4qzHQRP7SgmG0vQKjUUGpUVp
+	sBMLuezRdnVeyJv0tHe+OhAEcoj3J1gvgKD7CZEPDT3mUcLF/rZom4/av83BFvWHiWJdxFhSVRYox
+	EduOSNk1EqvMPyoUOH181CK60/IYeMScQ7bIEsQvbbB+mMVB/79rlmUZ5uXUF7R3orY2i8gKnZspJ
+	psMDRAFKbxasx4Mc+goMFjc7fw0pvNqjafeaJqJhh6F74HiOAz7X+YfP7a4QA5cVmXFFEt7J25vAF
+	fugQl9nw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiUiZ-00000003nvr-3BIJ;
-	Tue, 29 Dec 2026 10:46:11 +0000
-Received: from mail-eastus2azlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c110::1] helo=BN1PR04CU002.outbound.protection.outlook.com)
+	id 1xiV7p-00000003olV-3MgD;
+	Tue, 29 Dec 2026 11:12:17 +0000
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com ([44.246.1.125])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiUiW-00000003nvW-2cuv
-	for linux-riscv@lists.infradead.org;
-	Tue, 29 Dec 2026 10:46:10 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Rk65ZyrWvz2se/s5R7q9nnddbRyqqnfHPuDl1VobqsAZ3Yp9YFSc2frTznSrSggsYU0zGAGriiQklacUzZha1rXORDL2rzQJmoSJzKV8fcI0UMzR1h3x4pKLMD1FPb9R6Omycc2O3b75yKqo/CRf2Fy8vKn5WLD90wkEWrl9NlDtnR3wgkadGVE153GIuW9cGEXMFZtrg3nhwr+5Xf8sJQv8NQY6SjLPvEvfNOOCeTxZHQYU7GzmOo+jDNX+l/OXDS28euhVzIlA67jmr1yrBNLhZJlvnhWE4qt8cCwg6qSv4gGwRQIleJmu66f+XKc7ThNj85gD+C3msBr2ixNJyA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lMc/G1LHM83lNcDqHAZjSmL0p8D0fSIhXhPN+DmUGyc=;
- b=XesQZNlHLRDho2sl6gFE5ZVuUCYw/8qhDsaGMW1XTkL3quLlQwy5OnLcWrAqOqTJqJzVtnc7vk1yBMcdYtBJc7JuQXBWhIlRK0zcwNT3FBWUypiv7u5cf3/YUeX9OIIX4d7UZ9UHqwPXSm1TQ/r5cykQZ64DnbevxJFt6BwLIlYyK+dZoUJElYg9SmURtHl0sQLNTj/r3wcuYXC3Tm/FX7aamOcp3pnf5omyUe4klHwEfoCTjsT344/w2tN0Rnzfp9K+xgG/Tx8uLgHGEJu338d7e46gkZkQSyuIpIFwahiSNuQoeG7o/cPAeStu6xdNnKS07+3UDJKgEwFoeLviMg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=einfochips.com; dmarc=pass action=none
- header.from=einfochips.com; dkim=pass header.d=einfochips.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=einfochips.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lMc/G1LHM83lNcDqHAZjSmL0p8D0fSIhXhPN+DmUGyc=;
- b=qMOkPesmnpgH+yNl1ZqA94BlI9rvT2O4D7BynOfmUssRoqSwoBSKcIONVfyaAluhAgUtD7mnOnvnX6WG27zc9pCNPdDjHgwJWjTmrVgTOYS5pxoBV3SMJkxiivLHq/tbt2xm4OwiSDk2FqF3TJEYx0OScKafbG/WnskdwP8RJHc=
-Received: from BY5PR04MB7025.namprd04.prod.outlook.com (2603:10b6:a03:22f::17)
- by CH8PR04MB993694.namprd04.prod.outlook.com (2603:10b6:610:2ec::19) with
+	id 1xiV7m-00000003ol2-20Jo;
+	Tue, 29 Dec 2026 11:12:15 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1798542734; x=1830078734;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=IZKRufYu4OFNDMXq5KWuNhaaeTrcNtt+rSQdQX+TJ+s=;
+  b=lsGta6AKxKpE54CZIf3yQQKw3Tg3ioSY6AHoTdwpidysNKSho3UwgYPm
+   YRMevETiO0RtBNpfkvJmBg9Jrqgp3Oo5FxNlieGQP6TbIBkFtA+PLxcC7
+   mvlXJJghtxZd6wQpdvHTh6V67FXO6pVfWY+PUn0XUY1LgpPwIWMyy9K+h
+   +DzglGnc8XJWfq2sAo+e+VcTJlOV/8XpqzNylFRdR5bykbka/qFHJ+Hso
+   VNjJNggDyHJO74OI137O/NMbdKVFiKlQXXaqMalFZkZlac7/SjtsEYqwa
+   KLWJW287drcx97aA6wa/ZWkuW9HrNRdogXQu/NfKEjzrGF5/zFznnYOnG
+   A==;
+X-CSE-ConnectionGUID: H1LadofbT8Ctk1dw+x0YBg==
+X-CSE-MsgGUID: sxsLvqPdS9OU7wkAhTWnUw==
+X-IronPort-AV: E=Sophos;i="6.29,133,1794873600"; 
+   d="scan'208";a="38351634"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 11:12:08 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:18577]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.45.7:2525] with esmtp (Farcaster)
+ id 073cdb7c-5b31-44df-8aaa-3613ab1e7d42; Tue, 29 Dec 2026 11:12:08 +0000 (UTC)
+X-Farcaster-Flow-ID: 073cdb7c-5b31-44df-8aaa-3613ab1e7d42
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 29 Dec 2026 11:12:08 +0000
+Received: from dev-dsk-fparola-1b-85ea2014.eu-west-1.amazon.com
+ (10.13.236.104) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Tue, 29 Dec
- 2026 10:46:00 +0000
-Received: from BY5PR04MB7025.namprd04.prod.outlook.com
- ([fe80::97f1:60bb:2ae8:6f01]) by BY5PR04MB7025.namprd04.prod.outlook.com
- ([fe80::97f1:60bb:2ae8:6f01%5]) with mapi id 15.21.0779.004; Tue, 29 Dec 2026
- 10:46:00 +0000
-From: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
-To: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
-	<palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
-	<alex@ghiti.fr>, Andi Shyti <andi.shyti@kernel.org>, Mika Westerberg
-	<mika.westerberg@linux.intel.com>, Mervyn Pretorius
-	<mervynpretorius.oss@gmail.com>, "linux-i2c@vger.kernel.org"
-	<linux-i2c@vger.kernel.org>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-riscv@lists.infradead.org"
-	<linux-riscv@lists.infradead.org>, Min Lin <linmin@eswincomputing.com>, Arnd
- Bergmann <arnd@arndb.de>
-CC: Yulin Lu <luyulin@eswincomputing.com>, "samuel.holland"
-	<samuel.holland@sifive.com>, Darshan Prajapati
-	<darshan.prajapati@einfochips.com>, Pritesh Patel
-	<pritesh.patel@einfochips.com>
-Subject: RE: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks,
- resets, pinctrl, HSP bus, I2C and watchdog
-Thread-Topic: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks,
- resets, pinctrl, HSP bus, I2C and watchdog
-Thread-Index: AQHdgYbbMu6C8yqjyUuTee1f232LqLdz/2Zg
-Date: Tue, 29 Dec 2026 10:46:00 +0000
-Message-ID: <BY5PR04MB70257E7C60C64FA0D2A77F598321A@BY5PR04MB7025.namprd04.prod.outlook.com>
-References: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
-In-Reply-To: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
-Accept-Language: en-US, en-GB
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_879e395e-e3b5-421f-8616-70a10f9451af_ActionId=2070366a-ae0d-44fe-aa3b-6b17c590c9b6;MSIP_Label_879e395e-e3b5-421f-8616-70a10f9451af_ContentBits=0;MSIP_Label_879e395e-e3b5-421f-8616-70a10f9451af_Enabled=true;MSIP_Label_879e395e-e3b5-421f-8616-70a10f9451af_Method=Standard;MSIP_Label_879e395e-e3b5-421f-8616-70a10f9451af_Name=879e395e-e3b5-421f-8616-70a10f9451af;MSIP_Label_879e395e-e3b5-421f-8616-70a10f9451af_SetDate=2026-12-29T10:41:56Z;MSIP_Label_879e395e-e3b5-421f-8616-70a10f9451af_SiteId=0beb0c35-9cbb-4feb-99e5-589e415c7944;MSIP_Label_879e395e-e3b5-421f-8616-70a10f9451af_Tag=10,
- 3, 0, 1;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=einfochips.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BY5PR04MB7025:EE_|CH8PR04MB993694:EE_
-x-ms-office365-filtering-correlation-id: 93e24991-f903-4110-e9d3-08df6598ed74
-x-ld-processed: 0beb0c35-9cbb-4feb-99e5-589e415c7944,ExtAddr
-x-ms-exchange-atpmessageproperties: SA
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|261223233116899003|366016|23010399003|376014|7416014|1800799024|11063799006|56012099006|261009223027099003|4133799003|38070700021|921020|18002099003|22082099003|55112099003|261022113327099003|261022115727099003|261022075727099003|261022105027099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261026130827099003|261026135527099003|261021133027099003|261021123027099003|261021135927099003|261021121427099003|261021130227099003|10067099003;
-x-microsoft-antispam-message-info: IHdgZU3L1RoZMu56kLwQr7kt2H0THmRh1O6WVcuzkynT9saJ683NThvgdaC6V/OHtapAmgQbEAJpUc6e3wsZb7KkC+J1y8JU/jVSqhcAP8eo44QOIXzTOH0uIM4oiCEOs7wyokzWM23RMrDKhSw/xxYYkyVT5XWEtro30dNswZIaBgEzAoaY65zxs+bxRprtUcM1CjI05T7nWdmwh2RBRGbJYX/wlYGsX2Wy4GAPGSFh/kVruatIQeme2sr7bc3jbZSB24QJGl2MiCSznll2/gzhgB3I+XhQsdV8YWpR4cwac97w1hOx/imElqT1hv10CmVzgvt36CNfZmxKdzuc0ino1WPZtZ2Z6fPQRjdNtd6nVnggWkVkj1asYxh2X9Go8wKZD66Mb7nl7Rm0dt8PFRLLzw2eV1lGSNC2WMDiUB83TWLbuHs5FMGW0rr+jwmXKcGy8Wd/Hsu2gm+MPB0azeMrSQCe9kDTUuchAoxAMtXT4DCDtGT8hwKf4CGbkYwikKTINkQhZgzswYFVFJiLamJGXx33ZIudx3ieNldetjQRifRGRoEZQDhLHXDPPb3pQ6OrSK6wG+9KnVDmwxNZ2ydPseHA3/SZUyGhBFQ8ADqucxicJKqQOdtBzegt2ByBppo+rxjuyWzrghpdJcL+zyIC4zpQ+nlOKyj9Lrrm0019h0tF+5/s9sAs9l+fFfwk
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BY5PR04MB7025.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(23010399003)(376014)(7416014)(1800799024)(11063799006)(56012099006)(261009223027099003)(4133799003)(38070700021)(921020)(18002099003)(22082099003)(55112099003)(261022113327099003)(261022115727099003)(261022075727099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261026130827099003)(261026135527099003)(261021133027099003)(261021123027099003)(261021135927099003)(261021121427099003)(261021130227099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?sbwGnUVykfHzofODkON5ODOFS0RAyx6DOf50msHTkmDboD1IXgshDb7VOKkC?=
- =?us-ascii?Q?BRf22HFs1PkErcA0ufT0JV0ts2MKvVXQAQSmY2wrzRg/ixYV8YOdwd2UvfYn?=
- =?us-ascii?Q?OABy5T5Jl+7J/It8DNzUhtD+xeKyd29QMJuTspi1LCYb9lIHMJZb/LvZiZj8?=
- =?us-ascii?Q?/Hde3gb9YodT4r9Dpu+mgJDtGZiEmGYcZ3vdhxroAGiUFl4Df5xhwk1QneMM?=
- =?us-ascii?Q?jEfm6xWjT3eYAO9fUPXAgG5N1IPN4ziu12q5j0XYpAMiLHcHAZ3DHyIiHzad?=
- =?us-ascii?Q?ztsa+pGEPEdKJYhvsjSW7501/KQhg7m9IQNaphqABtOKg9lVVSgfefF4/cCE?=
- =?us-ascii?Q?4Uo6j8BVVIuJGNXXgNP3u/T8Twb0l3OuRZQ3aQy3vOEu0aZ5KWUXD0DYgQOi?=
- =?us-ascii?Q?1YwGFtezxzTzfQRjGXw+3v01wIVtecqR3gx5vtW64GwLO+LN4ijPNau/Umo3?=
- =?us-ascii?Q?oEAI0nekRTHB1wL2qT8j8ulFFa/jaEy1BiGVNgXMWKu40xwHAdeCndvFvePP?=
- =?us-ascii?Q?ohzfiHDU3Yqr/Zk9xes5s8UHbi+jbLzjX5xcOPzxzG6k7sKECadOqSzW+BU5?=
- =?us-ascii?Q?eVPQPvr/Pq6WQbzPbmDWXVW/6lniPVm0oJf8dh8ULfrZzwZyUtNAJu8KAr/W?=
- =?us-ascii?Q?hyzKvuZdmXj7pQz8a0grECpVcKgC800cyiXesidlVGiRETjKc0wr3TL161qI?=
- =?us-ascii?Q?UzghaqOrIWch8LWS7GPVQAHE6FsUACbYnRoWqjTuo50WmWvJKXnqt7ow+3t1?=
- =?us-ascii?Q?RpPz4xr4ijMGpYDm0IFAy7u9wy1uVGpM0NICgA2S6KKqngbOTYGk5vEZvE3i?=
- =?us-ascii?Q?d5RDxqk/pcCD1Ey4vdl9pRNWiJ4i4IqF25loQSBIjkmh1fUWwV3kXuG+gc5q?=
- =?us-ascii?Q?Pk5Dlbz/ZyStbrH/8jPfC0G3iCjxUjhlezWQR6pWay9iXnBYtrO9UjoMZL3f?=
- =?us-ascii?Q?c5d6Mu3DWGsQzmTn/BPpgENq0+WgrBLv+MBJk2oECs4FFk73BDyzBlRRLksp?=
- =?us-ascii?Q?u3yRINI4w1IbK/Cf0Xf7PF/J5KSBTFu8D32ku6U/WvY6N+PAs275J+zuYUL7?=
- =?us-ascii?Q?n0xjGx2tcfXOiYy/V6mgpFL8r86iOMeKzvYHjxd+S452do7yZPeeGRXeVYiy?=
- =?us-ascii?Q?Z6ku7lxjkKUBdpfBSZ1/yCHK0Xk29hzcaes6tdJTNjcHxO5/hQivOXa4TU6B?=
- =?us-ascii?Q?puoPyRCN7V4VvOktCuEQSNZnvRbwuKjaX6MC8YRnP6r5M0MucL1uSgxVUL4e?=
- =?us-ascii?Q?YIWRZvHC4m1xTZLMzXOIEv8EUhMNcV897p7gGIN4d/h/3G+mdYFSJtKmJ6w4?=
- =?us-ascii?Q?5yAq4XrBFdC1w3SXCLCr8STobXNlUSxtCUYgFP8DdR9vrs3rykxFEYsMJPEC?=
- =?us-ascii?Q?o5dRtEX1UfG2zYnbtJF2y7dIzh5x1I29hHR/an1jZx6kIle2TF5K7PfVdh1n?=
- =?us-ascii?Q?zeXtyzlKLQzp+zTkoW7QlFYJZQKXuUE6Enmh5DV5ZM/b7vOg0sMmxdCb0aV/?=
- =?us-ascii?Q?CeIFmp7W8EBIfdUly1X+wlfowK2eXmkj9AKbPSA2zRkMzmQ8X4e8Q5HbvYpN?=
- =?us-ascii?Q?WkQTdKPVdYgw+JbiNzjpTPCUygV3R9A7akn//LuVYUt2GXBdCLc/fE5FA7/N?=
- =?us-ascii?Q?L71z3jOsEop8S5fVyWed1NUhFg2ZDEIkkh1YpsPe7WUcASDFvTgTHGjmWzAB?=
- =?us-ascii?Q?HkaiwXi04eUEBYpRGQX9NTVWD1nZpGPQbPGATmW0fVoQQ7XEWadXYZXDTgAk?=
- =?us-ascii?Q?OB3S611sUQ=3D=3D?=
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Tue, 29 Dec 2026
+ 11:12:05 +0000
+From: Federico Parola <fparola@amazon.de>
+To: <rppt@kernel.org>
+CC: <akpm@linux-foundation.org>, <alex@ghiti.fr>, <aou@eecs.berkeley.edu>,
+	<baoquan.he@linux.dev>, <bradley.morgan@linux.dev>, <fparola@amazon.de>,
+	<kexec@lists.infradead.org>, <linux-riscv@lists.infradead.org>,
+	<nh-open-source@amazon.com>, <palmer@dabbelt.com>,
+	<pasha.tatashin@soleen.com>, <pjw@kernel.org>, <pratyush@kernel.org>,
+	<stable@vger.kernel.org>, <thunder.leizhen@huawei.com>
+Subject: Re: [PATCH] crash: Fix crash memory reserve dead loop when low and high limits match
+Date: Tue, 29 Dec 2026 11:11:53 +0000
+Message-ID: <20261229111153.56105-1-fparola@amazon.de>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <awMYl7QyfPtbM-PC@kernel.org>
+References: <awMYl7QyfPtbM-PC@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: einfochips.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BY5PR04MB7025.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 93e24991-f903-4110-e9d3-08df6598ed74
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 10:46:00.2948
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 0beb0c35-9cbb-4feb-99e5-589e415c7944
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 3ZFRuio9aOK4dAT21vayreMTLAiAag5TsHR5dE1uf6H1YoDNwDtrbKrkVqdnwElAiU1Q3QNClIrPHotFmZv2sNd4JYvuj1fPH1/dYdvxyfk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR04MB993694
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_024608_709201_D43E92E3 
-X-CRM114-Status: GOOD (  14.70  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261229_031214_604618_8D00743B 
+X-CRM114-Status: GOOD (  21.24  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -157,92 +94,78 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_ADSP_ALL,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Arnd, Conor,
+Hello, apologies for the late reply,
 
-We have not received any further review comments on v6.
-The only cross-subsystem patch (5/7, I2C binding) carries Acks from
-Conor, Mika and Andi; the remaining patches touch only
-arch/riscv/boot/dts/eswin/, which we maintain per MAINTAINERS.
+On Sun, 22 Nov 2026 18:30:15 +0200 Mike Rapoport <rppt@kernel.org> wrote:
+> On Thu, Nov 19, 2026 at 04:07:41PM +0000, Bradley Morgan wrote:
+> > On 19 November 2026 09:37:27 GMT, Federico Parola <fparola@amazon.de>
+> > wrote:
+> > >On arm64 with neither CONFIG_ZONE_DMA nor CONFIG_ZONE_DMA32,
+> > >arm64_dma_phys_limit is PHYS_MASK + 1, so CRASH_ADDR_LOW_MAX equals
+> > >CRASH_ADDR_HIGH_MAX. If the first crashkernel=size[KMG] attempt fails,
+> > >reserve_crashkernel_generic() falls back to [CRASH_ADDR_LOW_MAX,
+> > >CRASH_ADDR_HIGH_MAX), which is empty. That attempt fails too, and since
+> > >search_end still equals CRASH_ADDR_LOW_MAX the fallback is taken again,
+> > >forever. Boot stalls after the "Initmem setup" messages.
+>
+> This is really hard to read :/
 
-Since this would be our first pull request, could you please clarify:
-1. Is anything else required from our side before sending it?
-2. Should our tree be added to linux-next first?
-3. Any requirements for the signing key (kernel.org keyring / web of
-    trust) we should sort out beforehand?
-4. Whom should we submit the pull request?
+I agree, here's an alternative version that should be easier to read. If
+you like it I'll use it in rev 2:
 
-Regards,
-Pinkesh
+  When booting with crashkernel=size[KMG], the kernel first tries to
+  reserve the memory below CRASH_ADDR_LOW_MAX. If that fails, it retries
+  between CRASH_ADDR_LOW_MAX and CRASH_ADDR_HIGH_MAX.
 
-> -----Original Message-----
-> From: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
-> Sent: Tuesday, December 1, 2026 4:57 PM
-> To: Rob Herring <robh@kernel.org>; Krzysztof Kozlowski
-> <krzk+dt@kernel.org>; Conor Dooley <conor+dt@kernel.org>; Paul Walmsley
-> <pjw@kernel.org>; Palmer Dabbelt <palmer@dabbelt.com>; Albert Ou
-> <aou@eecs.berkeley.edu>; Alexandre Ghiti <alex@ghiti.fr>; Andi Shyti
-> <andi.shyti@kernel.org>; Mika Westerberg
-> <mika.westerberg@linux.intel.com>; Mervyn Pretorius
-> <mervynpretorius.oss@gmail.com>; linux-i2c@vger.kernel.org;
-> devicetree@vger.kernel.org; linux-kernel@vger.kernel.org; linux-
-> riscv@lists.infradead.org; Min Lin <linmin@eswincomputing.com>
-> Cc: Yulin Lu <luyulin@eswincomputing.com>; samuel.holland
-> <samuel.holland@sifive.com>; Darshan Prajapati
-> <darshan.prajapati@einfochips.com>; Pinkesh Vaghela
-> <pinkesh.vaghela@einfochips.com>; Pritesh Patel
-> <pritesh.patel@einfochips.com>
-> Subject: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks, resets,
-> pinctrl, HSP bus, I2C and watchdog
->
-> Changes in v6:
-> - Rebased the patches to master branch of linux-next tree having
->   latest tag: next-20261130.
-> - Patch 3/7: include eic7700-pinctrl.dtsi from eic7700.dtsi (instead of
->   from the board dts) so the SoC dtsi is self-contained, since the I2C
->   nodes reference pin states defined there. Also remove
->   eic7700-pinctrl.dtsi from board dts file.
-> - Removed stray new line after aon_i2c1 node in SoC dtsi file.
-> - Added "Tested-by" tag of "Mervyn Pretorius" for Patch 1, 2, 4 and 7.
-> - Link to v5:
-> https://lore.k/
-> ernel.org%2Fall%2F20261015125454.1381941-1-
-> pinkesh.vaghela%40einfochips.com%2F&data=05%7C02%7Cpinkesh.vaghela%
-> 40einfochips.com%7Cc926a153cebf42482a7608df4f9dfaab%7C0beb0c359cbb
-> 4feb99e5589e415c7944%7C1%7C0%7C639317212095797036%7CUnknown%7
-> CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJ
-> XaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=QF
-> RR3H0Sk2M2iogvmW6Pz5Tr%2BdctbhJBcQMM3oYHlbw%3D&reserved=0
->
-> Pinkesh Vaghela (1):
->   riscv: dts: eswin: add hsp bus node
->
-> Pritesh Patel (5):
->   riscv: dts: eswin: add reset generator for EIC7700 SoC
->   riscv: dts: eswin: add clock generator for EIC7700 SoC
->   dt-bindings: i2c: dw: add ESWIN EIC7700 SoC I2C controller
->   riscv: dts: eswin: add I2C controller support
->   riscv: dts: eswin: add watchdog support
->
-> Yulin Lu (1):
->   riscv: dts: eswin: eic7700: add pinctrl support
->
->  .../bindings/i2c/snps,designware-i2c.yaml     |    1 +
->  .../dts/eswin/eic7700-hifive-premier-p550.dts |   90 ++
->  .../riscv/boot/dts/eswin/eic7700-pinctrl.dtsi | 1065 +++++++++++++++++
->  arch/riscv/boot/dts/eswin/eic7700.dtsi        |  256 ++++
->  4 files changed, 1412 insertions(+)
->  create mode 100644 arch/riscv/boot/dts/eswin/eic7700-pinctrl.dtsi
->
-> --
-> 2.34.1
+  On arm64 without CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32, both limits
+  have the same value, so the retry searches an empty range and fails.
+  The code detects a failed low memory attempt by checking
+  search_end == CRASH_ADDR_LOW_MAX. This is still true after the retry,
+  so it falls back to high memory again. The kernel retries forever and
+  boot hangs.
 
+  I hit this on a kexec handover (KHO) boot, where early allocations are
+  limited to the KHO scratch areas and the first attempt can fail.
+
+  Only retry in high memory when CRASH_ADDR_HIGH_MAX is above
+  CRASH_ADDR_LOW_MAX. Otherwise print "cannot allocate crashkernel" and
+  continue booting without a crash kernel reservation.
+
+> > >The first attempt can fail on a kexec handover (KHO) boot, where early
+> > >allocations are confined to the KHO scratch areas.
+> > >
+> > >Commit edb907a61333 ("crash: fix riscv64 crash memory reserve dead
+> > >loop") fixed the same loop for crashkernel=size[KMG],high. Skip the
+>
+> How is this related?
+
+It fixed the same endless retry in the opposite direction:
+crashkernel=size,high falling back from high to low memory when
+CRASH_ADDR_LOW_MAX == CRASH_ADDR_HIGH_MAX. The low to high fallback was
+left as is. I'll drop it from the message if it doesn't help
+understanding the fix.
+
+> > >fallback to high memory when there is none, so the reservation fails
+> > >with "cannot allocate crashkernel" and boot continues.
+> > >
+> > >Fixes: 0ab97169aa05 ("crash_core: add generic function to do reservation")
+> > >CC: stable@vger.kernel.org
+>
+> Do you see this in field or it's what some sort of analysis shows?
+
+Yes, I hit this hang booting an arm64 kernel without the two config
+options above, using KHO with limited scratch memory.
+
+Thanks,
+Federico
 
 _______________________________________________
 linux-riscv mailing list
