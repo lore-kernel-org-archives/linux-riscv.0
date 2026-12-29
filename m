@@ -2,100 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31835606A31F
-	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 11:14:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FC8606A31F
+	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 11:56:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q0NqDUhc;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0rKd13P
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U2SiAuuO;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0rfX5bF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZoxV6Z5nZWG5r/KuD1ki+BTvGdK59LOWCivLL9QUJ4w=; b=q0NqDUhcZs5ZGI3VJnffmUwhj1
-	oOvqHJSUz+EyYLjC3wKHFLiSWBOlL9DEawVKaWhHYbekBy51JuhhGB8XxotUatT3i+A9FNx/6kM5r
-	59XG6KceexwFXhpz08veS7PKn2s1iiZbBM3ns+Br5JWO5uTkQMyuP+ZQD2gxkZO8qkXrIWW9cUUEL
-	wm0JbxDpRiMcdCogHbNIB5xhKL8bz2haEquf9EE/ja1Pah3MFYxUyXUrZZPgQR94wsy0zT0jzDKs4
-	uUuWDdOpvlPXjz+OtT8k8HP1aZx+i8pxnIlxq624NyQJ6SsioCX6IYg2PbMDLDhKEFK48A5OwLFkK
-	dfaQZP2A==;
+	bh=Ym1KPfG6H2P3lnS6EO2zNe3q+Qjk1d9uZeQlJkaNJ68=; b=U2SiAuuO1vnVR2jjRkC+zTUQmU
+	XB4AuAYJdjOQHF5Bi882IzyI5Mgv1P91s2fRuYenX0Qf+OElDNl2h8kijDb+mlFNP7NNmNNFadINK
+	3e1P8XWfAZ/q0wnPAYPLMiiBpM6GqNOnCWPPDPb/kguqGQwNqnYXBn2WPmqCfkRoS+1ey2CKFtIhw
+	Z9TS7td3dpbjKSMa6Ptbj6B/+AcJCQLFP9auF3k9xFAHfBRw+sRrq/6vFk+TiQ+1nM3RaSRCzeARV
+	AJ/hVDejapO2BODYvs6xwYyERHTK58Y0/40Y2slgBqkiOoyHkipEbLkZM4WOvSpFbFlEaHzv1bTNT
+	e7u5xbOQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiVAG-00000003p03-0xMC;
-	Tue, 29 Dec 2026 11:14:48 +0000
-Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
+	id 1xiVoC-00000003ueG-27qt;
+	Tue, 29 Dec 2026 11:56:04 +0000
+Received: from mail-pj2-x07.google.com ([2607:f8b0:4864:39::7])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiVAD-00000003ozT-49ln
+	id 1xiVo8-00000003udQ-2Xan
 	for linux-riscv@lists.infradead.org;
-	Tue, 29 Dec 2026 11:14:47 +0000
-Received: by mail-pl1-x635.google.com with SMTP id d9443c01a7336-2f76bb5e893so51417565ad.2
-        for <linux-riscv@lists.infradead.org>; Tue, 29 Dec 2026 03:14:45 -0800 (PST)
+	Tue, 29 Dec 2026 11:56:03 +0000
+Received: by mail-pj2-x07.google.com with SMTP id 98e67ed59e1d1-3bc6cb28a75so889315a91.0
+        for <linux-riscv@lists.infradead.org>; Tue, 29 Dec 2026 03:56:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798542885; x=1799147685; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798545359; x=1799150159; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h9SiJjYwpEHTxJKGyIg8GR/IYkZm8BBdbQyZ9i/QUys=;
-        b=v0rKd13PnaTALOI1wIOJjOcDD/fiI03HhT6qc6RTOzZK7KdhoUwR/+Diwd+tynWTis
-         RwAHMvsU4h0lp4fqOdPtCNxOWybpsNn4TMtFhjtnyvtuMLvtcgml5A7DAWbtXcjXYNk5
-         giMrEsy/TO60wjKkmi8nmPCNu3rD0M2mhS7u7SyoWKHyHh4dQrXZEkThxeXqCYyAPnd1
-         UjuLHkmRXyMZLRv+yC5VYf6Xt3dwU/fYE92rc4PKb+PMXG/lu3HNubZ3IPxRaTtiNWgC
-         RGpYfhhxRxNejEZA79nPYVgvQGAumgEwQAzaCpMZRoHJEjt+3rG9iCHS04ccyTIMKtvX
-         mD2g==
+        bh=Rnp4qG6AzXgYmCXstgKXraRJoPorN3QGELQE1vcaxlY=;
+        b=c0rfX5bFZDLFfJ4peyn+9wkNwcF6ScQidrmbeurr9l4+IETXDW4RKYv1JAlIG2t5+0
+         672XXRjcLgZkCvdj150yKkg7G5N+46qG8pA9Y0jmjezWVB2lwKRV4+Dh7yvTESrL5e90
+         sblP/VI6/B6M4VxNAyWxTFjS9+jspNsFaQ39jwVKB0dC9IXMBzOjrrlcQVuLf3bxvK0F
+         /qwBc2dsoYRuKtLVUr3MS5ys7wiicOh/uk7J7h7SbwGe1GiCL3rlCUObrIVMGsUa9ylh
+         CjL7vT6gd4UwiAHs0WZRD3IOAZkgyjbLAFbaSVLfCQNqHu3riBK3yt+kzVCBNKT2A5K9
+         rnNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798542885; x=1799147685;
+        d=1e100.net; s=20260707; t=1798545359; x=1799150159;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h9SiJjYwpEHTxJKGyIg8GR/IYkZm8BBdbQyZ9i/QUys=;
-        b=IMyfQEQB+YZpV2ml0o442Yxd3uOdKZPSr4r3mNLbBQFKK4+4XY7vk2//ftKjXm5OF8
-         tToZeIfKf5JmhSbanewhaWSzo/LOgSrrQvkCNVNJiKOEAed5nKEQ1fe0fXGQ/XIxDwTc
-         mlbJYNmMTZUMRLtH3556UOBopgbfEK+KS8ilsi84/6y9vMhsr1iuVmqBmHl4IaJe+OH0
-         QQNMCUuk/ib0jtlbZM2qinjAqjmRN09aWeUg2rTQ596rEsZOJwuF3KjoxChmwaeFOTmC
-         6YKyQ0+64/PagWYi7EOfXmEiPMzHsfXlI9Sdr9VPi9RGyJy5ue+UBKU5WDHM/5ffwZuY
-         pQkA==
-X-Forwarded-Encrypted: i=1; AL+hErEWgyZn+0AR/x/sloWJbkfbbaR886O/vP2+Xsba9X2Hm/JK9Eb/+shc8/wuY0g7RW12XmCOglod3YQqOw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHyBfNCFPS5u0qY1THLFoxd3s9KJI5GO/zCyE/PdVbBk6MEd/44
-	HiwEYfwrytdeW3QXGGkDfLvQJlk2nJ/m4ncWN4CdA0Y4YuyRLiba9bC5
-X-Gm-Gg: AZFdTZdctV8Y7Hx6pJH08hNAKL4ubYRBqMFVOTtc5i4UB+1G7kBqYd1HvgWC1n1lI9g
-	V+CMuW7aKgWBqmyCQSkHQSYXF3EjA5heE3fS79ndBNhsNzFRS1nPZldiQyrlEKVxTISSkwg+W+d
-	SCvlB/AaIJAisdRp5UXwKV3UitUc6XDf2s9ImxUVoCyoJrmJCRc7sL0uI0iaxXuIk+VPO4HG/UA
-	NZDQNKK8Th9ZTY4l7RZxLeq15JMUQD0nDQhB+zKZnsKPa6FxaF1XGV43DAe672K/v+4WpZFzZiN
-	oR36SdqRB2k7unTEt1zVnP0nScaxwIDXyeD1ydRYGI22FKinuqpaadiEEUG+D8xQisrg0YPhCZ4
-	Zy9ajy/1fh1d/iMGlUFRTlWRTgm9ex6vH7q/iTi5d3w8Ok3WQnH9K6HMcgynA1sfSFLdgEa82c2
-	1yhtvca3pjfQTovLZU/xvH2exKd26vT4xHpGtssxnB5q62ZUv/Dzkupi0P8N9PFdWmbM0qb6ddC
-	8ZpgqI8YEyy6ByZ8r84Dfvnulkka70DQHCtdpD2I9knO+4jqD0GmtazU+MFxbahQ+phyeRkEgpU
-	KghcfyNlXl42XeT1etzqlwvj3f7EBFq/QekF8arEoVbQLBWz9XaX6mkRbsAy0RmG
-X-Received: by 2002:a17:902:d987:b0:2f5:4aae:126e with SMTP id d9443c01a7336-2f7e33c77efmr89570005ad.32.1798542885018;
-        Tue, 29 Dec 2026 03:14:45 -0800 (PST)
-Received: from Lty-Desktop.localdomain ([114.245.32.185])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7c6e22920sm86716675ad.22.2026.12.29.03.14.41
+        bh=Rnp4qG6AzXgYmCXstgKXraRJoPorN3QGELQE1vcaxlY=;
+        b=y6uGVkCeMIT++xcIDXcdoLVr1hzx6KLSO+zf0Hg1j1YUS/P/Zwx37RLY6l5OIBlO4H
+         ef3wK4SodJaA7mkwPN2zT3Tw9GEVs5KScVs2Y7SIo7wK/23FWXsOlWOnMY7Y4wibHWYQ
+         ICsWmGCreoaAXThjwZdP14vRJsgQ9CYIIUgcjq8W30ya/IshXhcOGTRTWHxtSsGI5Xoj
+         pTwuLp2pfJZci8foFunAtE4BiYTj7PvsJsSz1rOr5JYOuP5FPkorOiabSSbnl72IHB7g
+         u5z914wj/YgSdA7d//NlDNXCwTA4CcWsFsDQaftFvgBMJv9ME1IHYq3L5u8Bvd4UKl51
+         J4cQ==
+X-Forwarded-Encrypted: i=1; AL+hErFep9exxkVardMf7jGqcHI0A36LiUtz8TZ9QZpyh7Yhi2SNezPSQwTJpj4VhCXQ2YpeAQpSHKgDWnpETw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGmHHCw4I5IcMiXRR7TwiGOV6L/QkMoh6eLqB7xaeyynfaLoIBN
+	PFIMCa+LF4M7oKyzj9hEdng5CYxMcKZr244kkl8mivt/cBwSjkCzXKbt
+X-Gm-Gg: AZFdTZdmnDaIn421zq2l6qa3dy6hKRMr0zHc7bHbu+Z3PC6J0Lqs+2GPmFITRCTJ+tV
+	QW6UCeCcqugsI5wmEICeYfaNp6jvSD5g9UCnQDbIZ8hlNT7f9W8lwGxsb0abrYp5p1to/gCBE1F
+	VFgr7mFL55HnfFoNA0gV/XMAipljLJcY93TrJLNkjIGp6lioKxYOMmQRFdhJXGi+nufpZDYxsVf
+	QbfkXIBxaTo+vNs0eZCx4pyL5UIe/4YSXKhtm5qMBvD4rYr+Qa5kuuwo84BBuPBNBtGrR9P9I14
+	s29I3j2ZbOamxke/aGUJj5HczdhtW9zi48r3R4LZBt1MsFsnw0sg2oKlfXw3BFhR/vnkIRA5Xvq
+	x8+kng9ALAqMT3HCpNUhrZPoX0VPzTJZoicHOXtsBCrp5nbWj76OnWX3cQVEGEZ0vdhXDHAXk+d
+	bvGuycuWx/oiaTW2EwMkrrA19EblKzkVjgMmNdU4IQBTx7jztY7qsqrP9Hcn2C3YavFADUNAxtw
+	DtIprr3aydKfIZ0kMwntAivtroZsFN2SHBu57owJLcfdOgJHzSybxv1TbcHO3TzyFO0dPNWpu5H
+	nNlW0jqiWWCrsLkXjAqMHwxjL+W0NQfFn+2lyppM1lHSSIJrq+KNZA==
+X-Received: by 2002:a17:90b:48c1:b0:3b9:60b7:c27d with SMTP id 98e67ed59e1d1-3bbbb46ef5cmr13746460a91.31.1798545359355;
+        Tue, 29 Dec 2026 03:55:59 -0800 (PST)
+Received: from [127.0.1.1] ([2401:c080:1400:67e1:5400:6ff:fef9:5e78])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb719a2b06sm27037237a91.2.2026.12.29.03.55.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:14:44 -0800 (PST)
-From: Tianyu Li <lty2wxm@gmail.com>
-To: Paul Walmsley <pjw@kernel.org>,
+        Tue, 29 Dec 2026 03:55:59 -0800 (PST)
+From: "Bingyu.Xian" <shanbeeyoo@gmail.com>
+To: Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>
+Cc: Andrew Jones <andrew.jones@linux.dev>,
+	Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>,
-	Naveen N Rao <naveen@kernel.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	davem@davemloft.net,
-	Mike Rapoport <rppt@kernel.org>,
-	Luis Chamberlain <mcgrof@kernel.org>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Quan Zhou <zhouquan@iscas.ac.cn>,
+	"Bingyu . Xian" <shanbeeyoo@gmail.com>,
+	kvm-riscv@lists.infradead.org,
+	kvm@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] riscv: kprobes: call set_memory_rox() for kprobe insn page
-Date: Tue, 29 Dec 2026 19:14:41 +0800
-Message-ID: <20261229111441.7479-1-lty2wxm@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] RISC-V: KVM: Free G-stage split page cache when dirty logging ends
+Date: Tue, 29 Dec 2026 19:55:44 +0800
+Message-Id: <20261229115544.53313-1-shanbeeyoo@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_031446_032368_1CBAB13B 
-X-CRM114-Status: GOOD (  12.68  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261229_035600_641587_63D0B918 
+X-CRM114-Status: UNSURE (   9.32  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -0.5 (/)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,87 +111,75 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HK_RANDOM_FROM,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On RISC-V, commit 4d7b321a9ce0 ("riscv: extend execmem_params for
-generated code allocations") dropped the arch-specific alloc_insn_page()
-and relies on the generic execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE).
+Currently kvm->arch.pgd_split_page_cache (up to
+KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE = 32 pre-allocated 4K pages plus its
+object pointer array per VM) is topped up during eager huge-page
+splitting under dirty logging, but is only released in
+kvm_arch_destroy_vm(). After dirty logging is disabled (for example,
+following a cancelled or completed snapshot/migration pass), those
+cached pages remain pinned for the rest of the VM's lifetime.
 
-When CONFIG_STRICT_MODULE_RWX is enabled, EXECMEM_KPROBES allocates a
-vmalloc page with PAGE_KERNEL_READ_EXEC, but __vmalloc_node_range() only
-sets permissions on the vmalloc mapping and does not update the linear
-mapping alias of the underlying physical page. On riscv64 (7.4-rc6),
-registering a kprobe using an XOL slot (e.g. vfs_read+0x10) adds a 4K
-RX vmalloc PTE in /sys/kernel/debug/kernel_page_tables while leaving the
-corresponding linear mapping entry untouched and writable (RW).
+Release kvm->arch.pgd_split_page_cache in
+kvm_arch_commit_memory_region() once kvm->nr_memslots_dirty_logging
+reaches zero (matching arm64's split_page_cache cleanup while keeping
+the cache warm if other memslots still have dirty logging enabled).
 
-This leaves a writable direct-map alias to an executable kprobe
-instruction page, breaking W^X enforcement. arm64 fixed the same issue
-in commit 195a1b7d8388 ("arm64: kprobes: call set_memory_rox() for
-kprobe page") and commit 0ec364c0c95f ("arm64: kprobes: check the return
-value of set_memory_rox()").
+Concurrency is guaranteed by kvm->slots_lock: kvm_commit_memory_region()
+updates nr_memslots_dirty_logging and invokes
+kvm_arch_commit_memory_region() under slots_lock, and every caller of
+mmu_split_huge_pages() (mmu_split_memory_region() and
+kvm_arch_mmu_enable_log_dirty_pt_masked() via GET/CLEAR_DIRTY_LOG or
+dirty-ring reset) holds slots_lock across the entire split and top-up
+loop. kvm_mmu_free_memory_cache() preserves gfp_zero (__GFP_ZERO) and
+resets objects/capacity so subsequent dirty-logging passes top up
+cleanly, and remains idempotent at VM teardown.
 
-Override alloc_insn_page() on CONFIG_MMU to call set_memory_rox() when
-CONFIG_STRICT_MODULE_RWX is enabled, preserving the behavior of
-commit bdc46e507b59 ("riscv: mm: make EXECMEM_KPROBES writable without
-CONFIG_STRICT_MODULE_RWX") when CONFIG_STRICT_MODULE_RWX is disabled, so
-that __set_memory() splits and updates the linear mapping alias
-accordingly. Check the return value of set_memory_rox() and free the
-page on failure.
-
-Fixes: 4d7b321a9ce0 ("riscv: extend execmem_params for generated code allocations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tianyu Li <lty2wxm@gmail.com>
+Assisted-by: YuanSheng: deepseek-v4-pro
+Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Bingyu.Xian <shanbeeyoo@gmail.com>
 ---
- arch/riscv/kernel/probes/kprobes.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+Tested on RV64 QEMU virt (-cpu rv64,h=true,sstc=true) with repeated
+2M THP dirty-logging enable/split/disable/re-enable cycles and multi-slot
+KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2 (KVM_CLEAR_DIRTY_LOG) toggling and
+memslot deletion; verified RV64 and RV32 W=1 builds.
 
-diff --git a/arch/riscv/kernel/probes/kprobes.c b/arch/riscv/kernel/probes/kprobes.c
-index 9e2afabf94e8..27d448d46409 100644
---- a/arch/riscv/kernel/probes/kprobes.c
-+++ b/arch/riscv/kernel/probes/kprobes.c
-@@ -2,7 +2,9 @@
+ arch/riscv/kvm/mmu.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index 6b7fd567d..bbe1d30f4 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -253,6 +253,14 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
  
- #define pr_fmt(fmt) "kprobes: " fmt
+ 		if (READ_ONCE(eager_page_split))
+ 			mmu_split_memory_region(kvm, new->id);
++	} else if (!atomic_read(&kvm->nr_memslots_dirty_logging)) {
++		/*
++		 * Release any leftover pages in the eager split cache once no
++		 * memslot has dirty logging enabled, rather than keeping them
++		 * allocated until VM teardown. All users of
++		 * pgd_split_page_cache are serialized by kvm->slots_lock.
++		 */
++		kvm_mmu_free_memory_cache(&kvm->arch.pgd_split_page_cache);
+ 	}
+ }
  
-+#include <linux/execmem.h>
- #include <linux/kprobes.h>
-+#include <linux/set_memory.h>
- #include <linux/extable.h>
- #include <linux/slab.h>
- #include <linux/stop_machine.h>
-@@ -19,6 +21,23 @@
- DEFINE_PER_CPU(struct kprobe *, current_kprobe) = NULL;
- DEFINE_PER_CPU(struct kprobe_ctlblk, kprobe_ctlblk);
- 
-+#ifdef CONFIG_MMU
-+void *alloc_insn_page(void)
-+{
-+	void *addr;
-+
-+	addr = execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE);
-+	if (!addr)
-+		return NULL;
-+	if (IS_ENABLED(CONFIG_STRICT_MODULE_RWX) &&
-+	    set_memory_rox((unsigned long)addr, 1)) {
-+		execmem_free(addr);
-+		return NULL;
-+	}
-+	return addr;
-+}
-+#endif
-+
- static void __kprobes
- post_kprobe_handler(struct kprobe *, struct kprobe_ctlblk *, struct pt_regs *);
- 
+
+base-commit: 113be58dcf981c1f50232eb808b242d2bd96bc50
 -- 
-2.53.0
+2.34.1
+
 
 
 _______________________________________________
