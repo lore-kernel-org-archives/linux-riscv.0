@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 076A9606A683
-	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 15:48:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92E6606A335
+	for <linux-riscv@archiver.kernel.org>; Tue, 29 Dec 2026 16:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JnZWm9hP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HAvc24w3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QACrj9q+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P6l+4q/H
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,89 +14,86 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=onQRHJWnMP0UVPFShgMV40YD0KSK/zuXJNd1Y+hH2bY=; b=JnZWm9hPBV3ntkBAezgjgFNEiw
-	lkwcpgtDUlAF3JVxV4TKzX7IoGkwna9n/f48il6ZQS8pHe61mt1weMWoFsQIBNM2FYnRXDIF1uaA0
-	JZo2O6mA2zF100OGy6vfxyxacrJTQ8qT4gWSph0ZYU9qMJuq3WfDFyR1Uh2nq/qSQdR85ynsorD7d
-	z1y5Aw5BNTdmEuzVsxbZweVTmQCLvstjIXiGFc7mkrun66LgkFH0Iv0BwJ0I6rcJ6Qg/I1LQ2x+/w
-	alNKLlxRhdyBkBo+tiPcOjdgjqPFYakDxv1ludpb86R487KZxFfUxuOR3HbnuewYpH2V2ERfTCSx3
-	N1F1k0nw==;
+	bh=tlZje17uaWyBLbo+y4sZtkTp7/qd/uS2YOr0wGhSRyI=; b=QACrj9q+wVowQjh4dlZvCfiGXv
+	LgYWpqEPfoL7xJPLBVhTGoRN0O5apo/BoL6jVmgRtnoguGtBTr+eRDSC/XZZBDHKBPybSq8fWWM6v
+	jy1JhcTuE3ohUxwxetD2TPen2LhmGMcTD1RevT0wvmRvWLpyUE2JI2dz53vnYsXr07q7bAuJqiohc
+	afsLilNEqZyJHXG0trmMbwnFHLmdmGW4pcUYMEm0M4izMRJDdrHwra3gZJGTRn0cbd/yL5N8f476V
+	SfhT/8GI+T827IzstC2oQvwsFYpfHH6X6f3hwshndzxgopVEyEje/8Q6CHbOdzwQmYctB9zCC4qiv
+	b4X9Dujg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiZQg-00000004BeZ-1bkp;
-	Tue, 29 Dec 2026 15:48:02 +0000
-Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
+	id 1xiaMc-00000004J0E-00Qy;
+	Tue, 29 Dec 2026 16:47:54 +0000
+Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiZQd-00000004Be3-20d3
+	id 1xiaMZ-00000004Izr-2eMX
 	for linux-riscv@lists.infradead.org;
-	Tue, 29 Dec 2026 15:48:00 +0000
-Received: by mail-ej1-x62c.google.com with SMTP id a640c23a62f3a-c5235be7be9so732521166b.2
-        for <linux-riscv@lists.infradead.org>; Tue, 29 Dec 2026 07:47:58 -0800 (PST)
+	Tue, 29 Dec 2026 16:47:52 +0000
+Received: by mail-ej1-x62e.google.com with SMTP id a640c23a62f3a-c59a3761303so973217666b.3
+        for <linux-riscv@lists.infradead.org>; Tue, 29 Dec 2026 08:47:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798559277; x=1799164077; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798562870; x=1799167670; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aWUzIKZfNKqSmymHxpk1h6h0AWGfdhhqATiwSEhpiz8=;
-        b=HAvc24w3048skBH8HlnnYGjWmyQGL9mQ8Y4iueDKWdXiwTwx4wedVwEXyS3CUFSi/k
-         uMLMu4OolG86hFsywq/AtX6uIc+WqAMsH9ADySVsqj8xRbv4SfAVHl8lcZVVO46UGUOj
-         FJAHQNGg0qlSJs/sL9zd6B2aB2TGOdg/Oy7GBbwfcnt1IyPsb1FvkcTm6fAKnNsobGE+
-         ARITWZgL9UBXp4zpOktU96MfwucP3lk/bZcCN9GjfJb5o3w72/5vwaK+8FTW09i0FBmh
-         qYmG5ZtUfMNZMHwV+YkBZFY8ONNi2OLnyNGlGoDZ3yxWnY2zmYFmwPAQQNaFL4ELwyzT
-         shiw==
+        bh=bDGchIaFGGrRh8QIYrCowU9QRau7SCqm915E3F/icr8=;
+        b=P6l+4q/HYbndCA32haGY8l02ZV1rtay8ym4fVtUp9EOuHXHxFyFib9R7E1GGMhbKdZ
+         FA96CwXhvB9KjBfx/NhvEgIW7Jx48EXAiIt1TUNk7VcnoL+vZCEmbScMaNPZeiCadAjZ
+         QIR24oKVaE/znWGOYxDPetg7mP0SLNXSHDTgIz61OxiLvAE9cjVwcT7GKSutXXQ2XeO0
+         H7KvjQxWSiOaOUX29aVkG9D7ii57dj7qnowr2nfAh8H7Rh+yAW4UAttJpOjeNJSXn2ZZ
+         U2K+t4vOFKUT+JJjy59zwgdOTD8sZYCqGF5EkdBgIrb7X72WZ9RCMqjypTqeosxtlMBl
+         vMzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798559277; x=1799164077;
+        d=1e100.net; s=20260707; t=1798562870; x=1799167670;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aWUzIKZfNKqSmymHxpk1h6h0AWGfdhhqATiwSEhpiz8=;
-        b=avsgdOlB1Swe1d9/z48vjfbjKKnD0l0/Vhc2voCZ3/3OO0HjIwrwp/4axJZvqAN1rA
-         MSpSPoBcEd+l5j7ZQLIWUk9PDXsnTR+p1hz4ySHHIKCLOBhQP7TiB0OwDrxfa0T2ZODi
-         ERDu3iAyOAWv+JvM7RdI8x89WFnb12srncqghWyrH4RoS2lxpnLx8H5qHYnF/7Fh2gCu
-         Vnpke2Qe4HQzZPO1FlAYh+nlEjJvfOsC4DwjorZiiaNl8SS8lWK+xqvUP21NYOkK/sNz
-         nBJcfDBYUmk9syK9t+cCLFXjvHrwmXxQA7n4JIvoCITmZ07XTjC0G+9l3KglabkYVX59
-         bXAQ==
-X-Forwarded-Encrypted: i=1; AL+hErFChzNX7HGrSJTKLa5lClM0poKB+HW+ZQsT3Wxsz7qhgELINsKkcurAGjfZ4xFuFKO3apm7a489n2gVZg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFfprYwM2/cRB8LGGVvWmEHzf3SzeF+v3Gc/BQSYKsgcg8QMqsD
-	RV/EHsGF18Z4Phty0WLBsJ9PsxS+5AURP3hGxhaVqheCccZbPwyxR2mqQE1lcx8e7cw=
-X-Gm-Gg: AZFdTZd/rLR49DPodYbhrzfvGZnLlLop+xkihuXimAGgf9p1JNVhSE2Nx6WuzAYtiK9
-	h0HWBu/2d55rWo/KzO4R7Bf13jA/0599UTKkIdCmkjm4WeaqF/5ZhDMMgsYxplob0I6Jv6xzi1M
-	A5rghHLoCblh5lZ/StxZvhpDauoA/q2y2sK5m8OZOLFy7uTF9aEOJASdDEXRHZ56oq7P8jyZwO8
-	vjtbHQorNW7b3vljlZpVTGmDHwPdBFCc1mKajzrX0rPkfIGMi7DLm35ARQ1uN3F66FmAVb4qtCE
-	CRb9vbDyuk6xcHr0BfRhFNk1wfmQY/FRnU9xgysEyvu2ArGnnWJQOlECTe9t0Jo+em0bUbk61+3
-	Y+ygzv+O9Lt/QDtyG7AzbzuR4V27cg2v7I1wZq+tcxyLemY5rhXQQ4oUPJZjrP2pY/Lf0s0pEgH
-	8PDQdxyJtk7pVjNfE3nsER5kOi8gvOBbZmXVzt5STMzc9TS8BVdGf5lJEuItpvU0e7TrQGVLurc
-	bHjpDxDKdNQiV5di3GVkXme6m0PQg+xrUnSez5dx49pZBrmUi/LlAIm7LjXIVh6bDiuWV016iFJ
-	bmKh7FiaixBSMPUxO8QOwhirCtl5NXEhoSwZ1ChZb1tdNSMp87f/8jMy/N7TB+54s2Sw14dh6mF
-	IyYM0/9L/5aexbFbIim9qaVLpqmxA3txUhvedIVyxc3hQ37Gm7hLapPpLXVTmgqTTNqNr2Wwkbc
-	VWmK9y6UgYVZ2Bi2RQN0a0GkSKeLwW1bc9wioiE8dI
-X-Received: by 2002:a17:907:db15:b0:c52:732e:b36d with SMTP id a640c23a62f3a-c59ea94561amr1400984266b.41.1798559277187;
-        Tue, 29 Dec 2026 07:47:57 -0800 (PST)
+        bh=bDGchIaFGGrRh8QIYrCowU9QRau7SCqm915E3F/icr8=;
+        b=xK9+5O2UgMYm6TTORzbmtgA1K01LLr4cjQzH15RrAJ3EImA8fzAy+QpjeoeeAM6ajO
+         GcdpAWkBh6lMSLujHeIrqRK6fXY1crwADvWhgiQYigIxI2bIpRP2YNz9sWzqUSidGqPu
+         UnwDgZ/dcXNkze/LV9iuM1TRlzswgsak19rEeT3LW550IK06MozDRedyv8lwh3Zxcw6+
+         is5IX8n4FxQNmlU9oWEFwVDgn7E2Alu/bmf6ZhvKlAqMsrBaG/wGK9hD3kH1EvSPv8gN
+         KMZsV9xRX3DZnEllnAfc8pSRPAbuFWJwn/LANrMyF+cU3gCnxf7ighHm9tNjn3/hUGb1
+         G1gg==
+X-Forwarded-Encrypted: i=1; AL+hErGx8c0F6OUMAfO3IxKY/M76wu8+6Vt2HjaHd1aP36HocFle/d9yElW8LFSre6am7B+NDvGZPWw+HCzlzQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uG+O8t82YDjuc2LoGIZx1PG264dtfKFtT6Bv9iYWy1TJrqe3RuP
+	bINzkdQnM+r07Pq/bqAuayMGJtedgiaJqjEAR8rLtDp/v6tsxnIdc2FW
+X-Gm-Gg: AZFdTZem9Jm5MZFSCqmruu71aJDmIB0TjQUOEBYwt90LdwK26mrNXR8X63g1p5UxgKL
+	r0+k5w8UWnzbzfzUJRFKXayqMShxrMBoHE3kB8FMBoYtDdyNMOWeo8Obm4VtcmxjT7A2OFewsvf
+	mcE859OOc+IhyLMYLfbEaDbOg/frkMh/Ui9p1g0G9+QauPZaForrSUUmwVNhiJsjvTVcXSQOubW
+	4i9zsbxPlkmG9YkA2up0shgh0chXqMRbZ/5vzpbVEGdwpjuNjXncI6kUKJBmsxUtKDGvkqjktdh
+	BjXO1fVNWXUbqYSlxkoMZTUodBLUEek5U5ftn2y0bKCfQsGaEzH5t6y9rLOIlj3yZX37e13OMNa
+	xE/0B1bPMz4yAzfOEL9VZVbdrSBqq2v4QJl6ujUrge10NWdVqE1JUpLIsYwWnJYGuxP+UysyJp4
+	GvZiImbwEJzwxvhT+7B/pjiRt1tv0Zk38Y5VAliJMjcRDKTsOqRcmBxtGSluZiwfH1KTBYiZ/Tu
+	ym7y2lDCoshXpL+fIVyrd8uog6hI1JmWuz4mkkOhMFfMWpkCXHDM5xHN5M3EyxoNMVS7uoyYod4
+	X677FvxpAWwQax7KG/BEBvXlEJUa0Y286p/4A5dQoQO2c4BIKPsZZYmwL4ueS00iJXWTv2E5lPf
+	/UAo1yS+XYI00yrMEQW7e8HFSTsZlrhYpvuI8wzHFrQ17s8fHcbyxo+Mj0HrZjVnt5ps1emhR25
+	Woc6C802DDVXpSKwyPqLePmQNVJdMGbe9nzXRdejDF
+X-Received: by 2002:a17:907:85a0:b0:c50:6bfa:3235 with SMTP id a640c23a62f3a-c59ea82dbb0mr1523824066b.45.1798562869610;
+        Tue, 29 Dec 2026 08:47:49 -0800 (PST)
 Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440027sm891205466b.1.2026.12.29.07.47.54
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a44039dsm908914266b.10.2026.12.29.08.47.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:47:56 -0800 (PST)
+        Tue, 29 Dec 2026 08:47:49 -0800 (PST)
 From: Utku Erol <utkuerol71@gmail.com>
-To: Luke Nelson <luke.r.nels@gmail.com>,
-	Xi Wang <xi.wang@gmail.com>,
-	Pu Lehui <pulehui@huawei.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>
-Cc: bpf@vger.kernel.org,
+To: luke.r.nels@gmail.com,
+	xi.wang@gmail.com,
+	pulehui@huawei.com
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	bjorn@kernel.org,
+	bpf@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
-	Bjorn Topel <bjorn@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
 	Utku Erol <utkuerol71@gmail.com>
-Subject: [PATCH bpf] riscv, bpf: Mask the shift count for ALU64 shifts by register in RV32 JIT
-Date: Tue, 29 Dec 2026 18:47:48 +0300
-Message-Id: <20261229154748.1022517-1-utkuerol71@gmail.com>
+Subject: [PATCH bpf] riscv, bpf: Do not count a NULL-slot tail call in the RV32 JIT
+Date: Tue, 29 Dec 2026 19:47:42 +0300
+Message-Id: <20261229164742.1027948-1-utkuerol71@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_074759_547130_07CD46F5 
-X-CRM114-Status: GOOD (  13.27  )
+X-CRM114-CacheID: sfid-20261229_084751_685132_EF225981 
+X-CRM114-Status: GOOD (  13.10  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,110 +115,60 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RV32 JIT emits a 64-bit shift by register (BPF_ALU64 | BPF_{LSH,RSH,
-ARSH} | BPF_X) by branching on whether the shift amount is below or at
-least 32 and synthesising the result from 32-bit shifts.  The amount is
-taken straight from the source register and is never masked, while the
-interpreter masks a 64-bit shift amount with 63.
+emit_bpf_tail_call() decrements the tail call counter before it checks
+whether the target slot is populated, so a tail call to an empty slot
+still consumes one of MAX_TAIL_CALL_CNT.  The interpreter checks the
+limit first but only counts a tail call once the target program is known
+to be non-NULL (see commit 3733f4be2870 ("bpf: Do not increment
+tailcall count when prog is NULL")).
 
-A shift amount of 64 or more therefore diverges.  For example, a left
-shift by 64 leaves the value unchanged in the interpreter (64 & 63 == 0),
-but the JIT takes the ">= 32" path and produces a shift by 32.
+As a result, after MAX_TAIL_CALL_CNT tail calls to empty slots the JIT
+refuses a subsequent valid tail call that the interpreter still runs.
 
-The generated sequence also uses the source register as the amount
-throughout, including after the destination low word has been written.
-When the source and destination are the same register the amount is
-clobbered before the high word is shifted, so the result is wrong even
-for valid amounts of 1..31.
-
-Mask the amount with 63 once into a scratch register and use that
-register for the whole sequence.  This matches the interpreter and also
-removes the source/destination aliasing problem.
+Check the counter without consuming it before the NULL-slot test, and
+decrement it only once the target program is known to be non-NULL, so
+the counter matches the interpreter.
 
 Fixes: 5f316b65e99f ("riscv, bpf: Add RV32G eBPF JIT")
 Signed-off-by: Utku Erol <utkuerol71@gmail.com>
 ---
- arch/riscv/net/bpf_jit_comp32.c | 32 ++++++++++++++++++++------------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+ arch/riscv/net/bpf_jit_comp32.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/arch/riscv/net/bpf_jit_comp32.c b/arch/riscv/net/bpf_jit_comp32.c
-index a32fb59b74e9..46a06ade30ea 100644
+index 46a06ade30ea..e347b2aba0bf 100644
 --- a/arch/riscv/net/bpf_jit_comp32.c
 +++ b/arch/riscv/net/bpf_jit_comp32.c
-@@ -410,6 +410,11 @@ static void emit_alu_r64(const s8 *dst, const s8 *src,
- 	const s8 *tmp2 = bpf2rv32[TMP_REG_2];
- 	const s8 *rd = bpf_get_reg64(dst, tmp1, ctx);
- 	const s8 *rs = bpf_get_reg64(src, tmp2, ctx);
-+	/*
-+	 * Shifts keep the masked count here: src may be the same register as
-+	 * dst, which is written before the last use of the count.
-+	 */
-+	const s8 count = lo(tmp2);
+@@ -811,12 +811,16 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
+ 	emit_bcc(BPF_JGE, lo(idx_reg), RV_REG_T1, off, ctx);
  
- 	switch (op) {
- 	case BPF_MOV:
-@@ -456,46 +461,49 @@ static void emit_alu_r64(const s8 *dst, const s8 *src,
- 		emit(rv_add(hi(rd), hi(rd), RV_REG_T1), ctx);
- 		break;
- 	case BPF_LSH:
--		emit(rv_addi(RV_REG_T0, lo(rs), -32), ctx);
-+		emit(rv_andi(count, lo(rs), 63), ctx);
-+		emit(rv_addi(RV_REG_T0, count, -32), ctx);
- 		emit(rv_blt(RV_REG_T0, RV_REG_ZERO, 8), ctx);
- 		emit(rv_sll(hi(rd), lo(rd), RV_REG_T0), ctx);
- 		emit(rv_addi(lo(rd), RV_REG_ZERO, 0), ctx);
- 		emit(rv_jal(RV_REG_ZERO, 16), ctx);
- 		emit(rv_addi(RV_REG_T1, RV_REG_ZERO, 31), ctx);
- 		emit(rv_srli(RV_REG_T0, lo(rd), 1), ctx);
--		emit(rv_sub(RV_REG_T1, RV_REG_T1, lo(rs)), ctx);
-+		emit(rv_sub(RV_REG_T1, RV_REG_T1, count), ctx);
- 		emit(rv_srl(RV_REG_T0, RV_REG_T0, RV_REG_T1), ctx);
--		emit(rv_sll(hi(rd), hi(rd), lo(rs)), ctx);
-+		emit(rv_sll(hi(rd), hi(rd), count), ctx);
- 		emit(rv_or(hi(rd), RV_REG_T0, hi(rd)), ctx);
--		emit(rv_sll(lo(rd), lo(rd), lo(rs)), ctx);
-+		emit(rv_sll(lo(rd), lo(rd), count), ctx);
- 		break;
- 	case BPF_RSH:
--		emit(rv_addi(RV_REG_T0, lo(rs), -32), ctx);
-+		emit(rv_andi(count, lo(rs), 63), ctx);
-+		emit(rv_addi(RV_REG_T0, count, -32), ctx);
- 		emit(rv_blt(RV_REG_T0, RV_REG_ZERO, 8), ctx);
- 		emit(rv_srl(lo(rd), hi(rd), RV_REG_T0), ctx);
- 		emit(rv_addi(hi(rd), RV_REG_ZERO, 0), ctx);
- 		emit(rv_jal(RV_REG_ZERO, 16), ctx);
- 		emit(rv_addi(RV_REG_T1, RV_REG_ZERO, 31), ctx);
- 		emit(rv_slli(RV_REG_T0, hi(rd), 1), ctx);
--		emit(rv_sub(RV_REG_T1, RV_REG_T1, lo(rs)), ctx);
-+		emit(rv_sub(RV_REG_T1, RV_REG_T1, count), ctx);
- 		emit(rv_sll(RV_REG_T0, RV_REG_T0, RV_REG_T1), ctx);
--		emit(rv_srl(lo(rd), lo(rd), lo(rs)), ctx);
-+		emit(rv_srl(lo(rd), lo(rd), count), ctx);
- 		emit(rv_or(lo(rd), RV_REG_T0, lo(rd)), ctx);
--		emit(rv_srl(hi(rd), hi(rd), lo(rs)), ctx);
-+		emit(rv_srl(hi(rd), hi(rd), count), ctx);
- 		break;
- 	case BPF_ARSH:
--		emit(rv_addi(RV_REG_T0, lo(rs), -32), ctx);
-+		emit(rv_andi(count, lo(rs), 63), ctx);
-+		emit(rv_addi(RV_REG_T0, count, -32), ctx);
- 		emit(rv_blt(RV_REG_T0, RV_REG_ZERO, 8), ctx);
- 		emit(rv_sra(lo(rd), hi(rd), RV_REG_T0), ctx);
- 		emit(rv_srai(hi(rd), hi(rd), 31), ctx);
- 		emit(rv_jal(RV_REG_ZERO, 16), ctx);
- 		emit(rv_addi(RV_REG_T1, RV_REG_ZERO, 31), ctx);
- 		emit(rv_slli(RV_REG_T0, hi(rd), 1), ctx);
--		emit(rv_sub(RV_REG_T1, RV_REG_T1, lo(rs)), ctx);
-+		emit(rv_sub(RV_REG_T1, RV_REG_T1, count), ctx);
- 		emit(rv_sll(RV_REG_T0, RV_REG_T0, RV_REG_T1), ctx);
--		emit(rv_srl(lo(rd), lo(rd), lo(rs)), ctx);
-+		emit(rv_srl(lo(rd), lo(rd), count), ctx);
- 		emit(rv_or(lo(rd), RV_REG_T0, lo(rd)), ctx);
--		emit(rv_sra(hi(rd), hi(rd), lo(rs)), ctx);
-+		emit(rv_sra(hi(rd), hi(rd), count), ctx);
- 		break;
- 	case BPF_NEG:
- 		emit(rv_sub(lo(rd), RV_REG_ZERO, lo(rd)), ctx);
+ 	/*
+-	 * if (--tcc < 0)
++	 * if (tcc == 0)
+ 	 *   goto out;
++	 *
++	 * Only check the counter here; it is decremented below once the
++	 * target program is known to be non-NULL, so that a tail call to
++	 * an empty slot does not consume the counter (matching the
++	 * interpreter).
+ 	 */
+-	emit(rv_addi(RV_REG_TCC, RV_REG_TCC, -1), ctx);
+ 	off = ninsns_rvoff(tc_ninsn - (ctx->ninsns - start_insn));
+-	emit_bcc(BPF_JSLT, RV_REG_TCC, RV_REG_ZERO, off, ctx);
++	emit_bcc(BPF_JEQ, RV_REG_TCC, RV_REG_ZERO, off, ctx);
+ 
+ 	/*
+ 	 * prog = array->ptrs[index];
+@@ -831,6 +835,9 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
+ 	off = ninsns_rvoff(tc_ninsn - (ctx->ninsns - start_insn));
+ 	emit_bcc(BPF_JEQ, RV_REG_T0, RV_REG_ZERO, off, ctx);
+ 
++	/* The tail call will be taken, so consume one from the counter. */
++	emit(rv_addi(RV_REG_TCC, RV_REG_TCC, -1), ctx);
++
+ 	/*
+ 	 * tcc = temp_tcc;
+ 	 * goto *(prog->bpf_func + 4);
 -- 
 2.34.1
 
