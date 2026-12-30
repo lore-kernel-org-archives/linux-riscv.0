@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C96F7606A68C
-	for <linux-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 08:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA1C606A31F
+	for <linux-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 08:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wbsQewzs;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Z6an6Jrx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cxdtGQ/b;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=War0DY4Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4Yt2Za3MsRZ9lrFFK5oObtssy9Z8ewZ9i46dbZOGEOQ=; b=wbsQewzsSKFqdwWKa6b+3upQVj
-	uY5Jr3CPzJbbfkBQ6Ra50UISpiSkO/tTeq2+Vlda7f1bslBgj0TSyxY4iu+q/3fnwBj6eqSh2z6jg
-	MLVkH38iUAowvqoawVflC9kO4SToiHWy3SswPu6LrEydX4lW3lfuL9PRdIP92+zJZCqpw71ty3YOT
-	XxwgIkbDmWVrmdZTRh5HQFei/QyyOxvVDuwvl/z2IiotOn4qmTJT3Aa5k2b5En1kjguckjz2gxOCU
-	TSMxAGgZDfHLUre2M62X5evLuWDYE8Y00lWsPUsysRFRCPLUsoKUKFpUyIIIWbvOxCWSziGPyjfxX
-	ydZ+Lq0w==;
+	bh=nwVmWy6NzJ4747op3y6o/6fULTJPEGIKyZoDBBfzKY8=; b=cxdtGQ/b5ihM76/t9lshHjXmDl
+	qJ+6TWuEZl0tv/lzwH1D5T3yzqWufdzYdo0IQkcMgnMdBCE2xKT6lnsKERsiRwO+Y7tWb4WSNLdsu
+	9h3GwXBtsFVIg3FFK8gN+B85ffm3+oiaYHCOHcpKsHi5kpXjPDyeM5CheMkf804miiZfFk/z/4YsO
+	+kiMuEufAvu5krdve118dUJMymS/b2UEUPeoEZXUQd2uyC5gMjNlt18xxl4q3PbqcpM2rMKbs7mlZ
+	LOuaZjafJSpk5L4YPf0pCyekfmVZa4zvnbUV+UykoU6FgJcP7ysvBdsJR3OFtz1yc5lIlk9VX0mLS
+	RRSjci8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xipGM-00000005FOC-2d6f;
-	Wed, 30 Dec 2026 08:42:26 +0000
-Received: from mail-dl1-x1234.google.com ([2607:f8b0:4864:20::1234])
+	id 1xipGQ-00000005FRM-34Qk;
+	Wed, 30 Dec 2026 08:42:30 +0000
+Received: from mail-dl1-x122e.google.com ([2607:f8b0:4864:20::122e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xipGK-00000005FMY-1xM7
+	id 1xipGP-00000005FPY-0kih
 	for linux-riscv@lists.infradead.org;
-	Wed, 30 Dec 2026 08:42:25 +0000
-Received: by mail-dl1-x1234.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so4248517c88.1
-        for <linux-riscv@lists.infradead.org>; Wed, 30 Dec 2026 00:42:24 -0800 (PST)
+	Wed, 30 Dec 2026 08:42:30 +0000
+Received: by mail-dl1-x122e.google.com with SMTP id a92af1059eb24-1aefd1bf74aso6764157c88.1
+        for <linux-riscv@lists.infradead.org>; Wed, 30 Dec 2026 00:42:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798620143; x=1799224943; darn=lists.infradead.org;
+        d=bytedance.com; s=google; t=1798620148; x=1799224948; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9jjgHVT5CauSHQHlIE9jYlbUrM/GWnsayMO16Bb47lQ=;
-        b=Z6an6JrxsUbytsQi4bNYb5dTtcxc2W1Nh/zEwLtrX0VQfavFTTenpfOcFpYJSHcmH1
-         29U4AWXb570V5/hsUQaNu19Yq8MvnFwtcmuzIjaJWu7JTRO6C54ta2K0O/V/VspbYzuK
-         gtCHUd3+YzKe61yQief1981/ulG6IeIYJCNq+J4QA4nkvfmgjef9ZLv7elQvun5bEiCc
-         WA+zg8dLiOkVYI4SlM5899OdZKS56NLu6FUAHFhs+SdEiCt096By/Mi/pO3Zro2xWX7s
-         lIB4uEYqk4I86BhHrT+/TkWUClMQ0Ys8QRxneIkUuGdbl8xUHyyHj44xtCmxs44zlVkx
-         OrdQ==
+        bh=3myJQMnk32Z/o08OlzSaYVQ1VJJWsqFg2XzgHL9RJNU=;
+        b=War0DY4ZTJfqOObmthcYZ0L0+1L1WTvOaHUGkzIkBSh8Av8vJnmg8NnbzsfO9h+btx
+         kFiviPV426G6bhM8nCHWZtlMov0SK5iNCxxmPnd6qoCdhADC/q6Z7G/IVpN+Q/oEbyqH
+         LpwYatt8qjzMBmHvb/QnLhl9QpTMsJhxwLDl2oTOl0E3JUGmtCq03UL2Rz351LmazeWC
+         GFd1Jvm/FJUFpBmhxQzpKYjfiJxin3dWajeBXEN/pImxUSvmjGWij/HbJkUe7FQkTjCe
+         8w9BMxjdFPayiQ/HhyyRC19MXJzfj/CTES/QQGmxZHiEwKh8qWptKHUlmhck69T2jpjF
+         qjIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798620143; x=1799224943;
+        d=1e100.net; s=20260707; t=1798620148; x=1799224948;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9jjgHVT5CauSHQHlIE9jYlbUrM/GWnsayMO16Bb47lQ=;
-        b=c4DrWBQuQXef+f62rQakJ6AYgsKY5uRSknoAB5qnDe8Z43n1LBcLnBoQm+qidKHsps
-         GoM27R5eV+Ji21CcuVzrKE2ljB63pip9RrwV04DNMAafDC3yhw9JhdSy11bpyZEryAK6
-         czbZr9tUqP9buteNaB+nIO4p19fJd1nl/+UWAPsOXR5X4xRVBVk1o5Hn7dAymXY3nvhT
-         XlXI9mzjc1PKsjtYRwRiAeJsRnxSjxSq+qIXMc3DTGw0t8lhR41LyKmNfoNTW4ciltjn
-         u4klhMlFz4DJjQAlar38jlWbE50I20xBqXrvMa2n8y83W6lVVg0D05LXe+B0MQAukZme
-         400A==
-X-Forwarded-Encrypted: i=1; AL+hErHdjQPwVIH62iB987V/WJu0e94tuXR2CBoRl0WTTBE+zWDoMVNOl4UpBfJQ7J34+OhFtEMNkY3ne+pwrQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFRuwYl7hYtnbdQ3np5CWuSNheYD2jn+jYN4jXT4IerWHzSYzWM
-	2bfg3b8uJlzxDoYJtfwfqgD6ycVhMJLGdfLFWme9lcTrSMI5xVbQsWXkJQx1HdmVVTI=
-X-Gm-Gg: AZFdTZfQF9J4ian0dbAmJuIJOkXbRf31qp2iRNU3keDCnUrf1CEdVZF6Xu6oTs2lUX4
-	C+KOnvAX9j7sqgqUfMBNmlZM7RWnN9+WvJT1plWKGIUvgpuu3ZlpeNQDkwmM0WNk1lMOuV2dU58
-	RZTyoP86z9fcMwnuhbur8pTZYvauynWNry4z7J7z9icE42wCvg1P3pzRKAPxBb1oQJwesBCPvKS
-	HblEMzA7YCxFMmZoSxVj/y2hUkkUFL4sTphy6SrPcl9He6dxpXECH2T3xdt/nu3afH79khG7c1Z
-	i0wFRDE6gmn2ibaC1SsRSm3NQTuZnZ8796H6mH7sdBt6cohr0i65+cXwSczrHwAJgZiTtMhKyX3
-	gV7spCAVsK3qHYhJ3tX/Q/Yq2vny5xCfPjFwrlM7GUQ7/isb1btnqsx/eEmFjVIQ9fUuXkfBOxg
-	tTopyF0dDgpQRNFDLBKaJqCr0MWIZWXbgCQJiMkw5iSR4PAdmMzAdDzDpBTNeRQkdZja1Iyb+X/
-	VeT0bAeoMJaBm+AmogCJqi+Z2Q9U6Q3hJDpq6kdJmFQJtrLGvjDt+mN/7fgDmEefMcUyHSyvOaK
-	+10aMcB1WPUwB+JY58fxeaNOtOWMt0H9x1Kjr4BmZeGh8PLGqOufww1E9Dp3DoUD8lcIau097/f
-	bz6ScrtRPXqwF2zLXAyXy/OMP0Wpu
-X-Received: by 2002:a05:701a:698b:10b0:1b6:2693:9d1d with SMTP id a92af1059eb24-1c9b96c9121mr22242468c88.29.1798620143438;
-        Wed, 30 Dec 2026 00:42:23 -0800 (PST)
+        bh=3myJQMnk32Z/o08OlzSaYVQ1VJJWsqFg2XzgHL9RJNU=;
+        b=cGyh1RAAg0KenImdefEQ4VAPBn7Hf3yGR/ceR+OR3FO46i7CmovLQp7hFzIhq/8aZQ
+         APlk3p+7Gp1l/l7s6W0anPyCeK6hTH3RcePR8tMc+2C0dlHUszs4wZfXJ7y8rSVl3/pL
+         fTsS47HOkHsf3c/Qxq13K09EG2a40tQtrSuITfTKLsyMc0wQUnpRqptBVh/SJhBCpO5V
+         mernTuwi6TF4Gr8FmZTyOdOBiieZQUjIEHErBRyEr4rha8CwDyp8rjDZ9/4bjqmj40IK
+         oHfDdY+LjvINgQ6MfO/mv9DQ7eqTNnI862zzDHyRxfC1EjxPNhdFIiPQ4Hl31/oVJY5C
+         QM/g==
+X-Forwarded-Encrypted: i=1; AL+hErFInETkSFNqOlvIjP2l468k1hoY3KhhW0w+WcLIXN11+Lyi63qYM2w4skj0WBXefnFyFmfdQ7C/o9j1eA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEYUt0B0HQx09yyzDxrvRxbw0YFsfoKUvFb3+6P2/BZjKPT/HYG
+	/EvEw+NBunxdYM3/nA+TGRN0Ytfap481QijE4YdM7rTM9pm950B/t2kX8A2G1MHJypU=
+X-Gm-Gg: AZFdTZe6r1wgEeo5cZzz/I4Q9ZGmR9PaLc7YbRIjXQ/AuefYMZ0iIum5i00eH477MRg
+	hL965EhDr680Gi5Dn0zW/fD63ACtTHxcYHwp9Jg+b2GBEqcmVBzEXBAbRYpgpP3vwLj0fQ3cQg1
+	NwdsgPya2g2zGDpWX3JoLZv8HNP9eyMSFBdOB4aFzs43zPvG3iIakMkadty8B6Q/Ym0kHU6ZKef
+	gxJDsgiOpF9UQzdDtQUpSkNJEGhqx2QW6pzjubUon3D55UNcc2863+/8MfNHHymP5qK1BFodBoU
+	ClIVW0obz7Frfn0ALKEhMWTb2oeXVmqWAPPE4+YMKGfcsQ+ehXj6GNZqPYJ4pR2wg9tw7FnL07O
+	QRq3Mxivg23udeQBTebTI/jG7HFlh9HuNwQcyscdoh71OY/i6tAxWQFjfi0uDkRgXzZIwIlRovg
+	mp/UochG3CudJaROhSXSIWalHQ+PJ5rZJ1i70dUPnUPHwdNe93yWK2aZ+ujmBzyo8GcbT6iBMYS
+	EVjYCKHmeRH8MZYWWR+lTZhrU0UJs09080krje0vm9oIBxEhs9rrkNUPA431vYfvwgy8qYRTpeq
+	w2xdJsQJYcN5hu78bnWBuhERPTU4fg1L5DMTKgebmb40DGPXChowWeIn8w+YiHdV7vlXhZVfsxd
+	mO3rNSLiiRC0kTKpukxX1Kofc8Z2T
+X-Received: by 2002:a05:7023:a5c:10b0:1b5:1a15:5d18 with SMTP id a92af1059eb24-1c8b7cd377amr25775237c88.14.1798620148103;
+        Wed, 30 Dec 2026 00:42:28 -0800 (PST)
 Received: from FJ7FR2JRQ3.bytedance.net ([186.240.245.239])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm97647824c88.1.2026.12.30.00.42.18
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm97647824c88.1.2026.12.30.00.42.23
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 00:42:23 -0800 (PST)
+        Wed, 30 Dec 2026 00:42:27 -0800 (PST)
 From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
 To: Atish Patra <atish.patra@linux.dev>,
 	Anup Patel <anup@brainfault.org>
@@ -85,17 +85,17 @@ Cc: cuiyunhui@bytedance.com,
 	linux-riscv@lists.infradead.org,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/6] drivers/perf: riscv: Track counters rearmed by overflow callbacks
-Date: Wed, 30 Dec 2026 16:41:58 +0800
-Message-ID: <20261230084153.81032-12-zhangzhanpeng.jasper@bytedance.com>
+Subject: [PATCH 5/6] drivers/perf: riscv: Resume counters on an empty overflow interrupt
+Date: Wed, 30 Dec 2026 16:41:59 +0800
+Message-ID: <20261230084153.81032-13-zhangzhanpeng.jasper@bytedance.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261230084153.81032-8-zhangzhanpeng.jasper@bytedance.com>
 References: <20261230084153.81032-8-zhangzhanpeng.jasper@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_004224_511602_96926048 
-X-CRM114-Status: GOOD (  11.43  )
+X-CRM114-CacheID: sfid-20261230_004229_217851_1F43AB83 
+X-CRM114-Status: GOOD (  13.26  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -116,74 +116,55 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kvm_riscv_pmu_overflow() restarts the counter before returning to
-the overflow handler. With counter delegation, a second reload
-discards counts accumulated since the callback. On the SBI path,
-the handler issues a redundant START.
+An event can overflow while interrupts are disabled and be scheduled
+out before the IRQ arrives. Resetting its counter can clear the
+overflow bit while the interrupt remains pending.
 
-The handler sets PERF_HES_STOPPED before calling perf_event_overflow().
-If the callback clears it, record the counter as restarted and exclude
-it from both batch restarts and individual reloads. A stop request
-from perf still takes precedence.
+The handler pauses the remaining counters before reading the overflow
+status. If the mask is empty, it returns IRQ_NONE and leaves those
+counters frozen even though perf still considers them running.
 
+Resume the active counters before returning IRQ_NONE. When no counter
+needs a reload, use SBI START with both initialization flags clear so
+each counter continues from its current value.
+
+This also preserves the counts if KVM stops the counters but fails to
+write the snapshot to guest memory. In that case the driver's shadow
+copy contains zeros, which would overwrite the counts saved by KVM.
+
+Fixes: 4905ec2fb7e6 ("RISC-V: Add sscofpmf extension support")
 Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
 ---
- drivers/perf/riscv_pmu_sbi.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/perf/riscv_pmu_sbi.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
-index d41b268b47f5..b5c8b4f6ed6f 100644
+index b5c8b4f6ed6f..1cb0dc12133f 100644
 --- a/drivers/perf/riscv_pmu_sbi.c
 +++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -1442,7 +1442,8 @@ static inline void rvpmu_sbi_start_ovf_ctrs_snapshot(struct cpu_hw_events *cpu_h
- 	}
- }
- 
--static void rvpmu_start_overflow_mask(struct riscv_pmu *pmu, u64 ctr_ovf_mask)
-+static void rvpmu_start_overflow_mask(struct riscv_pmu *pmu, u64 ctr_ovf_mask,
-+				      u64 restarted_ctrs)
- {
- 	int idx = 0, i;
- 	struct perf_event *event;
-@@ -1452,7 +1453,7 @@ static void rvpmu_start_overflow_mask(struct riscv_pmu *pmu, u64 ctr_ovf_mask)
- 	u64 ctrs_to_restart;
- 
- 	/* A later overflow can throttle a group member we already handled. */
--	ctrs_to_restart = rvpmu_get_running_ctr_mask(cpu_hw_evt);
-+	ctrs_to_restart = rvpmu_get_running_ctr_mask(cpu_hw_evt) & ~restarted_ctrs;
+@@ -1457,7 +1457,7 @@ static void rvpmu_start_overflow_mask(struct riscv_pmu *pmu, u64 ctr_ovf_mask,
  	ctr_ovf_mask &= ctrs_to_restart;
  
  	/* Delegated counters must not be re-armed from stale snapshot memory */
-@@ -1505,6 +1506,7 @@ static irqreturn_t rvpmu_ovf_handler(int irq, void *dev)
- 	struct perf_event *event;
- 	u64 overflow;
- 	u64 overflowed_ctrs = 0;
-+	u64 restarted_ctrs = 0;
- 	struct cpu_hw_events *cpu_hw_evt = dev;
- 	u64 start_clock = sched_clock();
- 	struct riscv_pmu_snapshot_data *sdata;
-@@ -1596,6 +1598,12 @@ static irqreturn_t rvpmu_ovf_handler(int irq, void *dev)
- 			continue;
- 		}
+-	if (sbi_pmu_snapshot_available() && !riscv_pmu_cdeleg_available())
++	if (ctr_ovf_mask && sbi_pmu_snapshot_available() && !riscv_pmu_cdeleg_available())
+ 		return rvpmu_sbi_start_ovf_ctrs_snapshot(cpu_hw_evt, ctr_ovf_mask, ctrs_to_restart);
  
-+		/* KVM can call ->start() from its overflow callback. */
-+		if (!(hw_evt->state & PERF_HES_STOPPED)) {
-+			restarted_ctrs |= BIT_ULL(lidx);
-+			continue;
-+		}
-+
- 		/*
- 		 * A sibling's overflow can trigger a group read or stop.
- 		 * Keep UPTODATE set until we reload the counter from prev_count
-@@ -1604,7 +1612,7 @@ static irqreturn_t rvpmu_ovf_handler(int irq, void *dev)
- 		hw_evt->state &= ~PERF_HES_STOPPED;
- 	}
+ 	/* Counters that did not overflow can resume without a reload. */
+@@ -1552,9 +1552,11 @@ static irqreturn_t rvpmu_ovf_handler(int irq, void *dev)
+ 	 */
+ 	ALT_SBI_PMU_OVF_CLEAR_PENDING(riscv_pmu_irq_mask);
  
--	rvpmu_start_overflow_mask(pmu, overflowed_ctrs);
-+	rvpmu_start_overflow_mask(pmu, overflowed_ctrs, restarted_ctrs);
- 	perf_sample_event_took(sched_clock() - start_clock);
+-	/* No overflow bit is set */
+-	if (!overflow)
++	/* The event that triggered the IRQ may have been scheduled out. */
++	if (!overflow) {
++		rvpmu_start_overflow_mask(pmu, 0, 0);
+ 		return IRQ_NONE;
++	}
  
- 	return IRQ_HANDLED;
+ 	regs = get_irq_regs();
+ 
 
 _______________________________________________
 linux-riscv mailing list
