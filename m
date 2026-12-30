@@ -2,105 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 862B8606A335
-	for <linux-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 12:03:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9BE606A684
+	for <linux-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 12:06:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dtv+b0qn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wOpOq4Ju
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NJb2WYQZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=oKthSXHV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Mime-Version:To:
+	From:Subject:Cc:Message-Id:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zeLKLcyagEwL6Tfbb0tWMdZufP4z4XUqkG5a3fuEQbU=; b=dtv+b0qnXvojMx9lHeueUADWVz
-	M8JS7k0EVf4/R2v5CaNIK0xmn1yAnkY1k7T+VyctY93qjJomAcZqmqaaxuiGRi7nry/VSG0tuMFgB
-	h7x0k34Zw+l92lgOH+TFZ5dvcrVqTTPkKsyPS+0GdMp8pQzHCDUres8fYAZxOOh0O8brfVcsUsgNS
-	3A/xls2Rd5xUwzYS2MmFFFjvuRnTyIIsx3uKhTtgndH/Zl1PDCALgcaRQznAgwJuC+1Trxe95lbzT
-	bB+WOlXnBh34VqRvHyLWkVMbEdToBcmiECt4qJBLsw7p6HPw3HYhCPewqHlGKg3stkHbAzBS6TIxI
-	nRPlHJaA==;
+	bh=Is0D3nRvQpqBLsL4RbBZaiomMkLggjGuOeUc0a/NkyU=; b=NJb2WYQZZoIwqqZF2i+1j99V6m
+	SR6ZsR/Li9yGLMheFxN8+u1rmHK3U2uNjg2Qy1SHD2ysUEocrYRtlbdwgQ4g/a/CGcZ5qHLCt9Lt+
+	2Y234UVeLryyQ6sV1PQfNOFSQDCQQL4mHygLRKA9762xMr2dxb/HwLXgKVhjbKw01nMNqp8dtyTJX
+	3NoXsA22fWNhhgkI8aOjwf/NqsQ2Ne8NzNpd3Bx67Cvdg+975tOSYPZoGEnkGpVq1WlIDqO1A2VUx
+	OVAFh3qy3bvNDpw86ehgO61djuK/n1HDSJUERVsFgxRvdKeVFZFsZc8Ley619XU4nX35TbwcuZU4P
+	sCfTNoqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xisOr-00000005YW9-3X0q;
-	Wed, 30 Dec 2026 12:03:26 +0000
-Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
+	id 1xisRx-00000005YjZ-3C7o;
+	Wed, 30 Dec 2026 12:06:37 +0000
+Received: from mout-p-102.mailbox.org ([80.241.56.152])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xisOo-00000005YUs-3sQ4
+	id 1xisRv-00000005Yiz-02dD
 	for linux-riscv@lists.infradead.org;
-	Wed, 30 Dec 2026 12:03:24 +0000
-Received: by mail-pj1-x102b.google.com with SMTP id 98e67ed59e1d1-3bb812cb6deso3204399a91.2
-        for <linux-riscv@lists.infradead.org>; Wed, 30 Dec 2026 04:03:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798632202; x=1799237002; darn=lists.infradead.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UQFKdP9iFW+A60qTTTz77/PzMW9kclyv749AkotQiNc=;
-        b=wOpOq4Jus2rkBbDiiEJgZx6yL4qbrc6NJkHsE3pessaHIg77c2Du0kfif3i7g+P241
-         vZ76zN1uYMadyQV8U0Se9Tvl8cHoahnG0i2PCLAJ6/ZdJtSAU02QKunLtXjoF49kciBU
-         BYiUAH1dpuY4MpC70GTao0qm4yoteT2mNhRdyaLARpnoGLa52lon2jQF980IPX3yNE2z
-         X4KEFm8m4i2Ct3UfOvB86W9v2MNpcVtbd4TGoCTPR6cG0oKXmlPKGgn9/jwiGsPe9SQu
-         QED9sYoi3skaL0E5FUded33kFJbNBxW0kdYGkLik7L2dC/GQJoakOtdgU7Ul0J/v/WAr
-         b0Pw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798632202; x=1799237002;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=UQFKdP9iFW+A60qTTTz77/PzMW9kclyv749AkotQiNc=;
-        b=mZpv4TOU1qQ8/s9l9qg+wO9tsxOMx4iCD+febKUEDwA93cw9wo/I3kKkIsPPmVDk+N
-         Va53EWdJVhAI+Bp/OAA9QiUKKWT/h4DWA6530gbYkIbgOFB8qbhJwSiQhPq/gVVi3M1p
-         IfA+au1/Y1+j6cnUNKEc52Jg3dczwa3l3ShyuwwZrBVUf21Psbe0gqrAZ4FzYZVJm5TX
-         4hiWbpzKt8EDtYyIN2ZxIV9nVw88TWSlRYmJ0pGB0eXl3F+qXpeJbj1z7Xbpt3gKjhb9
-         8F8RoSxI5xtHr51XYmZQ/lQJy0HoThLpn0bK8gMBbCNziMnRaF0ckhZjjlASPVb1IZcb
-         jCJQ==
-X-Forwarded-Encrypted: i=1; AL+hErFWPgo+e5RF7KTzTKSCvpah4v1fxCkIASl4ABnEBgCCMi+wMFThglzXwD3tqv1jAOoZf0KTdWggnIas1Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEpoMtG4QjuIwI4j734KfRSEQgFczdJJsvQjtB/unQFFiKek9HL
-	H5vtYjFWEDk2R4ou9mmNKuexibmVGR4PD5/YMRh75gHp/NEOtapyy1D3
-X-Gm-Gg: AZFdTZeXmK3vAL+0phJ6HvdxmPDC5ACO+P6N4hJlfJ2vQ37TDGyv7lDviOOkDO62SY1
-	+YJ1BKjFsltIDPEk62j+WwLSbqpOeOjBcOyANTD2SzUYTe0HIyv4FOrxz2M/N8q/ztGErKLhecM
-	GQayjQF87jkUPdyeGGlUK0TMTQgHM15e+zqdsAOEV33bQL7PQrsEpsMMpCwe+9jswLyy8ix9rIg
-	ON/VLvjdGf4wO0y2R4JyhwGspzMf1Swg8JytjYM6KgZFL8+AHyklJKFdcs6zqrcyc4fRBzS/Ybw
-	osyJGEwc/ouNBEgDcKxwTY3fHzcGPPM9Fa7HWLkoSNTXBdKGi5xzOIsSWSAK7HSVCGlc9kBaoZn
-	LSrw7euDWbEyJP5OITGkHsqb2cuhIthSLEKKFbi5fJpcTISyN8D3khJCldRq4OQfod4EacAfHER
-	L/TaTnJfJH9fNlmQ99CPlwenQv31P4IR+XpoPSaG4nPbS6XnTL5vuTaae3GmS+Z7qXERWR6qbB5
-	ktmXLNGWh31Cv07RD3ay6qRnH4EB+XjOKLMx47c4Xzva3tdBLkjuzcoT+e5R2suxNIDQEvPNmVS
-	VQZI+qkq5XwB5WYXKP0B3CgDJ/fQb+KXOXYvhFKX9nv64G+wOg==
-X-Received: by 2002:a17:90b:2749:b0:3b3:c00e:56a7 with SMTP id 98e67ed59e1d1-3bbbb7d5318mr17049803a91.42.1798632201681;
-        Wed, 30 Dec 2026 04:03:21 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcaa9cb2bfsm12038823a91.3.2026.12.30.04.03.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:03:21 -0800 (PST)
-Date: Wed, 30 Dec 2026 20:02:44 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Iker Pedrosa <ipedrosa@redhat.com>, 
-	Inochi Amaoto <inochiama@gmail.com>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>
-Cc: Junzhong Pan <junzhong.pan@spacemit.com>, 
-	Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/5] phy: spacemit: add K3 USB3 Port A PHY driver
-Message-ID: <azTyEARkeDs4jrC9@inochi.infowork>
-References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
- <20261228-usb3-phy-driver-v1-3-afedf9d632da@redhat.com>
- <azLf3PPkPsRtY9p5@inochi.infowork>
- <918fcadf-53c3-4558-945f-4f38d5c26225@redhat.com>
+	Wed, 30 Dec 2026 12:06:36 +0000
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jzphR0PqJzKnDW;
+	Wed, 30 Dec 2026 13:06:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1798632391;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=izYoWdJwefE90PTtvekB0jvIFf24sP9VyHWBzjRnYRM=;
+	b=oKthSXHVgRH9gKFmFF3IGNGyTu3F8w747OxDNWnBi6039ISscR0ckIX3vnn0ELplR+fth5
+	kmSpUZnIZNC7kllmTziJlbfaUHAYrDxTJoNdjwQH00Y8J532+nnaVwWyLVo6f1snO/TBAH
+	Zf0fkQkpPdmu95fO30wTaY3PW091KP/UcwDqt5hwh3juwE5MESl0//4H+VHLBKW8CRSatn
+	GIQfWudRsSOpc8RHhO61mHwLSqZys4AxvsLbdHRlx8C4hMgkiCip8ztnwXOqOhrd8dycJT
+	6HfXkqAGb+KbHcKFXBtJXjoKLnZg2bUgx64tL/ZY6iGo8qSSVatKUT0zetRT6A==
+Date: Wed, 30 Dec 2026 20:06:08 +0800
+Message-Id: <DNY1YN8T1ORV.14JGZ0YO0PLN0@mailbox.org>
+Cc: <mfd@lists.linux.dev>, <devicetree@vger.kernel.org>,
+ <sophgo@lists.linux.dev>, <linux-media@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>
+Subject: Re: [PATCH 3/7] dt-bindings: media: Add Sophgo SG2000 ISP
+From: "Shuwei Wu" <shuwei.wu@mailbox.org>
+To: "Inochi Amaoto" <inochiama@gmail.com>, "Shuwei Wu"
+ <shuwei.wu@mailbox.org>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Chen Wang" <chen.wang@linux.dev>, "Mauro
+ Carvalho Chehab" <mchehab@kernel.org>, "Philipp Zabel"
+ <p.zabel@pengutronix.de>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Alexandre Ghiti" <alex@ghiti.fr>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <918fcadf-53c3-4558-945f-4f38d5c26225@redhat.com>
+Mime-Version: 1.0
+X-Mailer: aerc 0.21.0
+References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
+ <20261228-sg2000-camera-v1-3-f5e7c5b5377e@mailbox.org>
+ <azG8XqWf0WR9D-B_@inochi.infowork>
+In-Reply-To: <azG8XqWf0WR9D-B_@inochi.infowork>
+X-MBO-RS-ID: a4af84a566c51b3a18d
+X-MBO-RS-META: h4dh5e4zz5fodsz67mwtn9sugrjzznw1
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_040322_963701_FA6D721B 
-X-CRM114-Status: GOOD (  16.08  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261230_040635_193789_694AEE23 
+X-CRM114-Status: GOOD (  16.94  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,44 +84,199 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gV2VkLCBEZWMgMzAsIDIwMjYgYXQgMTE6MjY6MjRBTSArMDEwMCwgSWtlciBQZWRyb3NhIHdy
-b3RlOgo+IE9uIDI4LzEyLzI2IDIzOjE3LCBJbm9jaGkgQW1hb3RvIHdyb3RlOgo+ID4+ICtzdGF0
-aWMgY29uc3Qgc3RydWN0IHBoeV9vcHMgazNfdXNiM19wb3J0YV9waHlfb3BzID0gewo+ID4+ICsJ
-LmluaXQJCT0gazNfdXNiM19waHlfaW5pdCwKPiA+PiArCS5leGl0CQk9IGszX3VzYjNfcGh5X2V4
-aXQsCj4gPj4gKwkucG93ZXJfb24JPSBrM191c2IzX3BoeV9wb3dlcl9vbiwKPiA+PiArCS5wb3dl
-cl9vZmYJPSBrM191c2IzX3BoeV9wb3dlcl9vZmYsCj4gPj4gKwkub3duZXIJCT0gVEhJU19NT0RV
-TEUsCj4gPj4gK307Cj4gPj4gKwo+ID4gCj4gPiBTaGFsbCB3ZSB1c2UgazNfcGNpZV9waHlfb3Bz
-IGluIHBoeS1rMy1jb21tb24uYz8KPiA+IAo+ID4gSUlSQyB0aGUgdHlwZSBDIHBoeSBhbmQgdGhl
-IG5vcm1hbCBwaHkgc2hhcmUgdGhlIHNhbWUgYmFja2VuZAo+IAo+IEhpIElub2NoaSwKPiAKPiBU
-aGUgYmFja2VuZCByZWdpc3RlciBpbml0IHNlcXVlbmNlIGlzIGluZGVlZCBzaGFyZWTigJR0aGlz
-IGRyaXZlciBjYWxscwo+IGszX3VzYjNwaHlfaW5pdF9wb3J0KCkgb24gYm90aCByZWdpc3RlciBj
-b3BpZXMuCj4gCj4gVGhlIHBoeV9vcHMgdGhlbXNlbHZlcyBjYW5ub3QgYmUgcmV1c2VkIGRpcmVj
-dGx5LCB0aG91Z2guIFRoZSBjb21tb24gb3BzCj4gb3BlcmF0ZSBvbiBhIGxhbmUgZ3JvdXAgKG9u
-ZSBtYXBwZWQgYmFzZSB3aXRoIGxhbmUgb2Zmc2V0cyBpbnNpZGUgdGhlIHNhbWUKPiByZWdpb24p
-LCB3aGVyZWFzIFBvcnQgQSBoYXMgdHdvIGluZGVwZW5kZW50IHJlZ2lzdGVyIHJlZ2lvbnMgKHR3
-byByZWcKPiBlbnRyaWVzIDB4MTAwMDAgYXBhcnQsIDB4MjAwIGxvbmcgZWFjaCkuIAoKSUlSQywg
-SSBoYXZlIGxlZnQgdGhlIHJvb20gZm9yIGluaXRpbmcgdGhlIHR5cGUtQyBwaHkgYnkgcmVnaXN0
-ZXJpbmcKdHdvIGdyb3Vwcy4gSXMgdGhhdCBwb3NzaWJsZSBmb3IgeW91PwoKPiBBZGRpdGlvbmFs
-bHksIHRoZSBjb21tb24gb3BzIG9ubHkKPiBpbXBsZW1lbnQgLmluaXQsIHdoaWxlIFBvcnQgQSBh
-bHNvIG5lZWRzIC5leGl0IGFuZCAucG93ZXJfb24vLnBvd2VyX29mZgo+IHRvIG1hbmFnZSB0aGUg
-cG93ZXItZG93biBvdmVycmlkZSBhbmQgdGhlIExGUFMgUlggZmlsdGVyIHZpYSByZWdpc3RlcnMK
-PiB0aGUgY29tYm8gZHJpdmVyIG5ldmVyIHRvdWNoZXMuCj4gCj4gQmVjYXVzZSBvZiB0aGF0LCB0
-aGUgZHJpdmVyIGtlZXBzIGl0cyBvd24gb3BzIHdyYXBwaW5nIHRoZSBzaGFyZWQgaW5pdAo+IHNl
-cXVlbmNlLgo+IAoKR29vZCwgdGhpcyBpcyBmaW5lIGZvciBtZS4gQWNjb3JkaW5nIHRvIG15IGtu
-b3dsZWRnZSwgdGhlIGNvbWJvIHBoeSBhbmQKdGhlIHR5cGUtQyBwaHkgc2hhcmUgdGhlIGJhc2Ug
-dGhpbmdzLCBtYXliZSB5b3UgY29kZSBjYW4gZ28gZGlyZWN0bHkgdG8KdGhlIGNvbW1vbiBvcHM/
-IFNvIHRoZSBjb21tb24gdGhpbmcgY2FuIGFsc28gaGF2ZSB0aGlzIGZlYXR1cmUgY29udHJvbC4K
-ClJlZ2FyZHMsCklub2NoaQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX18KbGludXgtcmlzY3YgbWFpbGluZyBsaXN0CmxpbnV4LXJpc2N2QGxpc3RzLmluZnJh
-ZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51
-eC1yaXNjdgo=
+Hi Inochi,
+
+On Mon Dec 28, 2026 at 9:35 AM CST, Inochi Amaoto wrote:
+> On Mon, Dec 28, 2026 at 09:24:58AM +0800, Shuwei Wu wrote:
+>> Add Devicetree binding for the Sophgo SG2000 ISP, which receives video
+>> streams from the two CSI-2 MACs and writes RAW frames to memory.
+>> 
+>> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
+>> ---
+>>  .../bindings/media/sophgo,sg2000-isp.yaml          | 101 +++++++++++++++++++++
+>>  1 file changed, 101 insertions(+)
+>> 
+>> diff --git a/Documentation/devicetree/bindings/media/sophgo,sg2000-isp.yaml b/Documentation/devicetree/bindings/media/sophgo,sg2000-isp.yaml
+>> new file mode 100644
+>> index 000000000000..bdafd7707c88
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/media/sophgo,sg2000-isp.yaml
+>> @@ -0,0 +1,101 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/media/sophgo,sg2000-isp.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Sophgo SG2000 Image Signal Processing Unit
+>> +
+>> +maintainers:
+>> +  - Shuwei Wu <shuwei.wu@mailbox.org>
+>> +
+>> +description:
+>> +  The Sophgo SG2000 ISP is a RAW image processing and capture unit.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: sophgo,sg2000-isp
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>
+> NAK on this binding and patch 5 too, the same reason for the requirement
+> to split the device into small, maintainable device. Submitting vendor
+> design directly is not accepted as it can be maintained across different
+> sophgo IPs.
+
+Thanks for pointing this out.
+
+In the public TRM [1], the 512 KB range from 0x0a000000 to 0x0a07ffff is
+only listed as a single ISP block without an internal breakdown.
+From checking the vendor driver and register headers [2], the internal
+layout splits into these sub-blocks:
+
+  - PRE_RAW_FE0 at +0x0000 with CSIBDG0 and DMA
+  - PRE_RAW_FE1 at +0x8000 with CSIBDG1 and DMA
+  - PRE_RAW_FE2 at +0x10000 for the third VI / BT input
+  - PRE_RAW_BE at +0x18000, RAWTOP at +0x30000, RGBTOP at +0x50000,
+    and YUVTOP at +0x60000
+  - ISP_TOP at +0x70000
+
+[1] https://github.com/sophgo/sophgo-doc/releases/download/sg2000-trm-v1.02/sg2000_trm_en_v1.02.pdf
+[2] https://github.com/milkv-duo/duo-buildroot-sdk-v2/blob/main/osdrv/interdrv/include/chip/cv181x/uapi/linux/isp_reg.h
+
+In addition, the following hardware resources are shared by all of the
+above blocks:
+
+  - A single PLIC interrupt.
+  - ISP_TOP mode and routing registers:
+    SCENARIOS_CTRL and CTRL_MODE_SEL0.
+  - Clocks:
+    CLK_RAW_VIP, CLK_ISP_TOP_VIP, CLK_CFG_REG_VIP, and CLK_SRC_VIP_SYS_0.
+  - Resets.
+
+We can improve the binding and driver in two ways:
+
+  1. Keep one flat ISP DT node, as in qcom,glymur-camss.yaml and
+     amlogic,c3-isp.yaml. Replace the single 512 KB reg range with
+     per-block reg and reg-names entries such as top, fe0, and fe1.
+       
+  2. Split isp-top at 0x0a070000 into a standalone controller and irqchip
+     device, and model fe0, fe1, and the other sub-blocks as separate
+     platform devices.
+
+I prefer option 1. It matches the shared IRQ, clock, and reset boundaries
+and avoids a virtual irqchip just to demux one ISP interrupt, while keeping
+the binding modular across SoCs.
+
+What do you think?
+
+>
+> Regards,
+> Inochi
+>
+>> +  clocks:
+>> +    maxItems: 4
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: sys
+>> +      - const: raw
+>> +      - const: top
+>> +      - const: cfg
+>> +
+>> +  interrupts:
+>> +    maxItems: 1
+>> +
+>> +  resets:
+>> +    maxItems: 1
+>> +
+>> +  ports:
+>> +    $ref: /schemas/graph.yaml#/properties/ports
+>> +
+>> +    properties:
+>> +      port@0:
+>> +        $ref: /schemas/graph.yaml#/properties/port
+>> +        description: Video input from CSI-2 MAC 0.
+>> +
+>> +      port@1:
+>> +        $ref: /schemas/graph.yaml#/properties/port
+>> +        description: Video input from CSI-2 MAC 1.
+>> +
+>> +    required:
+>> +      - port@0
+>> +      - port@1
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - clocks
+>> +  - clock-names
+>> +  - interrupts
+>> +  - resets
+>> +  - ports
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    #include <dt-bindings/clock/sophgo,cv1800.h>
+>> +    #include <dt-bindings/interrupt-controller/irq.h>
+>> +
+>> +    isp@a000000 {
+>> +        compatible = "sophgo,sg2000-isp";
+>> +        reg = <0x0a000000 0x80000>;
+>> +        clocks = <&clk CLK_SRC_VIP_SYS_0>,
+>> +                 <&clk CLK_RAW_VIP>,
+>> +                 <&clk CLK_ISP_TOP_VIP>,
+>> +                 <&clk CLK_CFG_REG_VIP>;
+>> +        clock-names = "sys", "raw", "top", "cfg";
+>> +        interrupts = <24 IRQ_TYPE_LEVEL_HIGH>;
+>> +        resets = <&rst 6>;
+>> +
+>> +        ports {
+>> +            #address-cells = <1>;
+>> +            #size-cells = <0>;
+>> +
+>> +            port@0 {
+>> +                reg = <0>;
+>> +
+>> +                endpoint {
+>> +                    remote-endpoint = <&csi2_out0>;
+>> +                };
+>> +            };
+>> +
+>> +            port@1 {
+>> +                reg = <1>;
+>> +
+>> +                endpoint {
+>> +                    remote-endpoint = <&csi2_out1>;
+>> +                };
+>> +            };
+>> +        };
+>> +    };
+>> 
+>> -- 
+>> 2.55.0
+>> 
+
+-- 
+Best regards,
+Shuwei Wu
+
+_______________________________________________
+linux-riscv mailing list
+linux-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-riscv
