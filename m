@@ -2,79 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9BE606A684
-	for <linux-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 12:06:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD99606A31F
+	for <linux-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 12:23:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NJb2WYQZ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=oKthSXHV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dvIk6VcV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=cENE+WTN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Mime-Version:To:
-	From:Subject:Cc:Message-Id:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
+	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Is0D3nRvQpqBLsL4RbBZaiomMkLggjGuOeUc0a/NkyU=; b=NJb2WYQZZoIwqqZF2i+1j99V6m
-	SR6ZsR/Li9yGLMheFxN8+u1rmHK3U2uNjg2Qy1SHD2ysUEocrYRtlbdwgQ4g/a/CGcZ5qHLCt9Lt+
-	2Y234UVeLryyQ6sV1PQfNOFSQDCQQL4mHygLRKA9762xMr2dxb/HwLXgKVhjbKw01nMNqp8dtyTJX
-	3NoXsA22fWNhhgkI8aOjwf/NqsQ2Ne8NzNpd3Bx67Cvdg+975tOSYPZoGEnkGpVq1WlIDqO1A2VUx
-	OVAFh3qy3bvNDpw86ehgO61djuK/n1HDSJUERVsFgxRvdKeVFZFsZc8Ley619XU4nX35TbwcuZU4P
-	sCfTNoqw==;
+	bh=r6ul0Pe2uijOH0TF5lm1gFbXRWFw2AjmQn8xT1+Djuw=; b=dvIk6VcVguXyvpf19BghNYI57a
+	PAPf3JXQnEsTXs/GKAQJo1u2Xilz2YlZL0nzTvlAxpI0Qccc0SDsRCwsiE1Ytc0ppkkF5BFJgWf1C
+	M45ec5qmNCRQTShDhok1pKCQeMwvdkBWvhS9rwV0SsEhV8w+aHZd/Ek43HJe6Sop3+k4oxSGCEL+L
+	9gpT6qyzHIxCQjZ/dqDUzjLKKPf/K1lmWW5GwOeA8BwuNhROv93+QTxXhsRz4iq7Km8RrCbMXNl31
+	eECATjDX/+3MVrIyGP+JqPM4U+AH0WWrAlSfk+hGAY/hMLXNkQSKdYknwR4MjWTussuTMbBZAzOJ7
+	0nAxNnKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xisRx-00000005YjZ-3C7o;
-	Wed, 30 Dec 2026 12:06:37 +0000
-Received: from mout-p-102.mailbox.org ([80.241.56.152])
+	id 1xisiW-00000005bqL-0GNZ;
+	Wed, 30 Dec 2026 12:23:44 +0000
+Received: from mout-p-102.mailbox.org ([2001:67c:2050:0:465::102])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xisRv-00000005Yiz-02dD
+	id 1xisiS-00000005bpa-3Uau
 	for linux-riscv@lists.infradead.org;
-	Wed, 30 Dec 2026 12:06:36 +0000
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	Wed, 30 Dec 2026 12:23:42 +0000
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jzphR0PqJzKnDW;
-	Wed, 30 Dec 2026 13:06:31 +0100 (CET)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jzq475y0SzKqXm;
+	Wed, 30 Dec 2026 13:23:35 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798632391;
+	t=1798633416;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=izYoWdJwefE90PTtvekB0jvIFf24sP9VyHWBzjRnYRM=;
-	b=oKthSXHVgRH9gKFmFF3IGNGyTu3F8w747OxDNWnBi6039ISscR0ckIX3vnn0ELplR+fth5
-	kmSpUZnIZNC7kllmTziJlbfaUHAYrDxTJoNdjwQH00Y8J532+nnaVwWyLVo6f1snO/TBAH
-	Zf0fkQkpPdmu95fO30wTaY3PW091KP/UcwDqt5hwh3juwE5MESl0//4H+VHLBKW8CRSatn
-	GIQfWudRsSOpc8RHhO61mHwLSqZys4AxvsLbdHRlx8C4hMgkiCip8ztnwXOqOhrd8dycJT
-	6HfXkqAGb+KbHcKFXBtJXjoKLnZg2bUgx64tL/ZY6iGo8qSSVatKUT0zetRT6A==
-Date: Wed, 30 Dec 2026 20:06:08 +0800
-Message-Id: <DNY1YN8T1ORV.14JGZ0YO0PLN0@mailbox.org>
-Cc: <mfd@lists.linux.dev>, <devicetree@vger.kernel.org>,
- <sophgo@lists.linux.dev>, <linux-media@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>
-Subject: Re: [PATCH 3/7] dt-bindings: media: Add Sophgo SG2000 ISP
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: "Inochi Amaoto" <inochiama@gmail.com>, "Shuwei Wu"
- <shuwei.wu@mailbox.org>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Chen Wang" <chen.wang@linux.dev>, "Mauro
- Carvalho Chehab" <mchehab@kernel.org>, "Philipp Zabel"
- <p.zabel@pengutronix.de>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>
+	bh=BJ6dfFV2/CINjK/zNqMhV5c2xNMcJnOOqX2ORPpvUu4=;
+	b=cENE+WTNsKkiGoSkMLbAKbowo7o9a9geSc0tvqDkWLFA1GgSiv+Q/KrOwP4Vaw2mRiWn5C
+	WaNW3REglryyk2JY0aAckkF0vNfMQM0wIiaU+ayjfCmC/1WL+/6NTj1ive9Fxm2ksNreA/
+	SgIA7N7k/283reF1C+klGtPq8GRZQvaPJiivwPSsqXJR8xgC7V0iehNGBHXdc4KuISq9TE
+	LR5/sDpG6ilW22NxkSH4lvBs95mSVDrv8ztGe1QJcNSfKpCACUp3uMUKG6sNSYMbj/xrgU
+	yBJPE1cMpSgCWOkXgRA393+aNg/gEdnKOaeJwvp86BMjIQbrKZ7zMAihTdLRfg==
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
+Date: Wed, 30 Dec 2026 20:23:24 +0800
+Message-Id: <DNY2BV9CPCCT.24M64IRPUTCAP@mailbox.org>
+Cc: "Yixun Lan" <dlan@kernel.org>, "Viresh Kumar" <vireshk@kernel.org>,
+ "Nishanth Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Rafael J.
+ Wysocki" <rafael@kernel.org>, "Troy Mitchell"
+ <troy.mitchell@linux.spacemit.com>, "Aurelien Jarno"
+ <aurelien@aurel32.net>, <linux-pm@vger.kernel.org>,
+ <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>
+Subject: Re: [PATCH 2/3] cpufreq: dt: Support initial OPP synchronization
+From: "Shuwei Wu" <shuwei.wu@mailbox.org>
+To: "Viresh Kumar" <viresh.kumar@linaro.org>, "Shuwei Wu"
+ <shuwei.wu@mailbox.org>, "Natanael Copa" <ncopa@alpinelinux.org>
 X-Mailer: aerc 0.21.0
-References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
- <20261228-sg2000-camera-v1-3-f5e7c5b5377e@mailbox.org>
- <azG8XqWf0WR9D-B_@inochi.infowork>
-In-Reply-To: <azG8XqWf0WR9D-B_@inochi.infowork>
-X-MBO-RS-ID: a4af84a566c51b3a18d
-X-MBO-RS-META: h4dh5e4zz5fodsz67mwtn9sugrjzznw1
+References: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
+ <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
+ <20261215221310-GKD253862@kernel.org>
+ <DNLV12IRAWKF.37FCV2ALIY6K6@mailbox.org>
+ <ayOUO7Av8-yH8Iog@vireshk-B250M-D3H>
+In-Reply-To: <ayOUO7Av8-yH8Iog@vireshk-B250M-D3H>
+X-MBO-RS-ID: ba8f8274f507be7d276
+X-MBO-RS-META: dkp7ytdp7akgsqidkawge7ypqzq8ipes
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_040635_193789_694AEE23 
-X-CRM114-Status: GOOD (  16.94  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261230_042341_008079_84A90EC5 
+X-CRM114-Status: GOOD (  13.20  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,190 +86,47 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Inochi,
+Hi Viresh, Natanael,
 
-On Mon Dec 28, 2026 at 9:35 AM CST, Inochi Amaoto wrote:
-> On Mon, Dec 28, 2026 at 09:24:58AM +0800, Shuwei Wu wrote:
->> Add Devicetree binding for the Sophgo SG2000 ISP, which receives video
->> streams from the two CSI-2 MACs and writes RAW frames to memory.
->> 
->> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
->> ---
->>  .../bindings/media/sophgo,sg2000-isp.yaml          | 101 +++++++++++++++++++++
->>  1 file changed, 101 insertions(+)
->> 
->> diff --git a/Documentation/devicetree/bindings/media/sophgo,sg2000-isp.yaml b/Documentation/devicetree/bindings/media/sophgo,sg2000-isp.yaml
->> new file mode 100644
->> index 000000000000..bdafd7707c88
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/media/sophgo,sg2000-isp.yaml
->> @@ -0,0 +1,101 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/media/sophgo,sg2000-isp.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: Sophgo SG2000 Image Signal Processing Unit
->> +
->> +maintainers:
->> +  - Shuwei Wu <shuwei.wu@mailbox.org>
->> +
->> +description:
->> +  The Sophgo SG2000 ISP is a RAW image processing and capture unit.
->> +
->> +properties:
->> +  compatible:
->> +    const: sophgo,sg2000-isp
->> +
->> +  reg:
->> +    maxItems: 1
->> +
+On Thu Dec 17, 2026 at 3:50 PM CST, Viresh Kumar wrote:
+> +Natanael,
 >
-> NAK on this binding and patch 5 too, the same reason for the requirement
-> to split the device into small, maintainable device. Submitting vendor
-> design directly is not accepted as it can be maintained across different
-> sophgo IPs.
-
-Thanks for pointing this out.
-
-In the public TRM [1], the 512 KB range from 0x0a000000 to 0x0a07ffff is
-only listed as a single ISP block without an internal breakdown.
-From checking the vendor driver and register headers [2], the internal
-layout splits into these sub-blocks:
-
-  - PRE_RAW_FE0 at +0x0000 with CSIBDG0 and DMA
-  - PRE_RAW_FE1 at +0x8000 with CSIBDG1 and DMA
-  - PRE_RAW_FE2 at +0x10000 for the third VI / BT input
-  - PRE_RAW_BE at +0x18000, RAWTOP at +0x30000, RGBTOP at +0x50000,
-    and YUVTOP at +0x60000
-  - ISP_TOP at +0x70000
-
-[1] https://github.com/sophgo/sophgo-doc/releases/download/sg2000-trm-v1.02/sg2000_trm_en_v1.02.pdf
-[2] https://github.com/milkv-duo/duo-buildroot-sdk-v2/blob/main/osdrv/interdrv/include/chip/cv181x/uapi/linux/isp_reg.h
-
-In addition, the following hardware resources are shared by all of the
-above blocks:
-
-  - A single PLIC interrupt.
-  - ISP_TOP mode and routing registers:
-    SCENARIOS_CTRL and CTRL_MODE_SEL0.
-  - Clocks:
-    CLK_RAW_VIP, CLK_ISP_TOP_VIP, CLK_CFG_REG_VIP, and CLK_SRC_VIP_SYS_0.
-  - Resets.
-
-We can improve the binding and driver in two ways:
-
-  1. Keep one flat ISP DT node, as in qcom,glymur-camss.yaml and
-     amlogic,c3-isp.yaml. Replace the single 512 KB reg range with
-     per-block reg and reg-names entries such as top, fe0, and fe1.
-       
-  2. Split isp-top at 0x0a070000 into a standalone controller and irqchip
-     device, and model fe0, fe1, and the other sub-blocks as separate
-     platform devices.
-
-I prefer option 1. It matches the shared IRQ, clock, and reset boundaries
-and avoids a virtual irqchip just to demux one ISP interrupt, while keeping
-the binding modular across SoCs.
-
-What do you think?
-
->
-> Regards,
-> Inochi
->
->> +  clocks:
->> +    maxItems: 4
->> +
->> +  clock-names:
->> +    items:
->> +      - const: sys
->> +      - const: raw
->> +      - const: top
->> +      - const: cfg
->> +
->> +  interrupts:
->> +    maxItems: 1
->> +
->> +  resets:
->> +    maxItems: 1
->> +
->> +  ports:
->> +    $ref: /schemas/graph.yaml#/properties/ports
->> +
->> +    properties:
->> +      port@0:
->> +        $ref: /schemas/graph.yaml#/properties/port
->> +        description: Video input from CSI-2 MAC 0.
->> +
->> +      port@1:
->> +        $ref: /schemas/graph.yaml#/properties/port
->> +        description: Video input from CSI-2 MAC 1.
->> +
->> +    required:
->> +      - port@0
->> +      - port@1
->> +
->> +required:
->> +  - compatible
->> +  - reg
->> +  - clocks
->> +  - clock-names
->> +  - interrupts
->> +  - resets
->> +  - ports
->> +
->> +additionalProperties: false
->> +
->> +examples:
->> +  - |
->> +    #include <dt-bindings/clock/sophgo,cv1800.h>
->> +    #include <dt-bindings/interrupt-controller/irq.h>
->> +
->> +    isp@a000000 {
->> +        compatible = "sophgo,sg2000-isp";
->> +        reg = <0x0a000000 0x80000>;
->> +        clocks = <&clk CLK_SRC_VIP_SYS_0>,
->> +                 <&clk CLK_RAW_VIP>,
->> +                 <&clk CLK_ISP_TOP_VIP>,
->> +                 <&clk CLK_CFG_REG_VIP>;
->> +        clock-names = "sys", "raw", "top", "cfg";
->> +        interrupts = <24 IRQ_TYPE_LEVEL_HIGH>;
->> +        resets = <&rst 6>;
->> +
->> +        ports {
->> +            #address-cells = <1>;
->> +            #size-cells = <0>;
->> +
->> +            port@0 {
->> +                reg = <0>;
->> +
->> +                endpoint {
->> +                    remote-endpoint = <&csi2_out0>;
->> +                };
->> +            };
->> +
->> +            port@1 {
->> +                reg = <1>;
->> +
->> +                endpoint {
->> +                    remote-endpoint = <&csi2_out1>;
->> +                };
->> +            };
->> +        };
->> +    };
+> On 16-12-26, 12:08, Shuwei Wu wrote:
+>> Hi Yixun,
 >> 
->> -- 
->> 2.55.0
+>> Thanks for the feedback.
 >> 
+>> On Wed Dec 16, 2026 at 6:13 AM CST, Yixun Lan wrote:
+>> > Hi Shuwei,
+>> >
+>> > On 20:24 Tue 15 Dec     , Shuwei Wu wrote:
+>> >> Add a sync_initial_opp flag for platforms where multiple policies
+>> >
+>> > I'm just wondering if introducing the flag is really necessary?
+>> 
+>> As Viresh suggested earlier [1], I use the flag simply limited the
+>> change to K1, the only platform where multiple policies share
+>> a regulator.
+>> 
+>> [1] https://lore.kernel.org/spacemit/20261205195637.GA35858@air/T/#t
+>
+> I was expecting Natanael to come up with a solution this problem as a
+> V2 of his earlier patch. Do both of you work for the same organization
+> ? Natanael, are you also looking to send a proposal for this or want
+> Shuwei to go ahead instead ?
+
+No, we don't work for the same organization.
+
+Sorry, I didn't mean to step on your toes, Natanael.
+
+If you're planning to send a v2, I'm happy to wait and help test it on K1.
 
 -- 
 Best regards,
