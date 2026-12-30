@@ -2,90 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 161D3606A31F
-	for <linux-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 08:21:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9682A606A31F
+	for <linux-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 08:42:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AhVRQlN2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNpscbWu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JEbNlruF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=UDuz8mLC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dEWLLksoRcoqvU4aIESQHf4dlVXnfHBLgd8dyJWadeU=; b=AhVRQlN2oS3N/Assbdh/MNLW3o
-	KqlsRC47n63o3dEdDR+/bJVhOfs4aS2cdjckxm2a7CE+l4XSZFRDRcnNwfII5IuMaXVbpIv7sjDf3
-	TNa+E5KVVcxXSeTrJBI43QyklfRp39K5Tq8URdbXFl7Wi52yt/6SEZCz+7e5AI3eDVPNActeU/lsn
-	zDLA8JTUX9H/MYwOTN5p+N305+nfZeEmM/xo0smqGC2M3KsvQ3n/Ffoh6l5yuSwZqn1PpNEQVQQ+0
-	/oOlaAW37ZkO388AmEmie4fb5d+gyY+aOyufdLyn2ChajBZQsWAgH4KzVxeYZTE5lwCz1AZ/hjzkg
-	AHBua4qQ==;
+	bh=XqeSA2nzX2whutt7wBJR35Htf2B2c1V5XHNnmX7KMS4=; b=JEbNlruFZwXIuxddUHxBu52vf2
+	HadST/p25lovielQioYDpEQtTu/kPerbphwyW8E6uFHrySChvD300JHzNNyU1IsYj5OWphxqdepEF
+	Do5Lef49rfA/MVXak5H2y6RU88CHwYHBPadFwWaCLofIOgLhxT7LOQ5W8srO4sjgKNes1+2cVqo9L
+	G3aJX55BQ3M/mHA5KiJLHbpNwtfcAInNWRvupSqk1eFiHWD9/5lEkI31NAvPaUGFHIuf+tDQJl8gx
+	JSmUDTIbHD8c6zFLxe4yvB4KQKA/h6nK9l+9PAoSrb0/PbHZTmZgvUrvQY7ddphHoXmNBfbvFVFcC
+	m9KVqAuQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiovy-00000005Bte-2GXN;
-	Wed, 30 Dec 2026 08:21:22 +0000
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
+	id 1xipG6-00000005FEK-0oUP;
+	Wed, 30 Dec 2026 08:42:10 +0000
+Received: from mail-dl1-x122c.google.com ([2607:f8b0:4864:20::122c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiovw-00000005BtJ-1yhf
+	id 1xipG3-00000005FCl-2xbo
 	for linux-riscv@lists.infradead.org;
-	Wed, 30 Dec 2026 08:21:21 +0000
-Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f76bb5e893so59438405ad.2
-        for <linux-riscv@lists.infradead.org>; Wed, 30 Dec 2026 00:21:20 -0800 (PST)
+	Wed, 30 Dec 2026 08:42:09 +0000
+Received: by mail-dl1-x122c.google.com with SMTP id a92af1059eb24-1c00498b978so3973969c88.0
+        for <linux-riscv@lists.infradead.org>; Wed, 30 Dec 2026 00:42:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798618879; x=1799223679; darn=lists.infradead.org;
+        d=bytedance.com; s=google; t=1798620124; x=1799224924; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kg8opq5ZpT357imEkCLM+Sy0wOJlXeJ/FMqyqg2R8+E=;
-        b=dNpscbWuOo2mNcgizFmJxxL/FdzZP8eKPKzxoaTcIhrMjsr1f6yELlQjwDAyWZm0bA
-         cW7Xmc+JZobtIlOeIgdJpfkIy2WArTyMoGh6V506tK8a9oveXrpJAe62AvFLZXdsNuRr
-         E75v7QfEalXOtIczyHWt1FppjlbI0jUjsQxIZtB0TfAgrTCMjPJtZ/ZxgBqIrGD+3FZD
-         jCVi0yEgNRBPMG8mx6zTc3wHjgyB7Fv0oSDvYbPEuTkvnfVzkkOrAMkhLYpdZpqetpqZ
-         2M8qqo40nf7x/lldYNF9McS8T7P1ZRrTZBUnFp8k6qyb26Sn1Ym+vm5ZkkJ/E6QoiI0w
-         3guA==
+        bh=ZGpDSUsmYjVW9u6aurWdA8j1CYFr0cWJ92RCeNM8/lQ=;
+        b=UDuz8mLCqKJPxl52TJObcL6t4MxuxwCra9RiRiGhwLrNfOzgOaGXhANTycjPPvhhRz
+         bhmJV36y87jmGwjzChknBFh+DWrFyxGSZrXT8aDJmGykY7QCQ9mytd5Jkf1W3cvFeIn5
+         CFry9PAkkxeqozjFb3h7vMJHHcpLAbcpee8+1EhJNT6sltJrNmf06XX45y4iqwDDMkzx
+         /RtPLEfOuMoY4aIihXu2AbFUaXFLq/S2YdJXy+0nRb93npP4zqSo41vVjwMnhm//dbaa
+         89LavyCY2FqdH1CkvCYCjFgpXqYBEYCeFlEDECsr7XqGIm3NEO6xxQjwPqqu3gOE3XfM
+         VmqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798618879; x=1799223679;
+        d=1e100.net; s=20260707; t=1798620124; x=1799224924;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Kg8opq5ZpT357imEkCLM+Sy0wOJlXeJ/FMqyqg2R8+E=;
-        b=gLKvM3IKVryFCMeTDC0IdSMtwJXdsXQlt4Hlxkdvs1aIEliQc5+ggDdfn2bOygsO66
-         sLTFQ3padWnXB5MU8qKgm89gfzsCISSnSOX/y6pjFcZa+ADmp1eyYNJ9KsY8gxDSTYE3
-         VM7PuRgSGO7jNZeEr4HWKs1dsYLpcqgycLrQ81SaDmsbC64Z5x2pcPO+ZkM2qRvAkXuM
-         IpOnJ7Pyl4oPrNyYNPI6ezwdRX6NdZFhRKN0ohSjkb2gh/TkGzN4E6kdskS13uoDpen6
-         1HpHzrlGIec8gPg7GobyuLtAyrYoaUS/AJLlnsjKj4ELNqpf0+pShh2pleuxrFxgxueY
-         2/Og==
-X-Gm-Message-State: AB4q+uGT17xmNIEiL4yIX4t0xvgy5HDI01zEUT+/Mi2wt8uj7T9xxHhh
-	OKwNnvQsIsaoCyri7WWE8irDgQIf4Za0v0cxsgYEVVRvURhiyD3Wr3Kf
-X-Gm-Gg: AZFdTZehYKdG6eZQk22yJgcycfgbBADjk1sLAdcsEqkoBAkghp9ixxA1EI7fMiaEv1r
-	txGWpmPdWvmncCekHCstIqG6WYXHrXAs9XyxVpOF/PipB5UYGei2/IfxklNPNRoBD+JTV+oVx/9
-	ENskmwdVvn4WhS76ff25PudN19lMBvvemTSJavfInQrCv81VCeGEGOBoJbVM9ERCkm6jUNTsmwl
-	/pgCwmNNNCZ8Oo8gqtzDxVl8SLHs8wuOZ8/Qmdtmo805dzlhGnWSmnAHFPzDzHIwdV+WkA7irid
-	gckdJ8UqUzayHe/KDEEgAis0wfxNQHErVLbvLtKb7aSqA+L5YzJkCGH1OHw/SlF4qLN1S7uCo0n
-	sKdak524WjjOHJ9QRCLtFDaP5+uvtQ6XX/rbPvbJ89fSCpfXZstY+uC2oYlR8kwQ0cNXO69Gdsr
-	BZsVcD4Zq9lkW6K+PklGE1go2nEo7d3HfMJQOt+ep5+KasOeyCnMD6D8onz5rsbIXHg2kPiw9V/
-	JN4+lqSdo7LR1632kdaCN+20nU85MZMSIWtWDVf1CsT3rmCSFDOZS1Bd6Di1xBGsDTr6jknUqMb
-	JMEQ7DggvbgWssekO+yZeKoDY9c005UEE/9C1dihqsjYMsuapy9Ojbs=
-X-Received: by 2002:a17:903:46c8:b0:2f5:3f6f:128 with SMTP id d9443c01a7336-2f7722fcdcfmr179581455ad.13.1798618878657;
-        Wed, 30 Dec 2026 00:21:18 -0800 (PST)
-Received: from cqian-s3.. ([175.159.214.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f840ffc8aasm41352695ad.58.2026.12.30.00.21.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:21:18 -0800 (PST)
-From: Ginger Li <ginger.jzllee@gmail.com>
-To: Paul Walmsley <pjw@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>
-Cc: linux-riscv@lists.infradead.org,
-	dmaengine@vger.kernel.org
-Subject: [PATCH] dmaengine: sf-pdma: Fix terminating a transfer while it completes
-Date: Wed, 30 Dec 2026 16:21:14 +0800
-Message-Id: <20261230082114.554267-1-ginger.jzllee@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        bh=ZGpDSUsmYjVW9u6aurWdA8j1CYFr0cWJ92RCeNM8/lQ=;
+        b=ptO/dpaT09fmFQrTIgJQHxJusKv+LqUl4OTsNj9eAJdXiEo3yhsaokPrVP1ERCO5AF
+         PbzyAFwqGCfd4Lx1MUte8PAtsHaGP3KBpWjQZCWY+kHA6PbIVE2RNHuvxlYz5R8Tn+PU
+         scp1J/ZSkXiNEoqHACnr//hbQE9zzld64vqMDrX0WuIpi2mwSf+ssn1Oxdn3aqPtoQNS
+         qaKQMqieybnoznoZGn8vr4ySmHGBhU9Ld+d4V0vHgJJ/E35RHcRSRdGO2of/LzGDKiss
+         TEhQECRxFvF1ev6fd9oNARhL3Sd8ymFxTaesI06QCbAj1uN19QgjvFRrQ9vGlQq9OlcN
+         DayA==
+X-Forwarded-Encrypted: i=1; AL+hErHvqlTHWIyGKM7YaNkx7isBZVz5znjcwaPM+07k94Zes8JEDRJbmQpLmwr7HVgRlbdjVapDUsvIIlcF6A==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHpfP+eKdwCcYEoDnRkZCnbry4d4flH5TpAXxES6lu5Xw0Fc62i
+	GIxLu9Xe3M5aKWMkM0k62iHd5bTlj8eXI2CW0XBZMW45ZYf2pXbIU2kLCppmyvrBz/E=
+X-Gm-Gg: AZFdTZfffs86qjxvJz80KOpKVLIoK048NvzXRbmRlitsKV2YctUh5yvv0sgs+o2YMRY
+	VShtQpPsAHytEzc+b0/EagAKqk8krrWuBxpMzPdEWwd3GgvUgHUNFaiutCZrZ6EZWy9XG4GhTKk
+	OM24JiXLUtgOHfvF2rVzmTUOmpNYz0j3QQuhde+/nAICGglhQLJdILKbYjxSdQtR2U5yxOMsAgu
+	OyUl6QKmRrTiNdHxveNnbazANuCeaGhKmGxOjBpWTKcGWpEOhB2F+cJv+KEsvajV6DHnolhDuzt
+	atpcF1r1/tawSqKMAknUh44qAoeowC482Pw3VOqeR4A2Et0plPQhBD3vyiWQDAeY4mN8YIkSWJY
+	hROUciEuBs32SYKN3OfqXeyoELwBg9kFGUlnZDBi7SRYAt2HcuicFGW5ScS1YDr/BBVUQhjuJny
+	G8rg8BmhGlAHzwBXftXS4OMOXBR471jIgyenrf7T+Z9+29ot0jfpUwiT9+xWPVa2+5XuRX8/taz
+	JijTtIxZ1cAfdfHgJ11ntEEEqjyqic+IgRVdUqpWMqnJqJjTXoClAfeBN0SDl0U5Spt+yuNzevv
+	296d2LR3QS5YI/ZXjd4dfMoXCkaHv6q2JsgbGx7g4a+UqI5nvROtbgaXl6KPjwnyjct64bmSSCW
+	77/kiX0a596swgKZF89+aaMVIkHX7
+X-Received: by 2002:a05:701a:cb8b:20b0:190:716:4822 with SMTP id a92af1059eb24-1c9ba53f205mr27315188c88.8.1798620124188;
+        Wed, 30 Dec 2026 00:42:04 -0800 (PST)
+Received: from FJ7FR2JRQ3.bytedance.net ([186.240.245.239])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm97647824c88.1.2026.12.30.00.41.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 00:42:03 -0800 (PST)
+From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+To: Atish Patra <atish.patra@linux.dev>,
+	Anup Patel <anup@brainfault.org>
+Cc: cuiyunhui@bytedance.com,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-riscv@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/6] drivers/perf: riscv: Fix PMU counter restarts after overflow and CPU PM
+Date: Wed, 30 Dec 2026 16:41:54 +0800
+Message-ID: <20261230084153.81032-8-zhangzhanpeng.jasper@bytedance.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_002120_538730_7C314EDD 
-X-CRM114-Status: UNSURE (   8.74  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261230_004207_750972_7AD5AACB 
+X-CRM114-Status: GOOD (  11.82  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -99,71 +106,82 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sf_pdma_terminate_all() frees chan->desc and clears it under
-vchan.lock, yet sf_pdma_errbh_tasklet() reads the field without
-holding the vchan.lock. This can lead to potential UAF issues.
+This series fixes how the RISC-V PMU driver decides which counters
+to restart after an overflow or a CPU PM transition.
 
-  CPU0						CPU1
-  sf_pdma_errbh_tasklet()   sf_pdma_terminate_all()
-  desc = chan->desc
-								spin_lock(&chan->vchan.lock);
-								kfree(chan->desc)
-								chan->desc = NULL
-								spin_unlock(&chan->vchan.lock);
-  spin_lock(&chan->lock);
-  use desc->async_tx
-  	-> use after free
-  spin_unlock(&chan->lock);
+  - A counter can remain allocated while stopped. This happens
+    when perf throttles an event.
+  - An SBI START request can fail. The event must then remain
+    marked as stopped.
+  - An overflow callback can change which counters are running.
+    perf can throttle a whole group, and KVM can restart a counter.
+  - CPU PM should restart only the events it stopped on entry.
 
-Check chan->desc under the vchan->lock in sf_pdma_errbh_tasklet, and
-copy the callback before the lock gets dropped.
+Routine perf stat and perf record runs can easily miss these
+combinations. We ran into them while working on RISC-V PMU overflow
+delivery through Supervisor Software Events (SSE). They also affect
+ordinary IRQ delivery.
 
-Found by an experimental static analyzer for concurrency bugs. The patch
-is manually written, with partial textual assistance from Claude. The
-bug was examined through source-code inspection.
+This series applies on top of Atish Patra's v2 counter delegation
+fixes [1] on riscv/for-next at 5789f030ad97. Patches 3 and 6 build
+on the changes to overflow handling and CPU PM in that series.
 
-Fixes: 6973886ad58e ("dmaengine: sf-pdma: add platform DMA support for HiFive Unleashed A00")
-Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
----
-diff --git a/drivers/dma/sf-pdma/sf-pdma.c b/drivers/dma/sf-pdma/sf-pdma.c
-index f8ab79923e44..7eeacee06a4e 100644
---- a/drivers/dma/sf-pdma/sf-pdma.c
-+++ b/drivers/dma/sf-pdma/sf-pdma.c
-@@ -321,14 +321,22 @@ static void sf_pdma_donebh_tasklet(struct tasklet_struct *t)
- static void sf_pdma_errbh_tasklet(struct tasklet_struct *t)
- {
-        struct sf_pdma_chan *chan = from_tasklet(chan, t, err_tasklet);
--       struct sf_pdma_desc *desc = chan->desc;
-+       struct dmaengine_desc_callback cb;
-        unsigned long flags;
+Patch 1 is liutong's fix for the counter base passed to SBI when
+restoring a snapshot [2]. Patch 2 restores the stopped state if an
+individual SBI START fails, so later reads use the saved count.
 
-+       spin_lock_irqsave(&chan->vchan.lock, flags);
-+       if (!chan->desc) {
-+               spin_unlock_irqrestore(&chan->vchan.lock, flags);
-+               return;
-+       }
-+       dmaengine_desc_get_callback(chan->desc->async_tx, &cb);
-+       spin_unlock_irqrestore(&chan->vchan.lock, flags);
-+
-        spin_lock_irqsave(&chan->lock, flags);
-        if (chan->retries <= 0) {
-                /* fail to recover */
-                spin_unlock_irqrestore(&chan->lock, flags);
--               dmaengine_desc_get_callback_invoke(desc->async_tx, NULL);
-+               dmaengine_desc_callback_invoke(&cb, NULL);
-        } else {
-                /* retry */
-                chan->retries--;
---
-2.46.0
+Suppose two events in the same group, A and B, overflow together.
+When the handler finishes processing A, A is due for a reload.
+Processing B can then throttle the whole group, including A.
+Patch 3 extends my earlier throttling fix [3] to check event state
+after all callbacks have run. Patch 4 skips counters that KVM has
+already restarted.
+
+An event can be scheduled out while its overflow IRQ is pending.
+By the time the handler finds the overflow mask empty, it has
+already paused the other counters. Patch 5 resumes them from their
+current values. This preserves the counts even if KVM stopped the
+counters but failed to write the snapshot to guest memory.
+
+Atish's series restores the configuration of all delegated events
+on resume. Patch 6 limits the restart to events that CPU PM stopped
+on entry. Throttled events retain their configuration for perf to
+restart them later.
+
+[1] https://lore.kernel.org/r/20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com
+[2] https://lore.kernel.org/r/20260823044337.517125-1-liutong@iscas.ac.cn
+[3] https://lore.kernel.org/r/20260415032017.10712-1-zhangzhanpeng.jasper@bytedance.com
+
+Zhanpeng Zhang (5):
+  drivers/perf: riscv: Restore event state on SBI START failure
+  drivers/perf: riscv: Keep throttled events stopped after overflow
+  drivers/perf: riscv: Track counters rearmed by overflow callbacks
+  drivers/perf: riscv: Resume counters on an empty overflow interrupt
+  drivers/perf: riscv: Restart only counters stopped for CPU PM
+
+liutong (1):
+  perf: riscv: Fix counter_idx_base in PMU snapshot restart
+
+ drivers/perf/riscv_pmu_sbi.c | 156 ++++++++++++++++++++++-------------
+ 1 file changed, 100 insertions(+), 56 deletions(-)
+
+
+base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
+prerequisite-patch-id: 204b27315907f20b7380e5114406663192939df0
+prerequisite-patch-id: 137c0d6208e22ce0edb7d613e99ab54b5c54a14c
+prerequisite-patch-id: 27bdac83efaabbee0fc856ad6cc1457acd5ab903
+prerequisite-patch-id: a2b4c648d13ec9ff8208ec0abb66286456e91852
+prerequisite-patch-id: 002ee57a7f276b240d7f00f2ccd86365e10a4eec
+prerequisite-patch-id: 7c863ef7eb6a5f453a978b8eb72bccfbb0004ee7
+prerequisite-patch-id: e65c1846e277f31ac06ea99917b0f028c85d6807
+prerequisite-patch-id: 450c9714708f8e12bcff85f12f501f3d9b259f15
 
 _______________________________________________
 linux-riscv mailing list
