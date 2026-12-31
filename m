@@ -2,81 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79CD3606A69A
-	for <linux-riscv@archiver.kernel.org>; Thu, 31 Dec 2026 08:10:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95EC606A684
+	for <linux-riscv@archiver.kernel.org>; Thu, 31 Dec 2026 08:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iuR3L1Q0;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=VtUknQ1k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p3+zUZ4q;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMym4Ipu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4syXvv+FzMhihMIAkX3zcRbPgXeG7kUES1o++l8WmIk=; b=iuR3L1Q0KNXQ1NZP8NCwIPW4cm
-	wroV5+WWu2ZkPz5701aYRuqW4/UhbxnN3WVTkBsiaPIJOmth4zPekWMUji6lwKs/EmZlbobo5p6P5
-	WIavJJBATbN1wG9NXhLgWXk1GnxScuDItQgICNyU3Cwhl3K9nWcsjoJFAzo383xgZprtN5gjwUzSB
-	5lsQEi/pI656ATZ2r4otjfgZJnEnKeYNe0bOKGagnDfhqcQTx52qwBqW9C/7JnFb9vlO6FbyMM1x8
-	1ZR84rWed6g7R7si6RiRTBnqZc31nog0Gn5rRdrErhwv//JgBcUoIKB0wl4KJxCebnYNF1+Z+ENQx
-	WG9Lvvuw==;
+	bh=+OC4pClfyKLPkPSaQMOAFKfGv3TvaxiZiqfyfBrzXJ4=; b=p3+zUZ4qUKgzXg+QsH3dmFWqC2
+	bn9JdJp5eCWpsFJKTILDjX2V343TGnK8D6aVhCXKVd/Ep33kApQEL7TG5tUw7KAMHQT2EKbc0nWo2
+	P+DIGMIzEljRioeQ4xhKDVY5MqwL52R1FElLd7Xrcijq3wFp5HawzUj7Yjs9vGGzTn6TgRJ+xHiXg
+	8Rae+IjYX5g7qiuQ5+I7kTwD5k13y0octIdMPQyVce/VYgHyUdg9qT0Y7JynEcOc5/ESZAt75UzDM
+	gPWW8DPkXCVNbxllAplaUURilRtLJS9bSWyqn8XlajL3EmeKhOnDKHXrxzSnPpnVgZbh307N9saz3
+	yHyXHbaw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjBEl-000000072J8-44h9;
-	Thu, 31 Dec 2026 08:10:15 +0000
-Received: from mout-p-103.mailbox.org ([2001:67c:2050:0:465::103])
+	id 1xjBT8-000000073Cw-2oJv;
+	Thu, 31 Dec 2026 08:25:06 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjBEj-000000072Hi-28vG
+	id 1xjBT6-000000073CX-2g0s
 	for linux-riscv@lists.infradead.org;
-	Thu, 31 Dec 2026 08:10:15 +0000
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	Thu, 31 Dec 2026 08:25:04 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 248A443E45;
+	Thu, 31 Dec 2026 08:25:04 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798705504;
+	b=LEqc20pyQyFUCPR9sZYMKGEbSyySUNdhOtABgM08Z1X7WXR0t/nFBUTbSWLO4KPUEPfv
+	 rWWviZJajn9KjCDY8HfTjL1ImMES9nwFuzlWDNbF6hgTCg5WMqDHykPfWBf1vItjsUIpR
+	 PqmPTDDGfcmtlCDEWwMAG+MKmd542BO1fL65i7ZyyogPa5s7SJjJsk9K8lMgVxoHZyHkJ
+	 Up3dQxYykreceXuDJrGLrFOEedW0LBUJtYT575NiPt0GkicF6ueLo6gCWAUaG1pDy28xO
+	 zm8DaASMKt63psJukfFzSqdzNP/rwFZdtv3EMptrYYAtQ3XunD//U8YI0+lsNwqy1rw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798705504;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OjtcVxxKZzJtOjykRve77dasl4FAu28vGf4I4Jbx2VI=;
+	b=tL440WkU+BM7beHCtBIJCbWfwvnK39rD4ms+g4RgwQcfW4KXPgcn6T78/z5JnkaEDiY+
+	 E+AGp8Tq72mC5W0XbCZUdX0RyrSwqS89ytyRWS/mRTuMS7bD0V0odSC1CXOCofTN/T/Np
+	 opScZi+39McdXwYvQ7PGs9OT6Nx9I+FfbHQC6LsW/ps3qK280WeZYz9yKwGUsEQyXyl7P
+	 4uFc9/SEnBiZHdwj/t0q3LZztjGvAgFNgnXe87gKWwtLxTIzqs03YUOJllAxuzo5agpw2
+	 n5N8BhfVCEJ0lSdi58L9Hq6+zK3jllzDguYLjxjsiXm+FGtB1B/VIKlJr4C3tVvaFZg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4k0KPF2BlBzKn3q;
-	Thu, 31 Dec 2026 09:10:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798704609;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RxpDRkDymeoVA3/ErkOBMA6AuEY8yah5UG1wSNjf+eE=;
-	b=VtUknQ1k+DSbykkcLgGtkLmG6IZpev0TXIGFKvQHht5TH41ixjTsY12Xl6vAsEdB8lIR8g
-	CacBEKmlKAD9N5IqGKZkiTPu63Zyj3cnsKbICwExyHuTcKhPyE2625dYyuII7bS+mXz6sP
-	NOdWQxWH3lnVa/ZwLzkk4iDyzZZkXeJxkrfKX1CUyZsvwQNVPsPAJJXxbKSUcintIu7ic6
-	uzr+tvJ7GCXZI47A+79/cu6bl0PjHsur521QlvtJJ84eCiN4ZXcV0rH1RLZr7tRG9Wxl9L
-	ydlzUd2VBneGC6Ra/nw7S0HlEDSvp+gKpVjwYz5Nq/3WSvxw2B3y03WNynw4aA==
+	by smtp.kernel.org (Postfix) with ESMTPS id 459611F000DA;
+	Thu, 31 Dec 2026 08:25:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798705504;
+	bh=OjtcVxxKZzJtOjykRve77dasl4FAu28vGf4I4Jbx2VI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=FMym4IpuBSSgcC50+p2IXSzRllih6W1Vw9n1M/qZ3i5uqYByBxUbbtkemeaySriBv
+	 5gSSJH0TF9+puJLSUoJ7uVu5mYE9gi1Itm3l/eX5mUJDLS+OTOuXlw35imcsC22JrU
+	 bJxn2r9gj/obKQNfPLUP76xA+D88OEnQln2xw6QxG8Navh0xoC7CsY3NRnx3KHrfs7
+	 QaUmo8Ehzd+jn7hK327P6rUsMx7xyb2/UmKwVApKj/KoQxkzl/MGFlm3H9nWQyR8Ek
+	 4+/X5vbQcaugJIE9teoCHUgm2B8pn/3/rtm9+n5ENStzrXy2yv2/t5SOSSW3Q/3fF+
+	 8o3kTm9w4chfg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9564558DDD;
+	Thu, 31 Dec 2026 08:25:02 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Date: Thu, 31 Dec 2026 16:24:54 +0800
+Subject: [PATCH] riscv: errata: spacemit: Use WRS.STO instead of WRS.NTO on
+ K3
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Thu, 31 Dec 2026 16:09:55 +0800
-Message-Id: <DNYRKBM9CSE1.1ZNQ6AUM2MFF4@mailbox.org>
-Cc: <mfd@lists.linux.dev>, <devicetree@vger.kernel.org>,
- <sophgo@lists.linux.dev>, <linux-media@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>
-Subject: Re: [PATCH 2/7] dt-bindings: media: Add Sophgo SG2000 MIPI CSI-2
- receiver
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: "Inochi Amaoto" <inochiama@gmail.com>, "Shuwei Wu"
- <shuwei.wu@mailbox.org>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Chen Wang" <chen.wang@linux.dev>, "Mauro
- Carvalho Chehab" <mchehab@kernel.org>, "Philipp Zabel"
- <p.zabel@pengutronix.de>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>
-X-Mailer: aerc 0.21.0
-References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
- <20261228-sg2000-camera-v1-2-f5e7c5b5377e@mailbox.org>
- <azG7gB-h3DXsCGtY@inochi.infowork> <DNY1KJN3AJ3Q.BZDSK6204H@mailbox.org>
- <azTwk1M-XmHQinjb@inochi.infowork>
-In-Reply-To: <azTwk1M-XmHQinjb@inochi.infowork>
-X-MBO-RS-ID: 4691026b548ee0e7eed
-X-MBO-RS-META: hc6ij53cbb3nzuj4gdcyygj4d1jsyoqc
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_001013_715762_18E9B68A 
-X-CRM114-Status: GOOD (  26.48  )
-X-Spam-Score: -2.8 (--)
+MIME-Version: 1.0
+Message-Id: <20261231-spacemit-k3-wrs-sto-v1-1-941d69aad992@iscas.ac.cn>
+X-B4-Tracking: v=1; b=H4sIAFURNmsC/x3MQQqAIBBA0avErBtIJaOuEi2kphoiCycqEO+et
+ HyL/yMIBSaBrogQ6Gbhw2eosoBxdX4h5CkbdKWt0kahnG6knS/cDD5BUK4DrXFWzXVDU+sgl2e
+ gmd//2g8pfUKDkE5lAAAA
+X-Change-ID: 20261231-spacemit-k3-wrs-sto-63a61f57ed9a
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: Han Gao <rabenda.cn@gmail.com>, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Han Gao <gaohan@iscas.ac.cn>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705501; l=11320;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=FfbAPhVW6pN0Tg0iexYq72O+2iHZN3Dwb7qg2NWUnfk=;
+ b=RaHOYP7caaxaX2Anx7lELOugldB5xFs0q/x41sXK4nAM3TAoSg32bPcHyTVuFdgK2VFuzGTlc
+ 0G3MqS3x9+/Bo20BIQTOBU0nG0qNGQ8zug7bHFeSDUM0jJiJHiSMN8b
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,323 +111,321 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Reply-To: gaohan@iscas.ac.cn
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Inochi,
+From: Han Gao <gaohan@iscas.ac.cn>
 
-On Wed Dec 30, 2026 at 7:57 PM CST, Inochi Amaoto wrote:
-> On Wed, Dec 30, 2026 at 07:47:43PM +0800, Shuwei Wu wrote:
->> Hi Inochi,
->> 
->> On Mon Dec 28, 2026 at 9:32 AM CST, Inochi Amaoto wrote:
->> > On Mon, Dec 28, 2026 at 09:24:57AM +0800, Shuwei Wu wrote:
->> >> Add Devicetree binding for the Sophgo SG2000 dual-MAC MIPI CSI-2
->> >> receiver sharing a six-lane D-PHY.
->> >> 
->> >> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
->> >> ---
->> >>  .../bindings/media/sophgo,sg2000-csi2.yaml         | 220 +++++++++++++++++++++
->> >>  1 file changed, 220 insertions(+)
->> >> 
->> >> diff --git a/Documentation/devicetree/bindings/media/sophgo,sg2000-csi2.yaml b/Documentation/devicetree/bindings/media/sophgo,sg2000-csi2.yaml
->> >> new file mode 100644
->> >> index 000000000000..ad99a71934d1
->> >> --- /dev/null
->> >> +++ b/Documentation/devicetree/bindings/media/sophgo,sg2000-csi2.yaml
->> >> @@ -0,0 +1,220 @@
->> >> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> >> +%YAML 1.2
->> >> +---
->> >> +$id: http://devicetree.org/schemas/media/sophgo,sg2000-csi2.yaml#
->> >> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> >> +
->> >> +title: Sophgo SG2000 MIPI CSI-2 receiver
->> >> +
->> >> +maintainers:
->> >> +  - Shuwei Wu <shuwei.wu@mailbox.org>
->> >> +
->> >> +description:
->> >> +  MIPI CSI-2 receiver for Sophgo SG2000 SoCs with two MACs sharing a
->> >> +  six-lane D-PHY. It operates either in unified 1C4D mode on MAC 0 or
->> >> +  in split 1C2D+1C2D mode across MAC 0 and MAC 1.
->> >> +
->> >> +properties:
->> >> +  compatible:
->> >> +    const: sophgo,sg2000-csi2
->> >> +
->> >> +  reg:
->> >> +    maxItems: 3
->> >> +
->> >> +  reg-names:
->> >> +    items:
->> >> +      - const: mac0
->> >> +      - const: mac1
->> >> +      - const: dphy
->> >
->> >
->> > NAK on this design.
->> >
->> > The mac and the the phy must be spilt into separated devices.
->> >
->> > IIRC the mac can be also seperated. Using the same device abstraction
->> > of the vendor code is discouraged. This will make the binding and
->> > the driver unmaintainable for newer devices.
->> 
->> Thanks for pointing this out.
->> 
->> I will seperate them in the next version.
->> 
->
-> Before you do something further, I want to ensure whether you understand
-> the vendor codew fully? or just rewrite them with LLM? 
->
-> Even for me, I  can hardly understand the vendor code because of limited
-> documents. If you just do the rewrite with LLM without any document.
-> Please stop doing this and try to submit the thing you can ensure. 
->
-> My LLM scan told me that there are multiple behavior can not be ensured,
-> especially in the CSI device. So I am very curious about how do you
-> write this driver.
+The A100 cores of the SpacemiT K3 SoC sometimes fail to wake up from
+WRS.NTO in __cmpwait(). Use WRS.STO, which has a timeout, instead.
 
-I did use LLM to help read the vendor SDK and draft code, and I
-understand your concern.
+K3 can boot on either X100 or A100 cores and all of them share the kernel
+text, so match both.
 
-I did not try to port the full vendor CIF and VI stack. The series only
-covers linear MIPI CSI-2 RAW capture and leaves out SubLVDS, HiSPi,
-parallel BT interfaces, HDR, and the ISP pipeline.
+Link: https://github.com/spacemit-com/linux-6.18/commit/9ecd8c29b445b4c1883722551380ea5093562f96
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+---
+The in-tree k3.dtsi does not describe the A100 cores yet, but Linux can
+already run on them when it is passed a device tree that does:
 
-For the CSI-2 and D-PHY driver, I checked the vendor code against
-chapter 19 of the SG2000 TRM v1.02 [1] and tested the undocumented parts
-on a Milk-V Duo S with an OV5647, such as the D-PHY HS settle timing.
-Since I only have this single 2-lane sensor on hand, I could not verify
-other modes like 4-lane or dual-camera on hardware.
+- A100 only: OpenSBI is given one X100 and eight A100 cores. It keeps the
+  X100 core for itself and passes the eight A100 cores to Linux. This is
+  useful for testing very long vectors.
+- X100 and A100: Linux runs on all eight X100 and eight A100 cores, with V
+  removed from the ISA extensions in the device tree.
+---
+ arch/riscv/Kconfig.errata                    | 20 ++++++++
+ arch/riscv/Kconfig.socs                      |  1 +
+ arch/riscv/errata/Makefile                   |  1 +
+ arch/riscv/errata/spacemit/Makefile          |  5 ++
+ arch/riscv/errata/spacemit/errata.c          | 76 ++++++++++++++++++++++++++++
+ arch/riscv/include/asm/alternative.h         |  3 ++
+ arch/riscv/include/asm/cmpxchg.h             |  8 +--
+ arch/riscv/include/asm/errata_list.h         |  5 ++
+ arch/riscv/include/asm/errata_list_vendors.h |  5 ++
+ arch/riscv/include/asm/vendorid_list.h       |  1 +
+ arch/riscv/kernel/alternative.c              |  5 ++
+ 11 files changed, 126 insertions(+), 4 deletions(-)
 
-I will hold off on v2 for now. Any guidance on how best to move forward
-would be much appreciated.
+diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
+index 4f77b3c6d7fd9d7e8f0923e54104a44caf4c50a7..769c01036fcba5bd4de1a75b3b3dbc5a3245ee7b 100644
+--- a/arch/riscv/Kconfig.errata
++++ b/arch/riscv/Kconfig.errata
+@@ -121,6 +121,26 @@ config ERRATA_SIFIVE_MAL_9092
+ 
+ 	  If you don't know what to do here, say "Y".
+ 
++config ERRATA_SPACEMIT
++	bool "SpacemiT errata"
++	depends on 64BIT
++	help
++	  All SpacemiT errata Kconfig depend on this Kconfig. Disabling
++	  this Kconfig will disable all SpacemiT errata. Please say "Y"
++	  here if your platform uses SpacemiT CPU cores.
++
++	  Otherwise, please say "N" here to avoid unnecessary overhead.
++
++config ERRATA_SPACEMIT_WRS_NTO
++	bool "Use WRS.STO instead of WRS.NTO on SpacemiT K3"
++	depends on ERRATA_SPACEMIT && RISCV_ISA_ZAWRS
++	default y
++	help
++	  The A100 cores of the SpacemiT K3 SoC sometimes fail to wake up
++	  from WRS.NTO. Use WRS.STO on all K3 cores instead.
++
++	  If you don't know what to do here, say "Y".
++
+ config ERRATA_THEAD
+ 	bool "T-HEAD errata"
+ 	help
+diff --git a/arch/riscv/Kconfig.socs b/arch/riscv/Kconfig.socs
+index 574949453e97477d9fa1bb95e512bbc98d7c6f3d..86e11899ee429bfc4b541f7fe1afc9878a1dea46 100644
+--- a/arch/riscv/Kconfig.socs
++++ b/arch/riscv/Kconfig.socs
+@@ -56,6 +56,7 @@ config ARCH_SOPHGO
+ 
+ config ARCH_SPACEMIT
+ 	bool "SpacemiT SoCs"
++	select ERRATA_SPACEMIT if 64BIT
+ 	select PINCTRL
+ 	help
+ 	  This enables support for SpacemiT SoC platform hardware.
+diff --git a/arch/riscv/errata/Makefile b/arch/riscv/errata/Makefile
+index 02a7a3335b1d557933e04cd6d0cf7bf4260b8c40..05cce0e4eaabc104293fa3fe7339394b8c954d2e 100644
+--- a/arch/riscv/errata/Makefile
++++ b/arch/riscv/errata/Makefile
+@@ -15,4 +15,5 @@ endif
+ obj-$(CONFIG_ERRATA_ANDES) += andes/
+ obj-$(CONFIG_ERRATA_MIPS) += mips/
+ obj-$(CONFIG_ERRATA_SIFIVE) += sifive/
++obj-$(CONFIG_ERRATA_SPACEMIT) += spacemit/
+ obj-$(CONFIG_ERRATA_THEAD) += thead/
+diff --git a/arch/riscv/errata/spacemit/Makefile b/arch/riscv/errata/spacemit/Makefile
+new file mode 100644
+index 0000000000000000000000000000000000000000..6278c389b801ee6e54e808c80e6e236c026329c7
+--- /dev/null
++++ b/arch/riscv/errata/spacemit/Makefile
+@@ -0,0 +1,5 @@
++ifdef CONFIG_RISCV_ALTERNATIVE_EARLY
++CFLAGS_errata.o := -mcmodel=medany
++endif
++
++obj-y += errata.o
+diff --git a/arch/riscv/errata/spacemit/errata.c b/arch/riscv/errata/spacemit/errata.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..9aa9d3759b9c88ca00f5c28a875bb3bc32a85f23
+--- /dev/null
++++ b/arch/riscv/errata/spacemit/errata.c
+@@ -0,0 +1,76 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Errata workarounds for SpacemiT CPU cores
++ *
++ * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
++ */
++
++#include <linux/bug.h>
++#include <linux/cache.h>
++#include <linux/cleanup.h>
++#include <linux/kernel.h>
++#include <linux/memory.h>
++#include <linux/mutex.h>
++#include <asm/alternative.h>
++#include <asm/errata_list.h>
++#include <asm/text-patching.h>
++#include <asm/vendor_extensions.h>
++#include <asm/vendorid_list.h>
++
++#define SPACEMIT_K3_A100_ARCHID	0x8000000041000002UL
++#define SPACEMIT_K3_A100_IMPID	0x10000000d5686200UL
++#define SPACEMIT_K3_X100_ARCHID	0x8000000058000002UL
++#define SPACEMIT_K3_X100_IMPID	0x33d8a600UL
++
++static u32 spacemit_errata __ro_after_init;
++
++static bool spacemit_errata_probe_wrs_nto(unsigned long archid, unsigned long impid)
++{
++	if (!IS_ENABLED(CONFIG_ERRATA_SPACEMIT_WRS_NTO))
++		return false;
++
++	/* Only A100 is affected, but K3 may boot on X100 and shares the text. */
++	return (archid == SPACEMIT_K3_A100_ARCHID && impid == SPACEMIT_K3_A100_IMPID) ||
++	       (archid == SPACEMIT_K3_X100_ARCHID && impid == SPACEMIT_K3_X100_IMPID);
++}
++
++static u32 spacemit_errata_probe(unsigned long archid, unsigned long impid)
++{
++	u32 cpu_req_errata = 0;
++
++	if (spacemit_errata_probe_wrs_nto(archid, impid))
++		cpu_req_errata |= BIT(ERRATA_SPACEMIT_WRS_NTO);
++
++	return cpu_req_errata;
++}
++
++void spacemit_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
++				unsigned long archid, unsigned long impid,
++				unsigned int stage)
++{
++	struct alt_entry *alt;
++	void *oldptr, *altptr;
++
++	BUILD_BUG_ON(ERRATA_SPACEMIT_NUMBER >= RISCV_VENDOR_EXT_ALTERNATIVES_BASE);
++
++	if (stage == RISCV_ALTERNATIVES_EARLY_BOOT)
++		return;
++
++	/* Module loading can migrate between core types while reading the IDs. */
++	if (stage == RISCV_ALTERNATIVES_BOOT)
++		spacemit_errata = spacemit_errata_probe(archid, impid);
++
++	for (alt = begin; alt < end; alt++) {
++		if (alt->vendor_id != SPACEMIT_VENDOR_ID ||
++		    alt->patch_id >= ERRATA_SPACEMIT_NUMBER)
++			continue;
++
++		if (spacemit_errata & BIT(alt->patch_id)) {
++			oldptr = ALT_OLD_PTR(alt);
++			altptr = ALT_ALT_PTR(alt);
++
++			guard(mutex)(&text_mutex);
++			patch_text_nosync(oldptr, altptr, alt->alt_len);
++		}
++	}
++}
+diff --git a/arch/riscv/include/asm/alternative.h b/arch/riscv/include/asm/alternative.h
+index 6be7b2b6ade9eeeb666ab5356ef6fc45e4b95c0f..e9258f129f913e8d56ccea925037c7108d3656a8 100644
+--- a/arch/riscv/include/asm/alternative.h
++++ b/arch/riscv/include/asm/alternative.h
+@@ -52,6 +52,9 @@ void mips_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
+ void sifive_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
+ 			      unsigned long archid, unsigned long impid,
+ 			      unsigned int stage);
++void spacemit_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
++				unsigned long archid, unsigned long impid,
++				unsigned int stage);
+ void thead_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
+ 			     unsigned long archid, unsigned long impid,
+ 			     unsigned int stage);
+diff --git a/arch/riscv/include/asm/cmpxchg.h b/arch/riscv/include/asm/cmpxchg.h
+index 662e160b05229b63c4df2da663e1016fa81d67af..ff83be59c4a2cbc4a1cbc48c5e1fe47353a5ff60 100644
+--- a/arch/riscv/include/asm/cmpxchg.h
++++ b/arch/riscv/include/asm/cmpxchg.h
+@@ -402,7 +402,7 @@ static __always_inline void __cmpwait(volatile void *ptr,
+ 		"	and	%0, %0, %3\n"
+ 		"	xor	%0, %0, %2\n"
+ 		"	bnez	%0, 1f\n"
+-			ZAWRS_WRS_NTO "\n"
++			ALT_WRS_NTO "\n"
+ 		"1:"
+ 		: "=&r" (tmp), "+A" (*(__ptr32b))
+ 		: "r" (__val), "r" (__mask)
+@@ -419,7 +419,7 @@ static __always_inline void __cmpwait(volatile void *ptr,
+ 		"	and	%0, %0, %3\n"
+ 		"	xor	%0, %0, %2\n"
+ 		"	bnez	%0, 1f\n"
+-			ZAWRS_WRS_NTO "\n"
++			ALT_WRS_NTO "\n"
+ 		"1:"
+ 		: "=&r" (tmp), "+A" (*(__ptr32b))
+ 		: "r" (__val), "r" (__mask)
+@@ -430,7 +430,7 @@ static __always_inline void __cmpwait(volatile void *ptr,
+ 		"	lr.w	%0, %1\n"
+ 		"	xor	%0, %0, %2\n"
+ 		"	bnez	%0, 1f\n"
+-			ZAWRS_WRS_NTO "\n"
++			ALT_WRS_NTO "\n"
+ 		"1:"
+ 		: "=&r" (tmp), "+A" (*(u32 *)ptr)
+ 		: "r" (val));
+@@ -441,7 +441,7 @@ static __always_inline void __cmpwait(volatile void *ptr,
+ 		"	lr.d	%0, %1\n"
+ 		"	xor	%0, %0, %2\n"
+ 		"	bnez	%0, 1f\n"
+-			ZAWRS_WRS_NTO "\n"
++			ALT_WRS_NTO "\n"
+ 		"1:"
+ 		: "=&r" (tmp), "+A" (*(u64 *)ptr)
+ 		: "r" (val));
+diff --git a/arch/riscv/include/asm/errata_list.h b/arch/riscv/include/asm/errata_list.h
+index 6fdb445c0f45430e5bdd9a8e1382c6f63efe6323..57b50d2d8e535ac66d89699cb4c095f2e4777b26 100644
+--- a/arch/riscv/include/asm/errata_list.h
++++ b/arch/riscv/include/asm/errata_list.h
+@@ -135,6 +135,11 @@ asm volatile(ALTERNATIVE(						\
+ #define ALT_THEAD_PMA(_val)
+ #endif
+ 
++/* SpacemiT K3 A100 cores may not wake up from WRS.NTO */
++#define ALT_WRS_NTO							\
++	ALTERNATIVE(ZAWRS_WRS_NTO, ZAWRS_WRS_STO, SPACEMIT_VENDOR_ID,	\
++		    ERRATA_SPACEMIT_WRS_NTO, CONFIG_ERRATA_SPACEMIT_WRS_NTO)
++
+ #define ALT_CMO_OP(_op, _start, _size, _cachesize)			\
+ asm volatile(ALTERNATIVE(						\
+ 	__nops(5),							\
+diff --git a/arch/riscv/include/asm/errata_list_vendors.h b/arch/riscv/include/asm/errata_list_vendors.h
+index 02b5ab0d23a8735bc7289c834b6a5909b272b802..b41da8797fdac1414bf3652fe8afd04bf66a5d5d 100644
+--- a/arch/riscv/include/asm/errata_list_vendors.h
++++ b/arch/riscv/include/asm/errata_list_vendors.h
+@@ -15,6 +15,11 @@
+ #define	ERRATA_SIFIVE_NUMBER 3
+ #endif
+ 
++#ifdef CONFIG_ERRATA_SPACEMIT
++#define	ERRATA_SPACEMIT_WRS_NTO 0
++#define	ERRATA_SPACEMIT_NUMBER 1
++#endif
++
+ #ifdef CONFIG_ERRATA_THEAD
+ #define	ERRATA_THEAD_MAE 0
+ #define	ERRATA_THEAD_PMU 1
+diff --git a/arch/riscv/include/asm/vendorid_list.h b/arch/riscv/include/asm/vendorid_list.h
+index beaf9236dba7b11363dab286715eae7bb9d980a2..a5c370fa7c093108f0daa4693f6e6537220f9fe6 100644
+--- a/arch/riscv/include/asm/vendorid_list.h
++++ b/arch/riscv/include/asm/vendorid_list.h
+@@ -9,6 +9,7 @@
+ #define MICROCHIP_VENDOR_ID	0x029
+ #define MIPS_VENDOR_ID		0x127
+ #define SIFIVE_VENDOR_ID	0x489
++#define SPACEMIT_VENDOR_ID	0x710
+ #define THEAD_VENDOR_ID		0x5b7
+ 
+ #define QEMU_VIRT_VENDOR_ID		0x000
+diff --git a/arch/riscv/kernel/alternative.c b/arch/riscv/kernel/alternative.c
+index bbb215349452d2a26a9442623c1d367f2cb003eb..5627a7359e6422d94fd7a54837eed66a3a85b12c 100644
+--- a/arch/riscv/kernel/alternative.c
++++ b/arch/riscv/kernel/alternative.c
+@@ -57,6 +57,11 @@ static void riscv_fill_cpu_mfr_info(struct cpu_manufacturer_info_t *cpu_mfr_info
+ 		cpu_mfr_info->patch_func = sifive_errata_patch_func;
+ 		break;
+ #endif
++#ifdef CONFIG_ERRATA_SPACEMIT
++	case SPACEMIT_VENDOR_ID:
++		cpu_mfr_info->patch_func = spacemit_errata_patch_func;
++		break;
++#endif
+ #ifdef CONFIG_ERRATA_THEAD
+ 	case THEAD_VENDOR_ID:
+ 		cpu_mfr_info->patch_func = thead_errata_patch_func;
 
-[1] https://github.com/sophgo/sophgo-doc/releases/download/sg2000-trm-v1.02/sg2000_trm_en_v1.02.pdf
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261231-spacemit-k3-wrs-sto-63a61f57ed9a
 
->
-> Regards,
-> Inochi
->
->> >
->> > Regards,
->> > Inochi
->> >
->> >> +
->> >> +  clocks:
->> >> +    maxItems: 7
->> >> +
->> >> +  clock-names:
->> >> +    items:
->> >> +      - const: sys
->> >> +      - const: be
->> >> +      - const: mac0
->> >> +      - const: mac1
->> >> +      - const: rx0
->> >> +      - const: rx1
->> >> +      - const: cfg
->> >> +
->> >> +  resets:
->> >> +    maxItems: 2
->> >> +
->> >> +  reset-names:
->> >> +    items:
->> >> +      - const: vip
->> >> +      - const: cam0
->> >> +
->> >> +  sophgo,vip-syscon:
->> >> +    $ref: /schemas/types.yaml#/definitions/phandle
->> >> +    description:
->> >> +      VIP system controller providing the per-MAC reset controls.
->> >> +
->> >> +  ports:
->> >> +    $ref: /schemas/graph.yaml#/properties/ports
->> >> +
->> >> +    properties:
->> >> +      port@0:
->> >> +        $ref: /schemas/graph.yaml#/$defs/port-base
->> >> +        unevaluatedProperties: false
->> >> +        description: MIPI CSI-2 input port for MAC 0.
->> >> +
->> >> +        properties:
->> >> +          endpoint:
->> >> +            $ref: video-interfaces.yaml#
->> >> +            unevaluatedProperties: false
->> >> +
->> >> +            properties:
->> >> +              bus-type:
->> >> +                const: 4 # MEDIA_BUS_TYPE_CSI2_DPHY
->> >> +
->> >> +              clock-lanes:
->> >> +                maximum: 5
->> >> +
->> >> +              data-lanes:
->> >> +                oneOf:
->> >> +                  - minItems: 1
->> >> +                    maxItems: 2
->> >> +                  - minItems: 4
->> >> +                    maxItems: 4
->> >> +                items:
->> >> +                  maximum: 5
->> >> +
->> >> +              lane-polarities:
->> >> +                oneOf:
->> >> +                  - minItems: 2
->> >> +                    maxItems: 3
->> >> +                  - minItems: 5
->> >> +                    maxItems: 5
->> >> +
->> >> +            required:
->> >> +              - clock-lanes
->> >> +              - data-lanes
->> >> +
->> >> +      port@1:
->> >> +        $ref: /schemas/graph.yaml#/$defs/port-base
->> >> +        unevaluatedProperties: false
->> >> +        description: MIPI CSI-2 input port for MAC 1.
->> >> +
->> >> +        properties:
->> >> +          endpoint:
->> >> +            $ref: video-interfaces.yaml#
->> >> +            unevaluatedProperties: false
->> >> +
->> >> +            properties:
->> >> +              bus-type:
->> >> +                const: 4 # MEDIA_BUS_TYPE_CSI2_DPHY
->> >> +
->> >> +              clock-lanes:
->> >> +                minimum: 3
->> >> +                maximum: 5
->> >> +
->> >> +              data-lanes:
->> >> +                minItems: 1
->> >> +                maxItems: 2
->> >> +                items:
->> >> +                  minimum: 3
->> >> +                  maximum: 5
->> >> +
->> >> +              lane-polarities:
->> >> +                minItems: 2
->> >> +                maxItems: 3
->> >> +
->> >> +            required:
->> >> +              - clock-lanes
->> >> +              - data-lanes
->> >> +
->> >> +      port@2:
->> >> +        $ref: /schemas/graph.yaml#/properties/port
->> >> +        description: Video output from MAC 0 to ISP.
->> >> +
->> >> +      port@3:
->> >> +        $ref: /schemas/graph.yaml#/properties/port
->> >> +        description: Video output from MAC 1 to ISP.
->> >> +
->> >> +    required:
->> >> +      - port@2
->> >> +      - port@3
->> >> +
->> >> +required:
->> >> +  - compatible
->> >> +  - reg
->> >> +  - reg-names
->> >> +  - clocks
->> >> +  - clock-names
->> >> +  - resets
->> >> +  - reset-names
->> >> +  - sophgo,vip-syscon
->> >> +  - ports
->> >> +
->> >> +additionalProperties: false
->> >> +
->> >> +examples:
->> >> +  - |
->> >> +    #include <dt-bindings/clock/sophgo,cv1800.h>
->> >> +    #include <dt-bindings/media/video-interfaces.h>
->> >> +
->> >> +    csi@a0c2000 {
->> >> +        compatible = "sophgo,sg2000-csi2";
->> >> +        reg = <0x0a0c2000 0x1000>,
->> >> +              <0x0a0c4000 0x1000>,
->> >> +              <0x0a0d0000 0x1000>;
->> >> +        reg-names = "mac0", "mac1", "dphy";
->> >> +        clocks = <&clk CLK_SRC_VIP_SYS_2>,
->> >> +                 <&clk CLK_CSI_BE_VIP>,
->> >> +                 <&clk CLK_CSI_MAC0_VIP>,
->> >> +                 <&clk CLK_CSI_MAC1_VIP>,
->> >> +                 <&clk CLK_CSI0_RX_VIP>,
->> >> +                 <&clk CLK_CSI1_RX_VIP>,
->> >> +                 <&clk CLK_CFG_REG_VIP>;
->> >> +        clock-names = "sys", "be", "mac0", "mac1", "rx0", "rx1", "cfg";
->> >> +        resets = <&rst 6>, <&rst 99>;
->> >> +        reset-names = "vip", "cam0";
->> >> +        sophgo,vip-syscon = <&vip_sys>;
->> >> +
->> >> +        ports {
->> >> +            #address-cells = <1>;
->> >> +            #size-cells = <0>;
->> >> +
->> >> +            port@0 {
->> >> +                reg = <0>;
->> >> +
->> >> +                endpoint {
->> >> +                    bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
->> >> +                    clock-lanes = <2>;
->> >> +                    data-lanes = <0 1>;
->> >> +                    remote-endpoint = <&sensor0_out>;
->> >> +                };
->> >> +            };
->> >> +
->> >> +            port@1 {
->> >> +                reg = <1>;
->> >> +
->> >> +                endpoint {
->> >> +                    bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
->> >> +                    clock-lanes = <5>;
->> >> +                    data-lanes = <3 4>;
->> >> +                    remote-endpoint = <&sensor1_out>;
->> >> +                };
->> >> +            };
->> >> +
->> >> +            port@2 {
->> >> +                reg = <2>;
->> >> +
->> >> +                endpoint {
->> >> +                    remote-endpoint = <&isp_in0>;
->> >> +                };
->> >> +            };
->> >> +
->> >> +            port@3 {
->> >> +                reg = <3>;
->> >> +
->> >> +                endpoint {
->> >> +                    remote-endpoint = <&isp_in1>;
->> >> +                };
->> >> +            };
->> >> +        };
->> >> +    };
->> >> 
->> >> -- 
->> >> 2.55.0
->> >> 
->> 
->> -- 
->> Best regards,
->> Shuwei Wu
-
--- 
 Best regards,
-Shuwei Wu
+-- 
+Han Gao <gaohan@iscas.ac.cn>
+
+
 
 _______________________________________________
 linux-riscv mailing list
