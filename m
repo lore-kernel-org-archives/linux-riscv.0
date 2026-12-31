@@ -2,80 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5325D606A31F
-	for <linux-riscv@archiver.kernel.org>; Wed, 30 Dec 2026 18:46:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56567606A31F
+	for <linux-riscv@archiver.kernel.org>; Thu, 31 Dec 2026 03:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Knb8WP0a;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jGGu0U6J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y/aHVmF2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGwm5rK0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3Acr+bxncclXPjjXBsqcd8bkHtD4V9h6W9KvieDqoOc=; b=Knb8WP0aY80zgqmKmtJ3sBh1GX
-	TIzDopAcCNnPLzfjO1e+e7/3xQMJMDxqeMs/6t5Sa+33dL9rR/DIjpaFozg1IA4MJcVwG97ggcadS
-	AaC/oYayLUMaVFPn+BBG9F7EQKHkaPRBn2q0nD86BSAwjtSOHgRFrxk/sV7GDIxSpWfpdySCCaKoU
-	E6/KJe61u892YL/O97LCSM8eitOICk00ESSxVWcvS2zGOJnQE3lfQN34kSzJ84C8wg8Aum6BYpBAt
-	PKjXlj29gsirhNYzjE5r8nBQJSXb7H2DEkNfxkhOGW2rEicAQazoxzUartVFLa4qP6apTTUVkbJWw
-	eS7WRukA==;
+	bh=WhqmRDC84KU/evgfS5kwCtFd/nB/fJrosYlNyhOgW2U=; b=Y/aHVmF2B3zrQ0I1E2FWjdV3E4
+	oZkgJ+28+tE6iJnrHdn1GlQpcw5Ir+BMwMZmq3m29ce4QTpD8UZWdnmCosrKdew98aJx8L/xaHOz9
+	bIkgIEv4RuNoT3fBakLuBccqyhJKZMJYyBPw6FNDbzDbOrrJBsgt6JA8Qvt9A6MI+GI33QxXNi1pQ
+	RS9mEm+GYLoriaLigLuMHpg5WQ3W4EfRhx7ZH35fLXC+KUNuKgQEE/GJgczIj5R5nDQS7QeZrnsUS
+	/i1bKjRom1WOGMj+jSTte/+ZjX2B34EnBJQ2KmAGDDhsHUekNDIBGG98J+CqtwSaB9QkxHDGV0e0l
+	KtSWTLOA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiyhD-00000006EzF-21uy;
-	Wed, 30 Dec 2026 18:46:47 +0000
-Received: from smtprelay0015.hostedemail.com ([216.40.44.15] helo=relay.hostedemail.com)
+	id 1xj73Y-00000006q7k-1Lwl;
+	Thu, 31 Dec 2026 03:42:24 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiyh9-00000006Exy-2afw;
-	Wed, 30 Dec 2026 18:46:46 +0000
-Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id DC1961A0B29;
-	Wed, 30 Dec 2026 18:46:36 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id B52F218;
-	Wed, 30 Dec 2026 18:46:27 +0000 (UTC)
-Date: Wed, 30 Dec 2026 13:46:26 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
- mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
- dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
- linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org,
- luis.augenstein@tngtech.com, maximilian.huber@tngtech.com,
- gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org,
- shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org,
- namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com,
- dylanbhatch@google.com
-Subject: Re: [RFC PATCH v5 01/16] unwind: Add Minimal DWARF CFI bytecode
- interpreter
-Message-ID: <20261230134626.02271a9f@gandalf.local.home>
-In-Reply-To: <20261230134448.5ebeb40a@gandalf.local.home>
-References: <20261216053228.145757-1-irogers@google.com>
-	<20261216053228.145757-2-irogers@google.com>
-	<20261230134448.5ebeb40a@gandalf.local.home>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	id 1xj73X-00000006q7e-3qLx
+	for linux-riscv@lists.infradead.org;
+	Thu, 31 Dec 2026 03:42:23 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4B1EF4361A;
+	Thu, 31 Dec 2026 03:42:23 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798688543;
+	b=RP9aq2UB0AaU3uckVTLPsRpoM9AMR3Gek1giOKv0ThXIRPvkAcMF3pGbf4lSaRxI1ZqM
+	 T5ql4xWluegn1ruemXzgBmfWq70pcbeQfrseTFtSFAu3+GCi17mdgSLh4SZ3XRd7JJSWf
+	 csBfsP1NvvqoWF1+KGgM/HJCtNyb+RZBA8tkKr2ZSpY9fRKCIjMmX68OA+nh077Kc6wKw
+	 bL9jYoQVPQYPWyP07+t2s+o1BgfDSayPHXEfapkuTnbVjgmJsG1wu6CU9kibzItOHB57v
+	 dXU2TDV48WjPY46B3h77HwAjTZj6jfN4YsL7OUGzVYFvW88xXzrkBTZPjMrZ9JhHPDQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798688543;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PeVr8OMBU6w5m5S5wPxanXNftR0h35TTVL6bpjCvOno=;
+	b=EoYz8Q1s0BupwdSHV188zPpLpiFdlB2aIFGjn0nr1c4TQ/AL1lqVXYfykbFDw2KGZlk5
+	 8YQsYovn4NqRbK+i4UkzyczFa6zTJrsNWg4QBFO5QDGgm5T5btQSqt4BJKX88Pnp7L1g0
+	 Xl3DKPGiHmSUptMGklpHRKEz8k3tPmdum6rcm0kUMkW1Eqd++ubO+s02H49J/XmIornAK
+	 eQCj40RecGl+RWY4pZ+6fn6aUIXykoWyD3qJcNRw2XnCkdNYTvbW13PXA+kTqGqFSkBDM
+	 TRfW7G0lMO95krypJxUsoIj005mnJia5MucFAhsJ8/As00jUujfC+vCb59/NOXh8WlQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B1FC41F000DA;
+	Thu, 31 Dec 2026 03:42:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798688543;
+	bh=PeVr8OMBU6w5m5S5wPxanXNftR0h35TTVL6bpjCvOno=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=YGwm5rK0ih2hQ53NsXWOaYZRATt0tFUPo+fwB4YNTa3+81IMf9orqHHhGoAPbS/7O
+	 4Vgt51Xnd0Uf1wzOEvQzMiZ/dEoQtuAogkoOx2gQAIqBC6LOjmwXqBC3TVe2YF1zBb
+	 KFem+mKNg71yqdWszx5fyHxNDWgbgMcAWUXMjnXWoUp3Kzm9g6IAQYsM+tZ6Soif20
+	 MzHzPXNZsKQBUwvseSEWnveFOkV3SXq5PbqFJE4ckTwzTF+k+j/ny6JT9EpiBrNpnc
+	 RruhOHWU31/diYvT4QHE97axfJnV5KEuu5/Dyvx4qIfkmtJtc6yg1wTj07WxCD3Gtq
+	 y9UhyTLbzKWhQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2BB5A58D3A;
+	Thu, 31 Dec 2026 03:42:22 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Thu, 31 Dec 2026 03:42:19 +0000
+Subject: [PATCH] riscv: Fix loading of modules with assembly files when
+ built with Clang
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Stat-Signature: 9dse54tu65si8hqs73rwqo6z7q5fp98c
-X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: B52F218
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/OOF83CtEaQlpPh9KShlOyAxmPzKLlUDg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ohcki+DT1Og3VDV3y+TFP8EiVH59Obg8Vv18Wlqc7AA=; b=jGGu0U6JgcmrrDNmo+trfEDgdtKMd9L08vfQemzmRJOUZXRRnvSpwRgD9VQFbvkYaY+p0E8sSPdpEEN4w2W8O2nFBB4hrbkI6rh0PkmNGgOOVUa98bum6NhSmyMJFrTyW1ymhcLwro3+HNuGWu9IJcSgzH7xolg2xsTvyryz0Hk=
-X-HE-Tag: 1798656387-42498
-X-HE-Meta: U2FsdGVkX18soajUR/8Hujqf0x/hSOYycLw7Z/lGqIGNuoQj3zkYEo+11Shav2+Ab72GMmrOts1//DSfZXJbiHMCKSos4mTvrFCZEB2yXL/lXTybinKEOaFJKPM71VAKyr/j307ezYM7O/CtD7J7uF1y0uhTYSDi2uihDU6FbadbkIlX6Bf6PgW0G0XrH+T+dz+vi2cCIpfvxwEJn4Avu9LB9tEpKzU4ZvPS/mSEMByOOMVlCB4lbI/vSjspJWmtRxeyL1OP0iTLd3Ra9WF9YMV+UrUDoBgoWAjNebstjXVmPLiv6y2ZvHEobKIPrDwI+Diebw9kdyqfuJPxVYKwY1EycORp+hvPLwN94Yyw6wNC2Br0bmh1JhBQ6+6X+3IkGTTyow/9o+mp505PEa93vy9fis5r7FzJFiimVrzuovM2gwSag3RopA==
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_104643_726698_4CDCDEBD 
-X-CRM114-Status: GOOD (  11.52  )
-X-Spam-Score: -2.1 (--)
+Message-Id: <20261231-b4-riscv-module-asm-norelax-v1-1-90d2f55393b3@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqEMAwAwK9IzgZs7Qr1K+Kh2uwa0FYSFEH8u
+ 2WPc5kblIRJoa9uEDpZOacCU1cwLyH9CDkWg21sZ2xrcHIorPOJW47HShh0w5SF1nBhbBvvzaf
+ zzjsowy705eu/D+PzvJ3JJkBtAAAA
+X-Change-ID: 20261231-b4-riscv-module-asm-norelax-d30991569494
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ Ben Dooks <ben.dooks@codethink.co.uk>, Bin Meng <bmeng.cn@gmail.com>
+Cc: linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
+ Palmer Dabbelt <palmer@rivosinc.com>, stable@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1976; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=g0f/FTBxkSfPrcokYFGfjRyptBPV1cobl1h1RT17QiI=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmm52VfVV14FLrl465w4Sf1TCyFzf9fsBRdevZPZq1C1
+ +tZdQJhHSUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAiqlIM//RYGVNbHj0qZl7h
+ WyFlvzwn5vm23xNnrGeem+T+ze1z33mG7yl1h5lnJt49qnxCPS9Wx7jgUTl7+c9/Ngm1uR8X3zD
+ nAgA=
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,37 +114,68 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
+Reply-To: iav@iav.lv
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 30 Dec 2026 13:44:48 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
+From: Igor Velkov <iav@iav.lv>
 
-> On Tue, 15 Dec 2026 21:32:13 -0800
-> Ian Rogers <irogers@google.com> wrote:
-> 
-> > Add a strictly bounded DWARF Call Frame Information (.eh_frame /
-> > .eh_frame_hdr) interpreter (CONFIG_UNWIND_DWARF_CFI) matching SFrame's
-> > stack-unwinding state model and security properties, without requiring
-> > new toolchain sections or duplicating user-space unwind metadata.
-> > 
-> > Instead of implementing a general DWARF expression virtual machine or
-> > tracking arbitrary architectural register arrays, struct dwarf_cfi_row
-> > tracks only:  
-> 
-> Was AI used to create this because the below looks very much like something
-> AI would write, as it's pretty unreadable. It has run-on equations that no
-> human would use.
+With its integrated assembler, Clang rejects -Wa,-mno-relax, so as-option
+drops it, and the assembly files of modules are built with linker
+relaxation enabled. The module loader then refuses the module:
+
+  xor: The unexpected relocation type 'R_RISCV_ALIGN' from PC = ...
+
+The vector crypto modules have been affected since 6.9. Since commit
+5265d55b2146 ("riscv: move the XOR code to lib/raid/") so is xor.ko, and
+with it btrfs.ko.
+
+Fall back to plain -mno-relax, which Clang accepts. Keep -Wa,-mno-relax
+for GCC: before version 12 it does not pass -mno-relax to the assembler.
+
+Found when building the Armbian riscv64 kernel with Clang. Tested in QEMU
+with Clang 21: xor.ko and btrfs.ko load. With GCC 11 and 15, xor.o is
+built with the same option as before.
+
+Fixes: c1f6eff304e4 ("riscv: add as-options for modules with assembly compontents")
+Cc: stable@vger.kernel.org # 6.9+
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+ arch/riscv/Makefile | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/arch/riscv/Makefile b/arch/riscv/Makefile
+index 44f5a439741a..61af85afe03b 100644
+--- a/arch/riscv/Makefile
++++ b/arch/riscv/Makefile
+@@ -107,7 +107,9 @@ KBUILD_CFLAGS += $(call as-option,-Wa$(comma)-mno-arch-attr)
+ KBUILD_AFLAGS += $(call as-option,-Wa$(comma)-mno-arch-attr)
+ 
+ KBUILD_CFLAGS_MODULE += $(call cc-option,-mno-relax)
+-KBUILD_AFLAGS_MODULE += $(call as-option,-Wa$(comma)-mno-relax)
++# Clang's integrated assembler rejects -Wa,-mno-relax, GCC before 12 does not
++# pass -mno-relax to the assembler.
++KBUILD_AFLAGS_MODULE += $(call as-option,-Wa$(comma)-mno-relax,-mno-relax)
+ 
+ # GCC versions that support the "-mstrict-align" option default to allowing
+ # unaligned accesses.  While unaligned accesses are explicitly allowed in the
+
+---
+base-commit: f6288ceeb7ead6bd9f528a9e4c7523ece423cd50
+change-id: 20261231-b4-riscv-module-asm-norelax-d30991569494
+
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
 
 
-I just realized I replied to v5. Yeah, you have too many patches :-p
-
-Anyway, I'm sure it is still relevant to v6.
-
--- Steve
 
 _______________________________________________
 linux-riscv mailing list
