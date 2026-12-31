@@ -2,106 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95EC606A684
-	for <linux-riscv@archiver.kernel.org>; Thu, 31 Dec 2026 08:25:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144D7606A31F
+	for <linux-riscv@archiver.kernel.org>; Thu, 31 Dec 2026 08:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p3+zUZ4q;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMym4Ipu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NaKGhXe2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JbkXiR4c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
-	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+OC4pClfyKLPkPSaQMOAFKfGv3TvaxiZiqfyfBrzXJ4=; b=p3+zUZ4qUKgzXg+QsH3dmFWqC2
-	bn9JdJp5eCWpsFJKTILDjX2V343TGnK8D6aVhCXKVd/Ep33kApQEL7TG5tUw7KAMHQT2EKbc0nWo2
-	P+DIGMIzEljRioeQ4xhKDVY5MqwL52R1FElLd7Xrcijq3wFp5HawzUj7Yjs9vGGzTn6TgRJ+xHiXg
-	8Rae+IjYX5g7qiuQ5+I7kTwD5k13y0octIdMPQyVce/VYgHyUdg9qT0Y7JynEcOc5/ESZAt75UzDM
-	gPWW8DPkXCVNbxllAplaUURilRtLJS9bSWyqn8XlajL3EmeKhOnDKHXrxzSnPpnVgZbh307N9saz3
-	yHyXHbaw==;
+	bh=thjoVbTZGmPkymPoiMGR5pleYYPT7tGzgIWsH16FO+k=; b=NaKGhXe2M0BBRIiSZ7112wlRgj
+	dEOcZOdmRfD2CQV0HnHGQ8r14GHGxWHzDz9Z8mH6ZBupkGUnPtWJ6APJVR2k5eq0XXQGH8ED0Ck9n
+	Vruz6stw04o8S8Q98liR3Fy1hpLBKzsqUjgwDJnO0wzqfqbj6hC4G7AFrQ7R8hPfYzisLDs6rw3Ja
+	53opIFR5RPzLUZ8msRc94SCV3aXgEkDkXYaWu3O0MwrbqBoxxdJLTSC1n3mchYbQi9KjpPwxw7iVa
+	M7DsmxzT1iF8ircCVYx2b+v1INA+ATfDhwx82WA8GfwD9NmwGQgDWqkJV8akxNclsGudBQ1FyUCS1
+	VA8G7m3w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjBT8-000000073Cw-2oJv;
-	Thu, 31 Dec 2026 08:25:06 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xjBZ3-000000073P0-2NhF;
+	Thu, 31 Dec 2026 08:31:13 +0000
+Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjBT6-000000073CX-2g0s
+	id 1xjBZ0-000000073OB-3C6d
 	for linux-riscv@lists.infradead.org;
-	Thu, 31 Dec 2026 08:25:04 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 248A443E45;
-	Thu, 31 Dec 2026 08:25:04 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798705504;
-	b=LEqc20pyQyFUCPR9sZYMKGEbSyySUNdhOtABgM08Z1X7WXR0t/nFBUTbSWLO4KPUEPfv
-	 rWWviZJajn9KjCDY8HfTjL1ImMES9nwFuzlWDNbF6hgTCg5WMqDHykPfWBf1vItjsUIpR
-	 PqmPTDDGfcmtlCDEWwMAG+MKmd542BO1fL65i7ZyyogPa5s7SJjJsk9K8lMgVxoHZyHkJ
-	 Up3dQxYykreceXuDJrGLrFOEedW0LBUJtYT575NiPt0GkicF6ueLo6gCWAUaG1pDy28xO
-	 zm8DaASMKt63psJukfFzSqdzNP/rwFZdtv3EMptrYYAtQ3XunD//U8YI0+lsNwqy1rw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798705504;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OjtcVxxKZzJtOjykRve77dasl4FAu28vGf4I4Jbx2VI=;
-	b=tL440WkU+BM7beHCtBIJCbWfwvnK39rD4ms+g4RgwQcfW4KXPgcn6T78/z5JnkaEDiY+
-	 E+AGp8Tq72mC5W0XbCZUdX0RyrSwqS89ytyRWS/mRTuMS7bD0V0odSC1CXOCofTN/T/Np
-	 opScZi+39McdXwYvQ7PGs9OT6Nx9I+FfbHQC6LsW/ps3qK280WeZYz9yKwGUsEQyXyl7P
-	 4uFc9/SEnBiZHdwj/t0q3LZztjGvAgFNgnXe87gKWwtLxTIzqs03YUOJllAxuzo5agpw2
-	 n5N8BhfVCEJ0lSdi58L9Hq6+zK3jllzDguYLjxjsiXm+FGtB1B/VIKlJr4C3tVvaFZg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 459611F000DA;
-	Thu, 31 Dec 2026 08:25:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705504;
-	bh=OjtcVxxKZzJtOjykRve77dasl4FAu28vGf4I4Jbx2VI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=FMym4IpuBSSgcC50+p2IXSzRllih6W1Vw9n1M/qZ3i5uqYByBxUbbtkemeaySriBv
-	 5gSSJH0TF9+puJLSUoJ7uVu5mYE9gi1Itm3l/eX5mUJDLS+OTOuXlw35imcsC22JrU
-	 bJxn2r9gj/obKQNfPLUP76xA+D88OEnQln2xw6QxG8Navh0xoC7CsY3NRnx3KHrfs7
-	 QaUmo8Ehzd+jn7hK327P6rUsMx7xyb2/UmKwVApKj/KoQxkzl/MGFlm3H9nWQyR8Ek
-	 4+/X5vbQcaugJIE9teoCHUgm2B8pn/3/rtm9+n5ENStzrXy2yv2/t5SOSSW3Q/3fF+
-	 8o3kTm9w4chfg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9564558DDD;
-	Thu, 31 Dec 2026 08:25:02 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Thu, 31 Dec 2026 16:24:54 +0800
-Subject: [PATCH] riscv: errata: spacemit: Use WRS.STO instead of WRS.NTO on
- K3
+	Thu, 31 Dec 2026 08:31:12 +0000
+Received: by mail-pf1-x42b.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso4947664b3a.1
+        for <linux-riscv@lists.infradead.org>; Thu, 31 Dec 2026 00:31:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798705870; x=1799310670; darn=lists.infradead.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6onghvVd0iuyNReb9YjLis6MATBw0ea+wVQBrwRCYLA=;
+        b=JbkXiR4cnPg4Hf+z5aVRuATY0cU5H9B4tDR7nzrJd9bzCJUdjqUMFYsT0GCUJdf1Cu
+         fphZkun7ktA7YkMiSIcY7lTxNFI9Fn45ofKCyWTkIotmpMTwci7iCrkqIcmF5APlZVmE
+         XA7cz+pct10/k3i2PQ8aCoNfEtk5f/9g4kq7u5lmZid0z1GE0R++13XJ83qzWtqkpBVH
+         L1wkCnzPc94UngUtjFrXuA9vzaHEQm5uAjOg0exrCNhftz653nv/ZRC04qvb5l3S2l4u
+         jO6phnWvjcTJDMpPGGOjX14gb++66i9CCW3QnVJWQ4Ry2MpKRCZoSmA2jKQQ9ACcnYO0
+         07kg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798705870; x=1799310670;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=6onghvVd0iuyNReb9YjLis6MATBw0ea+wVQBrwRCYLA=;
+        b=qLocFzZ9o/FESyQotsnfbJm2OopYJB76uMh6j6up5MAL0gfHQyS6iunQeXYywVWppU
+         SvKyGSeKqUg7IDuinD+VLKBaWGmZUhVsJw/z6LFXnwNGNd9a1ZjcoGFVoksIaesNpIbT
+         e53HI6GTue2RTl9ZNl16P1+UXjMZnqf1AJOyyphmDXGpkDNm5QsabCZe2YdfSL8tsk9u
+         jWAvU8wE0QqAjmRD9NKUtlT78ykV+n+buZ7XlOG9aCJRLcyM4t3IaC77gVWcAzYh8563
+         nd/sKbv+fjLgVfn7ZyjJNtVXKPQh9Vo06Y8z1DdaMhwIKXisrkstVK8XJU/gBFAVnN6N
+         yt0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGVoIH1Iy1VZ+8dCy+gXlnbjsoKV6n5ciwyz5SRxxafkKN132nEObXQmsvtGSTUXjAbZku51yDS9Sf/Ag==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFo98vJSCSJXhCGnuwOHhZAJjc/T6NqiKQi8W8if1Ok71tucfov
+	edQxCdPEnsI1r3+s9XSCAZpo1M7v+wAvysx4Gh1jxAWPKlGlGrziHZHmASDsCfP6
+X-Gm-Gg: AZFdTZcPSXMdl3SYstvn7qnLRU1N9ydBOPWH3tWpdZ6qQKnsUP2UXFRyywW52vVytd1
+	rkazs39DgExe45M4d93gZbib4qR5exhpvIfLsjxJ+djeQLIgcVTakguDB8LIBPvoRbftoStAW1C
+	t6eh9uGI+Fpw+8y8h5P0gPygVSxAjeleDvV28qvSUs5pTX+j2+zIiOm977zgN8dU2o2z8C8Qvvb
+	mpG/iFGp1kAgNLEpQKF6cmjRYF6an3R7BJ1y3fx77HqPtmr5aN/lu/jsKWeF/nJPQQa31DbJcQA
+	C1eoqHbA24cQfv3hkA/c/0M1gBJqyuSwJ6F7gQ5NcvDELRyLp1lUzOJSYCtN6AeIt5OSh8lFXMo
+	GdCTqOR+s5GUZHWx+RY6hRQjRAnn8GzaMqF5XWnu6yfM0JlCcgV77yVM86iGvJd8ouzbVcz7S0h
+	jPDix67JGw/IQpFZdK0fWSe1N6gWa+fZfFYYr2xHfIKsXcMB/dLoWboEHkFLMEh9ZHa1BK31sTx
+	MCyCTrmMzNh1a8C9CJJFHOg2hbi+hG7Bh9j6IHMhFIlfsLvPfkoliPUIqje1eD31OHIea69zikv
+	eDKSOSn+6g86Nabvn5h41GCmO3C0IALNax/jr2jpuxwApt3g
+X-Received: by 2002:a05:6a00:21d3:b0:8f2:2d39:683b with SMTP id d2e1a72fcca58-8f274dfc872mr16251254b3a.22.1798705869483;
+        Thu, 31 Dec 2026 00:31:09 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623a8aasm26086899b3a.19.2026.12.31.00.31.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 00:31:09 -0800 (PST)
+Date: Thu, 31 Dec 2026 16:30:31 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Iker Pedrosa <ipedrosa@redhat.com>, 
+	Inochi Amaoto <inochiama@gmail.com>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>
+Cc: Junzhong Pan <junzhong.pan@spacemit.com>, 
+	Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/5] phy: spacemit: add K3 USB3 Port A PHY driver
+Message-ID: <azYSgIUtRkaLxS-K@inochi.infowork>
+References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+ <20261228-usb3-phy-driver-v1-3-afedf9d632da@redhat.com>
+ <azLf3PPkPsRtY9p5@inochi.infowork>
+ <918fcadf-53c3-4558-945f-4f38d5c26225@redhat.com>
+ <azTyEARkeDs4jrC9@inochi.infowork>
+ <08c78320-fef3-45e4-beba-d14cfc104509@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261231-spacemit-k3-wrs-sto-v1-1-941d69aad992@iscas.ac.cn>
-X-B4-Tracking: v=1; b=H4sIAFURNmsC/x3MQQqAIBBA0avErBtIJaOuEi2kphoiCycqEO+et
- HyL/yMIBSaBrogQ6Gbhw2eosoBxdX4h5CkbdKWt0kahnG6knS/cDD5BUK4DrXFWzXVDU+sgl2e
- gmd//2g8pfUKDkE5lAAAA
-X-Change-ID: 20261231-spacemit-k3-wrs-sto-63a61f57ed9a
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: Han Gao <rabenda.cn@gmail.com>, linux-riscv@lists.infradead.org, 
- spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Han Gao <gaohan@iscas.ac.cn>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705501; l=11320;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=FfbAPhVW6pN0Tg0iexYq72O+2iHZN3Dwb7qg2NWUnfk=;
- b=RaHOYP7caaxaX2Anx7lELOugldB5xFs0q/x41sXK4nAM3TAoSg32bPcHyTVuFdgK2VFuzGTlc
- 0G3MqS3x9+/Bo20BIQTOBU0nG0qNGQ8zug7bHFeSDUM0jJiJHiSMN8b
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Content-Disposition: inline
+In-Reply-To: <08c78320-fef3-45e4-beba-d14cfc104509@redhat.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261231_003110_992162_C7C47506 
+X-CRM114-Status: GOOD (  22.56  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,323 +112,60 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Reply-To: gaohan@iscas.ac.cn
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Han Gao <gaohan@iscas.ac.cn>
-
-The A100 cores of the SpacemiT K3 SoC sometimes fail to wake up from
-WRS.NTO in __cmpwait(). Use WRS.STO, which has a timeout, instead.
-
-K3 can boot on either X100 or A100 cores and all of them share the kernel
-text, so match both.
-
-Link: https://github.com/spacemit-com/linux-6.18/commit/9ecd8c29b445b4c1883722551380ea5093562f96
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
----
-The in-tree k3.dtsi does not describe the A100 cores yet, but Linux can
-already run on them when it is passed a device tree that does:
-
-- A100 only: OpenSBI is given one X100 and eight A100 cores. It keeps the
-  X100 core for itself and passes the eight A100 cores to Linux. This is
-  useful for testing very long vectors.
-- X100 and A100: Linux runs on all eight X100 and eight A100 cores, with V
-  removed from the ISA extensions in the device tree.
----
- arch/riscv/Kconfig.errata                    | 20 ++++++++
- arch/riscv/Kconfig.socs                      |  1 +
- arch/riscv/errata/Makefile                   |  1 +
- arch/riscv/errata/spacemit/Makefile          |  5 ++
- arch/riscv/errata/spacemit/errata.c          | 76 ++++++++++++++++++++++++++++
- arch/riscv/include/asm/alternative.h         |  3 ++
- arch/riscv/include/asm/cmpxchg.h             |  8 +--
- arch/riscv/include/asm/errata_list.h         |  5 ++
- arch/riscv/include/asm/errata_list_vendors.h |  5 ++
- arch/riscv/include/asm/vendorid_list.h       |  1 +
- arch/riscv/kernel/alternative.c              |  5 ++
- 11 files changed, 126 insertions(+), 4 deletions(-)
-
-diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
-index 4f77b3c6d7fd9d7e8f0923e54104a44caf4c50a7..769c01036fcba5bd4de1a75b3b3dbc5a3245ee7b 100644
---- a/arch/riscv/Kconfig.errata
-+++ b/arch/riscv/Kconfig.errata
-@@ -121,6 +121,26 @@ config ERRATA_SIFIVE_MAL_9092
- 
- 	  If you don't know what to do here, say "Y".
- 
-+config ERRATA_SPACEMIT
-+	bool "SpacemiT errata"
-+	depends on 64BIT
-+	help
-+	  All SpacemiT errata Kconfig depend on this Kconfig. Disabling
-+	  this Kconfig will disable all SpacemiT errata. Please say "Y"
-+	  here if your platform uses SpacemiT CPU cores.
-+
-+	  Otherwise, please say "N" here to avoid unnecessary overhead.
-+
-+config ERRATA_SPACEMIT_WRS_NTO
-+	bool "Use WRS.STO instead of WRS.NTO on SpacemiT K3"
-+	depends on ERRATA_SPACEMIT && RISCV_ISA_ZAWRS
-+	default y
-+	help
-+	  The A100 cores of the SpacemiT K3 SoC sometimes fail to wake up
-+	  from WRS.NTO. Use WRS.STO on all K3 cores instead.
-+
-+	  If you don't know what to do here, say "Y".
-+
- config ERRATA_THEAD
- 	bool "T-HEAD errata"
- 	help
-diff --git a/arch/riscv/Kconfig.socs b/arch/riscv/Kconfig.socs
-index 574949453e97477d9fa1bb95e512bbc98d7c6f3d..86e11899ee429bfc4b541f7fe1afc9878a1dea46 100644
---- a/arch/riscv/Kconfig.socs
-+++ b/arch/riscv/Kconfig.socs
-@@ -56,6 +56,7 @@ config ARCH_SOPHGO
- 
- config ARCH_SPACEMIT
- 	bool "SpacemiT SoCs"
-+	select ERRATA_SPACEMIT if 64BIT
- 	select PINCTRL
- 	help
- 	  This enables support for SpacemiT SoC platform hardware.
-diff --git a/arch/riscv/errata/Makefile b/arch/riscv/errata/Makefile
-index 02a7a3335b1d557933e04cd6d0cf7bf4260b8c40..05cce0e4eaabc104293fa3fe7339394b8c954d2e 100644
---- a/arch/riscv/errata/Makefile
-+++ b/arch/riscv/errata/Makefile
-@@ -15,4 +15,5 @@ endif
- obj-$(CONFIG_ERRATA_ANDES) += andes/
- obj-$(CONFIG_ERRATA_MIPS) += mips/
- obj-$(CONFIG_ERRATA_SIFIVE) += sifive/
-+obj-$(CONFIG_ERRATA_SPACEMIT) += spacemit/
- obj-$(CONFIG_ERRATA_THEAD) += thead/
-diff --git a/arch/riscv/errata/spacemit/Makefile b/arch/riscv/errata/spacemit/Makefile
-new file mode 100644
-index 0000000000000000000000000000000000000000..6278c389b801ee6e54e808c80e6e236c026329c7
---- /dev/null
-+++ b/arch/riscv/errata/spacemit/Makefile
-@@ -0,0 +1,5 @@
-+ifdef CONFIG_RISCV_ALTERNATIVE_EARLY
-+CFLAGS_errata.o := -mcmodel=medany
-+endif
-+
-+obj-y += errata.o
-diff --git a/arch/riscv/errata/spacemit/errata.c b/arch/riscv/errata/spacemit/errata.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..9aa9d3759b9c88ca00f5c28a875bb3bc32a85f23
---- /dev/null
-+++ b/arch/riscv/errata/spacemit/errata.c
-@@ -0,0 +1,76 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Errata workarounds for SpacemiT CPU cores
-+ *
-+ * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
-+ */
-+
-+#include <linux/bug.h>
-+#include <linux/cache.h>
-+#include <linux/cleanup.h>
-+#include <linux/kernel.h>
-+#include <linux/memory.h>
-+#include <linux/mutex.h>
-+#include <asm/alternative.h>
-+#include <asm/errata_list.h>
-+#include <asm/text-patching.h>
-+#include <asm/vendor_extensions.h>
-+#include <asm/vendorid_list.h>
-+
-+#define SPACEMIT_K3_A100_ARCHID	0x8000000041000002UL
-+#define SPACEMIT_K3_A100_IMPID	0x10000000d5686200UL
-+#define SPACEMIT_K3_X100_ARCHID	0x8000000058000002UL
-+#define SPACEMIT_K3_X100_IMPID	0x33d8a600UL
-+
-+static u32 spacemit_errata __ro_after_init;
-+
-+static bool spacemit_errata_probe_wrs_nto(unsigned long archid, unsigned long impid)
-+{
-+	if (!IS_ENABLED(CONFIG_ERRATA_SPACEMIT_WRS_NTO))
-+		return false;
-+
-+	/* Only A100 is affected, but K3 may boot on X100 and shares the text. */
-+	return (archid == SPACEMIT_K3_A100_ARCHID && impid == SPACEMIT_K3_A100_IMPID) ||
-+	       (archid == SPACEMIT_K3_X100_ARCHID && impid == SPACEMIT_K3_X100_IMPID);
-+}
-+
-+static u32 spacemit_errata_probe(unsigned long archid, unsigned long impid)
-+{
-+	u32 cpu_req_errata = 0;
-+
-+	if (spacemit_errata_probe_wrs_nto(archid, impid))
-+		cpu_req_errata |= BIT(ERRATA_SPACEMIT_WRS_NTO);
-+
-+	return cpu_req_errata;
-+}
-+
-+void spacemit_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
-+				unsigned long archid, unsigned long impid,
-+				unsigned int stage)
-+{
-+	struct alt_entry *alt;
-+	void *oldptr, *altptr;
-+
-+	BUILD_BUG_ON(ERRATA_SPACEMIT_NUMBER >= RISCV_VENDOR_EXT_ALTERNATIVES_BASE);
-+
-+	if (stage == RISCV_ALTERNATIVES_EARLY_BOOT)
-+		return;
-+
-+	/* Module loading can migrate between core types while reading the IDs. */
-+	if (stage == RISCV_ALTERNATIVES_BOOT)
-+		spacemit_errata = spacemit_errata_probe(archid, impid);
-+
-+	for (alt = begin; alt < end; alt++) {
-+		if (alt->vendor_id != SPACEMIT_VENDOR_ID ||
-+		    alt->patch_id >= ERRATA_SPACEMIT_NUMBER)
-+			continue;
-+
-+		if (spacemit_errata & BIT(alt->patch_id)) {
-+			oldptr = ALT_OLD_PTR(alt);
-+			altptr = ALT_ALT_PTR(alt);
-+
-+			guard(mutex)(&text_mutex);
-+			patch_text_nosync(oldptr, altptr, alt->alt_len);
-+		}
-+	}
-+}
-diff --git a/arch/riscv/include/asm/alternative.h b/arch/riscv/include/asm/alternative.h
-index 6be7b2b6ade9eeeb666ab5356ef6fc45e4b95c0f..e9258f129f913e8d56ccea925037c7108d3656a8 100644
---- a/arch/riscv/include/asm/alternative.h
-+++ b/arch/riscv/include/asm/alternative.h
-@@ -52,6 +52,9 @@ void mips_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
- void sifive_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
- 			      unsigned long archid, unsigned long impid,
- 			      unsigned int stage);
-+void spacemit_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
-+				unsigned long archid, unsigned long impid,
-+				unsigned int stage);
- void thead_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
- 			     unsigned long archid, unsigned long impid,
- 			     unsigned int stage);
-diff --git a/arch/riscv/include/asm/cmpxchg.h b/arch/riscv/include/asm/cmpxchg.h
-index 662e160b05229b63c4df2da663e1016fa81d67af..ff83be59c4a2cbc4a1cbc48c5e1fe47353a5ff60 100644
---- a/arch/riscv/include/asm/cmpxchg.h
-+++ b/arch/riscv/include/asm/cmpxchg.h
-@@ -402,7 +402,7 @@ static __always_inline void __cmpwait(volatile void *ptr,
- 		"	and	%0, %0, %3\n"
- 		"	xor	%0, %0, %2\n"
- 		"	bnez	%0, 1f\n"
--			ZAWRS_WRS_NTO "\n"
-+			ALT_WRS_NTO "\n"
- 		"1:"
- 		: "=&r" (tmp), "+A" (*(__ptr32b))
- 		: "r" (__val), "r" (__mask)
-@@ -419,7 +419,7 @@ static __always_inline void __cmpwait(volatile void *ptr,
- 		"	and	%0, %0, %3\n"
- 		"	xor	%0, %0, %2\n"
- 		"	bnez	%0, 1f\n"
--			ZAWRS_WRS_NTO "\n"
-+			ALT_WRS_NTO "\n"
- 		"1:"
- 		: "=&r" (tmp), "+A" (*(__ptr32b))
- 		: "r" (__val), "r" (__mask)
-@@ -430,7 +430,7 @@ static __always_inline void __cmpwait(volatile void *ptr,
- 		"	lr.w	%0, %1\n"
- 		"	xor	%0, %0, %2\n"
- 		"	bnez	%0, 1f\n"
--			ZAWRS_WRS_NTO "\n"
-+			ALT_WRS_NTO "\n"
- 		"1:"
- 		: "=&r" (tmp), "+A" (*(u32 *)ptr)
- 		: "r" (val));
-@@ -441,7 +441,7 @@ static __always_inline void __cmpwait(volatile void *ptr,
- 		"	lr.d	%0, %1\n"
- 		"	xor	%0, %0, %2\n"
- 		"	bnez	%0, 1f\n"
--			ZAWRS_WRS_NTO "\n"
-+			ALT_WRS_NTO "\n"
- 		"1:"
- 		: "=&r" (tmp), "+A" (*(u64 *)ptr)
- 		: "r" (val));
-diff --git a/arch/riscv/include/asm/errata_list.h b/arch/riscv/include/asm/errata_list.h
-index 6fdb445c0f45430e5bdd9a8e1382c6f63efe6323..57b50d2d8e535ac66d89699cb4c095f2e4777b26 100644
---- a/arch/riscv/include/asm/errata_list.h
-+++ b/arch/riscv/include/asm/errata_list.h
-@@ -135,6 +135,11 @@ asm volatile(ALTERNATIVE(						\
- #define ALT_THEAD_PMA(_val)
- #endif
- 
-+/* SpacemiT K3 A100 cores may not wake up from WRS.NTO */
-+#define ALT_WRS_NTO							\
-+	ALTERNATIVE(ZAWRS_WRS_NTO, ZAWRS_WRS_STO, SPACEMIT_VENDOR_ID,	\
-+		    ERRATA_SPACEMIT_WRS_NTO, CONFIG_ERRATA_SPACEMIT_WRS_NTO)
-+
- #define ALT_CMO_OP(_op, _start, _size, _cachesize)			\
- asm volatile(ALTERNATIVE(						\
- 	__nops(5),							\
-diff --git a/arch/riscv/include/asm/errata_list_vendors.h b/arch/riscv/include/asm/errata_list_vendors.h
-index 02b5ab0d23a8735bc7289c834b6a5909b272b802..b41da8797fdac1414bf3652fe8afd04bf66a5d5d 100644
---- a/arch/riscv/include/asm/errata_list_vendors.h
-+++ b/arch/riscv/include/asm/errata_list_vendors.h
-@@ -15,6 +15,11 @@
- #define	ERRATA_SIFIVE_NUMBER 3
- #endif
- 
-+#ifdef CONFIG_ERRATA_SPACEMIT
-+#define	ERRATA_SPACEMIT_WRS_NTO 0
-+#define	ERRATA_SPACEMIT_NUMBER 1
-+#endif
-+
- #ifdef CONFIG_ERRATA_THEAD
- #define	ERRATA_THEAD_MAE 0
- #define	ERRATA_THEAD_PMU 1
-diff --git a/arch/riscv/include/asm/vendorid_list.h b/arch/riscv/include/asm/vendorid_list.h
-index beaf9236dba7b11363dab286715eae7bb9d980a2..a5c370fa7c093108f0daa4693f6e6537220f9fe6 100644
---- a/arch/riscv/include/asm/vendorid_list.h
-+++ b/arch/riscv/include/asm/vendorid_list.h
-@@ -9,6 +9,7 @@
- #define MICROCHIP_VENDOR_ID	0x029
- #define MIPS_VENDOR_ID		0x127
- #define SIFIVE_VENDOR_ID	0x489
-+#define SPACEMIT_VENDOR_ID	0x710
- #define THEAD_VENDOR_ID		0x5b7
- 
- #define QEMU_VIRT_VENDOR_ID		0x000
-diff --git a/arch/riscv/kernel/alternative.c b/arch/riscv/kernel/alternative.c
-index bbb215349452d2a26a9442623c1d367f2cb003eb..5627a7359e6422d94fd7a54837eed66a3a85b12c 100644
---- a/arch/riscv/kernel/alternative.c
-+++ b/arch/riscv/kernel/alternative.c
-@@ -57,6 +57,11 @@ static void riscv_fill_cpu_mfr_info(struct cpu_manufacturer_info_t *cpu_mfr_info
- 		cpu_mfr_info->patch_func = sifive_errata_patch_func;
- 		break;
- #endif
-+#ifdef CONFIG_ERRATA_SPACEMIT
-+	case SPACEMIT_VENDOR_ID:
-+		cpu_mfr_info->patch_func = spacemit_errata_patch_func;
-+		break;
-+#endif
- #ifdef CONFIG_ERRATA_THEAD
- 	case THEAD_VENDOR_ID:
- 		cpu_mfr_info->patch_func = thead_errata_patch_func;
-
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261231-spacemit-k3-wrs-sto-63a61f57ed9a
-
-Best regards,
--- 
-Han Gao <gaohan@iscas.ac.cn>
-
-
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+T24gV2VkLCBEZWMgMzAsIDIwMjYgYXQgMDI6NTk6MDhQTSArMDEwMCwgSWtlciBQZWRyb3NhIHdy
+b3RlOgo+IE9uIDMwLzEyLzI2IDEzOjAyLCBJbm9jaGkgQW1hb3RvIHdyb3RlOgo+ID4gT24gV2Vk
+LCBEZWMgMzAsIDIwMjYgYXQgMTE6MjY6MjRBTSArMDEwMCwgSWtlciBQZWRyb3NhIHdyb3RlOgo+
+ID4+IE9uIDI4LzEyLzI2IDIzOjE3LCBJbm9jaGkgQW1hb3RvIHdyb3RlOgo+ID4+IFRoZSBwaHlf
+b3BzIHRoZW1zZWx2ZXMgY2Fubm90IGJlIHJldXNlZCBkaXJlY3RseSwgdGhvdWdoLiBUaGUgY29t
+bW9uIG9wcwo+ID4+IG9wZXJhdGUgb24gYSBsYW5lIGdyb3VwIChvbmUgbWFwcGVkIGJhc2Ugd2l0
+aCBsYW5lIG9mZnNldHMgaW5zaWRlIHRoZSBzYW1lCj4gPj4gcmVnaW9uKSwgd2hlcmVhcyBQb3J0
+IEEgaGFzIHR3byBpbmRlcGVuZGVudCByZWdpc3RlciByZWdpb25zICh0d28gcmVnCj4gPj4gZW50
+cmllcyAweDEwMDAwIGFwYXJ0LCAweDIwMCBsb25nIGVhY2gpLiAKPiA+IAo+ID4gSUlSQywgSSBo
+YXZlIGxlZnQgdGhlIHJvb20gZm9yIGluaXRpbmcgdGhlIHR5cGUtQyBwaHkgYnkgcmVnaXN0ZXJp
+bmcKPiA+IHR3byBncm91cHMuIElzIHRoYXQgcG9zc2libGUgZm9yIHlvdT8KPiAKPiBObywgdGhh
+dCBzdGlsbCBkb2VzIG5vdCBmaXQgdGhlIGN1cnJlbnQgbW9kZWwuIExhbmUgZ3JvdXBzIGhhbmcg
+b2ZmIG9uZQo+IG1hcHBlZCBiYXNlIHBsdXMgaW50cmEtcmVnaW9uIG9mZnNldHMsIHdoaWNoIHdv
+cmtzIGZvciB0aGUgY29tYm8gbWF0cml4Cj4gYmVjYXVzZSBpdHMgcmVnIGNvdmVycyB0aGUgZW50
+aXJlIGJsb2NrLCB3aGVyZWFzIFBvcnQgQSdzIGNvcGllcyBhcmUgdHdvCj4gaW5kZXBlbmRlbnQg
+cmVnIHJlZ2lvbnMgd2l0aCB1bnJlbGF0ZWQgYWRkcmVzcyBzcGFjZSBpbiBiZXR3ZWVuLCBzbyBo
+ZXJlCj4gaXMgbm8gc2luZ2xlIGJhc2UgdG8gaGFuZyBvZmZzZXRzIGZyb20uIE9uIHRvcCBvZiB0
+aGF0LCByZWdpc3RlcmluZyB0d28KPiBsYW5lIGdyb3VwcyBleHBvc2VzIHR3byBzZXBhcmF0ZSBQ
+SFlzLCB3aGlsZSBkd2MzIGV4cGVjdHMgYSBzaW5nbGUKPiBzdHJ1Y3QgcGh5IGhhbmRsZSB0aGF0
+IGluaXRpYWxpemVzIGFuZCBwb3dlcnMgYm90aCBvcmllbnRhdGlvbiBjb3BpZXMKPiB0b2dldGhl
+ci4KPiAKPiA+PiBBZGRpdGlvbmFsbHksIHRoZSBjb21tb24gb3BzIG9ubHkKPiA+PiBpbXBsZW1l
+bnQgLmluaXQsIHdoaWxlIFBvcnQgQSBhbHNvIG5lZWRzIC5leGl0IGFuZCAucG93ZXJfb24vLnBv
+d2VyX29mZgo+ID4+IHRvIG1hbmFnZSB0aGUgcG93ZXItZG93biBvdmVycmlkZSBhbmQgdGhlIExG
+UFMgUlggZmlsdGVyIHZpYSByZWdpc3RlcnMKPiA+PiB0aGUgY29tYm8gZHJpdmVyIG5ldmVyIHRv
+dWNoZXMuCj4gPj4KPiA+PiBCZWNhdXNlIG9mIHRoYXQsIHRoZSBkcml2ZXIga2VlcHMgaXRzIG93
+biBvcHMgd3JhcHBpbmcgdGhlIHNoYXJlZCBpbml0Cj4gPj4gc2VxdWVuY2UuCj4gPj4KPiA+IAo+
+ID4gR29vZCwgdGhpcyBpcyBmaW5lIGZvciBtZS4gQWNjb3JkaW5nIHRvIG15IGtub3dsZWRnZSwg
+dGhlIGNvbWJvIHBoeSBhbmQKPiA+IHRoZSB0eXBlLUMgcGh5IHNoYXJlIHRoZSBiYXNlIHRoaW5n
+cywgbWF5YmUgeW91IGNvZGUgY2FuIGdvIGRpcmVjdGx5IHRvCj4gPiB0aGUgY29tbW9uIG9wcz8g
+U28gdGhlIGNvbW1vbiB0aGluZyBjYW4gYWxzbyBoYXZlIHRoaXMgZmVhdHVyZSBjb250cm9sLgo+
+IAo+IEknZCByYXRoZXIgbm90IGFkZCAuZXhpdC8ucG93ZXJfb24vLnBvd2VyX29mZiB0byB0aGUg
+Y29tbW9uIG9wcy4gVGhvc2UKPiBvcHMgYWxzbyBiYWNrIHRoZSBjb21ibyBkcml2ZXIncyBVU0Iz
+IGxhbmVzLCBzbyBhZGRpbmcgdGhlbSB0aGVyZSB3b3VsZAo+IGNhdXNlIGR3YzMncyBwb3dlci1v
+ZmYgcGF0aCB0byB0b3VjaCB0aGUgcG93ZXItZG93biBvdmVycmlkZSAoMHgxOCkgYW5kCj4gTEZQ
+UyBSWCBmaWx0ZXIgb24gY29tYm8gbWF0cml4IGxhbmVzIHRoYXQgaGF2ZSBuZXZlciBiZWVuIHBy
+b2dyYW1tZWQgb3IKPiB0ZXN0ZWQgdGhhdCB3YXkuCj4gCj4gU3VwcG9ydGluZyBQb3J0IEEgY2xl
+YW5seSBpbiBwaHktazMtY29tbW9uIHdvdWxkIHJlcXVpcmUgZXh0ZW5kaW5nIHRoZQo+IGdyb3Vw
+IG1vZGVsIHRvIGhhbmRsZSBtdWx0aXBsZSBpbmRlcGVuZGVudCBNTUlPIHJlZ2lvbnMgYW5kIG9w
+dGluZyBsYW5lcwo+IGludG8gdGhlIHBvd2VyL2V4aXQgcmVnaXN0ZXIgd3JpdGVzLCB3aGljaCBh
+ZGRzIHVubmVjZXNzYXJ5IHJpc2sgdG8gdGhlCj4gZXhpc3RpbmcgY29tYm8gZHJpdmVyLiBLZWVw
+aW5nIHRoZSBvcHMgbG9jYWwgdG8gcGh5LWszLXVzYjMuYyB3aGlsZQo+IHNoYXJpbmcgazNfdXNi
+M3BoeV9pbml0X3BvcnQoKSBhdm9pZHMgZGlzdHVyYmluZyBQb3J0cyBC4oCTRC4KPiAKPiAtLSAK
+PiBCZXN0IHJlZ2FyZHMsCj4gSWtlciBQZWRyb3NhCgpHb29kLiBTbyBsZXQncyBrZWVwIHRoaXMg
+dGhpbmcgaW4gdHlwZSBDIFBIWSBvbmx5LgoKUmVnYXJkcywKSW5vY2hpCgpfX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1yaXNjdiBtYWlsaW5nIGxp
+c3QKbGludXgtcmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFk
+Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
