@@ -2,108 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A972606A689
-	for <linux-riscv@archiver.kernel.org>; Fri,  1 Jan 2027 10:15:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4520E606A31F
+	for <linux-riscv@archiver.kernel.org>; Fri,  1 Jan 2027 13:17:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=re4rLk38;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwry7Alw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A542l4NJ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBNQj2V+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xs2mrsCX92JiQMJf0+hyoklnfOqN2QCDi3M/+lPC4+Q=; b=re4rLk389ed9jGjC78tLeEP98J
-	32p8Qi0DiBSd0JDSvcahPDy21V3fDR9LAjLHh4PTUt1XsPcG85qkrvJEdQpHAKRQBkl+9Z89mcYDe
-	L1F9lknLqxTeBHGLDW8Vj41bVih0uJSgxdaejyyhoxZA3BbR5V7YioWQwy5FJyu6Q8Pu7Gi1nNByP
-	WVkBmSQkmso0Obgm+2ZEFMfOAWklMmUDq4cOvGvv3+SHWl9BJJ+jpxLc9yDtHSknQ5I0cwN5XsoBN
-	ZQJ1P1fHhQnWkqMJMBbgjk8w3hyrct+R7m7VJsyIT4QOo2rghb0DrO76c3e5oMYg/MKisObeYs28R
-	9A0ghLIg==;
+	bh=o4kFXMFmI0yG4OOxqL5tksVaAVpoIzy3ryr3GJVCZpE=; b=A542l4NJj8jh+jIWn06NASaeqK
+	lbvxF8MPPt0Z8QiUZn+krSpt0u1oG35L5Djkd9IVgW4cipTiLz2fucCbeT5uWoiTHTjCXNy7I6rT2
+	ulUuJvjswpdpPhcvqgqH0QWsI3KqE03vQcQiiIFImi2GqFzVdg48jOv+y2HMQGrqwME6EGRpbIeki
+	6BrSGD1hxbRU2w+TOBMLKwYlo+naDXmZPkiVx7etSGbMfml3hkDtsGfT28rsfjoq29hL+W56QSxvL
+	p/MdPq8z9y5Ld2p5xXJ5FdHrDjX8kPG7NJWe8rbmmAYY87lzmY+DYgX5Fx4J7N21IVIddTQW4Fj7b
+	Rql0ni/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjZej-000000014mb-3Fqr;
-	Fri, 01 Jan 2027 10:14:41 +0000
+	id 1xjcVm-00000001WeC-3QaM;
+	Fri, 01 Jan 2027 13:17:38 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjZei-000000014mG-1DNg
+	id 1xjcVl-00000001Wds-3c5V
 	for linux-riscv@lists.infradead.org;
-	Fri, 01 Jan 2027 10:14:40 +0000
+	Fri, 01 Jan 2027 13:17:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 083EB44466;
-	Fri,  1 Jan 2027 10:14:40 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798798479;
-	b=1Tb7gDGxd5XY4lYxB/NpkvUWDJv4pOpN3pPWXKizO6yuHXqVgjFK5A+eJQREj3LqR336
-	 rxO5Ak77dP5RUTAsrSCUHsNY4ObyuxLryomVsPaLNdYN2e1aTS0Dw5e95E6512qR2fZC+
-	 f8l0SPCPhtIE9PbMlq35LpzITxAAlkpEXcerwAMInZ8HaM0YwIeAUx7vor2uhvkRRc1Lb
-	 /E/AEnA9QGng04tRNVWu9/hWBjLc50IM3815jX9S6DNqD3jpVGLVoglLceYu9rDuaSmxr
-	 WTOIwhBX3jgepyAAGJh4IVT8VogkE2B5YbZqCdRd02BEY5jtKNqFAWN70wpNv3KyVZA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798798479;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NDrDRu2Ta9QZNJ+O1vl0RH8gEbB5rHF9Es3PUzd3aWk=;
-	b=AVL7b6e9gdYazdTeIQbeVGweOY6gEJYnVFt3gnEvDTEUikMk3wPhbDF0reCRhXkRue2H
-	 fKOEIgU36D5sCNUl2RRrcVRW6uKSvHFYH/5t1XT2Pnl+M8mCzNmAu0NQ/oGj5h3PP2jj7
-	 PavyQGetNNeqGun93QRyhsRzaNynw1wY3ytbS/w2dCWp97F14etky9MR5cJ6hdxgNKn09
-	 T1HExsOAOKapI8raUozdixbhKjL6alliuwPqJbDlQRnXhinRA9U0g0afnE0F7ygLAjmbi
-	 egEJkXhJSBzo6xOd9qDk0N3j4W4NUhQ8jaVlFoUXXHOxc2TNKXbcbn2hR3S1CCHdgbw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 04BB31F000D0;
-	Fri,  1 Jan 2027 10:14:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 39024443BA
+	for <linux-riscv@lists.infradead.org>; Fri,  1 Jan 2027 13:17:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ECCD1F000D3
+	for <linux-riscv@lists.infradead.org>; Fri,  1 Jan 2027 13:17:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798798479;
-	bh=NDrDRu2Ta9QZNJ+O1vl0RH8gEbB5rHF9Es3PUzd3aWk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lwry7AlwAX6/efEPgrOSGTRwnZbuZHIZxbH1WfhzVVU7xUDoMQhEgnIoCO2wUprEd
-	 6KtHy4lKjYsYD2IAnfrwLAGgRyxyEuEeDHtb/czKKDjtrO3dqEgff96qzn8JWnepQY
-	 fH+1TXB/RbWE/bzj4qW2Fjd9xQLtyJFl43G+bIvjLyXf9uS5+K9Cu8m3f6bQ5y4esH
-	 zAHQX99+gxL7n/Psrjn5GO214ePsdIkKPSBEEF0QNH8ORlr2wTRLU0RI99/iwIgrdW
-	 fGIRUycXE12iOKHJfZOodcKhL6rc08Y+SvF0bpHyz9HUgz9QUcJWe+NSMyByRmMtX7
-	 /HnsAW9nulTvg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 81F315505A;
-	Fri,  1 Jan 2027 10:14:38 +0000 (UTC)
-From: Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
-Date: Fri, 01 Jan 2027 18:14:24 +0800
-Subject: [PATCH 2/3] iio: adc: canaan-k230: Add Canaan Kendryte K230 SAR
- ADC driver
+	s=k20260515; t=1798809457;
+	bh=T8ZiAreUcUlhHKRUU4jaIgXd97BStWttFDzNijosZLY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=HBNQj2V+PEegrJad9eEh2k2k93knkhrj0dI55iiXUIc7EY9WyZVIMeIU+TKLiNmPz
+	 daxOakXv8eEIhdvFtOeoDKsBg9H6T+CU22NCC6GnersQwqX7wglFDXijpIv6n181EQ
+	 5U9tSxg8FPoEHQUvOlqga5WQ6MYvo/vbqtjAPtjHXZ4v6DE3q17IpX6Hg/+9m08BdZ
+	 VAa2sTzk9UoGi8/M/ZDIZm25KhGejHcU2q2qouZhbFIU/953zBSLBuKRNhd+HnjAmi
+	 qBU6ZaqByxWVKZyOvpe52WcwxZ83tKCmfvwaccX0YFYx+Bkgg9aUr2KgCF1N4J/asl
+	 qWpvdjlC89cdA==
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5235be7be9so982198466b.2
+        for <linux-riscv@lists.infradead.org>; Fri, 01 Jan 2027 05:17:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEOfcoBIgL6KcbXSIO5c0DPMC27/W7oksbK8Z+NcoxmFj03zNopBB3oQdTAHbLuHfaijM7vMq02vDTyCA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHnTlGc+kHIrtUvhWwgMEC/liBqbxOykEbYWuLFGrYzygcIicdS
+	dYlIKgRJodvV+mjPV7cZzTNcy01DRVsI/G3JO+DRnv7CYBg1UMjO1ApneGVDR09HUVNwnEOq9pM
+	c17WfJN2g42HhoXGjpospECc4mKNHoxM=
+X-Received: by 2002:a17:907:948e:b0:c56:8583:6322 with SMTP id
+ a640c23a62f3a-c59ea943240mr2040215466b.39.1798809454933; Fri, 01 Jan 2027
+ 05:17:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20270101-k230-adc-v1-v1-2-44bda47fdd35@yosoro.hk>
-References: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
-In-Reply-To: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
-To: Albert Wong <nanami@yosoro.hk>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798798472; l=11794;
- i=nanami@yosoro.hk; h=from:subject:message-id;
- bh=yUBtgrib4X6EdLga5orZqMP3lYfDOFr6aQRYBgM7W6o=;
- b=aUrskv69RC6coi/SdV3Vxwt6XyJV+fIb39HxbCbO+b/H0dz9XDA2BJzycd6w0yTj/AdTZk/mU
- wALrKii6xmjD1h97RChn0iUMMDTyt01YKBRw7XjQROOKkB3ipmP528Z
-X-Developer-Key: i=nanami@yosoro.hk; a=ed25519;
- pk=547Q2jsqEWm9bjQGtAn/OBVUeMr6sXvlFoaDP8VMPnc=
-X-Endpoint-Received: by B4 Relay for nanami@yosoro.hk/default with
- auth_id=1742
-X-Original-From: Albert Wong <nanami@yosoro.hk>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-5-ruanjinjie@huawei.com> <300fb448-88cb-48c3-b058-41fd7ef48d9e@huawei.com>
+In-Reply-To: <300fb448-88cb-48c3-b058-41fd7ef48d9e@huawei.com>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 1 Jan 2027 21:17:23 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H5t3cZZeNPdoBtFQLxX1RV1SuWbqtU3bRTki-s2OQQAtg@mail.gmail.com>
+X-Gm-Features: Aa3M54r9HMWYpZgINnHnj9Hh1gBdjnP0qT9Sm0PBh9Qpet_u1Mt261tIUySPD6E
+Message-ID: <CAAhV-H5t3cZZeNPdoBtFQLxX1RV1SuWbqtU3bRTki-s2OQQAtg@mail.gmail.com>
+Subject: Re: [PATCH v9 04/11] LoongArch: kexec_file: Load the other segments
+ with common helpers
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
+	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com, 
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
+	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org, 
+	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org, 
+	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev, 
+	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com, 
+	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com, 
+	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com, blum@kernel.org, 
+	hbathini@linux.ibm.com, qirui.001@bytedance.com, hui.wang@canonical.com, 
+	sohammetha01@gmail.com, guoren@kernel.org, gaohan@iscas.ac.cn, 
+	ionut.nechita@windriver.com, vishal.l.verma@intel.com, seanjc@google.com, 
+	ardb@kernel.org, arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org, 
+	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com, 
+	shradhagupta@linux.microsoft.com, thuth@redhat.com, ebiggers@kernel.org, 
+	me@linux.beauty, mclapinski@google.com, graf@amazon.com, 
+	tangyouling@kylinos.cn, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, kexec@lists.infradead.org
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,410 +97,179 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Reply-To: nanami@yosoro.hk
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Albert Wong <nanami@yosoro.hk>
-
-Add an IIO driver for the 6-channel 12-bit low-speed SAR ADC integrated
-in the Canaan Kendryte K230 SoC, supporting single-shot direct reads and
-voltage scaling from the external AVDD1P8_ADC reference supply.
-
-Datasheet: https://kendryte-download.canaan-creative.com/developer/k230/HDK/K230%E7%A1%AC%E4%BB%B6%E6%96%87%E6%A1%A3/K230_Technical_Reference_Manual_V0.3.1_20241118.pdf
-Signed-off-by: Albert Wong <nanami@yosoro.hk>
----
- MAINTAINERS                       |   7 +
- drivers/iio/adc/Kconfig           |  13 ++
- drivers/iio/adc/Makefile          |   1 +
- drivers/iio/adc/canaan-k230-adc.c | 311 ++++++++++++++++++++++++++++++++++++++
- 4 files changed, 332 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0b3fecac6..7652e8c56 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6208,6 +6208,13 @@ F:	Documentation/devicetree/bindings/mfd/canaan,k210-sysctl.yaml
- F:	drivers/soc/canaan/
- F:	include/soc/canaan/
- 
-+CANAAN/KENDRYTE K230 ADC DRIVER
-+M:	Albert Wong <nanami@yosoro.hk>
-+L:	linux-iio@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/iio/adc/canaan,k230-adc.yaml
-+F:	drivers/iio/adc/canaan-k230-adc.c
-+
- CAPABILITIES
- M:	Serge Hallyn <serge@hallyn.com>
- L:	linux-security-module@vger.kernel.org
-diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-index 560f7c16d..fd57253ea 100644
---- a/drivers/iio/adc/Kconfig
-+++ b/drivers/iio/adc/Kconfig
-@@ -739,6 +739,19 @@ config BERLIN2_ADC
- 	  Marvell Berlin2 ADC driver. This ADC has 8 channels, with one used for
- 	  temperature measurement.
- 
-+config CANAAN_K230_ADC
-+	tristate "Canaan Kendryte K230 SAR ADC driver"
-+	depends on ARCH_CANAAN || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	depends on REGULATOR || COMPILE_TEST
-+	depends on RESET_CONTROLLER || COMPILE_TEST
-+	help
-+	  Say yes here to build support for the 6-channel 12-bit low-speed SAR
-+	  ADC integrated in the Canaan Kendryte K230 SoC.
-+
-+	  This driver can also be built as a module. If so, the module will be
-+	  called canaan-k230-adc.
-+
- config CC10001_ADC
- 	tristate "Cosmic Circuits 10001 ADC driver"
- 	depends on HAS_IOMEM && HAVE_CLK && REGULATOR
-diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
-index 341b78eff..3d2f3c2ac 100644
---- a/drivers/iio/adc/Makefile
-+++ b/drivers/iio/adc/Makefile
-@@ -61,6 +61,7 @@ obj-$(CONFIG_AXP20X_ADC) += axp20x_adc.o
- obj-$(CONFIG_AXP288_ADC) += axp288_adc.o
- obj-$(CONFIG_BCM_IPROC_ADC) += bcm_iproc_adc.o
- obj-$(CONFIG_BERLIN2_ADC) += berlin2-adc.o
-+obj-$(CONFIG_CANAAN_K230_ADC) += canaan-k230-adc.o
- obj-$(CONFIG_CC10001_ADC) += cc10001_adc.o
- obj-$(CONFIG_CPCAP_ADC) += cpcap-adc.o
- obj-$(CONFIG_CROS_EC_PWRMON) += cros_ec_pwrmon.o
-diff --git a/drivers/iio/adc/canaan-k230-adc.c b/drivers/iio/adc/canaan-k230-adc.c
-new file mode 100644
-index 000000000..2e9a55c4e
---- /dev/null
-+++ b/drivers/iio/adc/canaan-k230-adc.c
-@@ -0,0 +1,311 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Canaan Kendryte K230 Low-Speed SAR ADC driver
-+ *
-+ * Copyright (C) 2026 Albert Wong <nanami@yosoro.hk>
-+ *
-+ * Datasheet: K230 Technical Reference Manual V0.3.1
-+ * https://kendryte-download.canaan-creative.com/developer/k230/HDK/K230%E7%A1%AC%E4%BB%B6%E6%96%87%E6%A1%A3/K230_Technical_Reference_Manual_V0.3.1_20241118.pdf
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/err.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/math.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/reset.h>
-+#include <linux/time64.h>
-+#include <linux/types.h>
-+#include <linux/units.h>
-+
-+#include <linux/iio/iio.h>
-+
-+#define K230_ADC_TRIM_REG		0x00
-+#define   K230_ADC_TRIM_OSCAL_EN	BIT(20)
-+#define   K230_ADC_TRIM_INTREFSEL	BIT(4)
-+#define   K230_ADC_TRIM_ENADC		BIT(0)
-+
-+#define K230_ADC_CFG_REG		0x04
-+#define   K230_ADC_CFG_OUTEN		BIT(16)
-+#define   K230_ADC_CFG_SOC		BIT(4)
-+#define   K230_ADC_CFG_INSEL		GENMASK(2, 0)
-+
-+#define K230_ADC_MODE_REG		0x08
-+#define   K230_ADC_MODE_SEL		GENMASK(1, 0)
-+#define   K230_ADC_MODE_SINGLE		0
-+
-+#define K230_ADC_DATA_REG(ch)		(0x14 + (ch) * 4)
-+#define   K230_ADC_DATA_MASK		GENMASK(11, 0)
-+
-+#define K230_ADC_RESOLUTION_BITS	12
-+
-+/*
-+ * TRM V0.3.1 12.7.7 init timing: >= 1 LSADC cycle (2 us at min 500 kHz) before
-+ * deasserting reset, >= 100 us before starting offset calibration, and
-+ * 2048-2064 LSADC cycles for offset calibration.
-+ */
-+#define K230_ADC_RESET_DELAY_US		10
-+#define K230_ADC_CALIB_DELAY_US		100
-+#define K230_ADC_CALIB_CYCLES		2064UL
-+#define K230_ADC_CALIB_MARGIN_US	100
-+#define K230_ADC_CONV_POLL_US		10
-+#define K230_ADC_CONV_TIMEOUT_US	(10 * USEC_PER_MSEC)
-+
-+#define K230_ADC_CHANNEL(index)						\
-+	{								\
-+		.type = IIO_VOLTAGE,					\
-+		.indexed = 1,						\
-+		.channel = (index),					\
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),		\
-+		.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),	\
-+		.datasheet_name = "ADCIN" #index,			\
-+	}
-+
-+struct k230_adc {
-+	void __iomem *base;
-+	/* Serializes single-shot conversions across channels. */
-+	struct mutex lock;
-+	int vref_mv;
-+};
-+
-+static const struct iio_chan_spec k230_adc_channels[] = {
-+	K230_ADC_CHANNEL(0),
-+	K230_ADC_CHANNEL(1),
-+	K230_ADC_CHANNEL(2),
-+	K230_ADC_CHANNEL(3),
-+	K230_ADC_CHANNEL(4),
-+	K230_ADC_CHANNEL(5),
-+};
-+
-+static int k230_adc_read_channel(struct k230_adc *priv, unsigned int channel,
-+				 int *val)
-+{
-+	u32 reg;
-+	int ret;
-+
-+	guard(mutex)(&priv->lock);
-+
-+	/*
-+	 * CFG_REG status bits (OUTEN, EOC, BUSY) are latched read-to-clear and
-+	 * are not cleared by writes; flush any stale flags before starting.
-+	 */
-+	readl(priv->base + K230_ADC_CFG_REG);
-+
-+	writel(FIELD_PREP(K230_ADC_CFG_INSEL, channel) | K230_ADC_CFG_SOC,
-+	       priv->base + K230_ADC_CFG_REG);
-+
-+	/*
-+	 * Because BUSY stays latched alongside OUTEN until CFG_REG is read,
-+	 * poll OUTEN alone so a completed conversion is not discarded.
-+	 */
-+	ret = readl_poll_timeout(priv->base + K230_ADC_CFG_REG, reg,
-+				 reg & K230_ADC_CFG_OUTEN,
-+				 K230_ADC_CONV_POLL_US,
-+				 K230_ADC_CONV_TIMEOUT_US);
-+	if (ret)
-+		return ret;
-+
-+	*val = FIELD_GET(K230_ADC_DATA_MASK,
-+			 readl(priv->base + K230_ADC_DATA_REG(channel)));
-+
-+	return 0;
-+}
-+
-+static int k230_adc_read_raw(struct iio_dev *indio_dev,
-+			     struct iio_chan_spec const *chan,
-+			     int *val, int *val2, long mask)
-+{
-+	struct k230_adc *priv = iio_priv(indio_dev);
-+	int ret;
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW:
-+		ret = k230_adc_read_channel(priv, chan->channel, val);
-+		if (ret)
-+			return ret;
-+
-+		return IIO_VAL_INT;
-+	case IIO_CHAN_INFO_SCALE:
-+		*val = priv->vref_mv;
-+		*val2 = K230_ADC_RESOLUTION_BITS;
-+		return IIO_VAL_FRACTIONAL_LOG2;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const struct iio_info k230_adc_info = {
-+	.read_raw = k230_adc_read_raw,
-+};
-+
-+static void k230_adc_power_down(void *data)
-+{
-+	struct k230_adc *priv = data;
-+	u32 val;
-+
-+	val = readl(priv->base + K230_ADC_TRIM_REG);
-+	val &= ~K230_ADC_TRIM_ENADC;
-+	writel(val, priv->base + K230_ADC_TRIM_REG);
-+}
-+
-+static void k230_adc_reset_assert(void *data)
-+{
-+	struct reset_control *rst = data;
-+
-+	/* Best-effort reset assert on device detach */
-+	reset_control_assert(rst);
-+}
-+
-+static int k230_adc_init(struct device *dev, struct k230_adc *priv,
-+			 struct reset_control *adc_rst,
-+			 unsigned long adc_rate)
-+{
-+	unsigned long calib_us;
-+	u32 val;
-+	int ret;
-+
-+	ret = reset_control_assert(adc_rst);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to assert adc reset\n");
-+
-+	/* Power cycle analog block and select external AVDD1P8_ADC reference. */
-+	val = readl(priv->base + K230_ADC_TRIM_REG);
-+	val &= ~(K230_ADC_TRIM_ENADC | K230_ADC_TRIM_INTREFSEL);
-+	writel(val, priv->base + K230_ADC_TRIM_REG);
-+
-+	val |= K230_ADC_TRIM_ENADC;
-+	writel(val, priv->base + K230_ADC_TRIM_REG);
-+
-+	ret = devm_add_action_or_reset(dev, k230_adc_power_down, priv);
-+	if (ret)
-+		return ret;
-+
-+	fsleep(K230_ADC_RESET_DELAY_US);
-+
-+	ret = reset_control_deassert(adc_rst);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to deassert adc reset\n");
-+
-+	ret = devm_add_action_or_reset(dev, k230_adc_reset_assert, adc_rst);
-+	if (ret)
-+		return ret;
-+
-+	fsleep(K230_ADC_CALIB_DELAY_US);
-+
-+	val |= K230_ADC_TRIM_OSCAL_EN;
-+	writel(val, priv->base + K230_ADC_TRIM_REG);
-+
-+	/*
-+	 * OSCAL_DONE was not observed to assert on the K230 hardware tested.
-+	 * Wait for the full calibration duration instead of relying on it.
-+	 */
-+	calib_us = DIV_ROUND_UP(K230_ADC_CALIB_CYCLES * USEC_PER_SEC, adc_rate) +
-+		   K230_ADC_CALIB_MARGIN_US;
-+	fsleep(calib_us);
-+
-+	val &= ~K230_ADC_TRIM_OSCAL_EN;
-+	writel(val, priv->base + K230_ADC_TRIM_REG);
-+
-+	writel(FIELD_PREP(K230_ADC_MODE_SEL, K230_ADC_MODE_SINGLE),
-+	       priv->base + K230_ADC_MODE_REG);
-+
-+	/* Flush any latched read-to-clear status bits in CFG_REG. */
-+	readl(priv->base + K230_ADC_CFG_REG);
-+
-+	return 0;
-+}
-+
-+static int k230_adc_probe(struct platform_device *pdev)
-+{
-+	struct reset_control *apb_rst, *adc_rst;
-+	struct device *dev = &pdev->dev;
-+	struct iio_dev *indio_dev;
-+	unsigned long adc_rate;
-+	struct k230_adc *priv;
-+	struct clk *clk;
-+	int ret;
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*priv));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	priv = iio_priv(indio_dev);
-+
-+	priv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(priv->base))
-+		return PTR_ERR(priv->base);
-+
-+	clk = devm_clk_get_enabled(dev, "apb");
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to get apb clock\n");
-+
-+	clk = devm_clk_get_enabled(dev, "adc");
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to get adc clock\n");
-+
-+	adc_rate = clk_get_rate(clk);
-+	if (!adc_rate)
-+		return dev_err_probe(dev, -EINVAL, "invalid adc clock rate\n");
-+
-+	ret = devm_regulator_get_enable_read_voltage(dev, "avdd");
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "failed to get avdd voltage\n");
-+
-+	priv->vref_mv = ret / (MICRO / MILLI);
-+
-+	apb_rst = devm_reset_control_get_exclusive_deasserted(dev, "apb");
-+	if (IS_ERR(apb_rst))
-+		return dev_err_probe(dev, PTR_ERR(apb_rst),
-+				     "failed to get apb reset\n");
-+
-+	adc_rst = devm_reset_control_get_exclusive(dev, "adc");
-+	if (IS_ERR(adc_rst))
-+		return dev_err_probe(dev, PTR_ERR(adc_rst),
-+				     "failed to get adc reset\n");
-+
-+	ret = devm_mutex_init(dev, &priv->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = k230_adc_init(dev, priv, adc_rst, adc_rate);
-+	if (ret)
-+		return ret;
-+
-+	indio_dev->name = "k230-adc";
-+	indio_dev->info = &k230_adc_info;
-+	indio_dev->modes = INDIO_DIRECT_MODE;
-+	indio_dev->channels = k230_adc_channels;
-+	indio_dev->num_channels = ARRAY_SIZE(k230_adc_channels);
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static const struct of_device_id k230_adc_of_match[] = {
-+	{ .compatible = "canaan,k230-adc", },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, k230_adc_of_match);
-+
-+static struct platform_driver k230_adc_driver = {
-+	.probe = k230_adc_probe,
-+	.driver = {
-+		.name = "canaan-k230-adc",
-+		.of_match_table = k230_adc_of_match,
-+	},
-+};
-+module_platform_driver(k230_adc_driver);
-+
-+MODULE_AUTHOR("Albert Wong <nanami@yosoro.hk>");
-+MODULE_DESCRIPTION("Canaan Kendryte K230 Low-Speed SAR ADC driver");
-+MODULE_LICENSE("GPL");
-
--- 
-2.56.1
-
-
-
-_______________________________________________
-linux-riscv mailing list
-linux-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-riscv
+SGksIEppbmppZSwKCkp1c3Qgc29tZSBiaWtlc2hlZWRpbmdzLgoKT24gTW9uLCBEZWMgMTQsIDIw
+MjYgYXQgNDowMuKAr1BNIEppbmppZSBSdWFuIDxydWFuamluamllQGh1YXdlaS5jb20+IHdyb3Rl
+Ogo+Cj4KPgo+IOWcqCAyMDI2LzExLzI3IDE4OjA5LCBKaW5qaWUgUnVhbiDlhpnpgZM6Cj4gPiBV
+c2UgdGhlIGNvbW1vbiBzZWdtZW50IGhlbHBlcnMgdG8gbG9hZCB0aGUgZWxmIGNvcmUgaGVhZGVy
+IGFuZCB0aGUgaW5pdHJkCj4gPiBpbnN0ZWFkIG9mIG9wZW4gY29kaW5nIHRoZW0uIFRoZSBpbml0
+cmQgYW5kIHRoZSBjb21tYW5kIGxpbmUgY29tZSBmcm9tCj4gPiB0aGUgaW1hZ2UuCj4gPgo+ID4g
+Q2M6IEh1YWNhaSBDaGVuIDxjaGVuaHVhY2FpQGtlcm5lbC5vcmc+Cj4gPiBDYzogQW5kcmV3IE1v
+cnRvbiA8YWtwbUBsaW51eC1mb3VuZGF0aW9uLm9yZz4KPiA+IENjOiBCYW9xdWFuIEhlIDxiYW9x
+dWFuLmhlQGxpbnV4LmRldj4KPiA+IENjOiBNaWtlIFJhcG9wb3J0IDxycHB0QGtlcm5lbC5vcmc+
+Cj4gPiBTaWduZWQtb2ZmLWJ5OiBKaW5qaWUgUnVhbiA8cnVhbmppbmppZUBodWF3ZWkuY29tPgo+
+ID4gLS0tCj4KPiBIaSBIdWFjYWksIFh1ZXJ1aSwKPgo+IERvIHlvdSBhZ3JlZSB3aXRoIHRoaXMg
+cmV3b3JrPyBBcyBNaWtlIHBvaW50ZWQgb3V0LCB5b3VyIGFja2VkLWJ5IGFuZAo+IHJldmlld2Vk
+LWJ5IGFyZSB2ZXJ5IG11Y2ggbmVlZGVkLgo+Cj4gVGhhbmtzLAo+IEppbmppZQo+Cj4KPiA+ICBh
+cmNoL2xvb25nYXJjaC9pbmNsdWRlL2FzbS9rZXhlYy5oICAgICAgICAgfCAgMyArLQo+ID4gIGFy
+Y2gvbG9vbmdhcmNoL2tlcm5lbC9rZXhlY19lZmkuYyAgICAgICAgICB8ICAzICstCj4gPiAgYXJj
+aC9sb29uZ2FyY2gva2VybmVsL2tleGVjX2VsZi5jICAgICAgICAgIHwgIDMgKy0KPiA+ICBhcmNo
+L2xvb25nYXJjaC9rZXJuZWwvbWFjaGluZV9rZXhlY19maWxlLmMgfCA3MSArKysrKysrLS0tLS0t
+LS0tLS0tLS0tCj4gPiAgNCBmaWxlcyBjaGFuZ2VkLCAyNSBpbnNlcnRpb25zKCspLCA1NSBkZWxl
+dGlvbnMoLSkKPiA+Cj4gPiBkaWZmIC0tZ2l0IGEvYXJjaC9sb29uZ2FyY2gvaW5jbHVkZS9hc20v
+a2V4ZWMuaCBiL2FyY2gvbG9vbmdhcmNoL2luY2x1ZGUvYXNtL2tleGVjLmgKPiA+IGluZGV4IDZi
+ZTEzNmU5ZjBhMC4uYjAwMGU5N2M5NWY2IDEwMDY0NAo+ID4gLS0tIGEvYXJjaC9sb29uZ2FyY2gv
+aW5jbHVkZS9hc20va2V4ZWMuaAo+ID4gKysrIGIvYXJjaC9sb29uZ2FyY2gvaW5jbHVkZS9hc20v
+a2V4ZWMuaAo+ID4gQEAgLTUxLDggKzUxLDcgQEAgaW50IGFyY2hfa2ltYWdlX2ZpbGVfcG9zdF9s
+b2FkX2NsZWFudXAoc3RydWN0IGtpbWFnZSAqaW1hZ2UpOwo+ID4gICNkZWZpbmUgYXJjaF9raW1h
+Z2VfZmlsZV9wb3N0X2xvYWRfY2xlYW51cCBhcmNoX2tpbWFnZV9maWxlX3Bvc3RfbG9hZF9jbGVh
+bnVwCj4gPgo+ID4gIGV4dGVybiBpbnQgbG9hZF9vdGhlcl9zZWdtZW50cyhzdHJ1Y3Qga2ltYWdl
+ICppbWFnZSwKPiA+IC0gICAgICAgICAgICAgdW5zaWduZWQgbG9uZyBrZXJuZWxfbG9hZF9hZGRy
+LCB1bnNpZ25lZCBsb25nIGtlcm5lbF9zaXplLAo+ID4gLSAgICAgICAgICAgICBjaGFyICppbml0
+cmQsIHVuc2lnbmVkIGxvbmcgaW5pdHJkX2xlbiwgY2hhciAqY21kbGluZSwgdW5zaWduZWQgbG9u
+ZyBjbWRsaW5lX2xlbik7Cj4gPiArICAgICAgICAgICAgIHVuc2lnbmVkIGxvbmcga2VybmVsX2xv
+YWRfYWRkciwgdW5zaWduZWQgbG9uZyBrZXJuZWxfc2l6ZSk7Cj4gPiAgI2VuZGlmCj4gPgo+ID4g
+IHR5cGVkZWYgdm9pZCAoKmRvX2tleGVjX3QpKHVuc2lnbmVkIGxvbmcgZWZpX2Jvb3QsCj4gPiBk
+aWZmIC0tZ2l0IGEvYXJjaC9sb29uZ2FyY2gva2VybmVsL2tleGVjX2VmaS5jIGIvYXJjaC9sb29u
+Z2FyY2gva2VybmVsL2tleGVjX2VmaS5jCj4gPiBpbmRleCAyOGExZDA0MjBiYTMuLjQ4MjRjNDc5
+MDdhYyAxMDA2NDQKPiA+IC0tLSBhL2FyY2gvbG9vbmdhcmNoL2tlcm5lbC9rZXhlY19lZmkuYwo+
+ID4gKysrIGIvYXJjaC9sb29uZ2FyY2gva2VybmVsL2tleGVjX2VmaS5jCj4gPiBAQCAtNzcsOCAr
+NzcsNyBAQCBzdGF0aWMgdm9pZCAqZWZpX2tleGVjX2xvYWQoc3RydWN0IGtpbWFnZSAqaW1hZ2Us
+Cj4gPiAgICAgICAgICAgICAgIC8qIFRyeSB0byBsb2FkIGFkZGl0aW9uYWwgZGF0YSAqLwo+ID4g
+ICAgICAgICAgICAgICBrZXJuZWxfc2VnbWVudCA9ICZpbWFnZS0+c2VnbWVudFtrZXJuZWxfc2Vn
+bWVudF9udW1iZXJdOwo+ID4gICAgICAgICAgICAgICByZXQgPSBsb2FkX290aGVyX3NlZ21lbnRz
+KGltYWdlLCBrZXJuZWxfc2VnbWVudC0+bWVtLAo+ID4gLSAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgIGtlcm5lbF9zZWdtZW50LT5tZW1zeiwgaW5pdHJkLAo+ID4gLSAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGluaXRyZF9sZW4sIGNtZGxpbmUsIGNt
+ZGxpbmVfbGVuKTsKPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBr
+ZXJuZWxfc2VnbWVudC0+bWVtc3opOwpUaGlzIGNhbiBiZSBwdXQgaW4gb25lIGxpbmUgYmVjYXVz
+ZSBubyA4MCBjaGFycyBsaW1pdCBub3cuCgo+ID4gICAgICAgICAgICAgICBpZiAoIXJldCkKPiA+
+ICAgICAgICAgICAgICAgICAgICAgICBicmVhazsKPiA+Cj4gPiBkaWZmIC0tZ2l0IGEvYXJjaC9s
+b29uZ2FyY2gva2VybmVsL2tleGVjX2VsZi5jIGIvYXJjaC9sb29uZ2FyY2gva2VybmVsL2tleGVj
+X2VsZi5jCj4gPiBpbmRleCAxYjZiNjQ3NDRjN2YuLjZmZGE0OWRlMzMwZiAxMDA2NDQKPiA+IC0t
+LSBhL2FyY2gvbG9vbmdhcmNoL2tlcm5lbC9rZXhlY19lbGYuYwo+ID4gKysrIGIvYXJjaC9sb29u
+Z2FyY2gva2VybmVsL2tleGVjX2VsZi5jCj4gPiBAQCAtODMsOCArODMsNyBAQCBzdGF0aWMgdm9p
+ZCAqZWxmX2tleGVjX2xvYWQoc3RydWN0IGtpbWFnZSAqaW1hZ2UsCj4gPgo+ID4gICAgICAgLyog
+TG9hZCBhZGRpdGlvbmFsIGRhdGEgKi8KPiA+ICAgICAgIGtlcm5lbF9zZWdtZW50ID0gJmltYWdl
+LT5zZWdtZW50W2tlcm5lbF9zZWdtZW50X251bWJlcl07Cj4gPiAtICAgICByZXQgPSBsb2FkX290
+aGVyX3NlZ21lbnRzKGltYWdlLCBrZXJuZWxfc2VnbWVudC0+bWVtLCBrZXJuZWxfc2VnbWVudC0+
+bWVtc3osCj4gPiAtICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGluaXRyZCwgaW5pdHJk
+X2xlbiwgY21kbGluZSwgY21kbGluZV9sZW4pOwo+ID4gKyAgICAgcmV0ID0gbG9hZF9vdGhlcl9z
+ZWdtZW50cyhpbWFnZSwga2VybmVsX3NlZ21lbnQtPm1lbSwga2VybmVsX3NlZ21lbnQtPm1lbXN6
+KTsKPiA+ICAgICAgIGlmIChyZXQgPCAwKQo+ID4gICAgICAgICAgICAgICBnb3RvIG91dDsKPiA+
+Cj4gPiBkaWZmIC0tZ2l0IGEvYXJjaC9sb29uZ2FyY2gva2VybmVsL21hY2hpbmVfa2V4ZWNfZmls
+ZS5jIGIvYXJjaC9sb29uZ2FyY2gva2VybmVsL21hY2hpbmVfa2V4ZWNfZmlsZS5jCj4gPiBpbmRl
+eCBmMTZkOWFiMTQ3MjYuLjAwOTQwZjIwYjQ1ZSAxMDA2NDQKPiA+IC0tLSBhL2FyY2gvbG9vbmdh
+cmNoL2tlcm5lbC9tYWNoaW5lX2tleGVjX2ZpbGUuYwo+ID4gKysrIGIvYXJjaC9sb29uZ2FyY2gv
+a2VybmVsL21hY2hpbmVfa2V4ZWNfZmlsZS5jCj4gPiBAQCAtMTE1LDE5ICsxMTUsMjAgQEAgc3Rh
+dGljIHZvaWQgY21kbGluZV9hZGRfZWxmY29yZWhkcihzdHJ1Y3Qga2ltYWdlICppbWFnZSwgdW5z
+aWduZWQgbG9uZyAqY21kbGluZV8KPiA+ICAgKiBsb2NhdGlvbnMsIHRoaXMgZnVuY3Rpb24gd2ls
+bCB1bmRvIGNoYW5nZXMgdG8gdGhlIGltYWdlIGFuZCByZXR1cm4gbm9uIHplcm8uCj4gPiAgICov
+Cj4gPiAgaW50IGxvYWRfb3RoZXJfc2VnbWVudHMoc3RydWN0IGtpbWFnZSAqaW1hZ2UsCj4gPiAt
+ICAgICAgICAgICAgICAgICAgICAgdW5zaWduZWQgbG9uZyBrZXJuZWxfbG9hZF9hZGRyLCB1bnNp
+Z25lZCBsb25nIGtlcm5lbF9zaXplLAo+ID4gLSAgICAgICAgICAgICAgICAgICAgIGNoYXIgKmlu
+aXRyZCwgdW5zaWduZWQgbG9uZyBpbml0cmRfbGVuLCBjaGFyICpjbWRsaW5lLCB1bnNpZ25lZCBs
+b25nIGNtZGxpbmVfbGVuKQo+ID4gKyAgICAgICAgICAgICAgICAgICAgIHVuc2lnbmVkIGxvbmcg
+a2VybmVsX2xvYWRfYWRkciwgdW5zaWduZWQgbG9uZyBrZXJuZWxfc2l6ZSkKPiA+ICB7Cj4gPiAt
+ICAgICBpbnQgcmV0ID0gMDsKPiA+ICsgICAgIHN0cnVjdCBrZXhlY19idWYga2J1ZiA9IHsKPiA+
+ICsgICAgICAgICAgICAgLmltYWdlID0gaW1hZ2UsCj4gPiArICAgICAgICAgICAgIC8qIERvbid0
+IGFsbG9jYXRlIGFueXRoaW5nIGJlbG93IHRoZSBrZXJuZWwgKi8KPiA+ICsgICAgICAgICAgICAg
+LmJ1Zl9taW4gPSBrZXJuZWxfbG9hZF9hZGRyICsga2VybmVsX3NpemUsCj4gPiArICAgICAgICAg
+ICAgIC5idWZfbWF4ID0gVUxPTkdfTUFYLAo+ID4gKyAgICAgfTsKPiA+ICAgICAgIHVuc2lnbmVk
+IGxvbmcgY21kbGluZV90bXBsZW4gPSAwOwo+ID4gICAgICAgdW5zaWduZWQgbG9uZyBpbml0cmRf
+bG9hZF9hZGRyID0gMDsKPiA+ICAgICAgIHVuc2lnbmVkIGxvbmcgb3JpZ19zZWdtZW50cyA9IGlt
+YWdlLT5ucl9zZWdtZW50czsKPiA+ICsgICAgIGNoYXIgKmNtZGxpbmUgPSBpbWFnZS0+Y21kbGlu
+ZV9idWY7Cj4gPiAgICAgICBjaGFyICptb2RpZmllZF9jbWRsaW5lID0gTlVMTDsKPiA+IC0gICAg
+IHN0cnVjdCBrZXhlY19idWYga2J1ZiA9IHt9Owo+ID4gLQo+ID4gLSAgICAga2J1Zi5pbWFnZSA9
+IGltYWdlOwo+ID4gLSAgICAgLyogRG9uJ3QgYWxsb2NhdGUgYW55dGhpbmcgYmVsb3cgdGhlIGtl
+cm5lbCAqLwo+ID4gLSAgICAga2J1Zi5idWZfbWluID0ga2VybmVsX2xvYWRfYWRkciArIGtlcm5l
+bF9zaXplOwo+ID4gKyAgICAgaW50IHJldCA9IDA7Ckp1c3QgbXkgb3duIHByZWZlcmVuY2UsIEkg
+d2FudCB0byBkZWNsYXJlIHZhcmlhYmxlcyBmcm9tIHNpbXBsZSB0bwpjb21wbGV4LCBzbyBJIHdh
+bnQgdG8ga2VlcCByZXQgYXQgdGhlIGJlZ2lubmluZyBhbmQga2J1ZiBhdCB0aGUgZW5kLgoKSSBr
+bm93IHRoZXJlIGlzIGEgInJldmVyc2UgZmlyIHRyZWUiIHN0eWxlLCBidXQgSSBkb24ndCBsaWtl
+IGl0IC4uLgoKPiA+Cj4gPiAgICAgICBtb2RpZmllZF9jbWRsaW5lID0ga3phbGxvYyhDT01NQU5E
+X0xJTkVfU0laRSwgR0ZQX0tFUk5FTCk7Cj4gPiAgICAgICBpZiAoIW1vZGlmaWVkX2NtZGxpbmUp
+Cj4gPiBAQCAtMTQwLDc5ICsxNDEsNTEgQEAgaW50IGxvYWRfb3RoZXJfc2VnbWVudHMoc3RydWN0
+IGtpbWFnZSAqaW1hZ2UsCj4gPiAgI2lmZGVmIENPTkZJR19DUkFTSF9EVU1QCj4gPiAgICAgICAv
+KiBMb2FkIGVsZiBjb3JlIGhlYWRlciAqLwo+ID4gICAgICAgaWYgKGltYWdlLT50eXBlID09IEtF
+WEVDX1RZUEVfQ1JBU0gpIHsKPiA+IC0gICAgICAgICAgICAgdm9pZCAqaGVhZGVyczsKPiA+IC0g
+ICAgICAgICAgICAgdW5zaWduZWQgbG9uZyBoZWFkZXJzX3N6Owo+ID4gLQo+ID4gLSAgICAgICAg
+ICAgICByZXQgPSBjcmFzaF9wcmVwYXJlX2hlYWRlcnModHJ1ZSwgJmhlYWRlcnMsICZoZWFkZXJz
+X3N6LCBOVUxMKTsKPiA+IC0gICAgICAgICAgICAgaWYgKHJldCA8IDApIHsKPiA+IC0gICAgICAg
+ICAgICAgICAgICAgICBwcl9lcnIoIlByZXBhcmluZyBlbGYgY29yZSBoZWFkZXIgZmFpbGVkXG4i
+KTsKPiA+ICsgICAgICAgICAgICAgcmV0ID0ga2V4ZWNfcHJlcGFyZV9lbGZfY29yZV9oZWFkZXIo
+aW1hZ2UsIHRydWUsIE5VTEwpOwo+ID4gKyAgICAgICAgICAgICBpZiAocmV0KQo+ID4gICAgICAg
+ICAgICAgICAgICAgICAgIGdvdG8gb3V0X2VycjsKPiA+IC0gICAgICAgICAgICAgfQo+ID4KPiA+
+IC0gICAgICAgICAgICAga2J1Zi5idWZmZXIgPSBoZWFkZXJzOwo+ID4gLSAgICAgICAgICAgICBr
+YnVmLmJ1ZnN6ID0gaGVhZGVyc19zejsKPiA+IC0gICAgICAgICAgICAga2J1Zi5tZW0gPSBLRVhF
+Q19CVUZfTUVNX1VOS05PV047Cj4gPiAtICAgICAgICAgICAgIGtidWYubWVtc3ogPSBoZWFkZXJz
+X3N6Owo+ID4gICAgICAgICAgICAgICBrYnVmLmJ1Zl9hbGlnbiA9IFNaXzY0SzsgLyogbGFyZ2Vz
+dCBzdXBwb3J0ZWQgcGFnZSBzaXplICovCj4gPiAtICAgICAgICAgICAgIGtidWYuYnVmX21heCA9
+IFVMT05HX01BWDsKPiA+ICAgICAgICAgICAgICAga2J1Zi50b3BfZG93biA9IHRydWU7Cj4gPiAr
+ICAgICAgICAgICAgIGtidWYubWVtc3ogPSBpbWFnZS0+ZWxmX2hlYWRlcnNfc3o7Cj4gPgo+ID4g
+LSAgICAgICAgICAgICByZXQgPSBrZXhlY19hZGRfYnVmZmVyKCZrYnVmKTsKPiA+IC0gICAgICAg
+ICAgICAgaWYgKHJldCA8IDApIHsKPiA+IC0gICAgICAgICAgICAgICAgICAgICB2ZnJlZShoZWFk
+ZXJzKTsKPiA+ICsgICAgICAgICAgICAgcmV0ID0ga2V4ZWNfYWRkX2VsZl9jb3JlX2hlYWRlcihp
+bWFnZSwgJmtidWYpOwo+ID4gKyAgICAgICAgICAgICBpZiAocmV0KQo+ID4gICAgICAgICAgICAg
+ICAgICAgICAgIGdvdG8gb3V0X2VycjsKPiA+IC0gICAgICAgICAgICAgfQo+ID4gLQo+ID4gLSAg
+ICAgICAgICAgICBpZiAodW5saWtlbHkoaW1hZ2UtPmVsZl9oZWFkZXJzKSkKPiA+IC0gICAgICAg
+ICAgICAgICAgICAgICB2ZnJlZShpbWFnZS0+ZWxmX2hlYWRlcnMpOwo+ID4gLQo+ID4gLSAgICAg
+ICAgICAgICBpbWFnZS0+ZWxmX2hlYWRlcnMgPSBoZWFkZXJzOwo+ID4gLSAgICAgICAgICAgICBp
+bWFnZS0+ZWxmX2xvYWRfYWRkciA9IGtidWYubWVtOwo+ID4gLSAgICAgICAgICAgICBpbWFnZS0+
+ZWxmX2hlYWRlcnNfc3ogPSBoZWFkZXJzX3N6Owo+ID4gLQo+ID4gLSAgICAgICAgICAgICBrZXhl
+Y19kcHJpbnRrKCJMb2FkZWQgZWxmIGNvcmUgaGVhZGVyIGF0IDB4JWx4IGJ1ZnN6PTB4JWx4IG1l
+bXN6PTB4JWx4XG4iLAo+ID4gLSAgICAgICAgICAgICAgICAgICAgICAgICAgIGltYWdlLT5lbGZf
+bG9hZF9hZGRyLCBrYnVmLmJ1ZnN6LCBrYnVmLm1lbXN6KTsKPiA+Cj4gPiAgICAgICAgICAgICAg
+IC8qIEFkZCB0aGUgbWVtPXNpemVAc3RhcnQgcGFyYW1ldGVyIHRvIHRoZSBjb21tYW5kIGxpbmUg
+Ki8KPiA+ICAgICAgICAgICAgICAgY21kbGluZV9hZGRfbWVtKCZjbWRsaW5lX3RtcGxlbiwgbW9k
+aWZpZWRfY21kbGluZSk7Cj4gPgo+ID4gICAgICAgICAgICAgICAvKiBBZGQgdGhlIGVsZmNvcmVo
+ZHI9c2l6ZUBzdGFydCBwYXJhbWV0ZXIgdG8gdGhlIGNvbW1hbmQgbGluZSAqLwo+ID4gLSAgICAg
+ICAgICAgICBjbWRsaW5lX2FkZF9lbGZjb3JlaGRyKGltYWdlLCAmY21kbGluZV90bXBsZW4sIG1v
+ZGlmaWVkX2NtZGxpbmUsIGhlYWRlcnNfc3opOwo+ID4gKyAgICAgICAgICAgICBjbWRsaW5lX2Fk
+ZF9lbGZjb3JlaGRyKGltYWdlLCAmY21kbGluZV90bXBsZW4sIG1vZGlmaWVkX2NtZGxpbmUsCj4g
+PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgaW1hZ2UtPmVsZl9oZWFkZXJz
+X3N6KTsKVGhlIHNhbWUsIHRoaXMgY2FuIGJlIHB1dCBpbiBvbmUgbGluZS4KCgpIdWFjYWkKCj4g
+PiAgICAgICB9Cj4gPiAgI2VuZGlmCj4gPgo+ID4gICAgICAgLyogTG9hZCBpbml0cmQgKi8KPiA+
+IC0gICAgIGlmIChpbml0cmQpIHsKPiA+IC0gICAgICAgICAgICAga2J1Zi5idWZmZXIgPSBpbml0
+cmQ7Cj4gPiAtICAgICAgICAgICAgIGtidWYuYnVmc3ogPSBpbml0cmRfbGVuOwo+ID4gLSAgICAg
+ICAgICAgICBrYnVmLm1lbSA9IEtFWEVDX0JVRl9NRU1fVU5LTk9XTjsKPiA+IC0gICAgICAgICAg
+ICAga2J1Zi5tZW1zeiA9IGluaXRyZF9sZW47Cj4gPiArICAgICBpZiAoaW1hZ2UtPmluaXRyZF9i
+dWYpIHsKPiA+ICAgICAgICAgICAgICAga2J1Zi5idWZfYWxpZ24gPSAwOwo+ID4gICAgICAgICAg
+ICAgICAvKiB3aXRoaW4gMUdCLWFsaWduZWQgd2luZG93IG9mIHVwIHRvIDMyR0IgaW4gc2l6ZSAq
+Lwo+ID4gICAgICAgICAgICAgICBrYnVmLmJ1Zl9tYXggPSByb3VuZF9kb3duKGtlcm5lbF9sb2Fk
+X2FkZHIsIFNaXzFHKSArICh1bnNpZ25lZCBsb25nKVNaXzFHICogMzI7Cj4gPiAgICAgICAgICAg
+ICAgIGtidWYudG9wX2Rvd24gPSBmYWxzZTsKPiA+Cj4gPiAtICAgICAgICAgICAgIHJldCA9IGtl
+eGVjX2FkZF9idWZmZXIoJmtidWYpOwo+ID4gLSAgICAgICAgICAgICBpZiAocmV0IDwgMCkKPiA+
+ICsgICAgICAgICAgICAgcmV0ID0ga2V4ZWNfYWRkX2luaXRyZChpbWFnZSwgJmtidWYpOwo+ID4g
+KyAgICAgICAgICAgICBpZiAocmV0KQo+ID4gICAgICAgICAgICAgICAgICAgICAgIGdvdG8gb3V0
+X2VycjsKPiA+ICAgICAgICAgICAgICAgaW5pdHJkX2xvYWRfYWRkciA9IGtidWYubWVtOwo+ID4K
+PiA+IC0gICAgICAgICAgICAga2V4ZWNfZHByaW50aygiTG9hZGVkIGluaXRyZCBhdCAweCVseCBi
+dWZzej0weCVseCBtZW1zej0weCVseFxuIiwKPiA+IC0gICAgICAgICAgICAgICAgICAgICAgICAg
+ICBpbml0cmRfbG9hZF9hZGRyLCBrYnVmLmJ1ZnN6LCBrYnVmLm1lbXN6KTsKPiA+IC0KPiA+ICAg
+ICAgICAgICAgICAgLyogQWRkIHRoZSBpbml0cmQ9c3RhcnQsc2l6ZSBwYXJhbWV0ZXIgdG8gdGhl
+IGNvbW1hbmQgbGluZSAqLwo+ID4gICAgICAgICAgICAgICBjbWRsaW5lX2FkZF9pbml0cmQoaW1h
+Z2UsICZjbWRsaW5lX3RtcGxlbiwgbW9kaWZpZWRfY21kbGluZSwgaW5pdHJkX2xvYWRfYWRkcik7
+Cj4gPiAgICAgICB9Cj4gPgo+ID4gLSAgICAgaWYgKGNtZGxpbmVfbGVuICsgY21kbGluZV90bXBs
+ZW4gPiBDT01NQU5EX0xJTkVfU0laRSkgewo+ID4gKyAgICAgaWYgKGltYWdlLT5jbWRsaW5lX2J1
+Zl9sZW4gKyBjbWRsaW5lX3RtcGxlbiA+IENPTU1BTkRfTElORV9TSVpFKSB7Cj4gPiAgICAgICAg
+ICAgICAgIHByX2VycigiQXBwZW5kaW5nIGNvbW1hbmQgbGluZSBleGNlZWRzIENPTU1BTkRfTElO
+RV9TSVpFXG4iKTsKPiA+ICAgICAgICAgICAgICAgcmV0ID0gLUVJTlZBTDsKPiA+ICAgICAgICAg
+ICAgICAgZ290byBvdXRfZXJyOwo+ID4gICAgICAgfQo+ID4KPiA+IC0gICAgIG1lbWNweShtb2Rp
+ZmllZF9jbWRsaW5lICsgY21kbGluZV90bXBsZW4sIGNtZGxpbmUsIGNtZGxpbmVfbGVuKTsKPiA+
+IC0gICAgIGNtZGxpbmUgPSBtb2RpZmllZF9jbWRsaW5lOwo+ID4gLSAgICAgaW1hZ2UtPmFyY2gu
+Y21kbGluZV9wdHIgPSAodW5zaWduZWQgbG9uZyljbWRsaW5lOwo+ID4gKyAgICAgbWVtY3B5KG1v
+ZGlmaWVkX2NtZGxpbmUgKyBjbWRsaW5lX3RtcGxlbiwgY21kbGluZSwgaW1hZ2UtPmNtZGxpbmVf
+YnVmX2xlbik7Cj4gPiArICAgICBpbWFnZS0+YXJjaC5jbWRsaW5lX3B0ciA9ICh1bnNpZ25lZCBs
+b25nKW1vZGlmaWVkX2NtZGxpbmU7Cj4gPgo+ID4gICAgICAgcmV0dXJuIDA7Cj4gPgo+CgpfX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1yaXNjdiBt
+YWlsaW5nIGxpc3QKbGludXgtcmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMu
+aW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJpc2N2Cg==
