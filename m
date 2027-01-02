@@ -2,105 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C505A606A31F
-	for <linux-riscv@archiver.kernel.org>; Fri,  1 Jan 2027 19:12:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B2E9606A31F
+	for <linux-riscv@archiver.kernel.org>; Sat,  2 Jan 2027 08:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kD5gBT8T;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nl9qItCu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nSnwLX+4;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=YyeaePOW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
-	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
+	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4FT4L5Qy3TlNehD41PvjFQ8WbcNxiWv8KN1uZXSKhFM=; b=kD5gBT8TriUQDDsamQkKUX4cIn
-	eH7E1oRYYKZHcw84NyeI5jwMt4axnfYhERMtgdZ0iMPKJ/e3SMCPfRZgulnE21hRhr9Vt7EZYp3B+
-	TGeJNXXjDez1bHlB5X4aZynhkZNv7GI35ERMxYTazUIdFThHnnAhHLTJB7vfWU7YUQXLhvMprlJCD
-	89PmWC6yiwuayCwBhw8lyNSdwfFyh3H1pW7yfIS31FPPrd33hxloCGVA1TIOd76QBF4lgYCyGC0DM
-	mjrOYKLmZRrtNsEktJgs6nrdAR+zkfnMCempkUeECyLiCLrnIT/RX6GuhtEKEpKG3hehtarj7Rr/q
-	ByTTrvjg==;
+	bh=QSwAgIqVQbREtXmUW8JYLKiE6+58Wc5mjwvul1nZ/JI=; b=nSnwLX+4+HzO4R93g7saT+9zAO
+	8efX6ZhDQVEP0YGp2rQwIl1cMr+JQWHxAmU5Pl3AW4BzxXefVRCjYxsRMXQMniqPfj+QBH7eiMtJf
+	E1QcPQkUxYeXAVFRiYTUyCI8lMRkcA94ViCFh3phVkTGLSyyQDJlIWj+7CUftTRvlQ2LAR1LJ6XLA
+	J03ta6+nM6IXvoxXOKr24nkjy/1T7cKZcHF4/QP42aqmJsbbMLXT4W7EWq6XlMYcT2CtlhU8NCREz
+	hcLdvVG4NNujF0oPcJNZImeZN1EIgMkKJuaqqxdqwdsmmKUes2RM0yOotxZ8vNvZ4/6ZUJYhAMeaw
+	+SK7IbhQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xji3H-00000001pSN-1lwh;
-	Fri, 01 Jan 2027 19:12:35 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xjuXs-00000002Fm1-0iCQ;
+	Sat, 02 Jan 2027 08:33:00 +0000
+Received: from smtpbgsg1.qq.com ([54.254.200.92])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xji3F-00000001pSH-3adL
+	id 1xjuXo-00000002FlC-0BJF
 	for linux-riscv@lists.infradead.org;
-	Fri, 01 Jan 2027 19:12:33 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0701F60235;
-	Fri,  1 Jan 2027 19:12:33 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798830752;
-	b=WTbaOAFlJ1gAqctFORpUVd9zZE3FcKUFM7yD9DWiBYTJf09tmQ3hl7H6yGmKXekqVNCh
-	 0QUtqqf7/7OL/XBrJCzI2QvxTP5RZKT+iOgVpYdxmoUsh05RCJ93l28c27tGIbn1wzP8g
-	 h/5ztDVQ5/YrFO5NZML5GNYj7mzJbwquxM26BLUhCPcmELYsDRKS5FHQVEiv+9BECSUg7
-	 XzeQvwpre28OaGw2BWSy8E42cWFa9eBFZFPsl1nnLYcf7tSvdKeTKa+CVeTv5BIKaW9VM
-	 NEVp+bz1Zzs0T0W6KuNY0t8fCVNNsJQuPqE02ohAAIzTVsb+amYCdc6h/Wd7yt7nI+Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798830752;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F8jXTRxUmvplRIOryMt2NrjGmk7JOXIBQMhLyi1YAB0=;
-	b=KTzKMHuUTvvTPPcyqk5xJ+9s/fbhICJAeR3K+prznvyq0toACBIABeOJXviQcMPRcRjQ
-	 +Bk3L1wgdYpHf9Sb3JX6oDl3CL98GPZt+VhZ5awntG5Fkk+Z3ftgYc9YGLJObJK+8uqjK
-	 +CjTgMFVbEa5GLk6PpsQ1FJGDgg2ZEHkuJAXuAcaA7kmRrjCAl8hLmjPv8tga6QeVJHIR
-	 jopaMLY+apeSpaTvQ5mEvzOkZlhzDzNPPN21Lvawnt6w+7UxQZn+JQo8RydrAUrpkSZhV
-	 K7O6JIiVJRqCPUaxM6akYe2D4sjU73wV8fRLZv3yib4QJai1i+hwnaxaIwx5NMmMJdg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 22EE21F000C4;
-	Fri,  1 Jan 2027 19:12:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798830752;
-	bh=F8jXTRxUmvplRIOryMt2NrjGmk7JOXIBQMhLyi1YAB0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nl9qItCuby4rnDGiDNlDh+M6CpdeCI4F92X2sfi6VvVuqasPh+uKNM5ZsYVfPN4iC
-	 /W/+1NnFhKi9fCSovrnXxb0gK1TB9/97Pw7OAHUdkptWapphmbOqa1mhN/M3vPcBeu
-	 fX2ZE1q3MHE7BSPoSD5nYatxX5HFS+iv2LM3YKldZAO/7ww4yhd3CViVhDUVX/qHud
-	 FrzChW3AEGT+ChfthGH7UeabO/NZmuOVom39Ur/LhywjPe4k/MqFsFYOn+kd58Fmhl
-	 IC+tK9ZiCvnthDSHFOfKEpPt17B4ALI75ldKI+ijcygUYh3cZALKIVvzDs8XmVCPRv
-	 hMQy9cDnvpqmQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6AAE15518E;
-	Fri,  1 Jan 2027 19:12:31 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Sat, 02 Jan 2027 03:12:30 +0800
-Subject: [PATCH v2] riscv: cpufeature: Disable Ssqosid when srmcfg is not
- accessible
+	Sat, 02 Jan 2027 08:32:58 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1798878728;
+	bh=UFKqP9R4M1CdFTu9QpPs5crxIshGb6Hx0wdLKW/wmqI=;
+	h=From:Date:Subject:MIME-Version:Message-Id:To;
+	b=YyeaePOWdOdfw1CKJOnfL5MiLHVkN5uh2a9nkbtmZSlyoZv6M+oVQlLI0ij9zow2X
+	 KYqbff2Wd8PVz0IbBMI7S3xf2KVz+yzE95fzgjn5lelfC4d4LsP9EF3H2ZKNA0z84o
+	 zIQlEYs+GDlH0NCoIXu69fttPU2aCmraWzspZUmY=
+X-QQ-mid: zesmtpgz3t1798878721t2b6c7d98
+X-QQ-Originating-IP: jtJH0RDpRHkh6cW2Gqt1KWmr/Ge7av0RSxByd1xin/E=
+Received: from LT-PANJUNZHONG.dc.com ( [120.237.158.181])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sat, 02 Jan 2027 16:31:59 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 18250804215448002171
+EX-QQ-RecipientCnt: 15
+From: Junzhong Pan <panjunzhong@linux.spacemit.com>
+Date: Sat, 02 Jan 2027 16:31:59 +0800
+Subject: [PATCH v7] dt-bindings: usb: ci-hdrc-usb2: add spacemit,k1-usb2
+ compatible
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20270102-riscv-ssqosid-probe-v2-1-81cede590a87@iscas.ac.cn>
-X-B4-Tracking: v=1; b=H4sIAJ36N2sC/32NQQ6DMAwEv4J8rhFOFQQ99R8VhxBM8YXQGEWtU
- P7elAf0OKvd2QOUo7DCrTogchKVsBYwlwr84tYno0yFwTSmJXMljKI+oeorqEy4xTAy2nH0nZl
- bS2yhLLfIs7xP62MovIjuIX7Ok0S/9L8vERI2E7dEXd9bZ+6l5LR2vvYrDDnnL9I7c/y4AAAA
-X-Change-ID: 20261231-riscv-ssqosid-probe-5bbc82f651e5
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Drew Fustini <fustini@kernel.org>, 
- =?utf-8?q?Kornel_Dul=C4=99ba?= <mindal@semihalf.com>
-Cc: Han Gao <rabenda.cn@gmail.com>, linux-riscv@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798830750; l=3695;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=8Kq7aXpJLVOAuHjTY2t/evUlfvbdK6lcrYn5sg9LIVQ=;
- b=zmDK3qsvXQkATMe05reKny/FrDHtCmE3Vw+uBbd2Qm/9KrzTp5f/reKVNVlFJ79eUCWEKVLTx
- a7yF2eC0ooWCeMLWyGt+Pv/UrfaRmLiThizCJ3zxPuTHhVQAZ9pO6od
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Message-Id: <20270102-b4-spacemit-k1-usb2-v7-1-f9ff536be813@linux.spacemit.com>
+X-B4-Tracking: v=1; b=H4sIAP61OGsC/33OTW7DIBAF4KtErEsEA5iZrHqPqgvMT4Pa2JFJr
+ FSR714SqU0Wpss3mvnmXVmJU46F7TZXNsU5lzwONdiXDfN7N3xEnkPNDAR0AiXwXvNydD4e8ol
+ /Sn4uPXCyLiQPqIJBVi+PU0z5clff3mve53Iap+/7k1nepv97s+SCJ0CfgKIB6F+/8nC+bH8Xt
+ 348sBs8wwMjgesY3DBhlYaUnDCyiaknDOw6pirmoxVkkDqhqInpP0wKQeuYrhgEwmgU6ECuiZk
+ HJmWjmamYAa8QyHvXtZt1z1ijWVcx7ciFgBot4Cq2LMsPx8QwaEACAAA=
+X-Change-ID: 20260812-b4-spacemit-k1-usb2-97adfc283d58
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Xu Yang <xu.yang_2@nxp.com>, 
+ Peng Fan <peng.fan@nxp.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Peter Chen <peter.chen@kernel.org>, linux-usb@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, spacemit@lists.linux.dev, 
+ linux-riscv@lists.infradead.org, 
+ Junzhong Pan <panjunzhong@linux.spacemit.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798878720; l=4047;
+ i=panjunzhong@linux.spacemit.com; s=20260306; h=from:subject:message-id;
+ bh=c+BOjCdTPJDRk92mbVmG0twmATESR/SRvviJyBEqOfA=;
+ b=Jw/DIo5Mcl7PCblDn8qlP0i2iHFEKrPfrndxV1TfQD3Coa3cTsXO1nRdDAxrxrFcgWeSatx3S
+ LIRRBa4dJR5BF3ObbqL1RkSRhY35yiEuZeSbxM0lbWql7wpqGXgfeyE
+X-Developer-Key: i=panjunzhong@linux.spacemit.com; a=ed25519;
+ pk=bY08BOg2T9H93/jG8fEE/tVmdXoQQMp9M2rtzPFoyJg=
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: NnJXkLMqCgkX/TA6nxc6UV9vGisyf6rROUeUy46SSIoeXrnmpcJOKF3m
+	0yCAA2vYjjiIP7jCf6kANJsGJHyH1jZ/zK00UepD2wjBdcZYn8k3g8R4cp7otjG1l1pxZCZ
+	8coRCmrY/lfQu1QmvCgmMO+juTWGeaEGO4xpsg9QGf8cIuCYsl1rTZZ4wURtnrLQPhKPIzt
+	281/hPMN2SqLmb21fkMobnnKoyazHg/Bm1y8dIPidzM5KoEeJC0BoojSeJM8A5PoIc03I64
+	unXv7hbGY9FGGuojWpxGaYPh59Gs1O9PK8Ri3xtAeS43hJOlA6tF6biOyjTj3zTeFy+nCXO
+	Kz5qi9HTfDkVmdVUNm4ekwCb1YDAXdbMMcr+Vcmrb4JXtC/nuwKCQwJSIA+Ri/vPY7ZaZzs
+	k2bGnlRUy6TENlaGtHIsixT+jnYNoxeUnkrJjZ7UVK+c/XxQ3eRW8IzTIYFweMqw9Rwr8NV
+	PqMt+vs0GgAzrA9eQdSNodtGpJYr0biAEmA+pDXBRmrUWzARD+Fs8JNzAujEgg/81CsZ2wr
+	2oG2E+FFkZeLNoVdAEjImgjHDr8BmJkc877zCC27crx0HSPOFwoFhRw5+mTXmKKTmqwCfHv
+	VPvQ9D8T6ys/yIJRNT52Db16sDcLXXRInsjSsNWUcotWBBpHwKVR2gjaeeL/aN1Frf2PA1v
+	0FFH30RWOsko1mFi+D4lq4w2trqfhB+esQBy5hwQd8Z/qouATVRmpXl4zxF5JfpSQJ9Uot9
+	LIMtsBkcOj2porITNcxyhcdGnMiaqjuDBQIxc7GLt5RmYn3ZhTnUKsfgy617H7s+4VAZsRr
+	ZuJWX7Z3Jzn68wH0QgoUMRN41Zge1s/x0a0jBreNcqBK/wyV974lFX9nhcg/ye/r8H0ZvWo
+	9+qsut7m2Uor0lSnPWfa5DNqPobIDoifueU7yEapVZyzV/heW2TaVeq2khSYGlKn1RLTO7v
+	q88JBm0N3g7d7OdgYkkXkEWWJlPh53hmnk/vM54YAXzEg0Dsg4+SnkSkS93vK5CeBudP/Mi
+	Ah0UWesK7zUp+rtWkDoftaoxRaV0qJVRH/EGWAP9xvxyxzTyve5qh5Vj/h8tsXfJTi2eqBY
+	JQAZC97iMvFTJFZ2G1ZXJTpgT30WdCGmcE80yQPodEq7n8CB2wNHeiuQAFkmMNo5lIvMarX
+	wntorB5/pPKrLrw8rPUvnPNdEQ==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20270102_003256_920261_F0CA357B 
+X-CRM114-Status: GOOD (  14.68  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,118 +111,124 @@ List-Post: <mailto:linux-riscv@lists.infradead.org>
 List-Help: <mailto:linux-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
  <mailto:linux-riscv-request@lists.infradead.org?subject=subscribe>
-Reply-To: gaohan@iscas.ac.cn
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Han Gao <gaohan@iscas.ac.cn>
+The USB2.0 controller on the SpacemiT K1 SoC is dual-role capable but
+has no internal OTG registers, this requires flags which disable
+related features set in platform data. Add a compatible string to match
+the platform data.
 
-If the firmware lists Ssqosid but S-mode cannot access srmcfg, the first
-context switch panics:
+Chipidea USB2 Controller on SpacemiT K1 requires 1 clock and 1 reset to
+work, add constraints for it.
 
-  Oops - illegal instruction [#1]
-  epc : __schedule+0x680/0x10a8
-  badaddr: 0000000018169073 cause: 0000000000000002
-
-Probe srmcfg on the boot hart and disable Ssqosid if the access traps.
-The probe relies on exception fixups, so make RISCV_ISA_SSQOSID depend
-on MMU.
-
-Fixes: 326ba66db949 ("riscv: Add support for srmcfg CSR from Ssqosid extension")
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+Signed-off-by: Junzhong Pan <panjunzhong@linux.spacemit.com>
 ---
-Tested on Lanxin LX500, and in QEMU with ssqosid added to riscv,isa-extensions.
+The SpacemiT K1 SoC has two USB2.0 controllers, one has Dual-Role
+support, but the hardware has no internal OTG registers, the other is
+Host only. These controllers are compatible with Chipidea USB2 driver
+with some flags set and reset control support.
+
+This series is based on 7.4.
+
+The driver patches have already been merged into the usb-next branch of
+Greg's usb tree (https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git),
+so this revision only contains the dt-binding.
 ---
+Changes in v7:
+- rebase on 7.4
+- drop the driver patches which are merged into the usb-next branch
+  of Greg's usb tree
+- dt-bindings: add the clock-names constraint and drop the redundant resets
+  minItems for spacemit,k1-usb2
+- drop the tags from the binding patch, the binding has changed since they
+  were given
+- Link to v6: https://lore.kernel.org/r/20261119-b4-spacemit-k1-usb2-v6-0-4a9add848728@linux.spacemit.com
+
+Changes in v6:
+- split the devicetree and defconfig patches out into separate series
+- rebase on 7.4-rc3 to pick up the devm_kmalloc_obj() treewide, which avoids
+  a conflict in ci_hdrc_usb2.c
+- Link to v5: https://lore.kernel.org/r/20261117-b4-spacemit-k1-usb2-v5-0-52c3829cca69@linux.spacemit.com
+
+Changes in v5:
+- rebase on 7.4-rc1
+- drop the ci_hdrc_usb2_priv struct as sashiko suggested
+- Link to v4: https://lore.kernel.org/r/20261009-b4-spacemit-k1-usb2-v4-0-2d98e5324d9a@linux.spacemit.com
+
+Changes in v4:
+- drop irrelevant Tested-by tags collected by b4
+- collect Reviewd-by from Yixun
+- Link to v3: https://lore.kernel.org/r/20260927-b4-spacemit-k1-usb2-v3-0-ce7095896039@linux.spacemit.com
+
+Changes in v3:
+- collect tags
+- merge the two dt-binding commits
+- use local variables when acquiring devm managed clock/reset
+- drop manual clk_disable_unprepare() from the remove path
+- enable related drivers as modules in defconfig
+- Link to v2: https://lore.kernel.org/r/20260908-b4-spacemit-k1-usb2-v2-0-f07342ffa051@linux.spacemit.com
+
 Changes in v2:
-- Make RISCV_ISA_SSQOSID depend on MMU and only probe when it is enabled,
-  fixes the !MMU build (kernel test robot)
-- Link to v1: https://lore.kernel.org/r/20261231-riscv-ssqosid-probe-v1-1-0de6118995a2@iscas.ac.cn
+- rebase on 7.3-rc1 and collect tags
+- reorder the usbphy and usb nodes in k1-bananapi-f3
+- add constraint for spacemit,k1-usb2 in dt-binding
+- add OrangePi RV2 device-tree change
+- use devm_clk_get_optional_enabled() for driver according to sashiko's advice
+- Link to v1: https://lore.kernel.org/r/20260812-b4-spacemit-k1-usb2-v1-0-f28cf29e522b@linux.spacemit.com
 ---
- arch/riscv/Kconfig             |  2 +-
- arch/riscv/kernel/cpufeature.c | 27 ++++++++++++++++++++++++++-
- 2 files changed, 27 insertions(+), 2 deletions(-)
+ Documentation/devicetree/bindings/usb/ci-hdrc-usb2.yaml | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index 5d1bab5ff33166ce49de0b78e212315255757a77..cf6e39cd26898fd24e58daa40720aede274ecedc 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -592,7 +592,7 @@ config RISCV_ISA_SVNAPOT
+diff --git a/Documentation/devicetree/bindings/usb/ci-hdrc-usb2.yaml b/Documentation/devicetree/bindings/usb/ci-hdrc-usb2.yaml
+index 620b564914d4..31e570ca2000 100644
+--- a/Documentation/devicetree/bindings/usb/ci-hdrc-usb2.yaml
++++ b/Documentation/devicetree/bindings/usb/ci-hdrc-usb2.yaml
+@@ -25,6 +25,7 @@ properties:
+           - nvidia,tegra124-udc
+           - nxp,s32g2-usb
+           - qcom,ci-hdrc
++          - spacemit,k1-usb2
+       - items:
+           - enum:
+               - nvidia,tegra114-ehci
+@@ -113,6 +114,20 @@ allOf:
+           maxItems: 2
+         clock-names:
+           maxItems: 2
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: spacemit,k1-usb2
++    then:
++      properties:
++        clocks:
++          maxItems: 1
++        clock-names:
++          maxItems: 1
++      required:
++        - clocks
++        - resets
  
- config RISCV_ISA_SSQOSID
- 	bool "Ssqosid extension support for supervisor mode Quality of Service ID"
--	depends on 64BIT
-+	depends on 64BIT && MMU
- 	default n
- 	help
- 	  Adds support for the Ssqosid ISA extension (Supervisor-mode
-diff --git a/arch/riscv/kernel/cpufeature.c b/arch/riscv/kernel/cpufeature.c
-index 42abd59c2cca5e49209949fe8108c61636a0bc64..33018a11a39f37479f66222547123553fe8909b4 100644
---- a/arch/riscv/kernel/cpufeature.c
-+++ b/arch/riscv/kernel/cpufeature.c
-@@ -17,6 +17,7 @@
- #include <linux/of.h>
- #include <asm/acpi.h>
- #include <asm/alternative.h>
-+#include <asm/asm-extable.h>
- #include <asm/bugs.h>
- #include <asm/cacheflush.h>
- #include <asm/cpufeature.h>
-@@ -384,6 +385,30 @@ static int riscv_ext_ssccfg_validate(const struct riscv_isa_ext_data *data,
- 	return -EPROBE_DEFER;
- }
+ unevaluatedProperties: false
  
-+#ifdef CONFIG_RISCV_ISA_SSQOSID
-+static int riscv_ext_ssqosid_validate(const struct riscv_isa_ext_data *data,
-+				      const unsigned long *isa_bitmap)
-+{
-+	/* Firmware may list Ssqosid without setting mstateen0.SRMCFG */
-+	asm goto("1:	csrr	t0, " __stringify(CSR_SRMCFG) "\n"
-+		 "2:	csrw	" __stringify(CSR_SRMCFG) ", t0\n"
-+		 _ASM_EXTABLE(1b, %l[fault])
-+		 _ASM_EXTABLE(2b, %l[fault])
-+		 : : : "t0" : fault);
-+
-+	return 0;
-+fault:
-+	pr_warn_once("Ssqosid detected in ISA string, disabling as srmcfg is not accessible\n");
-+	return -EINVAL;
-+}
-+#else
-+static int riscv_ext_ssqosid_validate(const struct riscv_isa_ext_data *data,
-+				      const unsigned long *isa_bitmap)
-+{
-+	return 0;
-+}
-+#endif
-+
- static const unsigned int riscv_zk_sub_exts[] = {
- 	RISCV_ISA_EXT_ZBKB,
- 	RISCV_ISA_EXT_ZBKC,
-@@ -689,7 +714,7 @@ const struct riscv_isa_ext_data riscv_isa_ext[] = {
- 	__RISCV_ISA_EXT_DATA(sscofpmf, RISCV_ISA_EXT_SSCOFPMF),
- 	__RISCV_ISA_EXT_DATA(sscsrind, RISCV_ISA_EXT_SSCSRIND),
- 	__RISCV_ISA_EXT_SUPERSET(ssnpm, RISCV_ISA_EXT_SSNPM, riscv_xlinuxenvcfg_exts),
--	__RISCV_ISA_EXT_DATA(ssqosid, RISCV_ISA_EXT_SSQOSID),
-+	__RISCV_ISA_EXT_DATA_VALIDATE(ssqosid, RISCV_ISA_EXT_SSQOSID, riscv_ext_ssqosid_validate),
- 	__RISCV_ISA_EXT_DATA(sstc, RISCV_ISA_EXT_SSTC),
- 	__RISCV_ISA_EXT_DATA(svade, RISCV_ISA_EXT_SVADE),
- 	__RISCV_ISA_EXT_DATA_VALIDATE(svadu, RISCV_ISA_EXT_SVADU, riscv_ext_svadu_validate),
 
 ---
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261231-riscv-ssqosid-probe-5bbc82f651e5
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20260812-b4-spacemit-k1-usb2-97adfc283d58
 
 Best regards,
 -- 
-Han Gao <gaohan@iscas.ac.cn>
-
+Junzhong Pan <panjunzhong@linux.spacemit.com>
 
 
 _______________________________________________
