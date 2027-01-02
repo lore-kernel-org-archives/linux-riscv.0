@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF5D7606A684
-	for <linux-riscv@archiver.kernel.org>; Sat,  2 Jan 2027 10:16:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18D4E606A686
+	for <linux-riscv@archiver.kernel.org>; Sat,  2 Jan 2027 10:16:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jQXGm+c/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj4XonR7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gWiylQrK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIJRGOLU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=os/Jl5K2lPWHA98vUHnLuphY4DwGRi0bgVjyoqZMT8Y=; b=jQXGm+c/PMZQrNWmwc6pHf1rc7
-	pkVsjwUO4RvcG4Tb+wVdcXuacrhfjr717f/97lvw7hUjVORK8sYuqzlnvRB6Q6x0d80WEMvoTK0E/
-	IVYMI9c4OlIsRzrzRgQG7JALbIKoc23LsnwgvU5RQ/2pmrsnnOcjQ7y7vjMIn8WNTtb/7m2nnP6Mb
-	LNu8Z5EKBsgdM7dslMf126lnxha+GvkKzNwQiUD5RLGHTVGK0oS0t8gDDzDFm45aF3lyAN1a/UfU1
-	Mr3kxmi9i+i+2BBH3D7yW90k6ixu6twQD6IOqlJs9DpIT4y1w4iMbr4fNeVaY3jfz3Zy19d4484BP
-	mc+MTQag==;
+	bh=wR0vYKQLue0GkI/9OcJh46zekGEFCp03eLmsWlUXqEc=; b=gWiylQrKg/vtfTgYr3BnOhVNC0
+	78orM5Qc6fIuGGsikuuZwPkHC84l3ZCUXthjAmKP3JnciSwFeqVjaBHBSwjM+lthuq5D11iky2qo+
+	R4SNsuIRUZaW53dN1nsREFkHf6C6cK+yH2J3zrMOCmH3R/ZzT7oBUI+k04AsWbaUQY14zvbUBiIDI
+	ZZBAPFu5MrRkMdiEyLLskNmihc2bafeiQl7XoY5gIB5GhDCi6OfebZHgJKp5m3/pq3vMpK9jFFqWA
+	w5SVSTUyGJLMRBuCLkpYk2E/O+48OHVCxV0o9OKKZabz0KcJF5Ydko2VDTFZuGek5QmHZ4R0czQ5P
+	tciGbUZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwAE-00000002MPs-3ix0;
-	Sat, 02 Jan 2027 10:16:43 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xjwAI-00000002MQw-3dF7;
+	Sat, 02 Jan 2027 10:16:46 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwAD-00000002MOf-27aC
+	id 1xjwAH-00000002MQb-228o
 	for linux-riscv@lists.infradead.org;
-	Sat, 02 Jan 2027 10:16:41 +0000
+	Sat, 02 Jan 2027 10:16:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 216A5441E7;
-	Sat,  2 Jan 2027 10:16:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7ADC31F000CA;
-	Sat,  2 Jan 2027 10:16:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id E6C3343A12;
+	Sat,  2 Jan 2027 10:16:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 487621F000CA;
+	Sat,  2 Jan 2027 10:16:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798885001;
-	bh=qLfcUxoAZC14uwASreGrT91QtukO20vbQD1ys3zsVgg=;
+	s=k20260515; t=1798885004;
+	bh=mgggDqQbuvi3fdjLHycv+sgUc5xFDa6vrph+2kbu1Os=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gj4XonR7y8GYGCBpUVc3zqrfcq7Blh1POvMN2JX+FPHaIzsMYEDmDYsWRJbP1A8vI
-	 npJilIAC+thWt0VgqcpNE73kTen1iekVt1i5cCOlooE8y4sfUn7Jin+cPaMVqPVnx+
-	 o3f6gbv9XkdeXWTESDfnnzIb5j0uKmjwdopuo1sQbiSGLSPeU7y7pqN4ofWJe/8y0m
-	 b6bPbv2T5WoK0VmlaMAE0pWuseFK+sO4yAv3WBF2ynJmj4dn4edKlEP7l1P9SUHI25
-	 aHchsA9KGAnw+Hj3ZUeKPb2J8pG4+WKsx2x7HVLA8/6EZQx/pQzHbtBqWdrjGLvoZ/
-	 xHzcJwKLW++0Q==
+	b=DIJRGOLU2grWcScIVCAtsn5H7zNcv6+wuHvT6Gnyp+o4MiNm1PaC7bbXkS9LdVixI
+	 i2Ov0/tpMqtSjtG0UkYF+M7vNt9Yww5SedPlC/7VRfF+DwfDyFzSBpQ/jiwmed1D/A
+	 pKeMwiAz2Hcbg8qZGhb81LqGYfhkIqJuChvG57jZ9RoitCuS9AxjTlwU7LSHH0gcLq
+	 TRd/RP7ATbkc3TaKPtUnJairgLl8Hvg4lznXTK69hnQ9ehZpM7gsVsNBCwi4oWD5me
+	 k1O86qWWmrdb4kW8SZi15qIQh76pBRx38E0LIE/8o1nm2i2jJxPMtZ4BRT/2djaf2F
+	 TPIPGNFU47vxw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -64,9 +64,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v5 01/10] tpm: vtpm_proxy: Use atomic bit operations on proxy_dev->state
-Date: Sat,  2 Jan 2027 12:16:18 +0200
-Message-ID: <20270102101627.2103016-2-jarkko@kernel.org>
+Subject: [PATCH v5 02/10] tpm: vtpm_proxy: Allow /dev/vtpmx after -EFAULT
+Date: Sat,  2 Jan 2027 12:16:19 +0200
+Message-ID: <20270102101627.2103016-3-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270102101627.2103016-1-jarkko@kernel.org>
 References: <20270102101627.2103016-1-jarkko@kernel.org>
@@ -91,215 +91,85 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Clearing one flag with &= or setting one with |= reads and writes all
-of proxy_dev->state. Taking proxy_dev->buf_lock in only one of two
-concurrent writers cannot prevent a lost update:
+A failed copy prevents the /dev/vtpmx end point from retrying the same
+request:
 
-1. vtpm_proxy_fops_undo_open() reads proxy_dev->state under buf_lock
-   to clear STATE_OPENED_FLAG.
-2. vtpm_proxy_work() sets STATE_REGISTERED_FLAG without buf_lock after
-   tpm_chip_register() succeeds.
-3. vtpm_proxy_fops_undo_open() writes back the old value with
-   STATE_OPENED_FLAG cleared, losing STATE_REGISTERED_FLAG.
-4. vtpm_proxy_delete_device() skips tpm_chip_unregister().
+1. vtpm_proxy_fops_read() discards the request on -EFAULT.
+2. vtpm_proxy_fops_write() rejects the next write() with -EIO.
 
-Use set_bit() and clear_bit() for all writers and test_bit() for
-readers.
+Fix:
 
-Fixes: c4484f791c94 ("tpm: vtpm_proxy: conditionally call tpm_chip_unregister")
+1. Keep proxy_dev->buffer and proxy_dev->req_len intact if copy_to_user()
+   fails.
+2. Keep STATE_WAIT_RESPONSE_FLAG set if copy_from_user() fails or count
+   is zero.
+
+Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 50 +++++++++++++++++--------------
- 1 file changed, 27 insertions(+), 23 deletions(-)
+ drivers/char/tpm/tpm_vtpm_proxy.c | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index b81fd2a537df..106d2384f8cf 100644
+index 106d2384f8cf..66fd723ea529 100644
 --- a/drivers/char/tpm/tpm_vtpm_proxy.c
 +++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -11,6 +11,7 @@
-  */
- 
- #include <linux/types.h>
-+#include <linux/bitops.h>
- #include <linux/spinlock.h>
- #include <linux/uaccess.h>
- #include <linux/wait.h>
-@@ -25,6 +26,13 @@
- 
- #define VTPM_PROXY_REQ_COMPLETE_FLAG  BIT(0)
- 
-+enum {
-+	STATE_OPENED_FLAG,
-+	STATE_WAIT_RESPONSE_FLAG,
-+	STATE_REGISTERED_FLAG,
-+	STATE_DRIVER_COMMAND,		/* sending a driver specific command */
-+};
-+
- struct proxy_dev {
- 	struct tpm_chip *chip;
- 
-@@ -34,11 +42,7 @@ struct proxy_dev {
- 
- 	struct mutex buf_lock;       /* protect buffer and flags */
- 
--	long state;                  /* internal state */
--#define STATE_OPENED_FLAG        BIT(0)
--#define STATE_WAIT_RESPONSE_FLAG BIT(1)  /* waiting for emulator response */
--#define STATE_REGISTERED_FLAG	 BIT(2)
--#define STATE_DRIVER_COMMAND     BIT(3)  /* sending a driver specific command */
-+	unsigned long state;
- 
- 	size_t req_len;              /* length of queued TPM request */
- 	size_t resp_len;             /* length of queued TPM response */
-@@ -78,13 +82,13 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
+@@ -78,7 +78,7 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
+ {
+ 	struct proxy_dev *proxy_dev = filp->private_data;
+ 	size_t len;
+-	int sig, rc;
++	int sig;
  
  	sig = wait_event_interruptible(proxy_dev->wq,
  		proxy_dev->req_len != 0 ||
--		!(proxy_dev->state & STATE_OPENED_FLAG));
-+		!test_bit(STATE_OPENED_FLAG, &proxy_dev->state));
- 	if (sig)
- 		return -EINTR;
- 
- 	mutex_lock(&proxy_dev->buf_lock);
- 
--	if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
-+	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		return -EPIPE;
- 	}
-@@ -103,7 +107,7 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 	proxy_dev->req_len = 0;
- 
- 	if (!rc)
--		proxy_dev->state |= STATE_WAIT_RESPONSE_FLAG;
-+		set_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
-@@ -131,18 +135,18 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
- 
- 	mutex_lock(&proxy_dev->buf_lock);
- 
--	if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
-+	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		return -EPIPE;
- 	}
- 
- 	if (count > sizeof(proxy_dev->buffer) ||
--	    !(proxy_dev->state & STATE_WAIT_RESPONSE_FLAG)) {
-+	    !test_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
+@@ -102,18 +102,17 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
  		return -EIO;
  	}
  
--	proxy_dev->state &= ~STATE_WAIT_RESPONSE_FLAG;
-+	clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
- 
+-	rc = copy_to_user(buf, proxy_dev->buffer, len);
++	if (copy_to_user(buf, proxy_dev->buffer, len)) {
++		mutex_unlock(&proxy_dev->buf_lock);
++		return -EFAULT;
++	}
++
+ 	memset(proxy_dev->buffer, 0, len);
  	proxy_dev->req_len = 0;
- 
-@@ -182,7 +186,7 @@ static __poll_t vtpm_proxy_fops_poll(struct file *filp, poll_table *wait)
- 	if (proxy_dev->req_len)
- 		ret |= EPOLLIN | EPOLLRDNORM;
- 
--	if (!(proxy_dev->state & STATE_OPENED_FLAG))
-+	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state))
- 		ret |= EPOLLHUP;
+-
+-	if (!rc)
+-		set_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
++	set_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
  
  	mutex_unlock(&proxy_dev->buf_lock);
-@@ -201,7 +205,7 @@ static void vtpm_proxy_fops_open(struct file *filp)
- {
- 	struct proxy_dev *proxy_dev = filp->private_data;
  
--	proxy_dev->state |= STATE_OPENED_FLAG;
-+	set_bit(STATE_OPENED_FLAG, &proxy_dev->state);
+-	if (rc)
+-		return -EFAULT;
+-
+ 	return len;
  }
  
- /**
-@@ -214,7 +218,7 @@ static void vtpm_proxy_fops_undo_open(struct proxy_dev *proxy_dev)
- {
- 	mutex_lock(&proxy_dev->buf_lock);
- 
--	proxy_dev->state &= ~STATE_OPENED_FLAG;
-+	clear_bit(STATE_OPENED_FLAG, &proxy_dev->state);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
-@@ -271,7 +275,7 @@ static int vtpm_proxy_tpm_op_recv(struct tpm_chip *chip, u8 *buf, size_t count)
- 	/* process gone ? */
- 	mutex_lock(&proxy_dev->buf_lock);
- 
--	if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
-+	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		return -EPIPE;
- 	}
-@@ -339,13 +343,13 @@ static int vtpm_proxy_tpm_op_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz,
+@@ -146,15 +145,18 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
  		return -EIO;
  	}
  
--	if (!(proxy_dev->state & STATE_DRIVER_COMMAND) &&
-+	if (!test_bit(STATE_DRIVER_COMMAND, &proxy_dev->state) &&
- 	    vtpm_proxy_is_driver_command(chip, buf, count))
+-	clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
+-
+-	proxy_dev->req_len = 0;
++	if (!count) {
++		mutex_unlock(&proxy_dev->buf_lock);
++		return 0;
++	}
+ 
+ 	if (copy_from_user(proxy_dev->buffer, buf, count)) {
+ 		mutex_unlock(&proxy_dev->buf_lock);
  		return -EFAULT;
- 
- 	mutex_lock(&proxy_dev->buf_lock);
- 
--	if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
-+	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		return -EPIPE;
  	}
-@@ -355,7 +359,7 @@ static int vtpm_proxy_tpm_op_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz,
- 	proxy_dev->req_len = count;
- 	memcpy(proxy_dev->buffer, buf, count);
  
--	proxy_dev->state &= ~STATE_WAIT_RESPONSE_FLAG;
 +	clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
++	proxy_dev->req_len = 0;
+ 	proxy_dev->resp_len = count;
  
  	mutex_unlock(&proxy_dev->buf_lock);
- 
-@@ -386,7 +390,7 @@ static bool vtpm_proxy_tpm_req_canceled(struct tpm_chip  *chip, u8 status)
- 
- 	mutex_lock(&proxy_dev->buf_lock);
- 
--	ret = !(proxy_dev->state & STATE_OPENED_FLAG);
-+	ret = !test_bit(STATE_OPENED_FLAG, &proxy_dev->state);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
-@@ -411,11 +415,11 @@ static int vtpm_proxy_request_locality(struct tpm_chip *chip, int locality)
- 
- 	tpm_buf_append_u8(buf, locality);
- 
--	proxy_dev->state |= STATE_DRIVER_COMMAND;
-+	set_bit(STATE_DRIVER_COMMAND, &proxy_dev->state);
- 
- 	rc = tpm_transmit_cmd(chip, buf, 0, "attempting to set locality");
- 
--	proxy_dev->state &= ~STATE_DRIVER_COMMAND;
-+	clear_bit(STATE_DRIVER_COMMAND, &proxy_dev->state);
- 
- 	if (rc < 0)
- 		return rc;
-@@ -455,7 +459,7 @@ static void vtpm_proxy_work(struct work_struct *work)
- 	if (rc)
- 		vtpm_proxy_fops_undo_open(proxy_dev);
- 	else
--		proxy_dev->state |= STATE_REGISTERED_FLAG;
-+		set_bit(STATE_REGISTERED_FLAG, &proxy_dev->state);
- }
- 
- /*
-@@ -596,7 +600,7 @@ static void vtpm_proxy_delete_device(struct proxy_dev *proxy_dev)
- 	 */
- 	vtpm_proxy_fops_undo_open(proxy_dev);
- 
--	if (proxy_dev->state & STATE_REGISTERED_FLAG)
-+	if (test_bit(STATE_REGISTERED_FLAG, &proxy_dev->state))
- 		tpm_chip_unregister(proxy_dev->chip);
- 
- 	vtpm_proxy_delete_proxy_dev(proxy_dev);
 -- 
 2.47.3
 
