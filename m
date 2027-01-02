@@ -2,48 +2,48 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8274B606A31F
-	for <linux-riscv@archiver.kernel.org>; Sat,  2 Jan 2027 10:17:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3A5606A684
+	for <linux-riscv@archiver.kernel.org>; Sat,  2 Jan 2027 12:50:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Dnrj2/lp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8+bUyH7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XEr6V7S4;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sil0z/t3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=a2ZZIhL+qTEPs3x1LE2+0bWVPzdm3bZ1tcvp7ay+PGs=; b=Dnrj2/lp9aukF9CgtYlOf6gDom
-	ZGMlepdf8VJGga5SyVf+ruruDslREaW8KuI1C7gj3Ic6b/ZJS2AJGb5pJlpUKo3bSyMw/eT1kYhSS
-	XvYaVqJyk2/FsDLf4cZuvYfDh9uOX2KIAqHSl9Ag7d9J9kNw02fohu1BcQ4YqIrPQcgnEHUz03Inc
-	ptdznPchS3ZwjY+GnZatA3QnL9TsQHCI8zGHMa8OitkuA4M7RzYKyL3QFgalgn6msjaeNkGqVlAgb
-	RjMOkpH4suywhIzlEAWHdXmK2BZtB1csmPIkM6W9EoriQn5JwibYWyeYYqNVsJWyJcxkxtcrXanb6
-	Eyr6C31A==;
+	bh=UU2di+tQRzByyZUAdsvDamhRsLfqICXixPescat+O2Y=; b=XEr6V7S42o66kjheukFeDI02ew
+	OUuNMI4a06LhJS2aTwnIXACCDhnf7VUy1d+o9PJABATG7RvNKbSQESnKbP5IY9fCbqv/riAYHzMVZ
+	5riwFut04ylq0vH/xmnSNQ2giXvJ2hqcjRDbbjvD+awB8kaYMP/Uvfre6+WNhXzH17PXnoUgliMAt
+	UtztFiZkuQXcnikWDIyi7LYdhrepIHbr4t/+xa+ZeNPwOOAJw7gKb7pdy6udbWTFNZM9MMSwr+Vsm
+	2GHB/WJC1wC8JUGa4+m1nEjXsBx0WfhUxz8V92WSV/ocodtcdnGwXAVlG2YiCT03CoV0OStbP4T7e
+	5/ifaGvg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwAn-00000002Mt1-3eX3;
-	Sat, 02 Jan 2027 10:17:17 +0000
+	id 1xjyZE-00000002W14-3MQu;
+	Sat, 02 Jan 2027 12:50:40 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwAl-00000002Mpf-3UGv
+	id 1xjyZE-00000002W0o-070a
 	for linux-riscv@lists.infradead.org;
-	Sat, 02 Jan 2027 10:17:16 +0000
+	Sat, 02 Jan 2027 12:50:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 3C37060F74;
-	Sat,  2 Jan 2027 10:17:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6A0641F000EB;
-	Sat,  2 Jan 2027 10:17:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 2745060E97;
+	Sat,  2 Jan 2027 12:50:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 58D671F000C4;
+	Sat,  2 Jan 2027 12:50:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798885034;
-	bh=uzcKbLoz+V299EHMTAEdv0Hj++Jn/jghesCnM9Y2r2w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S8+bUyH7FuzAGliSEwI8TMBJNT3lU21K2gRvKGt7E7pBE7rNNOPRiJxchlsFIslEp
-	 Ywr0LPbPOqc64EofTpfLd+AteEn6d9iOL/BHBptDm+JCdNy2CdsfoNPYPtk/d8n8v8
-	 yoT5Wwz+CcVvneJsSAk+s8/b9gcdmoMoqgUVTupVgjCR/zNLUiAdxoXuXtMfL+2x+M
-	 PlfEq2fgq1zIWqVnihzsUSIe90V0dU1fFYS4BLnszeQzgyAyFfJy9RI3rl7WbvFiAw
-	 XIQzrisc+FEBuJc0BXtJUJULmZzWM6kMVk1329Qnnl9UfIK8NoK1e1gZAe5BWNUvFm
-	 42FSRTsY/wzKw==
+	s=k20260515; t=1798894238;
+	bh=rjjTV1zmgdDyFzlZOnIKWYEmh/d+ny8r/5qQ6XvcSdw=;
+	h=From:To:Cc:Subject:Date;
+	b=Sil0z/t3UCf4DAStMz3m47jWKDzkAyf5O4z12070QUSgTeh9LaEdLlH69fGysvCGc
+	 mcrQfvBjVo49sLf8jRHTun37j+KZwbUvB8H0M534Xpx+kT/ehM96c4+bfsH9OcagRL
+	 oJ0s1u5YtKCcyo5wJMiuDN9oPqiLfiqJdb2ch19PuwEgLxz/l9ZvPQ/9eQ5MmAJu5D
+	 KAD8mlTMmG18BLSj4CJ2ydiULRQP9rHCxgJSfN0XT3A/bhb387d94WlaB6dC+0HpXO
+	 E7glBeWw50ZlCFrMeByjGYL8zP20W6ORvNhbGg2y/LqtH7UBp3s8c82xkmMKgesHGG
+	 +RtZGK21Z4nDQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -64,12 +64,10 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH RFC v5 10/10] tpm: vtpm_proxy: Register tpm0 synchronously in vtpm_module_init()
-Date: Sat,  2 Jan 2027 12:16:27 +0200
-Message-ID: <20270102101627.2103016-11-jarkko@kernel.org>
+Subject: [PATCH v6 00/10] tpm: vtpm_proxy: vTPM proxy driver refurbishment
+Date: Sat,  2 Jan 2027 14:50:17 +0200
+Message-ID: <20270102125027.2306243-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20270102101627.2103016-1-jarkko@kernel.org>
-References: <20270102101627.2103016-1-jarkko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-riscv@lists.infradead.org
@@ -84,321 +82,155 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-riscv" <linux-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Queuing proxy_dev->work from vtpm_module_init() would allow ima_init()
-to call tpm_default_chip() before tpm_chip_register() finishes.
+OVERVIEW
+========
 
-Copy the statically linked 64-bit ELF executable from table->data to
-/vtpm_proxy on ramfs. Start the TPM 2.0 emulator with the file descriptor
-from vtpm_proxy_create_device() as fd 0. Call tpm_chip_register()
-synchronously.
+The vTPM proxy driver is used in SoC development on FPGA prototypes [1],
+but it has two problems there:
 
-Release the server file with __fput_sync(). If the emulator has already
-exited, fput() would keep a dead tpm0 registered until PID 1 returns to
-user mode, after init_ima().
+1. TPM initialization is slow because the driver polls for responses. I
+   ran into this a few years ago while working on a RISC-V SoC.
+2. The emulator cannot be deployed at boot time. It is started from
+   userspace, which is too late for IMA.
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- Documentation/admin-guide/efi-stub.rst        |  31 +++-
+On a RISC-V SoC in the FPGA pre-production phase, a TPM can sometimes run
+in machine mode, hosted by OpenSBI. The firmware then uses the Physical
+Memory Protection (PMP) registers to keep the kernel from accessing the
+TPM's private memory.
+
+BREAKDOWN
+=========
+
+  01    Use atomic bit operations on proxy_dev->state.
+  02-04 Allow retries after -EFAULT, honor O_NONBLOCK in read() and
+        report EPOLLOUT only while waiting for a response.
+  05-06 Cancel pending proxy_dev->work on close and queue it only after
+        copy_to_user() succeeds in vtpmx_ioc_new_dev().
+  07    Wait for a response on proxy_dev->wq instead of polling.
+  08-10 Register tpm0 before ima_init() on x86-64 (RFC).
+
+REFERENCES
+==========
+
+[1] https://lore.kernel.org/r/ayezc_NFWte7eKo7@kernel.org/
+
+CHANGES
+=======
+
+v6:
+- Refer to [vtpms] instead of /dev/vtpmx in the subject and message of
+  patch 02. /dev/vtpmx does not implement read() and write().
+- Reserve the emulator's pages right after e820__memblock_setup(). v5
+  reserved them in efi_init(), before the E820 table was trimmed and .brk
+  reserved. If mtrr_trim_uncached_memory() dropped the pages from the
+  direct map, the driver would take a page fault.
+- Refuse a table below 1 MiB. v5 released such pages to the page
+  allocator, although the kernel keeps that range reserved.
+
+v5:
+- Use the vtpm_proxy name throughout patches 08-10. Rename
+  LINUX_EFI_VTPM_GUID to LINUX_EFI_VTPM_PROXY_GUID without changing the
+  GUID itself. Rename /vtpm on the emulator's ramfs to /vtpm_proxy.
+- Accept vtpm_proxy_elf= when the firmware does not support Secure Boot.
+  v4 stopped the boot if the SecureBoot variable did not exist.
+- Use the last vtpm_proxy_elf= option if it is repeated, so that the boot
+  loader can override CONFIG_CMDLINE. v4 stopped the boot.
+- Do not use the emulator when AMD SME is active. The EFI stub writes it
+  to memory before encryption is enabled, so the kernel would read
+  garbage.
+- Release the server file with __fput_sync(). In v4, if the emulator
+  exited right after registration, tpm0 stayed registered and IMA waited
+  for up to two command timeouts of 120 seconds each.
+- Mount the emulator's root without SB_KERNMOUNT so that Landlock accepts
+  rules on it.
+- Set the mode of /dev/null to 0666, as init_mknod() applies the umask.
+- Add vtpm_proxy_elf= to kernel-parameters.txt and document that the
+  emulator runs as UID 0 without capabilities.
+
+v4:
+- Drop v3 patch 08. Using WQ_UNBOUND for tpm-vtpm did not reduce the
+  median time to start eight vTPMs concurrently.
+- Add RFC patches 08-10 to test IMA with a vTPM before mounting the
+  root device.
+
+v3:
+- Retain the dedicated tpm-vtpm workqueue. Registrations waiting for
+  userspace could exhaust the active slots on system_dfl_long_wq and
+  stall unrelated work. Use alloc_workqueue() with WQ_UNBOUND so that
+  registrations queued on the same CPU can run concurrently.
+
+v2:
+- Report EPOLLWRNORM alongside EPOLLOUT and wake pollers waiting only
+  for POLLWRNORM when read() consumes a request.
+- Return EPOLLERR alongside EPOLLHUP so that select() with only writefds
+  set does not block indefinitely if tpm_chip_register() fails.
+- Use wait_event_idle_timeout() so that khungtaskd does not report the
+  sender as hung while waiting for a response. TPM2_CreatePrimary can
+  take up to 300 seconds.
+
+VERSIONS
+========
+
+[v5] https://lore.kernel.org/r/20270102101627.2103016-1-jarkko@kernel.org/
+[v4] https://lore.kernel.org/r/20261224122500.2024904-1-jarkko@kernel.org/
+[v3] https://lore.kernel.org/r/20261220174406.2545901-1-jarkko@kernel.org/
+[v2] https://lore.kernel.org/r/20261220164551.1836126-1-jarkko@kernel.org/
+[v1] https://lore.kernel.org/r/20261220155457.1497298-1-jarkko@kernel.org/
+
+Cc: linux-doc@vger.kernel.org
+Cc: linux-efi@vger.kernel.org
+Cc: linux-hardening@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-riscv@lists.infradead.org
+Cc: x86@kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Stefan Berger <stefanb@linux.ibm.com>
+
+Jarkko Sakkinen (10):
+  tpm: vtpm_proxy: Use atomic bit operations on proxy_dev->state
+  tpm: vtpm_proxy: Allow retrying [vtpms] I/O after -EFAULT
+  tpm: vtpm_proxy: Honor O_NONBLOCK in vtpm_proxy_fops_read()
+  tpm: vtpm_proxy: Gate EPOLLOUT on STATE_WAIT_RESPONSE_FLAG
+  tpm: vtpm_proxy: Cancel proxy_dev->work instead of flushing it
+  tpm: vtpm_proxy: Queue proxy_dev->work after copy_to_user()
+  tpm: vtpm_proxy: Wait for the response in vtpm_proxy_tpm_op_send()
+  efi/libstub: Install the LINUX_EFI_VTPM_PROXY_GUID configuration table
+  x86/efi: Reserve the pages allocated by efi_vtpm_proxy_load()
+  tpm: vtpm_proxy: Register tpm0 synchronously in vtpm_module_init()
+
+ Documentation/admin-guide/efi-stub.rst        |  31 +-
  .../admin-guide/kernel-parameters.txt         |   9 +
- drivers/char/tpm/Kconfig                      |  14 ++
- drivers/char/tpm/tpm_vtpm_proxy.c             | 162 +++++++++++++++++-
- 4 files changed, 212 insertions(+), 4 deletions(-)
+ arch/x86/include/asm/efi.h                    |   6 +
+ arch/x86/kernel/setup.c                       |   1 +
+ arch/x86/platform/efi/efi.c                   |  96 ++++
+ drivers/char/tpm/Kconfig                      |  14 +
+ drivers/char/tpm/tpm_vtpm_proxy.c             | 422 +++++++++++-------
+ .../firmware/efi/libstub/efi-stub-helper.c    |  15 +
+ drivers/firmware/efi/libstub/efistub.h        |   8 +
+ drivers/firmware/efi/libstub/file.c           |  80 +++-
+ drivers/firmware/efi/libstub/x86-stub.c       |  16 +
+ include/linux/efi.h                           |  16 +
+ 12 files changed, 543 insertions(+), 171 deletions(-)
 
-diff --git a/Documentation/admin-guide/efi-stub.rst b/Documentation/admin-guide/efi-stub.rst
-index f8e7407698bd..6722c88d3817 100644
---- a/Documentation/admin-guide/efi-stub.rst
-+++ b/Documentation/admin-guide/efi-stub.rst
-@@ -51,9 +51,7 @@ The "initrd=" option
- --------------------
- 
- Like most boot loaders, the EFI stub allows the user to specify
--multiple initrd files using the "initrd=" option. This is the only EFI
--stub-specific command line parameter, everything else is passed to the
--kernel when it boots.
-+multiple initrd files using the "initrd=" option.
- 
- The path to the initrd file must be an absolute path from the
- beginning of the ESP, relative path names do not work. Also, the path
-@@ -83,6 +81,33 @@ is passed to bzImage.efi.
-    It is also possible to provide an initrd using a Linux-specific UEFI
-    protocol at boot time. See :ref:`pe-coff-entry-point` for details.
- 
-+The "vtpm_proxy_elf=" option
-+----------------------------
-+
-+On x86-64, a test kernel built with ``CONFIG_TCG_VTPM_PROXY_EFI=y`` can
-+start a TPM 2.0 emulator before IMA looks up the default TPM. Boot the
-+kernel through its EFI PE entry point with Secure Boot disabled and no
-+other TPM. For example::
-+
-+    fs0:\> bzImage.efi vtpm_proxy_elf=\EFI\Linux\vtpm_proxy
-+
-+Supply an absolute ASCII path on the same volume as the kernel. If the
-+option is repeated, the last path is used. The emulator must be a
-+statically linked 64-bit ELF executable for x86-64 no larger than 16 MiB.
-+It runs as UID 0 without capabilities, has a private ramfs root and
-+receives the read/write vTPM proxy server file descriptor as fd 0. It must
-+handle SetLocality and TPM 2.0 commands without opening ``/dev/vtpmx``. No
-+initramfs is required.
-+
-+Use a trusted emulator and boot volume. IMA cannot measure the emulator
-+before it starts. Its PCRs do not reflect firmware measurements. Check
-+that the emulator registered as ``tpm0`` before using the IMA results.
-+
-+The EFI stub stops the boot if it cannot load the file. Boot continues
-+without the emulator if AMD Secure Memory Encryption (SME) is active, or
-+if the kernel cannot execute the emulator or register the TPM within ten
-+seconds.
-+
- The "dtb=" option
- -----------------
- 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 5a93e125b70e..e02714202a7a 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -8612,6 +8612,15 @@ Kernel parameters
- 	vt.underline=	[VT] Default color for underlined text; 0-15.
- 			Default: 3 = cyan.
- 
-+	vtpm_proxy_elf=	[X86-64,EFI,TPM,EARLY]
-+			Format: <path>
-+			Absolute path to a TPM 2.0 emulator on the EFI volume
-+			holding the kernel. The EFI stub loads it, and the
-+			kernel registers it as tpm0 before IMA initializes.
-+			For testing only. Requires Secure Boot to be disabled
-+			and CONFIG_TCG_VTPM_PROXY_EFI=y.
-+			See Documentation/admin-guide/efi-stub.rst.
-+
- 	watchdog timers	[HW,WDT] For information on watchdog timers,
- 			see Documentation/watchdog/watchdog-parameters.rst
- 			or other driver-specific files in the
-diff --git a/drivers/char/tpm/Kconfig b/drivers/char/tpm/Kconfig
-index 35aff3003a32..9ee6e5bffa4e 100644
---- a/drivers/char/tpm/Kconfig
-+++ b/drivers/char/tpm/Kconfig
-@@ -237,6 +237,20 @@ config TCG_VTPM_PROXY
- 	  /dev/vtpmX and a server-side file descriptor on which the vTPM
- 	  can receive commands.
- 
-+config TCG_VTPM_PROXY_EFI
-+	bool "Start a vTPM proxy emulator from the EFI System Partition for testing"
-+	depends on TCG_VTPM_PROXY=y && X86_64 && EFI_STUB && DEBUG_KERNEL
-+	depends on BINFMT_ELF && !STATIC_USERMODEHELPER
-+	help
-+	  Use vtpm_proxy_elf= to specify the path to a TPM 2.0 emulator on
-+	  the kernel's EFI volume. Supply a statically linked 64-bit ELF
-+	  executable for x86-64. The emulator inherits the server file
-+	  descriptor as fd 0 and starts before IMA initializes.
-+
-+	  Use only on test systems with a trusted boot volume and Secure
-+	  Boot disabled. The emulator controls the TPM responses and is
-+	  not measured by IMA. If unsure, say N.
-+
- config TCG_FTPM_TEE
- 	tristate "TEE based fTPM Interface"
- 	depends on TEE && OPTEE
-diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index fddc79e917fb..79b70a85599a 100644
---- a/drivers/char/tpm/tpm_vtpm_proxy.c
-+++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -21,6 +21,12 @@
- #include <linux/anon_inodes.h>
- #include <linux/poll.h>
- #include <linux/compat.h>
-+#include <linux/efi.h>
-+#include <linux/fs_struct.h>
-+#include <linux/init_syscalls.h>
-+#include <linux/major.h>
-+#include <linux/mount.h>
-+#include <linux/umh.h>
- 
- #include "tpm.h"
- 
-@@ -612,6 +618,136 @@ static struct miscdevice vtpmx_miscdev = {
- 	.fops = &vtpmx_fops,
- };
- 
-+#ifdef CONFIG_TCG_VTPM_PROXY_EFI
-+struct vtpm_proxy_helper {
-+	struct file *server;
-+	struct pid *pid;
-+	struct delayed_work timeout;
-+};
-+
-+static int __init vtpm_proxy_prepare_root(const char *path)
-+{
-+	const struct linux_efi_vtpm_proxy *table = __va(efi_vtpm_proxy.base);
-+	struct file_system_type *type;
-+	struct path root;
-+	struct file *file;
-+	loff_t pos = 0;
-+	ssize_t len;
-+	int rc;
-+
-+	type = get_fs_type("ramfs");
-+	if (!type)
-+		return -ENODEV;
-+	root.mnt = vfs_kern_mount(type, 0, "ramfs", NULL);
-+	put_filesystem(type);
-+	if (IS_ERR(root.mnt))
-+		return PTR_ERR(root.mnt);
-+	root.dentry = root.mnt->mnt_root;
-+	set_fs_root(current->fs, &root);
-+	set_fs_pwd(current->fs, &root);
-+	mntput(root.mnt);
-+
-+	rc = init_mkdir("/dev", 0755);
-+	if (rc)
-+		return rc;
-+	rc = init_mknod("/dev/null", S_IFCHR | 0666,
-+			new_encode_dev(MKDEV(MEM_MAJOR, 3)));
-+	if (rc)
-+		return rc;
-+	/* init_mknod() applies the umask. */
-+	rc = init_chmod("/dev/null", 0666);
-+	if (rc)
-+		return rc;
-+
-+	file = filp_open(path, O_WRONLY | O_CREAT | O_EXCL, 0500);
-+	if (IS_ERR(file))
-+		return PTR_ERR(file);
-+	len = kernel_write(file, table->data, efi_vtpm_proxy.size, &pos);
-+	/* Drop write access before kernel_execve() opens the executable. */
-+	__fput_sync(file);
-+	if (len < 0)
-+		return len;
-+	return len == efi_vtpm_proxy.size ? 0 : -EIO;
-+}
-+
-+static int __init vtpm_proxy_init_helper(struct subprocess_info *info,
-+					 struct cred *cred)
-+{
-+	struct vtpm_proxy_new_dev dev = { .flags = VTPM_PROXY_FLAG_TPM2 };
-+	struct vtpm_proxy_helper *helper = info->data;
-+	struct file *file;
-+	int rc;
-+
-+	rc = vtpm_proxy_prepare_root(info->path);
-+	if (rc)
-+		return rc;
-+
-+	file = vtpm_proxy_create_device(&dev);
-+	if (IS_ERR(file))
-+		return PTR_ERR(file);
-+	if (dev.fd || dev.tpm_num) {
-+		put_unused_fd(dev.fd);
-+		fput(file);
-+		return -EBUSY;
-+	}
-+
-+	/* Pin the proxy until registration finishes even if the helper exits. */
-+	helper->server = get_file(file);
-+	fd_install(dev.fd, file);
-+	cred->cap_bset = CAP_EMPTY_SET;
-+	cred->cap_inheritable = CAP_EMPTY_SET;
-+	helper->pid = get_task_pid(current, PIDTYPE_PID);
-+	return 0;
-+}
-+
-+static void __init vtpm_proxy_timeout(struct work_struct *work)
-+{
-+	struct vtpm_proxy_helper *helper = container_of(to_delayed_work(work),
-+						       struct vtpm_proxy_helper, timeout);
-+
-+	vtpm_proxy_fops_undo_open(helper->server->private_data);
-+}
-+
-+static int __init vtpm_proxy_register_efi_chip(struct vtpm_proxy_helper *helper)
-+{
-+	struct proxy_dev *proxy_dev = helper->server->private_data;
-+	struct tpm_chip *chip = proxy_dev->chip;
-+	bool timed_out;
-+	int rc;
-+
-+	INIT_DELAYED_WORK_ONSTACK(&helper->timeout, vtpm_proxy_timeout);
-+	schedule_delayed_work(&helper->timeout, 10 * HZ);
-+	rc = tpm_chip_register(chip);
-+	timed_out = !cancel_delayed_work_sync(&helper->timeout);
-+	destroy_delayed_work_on_stack(&helper->timeout);
-+	if (!rc && !timed_out && chip->nr_allocated_banks) {
-+		set_bit(STATE_REGISTERED_FLAG, &proxy_dev->state);
-+		dev_info(&chip->dev, "Registered EFI vTPM proxy emulator\n");
-+		return 0;
-+	}
-+
-+	vtpm_proxy_fops_undo_open(proxy_dev);
-+	if (!rc)
-+		tpm_chip_unregister(chip);
-+	kill_pid(helper->pid, SIGKILL, 1);
-+	if (timed_out)
-+		return -ETIMEDOUT;
-+	return rc ?: -ENODEV;
-+}
-+
-+static int __init vtpm_proxy_start_helper(struct vtpm_proxy_helper *helper)
-+{
-+	static char *argv[] __initdata = { "/vtpm_proxy", NULL };
-+	struct subprocess_info *info;
-+
-+	info = call_usermodehelper_setup(argv[0], argv, NULL, GFP_KERNEL,
-+					 vtpm_proxy_init_helper, NULL, helper);
-+	if (!info)
-+		return -ENOMEM;
-+	return call_usermodehelper_exec(info, UMH_WAIT_EXEC);
-+}
-+#endif
-+
- static int __init vtpm_module_init(void)
- {
- 	int rc;
-@@ -619,7 +755,8 @@ static int __init vtpm_module_init(void)
- 	workqueue = create_workqueue("tpm-vtpm");
- 	if (!workqueue) {
- 		pr_err("couldn't create workqueue\n");
--		return -ENOMEM;
-+		rc = -ENOMEM;
-+		goto out;
- 	}
- 
- 	rc = misc_register(&vtpmx_miscdev);
-@@ -627,6 +764,29 @@ static int __init vtpm_module_init(void)
- 		pr_err("couldn't create vtpmx device\n");
- 		destroy_workqueue(workqueue);
- 	}
-+out:
-+#ifdef CONFIG_TCG_VTPM_PROXY_EFI
-+	if (efi_vtpm_proxy.size) {
-+		struct linux_efi_vtpm_proxy *table = __va(efi_vtpm_proxy.base);
-+		size_t len = PAGE_ALIGN(struct_size(table, data,
-+						    efi_vtpm_proxy.size));
-+		struct vtpm_proxy_helper helper = {};
-+		int err = rc ?: vtpm_proxy_start_helper(&helper);
-+
-+		/* UMH_WAIT_EXEC has finished copying the executable to ramfs. */
-+		free_reserved_area(table, (void *)table + len, -1,
-+				   "vTPM proxy");
-+		if (!err)
-+			err = vtpm_proxy_register_efi_chip(&helper);
-+		if (err)
-+			pr_err("Cannot start EFI vTPM proxy emulator: %d\n",
-+			       err);
-+		/* fput() would defer the release until after init_ima(). */
-+		if (helper.server)
-+			__fput_sync(helper.server);
-+		put_pid(helper.pid);
-+	}
-+#endif
- 
- 	return rc;
- }
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 -- 
 2.47.3
 
