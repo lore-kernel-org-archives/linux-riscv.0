@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EAB2606A683
-	for <linux-riscv@archiver.kernel.org>; Sat,  2 Jan 2027 10:17:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3499D606A31F
+	for <linux-riscv@archiver.kernel.org>; Sat,  2 Jan 2027 10:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=al6Nsaje;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EM8sD2G9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AJf5BBZW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en0BSGxy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uVPsjUvbB/iU/FNr3dVQvVUp1vadU8/000hmHVHE814=; b=al6Nsajeo2cDytbTQ5mHVv+iSa
-	wzef7ynphhsuZlIHAudNz3GBK/rvcqxdV1ZE+2KPwXDXvDLH2TgoF7hmGaNR0ZNbYkJ5WBfhUTP76
-	3WW+UBEdTSc3xo+5iMgpFjE7jdIkgyNiW89MzJHMj2lI7RqD4ATYDc2pk14Amp9iB9S6yBKGxTOnz
-	ozhh4OoOzO/3X+/kz4sbp3GQuShDEl/550Oc6uPjwo6VEL0yW7ZP4xZ5QmtzLN9Tn8+75oKLFhc8a
-	uQCtNDdN2S5KbJ0RgiMQabeEXG8cD6rdaA2kDiomS5mLJ+5hfBmoMuiNTm1ZP/3BEOoBsom4m7oYZ
-	U1QLbKFg==;
+	bh=VoQxD4zZWnCZ0QgKIR7Bd6rSANFvC/1bjMHG6AiJVos=; b=AJf5BBZW7PuuzFsx7I20QwFlNN
+	QGgvCOfP6sQVYwkkUAq3yRUB1AVfdyK61BDOKOEm8XHS4GFIAaC9bUBZPEG2EkiEQp8bGH+qJ3rWK
+	mlgfrpdpOaij+ynfEsxHTa4vwaavevfnzhKTocwywpzAulcoAr5WeO92Jf2+Fbx3b7UOi+bnzxn+N
+	7LR+SNiDZswJefKJf/UGOGsvR5ZJg0FSSj6W2AW+o2vxpD0C7jY3iNaVaGZNeaEci5TndL6f0YH1z
+	XxGbmJeZltZyRkrODeCUa4GMMIYA3GxR5FxIAHoQGhGgNsKq6Nec8FX+XYieQ39PjrPHC2ZO0pQfL
+	jv40APZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwAP-00000002MVo-2T6y;
-	Sat, 02 Jan 2027 10:16:53 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xjwAT-00000002MZJ-3OHq;
+	Sat, 02 Jan 2027 10:16:57 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjwAO-00000002MVH-3H7m
+	id 1xjwAS-00000002MYF-2HZa
 	for linux-riscv@lists.infradead.org;
-	Sat, 02 Jan 2027 10:16:52 +0000
+	Sat, 02 Jan 2027 10:16:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 895C543211;
-	Sat,  2 Jan 2027 10:16:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E677B1F000CA;
-	Sat,  2 Jan 2027 10:16:51 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 4DBA041A96;
+	Sat,  2 Jan 2027 10:16:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A9A2D1F000C4;
+	Sat,  2 Jan 2027 10:16:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798885012;
-	bh=i2nkaa/ndNnzcb/KSSyK83qlEHaGwqqgMTAKTVGcY1E=;
+	s=k20260515; t=1798885016;
+	bh=EfhkLl830tgHhab5IkjJGCw6Ky8RXvV4XC9peAjk3ew=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EM8sD2G9dC5lylsZ6rahuYifJRWZw1fRCishnOBplspBGtsBe/4PSpkES0efIPdLu
-	 v7qO368GGF4T/5eho5gt3vN9SDCDrTfhYrHsK+OwPstDSqklUsrQBfgiYTC/s7ZaFq
-	 VztK4DVcA60ETkM5+pQxULnsNIVYXa/UXWSNlwJE7z/rqFnQvndHibxLEA7HpbYn9N
-	 De3urTfS7lWUKSf0l1FgitK5s3j+0JCH/yE92/cm6IDw6yByPps6v12Vsf3OBGjcng
-	 G7mZdR84KmJupWzHGLfvU7rZMWGT/ylD/yJa52kPCxK6Js7bm1UlOeQqE+JxuZjZwj
-	 1MN/6aThMmpag==
+	b=en0BSGxymhG+CEbtXEoMX9YTpWOSaqfeIyzCru8Sh59cMw+CZ3/+719rdXujb2kpU
+	 uxTo6JbtEKwLyHD8PEYe6H25xAWhH5lPbzcOwyFmtLZfGDMtKhTHOsPGCR0SWwIuNZ
+	 oASz+Tp9sMkO8iu3IR5C7oFe6E5CFDILUElag/5uPnXY/ajRe1ntjgG6qTI3w4jKWx
+	 pC+fTTxrn5dKUv1Y9HWfkp3h25owwC49cUpigByMNOnvTR/kC5YTrxPM6AWEkOVvoR
+	 onUU1/rd4CEvVbSq7eznq8S1HhIDbKSnqghQ12X6dnAWoQVypXWn7hGPYe+UjkCQN1
+	 GBAoGvF9FPtLA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -64,9 +64,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v5 04/10] tpm: vtpm_proxy: Gate EPOLLOUT on STATE_WAIT_RESPONSE_FLAG
-Date: Sat,  2 Jan 2027 12:16:21 +0200
-Message-ID: <20270102101627.2103016-5-jarkko@kernel.org>
+Subject: [PATCH v5 05/10] tpm: vtpm_proxy: Cancel proxy_dev->work instead of flushing it
+Date: Sat,  2 Jan 2027 12:16:22 +0200
+Message-ID: <20270102101627.2103016-6-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270102101627.2103016-1-jarkko@kernel.org>
 References: <20270102101627.2103016-1-jarkko@kernel.org>
@@ -91,73 +91,69 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vtpm_proxy_fops_poll() always reports EPOLLOUT, even when the next
-write() cannot succeed:
+Closing the file descriptor returned by VTPM_PROXY_IOC_NEW_DEV can call
+vtpm_proxy_fops_release() before vtpm_proxy_work() finishes:
 
-1. Before read() consumes a request, vtpm_proxy_fops_write() returns
-   -EIO because STATE_WAIT_RESPONSE_FLAG is clear.
-2. After vtpm_proxy_fops_undo_open() clears STATE_OPENED_FLAG,
-   vtpm_proxy_fops_write() returns -EPIPE.
+1. If proxy_dev->work is pending, flush_work() forces it to run.
+   tpm_chip_register() then issues commands that no one can read.
+2. If vtpm_proxy_work() is running, tpm_chip_register() can be waiting
+   for a response in tpm_try_transmit().
 
-Fix:
+In vtpm_proxy_delete_device(), do this:
 
-1. Report EPOLLOUT | EPOLLWRNORM only while STATE_WAIT_RESPONSE_FLAG
-   is set. Wake pollers with both bits when vtpm_proxy_fops_read()
-   sets the flag so that callers waiting only for POLLWRNORM wake up.
-2. Return EPOLLHUP | EPOLLERR when STATE_OPENED_FLAG is clear.
-   select() checks EPOLLERR but not EPOLLHUP for writefds. Without
-   EPOLLERR, a caller waiting only for write access can sleep forever
-   if tpm_chip_register() fails.
+1. Call vtpm_proxy_fops_undo_open() once to clear STATE_OPENED_FLAG
+   so that vtpm_proxy_tpm_req_canceled() reports cancellation.
+2. Call cancel_work_sync() to cancel pending work or wait for
+   vtpm_proxy_work() to finish before testing STATE_REGISTERED_FLAG.
 
 Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 20 ++++++++------------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ drivers/char/tpm/tpm_vtpm_proxy.c | 21 ++++-----------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index b67386cdd696..98072f1e38a4 100644
+index 98072f1e38a4..f024eb3fd1c4 100644
 --- a/drivers/char/tpm/tpm_vtpm_proxy.c
 +++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -120,6 +120,7 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 	set_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
-+	wake_up_interruptible_poll(&proxy_dev->wq, EPOLLOUT | EPOLLWRNORM);
- 
- 	return len;
- }
-@@ -185,23 +186,18 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
- static __poll_t vtpm_proxy_fops_poll(struct file *filp, poll_table *wait)
- {
- 	struct proxy_dev *proxy_dev = filp->private_data;
--	__poll_t ret;
- 
- 	poll_wait(filp, &proxy_dev->wq, wait);
- 
--	ret = EPOLLOUT;
--
--	mutex_lock(&proxy_dev->buf_lock);
--
--	if (proxy_dev->req_len)
--		ret |= EPOLLIN | EPOLLRDNORM;
--
-+	guard(mutex)(&proxy_dev->buf_lock);
- 	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state))
--		ret |= EPOLLHUP;
--
--	mutex_unlock(&proxy_dev->buf_lock);
-+		return EPOLLHUP | EPOLLERR;
-+	if (proxy_dev->req_len)
-+		return EPOLLIN | EPOLLRDNORM;
-+	if (test_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state))
-+		return EPOLLOUT | EPOLLWRNORM;
- 
--	return ret;
-+	return 0;
+@@ -468,18 +468,6 @@ static void vtpm_proxy_work(struct work_struct *work)
+ 		set_bit(STATE_REGISTERED_FLAG, &proxy_dev->state);
  }
  
+-/*
+- * vtpm_proxy_work_stop: make sure the work has finished
+- *
+- * This function is useful when user space closed the fd
+- * while the driver still determines timeouts.
+- */
+-static void vtpm_proxy_work_stop(struct proxy_dev *proxy_dev)
+-{
+-	vtpm_proxy_fops_undo_open(proxy_dev);
+-	flush_work(&proxy_dev->work);
+-}
+-
  /*
+  * vtpm_proxy_work_start: Schedule the work for TPM 1.2 & 2 initialization
+  */
+@@ -597,14 +585,13 @@ static struct file *vtpm_proxy_create_device(
+  */
+ static void vtpm_proxy_delete_device(struct proxy_dev *proxy_dev)
+ {
+-	vtpm_proxy_work_stop(proxy_dev);
+-
+ 	/*
+-	 * A client may hold the 'ops' lock, so let it know that the server
+-	 * side shuts down before we try to grab the 'ops' lock when
+-	 * unregistering the chip.
++	 * Wake up anyone waiting for a response before waiting for
++	 * tpm_chip_register() to finish or taking chip->ops_sem for write
++	 * in tpm_chip_unregister().
+ 	 */
+ 	vtpm_proxy_fops_undo_open(proxy_dev);
++	cancel_work_sync(&proxy_dev->work);
+ 
+ 	if (test_bit(STATE_REGISTERED_FLAG, &proxy_dev->state))
+ 		tpm_chip_unregister(proxy_dev->chip);
 -- 
 2.47.3
 
